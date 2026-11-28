@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.63-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.64-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.63 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.64 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1145,7 +1145,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.63', APP='infoGEOMETRIA3D';
+const VERSION='0.66.64', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2059,6 +2059,29 @@ Model.prototype.importMesh=function(D){const pre=new Set(this.f.keys()),preE=new
  const F=[...this.f.keys()].filter(id=>!pre.has(id));if(!F.length) throw new Error('import vacío');const E=new Set();for(const id of F) for(const e of this.f.get(id).edges) E.add(e);
  for(const id of this.e.keys()) if(!preE.has(id)&&!E.has(id)) E.add(id);
  this._last=F;this._lastI=this.makeGroup({f:F,e:[...E],kind:'group'});};
+/* empalme y chaflán en líneas sueltas (como en AutoCAD): en cada esquina de la polilínea seleccionada, un arco tangente a los dos tramos o un corte recto */
+function lineCorners(m,eids){const S=new Set(eids),out=[];const seen=new Set();
+ for(const id of S){const e=m.e.get(id);if(!e||e.faces.size) continue;for(const vid of [e.a,e.b]){if(seen.has(vid)) continue;seen.add(vid);const v=m.v.get(vid);if(!v||v.edges.size!==2) continue;
+  const E=[...v.edges].map(x=>m.e.get(x));if(E.some(x=>!x||x.faces.size||!S.has(x.id))) continue;const V=m.pos(vid),PA=m.pos(E[0].a===vid?E[0].b:E[0].a),PB=m.pos(E[1].a===vid?E[1].b:E[1].a);
+  const u1=PA.clone().sub(V),u2=PB.clone().sub(V),l1=u1.length(),l2=u2.length();if(l1<1e-6||l2<1e-6) continue;u1.normalize();u2.normalize();const cs=clamp(u1.dot(u2),-1,1);if(cs<-0.9998||cs>0.9998) continue;
+  out.push({vid,V,A:E[0].a===vid?E[0].b:E[0].a,B:E[1].a===vid?E[1].b:E[1].a,u1,u2,l1,l2,th:Math.acos(cs)});}}
+ const cs=new Set(out.map(c=>c.vid));for(const c of out){c.m1=c.l1*(cs.has(c.A)?0.5:1);c.m2=c.l2*(cs.has(c.B)?0.5:1);}return out;}
+Model.prototype.roundLines=function(p){const d=Math.abs(p.d);if(d<0.5) return;const cham=p.kind==='chamfer',ids=[];
+ for(const pv of p.verts||[]){const vid=this.vh.get(this._hk(...pv));if(vid==null) continue;for(const id of this.v.get(vid).edges) ids.push(id);}
+ const C=lineCorners(this,ids).filter(c=>(p.verts||[]).some(q=>Math.abs(q[0]-c.V.x)+Math.abs(q[1]-c.V.y)+Math.abs(q[2]-c.V.z)<0.01));if(!C.length) throw new Error('sin esquinas');
+ const tOf=c=>cham?d:d/Math.tan(c.th/2);for(const c of C){const t=tOf(c);if(t>Math.min(c.m1,c.m2)*1.0001) throw new Error('no cabe');c.t=t;}
+ const byV=new Map(C.map(c=>[c.vid,c])),E=new Map();for(const c of C) for(const id of this.v.get(c.vid).edges){const e=this.e.get(id);E.set(id,{a:e.a,b:e.b,fl:{hard:!!e.hard,curve:!!e.curve}});}
+ /* tramos rectos recortados */
+ const end=(vid,other)=>{const c=byV.get(vid),P=this.pos(vid);if(!c) return P;const dir=this.pos(other).sub(P).normalize();return P.addScaledVector(dir,c.t);};
+ const segs=[...E.values()].map(x=>({p:end(x.a,x.b),q:end(x.b,x.a),fl:x.fl}));
+ const arcs=C.map(c=>{const T1=c.V.clone().addScaledVector(c.u1,c.t),T2=c.V.clone().addScaledVector(c.u2,c.t);if(cham) return [T1,T2];
+  const bis=c.u1.clone().add(c.u2).normalize(),Cc=c.V.clone().addScaledVector(bis,d/Math.sin(c.th/2)),a=T1.clone().sub(Cc).multiplyScalar(1/d),b0=T2.clone().sub(Cc).multiplyScalar(1/d),al=Math.acos(clamp(a.dot(b0),-1,1));
+  const n=Math.max(2,Math.round(al/(Math.PI/16))),P=[];for(let k=0;k<=n;k++){const s2=k/n;P.push(Cc.clone().addScaledVector(a,d*Math.sin((1-s2)*al)/Math.sin(al)).addScaledVector(b0,d*Math.sin(s2*al)/Math.sin(al)));}return P;});
+ for(const id of E.keys()) this.removeEdge(id);
+ const V3i=q=>this.vertex(Math.round(q.x*1000)/1000,Math.round(q.y*1000)/1000,Math.round(q.z*1000)/1000),made=[];
+ for(const s2 of segs){if(s2.p.distanceTo(s2.q)<0.01) continue;const id=this.edge(V3i(s2.p),V3i(s2.q));if(id!=null){const e=this.e.get(id);e.hard=s2.fl.hard;if(s2.fl.curve) e.curve=true;made.push(id);}}
+ for(const P of arcs) for(let k=0;k<P.length-1;k++){const id=this.edge(V3i(P[k]),V3i(P[k+1]));if(id!=null){const e=this.e.get(id);if(!cham) e.curve=true;made.push(id);}}
+ this._last=[];this._lastE=made;};
 /* ============ COMANDOS + DESHACER/REHACER (base de la grabación) ============ */
 
 /* ============ CSG (sólidos por árbol BSP, adaptación del método de csg.js) ============ */
@@ -2353,7 +2376,14 @@ const CSG=(()=>{const EPS=1e-3;
    ES.set(eid,{e,F1:F1.id,F2:F2.id,a,t,Q,out,td,len:a.distanceTo(b)});touched.set(e.a,null);touched.set(e.b,null);}
   if(!ES.size) return false;
   /* vértices tocados: tres aristas, con una o con las tres tratadas */
-  for(const vid of touched.keys()){const v=this.v.get(vid),E=[...v.edges].map(id=>this.e.get(id)).filter(Boolean);if(E.length!==3||E.some(e=>e.faces.size!==2)) return false;
+  /* las líneas sueltas que salen de un vértice no cuentan (se quedan como estaban) */
+  const preLoose=new Set();for(const vid of touched.keys()) for(const id of this.v.get(vid).edges){const e=this.e.get(id);if(e&&!e.faces.size) preLoose.add(id);}
+  for(const vid of touched.keys()){const v=this.v.get(vid),E=[...v.edges].map(id=>this.e.get(id)).filter(e=>e&&e.faces.size>0);
+   /* vértice en mitad de una arista recta (la arista quedó partida en dos): se sigue de largo */
+   if(E.length===2&&E.every(e=>ES.has(e.id))){const [A,B]=E,XA=ES.get(A.id),XB=ES.get(B.id),V=this.pos(vid),dA=this.pos(A.a===vid?A.b:A.a).sub(V).normalize(),dB=this.pos(B.a===vid?B.b:B.a).sub(V).normalize();
+    const sameF=(XA.F1===XB.F1&&XA.F2===XB.F2)||(XA.F1===XB.F2&&XA.F2===XB.F1);if(dA.dot(dB)>-0.9999||!sameF||Math.abs(XA.td-XB.td)>1e-3||XA.Q.length!==XB.Q.length) return false;
+    touched.set(vid,{k:2,V,E:E.map(e=>e.id),nM:dA.clone().sub(dB).normalize(),straight:true});continue;}
+   if(E.length!==3||E.some(e=>e.faces.size!==2)) return false;
    const k=E.filter(e=>ES.has(e.id)).length;const V=this.pos(vid),info={k,V,E:E.map(e=>e.id)};
    if(k===2){const [A,B]=E.filter(e=>ES.has(e.id)),C3=E.find(e=>!ES.has(e.id)),dir=e=>this.pos(e.a===vid?e.b:e.a).sub(V).normalize(),nM=dir(A).sub(dir(B));if(nM.length()<1e-6) return false;nM.normalize();
     const XA=ES.get(A.id),XB=ES.get(B.id);if(Math.abs(dir(C3).dot(nM))>1e-3||Math.abs(XA.td-XB.td)>1e-3||XA.Q.length!==XB.Q.length) return false;info.nM=nM;info.e3=C3.id;}
@@ -2371,7 +2401,7 @@ const CSG=(()=>{const EPS=1e-3;
   for(const fid of FS){const F=this.f.get(fid),NL=[];
    for(const L of F.loops){const nl=[],N=L.length;
     for(let i=0;i<N;i++){const v=L[i],pv=L[(i-1+N)%N],nx=L[(i+1)%N],T=touched.get(v);if(!T){nl.push(v);continue;}
-     const ein=this.ek.get(this._ekey(pv,v)),eout=this.ek.get(this._ekey(v,nx)),e3=T.E.find(x=>x!==ein&&x!==eout);if(ein==null||eout==null||e3==null) return false;
+     const ein=this.ek.get(this._ekey(pv,v)),eout=this.ek.get(this._ekey(v,nx)),e3=T.E.find(x=>x!==ein&&x!==eout);if(ein==null||eout==null||(e3==null&&!T.straight)) return false;
      const V=T.V,dIn=this.pos(pv).sub(V).normalize(),dOut=this.pos(nx).sub(V).normalize();
      if(T.k===3){nl.push(V.clone().addScaledVector(dIn,d).addScaledVector(dOut,d));continue;}
      if(T.k===2){const X=ES.get(ein)||ES.get(eout),q=lineP(X.a.clone().add(X.Q[X.F1===fid?0:X.Q.length-1]),X.t,V,T.nM);if(!q) return false;if(!ES.has(ein)||!ES.has(eout)) use.set(T.e3,(use.get(T.e3)||0)+q.distanceTo(V)/2);nl.push(q);continue;}
@@ -2402,7 +2432,7 @@ const CSG=(()=>{const EPS=1e-3;
   for(const fl of flats){if(fl.skip) continue;const loops=fl.NL.map(l=>{let ids=l.map(vid);return ids.filter((x,i)=>x!==ids[(i+1)%ids.length]);}).filter(l=>new Set(l).size>=3);if(!loops.length) continue;const id=this.face(loops);if(id!=null){made.push(id);if(fl.hid) this.f.get(id).hid=true;}}
   for(const S of strips) mk(S.q,S.o);
   for(const S of pats){mk(S.q,S.o);if(S.dg){const e=this.e.get(this.ek.get(this._ekey(vid(S.dg[0]),vid(S.dg[1]))));if(e){e.soft=true;e.diag=true;}}}
-  for(const v0 of touched.keys()){const v=this.v.get(v0);if(!v) continue;for(const eid of [...v.edges]){const e=this.e.get(eid);if(e&&!e.faces.size) this.removeEdge(eid);}}
+  for(const v0 of touched.keys()){const v=this.v.get(v0);if(!v) continue;for(const eid of [...v.edges]){const e=this.e.get(eid);if(e&&!e.faces.size&&!preLoose.has(eid)) this.removeEdge(eid);}}
   /* el suavizado del redondeo queda fijado: aunque luego se escale o deforme la pieza, sus aristas siguen suaves */
   if(!cham) for(const fid of curved){const F=this.f.get(fid);if(!F) continue;for(const eid of F.edges){const e=this.e.get(eid);if(!e||e.faces.size!==2||e.soft||e.hard) continue;const [a,b]=[...e.faces].map(x=>this.f.get(x));if(a&&b&&a.normal.dot(b.normal)>0.94) e.soft=true;}}
   if(p.atMax){const nw=this._weld(made.filter(id=>this.f.has(id)),0.05);this._last=[...new Set(made.concat(nw))].filter(id=>this.f.has(id));}else this._last=made;return true;};
@@ -2530,6 +2560,10 @@ const CMDS={
  edges:{key:'cmd_edges',apply:(m,p)=>{const ids=m.addPolyline(p.pts,p.closed,p.eye,!!p.of);/* lo que dibuja el usuario es arista marcada, aunque caiga sobre una superficie suave */for(const id of ids||[]){const e=m.e.get(id);if(e){e.hard=true;e.soft=false;if(p.cv) e.curve=true;}}if(p.ctl&&p.ctl.length>=2){m.spl=(m.spl||[]).filter(r=>splLive(m,r));m.spl.push({c:p.ctl.map(q=>q.slice()),cl:!!p.closed});}return ids;}},
  erase:{key:'cmd_erase',apply:(m,p)=>m.erase(p.e||[],p.f||[],p.i||[])},
  pushpull:{key:'cmd_pushpull',apply:(m,p)=>m.pushPull(p.f,p.d,!!p.nf)},
+ /* extruir varias caras a la vez, cada una por su normal: se localizan por su centro (al extruir una, los números de las otras pueden cambiar) */
+ pushmulti:{key:'cmd_pushpull',apply:(m,p)=>{const sig=(p.f||[]).map(id=>{const f=m.f.get(id);if(!f) return null;const L=f.loops[0].map(v=>m.pos(v)),c=L.reduce((a,q)=>a.add(q),new V3()).multiplyScalar(1/L.length);return {id,c,n:f.normal.clone()};}).filter(Boolean);
+  const find=g=>{const ok=f=>{if(!f||f.normal.dot(g.n)<0.9999) return false;const L=f.loops[0].map(v=>m.pos(v)),c=L.reduce((a,q)=>a.add(q),new V3()).multiplyScalar(1/L.length);return c.distanceTo(g.c)<0.05;};if(ok(m.f.get(g.id))) return g.id;for(const f of m.f.values()) if(ok(f)) return f.id;return null;};
+  let n=0;for(const g of sig){const id=find(g);if(id==null) continue;m.pushPull(id,p.d,!!p.nf);n++;}if(!n) throw new Error('pushmulti');}},
  xform:{key:'cmd_xform',apply:(m,p)=>m.xform(p)},
  followme:{key:'cmd_followme',apply:(m,p)=>m.followMe(p.path,p.closed,p.f,p.rev,p.pf)},
  group:{key:'cmd_group',apply:(m,p)=>m.makeGroup(p)},
@@ -2543,7 +2577,7 @@ const CMDS={
  importmesh:{key:'cmd_import',apply:(m,p)=>{const D=IMPORTS.get(p.id);if(!D) throw new Error('import');m.importMesh(D);}},
  boolmulti:{key:'cmd_bool',apply:(m,p)=>{let cur=p.O[0];for(let k=1;k<p.O.length;k++){m._lastI=null;m._last=null;m.boolObj({op:p.op,A:cur,B:p.O[k]});try{boolSmooth(m);}catch(e){console.warn(e);}if(m._lastI!=null&&m.ins.has(m._lastI)) cur={i:[m._lastI],f:[],e:[]};else if(m._last&&m._last.length) cur={i:[],f:m._last.slice(),e:[]};else break;}try{purgeLoose(m);}catch(e){}}},
  boolobj:{key:'cmd_bool',apply:(m,p)=>{const r=m.boolObj(p);try{boolSmooth(m);}catch(e){console.warn(e);}try{purgeLoose(m);}catch(e){}return r;}},shell:{key:'cmd_shell',apply:(m,p)=>m.shellObj(p)},deform:{key:'cmd_deform',apply:(m,p)=>m.deformObj(p)},
- loft:{key:'cmd_loft',apply:(m,p)=>m.loftObj(p)},round:{key:'cmd_round',apply:(m,p)=>m.roundObj(p)},repair:{key:'cmd_repair',apply:(m,p)=>m.repairSolid(p.f)},
+ loft:{key:'cmd_loft',apply:(m,p)=>m.loftObj(p)},round:{key:'cmd_round',apply:(m,p)=>m.roundObj(p)},roundlines:{key:'cmd_round',apply:(m,p)=>m.roundLines(p)},repair:{key:'cmd_repair',apply:(m,p)=>m.repairSolid(p.f)},
  mark:{key:'cmd_mark',apply:(m,p)=>m.toggleMark(p.p)},
  divide:{key:'cmd_divide',apply:(m,p)=>m.divide(p.e,p.n)},
  pushsurf:{key:'cmd_pushpull',apply:(m,p)=>m.pushSurface(p.f,p.d)},
@@ -3887,12 +3921,15 @@ Tools.list.extrude={vcbKey:'vcb_dist',lastD:null,lastF:null,tEnd:0,
   this.ln={pts:P.map(q=>q.clone()),closed:ch.closed,ids:ch.ids,rib:ribOfIds(ch.ids)};this.n=n;this.P0=(inf&&inf.p?inf.p.clone():P[0].clone());Inf.skipV=new Set(ch.ids.flatMap(id=>{const x=App.model.e.get(id);return [x.a,x.b];}));Inf.anchor=this.P0;Inf.lock={dir:n.clone(),kind:'norm'};snd();return 'start';},
  lnCommit(d){const L=this.ln;this.start();if(Math.abs(d)<0.5) return;const v=this.n.clone().multiplyScalar(d);if(App.hist.exec('extl',{pts:L.pts.map(arr3),closed:L.closed,v:arr3(v),eye:Nav.pos().toArray().map(r1),...(L.rib?{rib:L.rib}:{})})!==false) snd();else toast(t('toast_weave_bad'));},
  live(){const d=this.d();if(this.liveD!=null&&Math.abs(d-this.liveD)<0.5) return;this.liveD=d;if(!this.snap) this.snap=App.model.toJSON();
-  const pm=new Model();pm.fromJSON(this.snap);pm.defs=App.model.defs;pm._noGC=true;let okp=true;if(Math.abs(d)>=0.5){try{const S2=surfaceOf(this.f);if(S2.length>1) pm.pushSurface(S2,d);else CMDS.pushpull.apply(pm,this.nf?{f:this.f,d,nf:1}:{f:this.f,d});}catch(e){okp=false;}}App.preview=okp?pm:null;rebuildModel();},
+  if(this.multi&&this.multi.length>40){if(App.preview){App.preview=null;rebuildModel();}return;}/* muchas caras: la previa es solo su contorno desplazado */
+  const pm=new Model();pm.fromJSON(this.snap);pm.defs=App.model.defs;pm._noGC=true;let okp=true;if(Math.abs(d)>=0.5){try{if(this.multi){CMDS.pushmulti.apply(pm,{f:this.multi,d,nf:this.nf?1:0});throw 'ok';}const S2=surfaceOf(this.f);if(S2.length>1) pm.pushSurface(S2,d);else CMDS.pushpull.apply(pm,this.nf?{f:this.f,d,nf:1}:{f:this.f,d});}catch(e){if(e!=='ok') okp=false;}}App.preview=okp?pm:null;rebuildModel();},
  down(e,inf){const now=performance.now();
   if(this.ln){this.lnCommit(this.d());return 'end';}
   if(this.f==null){const h=faceAt(e);if(!h){const he=pickEntity(e.clientX,e.clientY);if(he&&he.t==='e') return this.lnStart(he.id,e,inf);return null;}if(typeof h.tag!=='number'){toast(t('toast_ingroup'));return null;}
+   /* varias caras seleccionadas (y haces clic en una de ellas): salen o entran todas a la vez, la misma distancia. Si lo seleccionado es solo esa superficie curva, va como siempre */
+   this.multi=null;if(Sel.f.size>1&&Sel.f.has(h.tag)){const S2=surfaceOf(h.tag);if(!(S2.length===Sel.f.size&&S2.every(id=>Sel.f.has(id)))) this.multi=[...Sel.f];}
    const f=App.model.f.get(h.tag);this.f=h.tag;this.n=f.normal.clone();this.P0=h.p;this.t0=now;this.c0=[e.clientX,e.clientY];{const m=App.model,SV=new Set(f.loops.flat()),st=[...SV];while(st.length){const v=m.v.get(st.pop());if(!v) continue;for(const eid of v.edges){const e=m.e.get(eid);if(!e) continue;for(const w of [e.a,e.b]) if(!SV.has(w)){SV.add(w);st.push(w);}}}Inf.skipV=SV;}Inf.anchor=this.P0;Inf.lock={dir:this.n.clone(),kind:'norm'};return 'start';}
-  if(now-this.t0<330&&this.c0&&Math.hypot(e.clientX-this.c0[0],e.clientY-this.c0[1])<8){if(this.lastD!=null){const fid=this.f;this.start();this.run(fid,this.lastD);return 'repeat';}return null;}
+  if(now-this.t0<330&&this.c0&&Math.hypot(e.clientX-this.c0[0],e.clientY-this.c0[1])<8){if(this.lastD!=null){const fid=this.f,mu=this.multi;this.start();this.multi=mu;this.run(fid,this.lastD);this.multi=null;return 'repeat';}return null;}
   this.commit(this.d());return 'end';},
  d(){const P=Inf.cur?.p;if(!P||!this.P0) return 0;const v=P.clone().sub(this.P0).dot(this.n);if(!isFinite(v)) return 0;let lim=20000;try{const b=App.model.bounds();if(!b.isEmpty()) lim=Math.max(5000,b.getSize(new V3()).length()*8);}catch(e){}let d=clamp(v,-lim,lim);this.snapLbl='';
   /* base rectangular suelta: la altura se engancha al lado de la base (con base cuadrada sale un cubo) */
@@ -3910,15 +3947,17 @@ Tools.list.extrude={vcbKey:'vcb_dist',lastD:null,lastF:null,tEnd:0,
  rectSides(){const m=App.model,f=m.f.get(this.f);if(!f||f.loops.length!==1||f.loops[0].length!==4) return null;if(![...f.edges].every(id=>m.e.get(id)&&m.e.get(id).faces.size===1)) return null;
   const P=f.loops[0].map(id=>m.pos(id)),E=P.map((p,i)=>P[(i+1)%4].clone().sub(p));for(let i=0;i<4;i++) if(Math.abs(E[i].clone().normalize().dot(E[(i+1)%4].clone().normalize()))>1e-3) return null;
   const a=E[0].length(),b=E[1].length();return Math.abs(a-b)<0.5?{sq:true,L:[a]}:{sq:false,L:[a,b]};},
- run(fid,d){if(App.preview) App.preview=null;const S2=surfaceOf(fid);if(S2.length>1) App.hist.exec('pushsurf',{f:S2,d:Math.round(d*1000)/1000});else App.hist.exec('pushpull',this.nf?{f:fid,d:Math.round(d*1000)/1000,nf:1}:{f:fid,d:Math.round(d*1000)/1000});this.lastD=d;this.lastF=fid;this.tEnd=performance.now();snd();},
- commit(d){const fid=this.f;this.start();if(Math.abs(d)<0.5) return;this.run(fid,d);this.nf=false;},
+ run(fid,d){if(App.preview) App.preview=null;if(this.multi&&this.multi.length){App.hist.exec('pushmulti',{f:this.multi,d:Math.round(d*1000)/1000,...(this.nf?{nf:1}:{})});this.lastMulti=this.multi;this.lastD=d;this.lastF=null;this.tEnd=performance.now();snd();return;}this.lastMulti=null;const S2=surfaceOf(fid);if(S2.length>1) App.hist.exec('pushsurf',{f:S2,d:Math.round(d*1000)/1000});else App.hist.exec('pushpull',this.nf?{f:fid,d:Math.round(d*1000)/1000,nf:1}:{f:fid,d:Math.round(d*1000)/1000});this.lastD=d;this.lastF=fid;this.tEnd=performance.now();snd();},
+ commit(d){const fid=this.f,mu=this.multi;this.start();if(Math.abs(d)<0.5) return;this.multi=mu;this.run(fid,d);this.multi=null;this.nf=false;},
  vcb(txt){const p=parseVCB(txt);if(p.bad||!p.nums.length) return false;let d=p.nums[0];
   if(this.ln){if(this.d()<0&&d>0) d=-d;this.lnCommit(d);return true;}
   if(this.f!=null){if(this.d()<0&&d>0) d=-d;this.commit(d);return true;}
+  if(this.lastMulti&&this.lastD!=null){if(this.lastD<0&&d>0) d=-d;const mu=this.lastMulti;doUndo();this.multi=mu;this.run(null,d);this.multi=null;return true;}
   if(this.lastF!=null&&this.lastD!=null){if(this.lastD<0&&d>0) d=-d;doUndo();this.run(this.lastF,d);return true;}return false;},
  preview(){if(this.ln){const d=this.d(),off=this.n.clone().multiplyScalar(d),P=this.ln.pts,Q=P.map(p=>p.clone().add(off)),polys=[{pts:P,closed:this.ln.closed,col:'#ff6fd8',w:2.4},{pts:Q,closed:this.ln.closed,col:'#38bdf8',w:1.6}];const ev=Math.max(1,Math.round(P.length/16));for(let i=0;i<P.length;i+=ev) polys.push({pts:[P[i],Q[i]],col:'#38bdf8',w:1.2});if(!this.ln.closed) polys.push({pts:[P[P.length-1],Q[P.length-1]],col:'#38bdf8',w:1.2});return {polys,measure:fmtL(d)};}
   if(this.f==null&&!this.hover&&this.hovL!=null){const ch=Tools.list.revolve.chainOf(this.hovL,new Set());if(ch) return {polys:[{pts:ch.pts,closed:ch.closed,col:'#22c8ff',w:2.4}],measure:''};}
   if(this.f==null){return this.hover&&typeof this.hover.tag==='number'?{polys:(()=>{const S2=surfaceOf(this.hover.tag);return S2.length>1?surfOutline(S2):faceOutline(this.hover.tag);})(),measure:''}:NONE;}
+  if(this.multi){const m=App.model,d=this.d(),polys=[];if(this.multi.length>40) for(const id of this.multi){const g=m.f.get(id);if(!g) continue;const off=g.normal.clone().multiplyScalar(d);polys.push({pts:g.loops[0].map(v=>m.pos(v).add(off)),closed:true,col:'#38bdf8',auto:1});}return {polys,measure:fmtL(d)};}
   if(surfaceOf(this.f).length>1) return {polys:[],measure:fmtL(this.d())};
   const m=App.model,f=m.f.get(this.f);if(!f) return NONE;if(this.d()<0) return {polys:[],measure:fmtL(this.d())};const d=this.d(),off=this.n.clone().multiplyScalar(d),polys=[];
   for(const l of f.loops){const P=l.map(id=>m.pos(id)),Q=P.map(p=>p.clone().add(off));polys.push({pts:Q,closed:true,col:'#38bdf8',auto:1});const n=P.length;P.forEach((p,i)=>{const a=P[(i-1+n)%n],b=P[(i+1)%n],u=p.clone().sub(a),v=b.clone().sub(p);if(u.length()<1e-9||v.length()<1e-9) return;if(u.normalize().dot(v.normalize())>0.9) return;polys.push({pts:[p,Q[i]],col:'#38bdf8',w:1.4,auto:1});});}
@@ -4429,12 +4468,13 @@ function cornerUI(){let el=document.getElementById('cornerOpt');const on=App.too
   el.style.cssText='position:fixed;transform:translateX(-50%);z-index:30;display:flex;gap:4px;padding:4px;border-radius:11px;background:var(--panel);border:1px solid var(--line);box-shadow:0 3px 10px rgba(0,0,0,.2);font:600 12px system-ui,sans-serif';document.body.appendChild(el);for(const ev of ['pointerdown','mousedown','click']) el.addEventListener(ev,e=>e.stopPropagation());}
  el.style.display=on?'flex':'none';if(!on) return;const r=cv.getBoundingClientRect();el.style.left=(r.left+r.width/2)+'px';el.style.top=(r.top+10)+'px';
  const k=App.tool+(S.cornerSharp?1:0)+lang;if(el.dataset.k===k) return;el.dataset.k=k;const mk=(sharp,key)=>{const b=document.createElement('button');b.textContent=t(key);b.title=t(key+'_tt');const act=!!S.cornerSharp===sharp;
-  b.style.cssText='border:none;cursor:pointer;padding:7px 11px;border-radius:8px;font:inherit;color:'+(act?'#fff':'inherit')+';background:'+(act?'var(--acc)':'transparent');b.onclick=()=>{S.cornerSharp=sharp;saveS();snd();el.dataset.k='';const T=Tools.cur;if(T&&T.on){T.lk=-1;if(T.d>=1) previewCmd('round',T.P());}D();};return b;};
+  b.style.cssText='border:none;cursor:pointer;padding:7px 11px;border-radius:8px;font:inherit;color:'+(act?'#fff':'inherit')+';background:'+(act?'var(--acc)':'transparent');b.onclick=()=>{S.cornerSharp=sharp;saveS();snd();el.dataset.k='';const T=Tools.cur;if(T&&T.on){T.lk=-1;if(T.d>=1) previewCmd(T.cmd?T.cmd():'round',T.P());}D();};return b;};
  el.replaceChildren(mk(false,App.tool==='fillet'?'opt_c_sph':'opt_c_tri'),mk(true,'opt_c_sharp'));}
 function makeEdgeRound(kind){return {vcbKey:'vcb_dist',lastD:null,
  start(){this.on=false;this.d=0;this.lk=-1;this.verts=null;clearPreview();Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return this.on;},
  vertAt(inf){if(kind!=='chamfer'||inf.mx==null) return null;const m=App.model;let best=null,bd=9;for(const [id,v] of m.v){const q=scr(m.pos(id));if(!q) continue;const dd=Math.hypot(q.x-inf.mx,q.y-inf.my);if(dd<bd&&!occluded(m.pos(id))){bd=dd;best=[v.x,v.y,v.z];}}return best;},
- P(){const ed=this.verts?[]:this.edges();return {kind,edges:ed,verts:this.verts||[],d:this.d,corner:kind==='fillet'||!S.cornerSharp,atMax:!this.verts&&isFinite(this.maxD)&&this.d>=this.maxD-1e-6};},
+ P(){const ed=this.verts?[]:this.edges();if(this.lines&&this.lines.length) return {kind,verts:this.lines.map(c=>arr3(c.V)),d:this.d,lines:1};return {kind,edges:ed,verts:this.verts||[],d:this.d,corner:kind==='fillet'||!S.cornerSharp,atMax:!this.verts&&isFinite(this.maxD)&&this.d>=this.maxD-1e-6};},
+ cmd(){return this.lines&&this.lines.length?'roundlines':'round';},
  edges(){const m=App.model,E=new Set(Sel.e);for(const fid of Sel.f){const F=m.f.get(fid);if(F) F.edges.forEach(x=>E.add(x));}const L=[...E].map(id=>m.e.get(id)).filter(e=>e&&e.faces.size===2&&!isSoft(m,e));
   /* tope: la arista más corta de las caras que tocan (la mitad si se tratan varias aristas a la vez) */
   let mx=Infinity;for(const e of L) for(const fid of e.faces){const F=m.f.get(fid);if(F) for(const x of F.edges){const q=m.e.get(x);if(q&&!isSoft(m,q)) mx=Math.min(mx,m.pos(q.a).distanceTo(m.pos(q.b)));}}
@@ -4443,16 +4483,21 @@ function makeEdgeRound(kind){return {vcbKey:'vcb_dist',lastD:null,
   if(out.length){const key=kind+'|'+L.map(e=>e.id).join(',')+'|'+m.f.size+'|'+m.v.size;if(this._mk===key) md=this._mv;else{const ok=d=>{try{return m._roundDirect({kind,edges:out,d,corner:true,dry:true},d)===true;}catch(e){return false;}};
     if(ok(1)){const bb=m.bounds(),hi0=bb.isEmpty()?1e4:bb.max.distanceTo(bb.min);if(isFinite(md)&&ok(md)&&!ok(md+0.01)){}else{let lo=1,hi=hi0;if(ok(hi)) lo=hi;else for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(ok(mid)) lo=mid;else hi=mid;}md=Math.floor(lo*1000)/1000;}}
     this._mk=key;this._mv=md;}}
-  this.maxD=md;return out;},
+  this.maxD=md;this.lines=null;
+  /* sin aristas de sólido: esquinas de líneas sueltas seleccionadas */
+  if(!out.length&&!this.verts){const C=lineCorners(m,[...Sel.e]);if(C.length){this.lines=C;let mx2=Infinity;for(const c of C){const tm=Math.min(c.m1,c.m2)*0.999;mx2=Math.min(mx2,kind==='chamfer'?tm:tm*Math.tan(c.th/2));}this.maxD=Math.max(1,Math.floor(mx2*1000)/1000);}}
+  return out;},
  cap(){if(this.verts||!(this.d>this.maxD)) return false;this.d=this.maxD;return true;},
- down(e,inf){if(!this.on){this.cx=e.clientX;this.cy=e.clientY;this.t0=performance.now();if(!Sel.e.size&&!Sel.f.size){const vv=this.vertAt(inf);if(vv){this.verts=[vv];this.on=true;this.sx=inf.mx;this.sy=inf.my;this.P0=inf.p.clone();return 'start';}const h=pickEntity(e.clientX,e.clientY);if(!h||h.t!=='e'){toast(t('toast_roundedge'));return null;}Sel.apply({e:[h.id]},'replace');}
-   if(!this.edges().length){toast(t('toast_roundedge'));return null;}this.on=true;this.sx=inf.mx;this.sy=inf.my;this.P0=inf.p.clone();return 'start';}
+ down(e,inf){if(!this.on){this.cx=e.clientX;this.cy=e.clientY;this.t0=performance.now();if(!Sel.e.size&&!Sel.f.size){const vv=this.vertAt(inf);if(vv){this.verts=[vv];this.on=true;this.sx=inf.mx;this.sy=inf.my;this.P0=inf.p.clone();return 'start';}const h=pickEntity(e.clientX,e.clientY);if(!h||h.t!=='e'){toast(t('toast_roundedge'));return null;}const he=App.model.e.get(h.id);
+    /* una línea suelta: se coge toda la polilínea a la que pertenece */
+    if(he&&!he.faces.size){const ch=Tools.list.revolve.chainOf(h.id,new Set());Sel.apply({e:ch&&ch.ids&&ch.ids.length?ch.ids:[h.id]},'replace');}else Sel.apply({e:[h.id]},'replace');}
+   if(!this.edges().length&&!(this.lines&&this.lines.length)){toast(t('toast_roundedge'));return null;}this.on=true;this.sx=inf.mx;this.sy=inf.my;this.P0=inf.p.clone();return 'start';}
   if(performance.now()-this.t0<330&&Math.hypot(e.clientX-this.cx,e.clientY-this.cy)<8){if(this.lastD==null) return null;this.d=this.lastD;this.commit();return 'repeat';}
   this.commit();return 'end';},
  up(e){if(this.on&&this.d>=1&&this.cx!=null&&Math.hypot(e.clientX-this.cx,e.clientY-this.cy)>8) this.commit();},
- move(e){if(!this.on) return;const c=Inf.cur;if(!c) return;this.d=Math.max(0,Math.round(Math.hypot(c.mx-this.sx,(c.my??this.sy)-this.sy)*Nav.wpp(this.P0)*0.5));this.edges();this.cap();if(this.d!==this.lk){this.lk=this.d;if(this.d>=1) previewCmd('round',this.P());else clearPreview();}},
- commit(){const pp=this.P(),d=this.d;clearPreview();this.on=false;if(d<1||!(pp.edges.length||pp.verts.length)){this.start();return;}App.hist.exec('round',pp);this.lastD=d;Sel.clear();snd();this.start();},
- vcb(txt){const p=parseVCB(txt);if(p.bad||!p.nums.length) return false;if(!this.verts&&!this.edges().length) return false;this.d=Math.abs(p.nums[0]);if(this.cap()) toast(t('toast_roundmax')+': '+fmtL(this.d));this.commit();return true;},
+ move(e){if(!this.on) return;const c=Inf.cur;if(!c) return;this.d=Math.max(0,Math.round(Math.hypot(c.mx-this.sx,(c.my??this.sy)-this.sy)*Nav.wpp(this.P0)*0.5));this.edges();this.cap();if(this.d!==this.lk){this.lk=this.d;if(this.d>=1) previewCmd(this.cmd(),this.P());else clearPreview();}},
+ commit(){const pp=this.P(),d=this.d,ck=this.cmd();clearPreview();this.on=false;if(d<1||!((pp.edges&&pp.edges.length)||pp.verts.length)){this.start();return;}App.hist.exec(ck,pp);this.lastD=d;Sel.clear();snd();this.start();},
+ vcb(txt){const p=parseVCB(txt);if(p.bad||!p.nums.length) return false;if(!this.verts&&!this.edges().length&&!(this.lines&&this.lines.length)) return false;this.d=Math.abs(p.nums[0]);if(this.cap()) toast(t('toast_roundmax')+': '+fmtL(this.d));this.commit();return true;},
  preview(){return this.on?{polys:[],measure:fmtL(this.d)}:NONE;},
  hint(){return this.on?'h_round2':'h_round1';}};}
 Tools.list.fillet=makeEdgeRound("fillet");Tools.list.chamfer=makeEdgeRound("chamfer");
@@ -8950,7 +8995,23 @@ function refParseGLB(buf){const dv=new DataView(buf);if(buf.byteLength<20||dv.ge
   for(const ch of n.children||[]) walk(ch,M,d+1);};
  const I4=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],sc=(J.scenes||[])[J.scene||0];
  if(sc&&sc.nodes) for(const ni of sc.nodes) walk(ni,I4,0);else (J.nodes||[]).forEach((_,i)=>walk(i,I4,0));
- return {T,C};}
+ return refDedupe(T,C);}
+/* caras dobles: muchos programas exportan cada cara dos veces, una por cada lado (con el material de delante y el de detrás). Se queda una sola:
+   la que va en el mismo sentido que sus vecinas (la de fuera); si no se puede saber, la primera. Así no parpadean y la pieza pesa la mitad */
+function refDedupe(T,C){const n=Math.floor(T.length/3),kv=v=>Math.round(v[0]*1e4)+','+Math.round(v[1]*1e4)+','+Math.round(v[2]*1e4),K=[],groups=new Map();
+ for(let i=0;i<n;i++){const ks=[kv(T[i*3]),kv(T[i*3+1]),kv(T[i*3+2])];K.push(ks);const g=ks.slice().sort().join('|');if(!groups.has(g)) groups.set(g,[]);groups.get(g).push(i);}
+ const keep=new Uint8Array(n),dirE=new Map(),addE=i=>{const k=K[i];for(let j=0;j<3;j++){const e=k[j]+'>'+k[(j+1)%3];dirE.set(e,(dirE.get(e)||0)+1);}};
+ const amb=[];for(const L of groups.values()){if(L.length===1){keep[L[0]]=1;addE(L[0]);}else amb.push(L);}
+ const score=i=>{const k=K[i];let s2=0;for(let j=0;j<3;j++){const a=k[j],b=k[(j+1)%3];s2+=(dirE.get(b+'>'+a)||0)-(dirE.get(a+'>'+b)||0);}return s2;};
+ for(let pass=0;pass<2;pass++) for(const L of amb){if(L.some(i=>keep[i])&&pass===0) continue;let best=L[0],bs=-1e9;for(const i of L){const sc2=score(i);if(sc2>bs){bs=sc2;best=i;}}if(!keep[best]){for(const i of L) keep[i]=0;keep[best]=1;addE(best);}}
+ /* cada pieza cerrada tiene que quedar con las caras mirando hacia fuera (volumen positivo): si sale al revés, se cogen las de la otra cara */
+ {const par=new Map(),fnd=x=>{while(par.get(x)!==x){par.set(x,par.get(par.get(x)));x=par.get(x);}return x;},uni=(a,b)=>{const ra=fnd(a),rb=fnd(b);if(ra!==rb) par.set(ra,rb);};
+  for(let i=0;i<n;i++) if(keep[i]) for(const k of K[i]) if(!par.has(k)) par.set(k,k);
+  for(let i=0;i<n;i++) if(keep[i]){uni(K[i][0],K[i][1]);uni(K[i][0],K[i][2]);}
+  const vol=new Map();for(let i=0;i<n;i++) if(keep[i]){const [a,b,c]=[T[i*3],T[i*3+1],T[i*3+2]],v=a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]),r=fnd(K[i][0]);vol.set(r,(vol.get(r)||0)+v);}
+  for(const L of amb){const i=L.find(x=>keep[x]);if(i==null) continue;if((vol.get(fnd(K[i][0]))||0)<0){const j=L.find(x=>x!==i);if(j!=null){keep[i]=0;keep[j]=1;}}}}
+ if(!C) {const T2=[];for(let i=0;i<n;i++) if(keep[i]) T2.push(T[i*3],T[i*3+1],T[i*3+2]);return {T:T2,C:null};}
+ const T2=[],C2=[];for(let i=0;i<n;i++) if(keep[i]){T2.push(T[i*3],T[i*3+1],T[i*3+2]);C2.push(C[i*3],C[i*3+1],C[i*3+2]);}return {T:T2,C:C2};}
 function refBase(){const b=refSize();if(!b) return [0,0,0];const s=REF.s;return [(b[0]+b[3])/2*s,(b[1]+b[4])/2*s,b[2]*s];}
 function refApplyPos(){if(REF.obj) REF.obj.position.set(REF.off[0],REF.off[1],REF.off[2]);D();}
 /* la base de la referencia (centro de abajo) se queda en su sitio al cambiar la escala o girarla */
@@ -9000,7 +9061,7 @@ function refUI(){let el=document.getElementById('refChip');if(!REF.tri){if(el) e
   <label class="rf-sc" data-tip-text="${t('tt_ref_sc')}">${t('ref_sc')} <input id="refSc" type="text" inputmode="decimal" autocomplete="off" value="${+(REF.s/(REF.s0||1)).toPrecision(6)}"></label><button data-rf="place" class="${REF.placing?'on':''}" data-tip-text="${t('ref_place')}">${t('ref_place_b')}</button><button data-rf="model" data-tip-text="${t('ref_model')}">${t('ref_model_b')}</button><button data-rf="trans" class="${REF.trans?'on':''}" data-tip-text="${t('ref_trans')}">${t('ref_trans_b')}</button><button data-rf="vis" data-tip-text="${t(REF.vis?'ref_hide':'ref_show')}">${REF.vis?'👁':'🚫'}</button><button data-rf="rot" data-tip-text="${t('ref_rot')}">↻</button><button data-rf="dn" data-tip-text="${t('ref_dn')}">÷10</button><button data-rf="up" data-tip-text="${t('ref_up')}">×10</button><button data-rf="x" data-tip-text="${t('ref_x')}">✕</button>`;}
 document.body.insertAdjacentHTML('beforeend','<input type="file" id="fileRef" accept=".obj,.stl,.glb" class="hidden">');
 $('#fileRef').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';const tm=!!REF.nextModel;REF.nextModel=false;if(!f) return;try{const ext=f.name.toLowerCase().split('.').pop();
-  if(ext==='obj') refLoad(f.name,refParseOBJ(await f.text()),true,null,tm);else if(ext==='stl') refLoad(f.name,refParseSTL(await f.arrayBuffer()),false,null,tm);else if(ext==='glb'){const r=refParseGLB(await f.arrayBuffer());if(r) refLoad(f.name,r.T,true,r.C,tm);else toast(t('toast_ref_bad'));}else toast(t('toast_ref_bad'));}catch(x){console.warn(x);toast(t('toast_ref_bad'));}});
+  if(ext==='obj') refLoad(f.name,refDedupe(refParseOBJ(await f.text()),null).T,true,null,tm);else if(ext==='stl') refLoad(f.name,refDedupe(refParseSTL(await f.arrayBuffer()),null).T,false,null,tm);else if(ext==='glb'){const r=refParseGLB(await f.arrayBuffer());if(r) refLoad(f.name,r.T,true,r.C,tm);else toast(t('toast_ref_bad'));}else toast(t('toast_ref_bad'));}catch(x){console.warn(x);toast(t('toast_ref_bad'));}});
 document.head.insertAdjacentHTML('beforeend',`<style>#refChip{position:absolute;top:10px;right:10px;z-index:6;display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:10px;background:var(--panel);border:1px solid var(--line);box-shadow:0 3px 10px rgba(0,0,0,.18);font:12px system-ui,sans-serif;color:var(--txt);max-width:70%}
 #refChip .rf-t{display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}#refChip .rf-t svg{width:16px;height:16px;flex:none}#refChip .rf-s{color:var(--mut);white-space:nowrap}
 #refChip button{height:24px;min-width:28px;padding:0 6px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--txt);cursor:pointer;font:600 11px system-ui}#refChip button:hover{background:rgba(41,169,255,.18)}#refChip button.on{background:var(--acc);color:#fff;border-color:var(--acc)}#refChip .rf-sc{display:flex;align-items:center;gap:4px;color:var(--mut);white-space:nowrap}#refChip .rf-sc input{width:58px;height:22px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--txt);padding:0 6px;font:12px system-ui;outline:none}#refChip .rf-sc input:focus{border-color:var(--acc)}</style>`);
