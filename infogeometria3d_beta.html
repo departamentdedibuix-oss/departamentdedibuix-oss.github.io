@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.58-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.59-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.58 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.59 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1145,7 +1145,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.58', APP='infoGEOMETRIA3D';
+const VERSION='0.66.59', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -1642,7 +1642,8 @@ class Model{
   const adj=new Map(),link=(a,b)=>{if(!adj.has(a)) adj.set(a,new Set());adj.get(a).add(b);};
   for(const e of this.e.values()){const A=this.v.get(e.a),B=this.v.get(e.b);if(on(A)&&on(B)){link(e.a,e.b);link(e.b,e.a);}}
   const old=[];
-  for(const f of [...this.f.values()]){if(Math.abs(f.normal.dot(n))<0.9999) continue;if(!on(this.v.get(f.loops[0][0]))) continue;
+  /* solo las caras que están enteras en el plano: una vecina casi paralela que comparte un vértice no se toca (si no, se borraba y no se rehacía) */
+  for(const f of [...this.f.values()]){if(Math.abs(f.normal.dot(n))<0.9999) continue;if(!f.loops.every(l=>l.every(id=>{const v=this.v.get(id);return v&&on(v);}))) continue;
    old.push({s:f.normal.dot(n)>0?1:-1,poly:f.loops[0].map(id=>to2(this.v.get(id))),holes:f.loops.slice(1).map(l=>l.map(id=>to2(this.v.get(id))))});this.removeFace(f.id);}
   let ch=true;while(ch){ch=false;for(const [a,s] of adj) if(s.size<2){for(const b of s) adj.get(b)?.delete(a);adj.delete(a);ch=true;}}
   if(!adj.size) return;
@@ -2964,7 +2965,8 @@ function rebuildModel(){window.__aoDirty=true;window.__mv=(window.__mv||0)+1;if(
  if(MV.eh&&MV.eh.length){if(!MV.hidMat) /* la topología va un punto por detrás de las aristas vivas: donde se cruzan, manda el contorno negro */MV.hidMat=lmat({color:0x9aa4b0,linewidth:1,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1.5});MV.hidMat.resolution.copy(MV.edgeMat.resolution);MV.hidMat.color.set(themeVal('topo'));MV.hidMat.opacity=clamp((S.topoOp??DEF.topoOp)/100,0.05,1);const gh=new LineSegmentsGeometry();gh.setPositions(MV.eh);const lh=new LineSegments2(gh,MV.hidMat);lh.renderOrder=-2;MV.group.add(lh);}MV.eh=null;
  if(ep.length){const g=new LineSegmentsGeometry();g.setPositions(ep);MV.group.add(new LineSegments2(g,MV.edgeMat));
   if(S.backEdges&&st!=='wire'&&!S.xray){const g2=new LineSegmentsGeometry();g2.setPositions(ep);const l=new LineSegments2(g2,MV.backMat);l.computeLineDistances();l.renderOrder=-1;MV.group.add(l);}}
- if(App.ctx) drawCtx();
+ /* el resto del modelo en gris y la caja punteada del grupo que se edita: van marcados para que la previa en vivo no se los lleve al mover */
+ if(App.ctx){const n0=MV.group.children.length;drawCtx();for(const o of MV.group.children.slice(n0)) o.userData.ctx=1;}
  if(typeof REAL!=='undefined'){REAL.sync();updateLight();}
  rebuildSel();D();
 }
@@ -3693,7 +3695,7 @@ function liveXf(M,copy,snap){LIVE.used=true;if(!M.every(x=>isFinite(x))) return;
   const keepE=new Set(sel.e),keepF=new Set(sel.f),keepI=new Set(sel.i);for(const id of sel.f) for(const e of App.model.f.get(id)?.edges||[]) keepE.add(e);
   const sm=new Model();sm.fromJSON(App.model.toJSON());sm.defs=App.model.defs;sm._noGC=true;sm._live=true;
   try{sm.erase([...sm.e.keys()].filter(id=>!keepE.has(id)),[...sm.f.keys()].filter(id=>!keepF.has(id)),[...sm.ins.keys()].filter(id=>!keepI.has(id)));}catch(e){console.warn(e);}
-  App.preview=sm;rebuildModel();for(const c of [...MV.group.children]){MV.group.remove(c);LIVEG.add(c);}LIVE.soft=(MV.soft||[]).slice();
+  App.preview=sm;rebuildModel();for(const c of [...MV.group.children]){MV.group.remove(c);if(c.userData&&c.userData.ctx){c.geometry?.dispose();c.material?.dispose?.();continue;}LIVEG.add(c);}LIVE.soft=(MV.soft||[]).slice();
   LIVE.base={sk,copy:null,sel};}
  if(LIVE.base.copy!==!!copy){/* 2) el resto (sin lo seleccionado si se mueve; todo si se copia) */
   const bm=new Model();bm.fromJSON(App.model.toJSON());bm.defs=App.model.defs;bm._noGC=true;bm._live=true;if(!copy){const s0=LIVE.base.sel;try{bm.erase(s0.e,s0.f,s0.i);}catch(e){console.warn(e);}}
@@ -3913,30 +3915,66 @@ Tools.list.offset={vcbKey:'vcb_dist',last:{},
   if(performance.now()-this.t0<330&&this.c0&&Math.hypot(e.clientX-this.c0[0],e.clientY-this.c0[1])<8){const ld=this.last[this.f===-2?'s':'f'];if(ld==null) return null;this.commit(ld);return 'repeat';}
   this.commit(this.f===-2?this.surfDist():this.dist());return 'end';},
  /* superficie curva (cilindro, prisma redondeado): equidistancia sobre la superficie lateral, desde su borde */
- surfPrep(F){const m=App.model,FS=new Set(F),bnd=new Set(),gen=[];
-  for(const id of F) for(const eid of m.f.get(id).edges){const e=m.e.get(eid);if(!e) continue;if([...e.faces].filter(x=>FS.has(x)).length<2) bnd.add(eid);else gen.push(eid);}
-  if(!gen.length) return null;const g=m.pos(m.e.get(gen[0]).b).sub(m.pos(m.e.get(gen[0]).a)).normalize();
-  const par=eid=>{const e=m.e.get(eid),d=m.pos(e.b).sub(m.pos(e.a));return Math.abs(Math.abs(d.normalize().dot(g))-1)<1e-3;};
-  if(!gen.every(par)) return null;
+ surfPrep(F){const m=App.model,FS=new Set(F),bnd=new Set(),inner=new Set(),inS=e=>[...e.faces].filter(x=>FS.has(x));
+  for(const id of F) for(const eid of m.f.get(id).edges){const e=m.e.get(eid);if(!e) continue;(inS(e).length<2?bnd:inner).add(eid);}
+  if(!inner.size||!bnd.size) return null;
   const adj=new Map();for(const eid of bnd){const e=m.e.get(eid);for(const [a,b] of [[e.a,e.b],[e.b,e.a]]){if(!adj.has(a)) adj.set(a,[]);adj.get(a).push([b,eid]);}}
   if([...adj.values()].some(l=>l.length!==2)) return null;
   const used=new Set(),loops=[];for(const st of adj.keys()){if(used.has(st)) continue;const L=[st];used.add(st);let prev=null,cur=st;
    for(;;){const nx=adj.get(cur).find(([w])=>w!==prev&&(!used.has(w)||w===st&&L.length>2));if(!nx||nx[0]===st) break;L.push(nx[0]);used.add(nx[0]);prev=cur;cur=nx[0];}loops.push(L);}
-  /* dirección hacia el interior de la superficie en cada vértice del borde */
-  const inDir=(v)=>{let dg=null,dc=null;const P=m.pos(v);
-   for(const eid of m.v.get(v).edges){const e=m.e.get(eid);if(!e) continue;if(![...e.faces].some(x=>FS.has(x))) continue;const w=e.a===v?e.b:e.a,d=m.pos(w).sub(P);
-    if(Math.abs(Math.abs(d.clone().normalize().dot(g))-1)<1e-3){if(!bnd.has(eid)||!dg) dg=bnd.has(eid)?{d,b:1}:{d,b:0};}}
-   return dg;};
-  const data=loops.map(L=>L.map(v=>{const P=m.pos(v),G=inDir(v);if(!G) return null;
-   const isCorner=G.b===1;let cap=null;if(isCorner){for(const [w,eid] of adj.get(v)){const d=m.pos(w).sub(P);if(!par(eid)){cap=d;break;}}}
-   return {P,g:G.d.clone().normalize(),gl:G.d.length(),cap:cap?cap.clone().normalize():null,cl:cap?cap.length():0};}));
-  if(data.some(L=>L.some(x=>!x))) return null;
-  let maxD=1e18;for(const L of data) for(const x of L){maxD=Math.min(maxD,x.gl*0.5);if(x.cap) maxD=Math.min(maxD,x.cl*0.98);}
+  const oth=(e,v)=>e.a===v?e.b:e.a,innerAt=v=>[...m.v.get(v).edges].filter(id=>inner.has(id)),
+   /* esquina de verdad: sin arista interior y con quiebro (un vértice en mitad de un borde recto no cuenta) */
+   corner=v=>{if(innerAt(v).length) return false;const A2=adj.get(v),P=m.pos(v),a1=m.pos(A2[0][0]).sub(P),a2=m.pos(A2[1][0]).sub(P);return a1.length()<1e-9||a2.length()<1e-9||a1.normalize().dot(a2.normalize())>-0.98;};
+  /* camino transversal desde el borde (generatriz del cilindro o del cono, meridiano de la esfera): sigue la arista interior y, en cada cruce de cuatro, la de enfrente */
+  const chain=(v,e0)=>{const pts=[m.pos(v)],eds=[e0];let ein=e0,cur=oth(m.e.get(e0),v),end='p';
+   for(let k=0;k<4000;k++){pts.push(m.pos(cur));if(adj.has(cur)){end='b';break;}
+    const es=[...m.v.get(cur).edges].filter(id=>inner.has(id));if(es.length!==4) break;
+    const fin=new Set(m.e.get(ein).faces),op=es.filter(id=>id!==ein&&![...m.e.get(id).faces].some(x=>fin.has(x)));if(op.length!==1) break;
+    ein=op[0];eds.push(ein);cur=oth(m.e.get(ein),cur);}
+   const cum=[0];for(let i=1;i<pts.length;i++) cum.push(cum[i-1]+pts[i].distanceTo(pts[i-1]));return {pts,eds,cum,end};};
+  const data=[];let maxD=1e18;
+  for(const L of loops){const D=[],n=L.length;
+   for(let i=0;i<n;i++){const v=L[i],P=m.pos(v),ins=innerAt(v),[w1,e1]=adj.get(v)[0],[w2,e2]=adj.get(v)[1];
+    if(!ins.length){/* esquina: el punto se separa d de los dos bordes que llegan, dentro de su cara */
+     const u1=m.pos(w1).sub(P),u2=m.pos(w2).sub(P),l1=u1.length(),l2=u2.length();if(l1<1e-9||l2<1e-9) return null;u1.normalize();u2.normalize();const sn=new V3().crossVectors(u1,u2).length();
+     const f2=inS(m.e.get(e2)),fc=inS(m.e.get(e1)).filter(x=>f2.includes(x));if(!fc.length) return null;
+     if(sn<0.2){/* vértice en mitad de un borde recto (dos caras planas que se juntaron): sale perpendicular al borde, hacia dentro de su cara */
+      if(u1.dot(u2)>0) return null;const fF=m.f.get(fc[0]),nr=fF.normal,dir=new V3().crossVectors(nr,u1).normalize(),up=Math.abs(nr.z)<.9?new V3(0,0,1):new V3(1,0,0),bu=new V3().crossVectors(up,nr).normalize(),bw=new V3().crossVectors(nr,bu),t2=q=>[q.dot(bu),q.dot(bw)];
+      const Lp=fF.loops[0].map(id=>m.pos(id)),L2=Lp.map(t2),tl=Math.min(l1,l2)*0.01;if(!pip(t2(P.clone().addScaledVector(dir,tl)),L2)) dir.negate();
+      const o2=t2(P),d2=[dir.dot(bu),dir.dot(bw)];let tot=1e18;fF.loops[0].forEach((id,k)=>{const id2=fF.loops[0][(k+1)%Lp.length];if(id===v||id2===v) return;const a=L2[k],b=L2[(k+1)%Lp.length],ex=b[0]-a[0],ey=b[1]-a[1],den=d2[0]*ey-d2[1]*ex;if(Math.abs(den)<1e-12) return;
+       const tt=((a[0]-o2[0])*ey-(a[1]-o2[1])*ex)/den,uu=((a[0]-o2[0])*d2[1]-(a[1]-o2[1])*d2[0])/den;if(tt>1e-6&&uu>=-1e-9&&uu<=1+1e-9) tot=Math.min(tot,tt);});
+      if(!(tot<1e17)) return null;maxD=Math.min(maxD,tot*0.5);D.push({P,k:'c',dir,F:new Set(fc)});continue;}
+     /* esquina entre un borde recto que acaba en otra esquina (la generatriz del extremo) y un borde curvo (el perfil): el punto puede avanzar por el perfil más allá de la primera cara */
+     const c1=corner(w1),c2=corner(w2);if(c1!==c2){const gU=c1?u1:u2,gL=c1?l1:l2,wS=c1?w2:w1,stp=L[(i+1)%n]===wS?1:-1,side=[{idx:i,arc:0}];let arc=0,j=i,prv=P;
+      for(let g=0;g<n;g++){j=(j+stp+n)%n;const q=m.pos(L[j]);arc+=q.distanceTo(prv);prv=q;if(corner(L[j])) break;side.push({idx:j,arc});}
+      maxD=Math.min(maxD,0.5*gL*sn,0.5*arc*sn);D.push({P,k:'c',dir:u1.clone().add(u2).multiplyScalar(1/sn),F:new Set(fc),walk:{gU,sn,side}});continue;}
+     const lim=(l,w)=>l*(corner(w)?0.5:0.98);maxD=Math.min(maxD,Math.min(lim(l1,w1),lim(l2,w2))*sn);
+     D.push({P,k:'c',dir:u1.clone().add(u2).multiplyScalar(1/sn),F:new Set(fc)});continue;}
+    if(ins.length!==1) return null;
+    const ch=chain(v,ins[0]),t0=ch.pts[1].clone().sub(P),tb=m.pos(L[(i+1)%n]).sub(m.pos(L[(i-1+n)%n]));if(t0.length()<1e-9||tb.length()<1e-9) return null;t0.normalize();tb.normalize();
+    const sn=new V3().crossVectors(t0,tb).length();if(sn<0.3) return null;
+    const tot=ch.cum[ch.cum.length-1];maxD=Math.min(maxD,(ch.end==='b'?tot*0.5:tot*0.98)*sn);
+    D.push({P,k:'g',ch,sn});}
+   data.push(D);}
+  if(!(maxD>0.5)) return null;
   return {loops:data,maxD};},
- surfPts(d){const S2=this.surf;if(!(d>0)||d>=S2.maxD) return null;
-  return S2.loops.map(L=>{const out=[];for(const x of L){const q=x.P.clone().addScaledVector(x.g,d);if(x.cap) q.addScaledVector(x.cap,d);out.push(q);}
+ surfPts(d){const S2=this.surf;if(!(d>0)||d>=S2.maxD) return null;const m=App.model,out=[];
+  for(const D of S2.loops){const Q=[],FF=[];
+   for(const x of D){if(x.k==='c'){Q.push(x.P.clone().addScaledVector(x.dir,d));FF.push(x.F);continue;}
+    const s=d/x.sn,{pts,eds,cum}=x.ch;let k=0;while(k<cum.length-2&&cum[k+1]<s) k++;const tt=clamp((s-cum[k])/Math.max(1e-9,cum[k+1]-cum[k]),0,1);
+    Q.push(pts[k].clone().lerp(pts[k+1],tt));const e=m.e.get(eds[k]);FF.push(new Set(e?[...e.faces]:[]));}
+   /* esquinas que avanzan por el perfil: el punto queda entre los dos del perfil que lo rodean, y los que se salta se quitan */
+   const drop=new Set(),cQ=new Map();
+   D.forEach((x,i)=>{if(!x.walk) return;const W2=x.walk,a=d/W2.sn,sd=W2.side;let j=0;while(j<sd.length-1&&sd[j+1].arc<=a) j++;if(j>=sd.length-1) return;
+    const cp=k=>k===0?{q:x.P.clone().addScaledVector(W2.gU,a),F:x.F}:{q:Q[sd[k].idx],F:FF[sd[k].idx]},A0=cp(j),A1=cp(j+1),tt=(a-sd[j].arc)/Math.max(1e-9,sd[j+1].arc-sd[j].arc);
+    for(let k=1;k<=j;k++) drop.add(sd[k].idx);cQ.set(i,{q:A0.q.clone().lerp(A1.q,clamp(tt,0,1)),F:new Set([...A0.F].filter(f=>A1.F.has(f)))});});
+   for(const [i,c] of cQ){if(drop.has(i)) return null;Q[i]=c.q;FF[i]=c.F;}
+   const keep=Q.map((_,i)=>i).filter(i=>!drop.has(i)),Q2=keep.map(i=>Q[i]),F2=keep.map(i=>FF[i]);
+   /* cada tramo tiene que quedar dentro de una sola cara; si la rejilla es irregular y no cae así, no se puede */
+   for(let i=0;i<Q2.length;i++){const a=F2[i],b=F2[(i+1)%Q2.length];if(![...a].some(x=>b.has(x))) return null;}
    /* quitar puntos repetidos consecutivos */
-   return out.filter((q,i)=>q.distanceTo(out[(i+1)%out.length])>1e-6);});},
+   out.push(Q2.filter((q,i)=>q.distanceTo(Q2[(i+1)%Q2.length])>1e-6));}
+  return out;},
  surfDist(){const P=Inf.cur?.p;if(!P) return 0;let md=1e18;for(const L of this.surf.loops) for(let i=0;i<L.length;i++){const a=L[i].P,b=L[(i+1)%L.length].P,ab=b.clone().sub(a),tt=clamp(P.clone().sub(a).dot(ab)/(ab.lengthSq()||1),0,1);md=Math.min(md,a.clone().addScaledVector(ab,tt).distanceTo(P));}return md;},
  to2(p){const d=p.clone().sub(this.O);return [d.dot(this.B.u),d.dot(this.B.v)];},
  dist(){const P=Inf.cur?.p;if(!P) return 0;const q=this.to2(P),poly=this.loop.map(p=>this.to2(p));let md=1e18;
