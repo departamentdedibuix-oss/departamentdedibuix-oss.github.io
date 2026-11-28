@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.59-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.60-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.59 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.60 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1145,7 +1145,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.59', APP='infoGEOMETRIA3D';
+const VERSION='0.66.60', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2011,7 +2011,7 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
 })();
 
 /* ============ EXTRUIR SUPERFICIES CURVAS: cada vértice se desplaza para que todas sus caras se separen la misma distancia ============ */
-Model.prototype.pushSurface=function(fids,d){const F=fids.map(id=>this.f.get(id)).filter(Boolean);if(!F.length||Math.abs(d)<1e-6) return false;
+Model.prototype._surfOff=function(F,d){
  const byV=new Map();for(const f of F) for(const v of new Set(f.loops.flat())){if(!byV.has(v)) byV.set(v,[]);byV.get(v).push(f.normal);}
  const mv=[];
  for(const [vid,N] of byV){let x;
@@ -2024,7 +2024,33 @@ Model.prototype.pushSurface=function(fids,d){const F=fids.map(id=>this.f.get(id)
    else{const inv=[(A[4]*A[8]-A[5]*A[7]),-(A[1]*A[8]-A[2]*A[7]),(A[1]*A[5]-A[2]*A[4]),-(A[3]*A[8]-A[5]*A[6]),(A[0]*A[8]-A[2]*A[6]),-(A[0]*A[5]-A[2]*A[3]),(A[3]*A[7]-A[4]*A[6]),-(A[0]*A[7]-A[1]*A[6]),(A[0]*A[4]-A[1]*A[3])].map(v=>v/det);
     x=new V3(inv[0]*b.x+inv[1]*b.y+inv[2]*b.z,inv[3]*b.x+inv[4]*b.y+inv[5]*b.z,inv[6]*b.x+inv[7]*b.y+inv[8]*b.z);}}
   mv.push([vid,x]);}
- for(const [vid,x] of mv){const v=this.v.get(vid);v.x+=x.x;v.y+=x.y;v.z+=x.z;}this.rehash();this.renorm();return true;};
+ return mv;};
+/* empujar o tirar de una superficie curva. Si la franja está rodeada por la misma superficie (un anillo dibujado en un cilindro), sale en relieve con sus paredes
+   (o se hunde como una ranura), igual que una cara plana dentro de otra. Si está entre bordes vivos (el lateral entero entre las dos tapas), se estira como siempre */
+Model.prototype.pushSurface=function(fids,d){const F=fids.map(id=>this.f.get(id)).filter(Boolean);if(!F.length||Math.abs(d)<1e-6) return false;
+ const FS=new Set(F.map(f=>f.id)),mv=this._surfOff(F,d),X=new Map(mv);
+ const bE=new Map();for(const f of F) for(const eid of f.edges){const e=this.e.get(eid);if(!e) continue;const inn=[...e.faces].filter(x=>FS.has(x));if(inn.length===1) bE.set(eid,inn[0]);}
+ const wall=new Set(),str=new Set();
+ for(const [eid,fid] of bE){const e=this.e.get(eid),out=[...e.faces].filter(x=>!FS.has(x));if(!out.length) continue;const n=this.f.get(fid).normal;(out.every(g=>this.f.get(g).normal.dot(n)>0.94)?wall:str).add(eid);}
+ if(!wall.size){for(const [vid,x] of mv){const v=this.v.get(vid);v.x+=x.x;v.y+=x.y;v.z+=x.z;}this.rehash();this.renorm();return true;}
+ const FL=['soft','hard','hid','diag','curve'],flags=e=>{const o={};for(const k of FL) if(e&&e[k]) o[k]=true;return o;};
+ const fix=new Set();for(const eid of str){const e=this.e.get(eid);fix.add(e.a);fix.add(e.b);}
+ const dupV=new Set();for(const eid of wall){const e=this.e.get(eid);for(const v of [e.a,e.b]) if(!fix.has(v)) dupV.add(v);}
+ /* paredes: cada arista del borde, en el sentido en que la recorre su cara de la franja */
+ const W=[];for(const eid of wall){const e=this.e.get(eid),f=this.f.get(bE.get(eid));let a=e.a,b=e.b;for(const l of f.loops) for(let i=0;i<l.length;i++){const p=l[i],q=l[(i+1)%l.length];if(p===e.b&&q===e.a){a=e.b;b=e.a;}}const fw=flags(e);delete fw.soft;delete fw.diag;W.push({a,b,fl:fw,mat:f.mat,hid:f.hid});}
+ const oldE=new Map();for(const f of F) for(const eid of f.edges){const e=this.e.get(eid);if(e) oldE.set(eid,{a:e.a,b:e.b,fl:flags(e)});}
+ const keep=F.map(f=>({loops:f.loops.map(l=>l.slice()),mat:f.mat,hid:f.hid}));
+ for(const f of F) this.removeFace(f.id);
+ /* vértices: los del borde con pared se duplican (el de abajo sigue en su sitio, unido al resto); los demás se mueven */
+ const map=new Map();for(const v of dupV){const p=this.v.get(v),x=X.get(v)||new V3();const id=this.nid++;this.v.set(id,{id,x:p.x+x.x,y:p.y+x.y,z:p.z+x.z,edges:new Set()});map.set(v,id);}
+ for(const [vid,x] of mv){if(dupV.has(vid)) continue;const v=this.v.get(vid);v.x+=x.x;v.y+=x.y;v.z+=x.z;}
+ const M=v=>map.has(v)?map.get(v):v,setF=(id,k)=>{const nf=this.f.get(id);if(!nf) return;if(k.mat) nf.mat={...k.mat};if(k.hid) nf.hid=true;};
+ for(const k of keep) setF(this.face(k.loops.map(l=>l.map(M))),k);
+ for(const w of W){const L=[w.a,w.b,M(w.b),M(w.a)].filter((v,i,arr)=>arr.indexOf(v)===i);if(L.length<3) continue;setF(this.face([L]),w);
+  const ne=this.ek.get(this._ekey(M(w.a),M(w.b)));if(ne!=null&&(map.has(w.a)||map.has(w.b))) Object.assign(this.e.get(ne),w.fl);}
+ /* las aristas de dentro de la franja conservan sus marcas (suaves, curvas…); las que se quedan sin cara se quitan */
+ for(const [eid,o] of oldE){const ne=this.ek.get(this._ekey(M(o.a),M(o.b)));if(ne!=null&&ne!==eid) Object.assign(this.e.get(ne),o.fl);const e=this.e.get(eid);if(e&&!e.faces.size&&!wall.has(eid)) this.removeEdge(eid);}
+ this.rehash();this.renorm();return true;};
 /* ============ COMANDOS + DESHACER/REHACER (base de la grabación) ============ */
 
 /* ============ CSG (sólidos por árbol BSP, adaptación del método de csg.js) ============ */
@@ -4928,7 +4954,7 @@ function addTestBox(){const m=App.model;const x=m.empty?0:Math.round(m.bounds().
  const S100=a=>100*(a+Math.floor(Math.random()*(a*2)));boxN++;
  App.hist.exec('box',{x,y:0,z:0,w:S100(5),d:S100(5),h:S100(4)});snd();}
 /* archivo nuevo: si hay algo dibujado sin guardar, pregunta antes; el modelo nuevo empieza con el cubo de una unidad (1 m) */
-function fileNewNow(){App.fileName=null;App.hist.exec('clear');try{App.hist.exec('box',{x:0,y:0,z:0,w:1000,d:1000,h:1000});Sel.clear();}catch(e){}App._savedLen=App.hist.u.length;try{startView(true);R('fit','new');}catch(e){}snd();}
+function fileNewNow(){App.fileName=null;if(typeof REF!=='undefined'&&REF.tri){REF.tri=null;REF.col=null;REF.vis=false;REF.placing=false;try{refBuild();}catch(e){}}App.hist.exec('clear');try{App.hist.exec('box',{x:0,y:0,z:0,w:1000,d:1000,h:1000});Sel.clear();}catch(e){}App._savedLen=App.hist.u.length;try{startView(true);R('fit','new');}catch(e){}snd();}
 function fileNew(){const m=App.model,has=m.v.size||m.ins.size;if(!has||App._savedLen===App.hist.u.length){fileNewNow();return;}
  openModal(`<h3 style="margin:0 0 8px">${t('nf_title')}</h3><p style="margin:0 0 14px">${t('nf_txt')}</p><div class="foot"><button class="pbtn ghost" id="nfCancel">${t('nf_cancel')}</button><button class="pbtn ghost" id="nfNo">${t('nf_no')}</button><button class="pbtn" id="nfYes">${t('nf_yes')}</button></div>`);
  $('#nfCancel').onclick=()=>{snd();closeModal();};$('#nfNo').onclick=()=>{closeModal();fileNewNow();};$('#nfYes').onclick=()=>{closeModal();saveModel(()=>fileNewNow());};}
@@ -8879,34 +8905,73 @@ Object.assign(L,{les_now:['En curso','En curs','In progress'],les_restart:['Volv
 /* ============ REFERENCIA DE FONDO (.obj, .stl) ============
    Un modelo externo (por ejemplo, exportado de otro programa) que se ve en gris translúcido para calcar encima.
    No forma parte del dibujo: no se guarda, no se graba, no se puede seleccionar ni enganchar y no sale en las lecciones. */
-const REF={obj:null,name:'',s:1,rot:0,vis:true,tri:null};
+const REF={obj:null,name:'',s:1,rot:0,vis:true,tri:null,col:null,off:[0,0,0],placing:false};
 function refParseOBJ(txt){const V=[],T=[];for(const ln of txt.split(/\r?\n/)){const p=ln.trim().split(/\s+/);if(p[0]==='v'&&p.length>=4) V.push([+p[1],+p[2],+p[3]]);else if(p[0]==='f'&&p.length>=4){const ix=p.slice(1).map(q=>{let i=parseInt(q.split('/')[0],10);return i<0?V.length+i:i-1;});for(let k=1;k<ix.length-1;k++){const a=V[ix[0]],b=V[ix[k]],c=V[ix[k+1]];if(a&&b&&c) T.push(a,b,c);}}}return T;}
 function refParseSTL(buf){const dv=new DataView(buf);if(buf.byteLength>84){const n=dv.getUint32(80,true);if(84+n*50===buf.byteLength){const T=[];for(let i=0;i<n;i++){const o=84+i*50+12;for(let k=0;k<3;k++) T.push([dv.getFloat32(o+k*12,true),dv.getFloat32(o+k*12+4,true),dv.getFloat32(o+k*12+8,true)]);}return T;}}
  const txt=new TextDecoder().decode(new Uint8Array(buf)),T=[];for(const m of txt.matchAll(/vertex\s+([-\d.eE+]+)\s+([-\d.eE+]+)\s+([-\d.eE+]+)/g)) T.push([+m[1],+m[2],+m[3]]);return T;}
+/* glTF binario (.glb, p. ej. exportado desde otros programas): triángulos con el color de cada material, sin texturas */
+function refParseGLB(buf){const dv=new DataView(buf);if(buf.byteLength<20||dv.getUint32(0,true)!==0x46546C67) return null;let o=12,J=null,B=0;
+ while(o+8<=buf.byteLength){const len=dv.getUint32(o,true),ty=dv.getUint32(o+4,true);if(ty===0x4E4F534A) J=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,o+8,len)));else if(ty===0x004E4942) B=o+8;o+=8+len;}
+ if(!J||!J.meshes) return null;const T=[],C=[],A=J.accessors||[],BV=J.bufferViews||[];
+ const acc=i=>{const a=A[i];if(!a||a.bufferView==null) return null;const bv=BV[a.bufferView],nc={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type]||1,ct=a.componentType,sz={5126:4,5125:4,5123:2,5122:2,5121:1,5120:1}[ct]||4,st=bv.byteStride||nc*sz,b0=B+(bv.byteOffset||0)+(a.byteOffset||0),out=new Array(a.count);
+  for(let k=0;k<a.count;k++){const q=b0+k*st;if(nc===1) out[k]=ct===5125?dv.getUint32(q,true):ct===5123?dv.getUint16(q,true):ct===5121?dv.getUint8(q):dv.getFloat32(q,true);else{const v=[];for(let c=0;c<nc;c++) v.push(dv.getFloat32(q+c*4,true));out[k]=v;}}return out;};
+ const mul=(a,b)=>{const r=new Array(16).fill(0);for(let i=0;i<4;i++) for(let j=0;j<4;j++) for(let k=0;k<4;k++) r[j*4+i]+=a[k*4+i]*b[j*4+k];return r;};
+ const loc=n=>{if(n.matrix) return n.matrix;const t=n.translation||[0,0,0],q=n.rotation||[0,0,0,1],sc=n.scale||[1,1,1],[x,y,z,w]=q;
+  return [(1-2*(y*y+z*z))*sc[0],(2*(x*y+z*w))*sc[0],(2*(x*z-y*w))*sc[0],0,(2*(x*y-z*w))*sc[1],(1-2*(x*x+z*z))*sc[1],(2*(y*z+x*w))*sc[1],0,(2*(x*z+y*w))*sc[2],(2*(y*z-x*w))*sc[2],(1-2*(x*x+y*y))*sc[2],0,t[0],t[1],t[2],1];};
+ const ap=(M,v)=>[M[0]*v[0]+M[4]*v[1]+M[8]*v[2]+M[12],M[1]*v[0]+M[5]*v[1]+M[9]*v[2]+M[13],M[2]*v[0]+M[6]*v[1]+M[10]*v[2]+M[14]];
+ const PC=new Map(),col=mi=>{const m=(J.materials||[])[mi],f=m&&m.pbrMetallicRoughness&&m.pbrMetallicRoughness.baseColorFactor;return f?[f[0],f[1],f[2]]:[.8,.8,.8];};
+ const walk=(ni,PM,d)=>{const n=(J.nodes||[])[ni];if(!n||d>64) return;const M=mul(PM,loc(n));
+  if(n.mesh!=null) for(const pr of (J.meshes[n.mesh]||{}).primitives||[]){if(pr.mode!=null&&pr.mode!==4) continue;const pi=pr.attributes&&pr.attributes.POSITION;if(pi==null) continue;
+   if(!PC.has(pi)) PC.set(pi,acc(pi));const P=PC.get(pi);if(!P) continue;const I=pr.indices!=null?acc(pr.indices):P.map((_,k)=>k),c=col(pr.material);
+   for(let k=0;k+2<I.length;k+=3) for(let j=0;j<3;j++){const v=P[I[k+j]];if(!v) continue;T.push(ap(M,v));C.push(c);}}
+  for(const ch of n.children||[]) walk(ch,M,d+1);};
+ const I4=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],sc=(J.scenes||[])[J.scene||0];
+ if(sc&&sc.nodes) for(const ni of sc.nodes) walk(ni,I4,0);else (J.nodes||[]).forEach((_,i)=>walk(i,I4,0));
+ return {T,C};}
+function refBase(){const b=refSize();if(!b) return [0,0,0];const s=REF.s;return [(b[0]+b[3])/2*s,(b[1]+b[4])/2*s,b[2]*s];}
+function refApplyPos(){if(REF.obj) REF.obj.position.set(REF.off[0],REF.off[1],REF.off[2]);D();}
+/* la base de la referencia (centro de abajo) se queda en su sitio al cambiar la escala o girarla */
+function refKeep(fn){const c0=refBase(),W=[c0[0]+REF.off[0],c0[1]+REF.off[1],c0[2]+REF.off[2]];fn();const c1=refBase();REF.off=[W[0]-c1[0],W[1]-c1[1],W[2]-c1[2]];refBuild();}
+function refPlaceAt(x,y){const c=refBase();REF.off=[x-c[0],y-c[1],-c[2]];refApplyPos();}
 function refBuild(){if(REF.obj){scene.remove(REF.obj);REF.obj=null;}if(!REF.tri||!REF.vis){D();refUI();return;}
  const s=REF.s,r=REF.rot,P=new Float32Array(REF.tri.length*3);REF.tri.forEach((q,i)=>{let [x,y,z]=q;if(r===1) [y,z]=[-z,y];else if(r===2) [x,z]=[z,-x];P[i*3]=x*s;P[i*3+1]=y*s;P[i*3+2]=z*s;});
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));try{g.computeVertexNormals();}catch(e){}
- const grp=new THREE.Group();const mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x9aa7b8,roughness:.9,metalness:0,transparent:true,opacity:.35,depthWrite:false,side:THREE.DoubleSide}));mesh.raycast=()=>{};grp.add(mesh);
+ /* gris claro con un sombreado propio (como el resto del dibujo): con luces de escena salía negra si las sombras estaban apagadas */
+ let mat=null;try{const nA=g.getAttribute('normal'),N=P.length/3,C=new Float32Array(P.length),Lx=.35,Ly=-.55,Lz=.76,Ll=Math.hypot(Lx,Ly,Lz),bs=[.80,.84,.90];
+  for(let i=0;i<N;i++){const k=.6+.4*Math.abs((nA.getX(i)*Lx+nA.getY(i)*Ly+nA.getZ(i)*Lz)/Ll),c=REF.col&&REF.col[i]?REF.col[i].map(x=>.25+.75*x):bs;C[i*3]=c[0]*k;C[i*3+1]=c[1]*k;C[i*3+2]=c[2]*k;}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));mat=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.4,depthWrite:false,side:THREE.DoubleSide});}catch(e){}
+ if(!mat) mat=new THREE.MeshBasicMaterial({color:0xc4ccd6,transparent:true,opacity:.4,depthWrite:false,side:THREE.DoubleSide});
+ const grp=new THREE.Group();const mesh=new THREE.Mesh(g,mat);mesh.raycast=()=>{};grp.add(mesh);
  try{if(THREE.EdgesGeometry){const ln=new THREE.LineSegments(new THREE.EdgesGeometry(g,25),new THREE.LineBasicMaterial({color:0x5d6b7e,transparent:true,opacity:.7}));ln.raycast=()=>{};grp.add(ln);}}catch(e){}
- grp.renderOrder=-1;REF.obj=grp;scene.add(grp);D();refUI();}
+ grp.renderOrder=-1;grp.position.set(REF.off[0],REF.off[1],REF.off[2]);REF.obj=grp;scene.add(grp);D();refUI();}
 const refRot=q=>{let [x,y,z]=q;if(REF.rot===1) [y,z]=[-z,y];else if(REF.rot===2) [x,z]=[z,-x];return [x,y,z];};
 function refSize(){if(!REF.tri) return null;const b=[1e18,1e18,1e18,-1e18,-1e18,-1e18];for(const q0 of REF.tri){const q=refRot(q0);for(let k=0;k<3;k++){b[k]=Math.min(b[k],q[k]);b[k+3]=Math.max(b[k+3],q[k]);}}return b;}
-function refLoad(name,tri,yUp){if(!tri.length){toast(t('toast_ref_bad'));return;}REF.tri=tri;REF.name=name;REF.vis=true;REF.rot=yUp?1:0;
+function refLoad(name,tri,yUp,col){if(!tri||!tri.length){toast(t('toast_ref_bad'));return;}REF.tri=tri;REF.col=col||null;REF.name=name;REF.vis=true;REF.rot=yUp?1:0;REF.off=[0,0,0];
  /* sin unidades en el archivo: si la pieza mide menos de 50, se supone que está en metros */
- const b=refSize(),mx=Math.max(b[3]-b[0],b[4]-b[1],b[5]-b[2]);REF.s=mx<50?1000:1;refBuild();try{fitAll('ref');}catch(e){}toast(t('toast_ref_ok'));}
+ const b=refSize(),mx=Math.max(b[3]-b[0],b[4]-b[1],b[5]-b[2]);REF.s=mx<50?1000:1;REF.s0=REF.s;
+ /* entra donde se está mirando, apoyada en el suelo, y sigue al cursor hasta que haces clic para colocarla */
+ {const c=refBase(),tg=Nav.target||new V3();REF.off=[tg.x-c[0],tg.y-c[1],-c[2]];}refBuild();refStartPlace();}
+function refStartPlace(){if(!REF.tri) return;REF.placing=true;REF.vis=true;if(!REF.obj) refBuild();refUI();toast(t('toast_ref_place'));}
+function refEndPlace(ok){if(!REF.placing) return;REF.placing=false;refUI();if(ok){snd();toast(t('toast_ref_ok'));}}
+addEventListener('pointermove',e=>{if(!REF.placing||e.target!==cv) return;ray.setFromCamera(ndcOf(e.clientX,e.clientY),Nav.camera);const g=new V3();if(ray.ray.intersectPlane(ground,g)) refPlaceAt(Math.round(g.x/10)*10,Math.round(g.y/10)*10);},{capture:true});
+addEventListener('pointerdown',e=>{if(!REF.placing||e.target!==cv||e.button!==0) return;e.stopPropagation();e.preventDefault();REF.eatUp=true;refEndPlace(true);},{capture:true});
+addEventListener('pointerup',e=>{if(!REF.eatUp) return;REF.eatUp=false;e.stopPropagation();e.preventDefault();},{capture:true});
+addEventListener('keydown',e=>{if(REF.placing&&e.key==='Escape'){e.stopPropagation();e.preventDefault();refEndPlace(true);}},{capture:true});
 function refUI(){let el=document.getElementById('refChip');if(!REF.tri){if(el) el.remove();return;}
  if(!el){el=document.createElement('div');el.id='refChip';$('#view').appendChild(el);for(const ev of ['pointerdown','mousedown','wheel']) el.addEventListener(ev,e=>e.stopPropagation());
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-rf]');if(!b) return;const k=b.dataset.rf;snd();if(k==='vis') REF.vis=!REF.vis;else if(k==='rot') REF.rot=(REF.rot+1)%3;else if(k==='up') REF.s*=10;else if(k==='dn') REF.s/=10;else if(k==='x'){REF.tri=null;REF.vis=false;}refBuild();});}
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-rf]');if(!b) return;const k=b.dataset.rf;snd();if(k==='vis') REF.vis=!REF.vis;else if(k==='place'){refStartPlace();return;}else if(k==='rot'){refKeep(()=>{REF.rot=(REF.rot+1)%3;});return;}else if(k==='up'){refKeep(()=>{REF.s*=10;});return;}else if(k==='dn'){refKeep(()=>{REF.s/=10;});return;}else if(k==='x'){REF.tri=null;REF.col=null;REF.vis=false;REF.placing=false;}refBuild();});
+  el.addEventListener('change',e=>{if(e.target.id!=='refSc') return;const v=parseFloat(String(e.target.value).replace(',','.'));if(v>0&&isFinite(v)) refKeep(()=>{REF.s=v*(REF.s0||1);});else refUI();});
+  el.addEventListener('keydown',e=>{if(e.target.id==='refSc'&&e.key==='Enter'){e.preventDefault();e.target.blur();}e.stopPropagation();});}
  const b=refSize(),s=REF.s,d=k=>fmtL((b[k+3]-b[k])*s);
  el.innerHTML=`<span class="rf-t" data-tip-text="${t('tt_ref')}">${ICON.cube||''}<b>${t('ref_lbl')}</b> ${REF.name}</span><span class="rf-s">${d(0)} × ${d(1)} × ${d(2)}</span>
-  <button data-rf="vis" data-tip-text="${t(REF.vis?'ref_hide':'ref_show')}">${REF.vis?'👁':'🚫'}</button><button data-rf="rot" data-tip-text="${t('ref_rot')}">↻</button><button data-rf="dn" data-tip-text="${t('ref_dn')}">÷10</button><button data-rf="up" data-tip-text="${t('ref_up')}">×10</button><button data-rf="x" data-tip-text="${t('ref_x')}">✕</button>`;}
-document.body.insertAdjacentHTML('beforeend','<input type="file" id="fileRef" accept=".obj,.stl" class="hidden">');
+  <label class="rf-sc" data-tip-text="${t('tt_ref_sc')}">${t('ref_sc')} <input id="refSc" type="text" inputmode="decimal" autocomplete="off" value="${+(REF.s/(REF.s0||1)).toPrecision(6)}"></label><button data-rf="place" class="${REF.placing?'on':''}" data-tip-text="${t('ref_place')}">${t('ref_place_b')}</button><button data-rf="vis" data-tip-text="${t(REF.vis?'ref_hide':'ref_show')}">${REF.vis?'👁':'🚫'}</button><button data-rf="rot" data-tip-text="${t('ref_rot')}">↻</button><button data-rf="dn" data-tip-text="${t('ref_dn')}">÷10</button><button data-rf="up" data-tip-text="${t('ref_up')}">×10</button><button data-rf="x" data-tip-text="${t('ref_x')}">✕</button>`;}
+document.body.insertAdjacentHTML('beforeend','<input type="file" id="fileRef" accept=".obj,.stl,.glb" class="hidden">');
 $('#fileRef').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;try{const ext=f.name.toLowerCase().split('.').pop();
-  if(ext==='obj') refLoad(f.name,refParseOBJ(await f.text()),true);else if(ext==='stl') refLoad(f.name,refParseSTL(await f.arrayBuffer()),false);else toast(t('toast_ref_bad'));}catch(x){console.warn(x);toast(t('toast_ref_bad'));}});
+  if(ext==='obj') refLoad(f.name,refParseOBJ(await f.text()),true);else if(ext==='stl') refLoad(f.name,refParseSTL(await f.arrayBuffer()),false);else if(ext==='glb'){const r=refParseGLB(await f.arrayBuffer());if(r) refLoad(f.name,r.T,true,r.C);else toast(t('toast_ref_bad'));}else toast(t('toast_ref_bad'));}catch(x){console.warn(x);toast(t('toast_ref_bad'));}});
 document.head.insertAdjacentHTML('beforeend',`<style>#refChip{position:absolute;top:10px;right:10px;z-index:6;display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:10px;background:var(--panel);border:1px solid var(--line);box-shadow:0 3px 10px rgba(0,0,0,.18);font:12px system-ui,sans-serif;color:var(--txt);max-width:70%}
 #refChip .rf-t{display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}#refChip .rf-t svg{width:16px;height:16px;flex:none}#refChip .rf-s{color:var(--mut);white-space:nowrap}
-#refChip button{height:24px;min-width:28px;padding:0 6px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--txt);cursor:pointer;font:600 11px system-ui}#refChip button:hover{background:rgba(41,169,255,.18)}</style>`);
-Object.assign(L,{i_ref:['Referencia de fondo (.obj, .stl)','Referència de fons (.obj, .stl)','Background reference (.obj, .stl)'],toast_ref_ok:['Referencia cargada: solo se ve, no forma parte del dibujo','Referència carregada','Reference loaded'],toast_ref_bad:['No se ha podido leer el archivo (usa .obj o .stl)','No s\'ha pogut llegir','Could not read the file'],
+#refChip button{height:24px;min-width:28px;padding:0 6px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--txt);cursor:pointer;font:600 11px system-ui}#refChip button:hover{background:rgba(41,169,255,.18)}#refChip button.on{background:var(--acc);color:#fff;border-color:var(--acc)}#refChip .rf-sc{display:flex;align-items:center;gap:4px;color:var(--mut);white-space:nowrap}#refChip .rf-sc input{width:58px;height:22px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--txt);padding:0 6px;font:12px system-ui;outline:none}#refChip .rf-sc input:focus{border-color:var(--acc)}</style>`);
+Object.assign(L,{i_ref:['Referencia de fondo (.stl, .obj, .glb)','Referència de fons (.stl, .obj, .glb)','Background reference (.stl, .obj, .glb)'],toast_ref_place:['Mueve el ratón y haz clic en el suelo para colocar la referencia','Mou el ratolí i fes clic a terra per a col·locar la referència','Move the mouse and click on the ground to place the reference'],ref_sc:['Escala','Escala','Scale'],tt_ref_sc:['<b>Escala de inserción</b><br>1 = el tamaño que trae el archivo. Escribe otro número y pulsa Intro (2 = el doble, 0,5 = la mitad). La base se queda donde está.','Escala d\'inserció','Insertion scale'],ref_place:['Colocar: la referencia sigue al cursor hasta que haces clic en el suelo','Col·locar: segueix el cursor fins que fas clic','Place: follows the cursor until you click'],ref_place_b:['Colocar','Col·locar','Place'],toast_ref_ok:['Referencia cargada: solo se ve, no forma parte del dibujo','Referència carregada','Reference loaded'],toast_ref_bad:['No se ha podido leer el archivo (usa .stl, .obj o .glb)','No s\'ha pogut llegir','Could not read the file'],
  ref_lbl:['Referencia:','Referència:','Reference:'],tt_ref:['<b>Referencia de fondo</b><br>Un modelo externo en gris translúcido para calcar encima. No se guarda, no se graba, no se puede seleccionar y no sale en las lecciones.','Model extern per a calcar','External model to trace over'],
  ref_hide:['Ocultar la referencia','Ocultar','Hide'],ref_show:['Mostrar la referencia','Mostrar','Show'],ref_rot:['Girar 90° si sale tumbada','Girar 90°','Rotate 90°'],ref_up:['Diez veces más grande','Deu vegades més gran','Ten times bigger'],ref_dn:['Diez veces más pequeña','Deu vegades més xicoteta','Ten times smaller'],ref_x:['Quitar la referencia','Llevar','Remove']});
 
