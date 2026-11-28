@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.56-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.57-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -81,7 +81,8 @@ body.light .float{background:rgba(236,239,243,.93)}
 body.light #tip{background:#f7f9fbf5;color:#1d2530}
 body.light .vcb input{background:#fff;color:#1d2530}body.light .vcb input.typing{background:#e6f0fb;color:#0f3a66}
 body.light #toast div{background:#ffffffee;color:#1d2530}
-body.light .row select{background:#fff;color:#1d2530}body.light .row{border-bottom-color:#d2d9e0}
+body.light .row select{background:#fff;color:#1d2530}
+.row input[type=password]{background:#081627;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit;outline:none}.row input[type=password]:focus{border-color:var(--acc)}body.light .row input[type=password]{background:#fff;color:#1d2530}body.light .row{border-bottom-color:#d2d9e0}
 body.light #pbar{background:#eceff3f5}body.light #phud{background:#ffffffe8}
 body.light .modal{background:#0005}body.light .brand b{color:#1d2530}
 #view.recording::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px var(--rec)}
@@ -392,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.56 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.57 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1144,9 +1145,15 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.56', APP='infoGEOMETRIA3D';
-/* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true */
-const BETA=true;
+const VERSION='0.66.57', APP='infoGEOMETRIA3D';
+/* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
+   Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
+const BETA_BUILD=true;
+const PROF={k:'infogeo3d_prof',h:'1ily7i8qri4',hash:(s,seed=7)=>{let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36);},
+ on(){try{return localStorage.getItem(this.k)===this.h;}catch(e){return false;}},
+ check(pw){return this.hash(String(pw||'').trim().toLowerCase())===this.h;},
+ set(v){try{v?localStorage.setItem(this.k,this.h):localStorage.removeItem(this.k);}catch(e){}try{autoNow();}catch(e){}setTimeout(()=>location.reload(),900);}};
+const BETA=BETA_BUILD&&!PROF.on();
 const V3=THREE.Vector3, Q=THREE.Quaternion;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const rad=d=>d*Math.PI/180, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), r1=v=>Math.round(v*10)/10, r5=v=>Math.round(v*1e5)/1e5;
@@ -1300,6 +1307,8 @@ Object.assign(L,{
  c_defaults:['Valores por defecto','Valors per defecte','Defaults'],c_defaults_done:['Valores por defecto restaurados','Valors per defecte restaurats','Defaults restored'],c_reset1:['Volver al valor por defecto','Tornar al valor per defecte','Back to default'],
  c_note:['Los colores se guardan para el tema <b>{t}</b>. El botón ↺ aparece en lo que has cambiado y lo devuelve a su valor por defecto.','Els colors es guarden per al tema <b>{t}</b>. El botó ↺ apareix en el que has canviat i el torna al seu valor per defecte.','Colours are saved for the <b>{t}</b> theme. The ↺ button appears on anything you changed and restores its default.'],
  toast_vcbbad:['Medida no válida para esta herramienta','Mesura no vàlida per a aquesta eina','Invalid value for this tool'],
+ c_prof:['Modo profesor','Mode professor','Teacher mode'],c_prof_on:['Modo profesor activo','Mode professor actiu','Teacher mode on'],c_prof_pw:['Contraseña','Contrasenya','Password'],c_prof_go:['Activar','Activar','Unlock'],c_prof_off:['Desactivar','Desactivar','Lock'],
+ toast_prof_bad:['Contraseña incorrecta','Contrasenya incorrecta','Wrong password'],toast_prof_ok:['Modo profesor activado. Recargando…','Mode professor activat. Recarregant…','Teacher mode on. Reloading…'],toast_prof_off:['Modo profesor desactivado. Recargando…','Mode professor desactivat. Recarregant…','Teacher mode off. Reloading…'],
 });
 const LI={es:0,va:1,en:2};
 let lang='es';
@@ -7101,11 +7110,14 @@ function openCfg(){const th=S.theme==='light'?'light':'dark',isMod=k=>!!(S.custo
  ${chk('cGrid','c_grid',S.grid)}${col('grid','c_gridcol')}${rng('cGridOp','c_gridop',0.1,1,0.05,themeVal('gridOp'),THEMES[th].gridOp)}${chk('cAxes','c_axes',S.axes)}
  <div class="cfh">${t('c_sec_cam')}</div>${rng('cFov','c_fov',1,120,1,S.fov,DEF.fov,'°')}
  <div class="cfh">${t('c_sec_other')}</div>${chk('cSound','c_sound',S.sound)}
- ${chk('cFps','c_fps',!!S.fps)}${chk('cLite','c_lite',!!S.lite)}${chk('cLiteAuto','c_liteauto',S.liteAuto!==false)}
+ ${BETA?'':chk('cFps','c_fps',!!S.fps)}${chk('cLite','c_lite',!!S.lite)}${chk('cLiteAuto','c_liteauto',S.liteAuto!==false)}
  <div class="row"><label>${t('c_aa')}</label><select id="cAA">${['normal','alto','max'].map(k=>`<option value="${k}" ${(S.aa||'alto')===k?'selected':''}>${t('aa_'+k)}</option>`).join('')}</select></div>
  <div class="row"><label>${t('c_units')}</label><select id="cUnits">${['mm','cm','m'].map(k=>`<option value="${k}" ${(S.units||'mm')===k?'selected':''}>${t('u_'+k)}</option>`).join('')}</select></div>
 
+ ${!BETA_BUILD?'':BETA?`<div class="row"><label>${t('c_prof')}</label><span class="cv"><input type="password" id="cProf" autocomplete="off" placeholder="${t('c_prof_pw')}" style="width:150px;margin-right:6px"><button class="pbtn" id="cProfGo">${t('c_prof_go')}</button></span></div>`:`<div class="row"><label><b>${t('c_prof_on')}</b></label><button class="pbtn ghost" id="cProfOff">${t('c_prof_off')}</button></div>`}
  <div class="foot"><span class="muted" style="margin-right:auto;align-self:center">infoGEOMETRIA³ᴰ v${VERSION}</span><button class="pbtn ghost" id="cDef">${t('c_defaults')}</button><button class="pbtn" id="cClose">${t('close')}</button></div>`);
+ if($('#cProfGo')){const go=()=>{const i=$('#cProf');if(PROF.check(i.value)){snd();toast(t('toast_prof_ok'));PROF.set(true);}else{snd('lo');i.value='';i.focus();i.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260});toast(t('toast_prof_bad'));}};$('#cProfGo').onclick=go;$('#cProf').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}e.stopPropagation();});}
+ if($('#cProfOff')) $('#cProfOff').onclick=()=>{snd('lo');toast(t('toast_prof_off'));PROF.set(false);};
  const showRs=(k,on)=>{const b=$(`#mcard [data-rk="${k}"]`);if(b) b.classList.toggle('hide',!on);};
  $$('#mcard [data-ck]').forEach(i=>i.addEventListener('input',()=>{setCustom(i.dataset.ck,i.value);showRs(i.dataset.ck,true);R('ui','cfg_'+i.dataset.ck);}));
  $('#cTheme').onchange=e=>{S.theme=e.target.value;saveS();applyTheme();openCfg();};
@@ -7117,7 +7129,7 @@ function openCfg(){const th=S.theme==='light'?'light':'dark',isMod=k=>!!(S.custo
  $('#cGridOp').oninput=e=>{setCustom('gridOp',+e.target.value);$('#cGridOpV').textContent=e.target.value;showRs('cGridOp',true);};
  $('#cTopo').oninput=e=>{S.topoOp=+e.target.value;$('#cTopoV').textContent=S.topoOp+' %';if(MV.hidMat) MV.hidMat.opacity=clamp(S.topoOp/100,0.05,1);saveS();showRs('cTopo',S.topoOp!==DEF.topoOp);D();};
  $('#cFov').oninput=e=>{const fov=+e.target.value;S.fov=fov;if(!Nav.ortho){const vh=2*Nav.dist*Nav.tanH();Nav.persp.fov=fov;Nav.dist=vh/(2*Nav.tanH());}else Nav.persp.fov=fov;Nav.update();$('#cFovV').textContent=fov+'°';showRs('cFov',fov!==DEF.fov);saveS();};
- $('#cGrid').onchange=e=>{S.grid=e.target.checked;saveS();D();};$('#cAxes').onchange=e=>{S.axes=e.target.checked;saveS();D();};$('#cSound').onchange=e=>{S.sound=e.target.checked;saveS();};$('#cLite').onchange=e=>{S.lite=e.target.checked;PF.slow=0;PF.slowN=0;saveS();try{updateLight();}catch(x){}D();};$('#cLiteAuto').onchange=e=>{S.liteAuto=e.target.checked;saveS();};$('#cFps').onchange=e=>{S.fps=e.target.checked;saveS();FPS.draw();D();};
+ $('#cGrid').onchange=e=>{S.grid=e.target.checked;saveS();D();};$('#cAxes').onchange=e=>{S.axes=e.target.checked;saveS();D();};$('#cSound').onchange=e=>{S.sound=e.target.checked;saveS();};$('#cLite').onchange=e=>{S.lite=e.target.checked;PF.slow=0;PF.slowN=0;saveS();try{updateLight();}catch(x){}D();};$('#cLiteAuto').onchange=e=>{S.liteAuto=e.target.checked;saveS();};if($('#cFps')) $('#cFps').onchange=e=>{S.fps=e.target.checked;saveS();FPS.draw();D();};
  $$('#mcard [data-rk]').forEach(b=>b.onclick=()=>{snd('lo');const k=b.dataset.rk;
   if(k==='cEdge'){S.edge=DEF.edge;MV.edgeMat.linewidth=S.edge;SELV.mat.linewidth=S.edge+2;saveS();}
   else if(k==='cTopo'){S.topoOp=DEF.topoOp;if(MV.hidMat) MV.hidMat.opacity=S.topoOp/100;saveS();}
