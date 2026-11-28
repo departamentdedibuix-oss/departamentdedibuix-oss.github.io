@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.62-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.63-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.62 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.63 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1145,7 +1145,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.62', APP='infoGEOMETRIA3D';
+const VERSION='0.66.63', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2539,6 +2539,7 @@ const CMDS={
  skin:{key:'cmd_skin',apply:(m,p)=>{if(m.skin(p)===false) throw new Error('skin');}},
  flip:{key:'cmd_flip',apply:(m,p)=>m.flipFaces(p.f)},
  solid:{key:'cmd_solid',apply:(m,p)=>m.solidAdd(p)},
+ edgesmulti:{key:'cmd_edges',apply:(m,p)=>{for(const L of p.loops||[]){const ids=m.addPolyline(L,true,p.eye,false);for(const id of ids||[]){const e=m.e.get(id);if(e){e.hard=true;e.soft=false;}}}}},
  importmesh:{key:'cmd_import',apply:(m,p)=>{const D=IMPORTS.get(p.id);if(!D) throw new Error('import');m.importMesh(D);}},
  boolmulti:{key:'cmd_bool',apply:(m,p)=>{let cur=p.O[0];for(let k=1;k<p.O.length;k++){m._lastI=null;m._last=null;m.boolObj({op:p.op,A:cur,B:p.O[k]});try{boolSmooth(m);}catch(e){console.warn(e);}if(m._lastI!=null&&m.ins.has(m._lastI)) cur={i:[m._lastI],f:[],e:[]};else if(m._last&&m._last.length) cur={i:[],f:m._last.slice(),e:[]};else break;}try{purgeLoose(m);}catch(e){}}},
  boolobj:{key:'cmd_bool',apply:(m,p)=>{const r=m.boolObj(p);try{boolSmooth(m);}catch(e){console.warn(e);}try{purgeLoose(m);}catch(e){}return r;}},shell:{key:'cmd_shell',apply:(m,p)=>m.shellObj(p)},deform:{key:'cmd_deform',apply:(m,p)=>m.deformObj(p)},
@@ -3942,14 +3943,23 @@ Tools.list.offset={vcbKey:'vcb_dist',last:{},
   if(!n){const d=pts[1].clone().sub(pts[0]).normalize();n=Math.abs(d.z)<.9?AXES.z.clone():AXES.x.clone();}
   if(pts.some(p=>Math.abs(n.dot(p.clone().sub(pts[0])))>0.5)) return {bad:1};
   return {pts,closed,n};},
- down(e){if(this.f==null){this.t0=performance.now();this.c0=[e.clientX,e.clientY];}if(this.f==null&&Sel.e.size&&!Sel.f.size){const c=this.chainSel();if(!c||c.bad){toast(t('toast_offchain'));return null;}
+ down(e){if(this.f==null){this.t0=performance.now();this.c0=[e.clientX,e.clientY];}
+  /* varias caras seleccionadas: un contorno hacia dentro en cada una, todos a la misma distancia (se mide en la cara donde haces clic) */
+  /* (si lo seleccionado es una sola superficie curva con borde, como el lateral de un cilindro, sigue siendo la equidistancia sobre la superficie) */
+  if(this.f==null&&Sel.f.size>1&&!(()=>{const S0=surfaceOf([...Sel.f][0]);return S0.length===Sel.f.size&&S0.every(id=>Sel.f.has(id))&&!!this.surfPrep(S0);})()){const m=App.model,h=faceAt(e);const fid=h&&typeof h.tag==='number'&&Sel.f.has(h.tag)?h.tag:[...Sel.f][0],f=m.f.get(fid);if(!f) return null;
+   this.multi=[...Sel.f].map(id=>m.f.get(id)).filter(Boolean).map(g=>{const L=g.loops[0].map(v=>m.pos(v));return {loop:L,O:L[0].clone(),B:basis(g.normal.clone())};});
+   this.f=-3;this.open=false;this.n=f.normal.clone();this.loop=f.loops[0].map(id=>m.pos(id));this.O=this.loop[0].clone();this.B=basis(this.n);Inf.plane={n:this.n,p:this.O};return 'start';}if(this.f==null&&Sel.e.size&&!Sel.f.size){const c=this.chainSel();if(!c||c.bad){toast(t('toast_offchain'));return null;}
    this.f=-1;this.open=!c.closed;this.n=c.n;this.loop=c.pts;this.O=c.pts[0].clone();this.B=basis(this.n);Inf.plane={n:this.n,p:this.O};return 'start';}
   if(this.f==null){const h0=faceAt(e);if(h0&&typeof h0.tag==='number'&&surfaceOf(h0.tag).length>1){const SD=this.surfPrep(surfaceOf(h0.tag));if(!SD){toast(t('toast_offsurf'));return null;}this.f=-2;this.surf=SD;return 'start';}}
   if(this.f==null){const h=faceAt(e);let fid=null;if(h&&typeof h.tag==='number') fid=h.tag;else if(Sel.f.size===1) fid=[...Sel.f][0];
    if(fid==null){if(h) toast(t('toast_ingroup'));return null;}
    const m=App.model,f=m.f.get(fid);this.f=fid;this.n=f.normal.clone();this.loop=f.loops[0].map(id=>m.pos(id));this.O=this.loop[0].clone();this.B=basis(this.n);Inf.plane={n:this.n,p:this.O};return 'start';}
-  if(performance.now()-this.t0<330&&this.c0&&Math.hypot(e.clientX-this.c0[0],e.clientY-this.c0[1])<8){const ld=this.last[this.f===-2?'s':'f'];if(ld==null) return null;this.commit(ld);return 'repeat';}
-  this.commit(this.f===-2?this.surfDist():this.dist());return 'end';},
+  if(performance.now()-this.t0<330&&this.c0&&Math.hypot(e.clientX-this.c0[0],e.clientY-this.c0[1])<8){const ld=this.last[this.f===-2?'s':this.f===-3?'m':'f'];if(ld==null) return null;this.commit(ld);return 'repeat';}
+  this.commit(this.f===-2?this.surfDist():this.f===-3?Math.abs(this.dist()):this.dist());return 'end';},
+ /* contornos de todas las caras seleccionadas; las que no tienen sitio se cuentan */
+ multiLoops(d){const sv={loop:this.loop,O:this.O,B:this.B,open:this.open},out=[];let skip=0;
+  for(const F of this.multi||[]){this.loop=F.loop;this.O=F.O;this.B=F.B;this.open=false;let R=null;try{R=d>0?this.offLoopsAll(d):null;}catch(e){R=null;}if(R&&R.length) out.push(...R);else skip++;}
+  Object.assign(this,sv);return {loops:out,skip};},
  /* superficie curva (cilindro, prisma redondeado): equidistancia sobre la superficie lateral, desde su borde */
  surfPrep(F){const m=App.model,FS=new Set(F),bnd=new Set(),inner=new Set(),inS=e=>[...e.faces].filter(x=>FS.has(x));
   for(const id of F) for(const eid of m.f.get(id).edges){const e=m.e.get(eid);if(!e) continue;(inS(e).length<2?bnd:inner).add(eid);}
@@ -4052,10 +4062,13 @@ Tools.list.offset={vcbKey:'vcb_dist',last:{},
   for(let i=0;i<n-1;i++){if((out[i+1][0]-out[i][0])*(P[i+1][0]-P[i][0])+(out[i+1][1]-out[i][1])*(P[i+1][1]-P[i][1])<=0) return null;}
   const {u,v}=this.B;return out.map(q=>this.O.clone().addScaledVector(u,q[0]).addScaledVector(v,q[1]));},
  commit(d){if(Math.abs(d)>=0.5) this.last[this.f===-2?'s':'f']=d;if(this.f===-2){const L=Math.abs(d)>=0.5?this.surfPts(Math.abs(d)):null;this.start();if(!L){toast(t('toast_offbad'));return;}for(const pts of L) commitPts(pts,true,true);return;}
+  if(this.f===-3){d=Math.abs(d);if(d>=0.5) this.last.m=d;const M=d>=0.5?this.multiLoops(d):null;this.start();if(!M||!M.loops.length){toast(t('toast_offbad'));return;}
+   App.hist.exec('edgesmulti',{loops:M.loops.map(L=>L.map(arr3)),eye:Nav.pos().toArray().map(r1)});snd();if(M.skip) toast(t('toast_offskip').replace('%n',M.skip));return;}
   if(Math.abs(d)<0.5){this.start();return;}const open=this.open,R=this.offLoopsAll(d);this.start();if(!R){toast(t('toast_offbad'));return;}for(const pts of R) commitPts(pts,!open);},
- vcb(txt){if(this.f==null) return false;const p=parseVCB(txt);if(p.bad||!p.nums.length) return false;let d=Math.abs(p.nums[0]);if(this.f!==-2&&this.dist()<0) d=-d;this.commit(d);return true;},
+ vcb(txt){if(this.f==null) return false;const p=parseVCB(txt);if(p.bad||!p.nums.length) return false;let d=Math.abs(p.nums[0]);if(this.f!==-2&&this.f!==-3&&this.dist()<0) d=-d;this.commit(d);return true;},
  preview(){if(this.f==null){if(!(this.hover&&typeof this.hover.tag==='number')) return NONE;const S2=surfaceOf(this.hover.tag);return {polys:S2.length>1?surfOutline(S2):faceOutline(this.hover.tag),measure:''};}
   if(this.f===-2){const d=this.surfDist(),L=this.surfPts(d);return {polys:(L||[]).map(pts=>({pts,closed:true})),measure:fmtL(d)};}
+  if(this.f===-3){const d=Math.max(0,this.dist()),M=this.multiLoops(d);return {polys:M.loops.map(pts=>({pts,closed:true})),measure:fmtL(d)};}
   const d=this.dist(),R=this.offLoopsAll(d);return R?{polys:R.map(pts=>({pts,closed:!this.open})),measure:fmtL(Math.abs(d))}:{polys:[],measure:fmtL(Math.abs(d))};},
  hint(){return this.f!=null?'h_off2':'h_off1';}};
 /* camino de la revolución: una cara seleccionada (su contorno) o una cadena de aristas */
@@ -5262,7 +5275,7 @@ Object.assign(L,{t_place:['Colocar componente','Col·locar component','Place com
  cmd_pushpull:['Extruir','Extruir','Push/Pull'],cmd_xform:['Transformar','Transformar','Transform'],cmd_followme:['Revolución','Revolució','Follow me'],cmd_group:['Agrupar','Agrupar','Group'],cmd_explode:['Explotar','Explotar','Explode'],cmd_place:['Colocar componente','Col·locar component','Place component'],
  i_copy:['Copia','Còpia','Copy'],i_norm:['Normal de la cara','Normal de la cara','Face normal'],opt_c_sph:['Esquina esférica','Cantó esfèric','Spherical corner'],opt_c_sph_tt:['Donde se juntan tres aristas redondeadas queda un octavo de esfera','On s\'ajunten tres arestes arrodonides queda un octau d\'esfera','An eighth of a sphere where three filleted edges meet'],opt_c_tri:['Esquina en triángulo','Cantó en triangle','Triangle corner'],opt_c_tri_tt:['Donde se juntan tres chaflanes la esquina se corta con un triángulo','On s\'ajunten tres xamfrans el cantó es talla amb un triangle','A triangle where three chamfers meet'],opt_c_sharp:['Esquina viva','Cantó viu','Sharp corner'],opt_c_sharp_tt:['Las aristas tratadas se cortan entre sí sin tocar la esquina','Les arestes tractades es tallen entre si sense tocar el cantó','Treated edges simply intersect at the corner'],t_shear:['Inclinar','Inclinar','Shear'],tt_shear:['<b>Inclinar</b><br>Convierte un cuerpo recto en oblicuo: la base se queda quieta y el resto se desplaza en paralelo, cada vez más cuanto más lejos de la base (como las torres inclinadas KIO de Madrid). Haz clic en el objeto, arrastra hacia el lado al que quieres inclinarlo y clic, o escribe el ángulo. Flechas o tiradores de color: eje.','<b>Inclinar</b><br>Converteix un cos recte en oblic: la base es queda quieta i la resta es desplaça en paral·lel. Clic en l\'objecte, arrossega cap al costat i clic, o escriu l\'angle.','<b>Shear</b> (pro mode)<br>Turns a right solid into an oblique one: the base stays and the rest slides sideways. Click the object, drag towards a side and click, or type the angle.'],h_shear2:['Arrastra hacia donde quieras inclinar y haz clic, o escribe el ángulo','Arrossega cap a on vulgues inclinar i fes clic, o escriu l\'angle','Drag towards the leaning side and click, or type the angle'],tt_cmdlog:['<b>Línea de comandos</b><br>Aquí queda escrito lo que vas haciendo: la herramienta activa, los valores que tecleas y los avisos del programa. Gira la rueda para ver lo anterior. Los valores se escriben directamente con el teclado y se confirman con Intro.','<b>Línia d\'ordres</b><br>Ací queda escrit el que vas fent: l\'eina activa, els valors que tecleges i els avisos del programa.','<b>Command line</b><br>A log of what you do: active tool, typed values and program messages.'],undo:['Deshacer','Desfer','Undo'],redo:['Rehacer','Refer','Redo'],toast_opfail:['No se ha podido hacer: el resultado no sería una forma válida. No se ha cambiado nada.','No s\'ha pogut fer: el resultat no seria una forma vàlida. No s\'ha canviat res.','Could not do that: the result would not be a valid shape. Nothing was changed.'],toast_selfcomp:['Un componente no se puede colocar dentro de sí mismo','Un component no es pot col·locar dins de si mateix','A component cannot be placed inside itself'],toast_boolsolid:['Las booleanas necesitan dos sólidos cerrados (sin caras sueltas ni aberturas)','Les booleanes necessiten dos sòlids tancats','Booleans need two closed solids'],toast_roundmax:['Medida limitada a lo que admite la pieza','Mesura limitada al que admet la peça','Size limited to what the part allows'],i_snap15:['Ángulo exacto','Angle exacte','Snapped angle'],i_angof:['Ángulo de','Angle de','Angle'],
  toast_sample:['Material copiado: haz clic donde quieras pintarlo','Material copiat: fes clic on vulgues pintar-lo','Material sampled: click where you want to paint it'], toast_selfirst:['Selecciona primero algo','Selecciona primer alguna cosa','Select something first'],toast_ingroup:['Está dentro de un grupo: explótalo para editar su geometría','És dins d\'un grup: explota\'l per a editar la geometria','It is inside a group: explode it to edit its geometry'],
- toast_offsurf:['Esta superficie curva no se puede equidistanciar todavía','Esta superfície corba encara no es pot equidistanciar','This curved surface cannot be offset yet'],toast_offchain:['Las aristas seleccionadas deben formar una sola cadena en un mismo plano','Les arestes seleccionades han de formar una sola cadena en un mateix pla','Selected edges must form a single chain on one plane'],toast_offbad:['Esa distancia deforma el contorno','Eixa distància deforma el contorn','That distance breaks the outline'],toast_path:['Selecciona antes el camino (aristas o la cara de un círculo), o haz clic en un perfil que tenga un círculo sobre el que girar','Selecciona primer el camí: arestes encadenades o la cara d\'un cercle','Select the path first: chained edges or a circle face'],
+ toast_offskip:['%n caras sin contorno: no cabe a esa distancia','%n cares sense contorn: no hi cap','%n faces skipped: no room at that distance'],toast_offsurf:['Esta superficie curva no se puede equidistanciar todavía','Esta superfície corba encara no es pot equidistanciar','This curved surface cannot be offset yet'],toast_offchain:['Las aristas seleccionadas deben formar una sola cadena en un mismo plano','Les arestes seleccionades han de formar una sola cadena en un mateix pla','Selected edges must form a single chain on one plane'],toast_offbad:['Esa distancia deforma el contorno','Eixa distància deforma el contorn','That distance breaks the outline'],toast_path:['Selecciona antes el camino (aristas o la cara de un círculo), o haz clic en un perfil que tenga un círculo sobre el que girar','Selecciona primer el camí: arestes encadenades o la cara d\'un cercle','Select the path first: chained edges or a circle face'],
  toast_prof:['Haz clic en la cara del perfil (distinta del camino)','Fes clic en la cara del perfil (diferent del camí)','Click the profile face (not the path)'],
  toast_group:['Grupo creado','Grup creat','Group created'],toast_comp:['Componente creado','Component creat','Component created'],toast_explode:['Explotado','Explotat','Exploded'],
  toast_copy_on:['Copiar: activado','Copiar: activat','Copy: on'],toast_nf_on:['Nueva cara de partida: activada (solo aristas nuevas)','Nova cara de partida: activada (només arestes noves)','New starting face: on (new edges only)'],toast_nf_off:['Nueva cara de partida: desactivada','Nova cara de partida: desactivada','New starting face: off'],toast_copy_off:['Copiar: desactivado','Copiar: desactivat','Copy: off'],
