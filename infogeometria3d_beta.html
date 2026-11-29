@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.68.2-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.68.3-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.68.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.68.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.68.2', APP='infoGEOMETRIA3D';
+const VERSION='0.68.3', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4048,8 +4048,8 @@ Tools.list.rotate={vcbKey:'vcb_ang',copyable:1,
  /* color del eje al que apunta el cursor (rojo, verde o azul), si apunta a uno */
  axK(){const c=Inf.cur;if(!c) return null;const k=(c.kind==='lock'||c.kind==='from')?c.dk:c.kind;return 'xyz'.includes(k)&&k&&k.length===1?k:null;},
  dirK(d){for(const k of 'xyz') if(Math.abs(d.dot(AXES[k]))>0.9995) return k;return null;},
- /* eje de giro: perpendicular al transportador, continuo y del mismo color */
- axis(C,n,r){const col=Math.abs(n.z)>.99?INF_COL.z:Math.abs(n.x)>.99?INF_COL.x:Math.abs(n.y)>.99?INF_COL.y:INF_COL.par,L=r*2.25,pts=[C.clone().addScaledVector(n,-L),C.clone().addScaledVector(n,L)];return [{pts,col,w:2}];},
+ /* eje de giro: perpendicular al transportador, de trazo y punto, tan grueso como el transportador y del mismo color */
+ axis(C,n,r){const col=Math.abs(n.z)>.99?INF_COL.z:Math.abs(n.x)>.99?INF_COL.x:Math.abs(n.y)>.99?INF_COL.y:INF_COL.par,L=r*2.25,pts=[C.clone().addScaledVector(n,-L),C.clone().addScaledVector(n,L)];return [{pts,dash:[16,5,3,5],col,w:2}];},
  M(a){return MX.about(MX.R(this.PL.n,a),this.C);},
  commit(a){if(Math.abs(a)<1e-6){this.start();return;}this.last={a,copy:this.copy,C:this.C.clone(),n:this.PL.n.clone(),sel:selSnap()};commitXform([this.M(a)],this.copy);this.start();},
  vcb(txt){const ar=parseArr(txt);if(ar){const L=this.last;if(!L?.copy) return false;doUndo();if(L.sel) Sel.apply(L.sel,'replace');const ms=[];for(let k=1;k<=ar.n;k++){const s=ar.div?k/ar.n:k;ms.push(MX.about(MX.R(L.n,L.a*s),L.C));}commitXform(ms,true);return true;}
