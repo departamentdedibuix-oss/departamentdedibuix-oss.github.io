@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.67.6-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.67.7-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.67.6 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.67.7 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.67.6', APP='infoGEOMETRIA3D';
+const VERSION='0.67.7', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -1765,10 +1765,11 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
  P.erase=function(eids,fids,iids){const _sf=[];for(const id of fids||[]){const f=this.f.get(id);if(!f) continue;for(const eid of f.edges){const e=this.e.get(eid);if(e&&isSoft(this,e)) _sf.push(eid);}}for(const id of fids||[]) this.removeFace(id);if(_sf.length){const S0=new Set(eids||[]);for(const eid of _sf){const e=this.e.get(eid);if(e&&e.faces.size===0) S0.add(eid);}eids=[...S0];}for(const id of iids||[]) this.ins.delete(id);
   const planes=new Map(),hints=[];
   for(const id of eids||[]){const e=this.e.get(id);if(!e) continue;for(const fid of e.faces){const f=this.f.get(fid);const o=this.pos(f.loops[0][0]),n=f.normal.clone(),d=n.dot(o);
-   hints.push({n:f.normal.clone(),pts:f.loops[0].map(v=>this.pos(v))});
+   hints.push({n:f.normal.clone(),pts:f.loops[0].map(v=>this.pos(v)),holes:f.loops.slice(1).map(l=>l.map(v=>this.pos(v)))});
    planes.set([n.x,n.y,n.z].map(v=>Math.round(v*1e4)).join()+'|'+Math.round(d*20),{n,d});}}
   for(const id of eids||[]) this.removeEdge(id);
-  for(const pl of planes.values()) this.rebuildPlane(pl.n,pl.d,new V3(1e5,-1e5,1e5),hints);
+  /* al borrar, una zona que no tenía cara (un hueco, una ventana) no se rellena */
+  const _ne=this._newE;this._newE=new Set();try{for(const pl of planes.values()) this.rebuildPlane(pl.n,pl.d,new V3(1e5,-1e5,1e5),hints);}finally{this._newE=_ne;}
   this.gcDefs();};
  P.gcDefs=function(){if(this._noGC) return;const used=new Set();const mark=m=>{for(const i of m.ins.values()) if(!used.has(i.def)){used.add(i.def);const d=this.defs.get(i.def);if(d) mark(d.model);}};mark(this);
   for(const [id,d] of this.defs) if(!used.has(id)&&d.kind==='group') this.defs.delete(id);};
@@ -1948,8 +1949,8 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
 (function(){const P=Model.prototype,_rb=P.rebuildPlane;
  P.rebuildPlane=function(n,d,eye,hints){if(!hints||!hints.length) return _rb.call(this,n,d,eye);
   const tmp=[];for(const h of hints){if(Math.abs(Math.abs(h.n.dot(n))-1)>1e-4||h.pts.some(p=>Math.abs(n.dot(p)-d)>0.05)) continue;
-   const ids=h.pts.map(p=>{const id=this.nid++;this.v.set(id,{id,x:p.x,y:p.y,z:p.z,edges:new Set()});return id;});
-   const fid=this.nid++;this.f.set(fid,{id:fid,loops:[ids],edges:new Set(),normal:h.n.clone(),_tmp:1});tmp.push({fid,ids});}
+   const mk=P=>P.map(p=>{const id=this.nid++;this.v.set(id,{id,x:p.x,y:p.y,z:p.z,edges:new Set()});return id;});const ids=mk(h.pts),hl=(h.holes||[]).map(mk);
+   const fid=this.nid++;this.f.set(fid,{id:fid,loops:[ids,...hl],edges:new Set(),normal:h.n.clone(),_tmp:1});tmp.push({fid,ids:[...ids,...hl.flat()]});}
   // las caras temporales sólo sirven de pista: _rb las lee como «caras antiguas» y las retira
   _rb.call(this,n,d,eye);
   for(const t of tmp){this.f.delete(t.fid);for(const id of t.ids) this.v.delete(id);}};})();
