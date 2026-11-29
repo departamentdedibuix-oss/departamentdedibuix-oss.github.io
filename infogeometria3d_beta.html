@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.96-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.97-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.96 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.97 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.96', APP='infoGEOMETRIA3D';
+const VERSION='0.66.97', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -5348,7 +5348,8 @@ const TB_DEF=[
  {id:'q_eng',key:'sec_eng',side:'q',items:['arrl','arrp','arrpath','unfold','cutpl','section'].map(tl=>({tool:tl,i:tl,k:'t_'+tl,tt:'tt_'+tl}))},
  /* — arriba: vistas, navegación y estilo — */
  {id:'views',key:'tb_views',side:'t',collapse:1,icon:'vIso',items:[{view:'conic',i:'vConic',k:'v_conic',tt:'tt_vconic',chk:()=>!Nav.ortho},{view:'iso',i:'vIso',k:'v_iso',tt:'tt_viso',kbd:'6'},{view:'front',i:'vFront',k:'v_front',kbd:'2',sep:1,bar:1},{view:'top',i:'vTop',k:'v_top',kbd:'1'},{view:'right',i:'vRight',k:'v_right',kbd:'4'}]},
- {id:'styles',key:'tb_styles',side:'t',collapse:1,icon:'sShaded',items:[{style:'wire',i:'sWire',k:'s_wire'},{style:'shaded',i:'sShaded',k:'s_shaded'},{tog:'showHidden',i:'sTopo',k:'v_hidden',kbd:'T',sep:1},{tog:'backEdges',i:'sBack',k:'s_back',kbd:'O'}]},
+ /* estilos: un solo botón desplegable arriba con todos (el panel lateral de estilos ya no hace falta) */
+ {id:'styles',key:'tb_styles',side:'t',collapse:1,fixed:1,cur:()=>({wire:'sWire',shaded:'sShaded',textured:'sTextured'})[S.faceStyle||'shaded']||'sShaded',items:[{style:'wire',i:'sWire',k:'s_wire'},{style:'shaded',i:'sShaded',k:'s_shaded'},{style:'textured',i:'sTextured',k:'s_textured'},{tog:'xray',i:'sXray',k:'s_xray',sep:1},{tog:'backEdges',i:'sBack',k:'s_back',kbd:'O'},{tog:'showHidden',i:'sTopo',k:'v_hidden',kbd:'T'}]},
  /* las sombras van aparte, en su propio botón: no se pliegan con los estilos */
  {id:'sun',key:'tb_shadows',side:'t',items:[{tog:'shadows',i:'shadow',k:'s_shadows',tt:'tt_shadows'}]},
 ];
@@ -5394,7 +5395,7 @@ function buildToolbars(){if(!S.tb||S.tbv!==10){S.tb=TB_DEFAULT();S.tbv=10;}
  syncTbState();updateUndoUI();$$('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===App.tool));requestAnimationFrame(()=>{fitDock();centerIcons();});}
 function saveTb(){S.tb={hidden:[]};S.tbv=10;saveS();}
 /* plegado según el ancho real: Navegación → Estilo → Vistas pasan a un botón desplegable; en móvil, siempre */
-function fitDock(){const top=$('#top');if(!top) return;const order=['styles','views'];
+function fitDock(){const top=$('#top');if(!top) return;const order=['views'];
  if(innerWidth<=760){order.forEach(id=>tbEl(id)?.classList.add('collapsed'));return;}
  order.forEach(id=>tbEl(id)?.classList.remove('collapsed'));
  /* el logo va centrado: los botones de la izquierda no pueden llegar hasta él */
@@ -5539,13 +5540,12 @@ const TRAY=[
  {id:'info',i:'p_info',k:'p_info'},
  {id:'tutor',i:'p_tutor',k:'p_tutor'},
  {id:'views',i:'views',k:'tb_views'},
- {id:'styles',i:'sShaded',k:'tb_styles'},
  {id:'shadows',i:'light',k:'tb_light'},
  {id:'mat',i:'p_mat',k:'p_mat'},
  {id:'comp',i:'comp',k:'p_comp'},
  {id:'scenes',i:'p_scene',k:'p_scenes'},
  {id:'rec',i:'p_rec',k:'recs'},
-];{const O=['tutor','info','views','styles','shadows','mat','comp','scenes','rec'];TRAY.sort((a,b)=>O.indexOf(a.id)-O.indexOf(b.id));if(BETA){const k=TRAY.findIndex(x=>x.id==='rec');if(k>=0) TRAY.splice(k,1);}}
+];{const O=['tutor','info','views','shadows','mat','comp','scenes','rec'];TRAY.sort((a,b)=>O.indexOf(a.id)-O.indexOf(b.id));if(BETA){const k=TRAY.findIndex(x=>x.id==='rec');if(k>=0) TRAY.splice(k,1);}}
 function trayState(){if(!S.tray||typeof S.tray!=='object') S.tray={open:innerWidth>900,exp:['tutor'],tab:'tutor'};if(!S.trayV2){S.trayV2=1;S.tray.tab='tutor';S.tray.open=true;S.tray.exp=['tutor'];}if(!Array.isArray(S.tray.exp)) S.tray.exp=['info'];if(!TRAY.some(p=>p.id===S.tray.tab)) S.tray.tab='info';S.tray.exp=[S.tray.tab];return S.tray;}
 const nf=v=>Math.round(v).toLocaleString(lang==='en'?'en-GB':'es-ES');
 const soonBox=ph=>`<div class="tsoon">${ICON.p_tutor}<span>${t('soon_cap')}${ph?' · '+t('phase')+' '+ph:''}</span></div>`;
