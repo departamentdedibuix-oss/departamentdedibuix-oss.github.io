@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.70.11-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.70.12-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -395,7 +395,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.70.11 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.70.12 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1149,7 +1149,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.70.11', APP='infoGEOMETRIA3D';
+const VERSION='0.70.12', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3357,7 +3357,8 @@ function fitAll(src){Tween.start(fitState(Nav.q.clone()));R('fit',src||'button')
 /* vista de partida (al arrancar, con Archivo nuevo y con «Vista inicial»): cónica y de tres cuartos, con la línea del horizonte a la vista
    (un quinto de cielo arriba) y el modelo por debajo del centro, para que se vea bien la cara de arriba (en el cubo, la tapa sale a un tercio de la arista).
    La altura del horizonte solo depende de la inclinación de la cámara; lo bajo que queda el modelo, de hacia dónde mira */
-function startQ(){const f=0.2,th=Math.atan(Nav.tanH()*(1-2*f)),a=rad(-45);return quatLook(new V3(Math.cos(th)*Math.cos(a),Math.cos(th)*Math.sin(a),Math.sin(th)),new V3(0,0,1));}
+/* vista de arranque: desde el primer octante (X, Y y Z positivos hacia el que mira), como el triedro de los libros de dibujo técnico */
+function startQ(){const f=0.2,th=Math.atan(Nav.tanH()*(1-2*f)),a=rad(45);return quatLook(new V3(Math.cos(th)*Math.cos(a),Math.cos(th)*Math.sin(a),Math.sin(th)),new V3(0,0,1));}
 function startState(){const g=0.67,k=1.2,q=startQ(),fs=fitState(q);fs.d*=k;fs.vh*=k;fs.t.addScaledVector(new V3(0,1,0).applyQuaternion(q),(g-0.5)*2*fs.d*Nav.tanH());return fs;}
 function startView(anim=true){if(Nav.ortho){try{setProj(false,false);}catch(e){console.warn(e);}}const fs=startState();
  if(anim) Tween.start(fs);else{Nav.q.copy(fs.q);Nav.target.copy(fs.t);Nav.dist=fs.d;Nav.vh=fs.vh;Nav.update();}App.view='conic';try{updateViewUI();}catch(e){}}
