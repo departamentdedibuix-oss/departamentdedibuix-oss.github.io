@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.97-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.98-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.97 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.98 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.97', APP='infoGEOMETRIA3D';
+const VERSION='0.66.98', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2236,6 +2236,22 @@ const CSG=(()=>{const EPS=1e-3;
   if(fromIns&&res.length){const es=new Set();for(const id of res) for(const e of this.f.get(id).edges) es.add(e);const iid=this.makeGroup({f:res,e:[...es],kind:'group'});this._lastI=iid;}};
  /* cada pieza de la booleana se prepara aparte: los grupos se explotan en un modelo provisional, no en el modelo principal.
     Antes se explotaban los dos en el mismo modelo y sus caras coplanarias se fundían entre sí antes de operar: el resultado quedaba mal cosido */
+ /* empujar hacia dentro una cara que atraviesa el sólido (una ventana en la pared de una pieza hueca): en vez de levantar paredes que se tapan o se montan,
+    se resta el prisma de la cara (resta booleana). Solo si, hacia dentro y dentro de la distancia, el prisma toca otras caras del mismo sólido */
+ P.pushCut=function(fid,d){const f=this.f.get(fid);if(!f||d>=-1e-6||!f.normal) return false;const L=-d,n=f.normal.clone(),comp=this._comp([fid]);if(comp.size<4) return false;
+  for(const id of comp){const F=this.f.get(id);for(const eid of F.edges){const e=this.e.get(eid);if(!e||e.faces.size!==2) return false;}}
+  const T=[];for(const id of comp){if(id===fid) continue;for(const t of triFace(this,this.f.get(id))) T.push(t);}
+  const hit=(o,dir)=>{let best=1e18;for(const [a,b,c] of T){const e1=b.clone().sub(a),e2=c.clone().sub(a),pv=dir.clone().cross(e2),det=e1.dot(pv);if(Math.abs(det)<1e-12) continue;const iv=1/det,tv=o.clone().sub(a),u=tv.dot(pv)*iv;if(u<-1e-6||u>1+1e-6) continue;const qv=tv.clone().cross(e1),v=dir.dot(qv)*iv;if(v<-1e-6||u+v>1+1e-6) continue;const tt=e2.dot(qv)*iv;if(tt>1e-3&&tt<best) best=tt;}return best;};
+  /* puntos de muestra: centros de los triángulos de la cara y sus vértices metidos un poco hacia dentro */
+  const S0=[];const ft=triFace(this,f);for(const t of ft){const c=t[0].clone().add(t[1]).add(t[2]).multiplyScalar(1/3);S0.push(c);for(const q of t) S0.push(q.clone().lerp(c,0.08));}
+  const dir=n.clone().negate();let reach=1e18;for(const q of S0){const h=hit(q.clone().addScaledVector(n,1e-3),dir);if(h<reach) reach=h;}
+  if(!(reach<=L+0.5)) return false;
+  /* prisma: empieza medio milímetro por fuera y, si llega justo a otra cara, la pasa medio milímetro (sin caras coplanarias para la booleana) */
+  const ext=Math.abs(reach-L)<0.5?0.5:0;const tm=new Model(),vm=new Map(),nv=id=>{if(!vm.has(id)){const q=this.pos(id).addScaledVector(n,0.5);vm.set(id,tm.vertex(q.x,q.y,q.z));}return vm.get(id);};
+  const tf=tm.face(f.loops.map(l=>l.map(nv)));try{tm.pushPull(tf,-(L+0.5+ext));}catch(x){return false;}
+  const Bt=tm._tris([...tm.f.keys()]);if(!Bt.length) return false;const Bpl=[...tm.f.values()].map(F=>({n:F.normal.clone(),d:F.normal.dot(tm.pos(F.loops[0][0]))}));
+  const A=this._boolSide({f:[...comp]});const r=CSG.subtract(A.tris,Bt);if(!r||!r.length) return false;
+  this._boolPl={A:A.pl,B:Bpl};this._boolHard=A.hard;this._lastI=null;this._dropFaces(A.drop);this._preF=new Set(this.f.keys());this._addPolys(r);this._finish(false);try{boolSmooth(this);}catch(x){}return true;};
  P._boolSide=function(o){const out={tris:[],pl:[],hard:[],drop:[],ins:[],fromIns:false};
   const add=(M,F)=>{for(const t of M._tris(F)) out.tris.push(t);const se=new Set();for(const id of F){const Fc=M.f.get(id);if(!Fc) continue;out.pl.push({n:Fc.normal.clone(),d:Fc.normal.dot(M.pos(Fc.loops[0][0]))});
    for(const eid of Fc.edges){if(se.has(eid)) continue;se.add(eid);const e=M.e.get(eid);if(!e||isSoft(M,e)) continue;out.hard.push([M.pos(e.a).clone(),M.pos(e.b).clone()]);}}};
@@ -2586,7 +2602,7 @@ const CMDS={
  load:{key:'cmd_load',apply:(m,p)=>{const r=m.fromJSON(p.model);try{const n=purgeLoose(m);if(n) setTimeout(()=>{try{toast(t('toast_purged').replace('%n',n));}catch(e){}},300);}catch(e){console.warn(e);}return r;}},
  edges:{key:'cmd_edges',apply:(m,p)=>{const ids=m.addPolyline(p.pts,p.closed,p.eye,!!p.of);/* lo que dibuja el usuario es arista marcada, aunque caiga sobre una superficie suave */for(const id of ids||[]){const e=m.e.get(id);if(e){e.hard=true;e.soft=false;if(p.cv) e.curve=true;}}if(p.ctl&&p.ctl.length>=2){m.spl=(m.spl||[]).filter(r=>splLive(m,r));m.spl.push({c:p.ctl.map(q=>q.slice()),cl:!!p.closed});}return ids;}},
  erase:{key:'cmd_erase',apply:(m,p)=>{/* al borrar una línea, el punto donde tocaba otra arista recta desaparece (la arista vuelve a ser una sola, sin un «punto final» fantasma) */const vs=new Set();for(const id of p.e||[]){const e=m.e.get(id);if(e){vs.add(e.a);vs.add(e.b);}}const r=m.erase(p.e||[],p.f||[],p.i||[]);for(const v of vs) if(m.v.has(v)){try{m.heal(v);}catch(x){}}return r;}},
- pushpull:{key:'cmd_pushpull',apply:(m,p)=>m.pushPull(p.f,p.d,!!p.nf)},
+ pushpull:{key:'cmd_pushpull',apply:(m,p)=>{if(!p.nf&&p.d<0){try{if(m.pushCut(p.f,p.d)) return;}catch(x){console.warn(x);}}return m.pushPull(p.f,p.d,!!p.nf);}},
  /* extruir varias caras a la vez, cada una por su normal: se localizan por su centro (al extruir una, los números de las otras pueden cambiar) */
  pushmulti:{key:'cmd_pushpull',apply:(m,p)=>{const sig=(p.f||[]).map(id=>{const f=m.f.get(id);if(!f) return null;const L=f.loops[0].map(v=>m.pos(v)),c=L.reduce((a,q)=>a.add(q),new V3()).multiplyScalar(1/L.length);return {id,c,n:f.normal.clone()};}).filter(Boolean);
   const find=g=>{const ok=f=>{if(!f||f.normal.dot(g.n)<0.9999) return false;const L=f.loops[0].map(v=>m.pos(v)),c=L.reduce((a,q)=>a.add(q),new V3()).multiplyScalar(1/L.length);return c.distanceTo(g.c)<0.05;};if(ok(m.f.get(g.id))) return g.id;for(const f of m.f.values()) if(ok(f)) return f.id;return null;};
@@ -3595,7 +3611,9 @@ function infer(cx,cy){
  /* al extruir, los vértices del propio cuerpo que están a otra profundidad (el fondo de la pieza) sí sirven de referencia; los del plano de la cara que se mueve, no */
  /* con la herramienta Curva, una curva ya dibujada solo ofrece sus nodos: sus muchos vértices intermedios y los puntos medios de sus tramos no enganchan */
  const SPV=App.tool==='spline'?splMidVerts(m):null;
- for(const [vid0,v] of m.v){if(SPV&&SPV.has(vid0)) continue;if(XS&&XS.v.has(vid0)) continue;/* vértices sueltos sin ninguna arista (restos invisibles que quedaban al agrupar en archivos antiguos): no enganchan */if(!v.edges||!v.edges.size) continue;if(SK&&SK.has(vid0)){if(!(Inf.lock&&A)) continue;const dp=Inf.lock.dir.x*(v.x-A.x)+Inf.lock.dir.y*(v.y-A.y)+Inf.lock.dir.z*(v.z-A.z);if(Math.abs(dp)<0.5) continue;}tryPt(new V3(v.x,v.y,v.z),'end',18);}
+ /* aristas que no se ven (suaves o ocultas, p. ej. las costuras planas que deja una booleana): ni sus puntos medios ni los vértices que solo tocan aristas así enganchan */
+ const SHW=!!(S.xray||S.showHidden||(S.faceStyle||'shaded')==='wire'),INV=e=>!SHW&&(e.hid||isSoft(m,e));
+ for(const [vid0,v] of m.v){if(SPV&&SPV.has(vid0)) continue;if(XS&&XS.v.has(vid0)) continue;/* vértices sueltos sin ninguna arista (restos invisibles que quedaban al agrupar en archivos antiguos): no enganchan */if(!v.edges||!v.edges.size) continue;if(!SHW&&[...v.edges].every(id=>{const e=m.e.get(id);return !e||INV(e);})) continue;if(SK&&SK.has(vid0)){if(!(Inf.lock&&A)) continue;const dp=Inf.lock.dir.x*(v.x-A.x)+Inf.lock.dir.y*(v.y-A.y)+Inf.lock.dir.z*(v.z-A.z);if(Math.abs(dp)<0.5) continue;}tryPt(new V3(v.x,v.y,v.z),'end',18);}
  /* los nodos de una curva son puntos de enganche con nombre propio */
  if(best&&best.kind==='end'){for(const r of m.spl||[]){if(r.c.some(q=>Math.abs(q[0]-best.p.x)<0.05&&Math.abs(q[1]-best.p.y)<0.05&&Math.abs(q[2]-best.p.z)<0.05)){best.q='nodo';break;}}}
  if(!best&&!SK){for(const c of allCurves()){/* un arco muy tendido (casi recto) tiene el centro lejísimos, en cualquier parte, incluso bajo el suelo: ese centro no se ofrece como referencia */if(!c.closed){if(c._span==null){const e0=m.e.get(c.edges[0]);c._span=e0?c.edges.length*m.pos(e0.a).distanceTo(m.pos(e0.b))/Math.max(1e-6,c.r):0;}if(c._span<0.6) continue;}tryPt(c.c,'centro',18);}for(const q of CURV.sq||[]) tryPt(q.clone(),'centro',18);for(const q of instCurves()){if(XS&&XS.i.has(q.top)) continue;tryPt(q.c.clone(),'centro',18);}for(const q of m.cmk||[]) tryPt(new V3(q[0],q[1],q[2]),'centro',18);}
@@ -3603,7 +3621,7 @@ function infer(cx,cy){
  if(!SK) for(const c of allCurves()){if(!c.closed) continue;for(const q of cardPts(m,c)){if(best&&best.kind==='end'&&best.p.distanceTo(q.p)<0.05){best.q=q.k;continue;}if(!best){const b0=best;tryPt(q.p,'edge',15);if(best&&best!==b0) best.q=q.k;}}}
  for(const q of IW.verts){if(XS&&XS.i.has(q.i)) continue;tryPt(q.p,'end',18);}
  if(!best&&!(SK&&SK.has(m.vh.get(m._hk(0,0,0))))) tryPt(new V3(),'origin',18);
- if(!best) for(const e of m.e.values()){if(SK&&SK.has(e.a)) continue;if(XS&&(XS.v.has(e.a)||XS.v.has(e.b))) continue;if(SPV&&(SPV.has(e.a)||SPV.has(e.b)||SPV.all.has(e.id!=null?e.id:-1))) continue;const a=m.v.get(e.a),b=m.v.get(e.b);tryPt(new V3((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2),'mid',15);}
+ if(!best) for(const e of m.e.values()){if(SK&&SK.has(e.a)) continue;if(XS&&(XS.v.has(e.a)||XS.v.has(e.b))) continue;if(SPV&&(SPV.has(e.a)||SPV.has(e.b)||SPV.all.has(e.id!=null?e.id:-1))) continue;if(INV(e)) continue;const a=m.v.get(e.a),b=m.v.get(e.b);tryPt(new V3((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2),'mid',15);}
  if(!best) for(const sg of IW.segs) if(!(XS&&XS.i.has(sg.i))) tryPt(sg.a.clone().add(sg.b).multiplyScalar(.5),'mid',15);
  if(best&&best.kind==='end') addRef(best.p);if(best&&best.kind==='centro') Inf.cref=best.p.clone();else if(best&&(best.kind==='end'||best.kind==='mid')) crefFrom(best.p);
  if(best){if(Inf.lock&&A){const d=Inf.lock.dir,rp=best.p.clone();best.p=A.clone().addScaledVector(d,best.p.clone().sub(A).dot(d));return R0(proj(best.p),'lock',{dir:d,dk:Inf.lock.kind,rf:{p:rp,kind:best.kind}});}{const Rf=A||Inf.cref;if(Rf&&best.kind!=='centro'){const w=best.p.clone().sub(Rf),wl=w.length();if(wl>1) for(const k of 'xyz'){const ax=AXES[k];if(w.clone().addScaledVector(ax,-w.dot(ax)).length()<Math.max(0.05,wl*5e-4)){best.al={ref:Rf.clone(),k};break;}}}}best.p=proj(best.p);return best;}
