@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.94-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.95-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.94 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.95 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.94', APP='infoGEOMETRIA3D';
+const VERSION='0.66.95', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -1846,12 +1846,17 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
    if(flip) for(const id of fs){const f=this.f.get(id);f.loops=f.loops.map(l=>l.slice().reverse());}
    for(const id of p.i||[]){const i=this.ins.get(id);if(i) i.m=MX.r(MX.mul(M,i.m));}
    this.rehash();this.renorm();return;}
-  const E0=new Set(this.e.keys());
+  const E0=new Set(this.e.keys()),F0=new Set(this.f.keys());
   for(const M of ms){const map=new Map(),flip=MX.det(M)<0,nv=id=>{if(!map.has(id)){const q=MX.ap(M,this.v.get(id));map.set(id,this.vertex(q.x,q.y,q.z));}return map.get(id);};
    for(const id of es){const e=this.e.get(id);if(e) this._cpE(e,nv(e.a),nv(e.b));}
    for(const id of fs){const f=this.f.get(id);const L=f.loops.map(l=>l.map(nv));this._cpF(f,flip?L.map(l=>l.slice().reverse()):L);}
    for(const id of p.i||[]){const i=this.ins.get(id);if(!i) continue;const ni=this.nid++;this.ins.set(ni,{id:ni,def:i.def,m:MX.r(MX.mul(M,i.m))});}}
   /* las aristas copiadas sin su cara que caen sobre otras caras las parten (anillos en un cilindro, líneas sobre una cara) */
+  /* una cara copiada que cae encima de otra cara (en su mismo plano) no se queda doble (parpadeo y sombras rayadas): se quita y sus aristas se graban en la cara de debajo, que conserva su orientación hacia fuera */
+  try{const nf=[...this.f.keys()].filter(id=>!F0.has(id));if(nf.length&&nf.length<2000){for(const id of nf){const f=this.f.get(id);if(!f||!f.normal) continue;let sp=null;try{const T=triFace(this,f);if(T&&T.length){const t0=T[0];sp=t0[0].clone().add(t0[1]).add(t0[2]).multiplyScalar(1/3);}}catch(x){}if(!sp) continue;
+    const n=f.normal,up=Math.abs(n.z)<.9?new V3(0,0,1):new V3(1,0,0),u=new V3().crossVectors(up,n).normalize(),w=new V3().crossVectors(n,u),to2=q=>[q.dot(u),q.dot(w)],s2=to2(sp);
+    for(const oid of F0){const o=this.f.get(oid);if(!o||!o.normal||Math.abs(o.normal.dot(n))<0.9999||Math.abs(o.normal.dot(sp.clone().sub(this.pos(o.loops[0][0]))))>0.05) continue;
+     if(!pip(s2,o.loops[0].map(v=>to2(this.pos(v))))||o.loops.slice(1).some(h=>pip(s2,h.map(v=>to2(this.pos(v)))))) continue;this.removeFace(id);break;}}}}catch(x){console.warn(x);}
   if(es.size){const nw=[];for(const e of this.e.values()) if(!E0.has(e.id)&&!e.faces.size) nw.push(e.id);if(nw.length) try{this.imprint(nw);}catch(x){console.warn(x);}}};
 
  /* REVOLUCIÓN (sígueme): el perfil recorre el camino */
@@ -2562,11 +2567,13 @@ const CSG=(()=>{const EPS=1e-3;
   /* 4) se rehacen esas caras (solo dentro de las que había: no se rellena nada nuevo) y conservan su material */
   const _ne=this._newE;this._newE=new Set();
   try{for(const pl of planes.values()){const up=Math.abs(pl.n.z)<.9?new V3(0,0,1):new V3(1,0,0),u=new V3().crossVectors(up,pl.n).normalize(),w=new V3().crossVectors(pl.n,u),to2=q=>[q.dot(u),q.dot(w)];
-    const keep=[];for(const f of this.f.values()){if(!(f.mat||f.hid)||Math.abs(f.normal.dot(pl.n))<0.9999||Math.abs(pl.n.dot(this.pos(f.loops[0][0]))-pl.d)>TP) continue;keep.push({poly:f.loops[0].map(v=>to2(this.pos(v))),mat:f.mat,hid:f.hid});}
+    const keep=[],orient=[];for(const f of this.f.values()){if(Math.abs(f.normal.dot(pl.n))<0.9999||Math.abs(pl.n.dot(this.pos(f.loops[0][0]))-pl.d)>TP) continue;const poly=f.loops[0].map(v=>to2(this.pos(v)));orient.push({poly,n:f.normal.clone()});if(f.mat||f.hid) keep.push({poly,mat:f.mat,hid:f.hid});}
     const before=new Set(this.f.keys());this.rebuildPlane(pl.n,pl.d,new V3(1e5,-1e5,1e5));
     if(keep.length) for(const f of this.f.values()){if(before.has(f.id)) continue;let sp=null;try{const T=triFace(this,f);if(T&&T.length){const t0=T[0];sp=to2(t0[0].clone().add(t0[1]).add(t0[2]).multiplyScalar(1/3));}}catch(x){}
      if(!sp){const c=new V3();for(const v of f.loops[0]) c.add(this.pos(v));sp=to2(c.multiplyScalar(1/f.loops[0].length));}
-     const k=keep.find(o=>pip(sp,o.poly));if(k){if(k.mat) f.mat={...k.mat};if(k.hid) f.hid=true;}}}}
+     const k=keep.find(o=>pip(sp,o.poly));if(k){if(k.mat) f.mat={...k.mat};if(k.hid) f.hid=true;}}
+    /* las caras nuevas miran hacia el mismo lado que la cara en la que se dibujó (hacia fuera del sólido), no hacia un punto fijo: si no, en las caras del otro lado salían del revés (azules) */
+    for(const f of this.f.values()){if(before.has(f.id)) continue;let sp=null;try{const T=triFace(this,f);if(T&&T.length){const t0=T[0];sp=to2(t0[0].clone().add(t0[1]).add(t0[2]).multiplyScalar(1/3));}}catch(x){}if(!sp) continue;const o=orient.find(o=>pip(sp,o.poly));if(o&&f.normal.dot(o.n)<0){f.loops=f.loops.map(l=>l.slice().reverse());f.normal=this.normalOf(f.loops[0]);}}}}
   finally{this._newE=_ne;}
   return planes.size;};
 })();
@@ -3743,7 +3750,7 @@ function makeRound(kind,N0){return {vcbKey:'vcb_rad',N:N0,
 Tools.list.circle=makeRound('circle',24);
 Tools.list.polygon=makeRound('polygon',6);
 Tools.list.arc={vcbKey:'vcb_len',N:12,
- start(){Inf.planeLock=null;this.chain=false;this.A=null;this.B=null;this.PL=null;this.vert=false;this.autoV=false;this.noTan=false;this.tans=[];this.e1=null;this.fillet=false;this.vid0=null;Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return !!this.A;},
+ start(){Inf.planeLock=null;this.chain=false;this.A=null;this.B=null;this.PL=null;this.vert=false;this.autoV=false;this.noTan=false;this.tans=[];this.e1=null;this.fillet=false;this.vid0=null;this.cornerV=null;Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return !!this.A;},
  key(k){if(!this.B&&this.A&&k==='ArrowDown'){this.noTan=!this.noTan;toast(t(this.noTan?'toast_tan_off':'toast_tan_on'));return;}/* en el arco las flechas no cambian de plano: se dibuja en el suelo o en la cara que hay debajo */return;},
  /* arco que sale del extremo de otro arco o de una línea: con el punto final basta, la tangencia fija la curvatura */
  /* esquina: si el arco empieza sobre una arista y el segundo punto cae en la otra arista de la misma esquina a la misma distancia del vértice, la cuerda se marca en magenta (equidistante) y luego el arco puede quedar tangente a las dos */
@@ -3760,17 +3767,17 @@ Tools.list.arc={vcbKey:'vcb_len',N:12,
   else{const V=this.vid0!=null&&m.v.get(this.vid0);if(V&&V.edges.size===2){P=m.pos(this.vid0);U=[...V.edges].map(id=>{const ed=m.e.get(id),u=m.pos(ed.a===this.vid0?ed.b:ed.a).sub(P);return {u:u.clone().normalize(),L:u.length()};});}}
   if(!P||!U){toast(t('toast_fillet_corner'));return false;}const th=Math.acos(clamp(U[0].u.dot(U[1].u),-1,1));if(th<0.09||th>Math.PI-0.09) return false;
   const d=R/Math.tan(th/2);if(d>U[0].L+0.01||d>U[1].L+0.01) {toast(t('toast_fillet_big'));return false;}const n=new V3().crossVectors(U[0].u,U[1].u).normalize();
-  this.A=P.clone().addScaledVector(U[0].u,d);this.B=P.clone().addScaledVector(U[1].u,d);this.PL={n,p:this.A.clone()};this.vert=false;this.autoV=false;this.tans=[P.clone().sub(this.A).normalize()];
+  this.A=P.clone().addScaledVector(U[0].u,d);this.B=P.clone().addScaledVector(U[1].u,d);this.cornerV=P.clone();this.PL={n,p:this.A.clone()};this.vert=false;this.autoV=false;this.tans=[P.clone().sub(this.A).normalize()];
   const G=this.geo(),ch=this.B.clone().sub(this.A).normalize(),T=this.tans[0],sn=T.dot(G.w),cs=T.dot(ch);const ht=Math.sign(sn)*(G.c/2)*Math.tan(Math.atan2(Math.abs(sn),cs)/2);this.commit(ht,true);return true;},
  autoH(){if(this.fillet) return null;if(this.noTan||!this.B||!this.tans||this.tans.length!==1) return null;const n=this.nrm(),G=this.geo(),c=G.c;if(!(c>0.5)) return null;const ch=this.B.clone().sub(this.A).normalize(),T=this.tans[0],Tp=T.clone().addScaledVector(n,-T.dot(n));if(Tp.length()<0.9) return null;Tp.normalize();const sn=Tp.dot(G.w),cs=Tp.dot(ch);if(cs<-0.95) return null;if(Math.abs(sn)<0.02) return 0;return Math.sign(sn)*(c/2)*Math.tan(Math.atan2(Math.abs(sn),cs)/2);},
  nrm(){if(this.vert||this.autoV){const v=new V3().crossVectors(this.B.clone().sub(this.A),AXES.z);if(v.length()>1e-6) return v.normalize();}return this.PL.n;},
- down(e,inf){if(!this.A){this.t0=performance.now();this.PL=planeFrom(inf);this.A=inf.p.clone();Inf.anchor=this.A;Inf.plane={n:this.PL.n,p:this.A};
+ down(e,inf){if(!this.A){this.t0=performance.now();this.c0=[e.clientX,e.clientY];this.PL=planeFrom(inf);this.A=inf.p.clone();Inf.anchor=this.A;Inf.plane={n:this.PL.n,p:this.A};
    /* direcciones de las aristas que llegan al punto inicial: sirven para el arco tangente */
    this.tans=[];const m=App.model,vid=m.vh.get(m._hk(this.A.x,this.A.y,this.A.z)),V=vid!=null&&m.v.get(vid);if(V) for(const id of V.edges||[]){const ed=m.e.get(id);if(!ed) continue;const o=m.pos(ed.a===vid?ed.b:ed.a),d=this.A.clone().sub(o);if(d.length()>1e-6) this.tans.push(d.normalize());}
    this.vid0=V?vid:null;this.e1=!V&&inf.kind==='edge'&&inf.ea&&inf.eb?{a:inf.ea.clone(),b:inf.eb.clone()}:null;
    return 'start';}
-  if(!this.B){{const sA=scr(this.A),r=cv.getBoundingClientRect();if(sA&&Math.hypot(sA.x-(e.clientX-r.left),sA.y-(e.clientY-r.top))<6){if(this.repFillet(e)) return 'end';return null;}}
-   const eq=this.eqPt();if(inf.p.distanceTo(this.A)<0.5&&!eq) return null;this.B=eq?eq.Q.clone():inf.p.clone();if(eq){this.fillet=true;this.tans=[eq.V.clone().sub(this.A).normalize()];}
+  if(!this.B){/* doble clic: el segundo clic cae donde el primero (aunque el primero se enganchara a un vértice cercano) */if(this.c0&&Math.hypot(this.c0[0]-e.clientX,this.c0[1]-e.clientY)<6&&performance.now()-(this.t0||0)<600){if(this.repFillet(e)) return 'end';return null;}
+   const eq=this.eqPt();if(inf.p.distanceTo(this.A)<0.5&&!eq) return null;this.B=eq?eq.Q.clone():inf.p.clone();if(eq){this.fillet=true;this.cornerV=eq.V.clone();this.tans=[eq.V.clone().sub(this.A).normalize()];}
    /* el arco va en el plano que contiene la cuerda: el de la esquina (equidistante) o el de una cara que tenga los dos puntos; si el plano del primer clic no la contiene (p. ej. se empezó en una arista del suelo) se cambia */
    {const ch=this.B.clone().sub(this.A),cl=ch.length();if(eq){const n=eq.V.clone().sub(this.A).cross(this.B.clone().sub(eq.V));if(n.length()>1e-9) this.PL={n:n.normalize(),p:this.A.clone()};}
     else if(cl>1e-6&&Math.abs(this.PL.n.dot(ch))>1e-3*cl){const m=App.model;let best=null;for(const f of m.f.values()){const p0=m.pos(f.loops[0][0]),n=f.normal;if(Math.abs(n.dot(this.A.clone().sub(p0)))<0.5&&Math.abs(n.dot(this.B.clone().sub(p0)))<0.5){best=n.clone();break;}}
@@ -3795,7 +3802,13 @@ Tools.list.arc={vcbKey:'vcb_len',N:12,
   return h;},
  commit(h,tanR){if(!Inf.cur&&h==null) return;const hh=h??this.curH(),pts=this.arcPts(hh),B=this.B.clone(),PL=this.PL;
   /* radio del arco tangente: el doble clic en una esquina lo repite */if(tanR||(h==null&&this.tan)){const c=this.A.distanceTo(this.B),ah=Math.abs(hh);if(ah>0.5){this.lastR=(c*c/4+ah*ah)/(2*ah);S.arcR=Math.round(this.lastR*1000)/1000;saveS();}}
-  commitPts(pts,false);this.start();
+  const CV=(this.fillet||tanR)&&this.cornerV?this.cornerV.clone():null,PA=this.A.clone(),PN=this.PL.n.clone(),filletOK=tanR||(h==null&&this.tan);
+  commitPts(pts,false);
+  /* arco tangente en una esquina: los dos trozos de esquina que sobran se borran solos (como al empalmar), si están dentro de una cara plana o sueltos; las aristas de un sólido no se tocan */
+  if(CV&&filletOK){try{const m=App.model,vid=p=>m.vh.get(m._hk(p.x,p.y,p.z)),vc=vid(CV),va=vid(PA),vb=vid(B),kill=[];
+   for(const x of [va,vb]){if(vc==null||x==null) continue;const id=m.ek.get(m._ekey(vc,x));if(id==null) continue;const e=m.e.get(id);if([...e.faces].every(fid=>{const f=m.f.get(fid);return f&&Math.abs(f.normal.dot(PN))>0.9999;})) kill.push(id);}
+   if(kill.length===2) App.hist.exec('erase',{e:kill,f:[],i:[]});}catch(x){console.warn(x);}}
+  this.start();
   /* se sigue encadenando: el arco siguiente nace del final de este, tangente, hasta Esc o botón derecho */
   const m=App.model,vid=m.vh.get(m._hk(B.x,B.y,B.z)),V=vid!=null&&m.v.get(vid);if(!V||V.edges.size!==1||pts.length<2) return;
   const d=B.clone().sub(pts[pts.length-2]);if(d.length()<1e-6) return;this.A=B;this.PL=PL;this.tans=[d.normalize()];this.chain=true;Inf.anchor=B;Inf.plane={n:PL.n,p:B};},
