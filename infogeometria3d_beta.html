@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.90-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.91-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.90 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.91 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.90', APP='infoGEOMETRIA3D';
+const VERSION='0.66.91', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -5668,13 +5668,17 @@ function dimSeeAll(){return !!(S.xray||S.backEdges||(S.faceStyle||'shaded')==='w
 function dimOcc(P){const C=Nav.pos(),F=Nav.fwd(),k=[C.x,C.y,C.z,F.x,F.y,F.z].map(x=>x.toFixed(1)).join()+'|'+(window.__mv||0);if(k!==DHID.key){DHID.key=k;DHID.m.clear();}const h='p'+P.x.toFixed(1)+','+P.y.toFixed(1)+','+P.z.toFixed(1);if(!DHID.m.has(h)) DHID.m.set(h,occluded(P));return DHID.m.get(h);}
 /* cota lineal: qué trozos se ven (como una arista, se corta donde la tapa una pieza) */
 function dimVis(d){const A=v3a(d.a),B0=v3a(d.b),B=dimPB(d),o=v3a(d.o),Ao=A.clone().add(o),Bo=B.clone().add(o),N=10;let vis=0,tot=0;const segs=[];
- for(const [P,Q] of [[A,Ao],[B0,Bo],[Ao,Bo]]){const sv=[];for(let i=0;i<=N;i++){const v=!dimOcc(P.clone().lerp(Q,i/N));sv.push(v);tot++;if(v) vis++;}segs.push({P,Q,sv});}
+ for(const [P,Q] of [[A,Ao],[B0,Bo],[Ao,Bo]]){const sv=[];for(let i=0;i<=N;i++){const v=!dimOcc(P.clone().lerp(Q,i/N));sv.push(v);tot++;if(v) vis++;}
+  /* tramos visibles, con el corte afinado por bisección para que no salga a escalones */
+  const cut=(t0,t1,v0)=>{for(let k=0;k<7;k++){const tm=(t0+t1)/2,vm=!dimOcc(P.clone().lerp(Q,tm));if(vm===v0) t0=tm;else t1=tm;}return (t0+t1)/2;};
+  const runs=[];let st=sv[0]?0:null;for(let i=0;i<N;i++){if(sv[i]!==sv[i+1]){const tc=cut(i/N,(i+1)/N,sv[i]);if(sv[i]){runs.push([st,tc]);st=null;}else st=tc;}}if(st!=null) runs.push([st,1]);
+  segs.push({P,Q,sv,runs});}
  return {all:vis===tot,none:vis===0,segs,N,tA:!dimOcc(Ao),tB:!dimOcc(Bo),txt:!dimOcc(Ao.clone().add(Bo).multiplyScalar(.5))};}
 function drawDims(){const m=App.model,list=[...(m.dims||[])],gh=Tools.cur&&Tools.cur.ghost&&Tools.cur.ghost();if(gh) list.push({...gh,_g:1});if(!list.length) return;
  const g=OV.ctx,col=S.theme==='light'?'#0f2a4a':'#e6eef8',halo=S.theme==='light'?'rgba(255,255,255,.9)':'rgba(8,18,32,.9)';g.save();g.setLineDash([]);g.lineCap='butt';g.lineJoin='miter';
  for(const d of list){let VR=null;if(!d._g&&!dimSeeAll()){if(d.k==='lin'){VR=dimVis(d);if(VR.none) continue;if(VR.all) VR=null;}else if(dimHidden(d)) continue;}const G=dimGeom(d);if(!G) continue;g.globalAlpha=d._g?(d._c?1:.75):1;{const ix=d._g?-2:m.dims.indexOf(d),c2=(ix===App.dimSel||(ix>=0&&App.dimSelS&&App.dimSelS.has(ix)))?'#1a8cff':(ix===App.dimHot&&App.tool==='eraser')?'#e23b2e':(d._g&&d._c)?d._c:col;g.strokeStyle=c2;g.fillStyle=c2;}if(G.note){drawNote(g,d,G,g.strokeStyle);continue;}
   /* líneas auxiliares: finas, separadas 3 px del objeto y 5 px más allá de la línea de cota */
-  if(VR){/* cota medio tapada: solo se dibujan los trozos que se ven */g.beginPath();VR.segs.forEach((sg,si)=>{g.lineWidth=si<2?.8:1;for(let i=0;i<VR.N;i++){if(!sg.sv[i]||!sg.sv[i+1]) continue;const a=scr(sg.P.clone().lerp(sg.Q,i/VR.N)),b=scr(sg.P.clone().lerp(sg.Q,(i+1)/VR.N));if(a&&b){g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);}}});g.stroke();}
+  if(VR){/* cota medio tapada: solo se dibujan los trozos que se ven */VR.segs.forEach((sg,si)=>{g.lineWidth=si<2?.8:1;g.beginPath();for(const [t0,t1] of sg.runs){const a=scr(sg.P.clone().lerp(sg.Q,t0)),b=scr(sg.P.clone().lerp(sg.Q,t1));if(a&&b){g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);}}g.stroke();});}
   else{g.lineWidth=.8;g.beginPath();for(const [a,p] of G.ext){const dx=p.x-a.x,dy=p.y-a.y,l=Math.hypot(dx,dy);if(l<2) continue;const ux=dx/l,uy=dy/l;g.moveTo(a.x+ux*Math.min(3,l*.3),a.y+uy*Math.min(3,l*.3));g.lineTo(p.x+ux*5,p.y+uy*5);}g.stroke();
   }const [p1,p2]=G.line,L=Math.hypot(p2.x-p1.x,p2.y-p1.y);if(!VR){g.lineWidth=1;g.beginPath();g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y);g.stroke();}
   /* flechas de dibujo técnico: esbeltas (1:4), macizas y con la punta exactamente en el extremo */
