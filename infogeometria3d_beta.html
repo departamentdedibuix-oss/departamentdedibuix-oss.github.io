@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.70-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.71-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.70 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.71 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.70', APP='infoGEOMETRIA3D';
+const VERSION='0.66.71', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2676,7 +2676,9 @@ class History{
   try{CMDS[type].apply(this.m,params);if(chk&&this.m._degen()>d0) throw new Error('geometría degenerada');return true;}
   catch(err){console.warn('['+type+']',err);this._restore(before);this.onChange('undo',{type});if(type==='load') throw err;try{toast(t('toast_opfail'));}catch(e){}return false;}}
  exec(type,params={}){try{if(this.m===App.model||!App.preview||this.m!==App.preview){const L=window.__cmdLog||(window.__cmdLog=[]);let js=JSON.stringify(params,(k,v)=>typeof v==='number'?Math.round(v*1000)/1000:v);if(js.length>7000) js=js.slice(0,7000)+'…';L.push(type+' '+js);if(L.length>5) L.shift();}}catch(e){}const before=this.m.toJSON();if(!this._safe(type,params,before)) return false;
-  this.u.push({type,params,before});if(this.u.length>300) this.u.shift();this.r.length=0;this.onChange('cmd',{type,params});}
+  this.u.push({type,params,before});{let sz=this.m.v.size+this.m.e.size+this.m.f.size;try{for(const d of (this.m.defs||new Map()).values()) if(d&&d.model) sz+=d.model.v.size+d.model.e.size+d.model.f.size;}catch(e){}
+   /* cada paso guarda una copia entera del modelo: con modelos grandes (una locomotora importada) se guardan menos pasos para no llenar la memoria */
+   const cap=Math.max(30,Math.min(300,Math.floor(4e6/Math.max(1,sz))));while(this.u.length>cap) this.u.shift();}this.r.length=0;this.onChange('cmd',{type,params});}
  undo(){const it=this.u.pop();if(!it) return false;this._restore(it.before);this.r.push({type:it.type,params:it.params});this.onChange('undo',{type:it.type});return true;}
  redo(){const it=this.r.pop();if(!it) return false;const before=this.m.toJSON();if(!this._safe(it.type,it.params,before)) return false;this.u.push({...it,before});this.onChange('redo',{type:it.type});return true;}
 }
@@ -3541,6 +3543,8 @@ function infer(cx,cy){
  const m=App.model,A=Inf.anchor,PL=Inf.plane;
  const proj=p=>PL?p.clone().addScaledVector(PL.n,-PL.n.dot(p.clone().sub(PL.p))):p;
  const R0=(p,kind,x={})=>({p,kind,mx,my,...x});
+ {const T=Tools.cur;if(T&&!A&&((App.tool==='extrude'&&T.f==null&&!T.ln)||(App.tool==='offset'&&T.f==null))){const hf=ray.intersectObjects(MV.pick,false).filter(q=>!(XS&&XS.ft.has(MV.triFace[q.faceIndex])));
+  if(hf.length){const fi=hf[0].faceIndex,nn=MV.triN[fi];return R0(hf[0].point.clone(),'face',{n:nn?nn.clone():null,fid:MV.triFace[fi]});}}}
  // 1. puntos: punto final, origen, punto medio
  /* alcance del enganche, en píxeles: punto final, centro y nodo 18; punto medio y cuadrante 15 */
  let best=null,bd=XS?12:18;
@@ -4301,8 +4305,9 @@ function sizeOverlay(w,h){const d=OV.d=Math.min(devicePixelRatio||1,3);/* la cap
 const RAYV={key:'',segs:[],dots:[],t:0};
 const VIS={rc:null};function occluded(P){const C=Nav.pos(),F=Nav.fwd();let o,d,far;if(Nav.ortho){d=F.clone();o=P.clone().addScaledVector(F,-1e6);far=1e6;}else{o=C;d=P.clone().sub(C);far=d.length();d.normalize();}
  const rc=VIS.rc||(VIS.rc=new THREE.Raycaster());rc.ray.origin.copy(o);rc.ray.direction.copy(d);rc.near=0;rc.far=Math.max(0,far-(Nav.ortho?Math.max(1,Nav.wpp(P)*3):Math.max(1,far*0.002)));return rc.intersectObjects(MV.pick,false).length>0;}
-const CENV={key:'',vis:new Map()};function centerVisible(P){const C=Nav.pos(),F=Nav.fwd(),k=[C.x,C.y,C.z,F.x,F.y,F.z].map(x=>x.toFixed(1)).join()+'|'+(window.__mv||0);if(k!==CENV.key){CENV.key=k;CENV.vis.clear();}
- const h=P.x.toFixed(2)+','+P.y.toFixed(2)+','+P.z.toFixed(2);if(!CENV.vis.has(h)) CENV.vis.set(h,!occluded(P));return CENV.vis.get(h);}
+const CENV={key:'',vis:new Map()};function centerVisible(P){const C=Nav.pos(),F=Nav.fwd(),k=[C.x,C.y,C.z,F.x,F.y,F.z].map(x=>x.toFixed(1)).join()+'|'+(window.__mv||0);if(k!==CENV.key){CENV.key=k;CENV.vis.clear();CENV.spent=0;}
+ /* cada comprobación lanza un rayo contra todo el modelo: con modelos enormes (una locomotora importada) se reparte en varios fotogramas, como mucho 8 ms por fotograma; las cruces que faltan salen al parar la cámara */
+ const h=P.x.toFixed(2)+','+P.y.toFixed(2)+','+P.z.toFixed(2);if(!CENV.vis.has(h)){if((CENV.spent||0)>8){if(!CENV.tm) CENV.tm=setTimeout(()=>{CENV.tm=0;CENV.spent=0;D();},120);return false;}const t0=performance.now();CENV.vis.set(h,!occluded(P));CENV.spent=(CENV.spent||0)+performance.now()-t0;}return CENV.vis.get(h);}
 function shadowRays(){const v=sunVec().v;if(v.z<=0.02) return null;const C=Nav.pos(),F=Nav.fwd(),k=[C.x,C.y,C.z,F.x,F.y,F.z,v.x,v.y,v.z].map(x=>x.toFixed(2)).join()+'|'+(window.__mv||0)+'|'+Nav.ortho;
  if(k===RAYV.key) return RAYV;const now=performance.now();if(RAYV.key&&now-RAYV.t<90){setTimeout(()=>D(),100);return RAYV;}
  RAYV.key=k;RAYV.t=now;RAYV.segs=[];RAYV.dots=[];
@@ -5052,7 +5057,7 @@ function addTestBox(){const m=App.model;const x=m.empty?0:Math.round(m.bounds().
  const S100=a=>100*(a+Math.floor(Math.random()*(a*2)));boxN++;
  App.hist.exec('box',{x,y:0,z:0,w:S100(5),d:S100(5),h:S100(4)});snd();}
 /* archivo nuevo: si hay algo dibujado sin guardar, pregunta antes; el modelo nuevo empieza con el cubo de una unidad (1 m) */
-function fileNewNow(){App.fileName=null;if(typeof REF!=='undefined'&&REF.tri){REF.tri=null;REF.col=null;REF.vis=false;REF.placing=false;try{refBuild();}catch(e){}}App.hist.exec('clear');try{App.hist.exec('box',{x:0,y:0,z:0,w:1000,d:1000,h:1000});Sel.clear();}catch(e){}App._savedLen=App.hist.u.length;try{startView(true);R('fit','new');}catch(e){}snd();}
+function fileNewNow(){App.fileName=null;if(typeof REF!=='undefined'&&REF.tri){REF.tri=null;REF.col=null;REF.vis=false;REF.placing=false;try{refBuild();}catch(e){}}App.hist.exec('clear');try{App.hist.exec('box',{x:0,y:0,z:0,w:1000,d:1000,h:1000});Sel.clear();}catch(e){}App.hist.u.length=0;App.hist.r.length=0;try{IMPORTS.clear();}catch(e){}App._savedLen=0;try{updateUndoUI();}catch(e){}try{startView(true);R('fit','new');}catch(e){}snd();}
 function fileNew(){const m=App.model,has=m.v.size||m.ins.size;if(!has||App._savedLen===App.hist.u.length){fileNewNow();return;}
  openModal(`<h3 style="margin:0 0 8px">${t('nf_title')}</h3><p style="margin:0 0 14px">${t('nf_txt')}</p><div class="foot"><button class="pbtn ghost" id="nfCancel">${t('nf_cancel')}</button><button class="pbtn ghost" id="nfNo">${t('nf_no')}</button><button class="pbtn" id="nfYes">${t('nf_yes')}</button></div>`);
  $('#nfCancel').onclick=()=>{snd();closeModal();};$('#nfNo').onclick=()=>{closeModal();fileNewNow();};$('#nfYes').onclick=()=>{closeModal();saveModel(()=>fileNewNow());};}
