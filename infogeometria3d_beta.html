@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.64-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.65-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.64 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.65 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1145,7 +1145,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.64', APP='infoGEOMETRIA3D';
+const VERSION='0.66.65', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3513,6 +3513,12 @@ function xfSkip(){const T=Tools.cur;if(!T||!(App.tool==='move'||App.tool==='rota
  if(T.vtx!=null) v.add(T.vtx);for(const id of Sel.f){const F=m.f.get(id);if(!F) continue;f.add(id);for(const l of F.loops) for(const q of l) v.add(q);}for(const id of Sel.e){const e=m.e.get(id);if(e){v.add(e.a);v.add(e.b);}}
  T._xs={k:xk,v,f,i,ft:new Set([...f,...[...i].map(x=>'i'+x)])};return T._xs;}
 const viewAx=()=>{const c=Nav.camera,d=c.getWorldDirection?c.getWorldDirection(new V3()):new V3(0,0,-1).applyQuaternion(c.quaternion);for(const k of 'xyz') if(Math.abs(d[k])>0.995) return k;return null;};
+/* punto donde una recta (punto A, dirección u) corta un segmento ab (en 3D: tienen que cortarse de verdad, no solo verse cruzadas) */
+function lineSegX(A,u,a,b){const ab=b.clone().sub(a),w0=A.clone().sub(a),uu=u.dot(u),ub=u.dot(ab),bb=ab.dot(ab),uw=u.dot(w0),bw=ab.dot(w0),den=uu*bb-ub*ub;if(bb<1e-9||Math.abs(den)<1e-9*uu*bb) return null;
+ const sL=(ub*bw-bb*uw)/den,tS=(uu*bw-ub*uw)/den;if(tS<-1e-6||tS>1+1e-6||Math.abs(sL)*Math.sqrt(uu)<1) return null;const P1=A.clone().addScaledVector(u,sL),P2=a.clone().addScaledVector(ab,clamp(tS,0,1));if(P1.distanceTo(P2)>Math.max(0.5,Math.abs(sL)*1e-6)) return null;return P2;}
+/* aristas que pasan cerca del cursor en pantalla (para cruzarlas con la dirección que se sigue) */
+function edgesNear(mx,my,px,XS){const out=[],m=App.model;for(const e of m.e.values()){if(XS&&(XS.v.has(e.a)||XS.v.has(e.b))) continue;const a=m.pos(e.a),b=m.pos(e.b),sa=scr(a),sb=scr(b);if(!sa||!sb) continue;if(segDist2D(mx,my,sa,sb)<px) out.push([a,b]);}
+ for(const sg of IW.segs){if(XS&&XS.i.has(sg.i)) continue;const sa=scr(sg.a),sb=scr(sg.b);if(!sa||!sb) continue;if(segDist2D(mx,my,sa,sb)<px) out.push([sg.a,sg.b]);}return out;}
 function infer(cx,cy){
  const XS=xfSkip();
  const r=cv.getBoundingClientRect(),mx=cx-r.left,my=cy-r.top,ndc=ndcOf(cx,cy);
@@ -3543,6 +3549,9 @@ function infer(cx,cy){
  if(best){if(Inf.lock&&A){const d=Inf.lock.dir,rp=best.p.clone();best.p=A.clone().addScaledVector(d,best.p.clone().sub(A).dot(d));return R0(proj(best.p),'lock',{dir:d,dk:Inf.lock.kind,rf:{p:rp,kind:best.kind}});}{const Rf=A||Inf.cref;if(Rf&&best.kind!=='centro'){const w=best.p.clone().sub(Rf),wl=w.length();if(wl>1) for(const k of 'xyz'){const ax=AXES[k];if(w.clone().addScaledVector(ax,-w.dot(ax)).length()<Math.max(0.05,wl*5e-4)){best.al={ref:Rf.clone(),k};break;}}}}best.p=proj(best.p);return best;}
  // 2. dirección bloqueada
  if(Inf.lock&&A&&SK){const hh=ray.intersectObjects(MV.pick,false);if(hh.length){const fid=MV.triFace[hh[0].faceIndex],F=typeof fid==='number'?m.f.get(fid):null;/* caras del propio cuerpo: sirven de referencia las paralelas a la cara que se empuja (para dejarla enrasada con ellas), no las que se mueven con ella */if(F&&(!SK.has(F.loops[0][0])||(Math.abs(F.normal.dot(Inf.lock.dir))>0.999&&fid!==(Tools.cur&&Tools.cur.f)&&Math.abs(Inf.lock.dir.dot(hh[0].point.clone().sub(A)))>0.5&&!(Tools.cur&&Tools.cur.liveD!=null&&Math.abs(Math.abs(Inf.lock.dir.dot(hh[0].point.clone().sub(A)))-Math.abs(Tools.cur.liveD))<Math.max(1,Math.abs(Tools.cur.liveD)*0.002))))){const d=Inf.lock.dir,q=hh[0].point.clone();return R0(proj(A.clone().addScaledVector(d,q.clone().sub(A).dot(d))),'lock',{dir:d,dk:Inf.lock.kind,rf:{p:q,kind:'face'}});}}}
+ /* con la dirección bloqueada (Mayúsculas o flechas), al pasar por una arista se engancha justo donde la corta */
+ if(Inf.lock&&A){let bx=null,bdx=14;for(const [a,b] of edgesNear(mx,my,14,XS)){const X=lineSegX(A,Inf.lock.dir,a,b);if(!X||(!SEE&&occluded(X))) continue;const sX=scr(X);if(!sX) continue;const dpx=Math.hypot(sX.x-mx,sX.y-my);if(dpx<bdx){bdx=dpx;bx=X;}}
+  if(bx) return R0(proj(bx),'lock',{dir:Inf.lock.dir,dk:Inf.lock.kind,rf:{p:bx.clone(),kind:'edge'}});}
  if(Inf.lock&&A){const p=closestOnLine(A,Inf.lock.dir,O,Dr);return R0(proj(p),'lock',{dir:Inf.lock.dir,dk:Inf.lock.kind});}
  // 3. ejes, paralelo y perpendicular desde el punto de partida
  let dirB=null,dd=14;
@@ -3559,6 +3568,9 @@ function infer(cx,cy){
  for(const e of m.e.values()){if(XS&&(XS.v.has(e.a)||XS.v.has(e.b))) continue;const a=m.pos(e.a),b=m.pos(e.b),sa=scr(a),sb=scr(b);if(!sa||!sb) continue;const d=segDist2D(mx,my,sa,sb);if(d<7) EC.push([d,a,b]);}
  if(EC.length){EC.sort((x,y)=>x[0]-y[0]);let tr=0;for(const [d,a,b] of EC){if(!SEE){if(++tr>4) break;const dr=b.clone().sub(a),q=closestOnLine(a,dr,O,Dr),tq=clamp(q.clone().sub(a).dot(dr)/Math.max(1e-12,dr.lengthSq()),0,1);if(occluded(a.clone().addScaledVector(dr,tq))) continue;}ed=d;eB={a,b};break;}}
  for(const sg of IW.segs){if(XS&&XS.i.has(sg.i)) continue;const sa=scr(sg.a),sb=scr(sg.b);if(!sa||!sb) continue;const d=segDist2D(mx,my,sa,sb);if(d<ed){ed=d;eB={a:sg.a,b:sg.b};}}
+ /* siguiendo un eje (o una paralela) y pasando por una arista: manda el punto exacto donde la dirección corta la arista, no un punto cualquiera de la arista */
+ if(dirB&&A){let bx=null,bdx=16;for(const [a,b] of edgesNear(mx,my,16,XS)){const X=lineSegX(A,dirB.dir,a,b);if(!X||(!SEE&&occluded(X))) continue;const sX=scr(X);if(!sX) continue;const dpx=Math.hypot(sX.x-mx,sX.y-my);if(dpx<bdx){bdx=dpx;bx={X,a,b};}}
+  if(bx){Inf.refEdge={dir:bx.b.clone().sub(bx.a).normalize(),a:bx.a,b:bx.b};return R0(proj(bx.X),'edge',{ea:bx.a,eb:bx.b,...('xyz'.includes(dirB.k)?{al:{ref:A.clone(),k:dirB.k}}:{})});}}
  if(eB&&(!dirB||(XS&&'xyz'.includes(dirB.k)?ed<3&&ed<=dd:ed<=dd))){const {a,b}=eB,dir=b.clone().sub(a);let p=closestOnLine(a,dir,O,Dr);const t=clamp(p.clone().sub(a).dot(dir)/dir.lengthSq(),0,1);
   p=a.clone().addScaledVector(dir,t);Inf.refEdge={dir:dir.clone().normalize(),a,b};crefFrom(p);return R0(proj(p),'edge',{ea:a,eb:b});}
  if(dirB){const P0=proj(closestOnLine(A,dirB.dir,O,Dr));
