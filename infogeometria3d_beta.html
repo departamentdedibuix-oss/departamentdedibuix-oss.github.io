@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.73-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.74-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.73 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.74 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.73', APP='infoGEOMETRIA3D';
+const VERSION='0.66.74', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3030,7 +3030,7 @@ function rebuildModel(){window.__aoDirty=true;window.__mv=(window.__mv||0)+1;if(
   if(lit&&!xr){/* las caras apoyadas en el suelo no proyectan ni reciben sombra (evita el rayado sobre el plano) */
    if(cpos.length){const gc=new THREE.BufferGeometry();gc.setAttribute('position',new THREE.Float32BufferAttribute(cpos,3));const cm=new THREE.Mesh(gc,new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:THREE.DoubleSide}));cm.material.shadowSide=THREE.DoubleSide;cm.castShadow=true;cm.renderOrder=-50;MV.group.add(cm);}
    const gs=new THREE.BufferGeometry();gs.setAttribute('position',new THREE.Float32BufferAttribute(spos,3));gs.setAttribute('normal',new THREE.Float32BufferAttribute(snrm,3));gs.setAttribute('lk',new THREE.Float32BufferAttribute(slk,1));
-   const sh=new THREE.Mesh(gs,new THREE.ShadowMaterial({color:new THREE.Color(0x000000),opacity:1,transparent:true,depthWrite:false,side:THREE.FrontSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
+   const sh=new THREE.Mesh(gs,new THREE.ShadowMaterial({color:FACE_SH_COL(),opacity:1,transparent:true,depthWrite:false,side:THREE.FrontSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
    sh.material.onBeforeCompile=sd=>{if(NB.ok){sd.uniforms.uNB=NB.u;sd.vertexShader=sd.vertexShader.replace('#include <shadowmap_vertex>',THREE.ShaderChunk.shadowmap_vertex.split(NB.key).join('uNB')).replace('#include <common>','#include <common>\nuniform float uNB;');}sd.vertexShader=sd.vertexShader.replace('#include <common>','#include <common>\nattribute float lk;varying float vLk;').replace('void main() {','void main() {\n vLk=lk;');
     sd.fragmentShader=sd.fragmentShader.replace('#include <common>','#include <common>\nvarying float vLk;').replace('opacity * ( 1.0 - getShadowMask() )','opacity * vLk * ( 1.0 - getShadowMask() )');};
    sh.receiveShadow=true;sh.renderOrder=2;MV.group.add(sh);}
@@ -3068,7 +3068,7 @@ float igPCSS(sampler2D sm,vec4 c,float rad){vec2 uv=c.xy;float zR=c.z;float tx=1
   sh=sh.replace('#if defined( SHADOWMAP_TYPE_PCF )','return igPCSS( shadowMap, shadowCoord, shadowRadius );\n#if defined( SHADOWMAP_TYPE_PCF )');
   THREE.ShaderChunk.shadowmap_pars_fragment=sh;window.__igPCSS=true;}}}catch(e){console.warn('PCSS',e);}
 if(renderer.shadowMap){renderer.shadowMap.enabled=true;renderer.shadowMap.type=window.__igPCSS?THREE.PCFShadowMap:(THREE.VSMShadowMap??THREE.PCFSoftShadowMap);}
-const SHADOW_COL=()=>S.theme==='light'?'#2c3550':'#000814',shadowOp=()=>0.16+0.34*(1-S.sunDark/100);
+const SHADOW_COL=()=>{const b=S.theme==='light'?'#2c3550':'#000814';let w=0;try{w=lightTint().warm;}catch(e){}return w?'#'+new THREE.Color(b).lerp(new THREE.Color('#4b3c8e'),0.6*w).getHexString():b;},FACE_SH_COL=()=>{let w=0;try{w=lightTint().warm;}catch(e){}return new THREE.Color(0x000000).lerp(new THREE.Color('#2b2060'),0.7*w);},shadowOp=()=>0.16+0.34*(1-S.sunDark/100);
 const LIT=()=>!!S.shadows&&(S.faceStyle||'shaded')!=='wire';
 /* el margen «a lo largo de la normal» solo lo necesitan las caras del modelo (para no rayarse); en el suelo desplazaría la sombra entera, así que se aplica aparte */
 const NB={u:{value:0},key:'directionalLightShadows[ i ].shadowNormalBias',ok:false};try{NB.ok=!!(THREE.ShaderChunk&&THREE.ShaderChunk.shadowmap_vertex&&THREE.ShaderChunk.shadowmap_vertex.includes(NB.key));}catch(e){}
@@ -3088,11 +3088,12 @@ function sunVec(){if(S.lightMode==='manual'){const A=(S.lightAz||0)*Math.PI/180,
    El sol toma ese color y la luz de ambiente (la de las caras en sombra) se va hacia el azul del cielo, como en la realidad */
 function kRGB(K){const t=K/100;let r,g,b;if(t<=66){r=255;g=99.4708025861*Math.log(t)-161.1195681661;b=t<=19?0:138.5177312231*Math.log(t-10)-305.0447927307;}else{r=329.698727446*Math.pow(t-60,-0.1332047592);g=288.1221695283*Math.pow(t-60,-0.0755148492);b=255;}return [r,g,b].map(x=>clamp(x,0,255)/255);}
 function lightTint(){const K=clamp(S.lightK||6500,1800,12000),n=kRGB(6500),nz=c=>{const q=c.map((x,i)=>x/n[i]),mx=Math.max(...q);return q.map(x=>x/mx);};
- const sun=nz(kRGB(K)),sky=nz(kRGB(12000)),warm=clamp((6500-K)/4000,0,1),cold=clamp((K-6500)/3500,0,1),af=0.45*warm+0.3*cold,amb=sky.map(x=>1+(x-1)*af),dim=1;
+ /* luz cálida suave y sombra fría: el sol se tiñe solo un poco, y la parte en sombra tira a lila (contraste luz cálida / sombra fría, todo muy velado) */
+ const warm=clamp((6500-K)/4000,0,1),cold=clamp((K-6500)/3500,0,1),sun=nz(kRGB(K)).map(x=>1+(x-1)*0.6),sky=nz(kRGB(12000)),lil=[0.84,0.83,1],af=0.55*warm+0.3*cold,amb=(warm>0?lil:sky).map(x=>1+(x-1)*af),dim=1;
  return {sun:sun.map(x=>x*dim),amb:amb.map(x=>x*dim),warm,cold,dim,neutral:Math.abs(K-6500)<1&&dim===1};}
 function skyTint(){try{const u=SKY.material.uniforms,V=themeVal,TN=lightTint(),top=new THREE.Color(V('top')),hor=new THREE.Color(V('hor')),gnd=new THREE.Color(V('gnd'));
  const M=S.theme==='light'&&MOODS[S.lightMood]&&MOODS[S.lightMood].top?MOODS[S.lightMood]:null,vl=document.getElementById('veil');
- if(vl){vl.style.background=M?M.veil:'none';vl.style.opacity=M?'1':'0';}
+ if(vl){vl.style.background='none';vl.style.opacity='0';}
  if(M){top.set(M.top);hor.set(M.hor);gnd.set(M.gnd);}
  else if(!TN.neutral){const sc=new THREE.Color(TN.sun[0],TN.sun[1],TN.sun[2]),ac=new THREE.Color(TN.amb[0],TN.amb[1],TN.amb[2]);
   hor.lerp(sc.clone().multiply(new THREE.Color(1,0.82,0.7)),0.5*TN.warm).lerp(ac,0.25*TN.cold);top.multiply(ac);if(TN.warm>0) top.lerp(new THREE.Color(0.55,0.45,0.6),0.25*TN.warm);
@@ -7255,8 +7256,8 @@ function lightApply(){saveS();rebuildModel();updateLight();D();}
 let _lq=0;function lightLater(){if(_lq) return;_lq=requestAnimationFrame(()=>{_lq=0;saveS();rebuildModel();updateLight();D();});}
 /* momentos del día: cada uno pone su temperatura y, con el sol según la hora, también la hora (sombras largas al atardecer) */
 /* tres momentos (la noche es el tema oscuro): el cielo, el suelo y una veladura de color sobre toda la escena, como en el juego de karts; las caras toman la temperatura de la luz */
-const MOODS={dia:{K:6500,h:12},tarde:{K:4700,h:17,top:'#7d9fcf',hor:'#f3dfb8',gnd:'#d4c39f',veil:'linear-gradient(180deg,rgba(255,196,120,.34) 0%,rgba(255,212,150,.2) 55%,rgba(255,222,180,.14) 100%)'},
- ocaso:{K:3000,h:19.5,top:'#5d5f9c',hor:'#f2a37f',gnd:'#bfa085',veil:'linear-gradient(180deg,rgba(140,100,190,.42) 0%,rgba(255,130,105,.36) 45%,rgba(255,175,135,.24) 100%)'}};
+const MOODS={dia:{K:6500,h:12},tarde:{K:5500,h:17,top:'#7d9fcf',hor:'#f3dfb8',gnd:'#d6d1c4',veil:'linear-gradient(180deg,rgba(255,196,120,.34) 0%,rgba(255,212,150,.2) 55%,rgba(255,222,180,.14) 100%)'},
+ ocaso:{K:4000,h:19.5,top:'#6a6ca8',hor:'#f2b08f',gnd:'#cdc3b8',veil:'linear-gradient(180deg,rgba(140,100,190,.42) 0%,rgba(255,130,105,.36) 45%,rgba(255,175,135,.24) 100%)'}};
 function lightAct(v){if(v.startsWith('mood:')){const k=v.slice(5),M=MOODS[k];if(M){S.lightK=M.K;S.lightMood=k==='dia'?'':k;if(M.h!=null&&S.lightMode!=='manual') S.sunHour=M.h;R('opt',{k:'lightMood',v:k});}}
  else if(v.startsWith('lq:')){S.shQ=+v.slice(3);R('opt',{k:'shQ',v:S.shQ});}
  else if(v.startsWith('lmode:')){const m=v.slice(6);if(m==='manual'&&S.lightMode!=='manual'){const sv=sunVec();S.lightAz=Math.round((Math.atan2(sv.v.x,sv.v.y)*180/Math.PI+360)%360);S.lightAlt=Math.round(clamp(sv.alt*180/Math.PI,15,89));}S.lightMode=m;R('opt',{k:'lightMode',v:m});}
