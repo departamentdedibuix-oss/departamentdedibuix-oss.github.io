@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.65-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.66-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.65 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.66 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1145,7 +1145,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.65', APP='infoGEOMETRIA3D';
+const VERSION='0.66.66', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4339,12 +4339,13 @@ function drawOverlay(){const g=OV.ctx,d=OV.d||1;g.setTransform(1,0,0,1,0,0);g.cl
  if(inf&&inf.al){const a=scr(inf.al.ref),b=scr(inf.p);if(a&&b){g.strokeStyle=INF_COL[inf.al.k]||'#888';g.lineWidth=1.4;g.setLineDash([2,4]);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.setLineDash([]);}}
  if(inf&&Inf.anchor&&inf.dir){const k=(inf.kind==='lock'||inf.kind==='from')?inf.dk:inf.kind,a=scr(Inf.anchor),b=scr(inf.p);
   if(a&&b){const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ex=dx/L*4000,ey=dy/L*4000;
-   g.strokeStyle=INF_COL[k]||'#fff';g.globalAlpha=.85;g.lineWidth=inf.kind==='lock'?1.8:1.1;g.setLineDash([7,6]);
+   g.strokeStyle=INF_COL[k]||'#fff';g.globalAlpha=.85;g.lineWidth=inf.kind==='lock'?3.1:1.1;g.setLineDash([7,6]);
    g.beginPath();g.moveTo(a.x-ex,a.y-ey);g.lineTo(a.x,a.y);g.moveTo(b.x,b.y);g.lineTo(b.x+ex,b.y+ey);g.stroke();g.globalAlpha=1;g.setLineDash([]);}
   if((k==='par'||k==='perp')&&inf.seg&&path(inf.seg)){g.strokeStyle=INF_COL.par;g.lineWidth=2.4;g.stroke();}}
- // vista previa
- for(const pl of pv.polys){if(pl.auto){const np=pl.pts.length,ns=pl.closed?np:np-1;g.strokeStyle=pl.col||TH.pv;g.lineWidth=pl.w||1.6;for(let i=0;i<ns;i++){const a=pl.pts[i],b=pl.pts[(i+1)%np];if(!path([a,b],false)) continue;const hid=!centerVisible(a.clone().add(b).multiplyScalar(.5));g.setLineDash(hid?[4,4]:[]);g.globalAlpha=hid?.55:1;g.stroke();}g.globalAlpha=1;g.setLineDash([]);continue;}
-  if(!path(pl.pts,pl.closed)) continue;if(pl.fill){g.fillStyle=pl.fill;g.fill();}if(pl.dash&&pl.col==='#ffc53a'){g.setLineDash([]);g.strokeStyle='#ffe8a8';g.lineWidth=pl.w||1.6;g.stroke();}g.setLineDash(pl.dash||[]);g.strokeStyle=pl.col||TH.pv;g.lineWidth=pl.w||1.6;g.stroke();}
+ // vista previa (con la dirección bloqueada, Mayúsculas o flechas, la línea que se dibuja va 2 px más gruesa: así se ve que está bloqueada)
+ const LKW=Inf.lock&&Inf.anchor?2:0;
+ for(const pl of pv.polys){if(pl.auto){const np=pl.pts.length,ns=pl.closed?np:np-1;g.strokeStyle=pl.col||TH.pv;g.lineWidth=(pl.w||1.6)+LKW;for(let i=0;i<ns;i++){const a=pl.pts[i],b=pl.pts[(i+1)%np];if(!path([a,b],false)) continue;const hid=!centerVisible(a.clone().add(b).multiplyScalar(.5));g.setLineDash(hid?[4,4]:[]);g.globalAlpha=hid?.55:1;g.stroke();}g.globalAlpha=1;g.setLineDash([]);continue;}
+  if(!path(pl.pts,pl.closed)) continue;if(pl.fill){g.fillStyle=pl.fill;g.fill();}if(pl.dash&&pl.col==='#ffc53a'){g.setLineDash([]);g.strokeStyle='#ffe8a8';g.lineWidth=pl.w||1.6;g.stroke();}g.setLineDash(pl.dash||[]);g.strokeStyle=pl.col||TH.pv;g.lineWidth=(pl.w||1.6)+LKW;g.stroke();}
  g.setLineDash([]);
  if(pv.grips) for(const gr of pv.grips){const q=scr(gr.p);if(!q) continue;g.setLineDash([]);g.lineWidth=1.2;g.strokeStyle='#3a2a00';
   if(gr.anchor){g.fillStyle='#fff';g.beginPath();g.arc(q.x,q.y,4.5,0,7);g.fill();g.stroke();g.fillStyle=AMARILLO;g.beginPath();g.arc(q.x,q.y,2.2,0,7);g.fill();continue;}
