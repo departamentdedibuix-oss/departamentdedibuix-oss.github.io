@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.67.4-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.67.5-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.67.4 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.67.5 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.67.4', APP='infoGEOMETRIA3D';
+const VERSION='0.67.5', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3555,9 +3555,13 @@ function curveOf(m,eid){const e0=m.e.get(eid);if(!e0) return null;const A=m.pos(
   /* círculo cerrado: el centro es la media de sus vértices. El que sale de tres puntos seguidos se desvía centésimas por el redondeo, y lo que se dibuja desde ese centro (un círculo de pie, una línea) no se une a los vértices del círculo */
   if(closed){const vs=new Set();for(const id of E){const e=m.e.get(id);if(e){vs.add(e.a);vs.add(e.b);}}const c2=new V3();for(const v of vs) c2.add(m.pos(v));c2.multiplyScalar(1/vs.size);return {edges:E,c:c2,r:[...vs].reduce((s2,v)=>s2+m.pos(v).distanceTo(c2),0)/vs.size,n:C.n,closed};}
   return {edges:E,c:C.c,r:C.r,n:C.n,closed};};
- for(const [,w] of nb(e0.b,e0.a)){if(!okLen(e0.b,w)) continue;const C=circ3(A,B,m.pos(w));if(C&&L0<C.r*1.05){const R=tryC(C);if(R) return R;}}
- for(const [,w] of nb(e0.a,e0.b)){if(!okLen(e0.a,w)) continue;const C=circ3(m.pos(w),A,B);if(C&&L0<C.r*1.05){const R=tryC(C);if(R) return R;}}
- return ellOf(m,eid);}
+ let R0=null;
+ for(const [,w] of nb(e0.b,e0.a)){if(R0) break;if(!okLen(e0.b,w)) continue;const C=circ3(A,B,m.pos(w));if(C&&L0<C.r*1.05){const R=tryC(C);if(R) R0=R;}}
+ for(const [,w] of nb(e0.a,e0.b)){if(R0) break;if(!okLen(e0.a,w)) continue;const C=circ3(m.pos(w),A,B);if(C&&L0<C.r*1.05){const R=tryC(C);if(R) R0=R;}}
+ if(R0&&R0.closed) return R0;
+ /* un trozo de una elipse (cerca de los extremos del eje) parece un arco de círculo: si la elipse da la vuelta entera o es más larga, manda la elipse (un solo centro) */
+ const El=ellOf(m,eid);if(El&&(!R0||El.closed||El.edges.length>R0.edges.length)) return El;
+ return R0;}
 /* círculo o arco escalado de forma desigual: ya no es un círculo, es una ELIPSE (un polígono regular deformado por afinidad).
    En una elipse así se cumple P(k-1)+P(k+1) = 2c·P(k) + (2-2c)·C, con c = cos del paso y C el centro: con 4 vértices seguidos se sacan c y C,
    y cada vértice siguiente se predice; se sigue la cadena mientras los vértices caigan donde toca. Así sigue siendo una sola curva, con un solo centro */
