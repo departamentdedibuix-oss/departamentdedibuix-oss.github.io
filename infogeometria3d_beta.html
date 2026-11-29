@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.68.8-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.68.9-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -394,7 +394,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.68.8 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.68.9 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1148,7 +1148,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.68.8', APP='infoGEOMETRIA3D';
+const VERSION='0.68.9', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3344,12 +3344,16 @@ function startState(){const g=0.67,k=1.2,q=startQ(),fs=fitState(q);fs.d*=k;fs.vh
 function startView(anim=true){if(Nav.ortho){try{setProj(false,false);}catch(e){console.warn(e);}}const fs=startState();
  if(anim) Tween.start(fs);else{Nav.q.copy(fs.q);Nav.target.copy(fs.t);Nav.dist=fs.d;Nav.vh=fs.vh;Nav.update();}App.view='conic';try{updateViewUI();}catch(e){}}
 /* cartel arriba a la izquierda del dibujo: qué proyección se ve y con qué campo visual */
-function projBadge(hot){const b=document.getElementById('projbadge');if(!b) return;const txt=Nav.ortho?t('pb_par'):t('pb_con')+' · '+t('pb_fov')+' '+Math.round(Nav.persp.fov)+'°';if(b._t!==txt){b._t=txt;b.textContent=txt;}
+function projBadge(hot){const b=document.getElementById('projbadge');if(!b) return;const txt=Nav.ortho?t('pb_par')+' · '+t('pb_fov')+' 0°':t('pb_con')+' · '+t('pb_fov')+' '+Math.round(Nav.persp.fov)+'°';if(b._t!==txt){b._t=txt;b.textContent=txt;}
  if(hot){b.classList.add('hot');clearTimeout(projBadge.tm);projBadge.tm=setTimeout(()=>b.classList.remove('hot'),900);}}
 /* campo visual con la lupa y Ctrl (o Mayús): arriba, más abierto (perspectiva forzada, hasta 120°); abajo, más cerrado, y por debajo de 5° pasa a proyección paralela. La pieza conserva su tamaño en pantalla */
-function fovDrag(dy){const cur=Nav.ortho?0:Nav.persp.fov;let f=cur-dy*0.3;f=Math.min(120,f);
- if(f<5){if(!Nav.ortho) setProj(true);projBadge(true);return;}
- f=Math.round(f*10)/10;if(Nav.ortho){Nav.persp.fov=S.fov=Math.max(5,f);setProj(false);}else{const vh=2*Nav.dist*Nav.tanH();Nav.persp.fov=f;S.fov=f;Nav.dist=vh/(2*Nav.tanH());}
+/* el valor se acumula entre movimientos: se baja hasta 0° (paralela) y se vuelve a subir con el mismo gesto, sin saltos */
+let FOVP=null;
+function fovDrag(dy){if(FOVP==null||(Nav.ortho&&FOVP>=3)||(!Nav.ortho&&Math.abs(FOVP-Nav.persp.fov)>0.6)) FOVP=Nav.ortho?0:Nav.persp.fov;
+ FOVP=clamp(FOVP-dy*0.3,0,120);let f=FOVP;
+ /* técnicamente la proyección paralela es un campo visual de 0°: por debajo de 3° se dibuja ya en paralela */
+ if(f<3){if(!Nav.ortho) setProj(true);projBadge(true);return;}
+ f=Math.round(f*10)/10;if(Nav.ortho){Nav.persp.fov=S.fov=f;setProj(false);}else{const vh=2*Nav.dist*Nav.tanH();Nav.persp.fov=f;S.fov=f;Nav.dist=vh/(2*Nav.tanH());}
  saveS();Nav.update();projBadge(true);try{const el=document.getElementById('cFov');if(el){el.value=S.fov;const v=document.getElementById('cFovV');if(v) v.textContent=Math.round(S.fov)+'°';}}catch(e){}}
 function setProj(o,rec=true){if(o===Nav.ortho) return;Tween.a=null;
  if(o) Nav.vh=2*Nav.dist*Nav.tanH(); else Nav.dist=Nav.vh/(2*Nav.tanH());
