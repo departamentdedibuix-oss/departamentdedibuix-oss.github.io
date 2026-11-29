@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.68.3-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.68.4-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.68.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.68.4 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.68.3', APP='infoGEOMETRIA3D';
+const VERSION='0.68.4', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4169,7 +4169,11 @@ Tools.list.extrude={vcbKey:'vcb_dist',lastD:null,lastF:null,tEnd:0,
  hint(){return this.ln?'h_extl2':this.f!=null?'h_ext2':'h_ext1';}};
 {const _pv=Tools.list.extrude.preview;Tools.list.extrude.preview=function(){const r=_pv.call(this);return this.f!=null&&this.snapLbl&&r!==NONE?{...r,label:t(this.snapLbl)}:r;};}
 Tools.list.offset={vcbKey:'vcb_dist',last:{},
- start(){this.f=null;this.open=false;Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return this.f!=null;},
+ start(){this.f=null;this.open=false;this.circ=null;Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return this.f!=null;},
+ /* un círculo: la equidistancia es otro círculo concéntrico y se mide por el radio que pasa por donde se hizo clic (el cursor va por ese radio) */
+ circPrep(P0){this.circ=null;const L=this.loop;if(!L||L.length<8) return;const A=arcOf(L);if(!A||Math.abs(Math.abs(A.n.dot(this.n))-1)>1e-3) return;
+  const flat=v=>v.addScaledVector(this.n,-v.dot(this.n));let u=P0?flat(P0.clone().sub(A.c)):null;if(!u||u.length()<A.r*0.05) u=flat(L[0].clone().sub(A.c));u.normalize();this.circ={c:A.c.clone(),r:A.r,u};},
+ circT(){const P=Inf.cur?.p;if(!P||!this.circ) return null;return P.clone().sub(this.circ.c).dot(this.circ.u);},
  move(e){if(this.f==null) this.hover=faceAt(e);},
  /* cadena de aristas seleccionadas (abierta o cerrada) */
  chainSel(){const m=App.model,E=[...Sel.e].map(id=>m.e.get(id)).filter(Boolean);if(!E.length) return null;
@@ -4192,11 +4196,11 @@ Tools.list.offset={vcbKey:'vcb_dist',last:{},
   if(this.f==null&&Sel.f.size>1&&!(()=>{const S0=surfaceOf([...Sel.f][0]);return S0.length===Sel.f.size&&S0.every(id=>Sel.f.has(id))&&!!this.surfPrep(S0);})()){const m=App.model,h=faceAt(e);const fid=h&&typeof h.tag==='number'&&Sel.f.has(h.tag)?h.tag:[...Sel.f][0],f=m.f.get(fid);if(!f) return null;
    this.multi=[...Sel.f].map(id=>m.f.get(id)).filter(Boolean).map(g=>{const L=g.loops[0].map(v=>m.pos(v));return {loop:L,O:L[0].clone(),B:basis(g.normal.clone())};});
    this.f=-3;this.open=false;this.n=f.normal.clone();this.loop=f.loops[0].map(id=>m.pos(id));this.O=this.loop[0].clone();this.B=basis(this.n);Inf.plane={n:this.n,p:this.O};return 'start';}if(this.f==null&&Sel.e.size&&!Sel.f.size){const c=this.chainSel();if(!c||c.bad){toast(t('toast_offchain'));return null;}
-   this.f=-1;this.open=!c.closed;this.n=c.n;this.loop=c.pts;this.O=c.pts[0].clone();this.B=basis(this.n);Inf.plane={n:this.n,p:this.O};return 'start';}
+   this.f=-1;this.open=!c.closed;this.n=c.n;this.loop=c.pts;this.O=c.pts[0].clone();this.B=basis(this.n);Inf.plane={n:this.n,p:this.O};if(!this.open) this.circPrep(Inf.cur?.p);return 'start';}
   if(this.f==null){const h0=faceAt(e);if(h0&&typeof h0.tag==='number'&&surfaceOf(h0.tag).length>1){const SD=this.surfPrep(surfaceOf(h0.tag));if(!SD){toast(t('toast_offsurf'));return null;}this.f=-2;this.surf=SD;return 'start';}}
   if(this.f==null){const h=faceAt(e);let fid=null;if(h&&typeof h.tag==='number') fid=h.tag;else if(Sel.f.size===1) fid=[...Sel.f][0];
    if(fid==null){if(h) toast(t('toast_ingroup'));return null;}
-   const m=App.model,f=m.f.get(fid);this.f=fid;this.n=f.normal.clone();this.loop=f.loops[0].map(id=>m.pos(id));this.O=this.loop[0].clone();this.B=basis(this.n);Inf.plane={n:this.n,p:this.O};return 'start';}
+   const m=App.model,f=m.f.get(fid);this.f=fid;this.n=f.normal.clone();this.loop=f.loops[0].map(id=>m.pos(id));this.O=this.loop[0].clone();this.B=basis(this.n);Inf.plane={n:this.n,p:this.O};this.circPrep(Inf.cur?.p||h?.p);return 'start';}
   if(performance.now()-this.t0<330&&this.c0&&Math.hypot(e.clientX-this.c0[0],e.clientY-this.c0[1])<8){const ld=this.last[this.f===-2?'s':this.f===-3?'m':'f'];if(ld==null) return null;this.commit(ld);return 'repeat';}
   this.commit(this.f===-2?this.surfDist():this.f===-3?Math.abs(this.dist()):this.dist());return 'end';},
  /* contornos de todas las caras seleccionadas; las que no tienen sitio se cuentan */
@@ -4266,7 +4270,7 @@ Tools.list.offset={vcbKey:'vcb_dist',last:{},
   return out;},
  surfDist(){const P=Inf.cur?.p;if(!P) return 0;let md=1e18;for(const L of this.surf.loops) for(let i=0;i<L.length;i++){const a=L[i].P,b=L[(i+1)%L.length].P,ab=b.clone().sub(a),tt=clamp(P.clone().sub(a).dot(ab)/(ab.lengthSq()||1),0,1);md=Math.min(md,a.clone().addScaledVector(ab,tt).distanceTo(P));}return md;},
  to2(p){const d=p.clone().sub(this.O);return [d.dot(this.B.u),d.dot(this.B.v)];},
- dist(){const P=Inf.cur?.p;if(!P) return 0;const q=this.to2(P),poly=this.loop.map(p=>this.to2(p));let md=1e18;
+ dist(){const P=Inf.cur?.p;if(!P) return 0;if(this.circ&&!this.open&&this.f!==-3){const tt=this.circT();return this.circ.r-Math.max(0,tt);}const q=this.to2(P),poly=this.loop.map(p=>this.to2(p));let md=1e18;
   if(this.open){let sg=1;for(let i=0;i<poly.length-1;i++){const a=poly[i],b=poly[i+1],d=segDist2D(q[0],q[1],{x:a[0],y:a[1]},{x:b[0],y:b[1]});if(d<md){md=d;sg=((b[0]-a[0])*(q[1]-a[1])-(b[1]-a[1])*(q[0]-a[0]))>=0?1:-1;}}return md*sg;}
   for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];md=Math.min(md,segDist2D(q[0],q[1],{x:a[0],y:a[1]},{x:b[0],y:b[1]}));}return pip(q,poly)?md:-md;},
  /* equidistancia de una cara: robusta con contornos de muchos tramos cortos (mano alzada, curvas). Los lados que se quedan sin sitio al desplazarlos se eliminan
@@ -4312,6 +4316,9 @@ Tools.list.offset={vcbKey:'vcb_dist',last:{},
  preview(){if(this.f==null){if(!(this.hover&&typeof this.hover.tag==='number')) return NONE;const S2=surfaceOf(this.hover.tag);return {polys:S2.length>1?surfOutline(S2):faceOutline(this.hover.tag),measure:''};}
   if(this.f===-2){const d=this.surfDist(),L=this.surfPts(d);return {polys:(L||[]).map(pts=>({pts,closed:true})),measure:fmtL(d)};}
   if(this.f===-3){const d=Math.max(0,this.dist()),M=this.multiLoops(d);return {polys:M.loops.map(pts=>({pts,closed:true})),measure:fmtL(d)};}
+  if(this.circ&&!this.open){/* el cursor se pega al radio auxiliar */const C=this.circ,tt=Math.max(0,this.circT()??C.r),Q=C.c.clone().addScaledVector(C.u,tt);if(Inf.cur) Inf.cur={...Inf.cur,p:Q.clone()};
+   const d=C.r-tt,R=this.offLoopsAll(d),g={pts:[C.c,C.c.clone().addScaledVector(C.u,Math.max(C.r,tt)*1.15)],dash:[7,5],col:INF_COL.par,w:1.6};
+   return {polys:[g,...(R?R.map(pts=>({pts,closed:true})):[])],measure:fmtL(Math.abs(d))};}
   const d=this.dist(),R=this.offLoopsAll(d);return R?{polys:R.map(pts=>({pts,closed:!this.open})),measure:fmtL(Math.abs(d))}:{polys:[],measure:fmtL(Math.abs(d))};},
  hint(){return this.f!=null?'h_off2':'h_off1';}};
 /* camino de la revolución: una cara seleccionada (su contorno) o una cadena de aristas */
