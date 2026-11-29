@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.67.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.67.2-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.67.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.67.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.67.1', APP='infoGEOMETRIA3D';
+const VERSION='0.67.2', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -5093,7 +5093,7 @@ addEventListener('keydown',e=>{
  if(ctrl&&(k==='y'||(k==='z'&&e.shiftKey))){e.preventDefault();doRedo();return;}
  if(ctrl) return;
  if(k===' '){e.preventDefault();if(Tools.cur&&Tools.cur.space&&Tools.cur.space(true,e)) return;setTool('select');/* elegir la flecha a propósito anula «repetir la última herramienta» con el botón derecho */App.lastCmd=null;}
- else if(k==='o'){toggleOpt('backEdges');toast(t('s_back')+(S.backEdges?' ✓':' ✕'));}else if(k==='t'){toggleOpt('showHidden');toast(t('v_hidden')+(S.showHidden?' ✓':' ✕'));}else if(k==='v') setTool('revolve');else if(k==='h') setTool('pan');
+ else if(k==='o'){toggleOpt('backEdges');toast(t('s_back')+(S.backEdges?' ✓':' ✕'));}else if(k==='t'){toggleOpt('showHidden');toast(t('v_hidden')+(S.showHidden?' ✓':' ✕'));}else if(k==='x'){toggleOpt('xray');toast(t('s_xray')+(S.xray?' ✓':' ✕'));}else if(k==='v') setTool('revolve');else if(k==='h') setTool('pan');
  else if(k==='l') setTool('line');else if(k==='r') setTool('rect');else if(k==='c') setTool('circle');else if(k==='a') setTool('arc');else if(k==='n') setTool('polygon');else if(k==='e') setTool('eraser');
  else if({m:'move',q:'rotate',s:'scale',p:'extrude',f:'offset'}[k]) setTool({m:'move',q:'rotate',s:'scale',p:'extrude',f:'offset'}[k]);
  else if(k==='g') makeGroup('group');
@@ -5219,7 +5219,7 @@ const MENUS={
   {i:'xcircle',k:'ctx_erase',f:eraseSel,kbd:'Supr'},null,
   {i:'select',k:'ctx_selall',f:selectAll,kbd:'Ctrl+A'},{i:'close',k:'e_selnone',f:()=>{Sel.clear();R('sel',{how:'clear'});},kbd:'Esc'},{i:'invert',k:'ctx_invert',f:invertSel,kbd:'Ctrl+Mayús+I'}],
  view:()=>[{i:'toolbars',k:'m_toolbars',sub:'toolbars'},null,{k:'c_grid',chk:()=>S.grid,f:()=>toggleOpt('grid')},{k:'c_axes',chk:()=>S.axes,f:()=>toggleOpt('axes')},null,
-  {i:'sShaded',k:'m_facestyle',sub:'styles'},{k:'s_xray',chk:()=>S.xray,f:()=>toggleOpt('xray')},{k:'s_back',kbd:'O',chk:()=>S.backEdges,f:()=>toggleOpt('backEdges')},{i:'shadow',k:'s_shadows',chk:()=>!!S.shadows,f:()=>setShadows(!S.shadows)},null,
+  {i:'sShaded',k:'m_facestyle',sub:'styles'},{k:'s_xray',kbd:'X',chk:()=>S.xray,f:()=>toggleOpt('xray')},{k:'s_back',kbd:'O',chk:()=>S.backEdges,f:()=>toggleOpt('backEdges')},{i:'shadow',k:'s_shadows',chk:()=>!!S.shadows,f:()=>setShadows(!S.shadows)},null,
   {i:S.theme==='light'?'moon':'sun',k:'tt_theme_s',f:()=>ACT.theme()},{i:'fullscreen',k:'tt_fs_s',f:()=>ACT.fs()}],
  toolbars:()=>TB_DEF.map(d=>({k:d.key,chk:()=>{const el=tbEl(d.id);return !!el&&!el.classList.contains('hide');},f:()=>toggleTb(d.id)})),
  styles:()=>['wire','shaded','textured'].map(s=>({k:'s_'+s,chk:()=>S.faceStyle===s,f:()=>setStyle(s)})),
@@ -5372,7 +5372,7 @@ const TB_DEF=[
  /* — arriba: vistas, navegación y estilo — */
  {id:'views',key:'tb_views',side:'t',collapse:1,icon:'vIso',items:[{view:'conic',i:'vConic',k:'v_conic',tt:'tt_vconic',chk:()=>!Nav.ortho},{view:'iso',i:'vIso',k:'v_iso',tt:'tt_viso',kbd:'6'},{view:'front',i:'vFront',k:'v_front',kbd:'2',sep:1,bar:1},{view:'top',i:'vTop',k:'v_top',kbd:'1'},{view:'right',i:'vRight',k:'v_right',kbd:'4'}]},
  /* estilos: un solo botón desplegable arriba con todos (el panel lateral de estilos ya no hace falta) */
- {id:'styles',key:'tb_styles',side:'t',collapse:1,fixed:1,cur:()=>({wire:'sWire',shaded:'sShaded',textured:'sTextured'})[S.faceStyle||'shaded']||'sShaded',items:[{style:'wire',i:'sWire',k:'s_wire'},{style:'shaded',i:'sShaded',k:'s_shaded'},{style:'textured',i:'sTextured',k:'s_textured'},{tog:'xray',i:'sXray',k:'s_xray',sep:1},{tog:'backEdges',i:'sBack',k:'s_back',kbd:'O'},{tog:'showHidden',i:'sTopo',k:'v_hidden',kbd:'T'}]},
+ {id:'styles',key:'tb_styles',side:'t',collapse:1,fixed:1,cur:()=>({wire:'sWire',shaded:'sShaded',textured:'sTextured'})[S.faceStyle||'shaded']||'sShaded',items:[{style:'wire',i:'sWire',k:'s_wire'},{style:'shaded',i:'sShaded',k:'s_shaded'},{style:'textured',i:'sTextured',k:'s_textured'},{tog:'xray',i:'sXray',k:'s_xray',kbd:'X',sep:1},{tog:'backEdges',i:'sBack',k:'s_back',kbd:'O'},{tog:'showHidden',i:'sTopo',k:'v_hidden',kbd:'T'}]},
  /* las sombras van aparte, en su propio botón: no se pliegan con los estilos */
  {id:'sun',key:'tb_shadows',side:'t',items:[{tog:'shadows',i:'shadow',k:'s_shadows',tt:'tt_shadows'}]},
 ];
