@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.80-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.81-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.80 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.81 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.80', APP='infoGEOMETRIA3D';
+const VERSION='0.66.81', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4990,7 +4990,7 @@ const SKY=new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position',new 
   if(uCloud>0.5&&z>0.0){/* nubes: un techo de nubes proyectado, más finas hacia el horizonte */vec2 uv=d.xy/(z+0.12)*1.6;float fp=length(fwidth(uv));
    float n=fbm(uv*0.9+vec2(3.0,1.0),fp*0.9),cov=smoothstep(0.50,0.78,n),sh=fbm(uv*0.9+vec2(3.3,1.2),fp*0.9);
    float fade=smoothstep(0.0,0.10,z)*0.85;vec3 cc=mix(uCloudC,uCloudS,smoothstep(0.55,0.85,sh)*0.7);c=mix(c,mix(cc,uHor,0.25*(1.0-smoothstep(0.0,0.35,z))),cov*fade);}
-  if(uGndT>0.5&&z<0.0&&cp.z>0.0){/* suelo: el rayo de la vista corta el plano geometral (z=0) */float tt=-cp.z/z;vec2 P=cp.xy+d.xy*tt;float fp=length(fwidth(P));
+  if(uGndT>0.5&&z<0.0&&cp.z>0.0){/* suelo: el rayo de la vista corta el plano geometral (z=0) */float tt=-cp.z/z;vec2 P=(cp.xy+d.xy*tt)*0.001;/* el modelo va en milímetros: la textura se calcula en metros */float fp=length(fwidth(P));
    vec3 gt=groundTex(P,fp);if(uDark>0.5) gt=mix(gt*0.32,uGnd,0.35);/* bruma hacia el horizonte: a lo lejos el suelo se funde con el color del horizonte */float far=1.0-smoothstep(0.0,0.16,-z);c=mix(gt,c,far*0.9);}
   float w=max(fwidth(z),1e-5)*0.9;c=mix(c,uLine,(1.0-smoothstep(0.0,w,abs(z)))*uLineA);
   gl_FragColor=vec4(c,1.0);
