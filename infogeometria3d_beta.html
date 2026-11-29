@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.68-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.69-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.68 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.69 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1145,7 +1145,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.68', APP='infoGEOMETRIA3D';
+const VERSION='0.66.69', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3263,19 +3263,7 @@ function render(){const _t0=performance.now();render._i(); const dt=performance.
 /* resolución de dibujo: en reposo, con el suavizado elegido; mientras se orbita, desplaza o amplía, sin sobremuestreo (se nota poco y va mucho más rápido). El modo ligero la baja aún más */
 let EXPORT_PR=0;
 function prWant(){if(EXPORT_PR) return EXPORT_PR;const b=devicePixelRatio||1;/* pantalla de alta densidad: ya es nítida sin sobremuestreo; la resolución no cambia nunca al navegar (cambiarla rehace el lienzo y da tirones) */if(b>=1.5&&!(S.ao&&!S.lite)) return S.lite?Math.min(b,1.25):Math.min(b,2);if(S.ao&&!S.lite) return Math.min(b*(AAF[S.aa]||1.5),3);/* con oclusión ambiental la resolución no cambia (su composición va a tamaño fijo) */const nav=(drag&&drag.mode)||Tween.a||performance.now()-(PF.navT||0)<600;if(S.lite) return nav?1:Math.min(b,1.25);return nav?Math.min(b,2):Math.min(b*(AAF[S.aa]||1.5),3);}
-/* línea auxiliar de la dirección (eje, paralela…): en 3D, para que los sólidos la tapen. Continua y fina (discontinua hacía un efecto moiré al alejarse);
-   con la dirección bloqueada (Mayúsculas o flechas) va un poco más gruesa, desde el momento en que se pulsa */
-const GUIDE={obj:null,mat:null};
-function guideUpdate(){const inf=Inf.cur,A=Inf.anchor,show=!!(Tools.cur&&App.mode==='edit'&&inf&&A&&inf.dir&&inf.p);
- if(!show){if(GUIDE.obj) GUIDE.obj.visible=false;return;}
- try{const k=(inf.kind==='lock'||inf.kind==='from')?inf.dk:inf.kind,P=inf.p.clone();let d2=inf.dir.clone().normalize();if(P.clone().sub(A).dot(d2)<0) d2.negate();
-  const BIG=Math.max(Nav.dist||1000,Nav.vh||1000)*40,p1=A.clone().addScaledVector(d2,-BIG),p2=P.clone().addScaledVector(d2,BIG);
-  if(!GUIDE.obj){GUIDE.mat=new LineMaterial({color:0xffffff,linewidth:1,transparent:true,opacity:.75,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3});
-   GUIDE.obj=new LineSegments2(new LineSegmentsGeometry(),GUIDE.mat);GUIDE.obj.frustumCulled=false;GUIDE.obj.renderOrder=7;scene.add(GUIDE.obj);}
-  GUIDE.obj.geometry.setPositions([A.x,A.y,A.z,p1.x,p1.y,p1.z,P.x,P.y,P.z,p2.x,p2.y,p2.z]);
-  const lk=!!Inf.lock||inf.kind==='lock';GUIDE.mat.color.set(INF_COL[lk&&Inf.lock?Inf.lock.kind:k]||INF_COL[k]||'#ffffff');GUIDE.mat.linewidth=lk?2.2:1;GUIDE.mat.opacity=lk?.9:.75;
-  if(MV.edgeMat&&MV.edgeMat.resolution) GUIDE.mat.resolution.copy(MV.edgeMat.resolution);GUIDE.obj.visible=true;}catch(e){if(GUIDE.obj) GUIDE.obj.visible=false;}}
-render._i=function(){try{guideUpdate();}catch(e){}
+render._i=function(){
  {const w=prWant();if(Math.abs(renderer.getPixelRatio()-w)>1e-3){renderer.setPixelRatio(w);renderer.setSize(view.clientWidth,view.clientHeight,false);}}
  updateSky();renderer.setClearColor((THEMES[S.theme]||THEMES.dark).hor);gridGroup.visible=S.grid;axesGroup.visible=S.axes;
  renderer.setScissorTest(false);renderer.setViewport(0,0,cv.clientWidth,cv.clientHeight);
@@ -4361,7 +4349,10 @@ function drawOverlay(){const g=OV.ctx,d=OV.d||1;g.setTransform(1,0,0,1,0,0);g.cl
  if(inf&&inf.kind==='from'&&inf.ref){const a=scr(inf.ref),b=scr(inf.p);if(a&&b){g.strokeStyle=INF_COL[inf.rk]||'#888';g.lineWidth=1.4;g.setLineDash([2,4]);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.setLineDash([]);}}
  if(inf&&inf.al){const a=scr(inf.al.ref),b=scr(inf.p);if(a&&b){g.strokeStyle=INF_COL[inf.al.k]||'#888';g.lineWidth=1.4;g.setLineDash([2,4]);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.setLineDash([]);}}
  if(inf&&Inf.anchor&&inf.dir){const k=(inf.kind==='lock'||inf.kind==='from')?inf.dk:inf.kind,a=scr(Inf.anchor),b=scr(inf.p);
-  /* (la línea auxiliar del eje se dibuja en 3D, en guideUpdate: así queda oculta detrás de los sólidos) */
+  /* línea auxiliar del eje, discontinua; con la dirección bloqueada (Mayúsculas o flechas) más gruesa, en cuanto se pulsa */
+  if(a&&b){const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ex=dx/L*4000,ey=dy/L*4000;
+   g.strokeStyle=INF_COL[k]||'#fff';g.globalAlpha=.85;g.lineWidth=(Inf.lock||inf.kind==='lock')?2.4:1.1;g.setLineDash([7,6]);
+   g.beginPath();g.moveTo(a.x-ex,a.y-ey);g.lineTo(a.x,a.y);g.moveTo(b.x,b.y);g.lineTo(b.x+ex,b.y+ey);g.stroke();g.globalAlpha=1;g.setLineDash([]);}
   if((k==='par'||k==='perp')&&inf.seg&&path(inf.seg)){g.strokeStyle=INF_COL.par;g.lineWidth=2.4;g.stroke();}}
  // vista previa
  for(const pl of pv.polys){if(pl.auto){const np=pl.pts.length,ns=pl.closed?np:np-1;g.strokeStyle=pl.col||TH.pv;g.lineWidth=pl.w||1.6;for(let i=0;i<ns;i++){const a=pl.pts[i],b=pl.pts[(i+1)%np];if(!path([a,b],false)) continue;const hid=!centerVisible(a.clone().add(b).multiplyScalar(.5));g.setLineDash(hid?[4,4]:[]);g.globalAlpha=hid?.55:1;g.stroke();}g.globalAlpha=1;g.setLineDash([]);continue;}
