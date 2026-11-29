@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.70.13-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.70.14-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -252,6 +252,7 @@ body.light #tip b{color:#0f3a66}body.light #tip{border-color:#2f7fd6}body.light 
 #ctxbadge b{color:#8cc6ff}#ctxbadge span{opacity:.75}body.light #ctxbadge{background:#ffffffee;color:#1d2530}body.light #ctxbadge b{color:#1d5fa8}
 #view.recording #ctxbadge{top:46px}
 #projbadge{position:absolute;top:10px;left:12px;padding:3px 10px;border-radius:12px;background:#0e2036b0;color:#e8f0fb;font-size:12px;pointer-events:none;white-space:nowrap;z-index:3;transition:opacity .3s}body.light #projbadge{background:#ffffffc8;color:#1d2530;border:1px solid #c9d4e4}#projbadge.hot{outline:2px solid var(--acc)}
+#viewbadge{position:absolute;top:38px;left:12px;padding:2px 10px;border-radius:12px;background:#2f6fd6;color:#fff;font-size:12px;font-weight:600;pointer-events:none;white-space:nowrap;z-index:3;transition:opacity .2s}#viewbadge.hide{opacity:0}
 #top #infogeo .aura-in,#top #infogeo .eje,#top #infogeo .cn,#top #infogeo #ig-flechas,#top #infogeo #ig-cruces,#top #infogeo #ig-lapiz,#top #infogeo #ig-cotad,#top #infogeo [stroke="url(#ig-reglag)"]{display:none!important}
 #top #infogeo .letras{transform:scale(1.03,1.16);transform-origin:760px 122px}
 #top #infogeo .titulo{stroke:#06101f;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
@@ -395,7 +396,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.70.13 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.70.14 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -646,7 +647,7 @@ body.light #infogeo .ver3{fill:#2563a8}
   <div id="inflegend" class="float" style="display:none"></div>
   <div id="cmdlog" data-tip="tt_cmdlog"><div id="cmdhist"></div><div id="cmdrow"><b id="cmdtool">›</b><span id="cmdin"></span><span id="cmdhint"></span><span id="cmdmeas"></span></div></div>
   <div id="ctxbadge"></div>
-  <div id="projbadge"></div>
+  <div id="projbadge"></div><div id="viewbadge" class="hide"></div>
   <div id="recbadge"><i></i><span>REC</span><span id="recTime">00:00</span></div>
  </main>
  <aside id="tray"><div class="strip"></div><div class="tbody"></div></aside>
@@ -1149,7 +1150,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.70.13', APP='infoGEOMETRIA3D';
+const VERSION='0.70.14', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3367,7 +3368,7 @@ function startView(anim=true){if(Nav.ortho){try{setProj(false,false);}catch(e){c
  if(anim) Tween.start(fs);else{Nav.q.copy(fs.q);Nav.target.copy(fs.t);Nav.dist=fs.d;Nav.vh=fs.vh;Nav.update();}App.view='conic';try{updateViewUI();}catch(e){}}
 /* cartel arriba a la izquierda del dibujo: qué proyección se ve y con qué campo visual */
 function viewNameNow(){if(!Nav.ortho) return '';const b=Nav.back();for(const k of ['front','back','top','bottom','left','right','iso']){const d=new V3(...VIEWS[k][0]).normalize();if(b.dot(d)>0.99999) return t('v_'+k);}return '';}
-function projBadge(hot){const b=document.getElementById('projbadge');if(!b) return;const vn=viewNameNow();const txt=Nav.ortho?(vn?t('pb_par')+' · '+vn:t('pb_par')+' · '+t('pb_fov')+' 0°'):t('pb_con')+' · '+t('pb_fov')+' '+Math.round(Nav.persp.fov)+'°';if(b._t!==txt){b._t=txt;b.textContent=txt;}
+function projBadge(hot){const b=document.getElementById('projbadge');if(!b) return;/* arriba, siempre la proyección y el campo visual; debajo, en otro cartel, la vista en la que estás (alzado, planta, perfil…) */const vn=viewNameNow(),vb=document.getElementById('viewbadge');if(vb){if(vb._t!==vn){vb._t=vn;if(vn) vb.textContent=vn;}vb.classList.toggle('hide',!vn);}const txt=Nav.ortho?t('pb_par')+' · '+t('pb_fov')+' 0°':t('pb_con')+' · '+t('pb_fov')+' '+Math.round(Nav.persp.fov)+'°';if(b._t!==txt){b._t=txt;b.textContent=txt;}
  if(hot){b.classList.add('hot');clearTimeout(projBadge.tm);projBadge.tm=setTimeout(()=>b.classList.remove('hot'),900);}}
 /* campo visual con la lupa y Ctrl (o Mayús): arriba, más abierto (perspectiva forzada, hasta 120°); abajo, más cerrado, y por debajo de 5° pasa a proyección paralela. La pieza conserva su tamaño en pantalla */
 /* el valor se acumula entre movimientos: se baja hasta 0° (paralela) y se vuelve a subir con el mismo gesto, sin saltos */
@@ -6026,10 +6027,12 @@ const PANEL={
   <div class="trow"><button class="tbtn" data-tact="cfg">${ICON.gear}${t('p_more')}</button></div>`;},
  shadows(){return lightHTML();},
  views(){const V=[['front','vFront','2'],['top','vTop','1'],['left','vLeft','3'],['back','vBack','5'],['bottom','vBottom','7'],['right','vRight','4'],['iso','vIso','6']];
-  return `<div class="tgrid g3">${V.map(([v,i,k])=>`<button class="tbtn sq${App.view===v?' on':''}"${v==='iso'?' style="grid-column:1/-1"':''} data-tact="view:${v}" data-tip-text="<b>${t('v_'+v)}</b> <kbd>${k}</kbd>">${ICON[i]}<span>${t('v_'+v)}</span></button>`).join('')}</div>
-  <div class="tsub">${t('projection')}</div>
+  /* primero la proyección (es la que manda) y después las vistas */
+  return `<div class="tsub">${t('projection')}</div>
   <div class="trow"><button class="tbtn${Nav.ortho?'':' on'}" data-tact="proj:0">${ICON.vConic}${t('p_conic')}</button></div>
   <div class="trow"><button class="tbtn${Nav.ortho?' on':''}" data-tact="proj:1">${ICON.ortho}${t('p_cyl')}</button></div>
+  <div class="tsub" style="margin-top:10px">${t('views')}</div>
+  <div class="tgrid g3">${V.map(([v,i,k])=>`<button class="tbtn sq${App.view===v?' on':''}"${v==='iso'?' style="grid-column:1/-1"':''} data-tact="view:${v}" data-tip-text="<b>${t('v_'+v)}</b> <kbd>${k}</kbd>">${ICON[i]}<span>${t('v_'+v)}</span></button>`).join('')}</div>
   <div style="display:flex;align-items:center;gap:6px;margin-top:12px"><div class="tsub" style="flex:1">${t('lab_title')}</div><button class="tbtn" style="flex:none;padding:3px 10px;font-size:12px" data-tact="lab:monge" data-tip-text="${t('tt_monge')}">ⓘ Monge</button></div>${LAB_SVG}${(()=>{const L=LAB(),on=!!(L&&L.on&&L.O),placing=App.tool==='labplace';
    const ck=(k,lab)=>`<label class="tchk"><input type="checkbox" data-tact="lab:${k}" ${labV(L||{},k)?'checked':''}>${t(lab)}</label>`;
    return `<div class="trow"><button class="tbtn${on||placing?' on':''}" data-tact="lab:on" data-tip-text="${t('tt_lab_on')}">${t(on?'lab_off':'lab_on')}</button>${on?`<button class="tbtn" data-tact="lab:place" data-tip-text="${t('tt_lab_place')}">${t('lab_place')}</button>`:(!placing&&L&&L.O?`<button class="tbtn" data-tact="lab:restore" data-tip-text="${t('tt_lab_restore')}">${t('lab_restore')}</button>`:'')}</div>`+(placing?`<p class="muted tnote">${t('lab_note0')}</p>`:'')+(on?`
