@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.82-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.83-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.82 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.83 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.82', APP='infoGEOMETRIA3D';
+const VERSION='0.66.83', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3119,10 +3119,11 @@ function lightTint(){const K=clamp(S.lightK||6500,1800,12000),n=kRGB(6500),nz=c=
 function skyTint(){try{const u=SKY.material.uniforms,V=themeVal,TN=lightTint(),top=new THREE.Color(V('top')),hor=new THREE.Color(V('hor')),gnd=new THREE.Color(V('gnd'));
  const M=S.theme==='light'&&MOODS[S.lightMood]&&MOODS[S.lightMood].top?MOODS[S.lightMood]:null,vl=document.getElementById('veil');
  if(vl){vl.style.background='none';vl.style.opacity='0';}
- if(M){top.set(M.top);hor.set(M.hor);gnd.set(M.gnd);}
+ /* el color de la luz tiñe sobre todo el suelo; al cielo apenas le llega */
+ if(M){top.set(M.top);hor.set(M.hor);gnd.set(M.gnd);if(!TN.neutral) gnd.lerp(gnd.clone().multiply(new THREE.Color(TN.sun[0],TN.sun[1],TN.sun[2])),0.5);}
  else if(!TN.neutral){const sc=new THREE.Color(TN.sun[0],TN.sun[1],TN.sun[2]),ac=new THREE.Color(TN.amb[0],TN.amb[1],TN.amb[2]);
-  hor.lerp(sc.clone().multiply(new THREE.Color(1,0.82,0.7)),0.5*TN.warm).lerp(ac,0.25*TN.cold);top.multiply(ac);if(TN.warm>0) top.lerp(new THREE.Color(0.55,0.45,0.6),0.25*TN.warm);
-  gnd.lerp(gnd.clone().multiply(sc),0.6);if(TN.dim<1){top.multiplyScalar(0.55);hor.multiplyScalar(0.75);gnd.multiplyScalar(0.7);}}
+  hor.lerp(sc.clone().multiply(new THREE.Color(1,0.82,0.7)),0.15*TN.warm).lerp(ac,0.08*TN.cold);top.lerp(top.clone().multiply(ac),0.3);if(TN.warm>0) top.lerp(new THREE.Color(0.55,0.45,0.6),0.08*TN.warm);
+  gnd.lerp(gnd.clone().multiply(sc),0.9);if(TN.dim<1){top.multiplyScalar(0.55);hor.multiplyScalar(0.75);gnd.multiplyScalar(0.7);}}
  /* nubes y suelo realista: toman el color de la luz (doradas al ocaso, con la cara en sombra lila) */
  {const dk=S.theme!=='light',sc=new THREE.Color(TN.sun[0],TN.sun[1],TN.sun[2]);u.uCloud.value=S.skyCl?1:0;u.uGndT.value=+S.gndT||0;u.uDark.value=dk?1:0;u.uGndK.value.copy(sc);
   const cl=new THREE.Color(1,1,1).lerp(hor.clone().multiply(sc),0.55*TN.warm),cs=new THREE.Color('#c3c8d6').lerp(top,0.35);if(dk){cl.multiplyScalar(0.32);cs.multiplyScalar(0.25);}u.uCloudC.value.copy(cl);u.uCloudS.value.copy(cs);}
@@ -5227,7 +5228,7 @@ Object.assign(L,{sec_align:['Alinear','Alinear','Align'],t_align:['Alinear con o
  h_align2:['Alinear: elige en el panel cómo se alinea cada eje · Intro acepta · Esc cancela','Alinear: tria al panell com s\'alinea cada eix · Intro accepta · Esc cancel·la','Align: choose each axis in the panel · Enter accepts · Esc cancels'],
  h_align3:['Alinear: el naranja es la referencia (clic en otro de los seleccionados para cambiarla) · Intro acepta · Esc cancela','Alinear: el taronja és la referència (clic en un altre dels seleccionats per a canviar-la) · Intro accepta · Esc cancel·la','Align: orange is the reference (click another selected body to change it) · Enter accepts · Esc cancels'],
  al_none:['No','No','No'],al_mid:['Centro','Centre','Center'],al_x_min:['Izquierda','Esquerra','Left'],al_x_max:['Derecha','Dreta','Right'],al_y_min:['Delante','Davant','Front'],al_y_max:['Detrás','Darrere','Back'],al_z_min:['Abajo','Baix','Bottom'],al_z_max:['Arriba','Dalt','Top'],
- al_grouped:['Lo he agrupado para poder alinearlo','L\'he agrupat per a poder alinear-lo','Grouped so it can be aligned'],al_on:['Encima','Damunt','On top'],al_under:['Debajo','Davall','Below'],
+ al_grouped:['Lo he agrupado para tratarlo como una sola pieza','L\'he agrupat per a tractar-lo com una sola peça','Grouped so it works as a single piece'],al_on:['Encima','Damunt','On top'],al_under:['Debajo','Davall','Below'],
  al_ok:['Aceptar','Acceptar','OK'],al_cancel:['Cancelar','Cancel·lar','Cancel'],al_title:['Alinear','Alinear','Align'],
  al_same:['Haz clic en otro cuerpo: ese ya es el que mueves','Fes clic en un altre cos: eixe ja és el que mous','Click another body: that one is the one you are moving'],
  al_floor_ok:['Apoyado en el suelo','Recolzat a terra','Dropped to the ground'],al_done:['Alineado','Alineat','Aligned']});
