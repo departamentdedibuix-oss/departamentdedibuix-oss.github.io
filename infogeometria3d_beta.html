@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.67.3-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.67.4-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.67.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.67.4 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.67.3', APP='infoGEOMETRIA3D';
+const VERSION='0.67.4', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -1169,7 +1169,7 @@ const L={
  recs:['Grabaciones','Gravacions','Recordings'], restore:['Vista inicial','Vista inicial','Home view'],
  views:['Vistas','Vistes','Views'], projection:['Proyección','Projecció','Projection'], test:['Prueba','Prova','Test'],
  v_top:['Planta','Planta','Top'], i_axis_x:['Eje rojo','Eix roig','Red axis'],i_axis_y:['Eje verde','Eix verd','Green axis'],i_axis_z:['Eje azul','Eix blau','Blue axis'],v_front:['Alzado','Alçat','Front'], v_left:['Perfil izq.','Perfil esq.','Left'], v_right:['Perfil der.','Perfil dret','Right'], v_back:['Posterior','Posterior','Back'], v_iso:['Isométrica','Isomètrica','Isometric'],
- v_conic:['Cónica','Cònica','Conic'],tt_vconic:['<b>Cónica</b><br>Vista de tres cuartos en proyección cónica: las líneas paralelas fugan.','<b>Cònica</b><br>Vista de tres quarts en projecció cònica: les línies paral·leles fuguen.','<b>Conic</b><br>Three-quarter view in conical projection: parallel lines converge.'],tt_viso:['<b>Isométrica</b> <kbd>6</kbd><br>Proyección paralela: las líneas paralelas siguen paralelas.','<b>Isomètrica</b> <kbd>6</kbd><br>Projecció paral·lela: les línies paral·leles continuen paral·leles.','<b>Isometric</b> <kbd>6</kbd><br>Parallel projection: parallel lines stay parallel.'],
+ v_conic:['Cónica','Cònica','Conic'],v_pconic:['Proyección cónica','Projecció cònica','Conical projection'],v_ppar:['Proyección paralela','Projecció paral·lela','Parallel projection'],tt_vconic:['<b>Proyección cónica</b><br>Las líneas paralelas fugan. La cámara no se mueve.','<b>Projecció cònica</b><br>Les línies paral·leles fuguen. La càmera no es mou.','<b>Conical projection</b><br>Parallel lines converge. The camera does not move.'],tt_vpar:['<b>Proyección paralela</b><br>Las líneas paralelas siguen paralelas. La cámara no se mueve (no pasa a isométrica).','<b>Projecció paral·lela</b><br>Les línies paral·leles continuen paral·leles. La càmera no es mou (no passa a isomètrica).','<b>Parallel projection</b><br>Parallel lines stay parallel. The camera does not move (it does not switch to isometric).'],tt_viso:['<b>Isométrica</b> <kbd>6</kbd><br>Proyección paralela: las líneas paralelas siguen paralelas.','<b>Isomètrica</b> <kbd>6</kbd><br>Projecció paral·lela: les línies paral·leles continuen paral·leles.','<b>Isometric</b> <kbd>6</kbd><br>Parallel projection: parallel lines stay parallel.'],
  p_persp:['Cónica','Cònica','Conic'], p_ortho:['Paralela','Paral·lela','Parallel'],p_conic:['Cónica','Cònica','Conic'],p_cyl:['Paralela (proyección cilíndrica)','Paral·lela (projecció cilíndrica)','Parallel (cylindrical projection)'],
  box:['Cubo de prueba','Cub de prova','Test box'], clear:['Borrar todo','Esborrar tot','Clear all'], measures:['Medidas','Mesures','Measurements'],
  t_select:['Seleccionar','Seleccionar','Select'], t_orbit:['Orbitar','Orbitar','Orbit'], t_pan:['Desplazar','Desplaçar','Pan'], t_zoom:['Zoom','Zoom','Zoom'],
@@ -1833,6 +1833,8 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
    if(dup.length){const es=new Set();for(const id of dup){for(const eid of this.f.get(id)?.edges||[]) es.add(eid);this.removeFace(id);}
     const kill=[...es].filter(eid=>{const e=this.e.get(eid);if(!e||e.faces.size!==2) return false;const [a,b]=[...e.faces].map(x=>this.f.get(x));return a&&b&&a.normal.dot(b.normal)>0.99999;});
     if(kill.length){const vs=new Set(kill.flatMap(id=>{const e=this.e.get(id);return [e.a,e.b];}));this.erase(kill,[]);for(const v of vs) this.heal(v);}}}
+  /* solo se funde con la vecina coplanaria si miran al mismo lado; si miran al revés (la pared nueva cae sobre una cara del sólido por dentro) se anulan después (cancelOpp) */
+  merge.splice(0,merge.length,...merge.filter(([a,b])=>{const id=this.ek.get(this._ekey(a,b)),E=id!=null&&this.e.get(id);if(!E||E.faces.size!==2) return false;const [F1,F2]=[...E.faces].map(x=>this.f.get(x));return F1&&F2&&F1.normal.dot(F2.normal)>0.9999;}));
   if(merge.length){const eids=merge.map(([a,b])=>this.ek.get(this._ekey(a,b))).filter(Boolean);this.erase(eids,[]);
    for(const [a,b] of merge){this.heal(a);this.heal(b);}}
   return true;};
@@ -2250,8 +2252,35 @@ const CSG=(()=>{const EPS=1e-3;
   const ext=Math.abs(reach-L)<0.5?0.5:0;const tm=new Model(),vm=new Map(),nv=id=>{if(!vm.has(id)){const q=this.pos(id).addScaledVector(n,0.5);vm.set(id,tm.vertex(q.x,q.y,q.z));}return vm.get(id);};
   const tf=tm.face(f.loops.map(l=>l.map(nv)));try{tm.pushPull(tf,-(L+0.5+ext));}catch(x){return false;}
   const Bt=tm._tris([...tm.f.keys()]);if(!Bt.length) return false;const Bpl=[...tm.f.values()].map(F=>({n:F.normal.clone(),d:F.normal.dot(tm.pos(F.loops[0][0]))}));
+  /* las líneas dibujadas sobre las caras (otra ventana marcada en la misma pared) no se pueden perder: se apuntan antes y se vuelven a grabar después */
+  const p0=this.pos(f.loops[0][0]),up=Math.abs(n.z)<.9?new V3(0,0,1):new V3(1,0,0),uu=new V3().crossVectors(up,n).normalize(),ww=new V3().crossVectors(n,uu),to2=q=>[q.dot(uu),q.dot(ww)],O2=f.loops[0].map(v=>to2(this.pos(v))),H2=f.loops.slice(1).map(l=>l.map(v=>to2(this.pos(v))));
+  const inCut=q=>{const dd=n.dot(q.clone().sub(p0));if(dd>1||dd<-(L+1)) return false;const q2=to2(q);return pip(q2,O2)&&!H2.some(h=>pip(q2,h));};
+  const keepL=[];for(const id of comp){for(const eid of this.f.get(id).edges){const e=this.e.get(eid);if(!e||e.faces.size!==2||f.edges.has(eid)) continue;const [a,b]=[...e.faces].map(x=>this.f.get(x));if(!a||!b||a.normal.dot(b.normal)<0.99999) continue;
+   const P1=this.pos(e.a),P2=this.pos(e.b);if(inCut(P1.clone().add(P2).multiplyScalar(.5))) continue;if(!keepL.some(k=>k[2]===eid)) keepL.push([P1,P2,eid]);}}
   const A=this._boolSide({f:[...comp]});const r=CSG.subtract(A.tris,Bt);if(!r||!r.length) return false;
-  this._boolPl={A:A.pl,B:Bpl};this._boolHard=A.hard;this._lastI=null;this._dropFaces(A.drop);this._preF=new Set(this.f.keys());this._addPolys(r);this._finish(false);try{boolSmooth(this);}catch(x){}return true;};
+  this._boolPl={A:A.pl,B:Bpl};this._boolHard=A.hard;this._lastI=null;this._dropFaces(A.drop);this._preF=new Set(this.f.keys());this._addPolys(r);this._finish(false);try{boolSmooth(this);}catch(x){}
+  if(keepL.length){try{const E0=new Set(this.e.keys()),nw=[];for(const [P1,P2] of keepL){const va=this.vertex(P1.x,P1.y,P1.z),vb=this.vertex(P2.x,P2.y,P2.z);if(va===vb) continue;const ex=this.ek.get(this._ekey(va,vb));if(ex!=null) continue;const id=this.edge(va,vb);if(id!=null&&!E0.has(id)) nw.push(id);}
+   if(nw.length){this.imprint(nw);const de=[];for(const id of nw){const e=this.e.get(id);if(e&&!e.faces.size) de.push(id);}for(const e of this.e.values()) if(!E0.has(e.id)&&!e.faces.size&&!de.includes(e.id)) de.push(e.id);if(de.length) this.erase(de,[]);}}catch(x){console.warn(x);}}
+  return true;};
+ /* caras del mismo plano que miran en sentidos contrarios y se solapan (la cara empujada que llega a la cara interior de una pared): se anulan donde se tocan.
+    Se parten las aristas del plano unas con otras, se rehacen las caras y cada trozo toma el sentido de la cara que lo cubría; donde le cubrían las dos, se quita */
+ P.cancelOpp=function(fid){const C=this.f.get(fid);if(!C||!C.normal) return false;const n=C.normal.clone(),d=n.dot(this.pos(C.loops[0][0])),inPl=v=>Math.abs(n.dot(this.pos(v))-d)<0.05;
+  const PF=[...this.f.values()].filter(f=>f.normal&&Math.abs(f.normal.dot(n))>0.9999&&f.loops.every(l=>l.every(inPl)));if(!PF.some(f=>f.normal.dot(n)<0)) return false;
+  const up=Math.abs(n.z)<.9?new V3(0,0,1):new V3(1,0,0),u=new V3().crossVectors(up,n).normalize(),w=new V3().crossVectors(n,u),to2=q=>[q.dot(u),q.dot(w)],P2=l=>l.map(v=>to2(this.pos(v)));
+  const rec=PF.map(f=>({id:f.id,o:P2(f.loops[0]),h:f.loops.slice(1).map(P2),n:f.normal.clone(),mat:f.mat,hid:f.hid}));const inR=(s2,r)=>pip(s2,r.o)&&!r.h.some(h=>pip(s2,h));
+  const samp=f=>{const out=[];try{for(const t of triFace(this,f)) out.push(to2(t[0].clone().add(t[1]).add(t[2]).multiplyScalar(1/3)));}catch(x){}return out;};
+  const RC=rec.find(r=>r.id===fid),opp=rec.filter(r=>r.n.dot(n)<0);if(!RC||!opp.some(r=>samp(this.f.get(r.id)).some(s2=>inR(s2,RC))||samp(C).some(s2=>inR(s2,r)))) return false;
+  /* partir las aristas del plano entre sí (vértices que caen encima y cruces) */
+  const ET=Model.TOL*5;let ch=true,g=0;while(ch&&g++<30){ch=false;const E=[...this.e.values()].filter(e=>inPl(e.a)&&inPl(e.b)),VS=new Set();for(const e of E){VS.add(e.a);VS.add(e.b);}
+   out:for(const e of E){if(!this.e.has(e.id)) continue;const A=this.pos(e.a),B=this.pos(e.b),dv=B.clone().sub(A),L2=dv.lengthSq();if(L2<1e-9) continue;const L=Math.sqrt(L2);
+    for(const v of VS){if(v===e.a||v===e.b) continue;const Q=this.pos(v),t=Q.clone().sub(A).dot(dv)/L2;if(t*L<=ET||(1-t)*L<=ET) continue;if(A.clone().addScaledVector(dv,t).distanceTo(Q)<ET){this.splitEdge(e.id,Q);ch=true;break out;}}
+    for(const o of E){if(o===e||!this.e.has(o.id)||o.a===e.a||o.a===e.b||o.b===e.a||o.b===e.b) continue;const OA=this.pos(o.a),OB=this.pos(o.b),r=segSeg(A,B,OA,OB);if(!r||r.dist>ET) continue;const LO=OA.distanceTo(OB);
+     if(r.s*L<=ET||(1-r.s)*L<=ET||r.t*LO<=ET||(1-r.t)*LO<=ET) continue;this.splitEdge(o.id,r.pt);this.splitEdge(e.id,r.pt);ch=true;break out;}}}
+  this.rebuildPlane(n,d,this.pos(C.loops[0][0]).addScaledVector(n,1e5));
+  const kill=[];for(const f of [...this.f.values()]){if(!f.normal||Math.abs(f.normal.dot(n))<0.9999||!f.loops.every(l=>l.every(inPl))) continue;const S2=samp(f);if(!S2.length) continue;const s2=S2[0],cov=rec.filter(r=>inR(s2,r)),pl=cov.some(r=>r.n.dot(n)>0),mi=cov.some(r=>r.n.dot(n)<0);
+   if(!cov.length||(pl&&mi)){kill.push(f.id);continue;}const want=pl?n:n.clone().negate();if(f.normal.dot(want)<0){f.loops=f.loops.map(l=>l.slice().reverse());f.normal=this.normalOf(f.loops[0]);}const r0=cov.find(r=>(r.n.dot(n)>0)===pl);if(r0&&r0.mat) f.mat={...r0.mat};if(r0&&r0.hid) f.hid=true;}
+  for(const id of kill) this.removeFace(id);const de=[];for(const e of this.e.values()) if(!e.faces.size&&inPl(e.a)&&inPl(e.b)) de.push(e.id);for(const id of de) this.removeEdge(id);
+  this.rehash();this.renorm();return true;};
  P._boolSide=function(o){const out={tris:[],pl:[],hard:[],drop:[],ins:[],fromIns:false};
   const add=(M,F)=>{for(const t of M._tris(F)) out.tris.push(t);const se=new Set();for(const id of F){const Fc=M.f.get(id);if(!Fc) continue;out.pl.push({n:Fc.normal.clone(),d:Fc.normal.dot(M.pos(Fc.loops[0][0]))});
    for(const eid of Fc.edges){if(se.has(eid)) continue;se.add(eid);const e=M.e.get(eid);if(!e||isSoft(M,e)) continue;out.hard.push([M.pos(e.a).clone(),M.pos(e.b).clone()]);}}};
@@ -2602,7 +2631,7 @@ const CMDS={
  load:{key:'cmd_load',apply:(m,p)=>{const r=m.fromJSON(p.model);try{const n=purgeLoose(m);if(n) setTimeout(()=>{try{toast(t('toast_purged').replace('%n',n));}catch(e){}},300);}catch(e){console.warn(e);}return r;}},
  edges:{key:'cmd_edges',apply:(m,p)=>{const ids=m.addPolyline(p.pts,p.closed,p.eye,!!p.of);/* lo que dibuja el usuario es arista marcada, aunque caiga sobre una superficie suave */for(const id of ids||[]){const e=m.e.get(id);if(e){e.hard=true;e.soft=false;if(p.cv) e.curve=true;}}if(p.ctl&&p.ctl.length>=2){m.spl=(m.spl||[]).filter(r=>splLive(m,r));m.spl.push({c:p.ctl.map(q=>q.slice()),cl:!!p.closed});}return ids;}},
  erase:{key:'cmd_erase',apply:(m,p)=>{/* al borrar una línea, el punto donde tocaba otra arista recta desaparece (la arista vuelve a ser una sola, sin un «punto final» fantasma) */const vs=new Set();for(const id of p.e||[]){const e=m.e.get(id);if(e){vs.add(e.a);vs.add(e.b);}}const r=m.erase(p.e||[],p.f||[],p.i||[]);for(const v of vs) if(m.v.has(v)){try{m.heal(v);}catch(x){}}return r;}},
- pushpull:{key:'cmd_pushpull',apply:(m,p)=>{if(!p.nf&&p.d<0){try{if(m.pushCut(p.f,p.d)) return;}catch(x){console.warn(x);}}return m.pushPull(p.f,p.d,!!p.nf);}},
+ pushpull:{key:'cmd_pushpull',apply:(m,p)=>{const F0=new Set(m.f.keys()),r=m.pushPull(p.f,p.d,!!p.nf);/* si la cara empujada llega a otra cara del mismo plano que mira al revés (atravesar una pared), las dos se anulan donde se solapan y queda el hueco */try{const done=new Set();for(const id of [...m.f.keys()]){if(F0.has(id)) continue;const f=m.f.get(id);if(!f||!f.normal) continue;const n=f.normal,k=(n.x>0||(n.x===0&&(n.y>0||(n.y===0&&n.z>0)))?1:-1),key=[n.x*k,n.y*k,n.z*k,k*n.dot(m.pos(f.loops[0][0]))].map(x=>Math.round(x*(Math.abs(x)>2?10:1e4))).join(',');if(done.has(key)) continue;done.add(key);m.cancelOpp(id);}}catch(x){console.warn(x);}return r;}},
  /* extruir varias caras a la vez, cada una por su normal: se localizan por su centro (al extruir una, los números de las otras pueden cambiar) */
  pushmulti:{key:'cmd_pushpull',apply:(m,p)=>{const sig=(p.f||[]).map(id=>{const f=m.f.get(id);if(!f) return null;const L=f.loops[0].map(v=>m.pos(v)),c=L.reduce((a,q)=>a.add(q),new V3()).multiplyScalar(1/L.length);return {id,c,n:f.normal.clone()};}).filter(Boolean);
   const find=g=>{const ok=f=>{if(!f||f.normal.dot(g.n)<0.9999) return false;const L=f.loops[0].map(v=>m.pos(v)),c=L.reduce((a,q)=>a.add(q),new V3()).multiplyScalar(1/L.length);return c.distanceTo(g.c)<0.05;};if(ok(m.f.get(g.id))) return g.id;for(const f of m.f.values()) if(ok(f)) return f.id;return null;};
@@ -3528,6 +3557,27 @@ function curveOf(m,eid){const e0=m.e.get(eid);if(!e0) return null;const A=m.pos(
   return {edges:E,c:C.c,r:C.r,n:C.n,closed};};
  for(const [,w] of nb(e0.b,e0.a)){if(!okLen(e0.b,w)) continue;const C=circ3(A,B,m.pos(w));if(C&&L0<C.r*1.05){const R=tryC(C);if(R) return R;}}
  for(const [,w] of nb(e0.a,e0.b)){if(!okLen(e0.a,w)) continue;const C=circ3(m.pos(w),A,B);if(C&&L0<C.r*1.05){const R=tryC(C);if(R) return R;}}
+ return ellOf(m,eid);}
+/* círculo o arco escalado de forma desigual: ya no es un círculo, es una ELIPSE (un polígono regular deformado por afinidad).
+   En una elipse así se cumple P(k-1)+P(k+1) = 2c·P(k) + (2-2c)·C, con c = cos del paso y C el centro: con 4 vértices seguidos se sacan c y C,
+   y cada vértice siguiente se predice; se sigue la cadena mientras los vértices caigan donde toca. Así sigue siendo una sola curva, con un solo centro */
+function ellOf(m,eid){const e0=m.e.get(eid);if(!e0) return null;const P=v=>m.pos(v);
+ const nb=(v,excl)=>{const out=[];for(const id of m.v.get(v)?.edges||[]){const e=m.e.get(id);if(!e) continue;const w=e.a===v?e.b:e.a;if(w===excl) continue;out.push([id,w]);}return out;};
+ const L0=P(e0.a).distanceTo(P(e0.b));if(L0<1e-6) return null;
+ const fit=(q0,q1,q2,q3)=>{const lhs=q0.clone().add(q2).sub(q1).sub(q3),rhs=q1.clone().sub(q2).multiplyScalar(2),rr=rhs.lengthSq();if(rr<1e-12) return null;const c=lhs.dot(rhs)/rr;if(!(c>0.5&&c<0.99995)) return null;
+  if(lhs.distanceTo(rhs.clone().multiplyScalar(c))>L0*0.01+0.02) return null;const C=q0.clone().add(q2).addScaledVector(q1,-2*c).multiplyScalar(1/(2-2*c));return {c,C};};
+ const tol=v=>L0*0.03+0.05;
+ for(const [i2,w2] of nb(e0.b,e0.a)) for(const [i3,w3] of nb(w2,e0.b)){const F=fit(P(e0.a),P(e0.b),P(w2),P(w3));if(!F) continue;const {c,C}=F;
+  const n=new V3().crossVectors(P(e0.b).sub(P(e0.a)),P(w2).sub(P(e0.b))).normalize();if(!(n.lengthSq()>0.5)) continue;
+  /* sigue en un sentido y luego en el otro, prediciendo cada vértice */
+  const go=(a,b,stop,E,seen)=>{for(let g=0;g<4000;g++){const Q=P(b).multiplyScalar(2*c).addScaledVector(C,2-2*c).sub(P(a));let best=null,bd=tol();
+    for(const [id,w] of nb(b,a)){if(seen.has(id)) continue;const d=P(w).distanceTo(Q);if(d<bd){bd=d;best=[id,w];}}if(!best) return false;E.push(best[0]);seen.add(best[0]);if(best[1]===stop) return true;a=b;b=best[1];}return false;};
+  const E=[eid],seen=new Set([eid]);const closed=go(e0.a,e0.b,e0.a,E,seen);if(!closed){const E2=[];go(e0.b,e0.a,null,E2,seen);E.unshift(...E2.reverse());}
+  if(E.length<(closed?6:6)) continue;
+  const vs=new Set();for(const id of E){const e=m.e.get(id);if(e){vs.add(e.a);vs.add(e.b);}}
+  if([...vs].some(v=>Math.abs(n.dot(P(v).sub(C)))>L0*0.02+0.05)) continue;
+  let cc=C.clone();if(closed){cc=new V3();for(const v of vs) cc.add(P(v));cc.multiplyScalar(1/vs.size);}
+  const r=[...vs].reduce((s2,v)=>s2+P(v).distanceTo(cc),0)/vs.size;return {edges:E,c:cc,r,n,closed,ell:true};}
  return null;}
 const CURV={list:null,by:new Map()};
 function cardPts(m,c){if(c._card) return c._card;const out=[];try{const n=c.n.clone().normalize(),N=c.edges.length;if(N<3){c._card=out;return out;}
@@ -3977,15 +4027,17 @@ Tools.list.rotate={vcbKey:'vcb_ang',copyable:1,
   if(this.R&&this.Rp&&!this.axDrag2){this.commit(this.ang());setHint();}},
  key(k){if(this.R) return false;const ax={ArrowRight:'x',ArrowLeft:'y',ArrowUp:'z'}[k];Inf.planeLock=(!ax||Inf.planeLock===ax)?null:ax;if(this.C&&Inf.planeLock){this.PL={n:AXES[Inf.planeLock].clone(),p:this.C.clone()};Inf.plane={n:this.PL.n,p:this.C};}},
  ang(){const P=Inf.cur?.p;if(!P||!this.R) return 0;const n=this.PL.n;const d=P.clone().sub(this.C);d.addScaledVector(n,-d.dot(n));if(d.length()<1e-6) return 0;d.normalize();
-  let a=Math.atan2(new V3().crossVectors(this.R,d).dot(n),this.R.dot(d));const deg=a*180/Math.PI,sn=Math.round(deg/15)*15;/* imán del ángulo bien marcado: 5° alrededor de cada 15°, 8° en los rectos */this.snap=Math.abs(deg-sn)<(sn%90===0?8:5);if(this.snap) a=sn*Math.PI/180;return a;},
+  let a=Math.atan2(new V3().crossVectors(this.R,d).dot(n),this.R.dot(d));/* giro libre; con Mayús mantenida salta a los ángulos rectos (0, 90, 180, 270°) */this.snap=!!SHIFT.held;if(this.snap) a=Math.round(a/(Math.PI/2))*(Math.PI/2);return a;},
+ /* eje de giro: perpendicular al transportador, fino, de trazo y punto y del mismo color */
+ axis(C,n,r){const col=Math.abs(n.z)>.99?INF_COL.z:Math.abs(n.x)>.99?INF_COL.x:Math.abs(n.y)>.99?INF_COL.y:INF_COL.par,L=r*4.5;return {pts:[C.clone().addScaledVector(n,-L),C.clone().addScaledVector(n,L)],dash:[16,5,2,5],col,w:1.1};},
  M(a){return MX.about(MX.R(this.PL.n,a),this.C);},
  commit(a){if(Math.abs(a)<1e-6){this.start();return;}this.last={a,copy:this.copy,C:this.C.clone(),n:this.PL.n.clone()};commitXform([this.M(a)],this.copy);this.start();},
  vcb(txt){const ar=parseArr(txt);if(ar){const L=this.last;if(!L?.copy) return false;doUndo();const ms=[];for(let k=1;k<=ar.n;k++){const s=ar.div?k/ar.n:k;ms.push(MX.about(MX.R(L.n,L.a*s),L.C));}commitXform(ms,true);return true;}
   if(!this.R) return false;const mm=txt.trim().replace(',','.').match(/^(-?\d*\.?\d+)\s*°?$/);if(!mm) return false;let a=+mm[1]*Math.PI/180;if(this.ang()<0&&a>0) a=-a;this.commit(a);return true;},
  radius(P){return Nav.wpp(P)*46;},
  preview(){const P=Inf.cur?.p;if(!P) return NONE;
-  if(!this.C){const pl=this.plane0(Inf.cur);return {polys:protractor(P,pl.n,this.radius(P)),measure:''};}
-  const r=this.radius(this.C),polys=protractor(this.C,this.PL.n,r);
+  if(!this.C){const pl=this.plane0(Inf.cur),r0=this.radius(P);return {polys:[...protractor(P,pl.n,r0),this.axis(P,pl.n,r0)],measure:''};}
+  const r=this.radius(this.C),polys=[...protractor(this.C,this.PL.n,r),this.axis(this.C,this.PL.n,r)];
   if(!this.R){if(this.axDrag&&this.dn){/* arrastrando: como al dibujar una línea sobre un eje, discontinua y en su color hasta el cursor */const k=this.axDrag,ax=AXES[k],Q=this.C.clone().addScaledVector(ax,P.clone().sub(this.C).dot(ax));polys.push({pts:[this.C,Q],dash:[6,4],col:INF_COL[k],w:2});return {polys,measure:''};}polys.push({pts:[this.C,P],dash:[6,4]});return {polys,measure:''};}
   const a=this.ang(),d=this.R.clone().applyAxisAngle(this.PL.n,a);
   polys.push({pts:[this.C,this.C.clone().addScaledVector(this.R,r*1.3)],dash:[6,4]},{pts:[this.C,this.C.clone().addScaledVector(d,r*1.3)],w:this.snap?3.6:2.4,col:this.snap?'#ff8c1a':undefined},...xfPolys(this.M(a)));
@@ -5134,7 +5186,7 @@ addEventListener('pointerdown',()=>{CTRLTAP.solo=false;},true);addEventListener(
 function applyVCB(txt){VCB.set('');if(!Tools.cur) return;cmdLog('   › '+txt);const ok=Tools.cur.vcb(txt);R('vcb',{tool:App.tool,txt,ok});if(!ok) toast(t('toast_vcbbad'));setHint();D();}
 /* Mayúsculas: mientras se mantiene, bloquea la dirección actual. Si al pulsarla no había dirección, se bloquea en cuanto aparece una (o la del cursor) */
 const SHIFT={held:false};
-function shiftTryLock(){if(!SHIFT.held||Inf.lock||!Inf.anchor||!Inf.cur) return;const c=Inf.cur;let dir=null,kind=null;
+function shiftTryLock(){if(!SHIFT.held||Inf.lock||!Inf.anchor||!Inf.cur) return;if(App.tool==='rotate'&&Tools.cur&&Tools.cur.R){D();return;}const c=Inf.cur;let dir=null,kind=null;
  if(c.dir&&c.kind!=='lock'){dir=c.dir.clone();kind=c.kind==='from'?c.dk:c.kind;}
  else if(c.p&&c.p.distanceTo(Inf.anchor)>Nav.wpp(Inf.anchor)*12){dir=c.p.clone().sub(Inf.anchor);if(Inf.plane) dir.addScaledVector(Inf.plane.n,-dir.dot(Inf.plane.n));if(dir.length()<1e-6) return;dir.normalize();
   const ax=['x','y','z'].find(a=>Math.abs(Math.abs(dir.dot(AXES[a]))-1)<1e-3);kind=ax||'par';}
@@ -5142,7 +5194,7 @@ function shiftTryLock(){if(!SHIFT.held||Inf.lock||!Inf.anchor||!Inf.cur) return;
 addEventListener('blur',()=>{SHIFT.held=false;if(Inf.lock&&Inf.lock.shift){Inf.lock=null;D();}});
 /* al pulsar o soltar Mayúsculas se recalcula enseguida el punto bajo el cursor (sin esperar a mover el ratón): la línea se bloquea o se suelta en el acto */
 function reInfer(){try{if(!Tools.cur||App.mode!=='edit'||CLIP.mx==null) return;const r=infer(CLIP.mx,CLIP.my);if(!r) return;Inf.cur=r;Tools.cur.move?.({clientX:CLIP.mx,clientY:CLIP.my,shiftKey:SHIFT.held,ctrlKey:false,metaKey:false,altKey:false,buttons:0,button:0,target:cv,preventDefault(){},stopPropagation(){}},Inf.cur);}catch(e){}}
-addEventListener('keyup',e=>{if(e.key===' '&&Tools.cur&&Tools.cur.space) Tools.cur.space(false);if(e.key==='Shift'){SHIFT.held=false;if(Inf.lock&&Inf.lock.shift){Inf.lock=null;reInfer();D();}}});
+addEventListener('keyup',e=>{if(e.key===' '&&Tools.cur&&Tools.cur.space) Tools.cur.space(false);if(e.key==='Shift'){SHIFT.held=false;if(App.tool==='rotate') D();if(Inf.lock&&Inf.lock.shift){Inf.lock=null;reInfer();D();}}});
 $('#vcb').addEventListener('input',e=>{VCB.buf=e.target.value;e.target.classList.toggle('typing',!!VCB.buf);});
 $('#vcb').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=e.target.value;if(v) applyVCB(v);e.target.blur();}else if(e.key==='Escape'){VCB.set('');e.target.blur();}});
 /* ============ ACCIONES ============ */
@@ -5373,7 +5425,7 @@ const TB_DEF=[
  {id:'q_mesh',key:'sec_mesh',side:'q',items:['ffd','subdiv','terrain','thick'].map(tl=>({tool:tl,i:tl,k:'t_'+tl,tt:'tt_'+tl}))},
  {id:'q_eng',key:'sec_eng',side:'q',items:['arrl','arrp','arrpath','unfold','cutpl','section'].map(tl=>({tool:tl,i:tl,k:'t_'+tl,tt:'tt_'+tl}))},
  /* — arriba: vistas, navegación y estilo — */
- {id:'views',key:'tb_views',side:'t',collapse:1,icon:'vIso',items:[{view:'conic',i:'vConic',k:'v_conic',tt:'tt_vconic',chk:()=>!Nav.ortho},{view:'iso',i:'vIso',k:'v_iso',tt:'tt_viso',kbd:'6'},{view:'front',i:'vFront',k:'v_front',kbd:'2',sep:1,bar:1},{view:'top',i:'vTop',k:'v_top',kbd:'1'},{view:'right',i:'vRight',k:'v_right',kbd:'4'}]},
+ {id:'views',key:'tb_views',side:'t',collapse:1,fixed:1,cur:()=>!Nav.ortho?'vConic':({iso:'vIso',front:'vFront',top:'vTop',right:'vRight'})[App.view]||'ortho',items:[{view:'conic',i:'vConic',k:'v_pconic',tt:'tt_vconic',chk:()=>!Nav.ortho},{i:'ortho',k:'v_ppar',tt:'tt_vpar',chk:()=>Nav.ortho,f:()=>{setProj(true);}},{view:'iso',i:'vIso',k:'v_iso',tt:'tt_viso',kbd:'6',sep:1},{view:'front',i:'vFront',k:'v_front',kbd:'2'},{view:'top',i:'vTop',k:'v_top',kbd:'1'},{view:'right',i:'vRight',k:'v_right',kbd:'4'}]},
  /* estilos: un solo botón desplegable arriba con todos (el panel lateral de estilos ya no hace falta) */
  {id:'styles',key:'tb_styles',side:'t',collapse:1,fixed:1,cur:()=>({wire:'sWire',shaded:'sShaded',textured:'sTextured'})[S.faceStyle||'shaded']||'sShaded',items:[{style:'wire',i:'sWire',k:'s_wire'},{style:'shaded',i:'sShaded',k:'s_shaded'},{style:'textured',i:'sTextured',k:'s_textured'},{tog:'xray',i:'sXray',k:'s_xray',kbd:'X',sep:1},{tog:'backEdges',i:'sBack',k:'s_back',kbd:'O'},{tog:'showHidden',i:'sTopo',k:'v_hidden',kbd:'T'}]},
  /* las sombras van aparte, en su propio botón: no se pliegan con los estilos */
@@ -5421,7 +5473,7 @@ function buildToolbars(){if(!S.tb||S.tbv!==10){S.tb=TB_DEFAULT();S.tbv=10;}
  syncTbState();updateUndoUI();$$('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===App.tool));requestAnimationFrame(()=>{fitDock();centerIcons();});}
 function saveTb(){S.tb={hidden:[]};S.tbv=10;saveS();}
 /* plegado según el ancho real: Navegación → Estilo → Vistas pasan a un botón desplegable; en móvil, siempre */
-function fitDock(){const top=$('#top');if(!top) return;const order=['views'];
+function fitDock(){const top=$('#top');if(!top) return;const order=[];
  if(innerWidth<=760){order.forEach(id=>tbEl(id)?.classList.add('collapsed'));return;}
  order.forEach(id=>tbEl(id)?.classList.remove('collapsed'));
  /* el logo va centrado: los botones de la izquierda no pueden llegar hasta él */
@@ -5464,7 +5516,7 @@ t_skin:['Piel','Pell','Skin'],cmd_skin:['Piel (superficie alabeada)','Pell','Ski
 
 Object.assign(L,{t_place:['Colocar componente','Col·locar component','Place component'],
  tt_move:['<b>Mover</b> <kbd>M</kbd><br>Clic en un punto base y clic en el destino. <b>Ctrl</b>: copiar. Tras copiar escribe <b>x5</b> (5 copias) o <b>/5</b> (5 divisiones).','<b>Moure</b> <kbd>M</kbd><br>Clic en un punt base i clic en la destinació. <b>Ctrl</b>: copiar. Després de copiar escriu <b>x5</b> o <b>/5</b>.','<b>Move</b> <kbd>M</kbd><br>Click a base point, then the target. <b>Ctrl</b>: copy. After copying type <b>x5</b> or <b>/5</b>.'],
- tt_rotate:['<b>Rotar</b> <kbd>Q</kbd><br>Centro del transportador, punto de referencia y ángulo. <b>Ctrl</b>: copiar (matriz polar con <b>x6</b> o <b>/6</b>). Flechas: plano.','<b>Rotar</b> <kbd>Q</kbd><br>Centre del transportador, punt de referència i angle. <b>Ctrl</b>: copiar (matriu polar amb <b>x6</b> o <b>/6</b>). Fletxes: pla.','<b>Rotate</b> <kbd>Q</kbd><br>Protractor centre, reference point and angle. <b>Ctrl</b>: copy (polar array with <b>x6</b> or <b>/6</b>). Arrows: plane.'],
+ tt_rotate:['<b>Rotar</b> <kbd>Q</kbd><br>Centro del transportador, punto de referencia y ángulo. <b>Ctrl</b>: copiar (matriz polar con <b>x6</b> o <b>/6</b>). <b>Mayús</b>: saltos de 90°. Flechas: plano.','<b>Rotar</b> <kbd>Q</kbd><br>Centre del transportador, punt de referència i angle. <b>Ctrl</b>: copiar (matriu polar amb <b>x6</b> o <b>/6</b>). <b>Maj</b>: salts de 90°. Fletxes: pla.','<b>Rotate</b> <kbd>Q</kbd><br>Protractor centre, reference point and angle. <b>Ctrl</b>: copy (polar array with <b>x6</b> or <b>/6</b>). <b>Shift</b>: 90° steps. Arrows: plane.'],
  tt_scale:['<b>Escalar</b> <kbd>S</kbd><br>Selecciona y aparecen <b>tiradores amarillos</b> en vértices y puntos medios. Vértice: proporcional; punto medio: en una dirección. Escala desde el punto opuesto; con <kbd>Ctrl</kbd>, desde el centro. Escribe el factor (<b>1,5</b>) o una medida (<b>300mm</b>).','<b>Escalar</b> <kbd>S</kbd><br>Selecciona i apareixen <b>tiradors grocs</b> en vèrtexs i punts mitjans. Vèrtex: proporcional; punt mitjà: en una direcció. Escala des del punt oposat; amb <kbd>Ctrl</kbd>, des del centre. Escriu el factor (<b>1,5</b>) o una mesura (<b>300mm</b>).','<b>Scale</b> <kbd>S</kbd><br>Select and <b>yellow grips</b> appear on corners and midpoints. Corner: uniform; midpoint: one direction. Scales about the opposite point; with <kbd>Ctrl</kbd>, about the centre. Type a factor (<b>1.5</b>) or a length (<b>300mm</b>).'],
  tt_extrude:['<b>Extruir</b> <kbd>P</kbd><br>Clic en una cara, mueve y clic. También vale una <b>línea o spline suelta</b>: se levanta un muro sin grosor con su forma. Escribe la altura exacta. <b>Doble clic</b> en otra cara repite la última altura. <kbd>Ctrl</kbd> conmuta «nueva cara de partida»: deja una arista nueva donde empieza, sin cara interior.','<b>Extruir</b> <kbd>P</kbd><br>Clic en una cara, mou i clic. Escriu l\'altura exacta. <b>Doble clic</b> en una altra cara repeteix l\'última altura. <kbd>Ctrl</kbd> commuta «nova cara de partida»: deixa una aresta nova on comença, sense cara interior.','<b>Push/Pull</b> <kbd>P</kbd><br>Click a face, move and click. Type the exact height. <b>Double-click</b> another face repeats the last height. <kbd>Ctrl</kbd> toggles «new starting face»: leaves a new edge where it starts, no inner face.'],
  tt_offset:['<b>Equidistancia</b> <kbd>F</kbd><br>Clic en una cara y mueve: aparece su contorno paralelo hacia dentro o hacia fuera. Escribe la distancia.<br>Con <b>aristas seleccionadas</b> (p. ej. 3 lados de un rectángulo con Ctrl), hace la equidistancia solo de esas aristas.','<b>Equidistància</b> <kbd>F</kbd><br>Clic en una cara i mou: apareix el seu contorn paral·lel cap a dins o cap a fora. Escriu la distància.<br>Amb <b>arestes seleccionades</b> (p. ex. 3 costats d\'un rectangle amb Ctrl), fa l\'equidistància només d\'eixes arestes.','<b>Offset</b> <kbd>F</kbd><br>Click a face and move: a parallel outline appears inside or outside. Type the distance.'],
@@ -5475,7 +5527,7 @@ Object.assign(L,{t_place:['Colocar componente','Col·locar component','Place com
  h_move2:['Mover: clic en el destino o escribe la distancia · Flechas o Mayús: bloquear dirección · Ctrl: copiar','Moure: clic en la destinació o escriu la distància · Fletxes o Maj: bloquejar direcció · Ctrl: copiar','Move: click the target or type the distance · Arrows or Shift: lock direction · Ctrl: copy'],
  h_rot1:['Rotar: clic para colocar el transportador (Flechas: plano rojo, verde o azul) · Ctrl: copiar','Rotar: clic per a col·locar el transportador (Fletxes: pla roig, verd o blau) · Ctrl: copiar','Rotate: click to place the protractor (Arrows: red, green or blue plane) · Ctrl: copy'],
  h_rot2:['Rotar: clic en el punto de referencia del ángulo','Rotar: clic en el punt de referència de l\'angle','Rotate: click the angle reference point'],
- h_rot3:['Rotar: gira y clic, o escribe el ángulo (salta cada 15°) · Ctrl: copiar','Rotar: gira i clic, o escriu l\'angle (salta cada 15°) · Ctrl: copiar','Rotate: turn and click, or type the angle (snaps every 15°) · Ctrl: copy'],
+ h_rot3:['Rotar: gira y clic, o escribe el ángulo · Mayús: saltos de 90° · Ctrl: copiar','Rotar: gira i clic, o escriu l\'angle · Maj: salts de 90° · Ctrl: copiar','Rotate: turn and click, or type the angle · Shift: 90° steps · Ctrl: copy'],
  h_scale1:['Escalar: clic en una cara o un objeto para seleccionarlo','Escalar: clic en una cara o un objecte per a seleccionar-lo','Scale: click a face or object to select it'],
  h_scale2:['Escalar: clic en un tirador amarillo (vértice o punto medio) · Ctrl: desde el centro','Escalar: clic en un tirador groc (vèrtex o punt mitjà) · Ctrl: des del centre','Scale: click a yellow grip (corner or midpoint) · Ctrl: about the centre'],
  h_scale3:['Escalar: estira y clic, o escribe el factor (1,5) o una medida (300mm) · Ctrl: desde el centro','Escalar: estira i clic, o escriu el factor (1,5) o una mesura (300mm) · Ctrl: des del centre','Scale: stretch and click, or type a factor (1.5) or a length (300mm) · Ctrl: about the centre'],i_sc_uni:['Proporcional','Proporcional','Uniform'],i_sc_2:['En dos direcciones','En dues direccions','Two directions'],i_sc_1:['En una dirección','En una direcció','One direction'],i_sc_ctr:['Desde el centro','Des del centre','About the centre'],i_sc_opp:['Desde el punto opuesto','Des del punt oposat','About the opposite point'],
@@ -6563,7 +6615,7 @@ Object.assign(L,{t_struct:['Estructura','Estructura','Structure'],cmd_struct:['E
    Con el círculo (o arco) seleccionado, el panel de Información deja cambiar su número de lados: se vuelve a trazar con el mismo centro, radio y plano.
    Solo mientras esté suelto o sea el borde de una cara plana; si ya forma parte de un volumen, no. */
 const CV_MIN=8,CV_MAX=120;
-function cvInfo(m,eid){const c=curveOf(m,eid);if(!c) return null;const es=c.edges.map(id=>m.e.get(id));let fid=null,ok=true;
+function cvInfo(m,eid){const c=curveOf(m,eid);if(!c||c.ell) return null;/* una elipse no se rehace con otro número de lados (saldría un círculo) */const es=c.edges.map(id=>m.e.get(id));let fid=null,ok=true;
  for(const e of es){if(!e||e.faces.size>1){ok=false;break;}if(e.faces.size===1){const g=[...e.faces][0];if(fid==null) fid=g;else if(fid!==g){ok=false;break;}}}
  if(ok&&fid!=null){const F=m.f.get(fid),S0=new Set(c.edges);if(!c.closed||!F||F.loops.length!==1||F.edges.size!==c.edges.length||![...F.edges].every(id=>S0.has(id))||es.some(e=>e.faces.size!==1)) ok=false;}
  return {c,n:c.edges.length,ok,fid};}
@@ -8338,7 +8390,7 @@ A.push({id:'c_sombras',grp:'cuerpos',curso:'2eso',needs:'sphere',title:'Sombras,
   const pivA=m=>{const b=TX.wbox(m.obj);return [b.mx[0],b.c[1],b.mn[2]];};
   const apexL=m=>TX.ext(m.obj,2,true),baseL=m=>botC(m.obj),apexW=m=>TX.at(m.obj,apexL(m)),baseW=m=>TX.at(m.obj,baseL(m));
   const rotCheck=(p,m,id)=>{if(MX.det(p.ms[0])<0) return 'Eso es una simetría, no un giro.';const a=lin3(p.ms[0]),sc=Math.hypot(a[0],a[1],a[2]);if(Math.abs(sc-1)>1e-3) return 'Ha cambiado de tamaño: con Girar solo gira.';return true;};
-  const angMsg=(deg)=>`No ha quedado sobre la silueta: el transportador salta de <b>15 en 15°</b>; para justo en <b>${deg}°</b> y en el <b>sentido</b> de la silueta.`;
+  const angMsg=(deg)=>`No ha quedado sobre la silueta: tiene que girar justo <b>${deg}°</b> y en el <b>sentido</b> de la silueta: ${deg%90?'escribe <b>'+deg+'</b> y pulsa Intro':'mantén <b>Mayús</b> (salta de 90 en 90°) o escribe <b>'+deg+'</b>'}.`;
   S.push({demo:'t_eje',o:'Mira: girar en torno a un eje',t:'<b>Mira: girar en torno a un eje.</b> En <b>alzado</b> (tecla <kbd>2</kbd>) el transportador queda de frente: centro en el borde de la base, clic en la punta y gira 90°. El cono se tumba.'});
   S.push({re:0,o:'Pulsa 2: vista de alzado',key:'2',ok:'Vista de alzado',t:'<b>Ahora tú.</b> Pulsa la tecla <kbd>2</kbd>: <b>alzado</b>, el cono visto de frente.',why:'En alzado, planta o perfil el transportador se queda en el plano de la vista: el giro es en torno a un eje perpendicular a la pantalla.',init:()=>{if(App.tool!=='select') setTool('select');},solve:()=>viewBtn('front'),w:{view:'front'}});
   S.push({o:'Clic en el cono para seleccionarlo',act:'L',tool:'select',key:'Espacio',ok:'Cono seleccionado',t:'Con <b>Seleccionar</b>, un clic en el cono.',
@@ -8557,7 +8609,7 @@ const DEMOS={
   await DEMOS._pick(D,m.obj,'Lo selecciono…');D.say('…<b>Girar</b>…');await D.tool('rotate');
   D.say('…clic en el extremo derecho de la base: el <b>centro del giro</b>…');await D.tapW(P,1,'end');
   D.say('…clic en la <b>punta</b>…');await D.tapW(ap,1,'end');
-  D.say('…y giro hacia la derecha: salta de 15 en 15°. A los <b>90°</b>, clic.');await DEMOS._arc(D,m.obj,apL,Y,P,[30,60,90]);await D.tapW(TX.at(m.obj,apL,MX.mul(MX.about(MX.R(Y,Math.PI/2),new V3(...P)),TX.ins(m.obj).m)),1,'free');
+  D.say('…y giro hacia la derecha con <b>Mayús</b> pulsada: salta de 90 en 90°. A los <b>90°</b>, clic.');await DEMOS._arc(D,m.obj,apL,Y,P,[30,60,90]);await D.tapW(TX.at(m.obj,apL,MX.mul(MX.about(MX.R(Y,Math.PI/2),new V3(...P)),TX.ins(m.obj).m)),1,'free');
   D.say('El cono se ha <b>tumbado</b>: ha girado en torno a un eje.');await D.wait(1600);},
  async t_punto(D){const m=Tut.mem,apL=TX.ext(m.obj,2,true),ap=TX.at(m.obj,apL),lb=TX.lbox(m.obj),bL=[(lb.mn[0]+lb.mx[0])/2,(lb.mn[1]+lb.mx[1])/2,lb.mn[2]],bc=TX.at(m.obj,bL),Zx=new V3(0,0,1);await D.wait(500);
   await D.tool('select');D.say('Tecla <b>1</b>: <b>planta</b>, desde arriba.');D.key('1');await D.wait(1400);
@@ -8605,7 +8657,7 @@ const DEMOS={
  async a_copiar(D){const id=DEMOS._grp(D);D.frame([700,0],1900);await D.wait(900);await D.tool('move');D.say('Con <b>Mover</b>, pulso <kbd>Ctrl</kbd> una vez…');D.kbd(['ctrl'],'<b>Ctrl</b>: copiar');await D.wait(1400);D.kbd(false);const [x0,y0]=D.W([0,-500,500]),[x1,y1]=D.W([1500,-500,500]);await D.click(x0,y0);
   D.say('…y al moverlo se lleva una <b>copia</b>: el original no se mueve.');D.anim(1800,e=>D.setCur(x0+(x1-x0)*e,y0+(y1-y0)*e)).catch(()=>{});await DEMOS._anim(D,id,e=>MX.T(1500*e,0,0),true);await D.click(x1,y1);await D.wait(1600);},
  async a_girar(D){const id=DEMOS._grp(D);D.frame([0,0],1400);await D.wait(900);await D.tool('rotate');D.say('Clic en el <b>centro</b> de la cara de arriba (el eje de giro es el azul)…');await D.clickW([0,0,1000]);D.say('…clic en una esquina para marcar el inicio…');await D.clickW([500,-500,1000]);
-  D.say('…y giro: va saltando de 15 en 15°. Clic a <b>45°</b>.');await DEMOS._anim(D,id,e=>MX.about(MX.R(AXES.z,Math.PI/4*e),new V3(0,0,0)));await D.wait(1600);},
+  D.say('…y giro hasta <b>45°</b> (o lo escribo: 45 e Intro). Clic.');await DEMOS._anim(D,id,e=>MX.about(MX.R(AXES.z,Math.PI/4*e),new V3(0,0,0)));await D.wait(1600);},
  async a_escalar(D){const id=DEMOS._grp(D);D.frame([0,0],1400);await D.wait(900);await D.tool('scale');Sel.apply({i:[id]},'replace');D.rd();D.say('Con la pieza seleccionada aparecen los <b>tiradores</b>. Uno de <b>esquina</b> escala todo por igual…');await D.clickW([500,500,1000]);
   await DEMOS._anim(D,id,e=>MX.about(MX.S(1-0.5*e,1-0.5*e,1-0.5*e),new V3(-500,-500,0)));await D.wait(900);D.say('…y uno de <b>lado</b>, solo en esa dirección: lo aplasta o lo estira.');await DEMOS._anim(D,id,e=>MX.about(MX.S(1,1,1+1.2*e),new V3(-500,-500,0)));await D.wait(1600);},
  async a_alinear(D){const id=DEMOS._grp(D);D.frame([900,0],2000);await D.wait(700);Sel.apply({i:[id]},'replace');App.hist.exec('xform',{e:[],f:[],i:[id],ms:[MX.T(1700,300,0)],copy:true});const id2=[...App.model.ins.keys()].pop();App.hist.exec('xform',{e:[],f:[],i:[id2],ms:[MX.about(MX.S(.45,.45,.45),new V3(1700,300,0))],copy:false});D.rd();await D.wait(600);
