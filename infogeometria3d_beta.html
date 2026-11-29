@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.77-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.78-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.77 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.78 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.77', APP='infoGEOMETRIA3D';
+const VERSION='0.66.78', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -1734,17 +1734,17 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
 (function(){const P=Model.prototype;
  const _clear=P.clear;P.clear=function(){_clear.call(this);this.ins=new Map();this.defs=new Map();};
  const _toJSON=P.toJSON;P.toJSON=function(){const o=_toJSON.call(this);
-  if(this.ins.size) o.ins=[...this.ins.values()].map(i=>[i.id,i.def,i.m]);
+  if(this.ins.size) o.ins=[...this.ins.values()].map(i=>i.hid?[i.id,i.def,i.m,1]:[i.id,i.def,i.m]);
   if(this.defs.size) o.defs=[...this.defs.values()].map(d=>[d.id,d.name,d.kind,d.model.toJSON()]);return o;};
  const _fromJSON=P.fromJSON;P.fromJSON=function(d){_fromJSON.call(this,d);
-  for(const [id,def,m] of d.ins||[]) this.ins.set(id,{id,def,m:m.slice()});
+  for(const [id,def,m,h] of d.ins||[]){const I={id,def,m:m.slice()};if(h) I.hid=true;this.ins.set(id,I);}
   for(const [id,name,kind,j] of d.defs||[]){const mm=new Model();mm.fromJSON(j);this.defs.set(id,{id,name,kind,model:mm});}
   let mx=this.nid;for(const k of [...this.ins.keys(),...this.defs.keys()]) mx=Math.max(mx,k+1);this.nid=mx;};
  Object.defineProperty(P,'empty',{get(){return this.v.size===0&&!(this.ins&&this.ins.size);}});
  P.rehash=function(){this.vh.clear();for(const v of this.v.values()) this.vh.set(this._hk(v.x,v.y,v.z),v.id);};
  P.renorm=function(){for(const f of this.f.values()) f.normal=this.normalOf(f.loops[0]);};
  /* recorre las instancias (también anidadas) en coordenadas del mundo */
- P.walk=function(root,M,top,cb){for(const i of this.ins.values()){const d=root.defs.get(i.def);if(!d) continue;const Mi=MX.mul(M,i.m);
+ P.walk=function(root,M,top,cb){for(const i of this.ins.values()){if(i.hid&&!S.showHidden) continue;/* grupo oculto: ni se dibuja ni se engancha */const d=root.defs.get(i.def);if(!d) continue;const Mi=MX.mul(M,i.m);
    cb(d.model,Mi,top??i.id,i);d.model.walk(root,Mi,top??i.id,cb);}};
  P.instPts=function(id){const i=this.ins.get(id),out=[];if(!i) return out;const d=this.defs.get(i.def);if(!d) return out;
   const add=(m,M)=>{for(const v of m.v.values()) out.push(MX.ap(M,v));};add(d.model,i.m);d.model.walk(this,i.m,id,(m,M)=>add(m,M));return out;};
@@ -1960,6 +1960,9 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
    if(p.e&&p.e.length) doM(this,p.e);if(p.i&&p.i.length) walk(this,p.i,0);return;}
   for(const e of E){if(p.k==='soft'){e.soft=true;e.hard=false;}else if(p.k==='hid') e.hid=true;else if(p.k==='clear'){e.soft=false;e.hid=false;}else if(p.k==='unhide') e.hid=false;else if(p.k==='nc') e.nc=true;}
   for(const f of F){if(p.k==='hid') f.hid=true;else if(p.k==='unhide'||p.k==='clear') f.hid=false;}
+  /* grupos y componentes también se ocultan */
+  for(const id of p.i||[]){const I=this.ins.get(id);if(I){if(p.k==='hid') I.hid=true;else if(p.k==='unhide') delete I.hid;}}
+  if(p.all&&p.k==='unhide') for(const I of this.ins.values()) delete I.hid;
   if(p.all&&p.k==='unhide') for(const d of this.defs.values()) d.model.flag(p);};
 
  /* PIEL: superficie alabeada tendida dentro de un contorno cerrado de aristas. Con 4 lados rectos es el paraboloide hiperbólico (reglada);
@@ -4784,7 +4787,7 @@ function openCtx(cx,cy){const hit=pickEntity(cx,cy);
  const selCurve=(()=>{if(Sel.f.size||Sel.i.size||!Sel.e.size) return null;const c=curveOfEdge([...Sel.e][0]);return c&&c.edges.length===Sel.e.size&&c.edges.every(id=>Sel.e.has(id))?c:null;})();
  const has=Sel.size()>0,soon=t('soon');
  const items=has?[
-   ['info','ctx_info',entityInfo],['trash','ctx_erase',eraseSel,'Supr'],['eye','ctx_hide',()=>{App.hist.exec('flag',{e:[...Sel.e],f:[...Sel.f],k:'hid'});Sel.clear();snd('lo');}],null,
+   ['info','ctx_info',entityInfo],['trash','ctx_erase',eraseSel,'Supr'],['eye','ctx_hide',()=>{App.hist.exec('flag',{e:[...Sel.e],f:[...Sel.f],i:[...Sel.i],k:'hid'});Sel.clear();snd('lo');}],null,
    ['select','ctx_selconn',()=>{const f=[...Sel.f][0],e=[...Sel.e][0];const it=connectedOf(f?{t:'f',id:f}:{t:'e',id:e});Sel.apply(it,'add');R('sel',{how:'connected',e:Sel.e.size,f:Sel.f.size});}],
    ['invert','ctx_invert',invertSel,'Ctrl+Mayús+I'],['area','ctx_area',()=>{let A=0;for(const id of Sel.f) A+=faceArea(App.model.f.get(id));toast(t('inf_area')+': '+fmtA(A));}],null,
    ['group','ctx_group',()=>makeGroup('group'),'G'],['comp','ctx_comp',()=>makeGroup('comp')],...(Sel.i.size?[['cube','ctx_explode',explodeSel]]:[]),null,
