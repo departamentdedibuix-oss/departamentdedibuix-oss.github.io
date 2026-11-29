@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.83-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.84-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.83 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.84 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.83', APP='infoGEOMETRIA3D';
+const VERSION='0.66.84', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -7271,7 +7271,7 @@ $('#tray').addEventListener('click',e=>{const T=trayState();
  else if(v.startsWith('lq:')||v.startsWith('lmode:')||v.startsWith('mood:')||v.startsWith('sky:')||v.startsWith('gnd:')) lightAct(v);
  else if(v.startsWith('tg:')) toggleOpt(v.slice(3));else if(v.startsWith('view:')) viewBtn(v.slice(5));else if(v.startsWith('proj:')) setProj(v.slice(5)==='1');
  trayLater();setTimeout(trayLater,450);});
-$('#tray').addEventListener('input',e=>{const k=e.target.dataset?.sun;if(!k) return;S[k]=+e.target.value;if(k==='lightK'){S.lightMood='';document.querySelectorAll('.lmood .tbtn').forEach(b=>b.classList.remove('on'));}lightLater();lightSync();R('opt',{k,v:S[k]});});
+$('#tray').addEventListener('input',e=>{const k=e.target.dataset?.sun;if(!k) return;S[k]=+e.target.value;/* mover el Color no cambia de momento del día: el cielo se queda como está y solo cambia la luz */lightLater();lightSync();R('opt',{k,v:S[k]});});
 $('#tray').addEventListener('change',e=>{const v=e.target.dataset?.tact;if(v&&v.startsWith('tog:')){snd();toggleOpt(v.slice(4));trayLater();}});
 
 /* ============ ILUMINACIÓN: panel compartido (bandeja y desplegable de la barra) ============ */
@@ -7320,7 +7320,7 @@ let _lq=0;function lightLater(){if(_lq) return;_lq=requestAnimationFrame(()=>{_l
 /* tres momentos (la noche es el tema oscuro): el cielo, el suelo y una veladura de color sobre toda la escena, como en el juego de karts; las caras toman la temperatura de la luz */
 const MOODS={dia:{K:6500,h:12},tarde:{K:5500,h:17,top:'#7d9fcf',hor:'#f3dfb8',gnd:'#d6d1c4',veil:'linear-gradient(180deg,rgba(255,196,120,.34) 0%,rgba(255,212,150,.2) 55%,rgba(255,222,180,.14) 100%)'},
  ocaso:{K:4000,h:19.5,top:'#6a6ca8',hor:'#f2b08f',gnd:'#cdc3b8',veil:'linear-gradient(180deg,rgba(140,100,190,.42) 0%,rgba(255,130,105,.36) 45%,rgba(255,175,135,.24) 100%)'}};
-function lightAct(v){if(v.startsWith('mood:')){const k=v.slice(5),M=MOODS[k];if(M){S.lightK=M.K;S.lightMood=k==='dia'?'':k;if(M.h!=null&&S.lightMode!=='manual') S.sunHour=M.h;R('opt',{k:'lightMood',v:k});}}
+function lightAct(v){if(v.startsWith('mood:')){const k=v.slice(5),M=MOODS[k];if(M){S.lightK=M.K;S.lightMood=k;if(M.h!=null&&S.lightMode!=='manual') S.sunHour=M.h;R('opt',{k:'lightMood',v:k});}}
  else if(v.startsWith('lq:')){S.shQ=+v.slice(3);R('opt',{k:'shQ',v:S.shQ});}
  else if(v.startsWith('sky:')){S.skyCl=v.slice(4)==='1';R('opt',{k:'skyCl',v:S.skyCl});}
  else if(v.startsWith('gnd:')){S.gndT=+v.slice(4)||0;R('opt',{k:'gndT',v:S.gndT});}
@@ -7346,7 +7346,7 @@ lightCompassBind($('#tray'));
 function toggleLightPop(){let p=$('#lpop');if(!p){p=document.createElement('div');p.id='lpop';p.className='lpop';document.body.appendChild(p);
   p.addEventListener('click',e=>{const a=e.target.closest('[data-tact]');if(!a||a.tagName==='INPUT') return;snd();lightAct(a.dataset.tact);});
   p.addEventListener('change',e=>{const v=e.target.dataset?.tact;if(v&&v.startsWith('tog:')){snd();toggleOpt(v.slice(4));lightRefresh();}});
-  p.addEventListener('input',e=>{const k=e.target.dataset?.sun;if(!k) return;S[k]=+e.target.value;if(k==='lightK'){S.lightMood='';document.querySelectorAll('.lmood .tbtn').forEach(b=>b.classList.remove('on'));}lightLater();lightSync();R('opt',{k,v:S[k]});});
+  p.addEventListener('input',e=>{const k=e.target.dataset?.sun;if(!k) return;S[k]=+e.target.value;/* mover el Color no cambia de momento del día: el cielo se queda como está y solo cambia la luz */lightLater();lightSync();R('opt',{k,v:S[k]});});
   lightCompassBind(p);
   document.addEventListener('pointerdown',e=>{if(p.style.display==='block'&&!e.target.closest('#lpop,[data-rec="tb_light"]')) closeLightPop();});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&p.style.display==='block') closeLightPop();});}
