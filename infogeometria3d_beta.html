@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.69-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.70-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ input,select{user-select:auto;-webkit-user-select:auto}
 .btn.rec.on svg{animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
 #view{position:relative;flex:1;min-height:0;overflow:hidden}
-#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#veil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:0;transition:opacity .5s,background .5s}
 #inflegend{position:absolute;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:4px 10px;max-width:min(520px,70%);padding:6px 10px;font-size:11px;color:var(--txt);pointer-events:none;justify-content:flex-end}
 #inflegend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}#inflegend i{width:10px;height:10px;border-radius:50%;border:1.5px solid #081627;display:inline-block}
 #inflegend small{flex-basis:100%;text-align:right;color:var(--mut);font-size:10.5px}
@@ -212,7 +212,7 @@ svg .i-g1{fill:currentColor;fill-opacity:.12}svg .i-g2{fill:currentColor;fill-op
 .kv{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:4px 0 8px}.kv span{color:var(--mut)}.kv b{font-variant-numeric:tabular-nums;text-align:right}
 .kv .kvt{font-size:14px;font-weight:800;color:var(--acc);padding-bottom:5px;margin-bottom:2px;border-bottom:1px solid rgba(127,147,173,.35)}
 .tnone{margin:6px 0;color:var(--mut);font-style:italic}
-.trow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.lmood .tbtn{flex:1 1 30%;padding:0 4px;font-size:11.5px}
+.trow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.lmood .tbtn{flex:1 1 0;padding:0 4px}
 .tbtn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--txt);font:inherit;font-size:12px;cursor:pointer;flex:1 1 auto;justify-content:center}
 .tbtn:hover{background:var(--panel2)}.tbtn:disabled{opacity:.4;cursor:default}.tbtn svg{width:18px;height:18px;flex:none}
 .tbtn.on{border-color:#38bdf8;background:rgba(56,189,248,.16)}.tbtn.rec.on{border-color:var(--rec);background:#4a1520;color:#fff}
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.69 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.70 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -639,6 +639,7 @@ body.light #infogeo .ver3{fill:#2563a8}
  <aside id="ltb"></aside>
  <main id="view">
   <canvas id="cv" tabindex="0"></canvas>
+  <div id="veil"></div>
   <canvas id="ov"></canvas>
   <div id="inflegend" class="float" style="display:none"></div>
   <div id="cmdlog" data-tip="tt_cmdlog"><div id="cmdhist"></div><div id="cmdrow"><b id="cmdtool">›</b><span id="cmdin"></span><span id="cmdhint"></span><span id="cmdmeas"></span></div></div>
@@ -1145,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.69', APP='infoGEOMETRIA3D';
+const VERSION='0.66.70', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3085,10 +3086,13 @@ function sunVec(){if(S.lightMode==='manual'){const A=(S.lightAz||0)*Math.PI/180,
    El sol toma ese color y la luz de ambiente (la de las caras en sombra) se va hacia el azul del cielo, como en la realidad */
 function kRGB(K){const t=K/100;let r,g,b;if(t<=66){r=255;g=99.4708025861*Math.log(t)-161.1195681661;b=t<=19?0:138.5177312231*Math.log(t-10)-305.0447927307;}else{r=329.698727446*Math.pow(t-60,-0.1332047592);g=288.1221695283*Math.pow(t-60,-0.0755148492);b=255;}return [r,g,b].map(x=>clamp(x,0,255)/255);}
 function lightTint(){const K=clamp(S.lightK||6500,1800,12000),n=kRGB(6500),nz=c=>{const q=c.map((x,i)=>x/n[i]),mx=Math.max(...q);return q.map(x=>x/mx);};
- const sun=nz(kRGB(K)),sky=nz(kRGB(12000)),warm=clamp((6500-K)/4000,0,1),cold=clamp((K-6500)/3500,0,1),af=0.45*warm+0.3*cold,amb=sky.map(x=>1+(x-1)*af),dim=S.lightMood==='noche'?0.72:1;
+ const sun=nz(kRGB(K)),sky=nz(kRGB(12000)),warm=clamp((6500-K)/4000,0,1),cold=clamp((K-6500)/3500,0,1),af=0.45*warm+0.3*cold,amb=sky.map(x=>1+(x-1)*af),dim=1;
  return {sun:sun.map(x=>x*dim),amb:amb.map(x=>x*dim),warm,cold,dim,neutral:Math.abs(K-6500)<1&&dim===1};}
 function skyTint(){try{const u=SKY.material.uniforms,V=themeVal,TN=lightTint(),top=new THREE.Color(V('top')),hor=new THREE.Color(V('hor')),gnd=new THREE.Color(V('gnd'));
- if(!TN.neutral){const sc=new THREE.Color(TN.sun[0],TN.sun[1],TN.sun[2]),ac=new THREE.Color(TN.amb[0],TN.amb[1],TN.amb[2]);
+ const M=S.theme==='light'&&MOODS[S.lightMood]&&MOODS[S.lightMood].top?MOODS[S.lightMood]:null,vl=document.getElementById('veil');
+ if(vl){vl.style.background=M?M.veil:'none';vl.style.opacity=M?'1':'0';}
+ if(M){top.set(M.top);hor.set(M.hor);gnd.set(M.gnd);}
+ else if(!TN.neutral){const sc=new THREE.Color(TN.sun[0],TN.sun[1],TN.sun[2]),ac=new THREE.Color(TN.amb[0],TN.amb[1],TN.amb[2]);
   hor.lerp(sc.clone().multiply(new THREE.Color(1,0.82,0.7)),0.5*TN.warm).lerp(ac,0.25*TN.cold);top.multiply(ac);if(TN.warm>0) top.lerp(new THREE.Color(0.55,0.45,0.6),0.25*TN.warm);
   gnd.lerp(gnd.clone().multiply(sc),0.6);if(TN.dim<1){top.multiplyScalar(0.55);hor.multiplyScalar(0.75);gnd.multiplyScalar(0.7);}}
  u.uTop.value.copy(top);u.uHor.value.copy(hor);u.uGnd.value.copy(gnd);u.uGndF.value.copy(gnd).lerp(hor,.35);}catch(e){}}
@@ -4351,7 +4355,7 @@ function drawOverlay(){const g=OV.ctx,d=OV.d||1;g.setTransform(1,0,0,1,0,0);g.cl
  if(inf&&Inf.anchor&&inf.dir){const k=(inf.kind==='lock'||inf.kind==='from')?inf.dk:inf.kind,a=scr(Inf.anchor),b=scr(inf.p);
   /* línea auxiliar del eje, discontinua; con la dirección bloqueada (Mayúsculas o flechas) más gruesa, en cuanto se pulsa */
   if(a&&b){const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ex=dx/L*4000,ey=dy/L*4000;
-   g.strokeStyle=INF_COL[k]||'#fff';g.globalAlpha=.85;g.lineWidth=(Inf.lock||inf.kind==='lock')?2.4:1.1;g.setLineDash([7,6]);
+   g.strokeStyle=INF_COL[k]||'#fff';g.globalAlpha=.85;g.lineWidth=Inf.lock?2.4:1.1;g.setLineDash([7,6]);
    g.beginPath();g.moveTo(a.x-ex,a.y-ey);g.lineTo(a.x,a.y);g.moveTo(b.x,b.y);g.lineTo(b.x+ex,b.y+ey);g.stroke();g.globalAlpha=1;g.setLineDash([]);}
   if((k==='par'||k==='perp')&&inf.seg&&path(inf.seg)){g.strokeStyle=INF_COL.par;g.lineWidth=2.4;g.stroke();}}
  // vista previa
@@ -4984,7 +4988,7 @@ function toolKey(e){const T=Tools.cur,k=e.key;
    if(k==='ArrowDown'){if(!Inf.refEdge) return true;dir=Inf.refEdge.dir.clone();kind='par';}else{kind=map[k];dir=AXES[kind].clone();}
    Inf.lock=(Inf.lock&&Inf.lock.kind===kind)?null:{dir,kind};}
   else{Inf.planeLock=(k==='ArrowDown'||Inf.planeLock===map[k])?null:map[k];}
-  R('lock',{tool:App.tool,key:k,lock:Inf.lock?Inf.lock.kind:null,plane:Inf.planeLock});D();return true;}
+  R('lock',{tool:App.tool,key:k,lock:Inf.lock?Inf.lock.kind:null,plane:Inf.planeLock});reInfer();D();return true;}
  if(k==='Shift'){SHIFT.held=true;if(!e.repeat) shiftTryLock();return false;}
  if(/^[0-9]$/.test(k)||/^[\[<\-\/\*.,]$/.test(k)||(!VCB.buf&&/^x$/i.test(k)&&T.last&&T.last.copy)||(VCB.buf&&/^[.,;\]>a-zA-Z °º×]$/.test(k))){e.preventDefault();VCB.set(VCB.buf+k);return true;}
  return false;}
@@ -5005,9 +5009,11 @@ function shiftTryLock(){if(!SHIFT.held||Inf.lock||!Inf.anchor||!Inf.cur) return;
  if(c.dir&&c.kind!=='lock'){dir=c.dir.clone();kind=c.kind==='from'?c.dk:c.kind;}
  else if(c.p&&c.p.distanceTo(Inf.anchor)>Nav.wpp(Inf.anchor)*12){dir=c.p.clone().sub(Inf.anchor);if(Inf.plane) dir.addScaledVector(Inf.plane.n,-dir.dot(Inf.plane.n));if(dir.length()<1e-6) return;dir.normalize();
   const ax=['x','y','z'].find(a=>Math.abs(Math.abs(dir.dot(AXES[a]))-1)<1e-3);kind=ax||'par';}
- if(!dir) return;Inf.lock={dir:dir.normalize(),kind,shift:true};R('lock',{tool:App.tool,key:'Shift',lock:kind});D();}
+ if(!dir) return;Inf.lock={dir:dir.normalize(),kind,shift:true};R('lock',{tool:App.tool,key:'Shift',lock:kind});reInfer();D();}
 addEventListener('blur',()=>{SHIFT.held=false;if(Inf.lock&&Inf.lock.shift){Inf.lock=null;D();}});
-addEventListener('keyup',e=>{if(e.key===' '&&Tools.cur&&Tools.cur.space) Tools.cur.space(false);if(e.key==='Shift'){SHIFT.held=false;if(Inf.lock&&Inf.lock.shift){Inf.lock=null;D();}}});
+/* al pulsar o soltar Mayúsculas se recalcula enseguida el punto bajo el cursor (sin esperar a mover el ratón): la línea se bloquea o se suelta en el acto */
+function reInfer(){try{if(!Tools.cur||App.mode!=='edit'||CLIP.mx==null) return;const r=infer(CLIP.mx,CLIP.my);if(!r) return;Inf.cur=r;Tools.cur.move?.({clientX:CLIP.mx,clientY:CLIP.my,shiftKey:SHIFT.held,ctrlKey:false,metaKey:false,altKey:false,buttons:0,button:0,target:cv,preventDefault(){},stopPropagation(){}},Inf.cur);}catch(e){}}
+addEventListener('keyup',e=>{if(e.key===' '&&Tools.cur&&Tools.cur.space) Tools.cur.space(false);if(e.key==='Shift'){SHIFT.held=false;if(Inf.lock&&Inf.lock.shift){Inf.lock=null;reInfer();D();}}});
 $('#vcb').addEventListener('input',e=>{VCB.buf=e.target.value;e.target.classList.toggle('typing',!!VCB.buf);});
 $('#vcb').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=e.target.value;if(v) applyVCB(v);e.target.blur();}else if(e.key==='Escape'){VCB.set('');e.target.blur();}});
 /* ============ ACCIONES ============ */
@@ -5312,10 +5318,11 @@ t_skin:['Piel','Pell','Skin'],cmd_skin:['Piel (superficie alabeada)','Pell','Ski
  p_tray:['Bandeja','Safata','Tray'],p_traytip:['Mostrar u ocultar los paneles','Mostrar o amagar els panells','Show or hide the panels'],p_nosel:['No hay nada seleccionado','No hi ha res seleccionat','Nothing selected'],
  p_clearsel:['Deseleccionar','Desseleccionar','Deselect'],p_nocomp:['El modelo no tiene componentes','El model no té components','The model has no components'],p_more:['Más opciones…','Més opcions…','More options…'],
  p_hour:['Hora','Hora','Time'],l_moment:['Momento del día','Moment del dia','Time of day'],l_temp:['Color','Color','Colour'],l_temp_tt:['Temperatura de la luz en grados Kelvin: menos es más cálida (naranja), más es más fría (azul). 6500 K es luz blanca','Temperatura de la llum en graus Kelvin','Light temperature in kelvin'],
- l_m_neutral:['Neutra','Neutra','Neutral'],l_m_neutral_tt:['Luz blanca (6500 K), la de siempre: la mejor para imprimir','Llum blanca (6500 K)','White light (6500 K)'],
+ l_m_day:['Día','Dia','Day'],l_m_day_tt:['Luz blanca de mediodía (6500 K), la de siempre: la mejor para imprimir','Llum blanca de migdia (6500 K)','Midday white light (6500 K)'],
+ l_m_after:['Tarde','Vesprada','Afternoon'],l_m_after_tt:['Sol de la tarde: luz dorada y cielo cálido (4700 K)','Sol de vesprada: llum daurada (4700 K)','Afternoon sun: golden light (4700 K)'],
  l_m_morning:['Mañana','Matí','Morning'],l_m_morning_tt:['Luz fresca de la mañana, algo fría (7600 K)','Llum fresca del matí (7600 K)','Fresh morning light (7600 K)'],
  l_m_noon:['Mediodía','Migdia','Noon'],l_m_noon_tt:['Sol alto, luz blanca un poco cálida (5800 K)','Sol alt, llum una mica càlida (5800 K)','High sun, slightly warm (5800 K)'],
- l_m_sunset:['Atardecer','Posta','Sunset'],l_m_sunset_tt:['Sol bajo y anaranjado, sombras largas y azuladas (3000 K)','Sol baix i ataronjat (3000 K)','Low orange sun, long bluish shadows (3000 K)'],
+ l_m_sunset:['Ocaso','Posta','Sunset'],l_m_sunset_tt:['Sol bajo y anaranjado, cielo rosado y sombras largas y azuladas (3000 K)','Sol baix i ataronjat, cel rosat (3000 K)','Low orange sun, pink sky, long bluish shadows (3000 K)'],
  l_m_dusk:['Anochecer','Capvespre','Dusk'],l_m_dusk_tt:['La hora azul: luz fría y más tenue (10000 K)','L\'hora blava: llum freda i tènue (10000 K)','Blue hour: cold, dim light (10000 K)'],tb_light:['Iluminación','Il·luminació','Lighting'],tt_light:['<b>Iluminación</b><br>Sombras proyectadas, calidad, oclusión ambiental y dirección de la luz.','<b>Il·luminació</b><br>Ombres projectades, qualitat, oclusió ambiental i direcció de la llum.','<b>Lighting</b><br>Cast shadows, quality, ambient occlusion and light direction.'],l_rays:['Trazado de sombras (rayos)','Traçat d\'ombres (raigs)','Shadow construction (rays)'],l_rays_tip:['<b>Trazado de sombras</b><br>Dibuja los rayos de luz paralelos desde cada vértice hasta su sombra en el suelo, para ver cómo se construye geométricamente.','<b>Traçat d\'ombres</b><br>Dibuixa els raigs de llum paral·lels des de cada vèrtex fins a la seua ombra en el terra, per a veure com es construeix geomètricament.','<b>Shadow construction</b><br>Draws the parallel light rays from each vertex to its shadow on the ground, to see how it is built geometrically.'],l_pen:['Penumbra (borde difuso con la distancia)','Penombra (vora difusa amb la distància)','Penumbra (edge softens with distance)'],l_pen_tip:['<b>Penumbra</b><br>Activada: la sombra es nítida junto al objeto y se difumina al alejarse, como en la realidad.<br>Desactivada: sombra geométrica exacta, con el borde recortado (para comprobar el trazado de rayos).','<b>Penombra</b><br>Activada: l\'ombra és nítida al costat de l\'objecte i es difumina en allunyar-se, com en la realitat.<br>Desactivada: ombra geomètrica exacta, amb la vora retallada (per a comprovar el traçat de raigs).','<b>Penumbra</b><br>On: the shadow is sharp next to the object and softens with distance, as in reality.<br>Off: exact geometric shadow with a crisp edge (to check the ray construction).'],l_quality:['Calidad de las sombras','Qualitat de les ombres','Shadow quality'],l_q1:['Baja','Baixa','Low'],l_q2:['Media','Mitjana','Medium'],l_q3:['Alta','Alta','High'],l_dir:['Dirección de la luz','Direcció de la llum','Light direction'],l_sun:['Sol (hora y fecha)','Sol (hora i data)','Sun (time and date)'],l_manual:['Manual','Manual','Manual'],l_az:['Azimut','Azimut','Azimuth'],l_alt:['Altitud','Altitud','Altitude'],l_tone:['Intensidad','Intensitat','Intensity'],l_comp_tip:['<b>Dirección de la luz en diédrico</b><br><b>Planta</b>: mueve el punto libre; decide si la luz está delante o detrás.<br><b>Alzado</b>: mueve el punto libre por el semicírculo; siempre por encima del suelo y sin cambiar de lado.<br>Las dos proyecciones se mueven juntas.','<b>Direcció de la llum en dièdric</b><br><b>Planta</b> (cercle): arrossega per al rumb.<br><b>Alçat</b> (semicercle): arrossega per a l\'altura.<br>Les dues projeccions es mouen juntes.','<b>Light direction in orthographic views</b><br><b>Plan</b> (circle): drag for azimuth.<br><b>Elevation</b> (half circle): drag for altitude.<br>Both projections move together.'],l_alz:['ALZADO','ALÇAT','ELEVATION'],l_pla:['PLANTA','PLANTA','PLAN'],l_note_man:['Luz manual: azimut en la planta, altitud en el alzado (o con los deslizadores). El norte es el eje verde.','Llum manual: azimut en la planta, altitud en l\'alçat (o amb els lliscadors). El nord és l\'eix verd.','Manual light: azimuth in plan, altitude in elevation (or use the sliders). North is the green axis.'],p_date:['Fecha','Data','Date'],p_addscene:['Añadir escena','Afegir escena','Add scene'],p_recstart:['Empezar a grabar','Començar a gravar','Start recording'],
  p_recnote:['La grabación guarda cada movimiento, tecla, herramienta y cámara para generar después un tutorial paso a paso.','La gravació guarda cada moviment, tecla, eina i càmera per a generar després un tutorial pas a pas.','Recording stores every move, key, tool and camera to later build a step-by-step tutorial.'],
  p_vcbtip:['Puedes escribir la medida exacta y pulsar Intro','Pots escriure la mesura exacta i prémer Intro','Type an exact value and press Enter'],
@@ -7194,7 +7201,7 @@ $('#tray').addEventListener('click',e=>{const T=trayState();
  if(v==='repair'){const m=App.model;App.hist.exec('repair',{f:[...Sel.f]});Sel.clear();if(m._last&&m._last.length){const es=new Set();for(const id of m._last) for(const e of m.f.get(id)?.edges||[]) es.add(e);Sel.apply({f:m._last,e:[...es]},'replace');}toast(t(selVolume()!=null?'toast_rep_ok':'toast_rep_no'));snd();}else if(v==='erase') eraseSel();else if(v==='explode') explodeSel();else if(v==='mkgroup') makeGroup('group');else if(v==='mkcomp') makeGroup('comp');else if(v.startsWith('place:')) startPlace(+v.slice(6));else if(v==='clearsel') Sel.apply({},'replace');else if(v==='cfg') openCfg();
  else if(v==='rec') ACT.rec();else if(v==='recs') openRecs();else if(v==='recimp') $('#fileRec').click();
  else if(v.startsWith('style:')) setStyle(v.slice(6));
- else if(v.startsWith('lq:')||v.startsWith('lmode:')) lightAct(v);
+ else if(v.startsWith('lq:')||v.startsWith('lmode:')||v.startsWith('mood:')) lightAct(v);
  else if(v.startsWith('tg:')) toggleOpt(v.slice(3));else if(v.startsWith('view:')) viewBtn(v.slice(5));else if(v.startsWith('proj:')) setProj(v.slice(5)==='1');
  trayLater();setTimeout(trayLater,450);});
 $('#tray').addEventListener('input',e=>{const k=e.target.dataset?.sun;if(!k) return;S[k]=+e.target.value;if(k==='lightK'){S.lightMood='';document.querySelectorAll('.lmood .tbtn').forEach(b=>b.classList.remove('on'));}lightLater();lightSync();R('opt',{k,v:S[k]});});
@@ -7224,7 +7231,7 @@ function lightHTML(){const LP=lightPos();const hh=Math.floor(S.sunHour),mm=Math.
  ${man?sl('lightAz','l_az',0,359,1,S.lightAz,Math.round(S.lightAz)+'°')+sl('lightAlt','l_alt',15,89,1,S.lightAlt,Math.round(S.lightAlt)+'°')
    :sl('sunHour','p_hour',6,21,0.25,S.sunHour,String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'))+sl('sunMonth','p_date',1,12,1,S.sunMonth,MES[S.sunMonth-1]||'')}
  <div class="tsub">${t('l_moment')}</div>
- <div class="trow lmood">${[['neutra','l_m_neutral'],['manana','l_m_morning'],['mediodia','l_m_noon'],['atardecer','l_m_sunset'],['noche','l_m_dusk']].map(([k,l])=>`<button class="tbtn${(S.lightMood||(Math.abs((S.lightK||6500)-6500)<1?'neutra':''))===k?' on':''}" data-tact="mood:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>
+ <div class="trow lmood">${[['dia','l_m_day'],['tarde','l_m_after'],['ocaso','l_m_sunset']].map(([k,l])=>`<button class="tbtn${(S.lightMood||(Math.abs((S.lightK||6500)-6500)<1?'dia':''))===k?' on':''}" data-tact="mood:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>
  ${sl('lightK','l_temp',2000,12000,100,S.lightK||6500,(S.lightK||6500)+' K')}
  <div class="tsub">${t('l_tone')}</div>
  ${sl('sunLight','p_light',0,100,1,S.sunLight,S.sunLight,!S.shadows)}${sl('sunDark','p_dark',0,100,1,S.sunDark,S.sunDark,!S.shadows)}
@@ -7240,8 +7247,10 @@ function lightSync(){const P=lightPos();
 function lightApply(){saveS();rebuildModel();updateLight();D();}
 let _lq=0;function lightLater(){if(_lq) return;_lq=requestAnimationFrame(()=>{_lq=0;saveS();rebuildModel();updateLight();D();});}
 /* momentos del día: cada uno pone su temperatura y, con el sol según la hora, también la hora (sombras largas al atardecer) */
-const MOODS={neutra:{K:6500},manana:{K:7600,h:9.5},mediodia:{K:5800,h:13.5},atardecer:{K:3000,h:19},noche:{K:10000,h:20.5}};
-function lightAct(v){if(v.startsWith('mood:')){const k=v.slice(5),M=MOODS[k];if(M){S.lightK=M.K;S.lightMood=k==='neutra'?'':k;if(M.h!=null&&S.lightMode!=='manual') S.sunHour=M.h;R('opt',{k:'lightMood',v:k});}}
+/* tres momentos (la noche es el tema oscuro): el cielo, el suelo y una veladura de color sobre toda la escena, como en el juego de karts; las caras toman la temperatura de la luz */
+const MOODS={dia:{K:6500,h:12},tarde:{K:4700,h:17,top:'#7d9fcf',hor:'#f3dfb8',gnd:'#d4c39f',veil:'linear-gradient(180deg,rgba(255,196,120,.34) 0%,rgba(255,212,150,.2) 55%,rgba(255,222,180,.14) 100%)'},
+ ocaso:{K:3000,h:19.5,top:'#5d5f9c',hor:'#f2a37f',gnd:'#bfa085',veil:'linear-gradient(180deg,rgba(140,100,190,.42) 0%,rgba(255,130,105,.36) 45%,rgba(255,175,135,.24) 100%)'}};
+function lightAct(v){if(v.startsWith('mood:')){const k=v.slice(5),M=MOODS[k];if(M){S.lightK=M.K;S.lightMood=k==='dia'?'':k;if(M.h!=null&&S.lightMode!=='manual') S.sunHour=M.h;R('opt',{k:'lightMood',v:k});}}
  else if(v.startsWith('lq:')){S.shQ=+v.slice(3);R('opt',{k:'shQ',v:S.shQ});}
  else if(v.startsWith('lmode:')){const m=v.slice(6);if(m==='manual'&&S.lightMode!=='manual'){const sv=sunVec();S.lightAz=Math.round((Math.atan2(sv.v.x,sv.v.y)*180/Math.PI+360)%360);S.lightAlt=Math.round(clamp(sv.alt*180/Math.PI,15,89));}S.lightMode=m;R('opt',{k:'lightMode',v:m});}
  lightApply();lightRefresh();}
