@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.98-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.99-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.98 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.99 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.98', APP='infoGEOMETRIA3D';
+const VERSION='0.66.99', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3635,7 +3635,7 @@ function infer(cx,cy){
  let dirB=null,dd=14;
  if(A){const dirs=[[AXES.x,'x'],[AXES.y,'y'],[AXES.z,'z']];
   const isAx=v=>Math.max(Math.abs(v.x),Math.abs(v.y),Math.abs(v.z))>0.9999,RE=[],RS=[],RO=[];if(Inf.ownEdge){RE.push(Inf.ownEdge.dir);RS.push([Inf.ownEdge.a,Inf.ownEdge.b]);RO.push(1);}if(Inf.refEdge&&Inf.refEdge!==Inf.ownEdge){RE.push(Inf.refEdge.dir);RS.push([Inf.refEdge.a,Inf.refEdge.b]);RO.push(0);}
-  {const vid=m.vh.get(m._hk(A.x,A.y,A.z)),vv=vid!=null&&m.v.get(vid);if(vv) for(const eid of vv.edges){const e=m.e.get(eid);if(!e) continue;const ov=m.pos(e.a===vid?e.b:e.a),o=ov.clone().sub(A);if(o.length()>1e-6){RE.push(o.normalize());RS.push([A.clone(),ov]);RO.push(1);}}}
+  {const vid=m.vh.get(m._hk(A.x,A.y,A.z)),vv=vid!=null&&m.v.get(vid);if(vv) for(const eid of vv.edges){const e=m.e.get(eid);if(!e||INV(e)) continue;const ov=m.pos(e.a===vid?e.b:e.a),o=ov.clone().sub(A);if(o.length()>1e-6){RE.push(o.normalize());RS.push([A.clone(),ov]);RO.push(1);}}}
   RE.forEach((rd,ri)=>{if(!isAx(rd)) dirs.push([rd,'par',RS[ri],RO[ri]]);const nn=PL?PL.n:(Math.abs(rd.z)>.9?AXES.x:AXES.z);const pd=new V3().crossVectors(rd,nn);if(pd.length()>1e-3){pd.normalize();if(!isAx(pd)) dirs.push([pd,'perp',RS[ri],RO[ri]]);}});
   /* plano inclinado o vertical (círculo perpendicular a un camino): la horizontal del plano y su línea de máxima pendiente también imantan */
   if(PL&&Math.abs(PL.n.z)<0.9999){const hz=new V3().crossVectors(PL.n,AXES.z);if(hz.length()>1e-6){hz.normalize();if(!isAx(hz)) dirs.push([hz,'perp',RS[0]||null,1]);const up=new V3().crossVectors(hz,PL.n).normalize();if(!isAx(up)) dirs.push([up,'perp',RS[0]||null,1]);}}
@@ -3643,9 +3643,9 @@ function infer(cx,cy){
   Inf._tdirs=dirs;for(const [dir,k,seg,own] of dirs){if(PL&&Math.abs(dir.dot(PL.n))>1e-3) continue;if('xyz'.includes(k)&&axL[k]<axM*0.35) continue;let d=lineDist2D(A,dir,mx,my);if(d==null) continue;/* si dos ejes se ven casi en la misma dirección, gana el que se ve más largo (el otro va de cara a la cámara) */if('xyz'.includes(k)) d+=(1-axL[k]/axM)*8;const ax3='xyz'.includes(k),lim=ax3?(XS?(Inf.cur&&Inf.cur.kind===k?44:32):(Inf.cur&&Inf.cur.kind===k?14:11)):(XS?4:(own?10:6));if(d>=lim) continue;if(XS){if(ax3) d-=12;}else if(own) d-=4;else if(!ax3) d+=2;if(d<dd){dd=d;dirB={dir:dir.clone(),k,seg};}}}
  // 4. en arista
  let eB=null,ed=7;const EC=[];
- for(const e of m.e.values()){if(XS&&(XS.v.has(e.a)||XS.v.has(e.b))) continue;const a=m.pos(e.a),b=m.pos(e.b),sa=scr(a),sb=scr(b);if(!sa||!sb) continue;const d=segDist2D(mx,my,sa,sb);if(d<7) EC.push([d,a,b]);}
+ for(const e of m.e.values()){if(XS&&(XS.v.has(e.a)||XS.v.has(e.b))) continue;if(INV(e)) continue;const a=m.pos(e.a),b=m.pos(e.b),sa=scr(a),sb=scr(b);if(!sa||!sb) continue;const d=segDist2D(mx,my,sa,sb);if(d<7) EC.push([d,a,b]);}
  if(EC.length){EC.sort((x,y)=>x[0]-y[0]);let tr=0;for(const [d,a,b] of EC){if(!SEE){if(++tr>4) break;const dr=b.clone().sub(a),q=closestOnLine(a,dr,O,Dr),tq=clamp(q.clone().sub(a).dot(dr)/Math.max(1e-12,dr.lengthSq()),0,1);if(occluded(a.clone().addScaledVector(dr,tq))) continue;}ed=d;eB={a,b};break;}}
- for(const sg of IW.segs){if(XS&&XS.i.has(sg.i)) continue;const sa=scr(sg.a),sb=scr(sg.b);if(!sa||!sb) continue;const d=segDist2D(mx,my,sa,sb);if(d<ed){ed=d;eB={a:sg.a,b:sg.b};}}
+ for(const sg of IW.segs){if(XS&&XS.i.has(sg.i)) continue;const sa=scr(sg.a),sb=scr(sg.b);if(!sa||!sb) continue;const d=segDist2D(mx,my,sa,sb);if(d<ed){/* arista de un grupo: tampoco si queda tapada */if(!SEE){const dr=sg.b.clone().sub(sg.a),q=closestOnLine(sg.a,dr,O,Dr),tq=clamp(q.clone().sub(sg.a).dot(dr)/Math.max(1e-12,dr.lengthSq()),0,1);if(occluded(sg.a.clone().addScaledVector(dr,tq))) continue;}ed=d;eB={a:sg.a,b:sg.b};}}
  /* siguiendo un eje (o una paralela) y pasando por una arista: manda el punto exacto donde la dirección corta la arista, no un punto cualquiera de la arista */
  if(dirB&&A){let bx=null,bdx=16;for(const [a,b] of edgesNear(mx,my,16,XS)){const X=lineSegX(A,dirB.dir,a,b);if(!X||(!SEE&&occluded(X))) continue;const sX=scr(X);if(!sX) continue;const dpx=Math.hypot(sX.x-mx,sX.y-my);if(dpx<bdx){bdx=dpx;bx={X,a,b};}}
   if(bx){Inf.refEdge={dir:bx.b.clone().sub(bx.a).normalize(),a:bx.a,b:bx.b};return R0(proj(bx.X),'edge',{ea:bx.a,eb:bx.b,...('xyz'.includes(dirB.k)?{al:{ref:A.clone(),k:dirB.k}}:{})});}}
@@ -3661,6 +3661,10 @@ function infer(cx,cy){
   return R0(P0,dirB.k,{dir:dirB.dir,seg:dirB.seg});}
  /* sin punto de partida todavía (p. ej. antes de fijar el centro de un círculo): los ejes que pasan por el último centro tocado sirven de guía; primero la vertical */
  if(!A&&Inf.cref&&!Inf.lock){let bt=null,bd=10;if(!crefAlive(Inf.cref)) Inf.cref=null;else for(const [ax,k] of [[AXES.z,'z'],[AXES.x,'x'],[AXES.y,'y']]){const P=closestOnLine(Inf.cref,ax,O,Dr);if(!P||P.distanceTo(Inf.cref)<1) continue;const sP=scr(P);if(!sP) continue;const d=Math.hypot(sP.x-mx,sP.y-my);if(d<bd-(k==='z'?0:2)){bd=d;bt=R0(P,'from',{dir:ax,dk:k,ref:Inf.cref.clone(),rk:k});}}if(bt) return bt;}
+ /* desde un punto: alineado en un eje con un vértice o punto medio tocado antes, sin tener que partir de él (la esquina de un rectángulo al lado de otro) */
+ if(!Inf.lock){const RF=(Inf.refs||[]).filter(p=>(!A||p.distanceTo(A)>1e-6)&&refAlive(p)).slice(0,4);
+  if(RF.length){let n0=null,p0=null;if(PL){n0=PL.n;p0=PL.p;}else{const hh=ray.intersectObjects(MV.pick,false).filter(q=>!(XS&&XS.ft.has(MV.triFace[q.faceIndex])));if(hh.length){n0=MV.triN[hh[0].faceIndex];p0=hh[0].point;}else{n0=AXES.z;p0=new V3();}}
+   if(n0){let bt=null,bd=10;for(const Rf of RF){if(Math.abs(n0.dot(Rf.clone().sub(p0)))>0.5) continue;for(const [ax,k] of [[AXES.x,'x'],[AXES.y,'y'],[AXES.z,'z']]){if(Math.abs(ax.dot(n0))>1e-3) continue;const P=closestOnLine(Rf,ax,O,Dr);if(!P||P.distanceTo(Rf)<1) continue;const sP=scr(P);if(!sP) continue;const d=Math.hypot(sP.x-mx,sP.y-my);if(d<bd){bd=d;bt=R0(proj(P),'from',{dir:ax,dk:k,ref:Rf.clone(),rk:k});}}}if(bt) return bt;}}}
  // 5. plano de trabajo de la herramienta
  if(PL){const p=new V3();if(ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(PL.n,PL.p),p)) return R0(p,'free');}
  // 6. en cara
