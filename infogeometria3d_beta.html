@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.67.5-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.67.6-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.67.5 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.67.6 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.67.5', APP='infoGEOMETRIA3D';
+const VERSION='0.67.6', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -1627,13 +1627,16 @@ class Model{
   const inF=(f,q)=>{const n=f.normal,up=Math.abs(n.z)<.9?new V3(0,0,1):new V3(1,0,0),u=new V3().crossVectors(up,n).normalize(),w=new V3().crossVectors(n,u),L=f.loops[0].map(v=>{const p=this.pos(v);return [p.dot(u),p.dot(w)];}),Q=[q.dot(u),q.dot(w)];if(pip(Q,L)) return true;for(let i=0;i<L.length;i++){const a=L[i],b=L[(i+1)%L.length];if(segDist2D(Q[0],Q[1],{x:a[0],y:a[1]},{x:b[0],y:b[1]})<0.05) return true;}return false;};
   for(let i=0;i<P.length-1;i++) for(const f of this.f.values()){if(onlyFaces&&!inF(f,P[i].clone().add(P[i+1]).multiplyScalar(.5))) continue;const o=this.pos(f.loops[0][0]),d=f.normal.dot(o);
    if(Math.abs(f.normal.dot(P[i])-d)<0.05&&Math.abs(f.normal.dot(P[i+1])-d)<0.05) addPlane(f.normal,o);}
+  /* tramos de aristas que ya existían: un trazo que pasa por encima de ellas (p. ej. un rectángulo apoyado en el borde de una ventana) no cuenta como arista nueva, y el hueco de al lado no se rellena */
+  const OS=[];for(const e of this.e.values()) OS.push([this.pos(e.a),this.pos(e.b)]);
   const newE=[];for(let i=0;i<P.length-1;i++) newE.push(...this.addSegment(P[i],P[i+1]));
+  const onOld=eid=>{const e=this.e.get(eid);if(!e) return false;const M=this.pos(e.a).add(this.pos(e.b)).multiplyScalar(.5);for(const [A,B] of OS){const d=B.clone().sub(A),L2=d.lengthSq();if(L2<1e-12) continue;const t=M.clone().sub(A).dot(d)/L2;if(t<0||t>1) continue;if(A.clone().addScaledVector(d,t).distanceTo(M)<Model.TOL*5) return true;}return false;};
   if(!onlyFaces) for(const eid of newE){const e=this.e.get(eid);if(!e) continue;const A=this.pos(e.a),B=this.pos(e.b),ab=B.clone().sub(A);
    for(const [vid,O] of [[e.a,A],[e.b,B]]) for(const e2id of this.v.get(vid).edges){if(e2id===eid) continue;const e2=this.e.get(e2id);
     const C=this.pos(e2.a===vid?e2.b:e2.a),oc=C.clone().sub(O),n=new V3().crossVectors(ab,oc);
     if(n.length()>1e-3*ab.length()*oc.length()) addPlane(n,O);}}
   const E=new V3(...(eye||[1e5,-1e5,1e5]));
-  this._newE=new Set(newE);for(const pl of planes.values()) this.rebuildPlane(pl.n,pl.d,E);this._newE=null;
+  this._newE=new Set(newE.filter(id=>!onOld(id)));for(const pl of planes.values()) this.rebuildPlane(pl.n,pl.d,E);this._newE=null;
   return newE;}
  /** rehace todas las caras de un plano a partir de sus aristas (regiones mínimas, con huecos) */
  rebuildPlane(n,d,eye){
@@ -3737,7 +3740,7 @@ function planeFrom(inf){if(Inf.planeLock) return {n:AXES[Inf.planeLock].clone(),
  /* punto en arista, vértice o punto medio: usar la cara que hay bajo el cursor si el punto está en su plano */
  if(inf.mx!=null){const ndc=new THREE.Vector2(inf.mx/cv.clientWidth*2-1,-(inf.my/cv.clientHeight)*2+1);ray.setFromCamera(ndc,Nav.camera);
   for(const h of ray.intersectObjects(MV.pick,false).slice(0,4)){const n=MV.triN[h.faceIndex];if(!n) continue;const nn=n.clone();if(h.object.material.side===THREE.BackSide) nn.negate();
-   if(Math.abs(nn.dot(inf.p.clone().sub(h.point)))<0.5){if(Math.abs(inf.p.z)<0.5&&Math.abs(nn.z)<0.9) break;return {n:nn,p:inf.p.clone()};}}}
+   if(Math.abs(nn.dot(inf.p.clone().sub(h.point)))<0.5){/* un punto del suelo al pie de una pared se dibuja en el suelo; el centro de un círculo está dentro de la cara: manda la cara, aunque esté a ras de suelo */if(inf.kind!=='centro'&&Math.abs(inf.p.z)<0.5&&Math.abs(nn.z)<0.9) break;return {n:nn,p:inf.p.clone()};}}}
  /* en Planta, Alzado o Perfil, lo que no está sobre una cara se dibuja en el plano de la vista (sobre una cara, se adapta a la cara) */
  {const vk=viewAx();if(vk) return {n:AXES[vk].clone(),p:inf.p.clone()};}
  return {n:AXES.z.clone(),p:inf.p.clone()};}
