@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.66.84-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.66.85-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -393,7 +393,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.66.84 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.66.85 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1146,7 +1146,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.66.84', APP='infoGEOMETRIA3D';
+const VERSION='0.66.85', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4455,7 +4455,7 @@ function selObjects(){const m=App.model,out=[];for(const id of Sel.i) out.push({
 function boolSmooth(m){const I=m._lastI!=null&&m.ins.get(m._lastI),tm=I?m.defs.get(I.def)?.model:m;if(!tm) return;const F=I?[...tm.f.keys()]:(m._last||[]);const seen=new Set();
  const HS=m._boolHard||[],W=p=>I?MX.ap(I.m,p):p,onHard=e=>{const a=W(tm.pos(e.a)),b=W(tm.pos(e.b));for(const [p,q] of HS){const d=q.clone().sub(p),L2=d.lengthSq();if(L2<1e-9) continue;const ta=a.clone().sub(p).dot(d)/L2,tb=b.clone().sub(p).dot(d)/L2;if(ta<-0.001||ta>1.001||tb<-0.001||tb>1.001) continue;if(p.clone().addScaledVector(d,ta).distanceTo(a)<0.5&&p.clone().addScaledVector(d,tb).distanceTo(b)<0.5) return true;}return false;};
  const BP=m._boolPl,SC=new Map(),src=f=>{if(!BP) return 'A';if(SC.has(f.id)) return SC.get(f.id);const n=I?MX.dir(I.m,f.normal).normalize():f.normal,P=tm.pos(f.loops[0][0]),q=I?MX.ap(I.m,P):P,on=L=>L.some(o=>Math.abs(o.n.dot(n))>0.995&&Math.abs(o.n.dot(q)-o.d)<1);const a=on(BP.A),b=on(BP.B),r=a&&!b?'A':b&&!a?'B':'?';SC.set(f.id,r);return r;};
- for(const fid of F){const f=tm.f.get(fid);if(!f) continue;for(const eid of f.edges){if(seen.has(eid)) continue;seen.add(eid);const e=tm.e.get(eid);if(!e||e.hard||e.faces.size!==2) continue;const [a,b]=[...e.faces].map(x=>tm.f.get(x));if(a&&b){const dt=a.normal.dot(b.normal),sa=src(a),sb=src(b);/* mismo cuerpo: se suaviza; trocito dudoso (astilla del corte) casi en el mismo plano que su vecina: también, para que no queden rayitas sueltas */if(dt>0.85){if(onHard(e)){e.hard=true;e.soft=false;}else if((sa===sb&&sa!=='?')||(dt>0.97&&(sa==='?'||sb==='?'))) e.soft=true;}}}}}/* caras casi alineadas (menos de ~30°): trozos de la misma superficie curva partida por el corte */
+ for(const fid of F){const f=tm.f.get(fid);if(!f) continue;for(const eid of f.edges){if(seen.has(eid)) continue;seen.add(eid);const e=tm.e.get(eid);if(!e||e.hard||e.faces.size!==2) continue;const [a,b]=[...e.faces].map(x=>tm.f.get(x));if(a&&b){const dt=a.normal.dot(b.normal),sa=src(a),sb=src(b);/* mismo cuerpo: se suaviza; trocito dudoso (astilla del corte) casi en el mismo plano que su vecina: también, para que no queden rayitas sueltas */if(dt>0.85){/* una arista viva de la otra pieza que cae justo encima de una superficie suave no la parte: entre dos caras del mismo cuerpo no hay pliegue */if(!(sa===sb&&sa!=='?')&&onHard(e)){e.hard=true;e.soft=false;}else if((sa===sb&&sa!=='?')||(dt>0.97&&(sa==='?'||sb==='?'))) e.soft=true;}}}}}/* caras casi alineadas (menos de ~30°): trozos de la misma superficie curva partida por el corte */
 function doBool(op){if(Sel.e.size||Sel.f.size){try{groupLoose();}catch(e){}}/* como Alinear: la geometría suelta se agrupa sola */const O=selObjects();if(O.length<2){toast(t('toast_bool2'));return;}
  {const m=App.model,closed=o=>o.i.length||(o.f.length>=4&&o.f.every(id=>{const F=m.f.get(id);return F&&[...F.edges].every(eid=>{const e=m.e.get(eid);return e&&e.faces.size===2;});}));if(!O.every(closed)){toast(t('toast_boolsolid'));return;}}
  /* con más de dos piezas, de una vez: la unión las junta todas; la resta quita todas las demás a la primera; la intersección deja lo común a todas */
@@ -4501,7 +4501,7 @@ Tools.list.shell={vcbKey:'vcb_dist',
  move(e){if(this.f==null){this.hover=faceAt(e);return;}const t=this.t();const k=Math.round(t);if(k!==this.lt){this.lt=k;if(k>=1) previewCmd('shell',{f:this.f,t:k});else clearPreview();}},
  t(){const c=Inf.cur;if(!c||!this.P0) return 0;return Math.abs(c.mx-this.sx)*Nav.wpp(this.P0)*0.5;},
  down(e,inf){if(this.f==null){const h=faceAt(e);if(!h||typeof h.tag!=='number'){toast(t('toast_shellface'));return null;}this.f=h.tag;this.P0=h.p;this.sx=inf.mx;this.lt=-1;return 'start';}
-  const t=Math.round(this.t()),f=this.f;this.start();if(t>=1){App.hist.exec('shell',{f,t});snd();}return 'end';},
+  const tk=Math.round(this.t()),f=this.f;this.start();if(tk>=1){App.hist.exec('shell',{f,t:tk});snd();}return 'end';},
  vcb(txt){if(this.f==null) return false;const p=parseVCB(txt);if(p.bad||!p.nums.length) return false;const f=this.f;this.start();App.hist.exec('shell',{f,t:Math.abs(p.nums[0])});snd();return true;},
  preview(){if(this.f==null) return this.hover&&typeof this.hover.tag==='number'?{polys:faceOutline(this.hover.tag),measure:''}:NONE;return {polys:[],measure:fmtL(this.t())};},
  hint(){return this.f==null?'h_shell1':'h_shell2';}};
@@ -5439,7 +5439,7 @@ Object.assign(L,{sv_title:['Guardar como','Desar com','Save as'],sv_ok:['Guardar
  tt_s_cone:['<b>Cono</b><br>Crea al momento un cono de 1 m (diámetro y altura), agrupado.','<b>Con</b><br>Crea un con d\'1 m, agrupat.','<b>Cone</b><br>Instantly creates a grouped 1 m cone.'],
  tt_s_pyr:['<b>Pirámide</b><br>Crea al momento una pirámide cuadrada de 1 m (base y altura), agrupada.','<b>Piràmide</b><br>Crea una piràmide quadrada d\'1 m, agrupada.','<b>Pyramid</b><br>Instantly creates a grouped 1 m square pyramid.'],
  tt_s_tor:['<b>Toro</b><br>Crea al momento un toro de 1 m de diámetro exterior, agrupado.','<b>Tor</b><br>Crea un tor d\'1 m de diàmetre exterior, agrupat.','<b>Torus</b><br>Instantly creates a grouped torus, 1 m across.'],
- c_fps:['Medidor de fotogramas (FPS)','Mesurador de fotogrames (FPS)','Frame meter (FPS)'],c_lite:['Modo ligero (para ordenadores lentos)','Mode lleuger (per a ordinadors lents)','Light mode (for slow computers)'],c_liteauto:['Activar el modo ligero solo si va lento','Activar el mode lleuger només si va lent','Turn on light mode automatically if slow'],toast_lite:['Modo ligero activado: el ordenador iba justo (se puede quitar en Configuración)','Mode lleuger activat: l\'ordinador anava just (es pot llevar a Configuració)','Light mode on: this computer was struggling (turn it off in Settings)'],i_from:['Desde el punto','Des del punt','From point'],toast_curved:['Extruir solo funciona con caras planas, no con superficies curvas','Extruir només funciona amb cares planes, no amb superfícies corbes','Push/Pull only works on flat faces, not curved surfaces'],c_aa:['Suavizado de líneas (antialias)','Suavitzat de línies (antialias)','Line smoothing (antialias)'],aa_normal:['Normal','Normal','Normal'],aa_alto:['Alto','Alt','High'],aa_max:['Máximo','Màxim','Maximum'],
+ c_fps:['Medidor de fotogramas (FPS)','Mesurador de fotogrames (FPS)','Frame meter (FPS)'],c_lite:['Modo ligero (para ordenadores lentos)','Mode lleuger (per a ordinadors lents)','Light mode (for slow computers)'],l_litewarn:['Modo ligero activado: la oclusión y la penumbra están apagadas aunque estén marcadas','Mode lleuger activat: l\'oclusió i la penombra estan apagades encara que estiguen marcades','Light mode on: occlusion and penumbra are off even if ticked'],l_liteoff:['Quitarlo','Llevar-lo','Turn off'],c_liteauto:['Activar el modo ligero solo si va lento','Activar el mode lleuger només si va lent','Turn on light mode automatically if slow'],toast_lite:['Modo ligero activado: el ordenador iba justo (se puede quitar en Configuración)','Mode lleuger activat: l\'ordinador anava just (es pot llevar a Configuració)','Light mode on: this computer was struggling (turn it off in Settings)'],i_from:['Desde el punto','Des del punt','From point'],toast_curved:['Extruir solo funciona con caras planas, no con superficies curvas','Extruir només funciona amb cares planes, no amb superfícies corbes','Push/Pull only works on flat faces, not curved surfaces'],c_aa:['Suavizado de líneas (antialias)','Suavitzat de línies (antialias)','Line smoothing (antialias)'],aa_normal:['Normal','Normal','Normal'],aa_alto:['Alto','Alt','High'],aa_max:['Máximo','Màxim','Maximum'],
  tt_shadows:['<b>Sombras</b><br>Activa o desactiva las sombras del sol. Hora, mes, luz y sombra en la bandeja (panel Sombras).','<b>Ombres</b><br>Llum realista: sol amb ombres suaus, cel, terra i oclusió ambiental. Hora i mes a la safata.','<b>Shadows</b><br>Realistic light: sun with soft shadows, sky, ground and ambient occlusion. Time and month in the tray.'],
  p_light:['Luz','Llum','Light'],p_dark:['Sombra','Ombra','Shade'],p_ao:['Oclusión ambiental','Oclusió ambiental','Ambient occlusion'],
  p_months:['ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic','gen,febr,març,abr,maig,juny,jul,ag,set,oct,nov,des','Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec'],
@@ -7268,7 +7268,7 @@ $('#tray').addEventListener('click',e=>{const T=trayState();
  if(v==='repair'){const m=App.model;App.hist.exec('repair',{f:[...Sel.f]});Sel.clear();if(m._last&&m._last.length){const es=new Set();for(const id of m._last) for(const e of m.f.get(id)?.edges||[]) es.add(e);Sel.apply({f:m._last,e:[...es]},'replace');}toast(t(selVolume()!=null?'toast_rep_ok':'toast_rep_no'));snd();}else if(v==='erase') eraseSel();else if(v==='explode') explodeSel();else if(v==='mkgroup') makeGroup('group');else if(v==='mkcomp') makeGroup('comp');else if(v.startsWith('place:')) startPlace(+v.slice(6));else if(v==='clearsel') Sel.apply({},'replace');else if(v==='cfg') openCfg();
  else if(v==='rec') ACT.rec();else if(v==='recs') openRecs();else if(v==='recimp') $('#fileRec').click();
  else if(v.startsWith('style:')) setStyle(v.slice(6));
- else if(v.startsWith('lq:')||v.startsWith('lmode:')||v.startsWith('mood:')||v.startsWith('sky:')||v.startsWith('gnd:')) lightAct(v);
+ else if(v.startsWith('lq:')||v.startsWith('lmode:')||v.startsWith('mood:')||v.startsWith('sky:')||v.startsWith('gnd:')||v.startsWith('lite:')) lightAct(v);
  else if(v.startsWith('tg:')) toggleOpt(v.slice(3));else if(v.startsWith('view:')) viewBtn(v.slice(5));else if(v.startsWith('proj:')) setProj(v.slice(5)==='1');
  trayLater();setTimeout(trayLater,450);});
 $('#tray').addEventListener('input',e=>{const k=e.target.dataset?.sun;if(!k) return;S[k]=+e.target.value;/* mover el Color no cambia de momento del día: el cielo se queda como está y solo cambia la luz */lightLater();lightSync();R('opt',{k,v:S[k]});});
@@ -7281,6 +7281,7 @@ function lightHTML(){const LP=lightPos();const hh=Math.floor(S.sunHour),mm=Math.
  <label class="tchk"><input type="checkbox" data-tact="tog:ao" ${S.ao?'checked':''}>${t('p_ao')}</label>
  <label class="tchk" data-tip-text="${t('l_pen_tip')}"><input type="checkbox" data-tact="tog:penumbra" ${S.penumbra!==false?'checked':''}>${t('l_pen')}</label>
  <label class="tchk" data-tip-text="${t('l_edgesh_tip')}"><input type="checkbox" data-tact="tog:edgeSh" ${S.edgeSh===true?'checked':''}>${t('l_edgesh')}</label>
+ ${S.lite?`<div class="muted tnote" style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="flex:1">${t('l_litewarn')}</span><button class="tbtn" style="flex:none" data-tact="lite:0">${t('l_liteoff')}</button></div>`:''}
  <div class="tsub">${t('l_quality')}</div>
  <div class="trow">${[1,2,3].map(k=>`<button class="tbtn${q===k?' on':''}" data-tact="lq:${k}" ${S.shadows?'':'disabled'}>${t('l_q'+k)}</button>`).join('')}</div>
  <div class="tsub">${t('l_dir')}</div>
@@ -7322,6 +7323,7 @@ const MOODS={dia:{K:6500,h:12},tarde:{K:5500,h:17,top:'#7d9fcf',hor:'#f3dfb8',gn
  ocaso:{K:4000,h:19.5,top:'#6a6ca8',hor:'#f2b08f',gnd:'#cdc3b8',veil:'linear-gradient(180deg,rgba(140,100,190,.42) 0%,rgba(255,130,105,.36) 45%,rgba(255,175,135,.24) 100%)'}};
 function lightAct(v){if(v.startsWith('mood:')){const k=v.slice(5),M=MOODS[k];if(M){S.lightK=M.K;S.lightMood=k;if(M.h!=null&&S.lightMode!=='manual') S.sunHour=M.h;R('opt',{k:'lightMood',v:k});}}
  else if(v.startsWith('lq:')){S.shQ=+v.slice(3);R('opt',{k:'shQ',v:S.shQ});}
+ else if(v.startsWith('lite:')){S.lite=false;S.liteAuto=false;PF.slow=0;PF.slowN=0;}
  else if(v.startsWith('sky:')){S.skyCl=v.slice(4)==='1';R('opt',{k:'skyCl',v:S.skyCl});}
  else if(v.startsWith('gnd:')){S.gndT=+v.slice(4)||0;R('opt',{k:'gndT',v:S.gndT});}
  else if(v.startsWith('lmode:')){const m=v.slice(6);if(m==='manual'&&S.lightMode!=='manual'){const sv=sunVec();S.lightAz=Math.round((Math.atan2(sv.v.x,sv.v.y)*180/Math.PI+360)%360);S.lightAlt=Math.round(clamp(sv.alt*180/Math.PI,15,89));}S.lightMode=m;R('opt',{k:'lightMode',v:m});}
