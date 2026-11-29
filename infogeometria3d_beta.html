@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.70.6-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.70.8-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -395,7 +395,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.70.6 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.70.8 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1149,7 +1149,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.70.6', APP='infoGEOMETRIA3D';
+const VERSION='0.70.8', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -5759,7 +5759,7 @@ function techOutline(){const m=App.model,T=[],C=[];let sig=0,cnt=0;
 const labRoot=()=>{let r=App.model;for(let c=App.ctx;c;c=c.parent) r=c.root;return r;};
 const LAB=()=>labRoot().lab;
 const CMP=(p,k)=>k===0?p.x:k===1?p.y:p.z;
-const LABD={rpp:'no',wh:0.5,wr:0.5,mode:'cd',hid:false,ref:false,prj:false,col:'#2f6fd6',wc:2,wd:1,pv:true,ph:true,pp:false,ab:0};
+const LABD={rpp:'no',wh:0.25,wr:0.1,wv:1,mode:'cd',hid:false,ref:false,prj:false,col:'#2f6fd6',wc:1,wd:0.5,pv:true,ph:true,pp:false,ab:0};
 const labV=(L,k)=>L[k]!=null?L[k]:LABD[k];
 /* marco local del triedro: x por la LT, y alejamiento, z cota */
 function labFrame(L){const O=new V3(...L.O),ux=new V3(...L.ux),uy=new V3(...L.uy),uz=new V3(0,0,1),H=L.H||L.L*0.6;
@@ -5824,7 +5824,8 @@ function sil2D(T,C){if(!T.length) return [];let x0=1e18,y0=1e18,x1=-1e18,y1=-1e1
 function labMap(F,ab){const th=ab*Math.PI/2,c=Math.cos(th),s=Math.sin(th),lf=Math.max(1,F.L*0.0015);
  /* PH y PV van un pelo despegados (hacia el primer diedro): si coinciden con el suelo o con una cara del modelo no parpadean (z-fighting) */
  return {PV:(x,z,o=0)=>F.toW(x,o+lf,z),PH:(x,y,o=0)=>{o+=lf;return F.toW(x,y*c+o*s,-y*s+o*c);},PP:(y,z,o=0)=>F.toW(-y*s+o*c,y*c+o*s,z)};}
-function drawLab(){const L=LAB();if(!L||!L.on||!L.O) return;const F=labFrame(L),Mp=labMap(F,labV(L,'ab')),dark=S.theme!=='light',H=F.H,Ln=F.L;
+function drawLab(){const L=LAB();if(!L||!L.on||!L.O) return;
+ /* grosores por defecto: contorno 1, dintorno 0,5, ocultas 0,25, referencia 0,1 */if(L.wv!==1){L.wc=1;L.wd=0.5;L.wh=0.25;L.wr=0.1;L.wv=1;}const F=labFrame(L),Mp=labMap(F,labV(L,'ab')),dark=S.theme!=='light',H=F.H,Ln=F.L;
  const quads=[],frame=[],cont=[],vis=[],hidS=[],refs=[],prj=[],seg=(a,b,arr)=>arr.push(a.x,a.y,a.z,b.x,b.y,b.z),quad=(a,b,c2,d)=>{quads.push(a.x,a.y,a.z,b.x,b.y,b.z,c2.x,c2.y,c2.z,a.x,a.y,a.z,c2.x,c2.y,c2.z,d.x,d.y,d.z);seg(a,b,frame);seg(b,c2,frame);seg(c2,d,frame);seg(d,a,frame);};
  const off=Math.max(0.5,Ln*0.0006),V=labViews(F,L),dint=labV(L,'mode')==='cd';
  const put=(map,v)=>{for(const s2 of v.cont) seg(map(s2[0],s2[1],off),map(s2[2],s2[3],off),cont);if(dint){for(const s2 of v.vis) seg(map(s2[0],s2[1],off*.8),map(s2[2],s2[3],off*.8),vis);if(labV(L,'hid')) for(const s2 of v.hid) seg(map(s2[0],s2[1],off*.6),map(s2[2],s2[3],off*.6),hidS);}};
@@ -5863,9 +5864,10 @@ function drawLab(){const L=LAB();if(!L||!L.on||!L.O) return;const F=labFrame(L),
  {const lt=[];seg(F.toW(0,0,0),F.toW(Ln,0,0),lt);add(segs(lt,lmat({color:new THREE.Color(dark?'#e8f0fb':'#1c2536'),linewidth:2})));}
  const wc=labV(L,'wc'),wd=Math.min(labV(L,'wd'),wc),pof={polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3},dz=Math.max(2,Ln/120);
  MV.labN={refs:refs.length/6,hid:hidS.length/6,prj:prj.length/6};
- if(refs.length) add(segs(refs,lmat({color:col,linewidth:labV(L,'wr'),transparent:true,opacity:.55,...pof})));
+ /* por debajo de medio píxel la línea no se puede dibujar más estrecha sin romperse: se deja en 0,5 px y se aclara en proporción (se ve igual de fina, pero entera) */
+ if(refs.length){const wr=labV(L,'wr');add(segs(refs,lmat({color:col,linewidth:Math.max(0.5,wr),transparent:true,opacity:.55*Math.min(1,wr/0.5),...pof})));}
  if(prj.length){const m2=lmat({color:new THREE.Color(dark?'#9fb3cc':'#7a8696'),linewidth:0.5,transparent:true,opacity:.35,dashed:true,dashSize:dz,gapSize:dz*.8,...pof});add(segs(prj,m2,true));}
- if(hidS.length){/* ocultas: lo más finas posible y medio transparentes */const m2=lmat({color:col,linewidth:Math.min(labV(L,'wh'),wd),transparent:true,opacity:.55,dashed:true,dashSize:dz*.8,gapSize:dz*.6,...pof});add(segs(hidS,m2,true));}
+ if(hidS.length){/* ocultas: lo más finas posible y medio transparentes */const m2=lmat({color:col,linewidth:Math.max(0.5,Math.min(labV(L,'wh'),wd)),transparent:true,opacity:.55*Math.min(1,Math.min(labV(L,'wh'),wd)/0.5),dashed:true,dashSize:dz*.8,gapSize:dz*.6,...pof});add(segs(hidS,m2,true));}
  if(vis.length) add(segs(vis,lmat({color:col,linewidth:wd,...pof})));
  if(cont.length) add(segs(cont,lmat({color:col,linewidth:wc,...pof})));
  try{labLabels3D(L,F,Mp);}catch(x){console.warn(x);}}
@@ -6031,10 +6033,10 @@ const PANEL={
    <div class="tsl" style="gap:4px"><span>${t('lab_rpp')}</span>${['arc','45','mir'].map(m=>`<button class="tbtn${labV(L,'rpp')===m?' on':''}" style="flex:1;padding:3px 2px;font-size:12px" data-tact="lab:rpp:${m}" data-tip-text="${t('tt_rpp_'+m)}">${t('lab_rpp_'+m)}</button>`).join('')}</div>
    ${ck('prj','lab_prj')}
    <div class="tsl"><span>${t('lab_col')}</span><input type="color" data-lab="col" value="${labV(L,'col')}" style="height:24px;padding:0;border:none;background:none"><b></b></div>
-   <div class="tsl"><span>${t('lab_wc')}</span><input type="range" data-lab="wc" min="0.5" max="4" step="0.25" value="${labV(L,'wc')}"><b data-labv="wc">${labV(L,'wc')} px</b></div>
-   <div class="tsl"><span>${t('lab_wd')}</span><input type="range" data-lab="wd" min="0.25" max="4" step="0.25" value="${Math.min(labV(L,'wd'),labV(L,'wc'))}"><b data-labv="wd">${Math.min(labV(L,'wd'),labV(L,'wc'))} px</b></div>
-   <div class="tsl"><span>${t('lab_wh')}</span><input type="range" data-lab="wh" min="0.25" max="4" step="0.25" value="${Math.min(labV(L,'wh'),labV(L,'wd'),labV(L,'wc'))}"><b data-labv="wh">${Math.min(labV(L,'wh'),labV(L,'wd'),labV(L,'wc'))} px</b></div>
-   <div class="tsl"><span>${t('lab_wr')}</span><input type="range" data-lab="wr" min="0.25" max="2" step="0.25" value="${labV(L,'wr')}"><b data-labv="wr">${labV(L,'wr')} px</b></div>
+   <div class="tsl"><span>${t('lab_wc')}</span><input type="range" data-lab="wc" min="0.25" max="4" step="0.05" value="${labV(L,'wc')}"><b data-labv="wc">${labV(L,'wc')} px</b></div>
+   <div class="tsl"><span>${t('lab_wd')}</span><input type="range" data-lab="wd" min="0.1" max="4" step="0.05" value="${Math.min(labV(L,'wd'),labV(L,'wc'))}"><b data-labv="wd">${Math.min(labV(L,'wd'),labV(L,'wc'))} px</b></div>
+   <div class="tsl"><span>${t('lab_wh')}</span><input type="range" data-lab="wh" min="0.1" max="4" step="0.05" value="${Math.min(labV(L,'wh'),labV(L,'wd'),labV(L,'wc'))}"><b data-labv="wh">${Math.min(labV(L,'wh'),labV(L,'wd'),labV(L,'wc'))} px</b></div>
+   <div class="tsl"><span>${t('lab_wr')}</span><input type="range" data-lab="wr" min="0.1" max="2" step="0.05" value="${labV(L,'wr')}"><b data-labv="wr">${labV(L,'wr')} px</b></div>
    <p class="muted tnote">${t('lab_note')}</p>`:(placing?'':`<p class="muted tnote">${t('lab_note1')}</p>`));})()}`;},
  scenes(){return `<div class="trow"><button class="tbtn" disabled>${ICON.newf}${t('p_addscene')}</button></div>${soonBox()}`;},
  rec(){return `<div class="trow"><button class="tbtn rec${Rec.on?' on':''}" data-tact="rec">${ICON.rec}${Rec.on?t('rec_stop'):t('p_recstart')}</button></div>
