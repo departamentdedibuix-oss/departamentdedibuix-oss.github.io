@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.87-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.88-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -403,7 +403,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.87 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.88 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1157,7 +1157,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.87', APP='infoGEOMETRIA3D';
+const VERSION='0.71.88', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2843,10 +2843,10 @@ const CSG=(()=>{const EPS=1e-3;
  /* aristas sueltas copiadas encima de caras (un círculo sobre un cilindro, una línea sobre una cara): se incrustan y parten esas caras, como si se hubieran dibujado allí */
  /* línea tendida por una malla (la equidistancia sobre una superficie alabeada): cada tramo va dentro de una cara y los puntos de paso están sobre sus aristas.
     Se parten esas aristas y cada cara cruzada se divide en dos por su tramo, cara a cara (sin rehacer planos: en una malla casi plana los planos vecinos se confundían) */
- P.meshCut=function(p){const P=(p.pts||[]).map(a=>new V3(a[0],a[1],a[2])),FS=new Set(p.f||[]),n=P.length;if(n<3) return false;const EPS=0.02,FL=['soft','hard','hid','diag','curve'];
+ P.meshCut=function(p){const P=(p.pts||[]).map(a=>new V3(a[0],a[1],a[2])),FS=new Set(p.f||[]),n=P.length;if(n<3) return false;const EPS=0.02,VS=0.02,FL=['soft','hard','hid','diag','curve'];
   const near=(q,a,b)=>{const ab=b.clone().sub(a),L2=ab.lengthSq();if(L2<1e-12) return 1e9;const t=q.clone().sub(a).dot(ab)/L2;if(t<=1e-6||t>=1-1e-6) return 1e9;return a.clone().addScaledVector(ab,t).distanceTo(q);};
   /* 1) vértices: sobre una arista de la zona, se parte; si no, punto suelto dentro de la cara */
-  const V=[],onB=[];for(const q of P){let vid=null,bd=EPS,be=null;for(const fid of FS){const f=this.f.get(fid);if(!f) continue;for(const eid of f.edges){const e=this.e.get(eid);if(!e) continue;const A=this.pos(e.a),B=this.pos(e.b);if(A.distanceTo(q)<EPS){vid=e.a;be=null;bd=0;break;}if(B.distanceTo(q)<EPS){vid=e.b;be=null;bd=0;break;}const d=near(q,A,B);if(d<bd){bd=d;be=eid;}}if(bd===0) break;}
+  const V=[],onB=[];for(const q of P){let vid=null,bd=EPS,be=null;for(const fid of FS){const f=this.f.get(fid);if(!f) continue;for(const eid of f.edges){const e=this.e.get(eid);if(!e) continue;const A=this.pos(e.a),B=this.pos(e.b);if(A.distanceTo(q)<VS){vid=e.a;be=null;bd=0;break;}if(B.distanceTo(q)<VS){vid=e.b;be=null;bd=0;break;}const d=near(q,A,B);if(d<bd){bd=d;be=eid;}}if(bd===0) break;}
    if(vid==null&&be!=null){const e=this.e.get(be),fl={};for(const k of FL) if(e[k]) fl[k]=true;const a=e.a,b=e.b,fs=[...e.faces];vid=this.splitEdge(be,q);for(const k2 of [this._ekey(a,vid),this._ekey(vid,b)]){const h=this.ek.get(k2);if(h!=null) Object.assign(this.e.get(h),fl);}}
    if(vid==null){vid=this.vertex(q.x,q.y,q.z);onB.push(false);}else onB.push(true);V.push(vid);}
   /* 2) tramos: de un punto de borde al siguiente punto de borde, por dentro de una cara */
@@ -2859,6 +2859,7 @@ const CSG=(()=>{const EPS=1e-3;
     const up=Math.abs(f.normal.z)<.9?new V3(0,0,1):new V3(1,0,0),u=new V3().crossVectors(up,f.normal).normalize(),w=new V3().crossVectors(f.normal,u),P2=L.map(v=>{const q=this.pos(v);return [q.dot(u),q.dot(w)];});
     if(pip([M.dot(u),M.dot(w)],P2)){F=f;break;}}
    for(let i=0;i<ch.length-1;i++){const eid=this.edge(ch[i],ch[i+1]);if(eid!=null){const e=this.e.get(eid);e.hard=true;e.soft=false;newE.push(eid);}}
+   /* si solo hay una cara con los dos extremos, es esa (el punto de prueba caía justo en su borde) */if(!F){const c1=cand.filter(fid=>{const f=this.f.get(fid);return f&&f.loops.length===1&&f.loops[0].includes(a)&&f.loops[0].includes(b);});if(c1.length===1) F=this.f.get(c1[0]);}
    if(!F) continue;const L=F.loops[0],i0=L.indexOf(a),i1=L.indexOf(b),mid=ch.slice(1,-1);if(i0===i1) continue;
    const run=(x,y)=>{const o=[];let k=x;for(let g=0;g<=L.length;g++){o.push(L[k]);if(k===y) break;k=(k+1)%L.length;}return o;};
    const L1=[...run(i0,i1),...mid.slice().reverse()],L2=[...run(i1,i0),...mid];const src={...F,mat:F.mat?{...F.mat}:null};this.removeFace(F.id);this._cpF(src,[L1]);this._cpF(src,[L2]);ok++;}
@@ -4833,9 +4834,14 @@ function meshOffPrep(F){const m=App.model,FS=new Set(F),tris=[],adj=new Map(),pk
    if(nxt.has(a)) return null;nxt.set(a,b);const A=m.pos(a),B=m.pos(b),t=B.clone().sub(A).normalize();let w=new V3().crossVectors(f.normal,t).normalize();if(w.dot(C.clone().sub(A.clone().add(B).multiplyScalar(.5)))<0) w.negate();EW.set(a,w);}}
  if(!nxt.size) return null;const used=new Set(),loops=[];for(const st of nxt.keys()){if(used.has(st)) continue;const L=[];let v=st;for(let g=0;g<20000;g++){if(used.has(v)) break;used.add(v);L.push(v);v=nxt.get(v);if(v==null) return null;}if(v!==st) return null;
   loops.push({P:L.map(x=>m.pos(x)),W:L.map(x=>EW.get(x))});}
- /* tope: que la línea no se cruce consigo misma, más o menos la mitad del ancho más estrecho de la zona */
- let mn=1e18;for(const Lp of loops) for(let i=0;i<Lp.P.length;i++){const P=Lp.P[i],w=Lp.W[i];for(const L2 of loops) for(let j=0;j<L2.P.length;j++){if(L2===Lp&&(j===i||j===(i+1)%Lp.P.length||(j+1)%Lp.P.length===i)) continue;const a=L2.P[j],b=L2.P[(j+1)%L2.P.length],ab=b.clone().sub(a),tt=clamp(P.clone().sub(a).dot(ab)/(ab.lengthSq()||1),0,1),q=a.clone().addScaledVector(ab,tt),dq=q.distanceTo(P);if(dq>1e-6&&q.clone().sub(P).normalize().dot(w)>0.3) mn=Math.min(mn,dq);}}
- return {tris,adj,ek,loops,faces:FS,maxD:Math.max(1,mn*0.49)};}
+ /* tope: hasta donde se encuentran los dos bordes de enfrente (el centro). Desde cada punto del borde se lanza un rayo hacia dentro y se mira dónde corta el borde opuesto: la mitad de esa distancia */
+ let mn=1e18;const segs=[];for(const L2 of loops) for(let j=0;j<L2.P.length;j++) segs.push([L2.P[j],L2.P[(j+1)%L2.P.length],L2,j]);
+ for(const Lp of loops){const n=Lp.P.length;for(let i=0;i<n;i++){const P=Lp.P[i];for(const w of [Lp.W[i],Lp.W[(i-1+n)%n].clone().add(Lp.W[i]).normalize()]){let best=1e18;
+   for(const [a,b,L2,j] of segs){if(L2===Lp&&(j===i||j===(i-1+n)%n)) continue;const u=b.clone().sub(a),w0=P.clone().sub(a),A=w.dot(w),B=w.dot(u),C=u.dot(u),D=w.dot(w0),E=u.dot(w0),den=A*C-B*B;if(Math.abs(den)<1e-9) continue;
+    const tt=(B*E-C*D)/den,ss=(A*E-B*D)/den;if(tt<=1e-6||ss<-0.02||ss>1.02) continue;const g=P.clone().addScaledVector(w,tt).distanceTo(a.clone().addScaledVector(u,clamp(ss,0,1)));if(g>Math.max(2,tt*0.2)) continue;if(tt<best) best=tt;}
+   if(best<1e17) mn=Math.min(mn,best/2);}}}
+ if(!(mn<1e17)) mn=1000;
+ return {tris,adj,ek,loops,faces:FS,maxD:Math.max(1,mn*0.98)};}
 /* punto más cercano de la superficie (y su triángulo) */
 function meshClosest(S,P){let best=null,bd=1e18,bi=-1;for(let i=0;i<S.tris.length;i++){const q=triClosest(P,...S.tris[i].T),d=q.distanceTo(P);if(d<bd){bd=d;best=q;bi=i;}}return {q:best,i:bi};}
 function triClosest(p,a,b,c){const ab=b.clone().sub(a),ac=c.clone().sub(a),ap=p.clone().sub(a),d1=ab.dot(ap),d2=ac.dot(ap);if(d1<=0&&d2<=0) return a.clone();
@@ -4843,7 +4849,17 @@ function triClosest(p,a,b,c){const ab=b.clone().sub(a),ac=c.clone().sub(a),ap=p.
  const cp=p.clone().sub(c),d5=ab.dot(cp),d6=ac.dot(cp);if(d6>=0&&d5<=d6) return c.clone();const vb=d5*d2-d1*d6;if(vb<=0&&d2>=0&&d6<=0) return a.clone().addScaledVector(ac,d2/(d2-d6));
  const va=d3*d6-d5*d4;if(va<=0&&(d4-d3)>=0&&(d5-d6)>=0) return b.clone().addScaledVector(c.clone().sub(b),(d4-d3)/((d4-d3)+(d5-d6)));const den=1/(va+vb+vc);return a.clone().addScaledVector(ab,vb*den).addScaledVector(ac,vc*den);}
 /* los puntos de la línea equidistante (sin tender) */
-function meshOffPts(S,d){if(!(d>0)||d>=S.maxD) return null;return S.loops.map(L=>L.P.map((P,i)=>{const n=L.P.length,w1=L.W[(i-1+n)%n],w2=L.W[i];let dir=w1.clone().add(w2);if(dir.length()<1e-6) dir=w2.clone();dir.normalize();const k=Math.max(0.25,dir.dot(w1));return meshClosest(S,P.clone().addScaledVector(dir,d/k)).q;}));}
+function meshOffPts(S,d){if(!(d>0)||d>=S.maxD) return null;return S.loops.map(L=>offUntangle(S,L.P.map((P,i)=>{const n=L.P.length,w1=L.W[(i-1+n)%n],w2=L.W[i];let dir=w1.clone().add(w2);if(dir.length()<1e-6) dir=w2.clone();dir.normalize();const k=Math.max(0.25,dir.dot(w1));return meshClosest(S,P.clone().addScaledVector(dir,d/k)).q;})));}
+/* con mucha distancia, en los bordes cóncavos la línea equidistante se cruza consigo misma y hace lacitos: se cortan por el cruce (vista desde la normal media de la zona, si la zona es casi plana) */
+function offUntangle(S,Q){let nm=new V3();for(const t of S.tris) nm.add(t.n);if(nm.length()<1e-9) return Q;nm.normalize();if(S.tris.some(t=>t.n.dot(nm)<0.5)) return Q;
+ const up=Math.abs(nm.z)<.9?new V3(0,0,1):new V3(1,0,0),u=new V3().crossVectors(up,nm).normalize(),w=new V3().crossVectors(nm,u),to2=q=>[q.dot(u),q.dot(w)];
+ let P=Q.slice();for(let g=0;g<200&&P.length>3;g++){const n=P.length,X=P.map(to2);let hit=null;
+  for(let i=0;i<n&&!hit;i++) for(let j=i+2;j<n;j++){if(i===0&&j===n-1) continue;const a=X[i],b=X[(i+1)%n],c=X[j],e=X[(j+1)%n],r=(b[0]-a[0])*(e[1]-c[1])-(b[1]-a[1])*(e[0]-c[0]);if(Math.abs(r)<1e-12) continue;
+   const t=((c[0]-a[0])*(e[1]-c[1])-(c[1]-a[1])*(e[0]-c[0]))/r,v=((c[0]-a[0])*(b[1]-a[1])-(c[1]-a[1])*(b[0]-a[0]))/r;if(t>1e-9&&t<1-1e-9&&v>1e-9&&v<1-1e-9){hit={i,j,t};break;}}
+  if(!hit) break;const {i,j,t}=hit,Xp=meshClosest(S,P[i].clone().lerp(P[(i+1)%n],t)).q,inner=j-i,outer=n-inner;
+  /* se quita el lazo más corto (en número de puntos) */
+  P=inner<=outer?[...P.slice(0,i+1),Xp,...P.slice(j+1)]:[Xp,...P.slice(i+1,j+1)];}
+ return P;}
 /* tender un tramo de A a B por la superficie: corta el plano que pasa por A y B (con la normal media) triángulo a triángulo */
 function meshPath(S,A,B){const ta=meshClosest(S,A),tb=meshClosest(S,B);if(ta.i<0||tb.i<0) return [B];if(ta.i===tb.i) return [B];
  const nm=S.tris[ta.i].n.clone().add(S.tris[tb.i].n).normalize(),pn=B.clone().sub(A).cross(nm);if(pn.length()<1e-9) return [B];pn.normalize();const dir=B.clone().sub(A).normalize(),out=[];
