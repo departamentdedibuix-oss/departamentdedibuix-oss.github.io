@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.83-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.84-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -313,6 +313,7 @@ body.light #top #infogeo .titulo{stroke:#3d2a00;stroke-width:4px}
 #status .stcard .sthead{display:flex;align-items:center;gap:14px}#stTool{font-size:15px;font-weight:700;gap:7px}#stTool svg{width:20px;height:20px}
 #status #hint{display:block;flex:none;white-space:normal;overflow:hidden;text-overflow:clip;font-size:14px;line-height:1.35;color:var(--txt);max-height:2.7em}
 #coords{display:none!important}#status #projLbl{display:none}
+#stopts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}#stopts.hide{display:none}#stopts .osep{font-size:12px;color:var(--mut);margin-left:4px}#stopts .opt{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 5px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font:inherit;font-size:13px;cursor:pointer;transition:background .12s,border-color .12s}#stopts .opt:hover{border-color:var(--acc)}#stopts .opt kbd{min-width:20px;text-align:center;font-size:11px;padding:1px 5px;border-radius:5px;border:1px solid var(--line);background:var(--panel);color:var(--mut)}#stopts .opt.on{background:color-mix(in srgb,var(--acc) 26%,var(--panel2));border-color:var(--acc)}#stopts .opt.on kbd{color:var(--txt);border-color:var(--acc)}#stopts .opt span{font-weight:600}#stopts .opt.pop{animation:optpop .18s ease}@keyframes optpop{50%{transform:scale(.92)}}@media (pointer:coarse){#stopts .opt{height:36px;padding:0 12px 0 6px;font-size:14px}}
 #status .vcb{margin-left:auto;flex:none;gap:10px;padding:8px 12px;border-radius:12px;background:var(--panel);border:1.5px solid var(--acc);box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:auto}
 #status .vcb>span{display:inline;font-size:15px;font-weight:700;color:var(--txt)}#status .vcb input{width:170px;height:34px;padding:2px 10px;border-radius:8px;font-size:18px;font-weight:600}
 #inflegend{bottom:84px}#toast{bottom:96px}}
@@ -401,7 +402,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.83 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.84 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1155,7 +1156,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.83', APP='infoGEOMETRIA3D';
+const VERSION='0.71.84', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3030,6 +3031,16 @@ for(const k of ['pushpull','pushsurf','followme','edges','xform','boolobj','shel
   const E3=E2.filter(s=>!bad.has(key(s[0]))&&!bad.has(key(s[1])));
   if(E3.length&&E3.length<E2.length){r=ap(m,{...p,edges:E3});if(open()<=o0){toastOnce(t('toast_round_conc'));{try{m._softSeams(m._last||[]);}catch(x){}return r;}}m.fromJSON(sn);}
   toastOnce(t('toast_round_no'));return false;};}
+Object.assign(L,{o_nf:['Cara nueva','Cara nova','New face'],o_notan:['Sin tangencia','Sense tangència','No tangent'],o_copy:['Copiar','Copiar','Copy'],o_par:['Paralela','Paral·lela','Parallel'],o_lock:['Bloquear eje:','Bloquejar eix:','Lock axis:'],o_plane:['Plano:','Pla:','Plane:'],
+ o_tt_center:['<b>Desde el centro</b> <kbd>Ctrl</kbd><br>El primer clic es el centro del rectángulo (por ejemplo, la cruz del centro de un círculo). Al escribir <b>ancho;alto</b> se cuenta la medida entera.','<b>Des del centre</b> <kbd>Ctrl</kbd><br>El primer clic és el centre del rectangle. En escriure <b>ample;alt</b> es compta la mesura sencera.','<b>From centre</b> <kbd>Ctrl</kbd><br>The first click is the centre of the rectangle. Typing <b>width;height</b> gives the whole size.'],
+ o_tt_circ:['<b>Circunscrito</b> <kbd>Ctrl</kbd><br>Activado: el radio llega a los vértices. Desactivado (inscrito): el radio llega al centro de los lados.','<b>Circumscrit</b> <kbd>Ctrl</kbd><br>Activat: el radi arriba als vèrtexs. Desactivat (inscrit): arriba al centre dels costats.','<b>Circumscribed</b> <kbd>Ctrl</kbd><br>On: the radius reaches the vertices. Off (inscribed): it reaches the middle of the sides.'],
+ o_tt_nf:['<b>Cara nueva</b> <kbd>Ctrl</kbd><br>Empuja una copia de la cara y deja la de partida en su sitio (solo aristas nuevas).','<b>Cara nova</b> <kbd>Ctrl</kbd><br>Empeny una còpia de la cara i deixa la de partida al seu lloc.','<b>New face</b> <kbd>Ctrl</kbd><br>Pushes a copy of the face and keeps the starting one in place.'],
+ o_tt_notan:['<b>Sin tangencia</b> <kbd>Ctrl</kbd><br>El arco no sigue la dirección de la línea anterior.','<b>Sense tangència</b> <kbd>Ctrl</kbd><br>L\'arc no segueix la direcció de la línia anterior.','<b>No tangent</b> <kbd>Ctrl</kbd><br>The arc does not follow the previous line.'],
+ o_tt_scctr:['<b>Desde el centro</b> <kbd>Ctrl</kbd><br>Escala desde el centro en lugar de desde el punto opuesto.','<b>Des del centre</b> <kbd>Ctrl</kbd><br>Escala des del centre en lloc del punt oposat.','<b>From centre</b> <kbd>Ctrl</kbd><br>Scales from the centre instead of the opposite point.'],
+ o_tt_copy:['<b>Copiar</b> <kbd>Ctrl</kbd><br>Deja el original en su sitio y mueve (o gira) una copia. Después puedes escribir <b>x3</b> para hacer más copias.','<b>Copiar</b> <kbd>Ctrl</kbd><br>Deixa l\'original al seu lloc i mou (o gira) una còpia. Després pots escriure <b>x3</b>.','<b>Copy</b> <kbd>Ctrl</kbd><br>Keeps the original and moves (or rotates) a copy. Then type <b>x3</b> for more copies.'],
+ o_tt_lock:['<b>Bloquear en el eje {a}</b><br>El siguiente punto solo puede ir en esa dirección. Vuelve a pulsar para soltar.','<b>Bloquejar en l\'eix {a}</b><br>El punt següent només pot anar en eixa direcció. Torna a prémer per a soltar.','<b>Lock to axis {a}</b><br>The next point can only go that way. Press again to release.'],
+ o_tt_plane:['<b>Plano perpendicular al eje {a}</b><br>Dibuja en ese plano aunque el cursor esté sobre otra cara. Vuelve a pulsar para soltar.','<b>Pla perpendicular a l\'eix {a}</b><br>Dibuixa en eixe pla encara que el cursor estiga sobre una altra cara.','<b>Plane perpendicular to axis {a}</b><br>Draws on that plane even over another face. Press again to release.'],
+ o_tt_par:['<b>Paralela</b><br>Bloquea en la dirección de la última arista tocada.','<b>Paral·lela</b><br>Bloqueja en la direcció de l\'última aresta tocada.','<b>Parallel</b><br>Locks to the direction of the last edge touched.']});
 Object.assign(L,{toast_round_floor:['Hecho. Las aristas del fondo (donde se juntan tres rincones) las he dejado sin redondear: esa esquina todavía no la sé construir','Fet. Les arestes del fons (on s\'ajunten tres racons) les he deixat sense arredonir: eixa cantonada encara no la sé construir','Done. The bottom edges (where three inside corners meet) are left sharp: that corner can\'t be built yet']});
 Object.assign(L,{l_north:['Norte solar','Nord solar','Solar north'],l_north_tt:['Hacia dónde está el norte, en grados como las agujas del reloj desde lo alto de la planta. Solo afecta al sol calculado por hora y fecha; se guarda con el modelo.','Cap a on és el nord, en graus com les agulles del rellotge des de dalt de la planta. Només afecta el sol calculat per hora i data; es guarda amb el model.','Where north is, in degrees clockwise from the top of the plan. Only affects the sun computed from time and date; saved with the model.'],l_northset:['Marcar en la escena','Marcar en l\'escena','Set in the scene'],l_northset_tt:['Un clic en el suelo: desde el origen, hacia allí queda el norte. También puedes escribir el ángulo.','Un clic al terra: des de l\'origen, cap allà queda el nord. També pots escriure l\'angle.','Click on the ground: from the origin, that way is north. You can also type the angle.'],l_north0:['Norte arriba','Nord dalt','North up'],l_north0_tt:['Vuelve al norte de siempre: arriba en la vista Planta.','Torna al nord de sempre: dalt en la vista Planta.','Back to the default north: up in the Top view.'],l_northshow:['Ver el norte en la escena','Veure el nord a l\'escena','Show north in the scene'],l_northshow_tt:['Una línea naranja discontinua en el suelo, desde el origen hacia el norte.','Una línia taronja discontínua al terra, des de l\'origen cap al nord.','A dashed orange line on the ground, from the origin towards north.'],h_northset:['Norte solar: clic en el suelo hacia donde está el norte (desde el origen) · o escribe el ángulo + Intro · Esc: cancelar','Nord solar: clic al terra cap on és el nord (des de l\'origen) · o escriu l\'angle + Intro · Esc: cancel·lar','Solar north: click on the ground where north is (from the origin) · or type the angle + Enter · Esc: cancel'],cmd_north:['Norte solar','Nord solar','Solar north'],toast_round_conc:['Las convexas, hechas. Este rincón (arista cóncava) se cruza con otros redondeos de una forma que todavía no sé construir limpia: lo he dejado como estaba','Les convexes, fetes. Este racó (aresta còncava) es creua amb altres arredoniments d\'una manera que encara no sé construir neta: l\'he deixat com estava','Convex edges done. This concave corner meets other fillets in a way I cannot build cleanly yet: it was left as it was'],toast_round_no:['No se ha podido aplicar en esta selección: la pieza no se ha tocado','No s\'ha pogut aplicar en aquesta selecció','Could not apply to this selection: nothing was changed']});
 /* escalar o deformar no cambia qué aristas se ven: una superficie suave sigue siendo una sola superficie (sin anillos que aparecen al estirar una esfera), y una arista que se veía sigue viéndose */
@@ -4132,7 +4143,9 @@ function addRef(p){const R=Inf.refs||(Inf.refs=[]);const i=R.findIndex(q=>q.dist
 /* basta con tocar un círculo o un arco (su borde, un extremo o un punto medio) para que su centro quede como referencia: desde él se ofrecen los ejes rojo, verde y azul */
 function crefFrom(p){try{for(const c of allCurves()){if(!c||!c.c||!(c.r>0)) continue;if(Math.abs(c.c.distanceTo(p)-c.r)<=Math.max(.5,c.r*.012)){if(c.n&&Math.abs(p.clone().sub(c.c).dot(c.n))>Math.max(.5,c.r*.02)) continue;if(!Inf.cref||Inf.cref.distanceTo(c.c)>1e-6) Inf.cref=c.c.clone();return;}}}catch(e){}}
 function crefAlive(p){return allCurves().some(c=>c.c.distanceTo(p)<0.05)||(CURV.sq||[]).some(q=>q.distanceTo(p)<0.05)||(App.model.cmk||[]).some(q=>Math.hypot(q[0]-p.x,q[1]-p.y,q[2]-p.z)<0.05);}
-function refAlive(p){const m=App.model;if(m.vh.has(m._hk(p.x,p.y,p.z))) return true;return infVerts().some(q=>q.p.distanceTo(p)<0.05);}
+function refAlive(p){const m=App.model;if(m.vh.has(m._hk(p.x,p.y,p.z))) return true;if(infVerts().some(q=>q.p.distanceTo(p)<0.05)) return true;
+ /* punto medio de una arista que sigue existiendo */const mid=(a,b)=>Math.abs((a.x+b.x)/2-p.x)<0.05&&Math.abs((a.y+b.y)/2-p.y)<0.05&&Math.abs((a.z+b.z)/2-p.z)<0.05;
+ for(const e of m.e.values()){const a=m.v.get(e.a),b=m.v.get(e.b);if(a&&b&&mid(a,b)) return true;}return infSegs().some(sg=>mid(sg.a,sg.b));}
 const Inf={anchor:null,plane:null,lock:null,planeLock:null,refEdge:null,ownEdge:null,chain:[],cur:null,refs:(S.refs||[]).map(a=>new V3(a[0],a[1],a[2])),
  reset(){this.anchor=null;this.plane=null;this.lock=null;this.cur=null;}};
 function scr(p){const v=p.clone().project(Nav.camera);if(!Nav.ortho&&(v.z>1||v.z<-1)) return null;
@@ -4192,7 +4205,7 @@ function infer(cx,cy){
  if(!best&&!(SK&&SK.has(m._vfind(0,0,0)))) tryPt(new V3(),'origin',18);
  if(!best) for(const e of m.e.values()){/* al extruir: los puntos medios del propio cuerpo también sirven (como sus vértices), salvo los del plano de la cara que se mueve */if(SK&&(SK.has(e.a)||SK.has(e.b))){if(!(Inf.lock&&A)) continue;const a1=m.v.get(e.a),b1=m.v.get(e.b),d=Inf.lock.dir;if(Math.abs(d.x*((a1.x+b1.x)/2-A.x)+d.y*((a1.y+b1.y)/2-A.y)+d.z*((a1.z+b1.z)/2-A.z))<0.5) continue;}/* al mover: una arista que se estira (un extremo se mueve y el otro no) ofrece su punto medio de antes, p. ej. para bajar la tapa de un cilindro hasta media altura */if(XS&&(XS.v.has(e.a)||XS.v.has(e.b))){if(XS.v.has(e.a)&&XS.v.has(e.b)) continue;if(Inf.lock&&A){const a1=m.v.get(e.a),b1=m.v.get(e.b),d=Inf.lock.dir;if(Math.abs(d.x*((a1.x+b1.x)/2-A.x)+d.y*((a1.y+b1.y)/2-A.y)+d.z*((a1.z+b1.z)/2-A.z))<0.5) continue;}}if(SPV&&(SPV.has(e.a)||SPV.has(e.b)||SPV.all.has(e.id!=null?e.id:-1))) continue;if(INV(e)) continue;const a=m.v.get(e.a),b=m.v.get(e.b);tryPt(new V3((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2),'mid',15);}
  if(!best) for(const sg of infSegs()) if(!(XS&&XS.i.has(sg.i))) tryPt(sg.a.clone().add(sg.b).multiplyScalar(.5),'mid',15);
- if(best&&best.kind==='end') addRef(best.p);if(best&&best.kind==='centro') Inf.cref=best.p.clone();else if(best&&(best.kind==='end'||best.kind==='mid')) crefFrom(best.p);
+ if(best&&(best.kind==='end'||best.kind==='mid')) addRef(best.p);/* también los puntos medios sirven para rastrear (como en los programas de CAD) */if(best&&best.kind==='centro') Inf.cref=best.p.clone();else if(best&&(best.kind==='end'||best.kind==='mid')) crefFrom(best.p);
  /* siguiendo un eje (o con la dirección bloqueada) y cerca de una arista: el cruce exacto con la arista manda sobre un punto medio cercano (si no, salta de uno a otro) */
  if(best&&best.kind==='mid'&&A){const sb=scr(best.p),db=sb?Math.hypot(sb.x-mx,sb.y-my):99,DIRS=Inf.lock?[[Inf.lock.dir,'lock']]:['x','y','z'].map(k=>[AXES[k],k]).filter(([d])=>{const q=lineDist2D(A,d,mx,my);return q!=null&&q<11;});
   let bx=null,bdx=14;for(const [d,k] of DIRS) for(const [ea,eb] of edgesNear(mx,my,14,XS)){const X=lineSegX(A,d,ea,eb);if(!X||X.distanceTo(A)<1e-6||(!SEE&&occluded(X))) continue;const sX=scr(X);if(!sX) continue;const dpx=Math.hypot(sX.x-mx,sX.y-my);if(dpx<bdx){bdx=dpx;bx={X,d,k,ea,eb};}}
@@ -6192,6 +6205,22 @@ MENUS.save=()=>[{i:'save',k:'f_save',f:()=>saveModel()},{i:'open',k:'f_open',f:(
 MENUS.rec=()=>[{i:'list',k:'recs',f:()=>openRecs()},{i:'import',k:'i_rec',f:()=>$('#fileRec').click()},{i:'export',k:'e_rec',f:()=>exportLastRec()}];
 $$('#menubar .btn').forEach(b=>b.addEventListener('pointerenter',()=>{const m=$('#menu'),nm=b.dataset.act.slice(5),MB=['file','edit','view','camera','draw','tools','window','help'];
  if(m.style.display==='block'&&MB.includes(m.dataset.open)&&m.dataset.open!==nm){openMenu(nm,b);}}));
+/* opciones de la herramienta, a la vista y pulsables (también con el dedo): lo mismo que Ctrl y las flechas */
+const OPT_AX=['line','arc','rect','circle','polygon','move','free','spline','dim'];
+function toolOpts(){const T=Tools.cur,tl=App.tool,o=[];if(!T||App.mode!=='edit') return o;
+ if(T.centerable) o.push(tl==='rect'?{k:'Ctrl',l:t('i_center'),on:!!T.center,a:'ctrl',tip:t('o_tt_center')}:{k:'Ctrl',l:t('i_circ'),on:!!T.circ,a:'ctrl',tip:t('o_tt_circ')});
+ else if(tl==='extrude') o.push({k:'Ctrl',l:t('o_nf'),on:!!T.nf,a:'ctrl',tip:t('o_tt_nf')});
+ else if(tl==='arc') o.push({k:'Ctrl',l:t('o_notan'),on:!!T.noTan,a:'ctrl',tip:t('o_tt_notan')});
+ else if(tl==='scale') o.push({k:'Ctrl',l:t('i_sc_ctr'),on:!!T.ctr,a:'ctrl',tip:t('o_tt_scctr')});
+ else if(T.copyable) o.push({k:'Ctrl',l:t('o_copy'),on:!!T.copy,a:'ctrl',tip:t('o_tt_copy')});
+ if(OPT_AX.includes(tl)&&!T.key&&(Inf.anchor||['line','rect','circle','polygon','free','spline'].includes(tl))){const anc=!!Inf.anchor&&!['rect','circle','polygon'].includes(tl);o.push({sep:t(anc?'o_lock':'o_plane')});
+  for(const [k,ar,key,c] of [['x','→','ArrowRight','#d84a4a'],['y','←','ArrowLeft','#2f9e5c'],['z','↑','ArrowUp','#3d78dc']]) o.push({k:ar,l:k.toUpperCase(),c,on:anc?Inf.lock?.kind===k:Inf.planeLock===k,a:key,tip:t(anc?'o_tt_lock':'o_tt_plane').replace('{a}',k.toUpperCase())});
+  if(anc&&Inf.refEdge) o.push({k:'↓',l:t('o_par'),c:'#ff6fd8',on:Inf.lock?.kind==='par',a:'ArrowDown',tip:t('o_tt_par')});}
+ return o;}
+function updOpts(){const el=document.getElementById('stopts');if(!el) return;const o=toolOpts(),key=App.tool+'|'+JSON.stringify(o);if(el._k===key) return;el._k=key;el.classList.toggle('hide',!o.length);
+ el.innerHTML=o.map(q=>q.sep?`<span class="osep">${q.sep}</span>`:`<button class="opt${q.on?' on':''}" data-opt="${q.a}" data-tip-text="${String(q.tip||'').replace(/"/g,'&quot;')}"><kbd>${q.k}</kbd><span${q.c?` style="color:${q.c}"`:''}>${q.l}</span></button>`).join('');}
+function optDo(a){if(!Tools.cur) return;if(a==='ctrl') ctrlTap();else{try{toolKey({key:a,repeat:false,preventDefault(){}});}catch(e){console.warn(e);}}setHint();updOpts();try{cv.focus({preventScroll:true});}catch(e){}D();}
+setInterval(()=>{try{updOpts();}catch(e){}},250);
 function updStTool(){const tl=App.tool,ic=toolIco(tl),el=$('#stTool');
  if(el) el.innerHTML=(ICON[ic]||'')+'<b>'+t('t_'+tl)+'</b>';$('.vcb')?.classList.toggle('wait',!!Tools.cur);}
 function toggleTb(id){const el=tbEl(id);if(!el) return;el.classList.toggle('hide');saveTb();R('ui','toolbar_'+id+(el.classList.contains('hide')?'_off':'_on'));}
@@ -8487,7 +8516,7 @@ ACT.keys=openKeys;
 {const _oc=openCfg;openCfg=function(){_oc();try{const h=$('#mcard h3');if(h&&!$('#cAbout')){const d=document.createElement('div');d.className='row';d.innerHTML=`<label><b>infoGEOMETRIA³ᴰ</b> · v${VERSION}</label><button class="pbtn" id="cAbout">${t('c_about')}</button>`;h.after(d);$('#cAbout').onclick=()=>{snd();openAbout();};}}catch(e){}};ACT.cfg=()=>openCfg();}
 
 /* la ayuda de la herramienta y la casilla de Medidas pasan al visor */
-(function(){try{const st=$('#status'),v=$('#view');if(!st||!v) return;const card=document.createElement('div');card.className='stcard';const head=document.createElement('div');head.className='sthead';head.appendChild($('#stTool'));head.appendChild($('#coords'));card.appendChild(head);card.appendChild($('#hint'));st.insertBefore(card,st.firstChild);v.appendChild(st);
+(function(){try{const st=$('#status'),v=$('#view');if(!st||!v) return;const card=document.createElement('div');card.className='stcard';const head=document.createElement('div');head.className='sthead';head.appendChild($('#stTool'));head.appendChild($('#coords'));card.appendChild(head);card.appendChild($('#hint'));{const op=document.createElement('div');op.id='stopts';card.appendChild(op);op.addEventListener('click',e=>{const b=e.target.closest('[data-opt]');if(!b) return;snd();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');optDo(b.dataset.opt);});}st.insertBefore(card,st.firstChild);v.appendChild(st);
  for(const ev of ['pointerdown','mousedown','dblclick','wheel','contextmenu']) for(const el of [card,st.querySelector('.vcb')]) el&&el.addEventListener(ev,e=>e.stopPropagation());}catch(e){console.warn(e);}})();
 function buildTray(){const T=trayState(),tr=$('#tray');if(!tr) return;
  tr.classList.toggle('open',!!T.open);
