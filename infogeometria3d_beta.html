@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.63-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.64-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -401,7 +401,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.63 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.64 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1155,7 +1155,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.63', APP='infoGEOMETRIA3D';
+const VERSION='0.71.64', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -5554,6 +5554,7 @@ function endPointer(e){touches.delete(e.pointerId);clearTimeout(lpTimer);
 cv.addEventListener('pointerup',e=>{
  if(drag.mode&&drag.btn===2&&e.button===2&&drag.moved<5){endPointer(e);const T=Tools.cur;
   /* con una orden en marcha, el botón derecho la termina (en Simetría confirma «conservar»); sin orden, abre el menú contextual. No repite la última orden */
+  if(T&&T.rmenu&&T.rmenu(e)){D();return;}
   if(T&&T.busy&&T.busy()){if((App.tool==='mirror'||App.tool==='text3d'||App.tool==='loft'||App.tool==='spline'||T.rcEnter)&&T.enter&&T.enter()){setHint();D();return;}T.start();Inf.reset();setHint();D();return;}
   if(App.tool!=='select'){/* herramienta elegida pero sin empezar: el botón derecho la suelta y vuelve a Seleccionar */snd();setTool('select');D();return;}
   openCtx(e.clientX,e.clientY);return;}
@@ -7965,7 +7966,7 @@ Object.assign(L,{cmd_thick:['Dar espesor','Donar espessor','Thicken'],cmd_cutpl:
  cmd_subdiv:['Subdividir','Subdividir','Subdivide'],cmd_ffd:['Deformación libre','Deformació lliure','Free-form deform'],cmd_terrain:['Terreno','Terreny','Terrain'],cmd_vmove:['Modelar terreno','Modelar terreny','Sculpt terrain'],
  vcb_copies:['Copias','Còpies','Copies'],vcb_thick:['Espesor','Espessor','Thickness'],vcb_levels:['Niveles','Nivells','Levels'],vcb_brush:['Radio del pincel','Radi del pinzell','Brush radius'],
  i_copies:['copias','còpies','copies'],i_rows:['filas','files','rows'],i_keep:['se quita este lado','es lleva aquest costat','this side is removed'],i_follow:['siguen el camino','segueixen el camí','follow the path'],i_nofollow:['sin girar','sense girar','not rotated'],
- i_3p:['plano por 3 puntos','pla per 3 punts','plane through 3 points'],i_axpl:['plano perpendicular al eje','pla perpendicular a l\'eix','plane perpendicular to the axis'],i_up:['subir','pujar','raise'],i_dn:['bajar','baixar','lower'],i_level:['nivel','nivell','level'],
+ i_3p:['plano por 3 puntos','pla per 3 punts','plane through 3 points'],i_axpl:['plano perpendicular al eje','pla perpendicular a l\'eix','plane perpendicular to the axis'],i_up:['subir','pujar','raise'],i_dn:['bajar','baixar','lower'],i_smooth:['suavizar','suavitzar','smooth'],ter_brush:['Pincel de terreno','Pinzell de terreny','Terrain brush'],ter_size:['Tamaño','Mida','Size'],ter_focal:['Interior','Interior','Inner'],ter_int:['Intensidad','Intensitat','Strength'],ter_divs:['Malla nueva','Malla nova','New mesh'],ter_keys:['Clic y arrastra: subir · Alt: bajar · Mayús: suavizar','Clic i arrossega: pujar · Alt: baixar · Majúscules: suavitzar','Drag: raise · Alt: lower · Shift: smooth'],tt_ter_size:['Radio exterior del pincel (círculo continuo), en píxeles de pantalla','Radi exterior del pinzell, en píxels','Outer brush radius, in screen pixels'],tt_ter_focal:['Radio interior (círculo a trazos), en % del exterior: dentro sube entero; de ahí hacia fuera, cada vez menos','Radi interior, en % de l\'exterior: dins puja sencer; d\'ahí cap a fora, cada vegada menys','Inner radius, as % of the outer: full strength inside, fading outwards'],tt_ter_int:['Cuánto sube, baja o suaviza cada pasada','Quant puja, baixa o suavitza cada passada','How much each stroke raises, lowers or smooths'],tt_ter_divs:['Cuadrícula de la próxima malla que crees con dos clics (una malla ya hecha no cambia)','Quadrícula de la pròxima malla que crees amb dos clics (una malla ja feta no canvia)','Grid of the next mesh you create with two clicks'],i_level:['nivel','nivell','level'],
  toast_pro_group:['Eso es un grupo: entra en él con doble clic o explótalo para usar esta herramienta','Això és un grup: entra-hi amb doble clic o explota\'l per a usar esta eina','That is a group: enter it with a double click or explode it to use this tool'],toast_unf_pieces:['El desarrollo sale en {n} trozos para que ninguna cara pise a otra','El desenvolupament ix en {n} trossos perquè cap cara en xafe una altra','The net comes in {n} pieces so that no face overlaps another'],
  toast_pro_sel:['Primero haz clic en el objeto','Primer fes clic en l\'objecte','Click the object first'],toast_thick_closed:['Eso ya es un sólido cerrado: el espesor es para superficies abiertas','Això ja és un sòlid tancat: l\'espessor és per a superfícies obertes','That is already a closed solid: thickness is for open surfaces'],
  toast_cut_open:['El plano de corte necesita un sólido cerrado','El pla de tall necessita un sòlid tancat','The cutting plane needs a closed solid'],toast_pl_line:['Los tres puntos están en línea: no definen un plano','Els tres punts estan en línia: no definixen un pla','The three points are in line: they do not define a plane'],toast_cut_miss:['El plano no corta la pieza','El pla no talla la peça','The plane does not cut the object'],
@@ -7991,7 +7992,7 @@ Object.assign(L,{cmd_thick:['Dar espesor','Donar espessor','Thicken'],cmd_cutpl:
  h_subdiv:['Subdividir y suavizar: clic en la pieza · cada clic, un nivel más · número = niveles de golpe','Subdividir i suavitzar: clic en la peça · cada clic, un nivell més · número = nivells de colp','Subdivide & smooth: click the object · each click one more level · number = levels at once'],
  h_ffd0:['Deformación libre: clic en la pieza','Deformació lliure: clic en la peça','Free-form deform: click the object'],
  h_ffd1:['Deformación libre: clic en un punto de la caja, muévelo y clic para soltarlo · flechas: eje · botón derecho: terminar','Deformació lliure: clic en un punt de la caixa, mou-lo i clic per a soltar-lo · fletxes: eix · botó dret: acabar','Free-form deform: click a box point, move it and click to drop · arrows: axis · right click: finish'],
- h_ter0:['Terreno: dos clics en el suelo para crear la malla · o pinta sobre una malla para subirla (Ctrl: bajarla) · número entero = divisiones · con unidad (50cm) = radio del pincel','Terreny: dos clics en el terra per a crear la malla · o pinta sobre una malla per a pujar-la (Ctrl: baixar-la) · número enter = divisions · amb unitat (50cm) = radi del pinzell','Terrain: two clicks on the ground to create the mesh · or paint on a mesh to raise it (Ctrl: lower) · number = brush radius'],
+ h_ter0:['Terreno: dos clics en el suelo crean la malla · sobre la malla, arrastra para subir · Alt: bajar · Mayús: suavizar · botón derecho: pincel y cuadrícula','Terreny: dos clics en el terra creen la malla · sobre la malla, arrossega per a pujar · Alt: baixar · Majúscules: suavitzar · botó dret: pinzell i quadrícula','Terrain: two clicks on the ground create the mesh · on the mesh, drag to raise · Alt: lower · Shift: smooth · right click: brush and grid'],
  h_ter1:['Terreno: clic en la esquina opuesta · número = divisiones','Terreny: clic en el cantó oposat · número = divisions','Terrain: click the opposite corner · number = divisions'],
  tt_arrl:['<b>Matriz rectangular</b><br>Repite un objeto en filas y columnas. Clic en el objeto, clic en el punto de partida, clic para la separación y, si quieres, clic para la segunda dirección. Escribe un número para las copias.','<b>Matriu rectangular</b><br>Repeteix un objecte en files i columnes. Clic en l\'objecte, clic en el punt de partida, clic per a la separació i, si vols, clic per a la segona direcció. Escriu un número per a les còpies.','<b>Rectangular array</b><br>Repeats an object in rows and columns.'],
  tt_arrp:['<b>Matriz polar</b><br>Repite un objeto girando alrededor de un centro. Clic en el objeto, clic en el centro, escribe el número de copias. Flechas: eje de giro.','<b>Matriu polar</b><br>Repeteix un objecte girant al voltant d\'un centre. Clic en l\'objecte, clic en el centre, escriu el nombre de còpies. Fletxes: eix de gir.','<b>Polar array</b><br>Repeats an object around a centre.'],
@@ -8002,7 +8003,7 @@ Object.assign(L,{cmd_thick:['Dar espesor','Donar espessor','Thicken'],cmd_cutpl:
  tt_unfold:['<b>Desarrollo</b><br>Abre las caras de una pieza sobre el suelo, unidas por sus aristas, como una caja de cartón desplegada. Sale como un grupo junto a la pieza.','<b>Desenvolupament</b><br>Obri les cares d\'una peça sobre el terra, unides per les seues arestes.','<b>Unfold</b><br>Lays the faces of an object flat on the ground, joined by their edges.'],
  tt_subdiv:['<b>Subdividir y suavizar</b><br>Parte cada cara en cuadriláteros y redondea la forma. Un cubo se convierte poco a poco en una esfera. Cada clic es un nivel más.','<b>Subdividir i suavitzar</b><br>Partix cada cara en quadrilàters i arredonix la forma.','<b>Subdivide & smooth</b><br>Splits each face into quads and rounds the shape.'],
  tt_ffd:['<b>Deformación libre (FFD)</b><br>Una caja de puntos rodea la pieza (3 × 3 × 3 de entrada; en el panel eliges cuántos en cada eje). Mueve un punto y la pieza se deforma con suavidad hacia él.','<b>Deformació lliure (FFD)</b><br>Una caixa de punts envolta la peça (3 × 3 × 3 d\'entrada; al panell tries quants en cada eix). Mou un punt i la peça es deforma amb suavitat cap a ell.','<b>Free-form deform (FFD)</b><br>A box of points surrounds the object (3 × 3 × 3 by default; choose how many per axis in the panel). Move a point and the object follows smoothly.'],ffd_pts:['Puntos','Punts','Points'],tt_ffdn:['Puntos de control en cada eje, de 2 a 6. Con 2 × 2 × 2 solo están las esquinas: la caja más sencilla.','Punts de control en cada eix, de 2 a 6. Amb 2 × 2 × 2 només hi ha les cantonades.','Control points per axis, 2 to 6. 2 × 2 × 2 is just the corners.'],
- tt_terrain:['<b>Terreno</b><br>Dos clics en el suelo crean una malla. Después se modela con el pincel: clic y arrastra para subir; con Ctrl, para bajar. Un número entero cambia las divisiones; una medida con unidad (50cm), el radio del pincel.','<b>Terreny</b><br>Dos clics en el terra creen una malla. Després es modela amb el pinzell.','<b>Terrain</b><br>Two clicks on the ground create a mesh; then sculpt it with the brush.']});
+ tt_terrain:['<b>Terreno</b><br>Dos clics en el suelo crean una malla. Después se modela con el pincel: arrastra para subir, con <kbd>Alt</kbd> para bajar y con <kbd>Mayús</kbd> para suavizar. Con el botón derecho ajustas el pincel y la cuadrícula de la malla.','<b>Terreny</b><br>Dos clics en el terra creen una malla. Després es modela amb el pinzell.','<b>Terrain</b><br>Two clicks on the ground create a mesh; then sculpt it with the brush.']});
 
 /* ---------- utilidades comunes de las herramientas PRO ---------- */
 const PROU={
@@ -8203,34 +8204,54 @@ Tools.list.ffd={vcbKey:'measures',rcEnter:1,
 
 /* ---------- TERRENO ---------- */
 Tools.list.terrain={vcbKey:'vcb_brush',N:24,R:0,
- start(){this.A=null;this.st=null;this.hit=null;this._lk='';clearPreview();Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return !!this.A||!!this.st;},
- rad(P){return this.R>0?this.R:Nav.wpp(P)*70;},
+ start(){this.A=null;this.st=null;this.hit=null;this._lk='';clearPreview();Inf.anchor=null;Inf.plane=null;Inf.lock=null;if(this.el) this.el.style.display='none';},busy(){return !!this.A||!!this.st;},
+ /* pincel como en ZBrush: tamaño (radio exterior, en píxeles de pantalla), interior (la parte que sube entera, en % del radio) e intensidad. Botón derecho: su panel */
+ get B(){const b=S.terBrush||{};return {size:clamp(+b.size||70,8,400),focal:clamp(b.focal!=null?+b.focal:35,0,90),int:clamp(+b.int||50,5,100)};},
+ rad(P){return this.R>0?this.R:Nav.wpp(P)*this.B.size;},
+ rmenu(e){if(this.A) return false;this.bpanel(e.clientX,e.clientY);return true;},
+ bpanel(x,y){let el=this.el;if(!el){el=this.el=document.createElement('div');el.id='terPanel';el.style.cssText='position:fixed;z-index:80;display:none;flex-direction:column;gap:7px;padding:10px 12px;border-radius:12px;background:var(--panel);color:var(--txt);border:1px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.32);font:13px/1.2 system-ui,sans-serif;user-select:none;min-width:230px';
+   el.onpointerdown=e=>e.stopPropagation();el.onwheel=e=>e.stopPropagation();el.oncontextmenu=e=>e.preventDefault();document.body.appendChild(el);
+   el.addEventListener('input',e=>{const k=e.target.dataset.tb;if(!k) return;const v=+e.target.value;if(k==='divs'){this.N=v;}else{S.terBrush={...this.B,[k]:v};if(k==='size') this.R=0;saveS();}const o=e.target.parentElement.querySelector('output');if(o) o.textContent=k==='divs'?v+' × '+v:k==='size'?v+' px':v+' %';D();});
+   el.addEventListener('change',()=>saveS());
+   const close=ev=>{if(el.style.display==='none') return;if(ev.type==='keydown'&&ev.key!=='Escape') return;if(ev.type==='pointerdown'&&el.contains(ev.target)) return;el.style.display='none';};addEventListener('pointerdown',close,true);addEventListener('keydown',close,true);}
+  const b=this.B,row=(k,lab,min,max,st,v,out,tip)=>`<label style="display:grid;grid-template-columns:78px 1fr 52px;align-items:center;gap:6px" data-tip-text="${tip}"><span>${lab}</span><input type="range" data-tb="${k}" min="${min}" max="${max}" step="${st}" value="${v}"><output style="text-align:right;opacity:.8">${out}</output></label>`;
+  el.innerHTML=`<b style="font-size:14px">${t('ter_brush')}</b>`+row('size',t('ter_size'),8,400,1,b.size,b.size+' px',t('tt_ter_size'))+row('focal',t('ter_focal'),0,90,1,b.focal,b.focal+' %',t('tt_ter_focal'))+row('int',t('ter_int'),5,100,1,b.int,b.int+' %',t('tt_ter_int'))
+   +`<div style="height:1px;background:var(--line);margin:2px 0"></div>`+row('divs',t('ter_divs'),4,80,1,this.N,this.N+' × '+this.N,t('tt_ter_divs'))+`<small style="opacity:.7">${t('ter_keys')}</small>`;
+  el.style.display='flex';const w=el.offsetWidth,h=el.offsetHeight;el.style.left=Math.round(clamp(x+12,4,innerWidth-w-4))+'px';el.style.top=Math.round(clamp(y-h/2,4,innerHeight-h-4))+'px';},
  /* ¿es una malla que se puede modelar? Una superficie de triángulos o cuadriláteros con aristas suaves, vista por arriba (no la pared de un cilindro ni la cara de un cubo) */
  mesh(h){const m=App.model;if(!h||typeof h.tag!=='number') return null;const f=m.f.get(h.tag);if(!f||Math.abs(f.normal.z)<0.25) return null;if(![...f.edges].some(id=>m.e.get(id)?.soft)) return null;const C=m._comp([h.tag]);/* un sólido cerrado (un cubo suavizado) no es un terreno */if(m.isClosedSet(C)) return null;return C;},
- dab(P,sgn){const m=App.model,st=this.st,R=st.R,h=R*0.045*sgn;for(const id of st.V){const v=m.v.get(id);if(!v) continue;const d=Math.hypot(v.x-P.x,v.y-P.y);if(d>=R) continue;const k=d/R,w=(1-k*k)*(1-k*k);st.dz.set(id,(st.dz.get(id)||0)+h*w);}},
+ /* una pincelada: dentro del radio interior sube entero; de ahí al exterior, con caída suave. Con Mayúsculas suaviza (cada punto se acerca a la media de sus vecinos) */
+ dab(P,sgn,smooth){const m=App.model,st=this.st,R=st.R,b=this.B,Ri=R*b.focal/100,h=R*0.045*sgn*b.int/50,W=d=>{if(d>=R) return 0;if(d<=Ri) return 1;const k=(d-Ri)/Math.max(1e-6,R-Ri);return (1-k*k)*(1-k*k);};
+  if(smooth){const z=id=>{const v=m.v.get(id);return v?v.z+(st.dz.get(id)||0):0;},nz=new Map();for(const id of st.V){const v=m.v.get(id);if(!v) continue;const w=W(Math.hypot(v.x-P.x,v.y-P.y));if(!w) continue;const nb=st.nb.get(id);if(!nb||!nb.length) continue;let a=0;for(const q of nb) a+=z(q);a/=nb.length;nz.set(id,(st.dz.get(id)||0)+(a-z(id))*w*0.5*b.int/50);}for(const [id,v] of nz) st.dz.set(id,v);return;}
+  for(const id of st.V){const v=m.v.get(id);if(!v) continue;const w=W(Math.hypot(v.x-P.x,v.y-P.y));if(!w) continue;st.dz.set(id,(st.dz.get(id)||0)+h*w);}},
+ mode(e){return e&&e.shiftKey?'smooth':e&&(e.altKey||e.ctrlKey||e.metaKey)?'down':'up';},
  params(){return {d:[...this.st.dz].filter(([,z])=>Math.abs(z)>0.01).map(([id,z])=>[id,0,0,Math.round(z*100)/100])};},
  down(e,inf){const m=App.model,h=faceAt(e);
   if(!this.A){if(h&&h.tag!==undefined&&typeof h.tag!=='number'){toast(t('toast_pro_group'));return null;}const F=this.mesh(h);
    if(F){/* pintar sobre la malla que hay bajo el cursor */const V=new Set(),b=new THREE.Box3();for(const id of F){const f=m.f.get(id);if(f) f.loops[0].forEach(v=>{V.add(v);b.expandByPoint(m.pos(v));});}
     /* el pincel nunca es mayor que media malla */const R=Math.min(this.rad(h.p),Math.max(10,Math.hypot(b.max.x-b.min.x,b.max.y-b.min.y)/2));
-    this.st={V,dz:new Map(),R,last:h.p.clone(),sgn:(e.ctrlKey||e.metaKey)?-1:1,z0:h.p.z};for(let k=0;k<2;k++) this.dab(h.p,this.st.sgn);PROU.live(this,'vmove',this.params());return 'start';}}
+    const nb=new Map();for(const id of V){const v=m.v.get(id),L=[];if(v) for(const eid of v.edges){const ed=m.e.get(eid);if(!ed) continue;const o=ed.a===id?ed.b:ed.a;if(V.has(o)) L.push(o);}nb.set(id,L);}
+    if(e.altKey) ALTW.used=true;const md=this.mode(e);this.st={V,nb,dz:new Map(),R,last:h.p.clone(),z0:h.p.z};for(let k=0;k<2;k++) this.dab(h.p,md==='down'?-1:1,md==='smooth');PROU.live(this,'vmove',this.params());return 'start';}}
   if(!inf) return null;if(!this.A){this.A=inf.p.clone();Inf.anchor=this.A;Inf.plane={n:AXES.z.clone(),p:this.A};return 'start';}
   const B=inf.p.clone();B.z=this.A.z;if(Math.abs(B.x-this.A.x)<10||Math.abs(B.y-this.A.y)<10){toast(t('toast_ter_small'));return null;}const p={a:a3(this.A),b:a3(B),n:this.N};this.start();App.hist.exec('terrain',p);snd();return 'end';},
- move(e,inf){this.ev=e;const h=faceAt(e);this.hit=this.mesh(h)?h.p:null;if(!this.st||!(e.buttons&1)) return;Inf.cur=null;
+ move(e,inf){this.ev=e;const h=faceAt(e);this.hit=this.mesh(h)?h.p:null;/* sobre la malla el pincel es orgánico: sin enganches a puntos */if(this.hit&&!this.A) Inf.cur=null;if(!this.st||!(e.buttons&1)) return;Inf.cur=null;if(e.altKey) ALTW.used=true;
   /* durante el trazo se sigue el plano horizontal de donde empezó, para que el pincel no «trepe» por lo que acaba de subir */
   const r=PROU.ray(e),q=new V3();if(!ray.ray.intersectPlane(new THREE.Plane(new V3(0,0,1),-this.st.z0),q)) return;const st=this.st,step=st.R*0.25,dist=q.distanceTo(st.last);if(dist<step) return;
   /* pinceladas repartidas a lo largo del recorrido: la altura no depende de lo deprisa que se mueva el ratón */
-  const n=Math.min(200,Math.floor(dist/step)),dir=q.clone().sub(st.last).multiplyScalar(1/dist);for(let k=1;k<=n;k++) this.dab(st.last.clone().addScaledVector(dir,step*k),st.sgn);st.last.addScaledVector(dir,step*n);PROU.live(this,'vmove',this.params());},
+  const n=Math.min(200,Math.floor(dist/step)),dir=q.clone().sub(st.last).multiplyScalar(1/dist),md=this.mode(e);for(let k=1;k<=n;k++) this.dab(st.last.clone().addScaledVector(dir,step*k),md==='down'?-1:1,md==='smooth');st.last.addScaledVector(dir,step*n);PROU.live(this,'vmove',this.params());},
  up(){if(!this.st) return;const p=this.params();clearTimeout(this._lt);this.st=null;clearPreview();this._lk='';if(p.d.length){App.hist.exec('vmove',p);snd();}},
  back(){if(this.A){this.start();return true;}return false;},
  /* un número entero = divisiones de la malla; una medida con unidad (50cm, 2m) = radio del pincel */
  vcb(txt){const s=String(txt).trim(),n=PROU.count(s);if(n!=null){if(n<2||n>80) return false;this.N=n;toast(t('i_divs')+': '+n);return true;}const v=parseVCB(s);if(v.bad||!v.nums.length||Math.abs(v.nums[0])<1||!/[a-z]/i.test(s)) return false;this.R=Math.abs(v.nums[0]);toast(t('vcb_brush')+': '+fmtL(this.R));return true;},
  preview(){const P2=[];if(this.A&&Inf.cur){const B=Inf.cur.p,z=this.A.z;P2.push({pts:[this.A,new V3(B.x,this.A.y,z),new V3(B.x,B.y,z),new V3(this.A.x,B.y,z)],closed:true,col:'#2f8fe6',w:1.6});return {polys:P2,measure:String(this.N),label:this.N+' '+t('i_divs')+' · '+fmtL(Math.abs(B.x-this.A.x))+' × '+fmtL(Math.abs(B.y-this.A.y))};}
-  const c=this.st?this.st.last:this.hit;if(c){const R=this.st?this.st.R:this.rad(c),pts=[];for(let i=0;i<40;i++){const a=2*Math.PI*i/40;pts.push(new V3(c.x+R*Math.cos(a),c.y+R*Math.sin(a),c.z));}const dn=this.st?this.st.sgn<0:!!(this.ev&&(this.ev.ctrlKey||this.ev.metaKey));P2.push({pts,closed:true,col:dn?'#e23b2e':'#2f8fe6',w:1.8});
-   return {polys:P2,measure:fmtL(R),label:t(dn?'i_dn':'i_up')+' · '+fmtL(R)};}
+  const c=this.st?this.st.last:this.hit;if(c){const R=this.st?this.st.R:this.rad(c),Ri=R*this.B.focal/100,ring=r=>{const o=[];for(let i=0;i<48;i++){const a=2*Math.PI*i/48;o.push(new V3(c.x+r*Math.cos(a),c.y+r*Math.sin(a),c.z));}return o;},md=this.mode(this.ev),col=md==='down'?'#e23b2e':md==='smooth'?'#e8a317':'#2f8fe6';
+   P2.push({pts:ring(R),closed:true,col,w:1.8});if(Ri>R*0.02) P2.push({pts:ring(Ri),closed:true,col,w:1.2,dash:[4,3]});
+   return {polys:P2,measure:fmtL(R),label:t(md==='down'?'i_dn':md==='smooth'?'i_smooth':'i_up')+' · '+fmtL(R)};}
   return {polys:P2,measure:''};},
  hint(){return this.A?'h_ter1':'h_ter0';}};
 
+/* el círculo del pincel cambia de color al pulsar Alt (bajar) o Mayúsculas (suavizar), sin tener que mover el ratón */
+for(const ty of ['keydown','keyup']) addEventListener(ty,e=>{if(App.tool!=='terrain'||!['Alt','Shift','Control','Meta'].includes(e.key)) return;const T=Tools.list.terrain;if(T.ev) T.ev={clientX:T.ev.clientX,clientY:T.ev.clientY,buttons:T.ev.buttons,shiftKey:e.shiftKey,altKey:e.altKey,ctrlKey:e.ctrlKey,metaKey:e.metaKey};if(e.key==='Alt'){e.preventDefault();ALTW.used=true;}D();});
 /* iconos de estado y registro en la barra PRO */
 Object.assign(ICON,{t_arrl:ICON.arrl,t_arrp:ICON.arrp,t_arrpath:ICON.arrpath,t_thick:ICON.thick,t_cutpl:ICON.cutpl,t_section:ICON.section,t_unfold:ICON.unfold,t_subdiv:ICON.subdiv,t_ffd:ICON.ffd,t_terrain:ICON.terrain});
 PRO_TOOLS.push('arrl','arrp','arrpath','thick','cutpl','section','unfold','subdiv','ffd','terrain');
