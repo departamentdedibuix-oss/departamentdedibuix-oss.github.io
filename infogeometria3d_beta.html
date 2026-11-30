@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.98-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.99-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -403,7 +403,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.98 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.99 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1157,7 +1157,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.98', APP='infoGEOMETRIA3D';
+const VERSION='0.71.99', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3139,7 +3139,7 @@ const GFADE={value:new THREE.Vector2(1e9,2e9)};const GRID={};const gridGroup=new
 /* alfombrilla de la rejilla (tema ZBrush): el cuadrado de la rejilla en verde oscuro; fuera, el suelo gris. Se pinta como fondo, justo después del cielo, sin profundidad (como la mantilla) */
 /* el suelo del tema Estudio: un foco que ilumina el suelo alrededor del modelo y se va apagando hacia fuera, hasta fundirse con el suelo del cielo
    (como en el taller pop-up). Así el suelo se lee como un suelo y no como un vacío. El centro y el tamaño los da el modelo */
-const GLOW={c:new THREE.Vector2(0,0),r:3000};if(!S.glowV2){S.glowV2=1;S.glowR=15000;S.glowK=100;S.glowSoft=100;S.glowX=0;S.glowY=0;S.glowShow=false;}
+const GLOW={c:new THREE.Vector2(0,0),r:3000};if(!S.techV2){S.techV2=1;S.techLine=0;S.techFill=50;}if(+S.techLine>2) S.techLine=2;if(!S.glowV2){S.glowV2=1;S.glowR=15000;S.glowK=100;S.glowSoft=100;S.glowX=0;S.glowY=0;S.glowShow=false;}
 const GMAT=(()=>{/* sin «transparent»: así se pinta como fondo, antes que las piezas; la mezcla con el cielo se hace a mano */const mat=new THREE.ShaderMaterial({transparent:false,blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendEquation:THREE.AddEquation,depthTest:false,depthWrite:false,
  uniforms:{uIn:{value:0},uK:{value:1},uC:{value:GLOW.c},uR:{value:GLOW.r},uNear:{value:new THREE.Color('#3f5541')},uFar:{value:new THREE.Color('#1c241d')},uOut:{value:new THREE.Color('#0e0e0e')}},
  vertexShader:'varying vec2 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xy;gl_Position=projectionMatrix*viewMatrix*w;}',
@@ -6802,8 +6802,8 @@ function drawTechShadow(){const m=App.model,cp=[],Z=0.4;let n=0;const add=(dm,M)
  add(m,MX.I());m.walk(m,MX.I(),null,(dm,M)=>add(dm,M));for(let cc=App.ctx;cc;cc=cc.parent){add(cc.root,MX.I());cc.root.walk(cc.root,MX.I(),null,(dm,M,top)=>{if(top!==cc.iid) add(dm,M);});}
  if(!cp.length) return;
  /* contorno: la silueta de la proyección (línea fina técnica) */
- const lw=S.techLine!=null?+S.techLine:0.5;if(lw>0){try{const sg=techOutline();if(sg.length){const lg=new LineSegmentsGeometry();lg.setPositions(sg);const lm=lmat({color:new THREE.Color(S.theme==='light'?'#1c2536':'#d7e3f4'),linewidth:lw,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3});const L2=new LineSegments2(lg,lm);L2.userData.ctx=1;L2.userData.tech=1;L2.renderOrder=2;MV.group.add(L2);}}catch(x){console.warn(x);}}
- const fo=S.techFill!=null?+S.techFill:30;if(fo<=0) return;
+ const lw=S.techLine!=null?+S.techLine:0;if(lw>0){try{const sg=techOutline();if(sg.length){const lg=new LineSegmentsGeometry();lg.setPositions(sg);const lm=lmat({color:new THREE.Color('#000000'),linewidth:lw,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3});const L2=new LineSegments2(lg,lm);L2.userData.ctx=1;L2.userData.tech=1;L2.renderOrder=2;MV.group.add(L2);}}catch(x){console.warn(x);}}
+ const fo=S.techFill!=null?+S.techFill:50;if(fo<=0) return;
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(cp,3));
  /* donde se pisan varias caras, la sombra no se oscurece de más: cada píxel se pinta una sola vez (stencil) */
  const mt=new THREE.MeshBasicMaterial({color:new THREE.Color(SHADOW_COL()),transparent:true,opacity:fo/100*0.85,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
@@ -8837,7 +8837,7 @@ function lightHTML(){const LP=lightPos();const hh=Math.floor(S.sunHour),mm=Math.
  const sl=(k,lab,min,max,st,val,txt,dis)=>`<div class="tsl${dis?' dis':''}"><span>${t(lab)}</span><input type="range" data-sun="${k}" min="${min}" max="${max}" step="${st}" value="${val}" ${dis?'disabled':''}><b data-lv="${k}">${txt}</b></div>`;
  const src=S.lightSrc||'sun',SRC=`<div class="trow lsrc">${[['sun','l_src_sun'],['studio','l_src_stu']].map(([k,l])=>`<button class="tbtn${src===k?' on':''}" data-tact="lsrc:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>`;
  let SH=`<label class="tchk" data-tip-text="${t('l_techsh_tip')}"><input type="checkbox" data-tact="tog:techSh" ${S.techSh?'checked':''}>${t('l_techsh')}</label>
- ${S.techSh?sl('techFill','l_tfill',0,100,1,S.techFill!=null?+S.techFill:30,(S.techFill!=null?+S.techFill:30)+' %')+sl('techLine','l_tline',0,3,0.25,S.techLine!=null?+S.techLine:0.5,(S.techLine!=null?+S.techLine:0.5)?(S.techLine!=null?+S.techLine:0.5)+' px':t('l_fogoff')):''}
+ ${S.techSh?sl('techFill','l_tfill',0,100,1,S.techFill!=null?+S.techFill:50,(S.techFill!=null?+S.techFill:50)+' %')+sl('techLine','l_tline',0,2,0.25,S.techLine!=null?+S.techLine:0,(S.techLine!=null?+S.techLine:0)?(S.techLine!=null?+S.techLine:0)+' px':t('l_fogoff')):''}
  <label class="tchk"><input type="checkbox" data-tact="tog:shadows" ${S.shadows?'checked':''}>${t('s_shadows')}</label>
  <label class="tchk"><input type="checkbox" data-tact="tog:ao" ${S.ao?'checked':''}>${t('p_ao')}</label>
  <label class="tchk" data-tip-text="${t('l_pen_tip')}"><input type="checkbox" data-tact="tog:penumbra" ${S.penumbra!==false?'checked':''}>${t('l_pen')}</label>
@@ -8892,7 +8892,7 @@ function lightSync(){const P=lightPos();
  document.querySelectorAll('.lcsvg').forEach(svg=>{const A=(sel,o)=>{const el=svg.querySelector(sel);if(el) for(const k in o) el.setAttribute(k,o[k]);};
   A('.lc-d1',{cx:P.x,cy:P.y});A('.lc-d2',{cx:P.x,cy:P.z});A('.lc-l1',{x2:P.x,y2:P.y});A('.lc-l2',{x2:P.x,y2:P.z});A('.lc-ref',{x1:P.x,y1:P.z,x2:P.x,y2:P.y});A('.lc-ab',{cx:P.ax,cy:P.z});A('.lc-par',{r:P.pr});A('.lc-sec',{d:P.sec});});
  const hh=Math.floor(S.sunHour),mm=Math.round((S.sunHour-hh)*60),MES=t('p_months').split(',');
- const L={techFill:(S.techFill!=null?+S.techFill:30)+' %',techLine:(S.techLine!=null?+S.techLine:0.5)?(S.techLine!=null?+S.techLine:0.5)+' px':t('l_fogoff'),fogA:(S.fogA!=null?+S.fogA:50)+' %',fogN:(S.fogN!=null?+S.fogN:0)+' m',lightK:(S.lightK||6500)+' K',lightAz:Math.round(S.lightAz)+'°',lightAlt:Math.round(S.lightAlt)+'°',sunHour:String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'),sunMonth:MES[S.sunMonth-1]||'',sunLight:S.sunLight,sunDark:S.sunDark,bump:(S.bump!=null?+S.bump:50)+' %',glowR:glowRTxt(),glowK:(S.glowK!=null?+S.glowK:100)+' %',glowSoft:(S.glowSoft!=null?+S.glowSoft:100)+' %'};
+ const L={techFill:(S.techFill!=null?+S.techFill:50)+' %',techLine:(S.techLine!=null?+S.techLine:0)?(S.techLine!=null?+S.techLine:0)+' px':t('l_fogoff'),fogA:(S.fogA!=null?+S.fogA:50)+' %',fogN:(S.fogN!=null?+S.fogN:0)+' m',lightK:(S.lightK||6500)+' K',lightAz:Math.round(S.lightAz)+'°',lightAlt:Math.round(S.lightAlt)+'°',sunHour:String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'),sunMonth:MES[S.sunMonth-1]||'',sunLight:S.sunLight,sunDark:S.sunDark,bump:(S.bump!=null?+S.bump:50)+' %',glowR:glowRTxt(),glowK:(S.glowK!=null?+S.glowK:100)+' %',glowSoft:(S.glowSoft!=null?+S.glowSoft:100)+' %'};
  document.querySelectorAll('[data-lv]').forEach(b=>{if(b.dataset.lv in L) b.textContent=L[b.dataset.lv];});
  /* los deslizadores siguen al valor en tiempo real (p. ej. al arrastrar el sol en la planta o en el alzado) */
  document.querySelectorAll('input[data-sun]').forEach(r=>{const k=r.dataset.sun,v=S[k];if(v==null||document.activeElement===r&&r.matches(':active')) return;const vv=String(Math.round(+v/(+r.step||1))*(+r.step||1));if(r.value!==vv) r.value=vv;});}
