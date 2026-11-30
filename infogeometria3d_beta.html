@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.52-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.53-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -398,7 +398,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.52 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.53 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1152,7 +1152,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.52', APP='infoGEOMETRIA3D';
+const VERSION='0.71.53', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -1892,7 +1892,24 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
   return true;};
 
  /* MOVER / ROTAR / ESCALAR (con copias) */
- P.xform=function(p){const ms=(p.ms||[p.m]).filter(Boolean);if(!ms.length) return;
+ /* puente de equidistancia: una cara que es el hueco de otra (la equidistancia de una cara) y se mueve → la cara de alrededor se parte en trapecios
+    con aristas que unen los vértices homólogos de los dos contornos (con una equidistancia y Mover salen troncos de pirámide) */
+ P.bridgePlan=function(fids){const F=new Set((fids||[]).filter(id=>this.f.has(id)));if(!F.size) return [];const bnd=new Set();
+  for(const id of F) for(const eid of this.f.get(id).edges){const e=this.e.get(eid);if(e&&[...e.faces].filter(x=>F.has(x)).length===1) bnd.add(eid);}
+  const out=[],seen=new Set();
+  for(const eid of bnd) for(const rid of this.e.get(eid).faces){if(F.has(rid)||seen.has(rid)) continue;seen.add(rid);const r=this.f.get(rid);if(!r||r.loops.length!==2) continue;
+   const H=r.loops[1],O=r.loops[0];if(H.length!==O.length||H.length<3) continue;
+   const RE=new Map();for(const id of r.edges){const e=this.e.get(id);if(e) RE.set(Math.min(e.a,e.b)+'_'+Math.max(e.a,e.b),id);}
+   let ok=true;for(let i=0;i<H.length&&ok;i++){const a=H[i],c=H[(i+1)%H.length],id=RE.get(Math.min(a,c)+'_'+Math.max(a,c));if(id==null||!bnd.has(id)) ok=false;}
+   if(!ok) continue;
+   /* emparejar: el hueco va al revés que el contorno; se le da la vuelta y se busca el giro con menos recorrido */
+   const Hr=H.slice().reverse(),n=O.length,P=id=>this.pos(id);let best=0,bd=Infinity;
+   for(let s=0;s<n;s++){let d=0;for(let i=0;i<n;i++) d+=P(O[i]).distanceTo(P(Hr[(i+s)%n]));if(d<bd){bd=d;best=s;}}
+   out.push({r:rid,O:O.slice(),I:O.map((_,i)=>Hr[(i+best)%n])});}
+  return out;};
+ P.bridgeApply=function(plan){for(const b of plan){const r=this.f.get(b.r);if(!r) continue;const mat=r.mat?{...r.mat}:null;this.removeFace(b.r);const n=b.O.length;
+   for(let i=0;i<n;i++){const j=(i+1)%n,id=this.face([[b.O[i],b.O[j],b.I[j],b.I[i]]]);if(mat) this.f.get(id).mat={...mat};}}};
+ P.xform=function(p){const ms=(p.ms||[p.m]).filter(Boolean);if(!ms.length) return;if(p.bridge&&!p.copy){try{this.bridgeApply(this.bridgePlan(p.f));}catch(x){console.warn(x);}}
   const fs=(p.f||[]).filter(id=>this.f.has(id)),es=new Set((p.e||[]).filter(id=>this.e.has(id)));for(const id of fs) for(const e of this.f.get(id).edges) es.add(e);
   const vs=new Set(p.v||[]);for(const id of es){const e=this.e.get(id);vs.add(e.a);vs.add(e.b);}for(const id of fs) for(const l of this.f.get(id).loops) l.forEach(v=>vs.add(v));
   if(!p.copy){const M=ms[ms.length-1],flip=MX.det(M)<0;
@@ -4354,16 +4371,16 @@ function liveXf(M,copy,snap){LIVE.used=true;if(!M.every(x=>isFinite(x))) return;
  /* contorno de las superficies curvas que se mueven */
  try{MV.soft=LIVE.baseSoft.concat(LIVE.soft.map(q=>({a:MX.ap(M,q.a),b:MX.ap(M,q.b),n1:MX.nrm(M,q.n1),n2:MX.nrm(M,q.n2)})));}catch(e){}
  try{MV.hard=(LIVE.baseHard||[]).concat((LIVE.hard||[]).map(q=>({a:MX.ap(M,q.a),b:MX.ap(M,q.b),n1:MX.nrm(M,q.n1),n2:q.n2?MX.nrm(M,q.n2):null})));}catch(e){}}
-function liveDeforms(sel){if(!(sel.e&&sel.e.length)&&!(sel.f&&sel.f.length)) return false;const m=App.model,E=new Set(sel.e||[]);for(const id of sel.f||[]) for(const e of m.f.get(id)?.edges||[]) E.add(e);
+function liveDeforms(sel){if(!(sel.e&&sel.e.length)&&!(sel.f&&sel.f.length)) return false;const m=App.model;if(App.tool==='move'&&sel.f&&sel.f.length){try{if(m.bridgePlan(sel.f).length) return true;}catch(x){}}const E=new Set(sel.e||[]);for(const id of sel.f||[]) for(const e of m.f.get(id)?.edges||[]) E.add(e);
  const V=new Set();for(const id of E){const e=m.e.get(id);if(e){V.add(e.a);V.add(e.b);}}for(const v of V) for(const id of m.v.get(v)?.edges||[]) if(!E.has(id)) return true;return false;}
 function liveDo(M,copy,snap){
- const pm=new Model();pm.fromJSON(App.model.toJSON());pm.defs=App.model.defs;pm._noGC=true;pm._live=true;try{CMDS.xform.apply(pm,{...(snap||selSnap()),ms:[MX.r(M)],copy:!!copy});}catch(e){console.warn(e);}App.preview=pm;rebuildModel();}
+ const pm=new Model();pm.fromJSON(App.model.toJSON());pm.defs=App.model.defs;pm._noGC=true;pm._live=true;try{CMDS.xform.apply(pm,{...(snap||selSnap()),ms:[MX.r(M)],copy:!!copy,...(!snap&&App.tool==='move'?{bridge:true}:{})});}catch(e){console.warn(e);}App.preview=pm;rebuildModel();}
 function liveEnd(){LIVE.segs=null;LIVE.dk=null;if(LIVE.key||LIVEG.children.length){LIVE.key=null;liveClear();if(App.preview&&App.preview._live){App.preview=null;rebuildModel();}}}
 /* el fantasma azul marca dónde estaba la pieza: se toma al empezar y no sigue al movimiento (con grupos sus aristas salían de la previa en vivo y se movían con el cuerpo) */
 const xfPolys=M=>{if(!LIVE.key||!LIVE.segs) LIVE.segs=ghostSegs();const G=LIVE.segs;liveXf(M,!!(Tools.cur&&Tools.cur.copy));return G.map(([a,b])=>({pts:[a,b],col:'#8cc6ff',w:1.2}));};
 /* mientras se ve la transformación en vivo, las inferencias siguen usando la geometría original */
 {const _rb=rebuildModel;rebuildModel=function(){const live=!!(App.preview&&App.preview._live);if(live&&!MV.hold) MV.hold={pick:MV.pick,triFace:MV.triFace,triN:MV.triN};if(!live) MV.hold=null;_rb.apply(this,arguments);if(live&&MV.hold){MV.pick=MV.hold.pick;MV.triFace=MV.hold.triFace;MV.triN=MV.hold.triN;}};}
-function commitXform(ms,copy){liveClear();if(App.preview&&App.preview._live){App.preview=null;LIVE.key=null;MV.hold=null;}App.hist.exec('xform',{...selSnap(),ms:ms.map(MX.r),copy:!!copy});snd();rebuildSel();}
+function commitXform(ms,copy){liveClear();if(App.preview&&App.preview._live){App.preview=null;LIVE.key=null;MV.hold=null;}App.hist.exec('xform',{...selSnap(),ms:ms.map(MX.r),copy:!!copy,...(App.tool==='move'?{bridge:true}:{})});snd();rebuildSel();}
 /* copias en matriz: x5, 5x, *5, 5*, ×5 (repetir) y /5, 5/ (repartir), con o sin espacios */
 function parseArr(txt){const q=txt.trim();let m=q.match(/^[x\*×]\s*(\d+)$/i)||q.match(/^(\d+)\s*[x\*×]$/i);if(m) return {n:clamp(+m[1],1,200),div:false};
  m=q.match(/^\/\s*(\d+)$/)||q.match(/^(\d+)\s*\/$/);return m?{n:clamp(+m[1],1,200),div:true}:null;}
