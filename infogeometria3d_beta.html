@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.66-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.67-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -401,7 +401,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.66 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.67 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1155,7 +1155,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.66', APP='infoGEOMETRIA3D';
+const VERSION='0.71.67', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2611,6 +2611,9 @@ const CSG=(()=>{const EPS=1e-3;
  /* solevado entre dos contornos: mismo motor */
  P.loftObj=function(p){return this.loftMulti(p.fs?p:{fs:[p.fa,p.fb],n:p.n});};
  /* redondeo (fillet) y chaflán de aristas convexas */
+ const prismM=(sec,t,a,b,na,nb)=>{const sh=(q,nn)=>{const k=t.dot(nn);return Math.abs(k)<1e-6?0:-q.dot(nn)/k;};const A=sec.map(q=>q.clone().add(a).addScaledVector(t,sh(q,na))),B=sec.map(q=>q.clone().add(b).addScaledVector(t,sh(q,nb))),tr=[];const n=sec.length;
+  for(let i=1;i<n-1;i++){tr.push([A[0],A[i+1],A[i]]);tr.push([B[0],B[i],B[i+1]]);}for(let i=0;i<n;i++){const j=(i+1)%n;tr.push([A[i],A[j],B[j]]);tr.push([A[i],B[j],B[i]]);}
+  let vol=0;for(const [p,q,r] of tr) vol+=p.dot(new V3().crossVectors(q,r));const out=tr.map(T=>T.map(v=>[v.x,v.y,v.z]));return vol<0?out.map(T=>[T[0],T[2],T[1]]):out;};
  const prism=(sec,t,a,b)=>{const A=sec.map(q=>q.clone().add(a)),B=sec.map(q=>q.clone().add(b)),tr=[];const n=sec.length;
   for(let i=1;i<n-1;i++){tr.push([A[0],A[i+1],A[i]]);tr.push([B[0],B[i],B[i+1]]);}for(let i=0;i<n;i++){const j=(i+1)%n;tr.push([A[i],A[j],B[j]]);tr.push([A[i],B[j],B[i]]);}
   let vol=0;for(const [p,q,r] of tr) vol+=p.dot(new V3().crossVectors(q,r));const out=tr.map(T=>T.map(v=>[v.x,v.y,v.z]));return vol<0?out.map(T=>[T[0],T[2],T[1]]):out;};
@@ -2626,8 +2629,10 @@ const CSG=(()=>{const EPS=1e-3;
   const cham=p.kind==='chamfer',ES=new Map(),touched=new Map();
   for(const [pa,pb] of p.edges){const va=this.vh.get(this._hk(...pa)),vb=this.vh.get(this._hk(...pb));if(va==null||vb==null) continue;const eid=this.ek.get(this._ekey(va,vb)),e=eid!=null&&this.e.get(eid);if(!e||e.faces.size!==2||ES.has(eid)) continue;
    const [F1,F2]=[...e.faces].map(id=>this.f.get(id)),a=this.pos(e.a),b=this.pos(e.b),t=b.clone().sub(a).normalize(),n1=F1.normal.clone(),n2=F2.normal.clone();
-   const ctr=F=>F.loops[0].reduce((s,v)=>s.add(this.pos(v)),new V3()).multiplyScalar(1/F.loops[0].length);
-   let w1=new V3().crossVectors(n1,t).normalize();if(ctr(F1).sub(a).dot(w1)<0) w1.negate();let w2=new V3().crossVectors(n2,t).normalize();if(ctr(F2).sub(a).dot(w2)<0) w2.negate();
+   /* hacia dónde se extiende cada cara desde la arista: por el sentido de su contorno (vale también para el borde de un agujero; el centro de la cara caía dentro del agujero y el redondeo salía hacia dentro) */
+   const wIn=(F,n)=>{for(const l of F.loops) for(let i=0;i<l.length;i++){const c=l[i],nx=l[(i+1)%l.length];if((c===e.a&&nx===e.b)||(c===e.b&&nx===e.a)) return new V3().crossVectors(n,this.pos(nx).sub(this.pos(c))).normalize();}
+    const w=new V3().crossVectors(n,t).normalize(),ct=F.loops[0].reduce((s,v)=>s.add(this.pos(v)),new V3()).multiplyScalar(1/F.loops[0].length);if(ct.sub(a).dot(w)<0) w.negate();return w;};
+   let w1=wIn(F1,n1),w2=wIn(F2,n2);
    if(w2.dot(n1)>-1e-3) return false;
    let Q,out,td;
    if(cham){td=d;Q=[w1.clone().multiplyScalar(d),w2.clone().multiplyScalar(d)];out=[n1.clone().add(n2).normalize()];}
@@ -2713,19 +2718,32 @@ const CSG=(()=>{const EPS=1e-3;
   for(const pv of p.verts||[]){const vid=this.vh.get(this._hk(...pv));const V0=vid!=null&&this.v.get(vid);if(!V0) continue;const V=this.pos(vid),E=[];let fid=null;
    for(const id of V0.edges||[]){const e=this.e.get(id);if(!e||e.faces.size!==2||e.soft) continue;E.push(this.pos(e.a===vid?e.b:e.a).clone().sub(V).normalize());fid=[...e.faces][0];}
    if(E.length!==3||fid==null) continue;const comp=this._comp([fid]),key=Math.min(...comp);if(!jobs.has(key)) jobs.set(key,{comp,cuts:[]});const cT=tetra(V,E,d,comp);if(cT) jobs.get(key).cuts.push(cT);}
+  const VE=new Map();for(const [pa,pb] of p.edges){const va=this.vh.get(this._hk(...pa)),vb=this.vh.get(this._hk(...pb));if(va==null||vb==null) continue;for(const [x,y] of [[va,vb],[vb,va]]){if(!VE.has(x)) VE.set(x,[]);VE.get(x).push(y);}}
   for(const [pa,pb] of p.edges){const va=this.vh.get(this._hk(...pa)),vb=this.vh.get(this._hk(...pb));if(va==null||vb==null) continue;const eid=this.ek.get(this._ekey(va,vb));const e=eid!=null&&this.e.get(eid);if(!e||e.faces.size!==2) continue;
    const [F1,F2]=[...e.faces].map(id=>this.f.get(id)),a=this.pos(e.a),b=this.pos(e.b),t=b.clone().sub(a).normalize(),n1=F1.normal.clone(),n2=F2.normal.clone();
-   const ctr=F=>F.loops[0].reduce((s,v)=>s.add(this.pos(v)),new V3()).multiplyScalar(1/F.loops[0].length);
-   let w1=new V3().crossVectors(n1,t).normalize();if(ctr(F1).sub(a).dot(w1)<0) w1.negate();let w2=new V3().crossVectors(n2,t).normalize();if(ctr(F2).sub(a).dot(w2)<0) w2.negate();
-   if(w2.dot(n1)>-1e-3) continue;
+   /* hacia dónde se extiende cada cara desde la arista: por el sentido de su contorno (vale también para el borde de un agujero; el centro de la cara caía dentro del agujero y el redondeo salía hacia dentro) */
+   const wIn=(F,n)=>{for(const l of F.loops) for(let i=0;i<l.length;i++){const c=l[i],nx=l[(i+1)%l.length];if((c===e.a&&nx===e.b)||(c===e.b&&nx===e.a)) return new V3().crossVectors(n,this.pos(nx).sub(this.pos(c))).normalize();}
+    const w=new V3().crossVectors(n,t).normalize(),ct=F.loops[0].reduce((s,v)=>s.add(this.pos(v)),new V3()).multiplyScalar(1/F.loops[0].length);if(ct.sub(a).dot(w)<0) w.negate();return w;};
+   let w1=wIn(F1,n1),w2=wIn(F2,n2);
+   /* arista cóncava (rincón entrante, como el fondo de un agujero ciego): la misma pieza de la esquina, pero se AÑADE (rellena el rincón) en vez de quitarse */
+   const conc=w2.dot(n1)>1e-3;if(!conc&&w2.dot(n1)>-1e-3) continue;const sg=conc?-1:1;
+   if(conc){/* rincón: la pieza que lo rellena, con los extremos en inglete contra las aristas vecinas (sin solaparse ni dejar huecos); en un extremo libre no se alarga */
+    const nbr=(v,o)=>{for(const w of (VE.get(v)||[])) if(w!==o) return w;return null;},q0=nbr(e.a,e.b),q1=nbr(e.b,e.a);
+    const na=q0!=null?a.clone().sub(this.pos(q0)).normalize().add(t).normalize():t.clone(),nb=q1!=null?this.pos(q1).sub(b).normalize().add(t).normalize():t.clone(),ex=0.05;let piece;
+    if(p.kind==='chamfer') piece=prismM([n1.clone().add(n2).multiplyScalar(-ex*4),w1.clone().multiplyScalar(d).addScaledVector(n1,-ex),w2.clone().multiplyScalar(d).addScaledVector(n2,-ex)],t,a,b,na,nb);
+    else{const bis=w1.clone().add(w2).normalize(),half=Math.acos(clamp(w1.dot(w2),-1,1))/2,C=bis.clone().multiplyScalar(d/Math.sin(half)),T1=w1.clone().multiplyScalar(C.dot(w1)),T2=w2.clone().multiplyScalar(C.dot(w2));
+     const box=prismM([n1.clone().add(n2).multiplyScalar(-ex*4),T1.clone().addScaledVector(n1,-ex),C.clone(),T2.clone().addScaledVector(n2,-ex)],t,a,b,na,nb);
+     const seg=p.seg||32,cyl=[],u=w1.clone(),v=new V3().crossVectors(t,u);for(let i=0;i<seg;i++){const al=2*Math.PI*i/seg;cyl.push(u.clone().multiplyScalar(d*Math.cos(al)).addScaledVector(v,d*Math.sin(al)).add(C));}
+     const mm=d*3+2;piece=CSG.subtract(box,prism(cyl,t,a.clone().addScaledVector(t,-mm),b.clone().addScaledVector(t,mm)));}
+    const comp=this._comp([F1.id]),key=Math.min(...comp);if(!jobs.has(key)) jobs.set(key,{comp,cuts:[]});const J=jobs.get(key);(J.adds||(J.adds=[])).push(piece);continue;}
    const ex=0.02,m=d*2+1,A=a.clone().addScaledVector(t,-m),B=b.clone().addScaledVector(t,m);let cut;
-   if(p.kind==='chamfer'){cut=prism([n1.clone().add(n2).multiplyScalar(ex*4),w1.clone().multiplyScalar(d).addScaledVector(n1,ex),w2.clone().multiplyScalar(d).addScaledVector(n2,ex)],t,A,B);}
+   if(p.kind==='chamfer'){cut=prism([n1.clone().add(n2).multiplyScalar(ex*4*sg),w1.clone().multiplyScalar(d).addScaledVector(n1,ex*sg),w2.clone().multiplyScalar(d).addScaledVector(n2,ex*sg)],t,A,B);}
    else{const bis=w1.clone().add(w2).normalize(),half=Math.acos(clamp(w1.dot(w2),-1,1))/2,C=bis.clone().multiplyScalar(d/Math.sin(half));
     const T1=w1.clone().multiplyScalar(C.dot(w1)),T2=w2.clone().multiplyScalar(C.dot(w2));
-    const box=prism([n1.clone().add(n2).multiplyScalar(ex*4),T1.clone().addScaledVector(n1,ex),C.clone(),T2.clone().addScaledVector(n2,ex)],t,A,B);
+    const box=prism([n1.clone().add(n2).multiplyScalar(ex*4*sg),T1.clone().addScaledVector(n1,ex*sg),C.clone(),T2.clone().addScaledVector(n2,ex*sg)],t,A,B);
     const seg=p.seg||32,cyl=[],u=w1.clone(),v=new V3().crossVectors(t,u);for(let i=0;i<seg;i++){const al=2*Math.PI*i/seg;cyl.push(u.clone().multiplyScalar(d*Math.cos(al)).addScaledVector(v,d*Math.sin(al)).add(C));}
     cut=CSG.subtract(box,prism(cyl,t,A.clone().addScaledVector(t,-1),B.clone().addScaledVector(t,1)));}
-   const comp=this._comp([F1.id]),key=Math.min(...comp);if(!jobs.has(key)) jobs.set(key,{comp,cuts:[]});jobs.get(key).cuts.push(cut);addV(e.a,t.clone(),key,comp);addV(e.b,t.clone().negate(),key,comp);}
+   const comp=this._comp([F1.id]),key=Math.min(...comp);if(!jobs.has(key)) jobs.set(key,{comp,cuts:[]});if(conc){const J=jobs.get(key);(J.adds||(J.adds=[])).push(cut);continue;}jobs.get(key).cuts.push(cut);addV(e.a,t.clone(),key,comp);addV(e.b,t.clone().negate(),key,comp);}
   /* esquinas donde se juntan tres aristas tratadas */
   for(const X of VX.values()){if(p.corner===false) break;if(X.E.length!==3||!jobs.has(X.key)) continue;const [e1,e2,e3]=X.E;
    if(p.kind==='chamfer'){const cT=tetra(X.V,X.E,2*d-0.08,X.comp);if(cT) jobs.get(X.key).cuts.push(cT);continue;}
@@ -2736,11 +2754,18 @@ const CSG=(()=>{const EPS=1e-3;
    const Cc=X.V.clone().addScaledVector(e1,d).addScaledVector(e2,d).addScaledVector(e3,d),NS=32,NT=16,sp=(ti,pi)=>{const th=Math.PI*ti/NT,ph=2*Math.PI*pi/NS;return Cc.clone().addScaledVector(e1,d*Math.sin(th)*Math.cos(ph)).addScaledVector(e2,d*Math.sin(th)*Math.sin(ph)).addScaledVector(e3,d*Math.cos(th));},st=[];
    for(let ti=0;ti<NT;ti++) for(let pi=0;pi<NS;pi++){const a=sp(ti,pi),b=sp(ti+1,pi),c=sp(ti+1,pi+1),e=sp(ti,pi+1);if(ti>0) st.push([a,b,e]);if(ti<NT-1) st.push([b,c,e]);}
    jobs.get(X.key).cuts.push(CSG.subtract(box,fixVol(st)));}
-  let touched=[];for(const J of jobs.values()){let r=this._tris(J.comp);for(const c of J.cuts) r=CSG.subtract(r,c);this._dropFaces(J.comp);this._preF=new Set(this.f.keys());touched=touched.concat(this._addPolys(r));}
+  let touched=[];for(const J of jobs.values()){let r=this._tris(J.comp);for(const c of J.cuts) r=CSG.subtract(r,c);if(J.adds&&J.adds.length){let U=J.adds[0];for(let i=1;i<J.adds.length;i++) U=CSG.union(U,J.adds[i]);r=CSG.union(r,U);}this._dropFaces(J.comp);this._preF=new Set(this.f.keys());touched=touched.concat(this._addPolys(r));}
   /* limpieza: aristas sueltas sin caras */
   for(const e of [...this.e.values()]) if(!e.faces.size&&touched.length){const A=this.pos(e.a);if([...touched].some(fid=>{const F=this.f.get(fid);return F&&F.loops[0].some(v=>this.pos(v).distanceTo(A)<1e-3);})) this.removeEdge(e.id);}
   {const vs=new Set();for(const id of touched){const F=this.f.get(id);if(F) for(const l of F.loops) for(const v of l) vs.add(v);}for(const v of vs) this.heal(v);}
   if(p.atMax&&p.kind==='chamfer'){const nw=this._weld(touched.filter(id=>this.f.has(id)),0.5);touched=[...new Set(touched.concat(nw))];}
+  /* con rincones rellenos, la unión deja vértices casi coincidentes en las costuras: se funden */
+  if([...jobs.values()].some(J=>J.adds&&J.adds.length)){const nw=this._weld(touched.filter(id=>this.f.has(id)),0.3);touched=[...new Set(touched.concat(nw||[]))];
+   /* uniones en T: una arista con una sola cara que lleva un vértice de la otra cara encima se parte por él */
+   for(let it=0;it<3;it++){const op=[...this.e.values()].filter(e=>e.faces.size===1);if(!op.length) break;const vs=[...this.v.keys()];let did=false;
+    for(const e of op){if(!this.e.has(e.id)) continue;const A=this.pos(e.a),B=this.pos(e.b),AB=B.clone().sub(A),L2=AB.lengthSq();if(L2<1e-9) continue;for(const v of vs){if(v===e.a||v===e.b) continue;const P=this.pos(v);if(!P) continue;const tt=P.clone().sub(A).dot(AB)/L2;if(tt<1e-3||tt>1-1e-3) continue;if(A.clone().addScaledVector(AB,tt).distanceTo(P)<0.3){this.splitEdge(e.id,P);did=true;break;}}}
+    if(!did) break;}
+   /* las grietas diminutas que queden (astillas de la unión) se tapan */if([...this.e.values()].some(e=>e.faces.size===1)){try{this.repairSolid(touched.filter(id=>this.f.has(id)));touched=[...new Set(touched.filter(id=>this.f.has(id)).concat(this._last||[]))];}catch(x){console.warn(x);}}}
   this._last=touched.filter(id=>this.f.has(id));};
  /* reparar sólido: funde vértices casi coincidentes y tapa los huecos (contornos de aristas con una sola cara) */
  P.repairSolid=function(fids){let comp=this._comp((fids||[]).filter(id=>this.f.has(id)));if(!comp.length) return;this._weld(comp,0.5);comp=this._comp((fids||[]).filter(id=>this.f.has(id)).concat([...this.f.keys()].filter(id=>comp.includes(id))));
@@ -2941,6 +2966,8 @@ for(const k of ['pushpull','pushsurf','followme','edges','xform','boolobj','shel
    return true;};
   const E2=p.edges.filter(conv);let r;
   if(E2.length===p.edges.length){r=ap(m,p);if(open()<=o0) return r;m.fromJSON(sn);toastOnce(t('toast_round_no'));return false;}
+  /* con aristas cóncavas: primero se intenta todo junto (el rincón se rellena con su redondeo); si la pieza no queda cerrada, solo las convexas */
+  try{r=ap(m,p);if(r!==false&&open()<=o0) return r;}catch(x){console.warn(x);}m.fromJSON(sn);
   if(!E2.length){toastOnce(t('toast_round_conc'));return false;}
   r=ap(m,{...p,edges:E2});if(open()<=o0){toastOnce(t('toast_round_conc'));return r;}
   m.fromJSON(sn);/* segundo intento: tampoco las aristas que mueren en un rincón entrante */
@@ -5766,7 +5793,7 @@ addEventListener('keyup',e=>{if(e.key===' '&&Tools.cur&&Tools.cur.space) Tools.c
 $('#vcb').addEventListener('input',e=>{VCB.buf=e.target.value;e.target.classList.toggle('typing',!!VCB.buf);});
 $('#vcb').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=e.target.value;if(v) applyVCB(v);e.target.blur();}else if(e.key==='Escape'){VCB.set('');e.target.blur();}});
 /* ============ ACCIONES ============ */
-function setTool(name){if(App.tool===name) return;Inf.cref=null;if(!['select','eraser','orbit','pan','zoom'].includes(name)) App.lastCmd=name;Inf.skipV=null;Inf.planeLock=null;LIVE.key=null;try{liveClear();}catch(e){}MV.hold=null;if(App.preview){App.preview=null;rebuildModel();}Tools.list.extrude.nf=false;Tools.list.scale&&(Tools.list.scale.copy=false);App.tool=name;R('tool',name);
+function setTool(name){if(App.tool===name) return;Inf.cref=null;if(!['select','eraser','orbit','pan','zoom'].includes(name)) App.lastCmd=name;Inf.skipV=null;Inf.planeLock=null;LIVE.key=null;try{liveClear();}catch(e){}MV.hold=null;if(App.preview){App.preview=null;rebuildModel();}Tools.list.extrude.nf=false;Tools.list.scale&&(Tools.list.scale.copy=false);App.tool=name;R('tool',name);if(['orbit','pan','zoom'].includes(name)&&S.navTool!==name){S.navTool=name;try{saveS();setTimeout(navSync,0);}catch(e){}}
  Tools.cur?.start?.();Inf.reset();VCB.set('');Tools.cur=Tools.list[name]||null;if(Tools.cur) Tools.cur.start();
  $('#vcb').disabled=!Tools.cur;$('#vcbLbl').textContent=Tools.cur?t(Tools.cur.vcbKey):t('measures');D();$$('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===name));setCursor();setHint();try{cmdLog('▸ '+t('t_'+name));const ct=document.getElementById('cmdtool');if(ct) ct.textContent=t('t_'+name)+' ›';}catch(e){}}
 const toolIco=tl=>({psolid:'pBox',divide:'t_line',shell:'bShell',select:'select',eraser:'eraser',orbit:'orbit',pan:'pan',zoom:'zoom',move:'move',rotate:'rotate',scale:'scale',extrude:'extrude',offset:'offset',spline:'spline',revolve:'revolve',place:'comp',paint:'paint',dim:'dim',note:'note',text3d:'text3d'})[tl]||'t_'+tl;
@@ -5984,9 +6011,9 @@ const TB_DEF=[
  {id:'build',key:'sec_build',side:'l',items:['extrude','revolve'].map(tl=>({tool:tl,i:tl,k:'t_'+tl,tt:'tt_'+tl}))},
  {id:'model',key:'sec_modify',side:'l',items:['move','rotate','scale','mirror'].map(tl=>({tool:tl,i:tl==='mirror'?'t_mirror':tl,k:'t_'+tl,tt:'tt_'+tl}))},
  {id:'align',key:'sec_align',side:'l',items:[{tool:'align',i:'t_align',k:'t_align',tt:'tt_align'},{id:'floor',i:'t_floor',k:'t_floor',tt:'tt_floor',f:()=>alignFloor()}]},
- {id:'finish',key:'sec_annot',side:'l',items:[{tool:'note',i:'note',k:'t_note',tt:'tt_note'},{tool:'dim',i:'dim',k:'t_dim',tt:'tt_dim'},{tool:'text3d',i:'text3d',k:'t_text3d',tt:'tt_text3d'}]},
+ {id:'finish',key:'sec_annot',side:'l',items:[{tool:'note',i:'note',k:'t_note',tt:'tt_note'},{tool:'dim',i:'dim',k:'t_dim',tt:'tt_dim'},{tool:'text3d',i:'text3d',k:'t_text3d',tt:'tt_text3d'},{id:'nav',i:'orbit',k:'tb_nav',tt:'tt_navdd',dd:1,f:(b,ev)=>navBtn(b,ev)}]},
  /* — navegación y ayudas de la escena, al final de la barra básica — */
- {id:'navl',key:'tb_nav',side:'l',items:[{tool:'orbit',i:'orbit',k:'t_orbit',tt:'tt_orbit'},{tool:'pan',i:'pan',k:'t_pan',tt:'tt_pan'},{tool:'zoom',i:'zoom',k:'t_zoom',tt:'tt_zoom'},{id:'fit',i:'fit',k:'t_fit',tt:'tt_fit',f:()=>fitAll('button')},{tog:'grid',i:'grid',k:'c_grid'},{tog:'axes',i:'axes',k:'c_axes'}]},
+ {id:'navl',key:'tb_grid',side:'l',items:[{tog:'grid',i:'grid',k:'c_grid'},{tog:'axes',i:'axes',k:'c_axes'}]},
  /* — izquierda, desplegables con el botón PRO — */
  {id:'psurf',key:'sec_surf',side:'p',items:[...['loft','skin','struct','selt','fillet','chamfer','soften'].map(tl=>({tool:tl,i:'t_'+tl,k:'t_'+tl,tt:'tt_'+tl})),{id:'solids',i:'pBox',k:'sec_prim',tt:'tt_solids',dd:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="solids"]');if(b) solidsPop(b);}}]},
  {id:'pdef',key:'sec_deform',side:'p',items:['bend','twist','taper','shear'].map(tl=>({tool:tl,i:'t_'+tl,k:'t_'+tl,tt:'tt_'+tl}))},
@@ -6022,7 +6049,7 @@ function itemAttrs(b,it){if(it.el) b.id=it.el;if(it.id) b.dataset.tbid=it.id;if(
  b.dataset.rec='tb_'+(it.id||it.tool||it.view||it.style||it.tog||(it.proj?'proj':''));}
 function makeTb(def){const el=document.createElement('div');el.className='tb'+(def.right?' right':'');el.dataset.tb=def.id;
  for(const it of def.items){if(it.bar){const sb=document.createElement('span');sb.className='sep xb';el.appendChild(sb);}const b=document.createElement('button');b.className='btn xb'+(it.soon?' soon':'')+(it.dd?' dd':'');b.innerHTML=(ICON[it.i]||'')+(it.dd?'<i class="car"></i>':'');b.dataset.tipText=itemTip(def,it);itemAttrs(b,it);
-  b.addEventListener('click',()=>runTbItem(it,b));el.appendChild(b);}
+  b.addEventListener('click',ev=>runTbItem(it,b,false,ev));el.appendChild(b);}
  if(def.collapse){const sp=document.createElement('button');sp.className='btn split';sp.dataset.rec='tb_'+def.id+'_menu';
   sp.dataset.tipText=`<b>${t(def.key)}</b><br>${t('split_tip')}`;
   MENUS['grp_'+def.id]=()=>def.items.flatMap(it=>[...(it.sep?[null]:[]),{i:it.i,k:it.k,kbd:it.kbd,soon:it.soon,chk:it.chk?it.chk:it.style?()=>S.faceStyle===it.style:it.tog?()=>!!S[it.tog]:it.view?()=>App.view===it.view:it.proj?()=>Nav.ortho:null,
@@ -6030,10 +6057,18 @@ function makeTb(def){const el=document.createElement('div');el.className='tb'+(d
   sp.addEventListener('click',()=>{snd();openMenu('grp_'+def.id,sp);});el.appendChild(sp);}
  if(def.fixed) el.classList.add('collapsed');
  return el;}
-function runTbItem(it,b,quiet){closeMenu();
+/* navegación en un solo botón: muestra la última elegida (de entrada, órbita); clic, la usa; clic en el triangulito de la esquina o botón derecho, elige otra */
+const NAVK=['orbit','pan','zoom','fit'];
+function navCur(){return NAVK.includes(S.navTool)?S.navTool:'orbit';}
+function navSync(){for(const b of $$('[data-tbid="nav"]')){const k=navCur();b.innerHTML=(ICON[k]||'')+'<i class="car"></i>';if(k==='fit') delete b.dataset.tool;else b.dataset.tool=k;b.classList.toggle('on',k!=='fit'&&App.tool===k);b.dataset.tipText=`<span class="muted">${t('tb_nav')} · </span><b>${t('t_'+k)}</b><br>${t('tt_navdd')}`;}try{centerIcons();}catch(e){}}
+function navUse(k){S.navTool=k;saveS();navSync();if(k==='fit') fitAll('button');else setTool(k);}
+function navBtn(b,ev){const r=b.getBoundingClientRect(),corner=ev&&ev.clientX>r.right-12&&ev.clientY>r.bottom-12;if(corner){openMenu('navdd',b);return;}navUse(navCur());}
+MENUS.navdd=()=>NAVK.map(k=>({i:k,k:'t_'+k,chk:()=>navCur()===k,f:()=>navUse(k)}));
+document.addEventListener('contextmenu',e=>{const b=e.target.closest&&e.target.closest('[data-tbid="nav"]');if(!b) return;e.preventDefault();snd();openMenu('navdd',b);},true);
+function runTbItem(it,b,quiet,ev){closeMenu();
  if(it.soon){toast(t(it.k)+' · '+t('soon_cap'));R('ui',b.dataset.rec+'_soon');return;}
  if(!quiet){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');snd();}R('ui',b.dataset.rec);
- if(it.tool) setTool(it.tool);else if(it.view) viewBtn(it.view);else if(it.style) setStyle(it.style);else if(it.tog) toggleOpt(it.tog);else if(it.proj) setProj(!Nav.ortho);else it.f&&it.f();syncTbState();}
+ if(it.tool) setTool(it.tool);else if(it.view) viewBtn(it.view);else if(it.style) setStyle(it.style);else if(it.tog) toggleOpt(it.tog);else if(it.proj) setProj(!Nav.ortho);else it.f&&it.f(b,ev);syncTbState();}
 function buildToolbars(){if(!S.tb||S.tbv!==10){S.tb=TB_DEFAULT();S.tbv=10;}
  $$('.tb').forEach(e=>e.remove());const ltb=$('#ltb'),topg=$('#topg');$$('.probtn,.ltbpro,.ltcol').forEach(e=>e.remove());
  const mkPro=(n,key)=>{const pb=document.createElement('button');pb.className='ltgl';pb.id=n===1?'proBtn':'proBtn2';pb.dataset.rec='pro'+n;pb.innerHTML='<svg viewBox="0 0 10 16"><path d="M3 3l4.5 5L3 13z"/></svg>';pb.dataset.tipText=t('tt_pro');
@@ -6044,7 +6079,7 @@ function buildToolbars(){if(!S.tb||S.tbv!==10){S.tb=TB_DEFAULT();S.tbv=10;}
  const main=document.createElement('div');main.className='ltcol';main.id='ltbmain';
  for(const def of TB_DEF){const el=makeTb(def);(def.side==='l'?main:def.side==='p'?pro:def.side==='q'?pro2:topg).appendChild(el);}
  ltb.appendChild(main);ltb.appendChild(pro);ltb.appendChild(pb);ltb.classList.toggle('pro',!!S.proOpen);
- syncTbState();updateUndoUI();$$('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===App.tool));requestAnimationFrame(()=>{fitDock();centerIcons();});}
+ navSync();syncTbState();updateUndoUI();$$('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===App.tool));requestAnimationFrame(()=>{fitDock();centerIcons();});}
 function saveTb(){S.tb={hidden:[]};S.tbv=10;saveS();}
 /* plegado según el ancho real: Navegación → Estilo → Vistas pasan a un botón desplegable; en móvil, siempre */
 function fitDock(){const top=$('#top');if(!top) return;const order=[];
@@ -6601,7 +6636,7 @@ Object.assign(L,{cmd_mat:['Pintar','Pintar','Paint'],cmd_dim:['Acotar','Acotar',
  toast_finset:['Acabado propio: {n}','Acabat propi: {n}','Own finish: {n}'],toast_finclr:['Sigue el acabado general','Segueix l\'acabat general','Follows the general finish'],toast_finsel:['Selecciona antes la pieza','Selecciona abans la peça','Select the part first'],fin_sat:['Satinado','Setinat','Satin'],fin_bri:['Brillante','Brillant','Glossy'],fin_met:['Metálico','Metàl·lic','Metallic'],fin_tra:['Translúcido','Translúcid','Translucent'],m_tr:['Transparencia','Transparència','Transparency'],tt_m_tr:['Cuánto deja ver lo que hay detrás: 5 % casi opaco, 95 % casi invisible.','Quant deixa veure el que hi ha darrere: 5 % quasi opac, 95 % quasi invisible.','How much shows through: 5 % almost opaque, 95 % almost invisible.'],fin_esp:['Espejo','Espill','Mirror'],
  tt_fin_mate:['No refleja: solo luz y sombra.','No reflecteix: només llum i ombra.','No reflections.'],tt_fin_arc:['Como la arcilla de ZBrush: sombreado suave que sigue a la cámara, con la luz arriba a la izquierda. En el modo ZBrush es el acabado general de partida.','Com l\'argila de ZBrush: ombrejat suau que segueix la càmera, amb la llum dalt a l\'esquerra. És l\'acabat de sempre en el mode ZBrush.','Like ZBrush clay: soft shading that follows the camera, lit from the upper left. The default finish in ZBrush mode.'],tt_fin_sat:['Un reflejo suave y difuso.','Un reflex suau i difús.','A soft, diffuse sheen.'],tt_fin_bri:['Refleja el cielo y el brillo del sol.','Reflecteix el cel i la brillantor del sol.','Reflects the sky and the sun highlight.'],tt_fin_met:['El reflejo se tiñe del color de la pieza, como el metal.','El reflex es tinta del color de la peça, com el metall.','The reflection takes the part colour, like metal.'],tt_fin_tra:['Deja ver lo que hay detrás, como el vidrio.','Deixa veure el que hi ha darrere, com el vidre.','See-through, like glass.'],tt_fin_esp:['Refleja casi todo el entorno, como un espejo.','Reflecteix quasi tot l\'entorn, com un espill.','Reflects almost everything, like a mirror.'],
  m_tosel:['Se aplica a las caras seleccionadas','S\'aplica a les cares seleccionades','Applied to the selected faces'],m_hint:['Elige un material y haz clic en las caras','Tria un material i fes clic en les cares','Pick a material and click faces'],
- toast_mstyle:['Estilo de caras cambiado a «Con texturas» para verla','Estil de cares canviat a «Amb textures»','Face style switched to “Textured”'],toast_dimdel:['Cota borrada','Cota esborrada','Dimension erased'],i_dia:['Diámetro','Diàmetre','Diameter'],i_rad:['Radio','Radi','Radius'],i_edgelen:['Longitud de la arista','Longitud de l\'aresta','Edge length'],t_note:['Anotar','Anotar','Note'],t_text3d:['Texto 3D','Text 3D','3D text'],sec_annot:['Anotar','Anotar','Annotate'],poly_sides:['lados','costats','sides'],poly_less:['Un lado menos','Un costat menys','One side fewer'],poly_ok:['Vale: dibujar con estos lados','D\'acord: dibuixar amb estos costats','OK: draw with these sides'],poly_more:['Un lado más','Un costat més','One more side'],poly_tip:['Número de lados del polígono. También puedes escribirlo y pulsar Intro.','Nombre de costats del polígon. També pots escriure\'l i polsar Intro.','Number of sides. You can also type it and press Enter.']});
+ toast_mstyle:['Estilo de caras cambiado a «Con texturas» para verla','Estil de cares canviat a «Amb textures»','Face style switched to “Textured”'],toast_dimdel:['Cota borrada','Cota esborrada','Dimension erased'],i_dia:['Diámetro','Diàmetre','Diameter'],i_rad:['Radio','Radi','Radius'],i_edgelen:['Longitud de la arista','Longitud de l\'aresta','Edge length'],t_note:['Anotar','Anotar','Note'],t_text3d:['Texto 3D','Text 3D','3D text'],sec_annot:['Anotar y navegar','Anotar i navegar','Annotate & navigate'],tb_grid:['Rejilla y ejes','Reixeta i eixos','Grid & axes'],tt_navdd:['Clic: usarla · triangulito de la esquina o botón derecho: elegir órbita, desplazar, zoom o encuadrar','Clic: usar-la · triangle de la cantonada o botó dret: triar òrbita, desplaçar, zoom o enquadrar','Click: use it · corner triangle or right click: choose orbit, pan, zoom or fit'],poly_sides:['lados','costats','sides'],poly_less:['Un lado menos','Un costat menys','One side fewer'],poly_ok:['Vale: dibujar con estos lados','D\'acord: dibuixar amb estos costats','OK: draw with these sides'],poly_more:['Un lado más','Un costat més','One more side'],poly_tip:['Número de lados del polígono. También puedes escribirlo y pulsar Intro.','Nombre de costats del polígon. També pots escriure\'l i polsar Intro.','Number of sides. You can also type it and press Enter.']});
 
 /* ---------- material actual ---------- */
 const MATPAL=['#ffffff','#e6e9ed','#b9c0c8','#8a929b','#5b636c','#2b2f36','#f4e3c1','#e2b04a','#f29f3d','#e3672e','#d8433a','#a8323a','#f3c6cf','#d77fa1','#8e5aa8','#5b4fa8','#3b6ea8','#4da3d9','#8fd0e8','#2f8f8a','#7d6a52','#a0522d','#6b4a2f','#c9b79c'];
@@ -9847,7 +9882,7 @@ A.push({id:'c_sombras',grp:'cuerpos',curso:'2eso',needs:'sphere',title:'Sombras,
 return A;})();
 /* el orden de las lecciones ha cambiado: se olvida el orden guardado antes (una sola vez) */
 if(!S.lesOrd72){delete S.lesOrder2;S.lesOrd72=1;saveS();}
-const LGRP={sel:{title:'Selección',sub:'Clic, doble y triple clic, ventanas, y sumar o quitar piezas'},cuerpos:{title:'Cuerpos geométricos básicos',sub:'Prisma, pirámide, cilindro, cono y esfera · medidas libres'},trans:{title:'Transformaciones básicas',sub:'Agrupar, trasladar y girar (con y sin copia), escalar (también en una sola dirección), simetría, apoyar en el suelo y alinear'},deriv:{title:'Cuerpos geométricos derivados',sub:'Cortar, vaciar y recortar los cuerpos básicos: chaflán, hueco, rebaje, corte curvo y plano inclinado'},pira:{title:'Pirámides',sub:'Pirámides y troncos de pirámide con añadidos: pórtico, escalones, escalera, pasadizos y frontones'},prac:{title:'Prácticas',sub:'Proyectos con lo aprendido en varias lecciones · ave, locomotora y robot'}};
+const LGRP={sel:{title:'Selección',sub:'Clic, doble y triple clic, ventanas, y sumar o quitar piezas'},cuerpos:{title:'Cuerpos geométricos básicos',sub:'Prisma, pirámide, cilindro, cono y esfera · medidas libres'},trans:{title:'Transformaciones básicas',sub:'Agrupar, trasladar y girar (con y sin copia), escalar (también en una sola dirección), simetría, apoyar en el suelo y alinear'},deriv:{title:'Cuerpos geométricos modificados',sub:'Cortar, vaciar y recortar los cuerpos básicos: chaflán, hueco, rebaje, corte curvo y plano inclinado'},pira:{title:'Pirámides',sub:'Pirámides y troncos de pirámide con añadidos: pórtico, escalones, escalera, pasadizos y frontones'},prac:{title:'Prácticas',sub:'Proyectos con lo aprendido en varias lecciones · ave, locomotora y robot'}};
 const CURSOS=[{id:'2eso',n:'2.º ESO'},...(BETA?[]:[{id:'3eso',n:'3.º ESO'}])];
 
 /* ---------- guiones de las demostraciones ---------- */
@@ -10244,7 +10279,7 @@ var Tut={on:false,L:null,i:0,done:false,mx:0,my:0,speed:1,playing:false,mem:{},
  flat(cur){const A=[];for(const it of this.items()) if(!cur||it.curso===cur) A.push(...(it.grp?it.kids:[it.L]).filter(l=>!l.soon));return A;},
  isDone(l){return !!(S.lesDone||{})[l.id];},
  free(){return MASTER&&!S.lesStudent;},
- locked(l){if(this.free()) return false;const A=this.flat(l.curso),i=A.indexOf(l);return i>0&&!this.isDone(A[i-1]);},
+ locked(l){/* todas abiertas también para el alumno: sin progresión tipo juego */return false;},
  numOf(l){const it=this.items().filter(x=>x.curso===l.curso),k=it.findIndex(x=>x.grp?x.kids.includes(l):x.L===l);if(k<0) return '';const x=it[k];return x.grp?`${k+1}.${x.kids.indexOf(l)+1}`:String(k+1);},
  chip(l){if(l.soon) return '<i class="lc-lock" data-tip-text="Esta práctica todavía se está preparando">En preparación</i>';const cur=this.on&&this.L===l;if(cur) return `<i class="lc-now">${t('les_now')} · ${this.i+1}/${l.steps.length}</i>`;if(this.isDone(l)) return '<i class="lc-ok" data-tip-text="Lección terminada">✔</i>';if(this.locked(l)) return '<i class="lc-lock" data-tip-text="Termina antes la lección anterior">🔒</i>';return '';},
  playBtn(l){if(l.soon) return '<button class="lc-play" disabled data-tip-text="En preparación: todavía no se puede empezar">▶</button>';const cur=this.on&&this.L===l,lk=this.locked(l);return `<button class="lc-play" data-tact="les:${l.id}" ${lk?'disabled':''} data-tip-text="${lk?'Bloqueada: termina antes la lección anterior':cur?t('les_restart'):this.isDone(l)?'Repetir la lección':t('les_start')}">${cur?'↺':this.isDone(l)?'↻':'▶'}</button>`;},
