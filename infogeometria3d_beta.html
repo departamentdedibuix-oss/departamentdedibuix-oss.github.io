@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.44-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.45-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -396,7 +396,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.44 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.45 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1150,7 +1150,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.44', APP='infoGEOMETRIA3D';
+const VERSION='0.71.45', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3924,6 +3924,13 @@ function allCurves(){if(CURV.list) return CURV.list;const m=App.model,done=new S
  /* triángulos y pentágonos regulares (los del Polígono): también enseñan su centro, sueltos o como cara de un sólido; desde 6 lados ya lo hace la curva */
  for(const f of m.f.values()){if(f.loops.length!==1) continue;const n=f.loops[0].length;if(n!==3&&n!==5) continue;const P=f.loops[0].map(v=>m.pos(v)),s=P.map((p,i)=>p.distanceTo(P[(i+1)%n])),tl=s[0]*0.002+0.01;if(s[0]<1||s.some(x=>Math.abs(x-s[0])>tl)) continue;const c=P.reduce((a,p)=>a.add(p),new V3()).multiplyScalar(1/n),r0=c.distanceTo(P[0]);if(P.some(p=>Math.abs(c.distanceTo(p)-r0)>tl)) continue;c.loose=true;c.reg=n;c.P=P;c.n=f.normal.clone();CURV.sq.push(c);}
  CURV.list=L;return L;}
+/* caras cuadradas y polígonos regulares de dentro de los grupos y componentes: su centro también engancha */
+const ISQ={k:null,L:[]};
+function instSquares(){const k=window.__mv||0;if(ISQ.k===k) return ISQ.L;ISQ.k=k;const L=[],m=App.model;
+ try{m.walk(m,MX.I(),null,(dm,M)=>{for(const f of dm.f.values()){if(f.loops.length!==1) continue;const n=f.loops[0].length;if(n<3||n>5) continue;const P=f.loops[0].map(v=>MX.ap(M,dm.v.get(v))),s=P.map((p,i)=>p.distanceTo(P[(i+1)%n])),tl=s[0]*0.002+0.01;if(s[0]<1||s.some(x=>Math.abs(x-s[0])>tl)) continue;
+   const c=P.reduce((a,p)=>a.add(p),new V3()).multiplyScalar(1/n),r0=c.distanceTo(P[0]);if(P.some(p=>Math.abs(c.distanceTo(p)-r0)>tl)) continue;
+   const nn=P[1].clone().sub(P[0]).cross(P[2].clone().sub(P[1]));if(nn.length()<1e-9) continue;c.P=P;c.n=nn.normalize();L.push(c);}});}catch(e){console.warn(e);}
+ ISQ.L=L;return L;}
 function curveOfEdge(id){allCurves();return CURV.by.get(id)||null;}
 /* círculos y arcos dentro de grupos y componentes: su centro también se marca y engancha (antes se perdía al agrupar) */
 const ICURV={k:null,L:[],D:new WeakMap()};
@@ -3997,7 +4004,7 @@ function infer(cx,cy){
  for(const [vid0,v] of m.v){if(SPV&&SPV.has(vid0)) continue;if(XS&&XS.v.has(vid0)) continue;/* vértices sueltos sin ninguna arista (restos invisibles que quedaban al agrupar en archivos antiguos): no enganchan */if(!v.edges||!v.edges.size) continue;if(!SHW&&[...v.edges].every(id=>{const e=m.e.get(id);return !e||INV(e);})) continue;if(SK&&SK.has(vid0)){if(!(Inf.lock&&A)) continue;const dp=Inf.lock.dir.x*(v.x-A.x)+Inf.lock.dir.y*(v.y-A.y)+Inf.lock.dir.z*(v.z-A.z);if(Math.abs(dp)<0.5) continue;}tryPt(new V3(v.x,v.y,v.z),'end',18);}
  /* los nodos de una curva son puntos de enganche con nombre propio */
  if(best&&best.kind==='end'){for(const r of m.spl||[]){if(r.c.some(q=>Math.abs(q[0]-best.p.x)<0.05&&Math.abs(q[1]-best.p.y)<0.05&&Math.abs(q[2]-best.p.z)<0.05)){best.q='nodo';break;}}}
- if(!best&&!SK){for(const c of allCurves()){/* un arco muy tendido (casi recto) tiene el centro lejísimos, en cualquier parte, incluso bajo el suelo: ese centro no se ofrece como referencia */if(!c.closed){if(c._span==null){const e0=m.e.get(c.edges[0]);c._span=e0?c.edges.length*m.pos(e0.a).distanceTo(m.pos(e0.b))/Math.max(1e-6,c.r):0;}if(c._span<0.6) continue;}tryPt(c.c,'centro',18);}for(const q of CURV.sq||[]) tryPt(q.clone(),'centro',18);for(const q of instCurves()){if(XS&&XS.i.has(q.top)) continue;tryPt(q.c.clone(),'centro',18);}for(const q of m.cmk||[]) tryPt(new V3(q[0],q[1],q[2]),'centro',18);}
+ if(!best&&!SK){for(const c of allCurves()){/* un arco muy tendido (casi recto) tiene el centro lejísimos, en cualquier parte, incluso bajo el suelo: ese centro no se ofrece como referencia */if(!c.closed){if(c._span==null){const e0=m.e.get(c.edges[0]);c._span=e0?c.edges.length*m.pos(e0.a).distanceTo(m.pos(e0.b))/Math.max(1e-6,c.r):0;}if(c._span<0.6) continue;}tryPt(c.c,'centro',18);}for(const q of CURV.sq||[]) tryPt(q.clone(),'centro',18);for(const q of instSquares()) tryPt(q.clone(),'centro',18);for(const q of instCurves()){if(XS&&XS.i.has(q.top)) continue;tryPt(q.c.clone(),'centro',18);}for(const q of m.cmk||[]) tryPt(new V3(q[0],q[1],q[2]),'centro',18);}
  /* puntos cardinales de los círculos (donde los cruzan las rectas que pasan por el centro siguiendo los ejes): se marcan con el color de su eje. Si coinciden con un vértice, es ese vértice el que se colorea */
  if(!SK) for(const c of allCurves()){if(!c.closed) continue;for(const q of cardPts(m,c)){if(best&&best.kind==='end'&&best.p.distanceTo(q.p)<0.05){best.q=q.k;continue;}if(!best){const b0=best;tryPt(q.p,'edge',15);if(best&&best!==b0) best.q=q.k;}}}
  for(const q of IW.verts){if(XS&&XS.i.has(q.i)) continue;tryPt(q.p,'end',18);}
@@ -4913,7 +4920,7 @@ function drawOverlay(){const g=OV.ctx,d=OV.d||1;g.setTransform(1,0,0,1,0,0);g.cl
   /* el cuadrado dibujado (suelto, no la cara de un sólido) enseña su centro como cualquier polígono regular */
   if(S.ctr!==false) for(const q of CURV.sq||[]) if(q.loose&&centerVisible(q)) cross(q,4);
   /* la cara cuadrada de un sólido (la base de una pirámide, la tapa de un tronco) enseña su centro cuando el cursor está sobre ella con una herramienta: sin trazar diagonales */
-  if(S.ctr!==false&&Tools.cur&&App.tool!=='select'&&Inf.cur&&Inf.cur.p){const p=Inf.cur.p;for(const q of CURV.sq||[]){if(q.loose||!q.P||!q.n) continue;if(Math.abs(p.clone().sub(q).dot(q.n))>Math.max(1,q.distanceTo(q.P[0])*0.01)) continue;
+  if(S.ctr!==false&&Tools.cur&&App.tool!=='select'&&Inf.cur&&Inf.cur.p){const p=Inf.cur.p;for(const q of [...(CURV.sq||[]),...instSquares()]){if(q.loose||!q.P||!q.n) continue;if(Math.abs(p.clone().sub(q).dot(q.n))>Math.max(1,q.distanceTo(q.P[0])*0.01)) continue;
     let ins=true;const k=q.P.length;for(let i=0;i<k;i++){const a=q.P[i],b=q.P[(i+1)%k];if(b.clone().sub(a).cross(p.clone().sub(a)).dot(q.n)<-1e-6){ins=false;break;}}if(ins) cross(q,4);}}
   if(S.ctr!==false) for(const q of instCurves()){if(q.r/Math.max(1e-9,Nav.wpp(q.c))<7||!centerVisible(q.c)) continue;cross(q.c,4);}
   /* mientras se dibuja un círculo o un polígono, la cruz del centro se ve desde el primer momento (la misma que queda al terminar) */
@@ -5262,9 +5269,11 @@ addEventListener('keyup',e=>{if(e.key==='Control'||e.key==='Shift'||e.key==='Met
 addEventListener('blur',()=>SELB.upd(null));
 function pickEntity(cx,cy){const r=cv.getBoundingClientRect(),mx=cx-r.left,my=cy-r.top,m=App.model;let best=null,bd=6;
  const inv=S.faceStyle!=='wire'&&!S.xray;for(const e of m.e.values()){if(inv&&((e.hid&&!S.showHidden)||(isSoft(m,e)&&(!S.showHidden||e.diag)))) continue;const A3=m.pos(e.a),B3=m.pos(e.b),a=scr(A3),b=scr(B3);if(!a||!b) continue;const d=segDist2D(mx,my,a,b);if(d<bd){if(inv){const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0.02,0.98):.5;if(occluded(A3.clone().lerp(B3,tt))) continue;}bd=d;best={t:'e',id:e.id};}}
- for(const sg of IW.segs){const a=scr(sg.a),b=scr(sg.b);if(!a||!b) continue;const d=segDist2D(mx,my,a,b);if(d<bd){if(inv){const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0.02,0.98):.5;if(occluded(sg.a.clone().lerp(sg.b,tt))) continue;}bd=d;best={t:'i',id:sg.i};}}
+ /* una arista suelta (p. ej. una diagonal dibujada sobre la tapa de un grupo) tiene preferencia: el grupo solo se coge si su arista está claramente más cerca */
+ const lo=best&&best.t==='e'?3:0;
+ for(const sg of IW.segs){const a=scr(sg.a),b=scr(sg.b);if(!a||!b) continue;const d=segDist2D(mx,my,a,b);if(d<bd-lo){if(inv){const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0.02,0.98):.5;if(occluded(sg.a.clone().lerp(sg.b,tt))) continue;}bd=d;best={t:'i',id:sg.i};}}
  ray.setFromCamera(ndcOf(cx,cy),Nav.camera);const h=ray.intersectObjects(MV.pick,false);
- if(h.length){const tg=MV.triFace[h[0].faceIndex];if(best&&best.t==='i') return best;if(typeof tg==='string'){if(!best||h[0].distance<1e18) return best&&best.t==='e'?best:{t:'i',id:+tg.slice(1)};}else if(!best) return {t:'f',id:tg};}
+ if(h.length){const tg=MV.triFace[h[0].faceIndex];if(best&&best.t==='i') return best;if(typeof tg==='string'){if(!best||h[0].distance<1e18) return best&&best.t==='e'?best:{t:'i',id:+tg.slice(1),face:true};}else if(!best) return {t:'f',id:tg};}
  return best;}
 function surfaceOf(fid){const m=App.model,F=new Set([fid]),st=[fid];while(st.length){const f=m.f.get(st.pop());if(!f) continue;for(const eid of f.edges){const e=m.e.get(eid);if(!e||!isSoft(m,e)) continue;for(const g of e.faces) if(!F.has(g)){F.add(g);st.push(g);}}}return [...F];}
 function connectedOf(start){const m=App.model,E=new Set(),F=new Set(),V=new Set(),st=[];
@@ -5423,7 +5432,7 @@ let eraseStroke=null,eraseMods=0;
 function curvePiece(id){const m=App.model,c=curveOfEdge(id);if(!c) return [id];const IN=new Set(c.edges),out=new Set([id]),e0=m.e.get(id);
  for(let v of [e0.a,e0.b]){let cur=id;for(let g=0;g<c.edges.length;g++){const V=m.v.get(v);if(!V||V.edges.size!==2) break;const nx=[...V.edges].find(q=>q!==cur&&IN.has(q));if(nx==null||out.has(nx)) break;out.add(nx);const E=m.e.get(nx);v=E.a===v?E.b:E.a;cur=nx;}}
  return [...out];}
-function markErase(e){{const di=dimAt(e.clientX,e.clientY);if(di>=0){App.dimSel=-1;App.dimHot=-1;App.hist.exec('dim',{del:di});toastOnce(t('toast_dimdel'));snd('lo');D();return;}}const h=pickEntity(e.clientX,e.clientY);if(!h) return;const k=h.t==='i'?'i'+h.id:h.id;if((h.t==='e'||h.t==='i')&&!eraseStroke.has(k)){/* un arco o un círculo es una sola entidad: se borra entero (para borrar un tramo, antes «Explotar curva») */const ids=h.t==='e'?curvePiece(h.id):null;if(ids){for(const id of ids) eraseStroke.add(id);Sel.apply({e:ids},'add');}else{eraseStroke.add(k);Sel.apply({i:[h.id]},'add');}}}
+function markErase(e){{const di=dimAt(e.clientX,e.clientY);if(di>=0){App.dimSel=-1;App.dimHot=-1;App.hist.exec('dim',{del:di});toastOnce(t('toast_dimdel'));snd('lo');D();return;}}const h=pickEntity(e.clientX,e.clientY);if(!h) return;const k=h.t==='i'?'i'+h.id:h.id;/* arrastrando la goma, un grupo solo se borra al pasar por una de sus aristas, no por encima de sus caras; y si el trazo ya va borrando líneas sueltas, no se lleva grupos */if(h.t==='i'&&(eraseStroke.size&&h.face||[...eraseStroke].some(x=>typeof x==='number'))) return;if((h.t==='e'||h.t==='i')&&!eraseStroke.has(k)){/* un arco o un círculo es una sola entidad: se borra entero (para borrar un tramo, antes «Explotar curva») */const ids=h.t==='e'?curvePiece(h.id):null;if(ids){for(const id of ids) eraseStroke.add(id);Sel.apply({e:ids},'add');}else{eraseStroke.add(k);Sel.apply({i:[h.id]},'add');}}}
 function toolDown(e){const ic=Inf.cur=infer(e.clientX,e.clientY);const st=Tools.cur.down(e,ic);
  /* la herramienta puede acabar en este mismo clic (y limpiar la inferencia): se registra el punto que se usó */
  if(st&&ic) R('pick',{tool:App.tool,step:st,inf:ic.kind,p:arr3(ic.p)});setHint();D();}
