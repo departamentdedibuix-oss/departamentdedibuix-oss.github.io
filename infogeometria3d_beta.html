@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.64-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.65-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -401,7 +401,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.64 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.65 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1155,7 +1155,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.64', APP='infoGEOMETRIA3D';
+const VERSION='0.71.65', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2976,7 +2976,7 @@ App.model.addBox(0,0,0,1000,1000,1000);
 const IDB={db:null,open(){if(this.p) return this.p;this.p=new Promise((res,rej)=>{try{const r=indexedDB.open('infogeo3d',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;res(r.result);};r.onerror=()=>rej(r.error);}catch(e){rej(e);}});return this.p;},
  async put(k,v){const db=await this.open();return new Promise((res,rej)=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});},
  async get(k){const db=await this.open();return new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}};
-const AUTO={k:'infogeo3d_auto',t:0};function autoNow(){try{if((App.mode&&App.mode!=='edit')||App.ctx) return;const d={v:1,t:Date.now(),model:App.model.toJSON()};IDB.put(AUTO.k,d).catch(()=>{});const j=JSON.stringify(d);try{if(j.length<3e6) localStorage.setItem(AUTO.k,j);else localStorage.removeItem(AUTO.k);}catch(e){try{localStorage.removeItem(AUTO.k);}catch(x){}}}catch(e){}}
+const AUTO={k:'infogeo3d_auto',t:0,keep(t){let prof=false;try{prof=PROF.on();}catch(e){}if(prof) return true;return AUTO.sameTab||(Date.now()-(t||0))<10*60*1000;},wipe(){try{IDB.put(AUTO.k,null).catch(()=>{});}catch(e){}try{localStorage.removeItem(AUTO.k);}catch(e){}try{IDB.put('refimg',null).catch(()=>{});}catch(e){}}};try{AUTO.sameTab=sessionStorage.getItem('ig3d_tab')==='1';sessionStorage.setItem('ig3d_tab','1');}catch(e){}function autoNow(){try{if(typeof REFW!=='undefined'&&REFW.url) localStorage.setItem('ig3d_refT',String(Date.now()));}catch(e){}try{if((App.mode&&App.mode!=='edit')||App.ctx) return;const d={v:1,t:Date.now(),model:App.model.toJSON()};IDB.put(AUTO.k,d).catch(()=>{});const j=JSON.stringify(d);try{if(j.length<3e6) localStorage.setItem(AUTO.k,j);else localStorage.removeItem(AUTO.k);}catch(e){try{localStorage.removeItem(AUTO.k);}catch(x){}}}catch(e){}}
 function autoSave(){clearTimeout(AUTO.t);AUTO.dirty=true;AUTO.t=setTimeout(()=>{AUTO.dirty=false;autoNow();},700);}
 addEventListener('pagehide',()=>{if(AUTO.dirty){clearTimeout(AUTO.t);AUTO.dirty=false;autoNow();}});addEventListener('beforeunload',()=>{if(AUTO.dirty){clearTimeout(AUTO.t);AUTO.dirty=false;autoNow();}});
 App.hist=new History(App.model,(kind,d)=>{
@@ -6580,6 +6580,9 @@ const PANEL={
   for(const iid of p.i||[]){const d=this.defs.get(this.ins.get(iid)?.def);if(d) for(const f of d.model.f.values()) set(f);}};
  P.dimCmd=function(p){this.dims=this.dims||[];if(p.add) this.dims.push(JSON.parse(JSON.stringify(p.add)));else if(p.del!=null) this.dims.splice(p.del,1);else if(p.clear) this.dims=[];};})();
 CMDS.mat={key:'cmd_mat',apply:(m,p)=>m.setMat(p)};
+/* un ajuste de textura: el tamaño y el tinte van con la textura (todas las caras pintadas con ella, también dentro de grupos); el giro y la posición, con las caras indicadas */
+const texFaces=(m,t)=>{const o=[];const add=mm=>{for(const f of mm.f.values()) if(f.mat&&f.mat.t===t) o.push(f);};add(m);for(const d of (m.defs||new Map()).values()) if(d&&d.model) add(d.model);return o;};
+CMDS.texkey={key:'cmd_mat',apply:(m,p)=>{const F=p.f?p.f.map(id=>m.f.get(id)).filter(f=>f&&f.mat&&f.mat.t===p.t):texFaces(m,p.t);for(const f of F){const o={...f.mat};if(p.v==null) delete o[p.k];else o[p.k]=p.v;f.mat=o;}}};
 CMDS.fin={key:'cmd_fin',apply:(m,p)=>{const set=f=>{const o={...(f.mat||{})};if(p.fin){o.fin=p.fin;if(p.op!=null) o.op=p.op;else delete o.op;}else{delete o.fin;delete o.op;}if(Object.keys(o).length) f.mat=o;else delete f.mat;};
  for(const id of p.f||[]){const f=m.f.get(id);if(f) set(f);}for(const iid of p.i||[]){const d=m.defs.get(m.ins.get(iid)?.def);if(d) for(const f of d.model.f.values()) set(f);}}};CMDS.dim={key:'cmd_dim',apply:(m,p)=>m.dimCmd(p)};
 {const ap=CMDS.clear.apply;CMDS.clear.apply=m=>{const r=ap(m);m.dims=[];return r;};}
@@ -6630,22 +6633,23 @@ PANEL.mat=function(){const cm=curMat(),selN=Sel.f.size+Sel.i.size,rg=(k,lab,min,
 $('#tray').addEventListener('click',e=>{const a=e.target.closest('[data-mat]');if(!a) return;const v=a.dataset.mat;snd();R('ui','mat_'+v);
  if(v==='tool') setTool(App.tool==='paint'?'select':'paint');
  else if(v==='none') setCurMat(null);
- else if(v==='notint'){const c=curMat();if(c){const n={...c};delete n.c;setCurMat(n);}}
+ else if(v==='notint'){const c=curMat();if(c){const n={...c};delete n.c;setCurMat(n,false);if(n.t&&texFaces(App.model,n.t).length) App.hist.exec('texkey',{t:n.t,k:'c',v:null});}}
  else if(v==='pick'){const f=App.model.f.get([...Sel.f][0]);setCurMat(f&&f.mat?{...f.mat}:null,false);}
  else if(v.startsWith('c:')){setCurMat({c:v.slice(2)});if(!Sel.f.size&&!Sel.i.size&&App.tool!=='paint') setTool('paint');}
  else if(v.startsWith('fin:')){const f=v.slice(4);S.finG={...(S.finG||{}),[S.theme]:f};saveS();if(f!=='mate'&&S.faceStyle!=='shaded'&&S.faceStyle!=='textured') setStyle('shaded');else rebuildModel();D();}
  else if(v==='finset'||v==='finclr'){if(Sel.f.size||Sel.i.size){const f=gFin();App.hist.exec('fin',{f:[...Sel.f],i:[...Sel.i],fin:v==='finset'?f:null,op:v==='finset'&&f==='tra'?gOp():null});toast(t(v==='finset'?'toast_finset':'toast_finclr').replace('{n}',t('fin_'+f)));D();}else toast(t('toast_finsel'));}
- else if(v.startsWith('t:')){const old=curMat(),id=v.slice(2);setCurMat(old&&old.t===id?{...old}:{t:id,s:1});needTex(S.mat);if(!Sel.f.size&&!Sel.i.size&&App.tool!=='paint') setTool('paint');}
+ else if(v.startsWith('t:')){const old=curMat(),id=v.slice(2);{const ex=texFaces(App.model,id)[0];setCurMat(old&&old.t===id?{...old}:{t:id,s:ex&&ex.mat.s?ex.mat.s:1,...(ex&&ex.mat.c?{c:ex.mat.c}:{})});}needTex(S.mat);if(!Sel.f.size&&!Sel.i.size&&App.tool!=='paint') setTool('paint');}
  refreshTray(true);});
 {let live=null;const upd=(e,commit)=>{const el=e.target.closest('[data-mk]');if(!el) return;const k=el.dataset.mk,c=curMat();
   if(k==='col'){if(commit) setCurMat({c:el.value});return;}
   if(k==='tr'){S.finOp=Math.round((1-(+el.value)/100)*100)/100;const out=el.parentElement.querySelector('output');if(out) out.textContent=el.value+' %';rebuildModel();D();if(commit) saveS();return;}
   if(!c||!c.t) return;const n={...c};if(k==='tint'){if(el.value.toLowerCase()==='#ffffff') delete n.c;else n.c=el.value;}else n[k]=+el.value;
   S.mat=n;const out=el.parentElement.querySelector('output');if(out){const T=TEXMAP.get(n.t);out.textContent=k==='s'?fmtL(T.size*n.s):k==='r'?n.r+'°':Math.round(n[k]*100)+' %';}
-  /* con caras seleccionadas, el ajuste se ve en vivo y se guarda como una sola orden al soltar */
-  const ids=[...Sel.f].filter(id=>App.model.f.get(id)?.mat?.t===n.t);
-  if(ids.length){if(!live) live=ids.map(id=>[id,{...App.model.f.get(id).mat}]);for(const id of ids) App.model.f.get(id).mat={...n};rebuildModel();D();
-   if(commit){for(const [id,o] of live) App.model.f.get(id).mat=o;live=null;App.hist.exec('mat',{f:ids,mat:n});}}
+  /* el tamaño y el tinte cambian todas las piezas con esta textura; el giro y la posición, solo las caras seleccionadas. Se ve en vivo y se guarda como una sola orden al soltar */
+  const glob=k==='s'||k==='tint',kk=k==='tint'?'c':k,vv=kk==='c'?(n.c||null):n[kk];
+  const F=glob?texFaces(App.model,n.t):[...Sel.f].map(id=>App.model.f.get(id)).filter(f=>f&&f.mat&&f.mat.t===n.t);
+  if(F.length){if(!live) live=F.map(f=>[f,{...f.mat}]);for(const f of F){const o={...f.mat};if(vv==null) delete o[kk];else o[kk]=vv;f.mat=o;}rebuildModel();D();
+   if(commit){for(const [f,o] of live) f.mat=o;live=null;App.hist.exec('texkey',{t:n.t,k:kk,v:vv,...(glob?{}:{f:[...Sel.f]})});}}
   if(commit){saveS();refreshTray(true);}};
  $('#tray').addEventListener('input',e=>upd(e,false));$('#tray').addEventListener('change',e=>upd(e,true));}
 
@@ -8424,10 +8428,10 @@ function refImgCrop(src){const im=new Image();im.onload=()=>{const V=$('#view'),
    const up=()=>{box.removeEventListener('pointermove',mv);box.removeEventListener('pointerup',up);};box.addEventListener('pointermove',mv);box.addEventListener('pointerup',up);});
   const end=k=>{removeEventListener('keydown',key,true);ov.remove();if(k==='cancel') return;let url=src;
    if(k==='ok'&&!(R.x<1&&R.y<1&&R.w>BW-1&&R.h>BH-1)){const c=document.createElement('canvas'),sx=R.x/sc,sy=R.y/sc,sw=R.w/sc,sh=R.h/sc;c.width=Math.round(sw);c.height=Math.round(sh);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);url=c.toDataURL('image/jpeg',0.9);}
-   refImgSet(url);try{IDB.put('refimg',url);}catch(e){}refImgShow(true);};
+   refImgSet(url);try{IDB.put('refimg',url);localStorage.setItem('ig3d_refT',String(Date.now()));}catch(e){}refImgShow(true);};
   const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end('cancel');}else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();end('ok');}};addEventListener('keydown',key,true);
   ov.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{snd();end(b.dataset.rc);});};im.src=src;}
-setTimeout(async()=>{try{const u=await IDB.get('refimg');if(u){refImgSet(u);if(S.refOn) refImgShow(true);}else refImgSet(null);}catch(e){}},600);
+setTimeout(async()=>{try{let u=await IDB.get('refimg');let rt=0;try{rt=+localStorage.getItem('ig3d_refT')||0;}catch(e){}if(u&&!AUTO.keep(rt)){u=null;try{IDB.put('refimg',null);}catch(e){}}if(u){refImgSet(u);if(S.refOn) refImgShow(true);}else refImgSet(null);}catch(e){}},600);
 function setTray(open,focus){const T=trayState();T.open=open;if(focus&&TRAY.some(p=>p.id===focus)&&focus!==T.tab){T.tab=focus;T.exp=[focus];saveS();buildTray();}saveS();
  $('#tray').classList.toggle('open',open);refreshTray();syncTray();R('ui','tray_'+(open?'open':'close')+(focus?'_'+focus:''));
  if(open&&focus) requestAnimationFrame(()=>$(`#tray .tp[data-p="${focus}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'}));}
@@ -10869,7 +10873,10 @@ cv.addEventListener('pointermove',e=>{const g=gizmoHit(e.clientX,e.clientY);
  if(g&&!drag.mode){cv.style.cursor='pointer';if(!gzTipShown){gzTipShown=true;tipEl.innerHTML=t('tt_gizmo');tipEl.style.opacity=1;tipEl.style.left=(e.clientX+14)+'px';tipEl.style.top=(e.clientY-30)+'px';}}
  else if(gzTipShown){gzTipShown=false;tipEl.style.opacity=0;if(!drag.mode) setCursor();}});
 /* al abrir (también tras una versión nueva) se recupera el dibujo que había: la pantalla no se borra */
-setTimeout(async()=>{try{let d0=null;try{d0=await IDB.get(AUTO.k);}catch(e){}let d1=null;try{const j=localStorage.getItem(AUTO.k);if(j) d1=JSON.parse(j);}catch(e){}const dd=d0&&d1?((d0.t||0)>=(d1.t||0)?d0:d1):(d0||d1);if(dd&&!App.hist.u.length){const d=dd;if(d&&d.model&&((d.model.v||[]).length||(d.model.ins||[]).length)){App.model.fromJSON(d.model);try{purgeLoose(App.model);}catch(e){}rebuildModel();updateLight();try{Tween.start(fitState(Nav.q.clone()));}catch(e){}try{toast(t('toast_auto'));}catch(e){}}}}catch(e){console.warn('auto',e);}},400);
+setTimeout(async()=>{try{let d0=null;try{d0=await IDB.get(AUTO.k);}catch(e){}let d1=null;try{const j=localStorage.getItem(AUTO.k);if(j) d1=JSON.parse(j);}catch(e){}let dd=d0&&d1?((d0.t||0)>=(d1.t||0)?d0:d1):(d0||d1);
+ /* modo alumno (portátiles compartidos): el dibujo solo se recupera al recargar la misma pestaña o en los 10 minutos siguientes; si no, se borra y el programa abre limpio. En modo profesor, siempre */
+ if(dd&&!AUTO.keep(dd.t)){dd=null;AUTO.wipe();}
+ if(dd&&!App.hist.u.length){const d=dd;if(d&&d.model&&((d.model.v||[]).length||(d.model.ins||[]).length)){App.model.fromJSON(d.model);try{purgeLoose(App.model);}catch(e){}rebuildModel();updateLight();try{Tween.start(fitState(Nav.q.clone()));}catch(e){}try{toast(t('toast_auto'));}catch(e){}}}}catch(e){console.warn('auto',e);}},400);
 setTimeout(()=>{try{const ct=document.getElementById('cmdtool');if(ct&&ct.textContent==='›') ct.textContent=t('t_'+App.tool)+' ›';}catch(e){}},600);
 function cmdLog(s){const L=cmdLog.L||(cmdLog.L=[]);s=String(s);if(L[L.length-1]===s) return;L.push(s);if(L.length>80) L.shift();const el=document.getElementById('cmdhist');if(!el) return;el.replaceChildren(...L.slice(-60).map(l=>{const d=document.createElement('div');d.textContent=l;return d;}));el.scrollTop=1e6;}
 function toast(msg){cmdLog('   '+msg);const d=document.createElement('div');d.textContent=msg;$('#toast').appendChild(d);setTimeout(()=>d.remove(),2600);}
