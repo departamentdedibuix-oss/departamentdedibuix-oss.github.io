@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.92-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.93-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -403,7 +403,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.92 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.93 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1157,7 +1157,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.92', APP='infoGEOMETRIA3D';
+const VERSION='0.71.93', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3141,12 +3141,12 @@ const GFADE={value:new THREE.Vector2(1e9,2e9)};const GRID={};const gridGroup=new
    (como en el taller pop-up). Así el suelo se lee como un suelo y no como un vacío. El centro y el tamaño los da el modelo */
 const GLOW={c:new THREE.Vector2(0,0),r:3000};
 const GMAT=(()=>{/* sin «transparent»: así se pinta como fondo, antes que las piezas; la mezcla con el cielo se hace a mano */const mat=new THREE.ShaderMaterial({transparent:false,blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendEquation:THREE.AddEquation,depthTest:false,depthWrite:false,
- uniforms:{uC:{value:GLOW.c},uR:{value:GLOW.r},uNear:{value:new THREE.Color('#3f5541')},uFar:{value:new THREE.Color('#1c241d')},uOut:{value:new THREE.Color('#0e0e0e')}},
+ uniforms:{uIn:{value:0},uK:{value:1},uC:{value:GLOW.c},uR:{value:GLOW.r},uNear:{value:new THREE.Color('#3f5541')},uFar:{value:new THREE.Color('#1c241d')},uOut:{value:new THREE.Color('#0e0e0e')}},
  vertexShader:'varying vec2 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xy;gl_Position=projectionMatrix*viewMatrix*w;}',
- fragmentShader:'uniform vec2 uC;uniform float uR;uniform vec3 uNear,uFar,uOut;varying vec2 vW;void main(){float d=distance(vW,uC)/uR;float g=1.0-smoothstep(0.0,1.0,d);vec3 c=mix(uFar,uNear,g*g*(3.0-2.0*g));float a=1.0-smoothstep(1.0,2.6,d);gl_FragColor=vec4(mix(uOut,c,a),a);\n#include <colorspace_fragment>\n}'});
+ fragmentShader:'uniform vec2 uC;uniform float uR,uIn,uK;uniform vec3 uNear,uFar,uOut;varying vec2 vW;void main(){float d=distance(vW,uC)/uR;float g=1.0-smoothstep(uIn,1.0,d);vec3 c=mix(uFar,uNear,clamp(g*g*(3.0-2.0*g)*uK,0.0,2.0));float a=1.0-smoothstep(1.0,2.6,d);gl_FragColor=vec4(mix(uOut,c,a),a);\n#include <colorspace_fragment>\n}'});
  /* compatibilidad: material.color sigue existiendo (es el color de la luz del foco) */mat.color=mat.uniforms.uNear.value;
  const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat);m.renderOrder=-60;m.frustumCulled=false;m.visible=false;scene.add(m);return m;})();
-function glowUpd(){try{const b=App.model.bounds();let cx=0,cy=0,r=3000;if(b&&isFinite(b.min.x)&&b.max.x>=b.min.x){cx=(b.min.x+b.max.x)/2;cy=(b.min.y+b.max.y)/2;r=Math.max(3500,Math.hypot(b.max.x-b.min.x,b.max.y-b.min.y)*1.2,(b.max.z-b.min.z)*1.5);}
+function glowUpd(){try{const cx=+S.glowX||0,cy=+S.glowY||0,r=Math.max(200,S.glowR!=null?+S.glowR:8000),U=GMAT.material.uniforms;U.uK.value=(S.glowK!=null?+S.glowK:100)/100;U.uIn.value=clamp(1-(S.glowSoft!=null?+S.glowSoft:70)/100,0,0.95);
  GLOW.c.set(cx,cy);GLOW.r=r;GMAT.material.uniforms.uR.value=r;GMAT.position.x=cx;GMAT.position.y=cy;const k=r*2.7;GMAT.scale.set(k,k,1);}catch(e){}}
 (function buildGrid(){const ext=10000,minor=100,major=1000,pm=[],pM=[];
  for(let i=-ext;i<=ext;i+=minor){if(i===0) continue;const a=(i%major===0)?pM:pm;a.push(-ext,i,0,ext,i,0,i,-ext,0,i,ext,0);}
@@ -3955,7 +3955,7 @@ render._i=function(){
  {const w=prWant();if(Math.abs(renderer.getPixelRatio()-w)>1e-3){renderer.setPixelRatio(w);renderer.setSize(view.clientWidth,view.clientHeight,false);}}
  updateSky();renderer.setClearColor((THEMES[S.theme]||THEMES.dark).hor);gridGroup.visible=S.grid;try{const mc=themeVal('mat');GMAT.visible=!!(S.grid&&mc);if(mc){const U=GMAT.material.uniforms;U.uNear.value.set(themeVal('glow')||mc);U.uFar.value.set(mc);U.uOut.value.set(themeVal('gnd'));}}catch(e){}try{updMant();}catch(e){}axesGroup.visible=S.axes;
  renderer.setScissorTest(false);renderer.setViewport(0,0,cv.clientWidth,cv.clientHeight);
- SELV.group.visible=!App.preview;/* la rejilla va un pelo por debajo del suelo (por encima si miras desde abajo): lo dibujado en el suelo la tapa */try{const vdz=viewDepth(),cz=Nav.pos().z;gridGroup.position.z=(cz>=0?-1:1)*Math.max(0.5,vdz*1.5e-3);/* la alfombrilla, a la misma altura que la rejilla: si no, en perspectiva su borde no coincide con la última línea */GMAT.position.z=gridGroup.position.z;}catch(e){}gridLOD();try{focoFrame();}catch(e){}AXU.res.value.set(Math.max(1,cv.clientWidth),Math.max(1,cv.clientHeight));if(Nav.ortho) GFADE.value.set(1e9,2e9);else{const vd=viewDepth();GFADE.value.set(vd*2.2,vd*6);}{const q=performance.now();updSil();PF.tS=performance.now()-q;}try{fitShadow();}catch(e){}/* el mapa de sombras solo se rehace si cambia algo que la proyecta (modelo, luz, encuadre de la sombra), no en cada fotograma al orbitar */try{if(renderer.shadowMap){renderer.shadowMap.autoUpdate=false;const sg=window.__mv+'|'+LSH.k+'|'+SUN.castShadow+'|'+SUN.position.x.toFixed(1)+','+SUN.position.y.toFixed(1)+','+SUN.position.z.toFixed(1)+'|'+(App.preview?1:0)+'|'+S.penumbra;if(sg!==PF.sg){PF.sg=sg;renderer.shadowMap.needsUpdate=true;PF.shN++;}}}catch(e){}{const q=performance.now();if(!(S.ao&&!S.lite&&S.faceStyle!=='wire'&&!S.xray&&!REAL.fail&&REAL.render())) renderer.render(scene,Nav.camera);PF.tG=performance.now()-q;}
+ SELV.group.visible=!App.preview;/* la rejilla va un pelo por debajo del suelo (por encima si miras desde abajo): lo dibujado en el suelo la tapa */try{const vdz=viewDepth(),cz=Nav.pos().z;gridGroup.position.z=(cz>=0?-1:1)*Math.max(0.5,vdz*1.5e-3);/* la alfombrilla, a la misma altura que la rejilla: si no, en perspectiva su borde no coincide con la última línea */GMAT.position.z=gridGroup.position.z;}catch(e){}gridLOD();try{focoFrame();glowHandles();}catch(e){}AXU.res.value.set(Math.max(1,cv.clientWidth),Math.max(1,cv.clientHeight));if(Nav.ortho) GFADE.value.set(1e9,2e9);else{const vd=viewDepth();GFADE.value.set(vd*2.2,vd*6);}{const q=performance.now();updSil();PF.tS=performance.now()-q;}try{fitShadow();}catch(e){}/* el mapa de sombras solo se rehace si cambia algo que la proyecta (modelo, luz, encuadre de la sombra), no en cada fotograma al orbitar */try{if(renderer.shadowMap){renderer.shadowMap.autoUpdate=false;const sg=window.__mv+'|'+LSH.k+'|'+SUN.castShadow+'|'+SUN.position.x.toFixed(1)+','+SUN.position.y.toFixed(1)+','+SUN.position.z.toFixed(1)+'|'+(App.preview?1:0)+'|'+S.penumbra;if(sg!==PF.sg){PF.sg=sg;renderer.shadowMap.needsUpdate=true;PF.shN++;}}}catch(e){}{const q=performance.now();if(!(S.ao&&!S.lite&&S.faceStyle!=='wire'&&!S.xray&&!REAL.fail&&REAL.render())) renderer.render(scene,Nav.camera);PF.tG=performance.now()-q;}
  if(false){GZ.cam.position.copy(new V3(0,0,10).applyQuaternion(Nav.q));GZ.cam.quaternion.copy(Nav.q);
   renderer.autoClear=false;renderer.clearDepth();renderer.setScissorTest(true);
   renderer.setScissor(GZ.margin,GZ.margin,GZ.size,GZ.size);renderer.setViewport(GZ.margin,GZ.margin,GZ.size,GZ.size);
@@ -8817,7 +8817,7 @@ $('#tray').addEventListener('click',e=>{const T=trayState();
  if(v==='repair'){const m=App.model;App.hist.exec('repair',{f:[...Sel.f]});Sel.clear();if(m._last&&m._last.length){const es=new Set();for(const id of m._last) for(const e of m.f.get(id)?.edges||[]) es.add(e);Sel.apply({f:m._last,e:[...es]},'replace');}toast(t(selVolume()!=null?'toast_rep_ok':'toast_rep_no'));snd();}else if(v==='erase') eraseSel();else if(v==='explode') explodeSel();else if(v==='mkgroup') makeGroup('group');else if(v==='mkcomp') makeGroup('comp');else if(v.startsWith('place:')) startPlace(+v.slice(6));else if(v==='lab:monge') mongeBio();else if(v.startsWith('lab:')) labAct(v.slice(4));else if(v.startsWith('purge:')) purgeAsk(v.slice(6));else if(v.startsWith('cfold:')){const k=v.slice(6),F=S.compFold||(S.compFold={});F[k]=!F[k];saveS();refreshTray(true);}else if(v.startsWith('copen:')){const k=+v.slice(6),O=S.compOpen||(S.compOpen={});O[k]=!O[k];saveS();refreshTray(true);}else if(v==='clearsel') Sel.apply({},'replace');else if(v==='cfg') openCfg();
  else if(v==='rec') ACT.rec();else if(v==='recs') openRecs();else if(v==='recimp') $('#fileRec').click();
  else if(v.startsWith('style:')) setStyle(v.slice(6));
- else if(v==='geomap'){geoMap();}else if(v==='northset'||v==='north0'||v.startsWith('lq:')||v.startsWith('lsrc:')||v.startsWith('foco:')||v.startsWith('lfold:')||v.startsWith('lmode:')||v.startsWith('mood:')||v.startsWith('sky:')||v.startsWith('gnd:')||v.startsWith('mant:')||v.startsWith('lite:')) lightAct(v);
+ else if(v==='geomap'){geoMap();}else if(v==='northset'||v==='north0'||v.startsWith('lq:')||v.startsWith('glow:')||v.startsWith('lsrc:')||v.startsWith('foco:')||v.startsWith('lfold:')||v.startsWith('lmode:')||v.startsWith('mood:')||v.startsWith('sky:')||v.startsWith('gnd:')||v.startsWith('mant:')||v.startsWith('lite:')) lightAct(v);
  else if(v.startsWith('tg:')) toggleOpt(v.slice(3));else if(v.startsWith('view:')) viewBtn(v.slice(5));else if(v.startsWith('proj:')) setProj(v.slice(5)==='1');
  trayLater();setTimeout(trayLater,450);});
 $('#tray').addEventListener('input',e=>{const k=e.target.dataset?.sun;if(!k) return;S[k]=+e.target.value;/* mover el Color no cambia de momento del día: el cielo se queda como está y solo cambia la luz */lightLater();lightSync();R('opt',{k,v:S[k]});});
@@ -8880,6 +8880,10 @@ function envHTML(){
  <div class="trow">${[[0,'l_sky0'],[1,'l_sky1']].map(([k,l])=>`<button class="tbtn${(S.skyCl?1:0)===k?' on':''}" data-tact="sky:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>
  <div class="tsub">${t('l_gndh')}</div>
  <div class="tgrid g3">${[[0,'l_g0'],[1,'l_g1'],[2,'l_g2'],[3,'l_g3'],[4,'l_g4'],[5,'l_g5']].map(([k,l])=>`<button class="tbtn${(+S.gndT||0)===k?' on':''}" data-tact="gnd:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div><div class="tgrid g3" style="margin-top:6px"><button class="tbtn${S.mant?' on':''}" data-tact="mant:tog" data-tip-text="${t('l_mant_tt')}">${t('l_mant')}</button><div style="display:flex;gap:6px">${[['g','l_mcg'],['b','l_mcb']].map(([k,l])=>`<button class="tbtn${mantCol().toLowerCase()===MANT_COL[k]?' on':''}" style="flex:1;min-width:0;padding:5px" data-tact="mant:${k}" data-tip-text="${t(l)}"><span style="display:block;width:100%;height:100%;min-height:22px;border-radius:5px;background:${MANT_COL[k]}"></span></button>`).join('')}</div><div style="display:flex;gap:6px"><label class="tbtn${S.mant&&!Object.values(MANT_COL).includes(mantCol().toLowerCase())?' on':''}" style="position:relative;flex:1;min-width:0;padding:4px;display:flex;align-items:center;justify-content:center;cursor:pointer" data-tip-text="${t('l_mcx')}"><span style="position:relative;width:28px;height:28px;border-radius:50%;background:conic-gradient(#f33,#f3f,#33f,#3ff,#3f3,#ff3,#f33);box-shadow:0 0 0 1px rgba(0,0,0,.18)"><span style="position:absolute;inset:6px;border-radius:50%;background:${mantCol()};box-shadow:0 0 0 2px #fff"></span></span><input type="color" value="${mantCol()}" data-mcol="1" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0"></label><select class="tbtn" data-msz="1" data-tip-text="${t('l_msz')}" style="flex:1;min-width:0;padding:2px 4px;font:inherit;cursor:pointer;text-align:center">${MANT_SZ.map(([w,h],k)=>`<option value="${k}" ${mantSz()[0]===w?'selected':''}>${w/1000}×${h/1000}</option>`).join('')}</select></div></div>
+ ${themeVal('mat')?`<div class="tsub">${t('gl_h')}</div>${sl('glowR','gl_r',500,40000,100,S.glowR!=null?+S.glowR:8000,fmtL(S.glowR!=null?+S.glowR:8000))}${sl('glowK','gl_k',0,200,1,S.glowK!=null?+S.glowK:100,(S.glowK!=null?+S.glowK:100)+' %')}${sl('glowSoft','gl_s',0,100,1,S.glowSoft!=null?+S.glowSoft:70,(S.glowSoft!=null?+S.glowSoft:70)+' %')}
+ <label class="tchk" data-tip-text="${t('gl_show_tt')}"><input type="checkbox" data-tact="glow:show" ${S.glowShow?'checked':''}>${t('gl_show')}</label>
+ <div class="trow"><button class="tbtn" data-tact="glow:origin" data-tip-text="${t('gl_o_tt')}">${t('gl_o')}</button><button class="tbtn" data-tact="glow:model" data-tip-text="${t('gl_m_tt')}">${t('gl_m')}</button></div>
+ <p class="muted tnote">${t('gl_note')}</p>`:''}
  <div class="tsub">${t('l_fogh')}</div>
  <label class="tchk"><input type="checkbox" data-tact="tog:fogOn" ${S.fogOn?'checked':''}>${t('l_fogon')}</label>
  ${sl('fogA','l_fog',0,100,1,S.fogA!=null?+S.fogA:50,(S.fogA!=null?+S.fogA:50)+' %',!S.fogOn)}${sl('fogN','l_fogn',0,200,1,S.fogN!=null?+S.fogN:0,(S.fogN!=null?+S.fogN:0)+' m',!S.fogOn)}`;}
@@ -8957,20 +8961,35 @@ function focoHandles(){if(!FOCO.h){FOCO.h=new THREE.Group();scene.add(FOCO.h);}c
 function focoFrame(){if(!FOCO.h||!FOCO.h.visible) return;FOCO.hs.forEach((h,i)=>{let w=1;try{w=Nav.wpp(h.P);}catch(e){}const hot=FOCO.hot&&FOCO.hot.i===i;
  h.bulb.scale.setScalar(w*(hot&&FOCO.hot.k==='alto'?8:6));h.halo.scale.setScalar(w*15);let wm=1;try{wm=Nav.wpp(h.M);}catch(e){}h.mark.scale.setScalar(wm*(hot&&FOCO.hot.k==='suelo'?12:9));
  const m=h.line.material;m.dashSize=wm*6;m.gapSize=wm*5;h.line.computeLineDistances();});}
+
+/* el foco del suelo en la escena: cruz en el centro (se arrastra para moverlo) y un círculo con un tirador (se arrastra para el alcance) */
+const GH={g:null};
+function glowAct(k){if(k==='show') S.glowShow=!S.glowShow;else if(k==='origin'){S.glowX=0;S.glowY=0;}else if(k==='model'){const {c,R}=sceneCR();S.glowX=Math.round(c.x);S.glowY=Math.round(c.y);S.glowR=Math.round(Math.max(1500,R*2.4)/100)*100;}R('opt',{k:'glow',v:k});}
+function glowHandles(){const on=!!S.glowShow&&!!themeVal('mat')&&S.grid!==false;if(!GH.g){const g=new THREE.Group(),col=0xffc53a,mb=new THREE.LineBasicMaterial({color:col,depthTest:false,transparent:true,opacity:.9});
+  const P=[];for(let i=0;i<=96;i++){const a=2*Math.PI*i/96;P.push(new V3(Math.cos(a),Math.sin(a),0));}GH.ring=new THREE.Line(new THREE.BufferGeometry().setFromPoints(P),new THREE.LineDashedMaterial({color:col,dashSize:.03,gapSize:.02,depthTest:false,transparent:true,opacity:.85}));GH.ring.computeLineDistances();
+  GH.cross=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new V3(-1,0,0),new V3(1,0,0),new V3(0,-1,0),new V3(0,1,0)]),mb);
+  GH.knob=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshBasicMaterial({color:col,depthTest:false,transparent:true}));for(const o of [GH.ring,GH.cross,GH.knob]){o.renderOrder=41;g.add(o);}scene.add(g);GH.g=g;}
+ GH.g.visible=on;if(!on) return;const cx=+S.glowX||0,cy=+S.glowY||0,r=Math.max(200,S.glowR!=null?+S.glowR:8000),z=1;GH.C=new V3(cx,cy,z);GH.K=new V3(cx+r,cy,z);
+ GH.ring.position.set(cx,cy,z);GH.ring.scale.set(r,r,1);GH.cross.position.copy(GH.C);GH.knob.position.copy(GH.K);let w=1,wk=1;try{w=Nav.wpp(GH.C);wk=Nav.wpp(GH.K);}catch(e){}GH.cross.scale.setScalar(w*12);GH.knob.scale.setScalar(wk*(FOCO.hot&&FOCO.hot.i===-2&&FOCO.hot.k==='r'?8:6));}
 /* arrastrar: la bombilla sube o baja el foco; la cruz lo lleva por el suelo */
 const FDRAG={i:-1,k:null,pl:null},FRAY=new THREE.Raycaster();
-function focoPick(e){if(!FOCO.h||!FOCO.h.visible||!FOCO.hs.length) return null;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=15;
+function focoPick(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=15;
+ if(GH.g&&GH.g.visible&&GH.C) for(const [k,P] of [['c',GH.C],['r',GH.K]]){const s2=scr(P);if(!s2) continue;const d=Math.hypot(s2.x-x,s2.y-y);if(d<bd){bd=d;best={i:-2,k};}}
+ if(!FOCO.h||!FOCO.h.visible||!FOCO.hs.length) return best;
  FOCO.hs.forEach((h,i)=>{for(const [k,P] of [['alto',h.P],['suelo',h.M]]){const s=scr(P);if(!s) continue;const d=Math.hypot(s.x-x,s.y-y);if(d<bd){bd=d;best={i,k};}}});return best;}
+function glowTip(e){let el=document.getElementById('focoTip');if(!el) return;el.textContent=FDRAG.k==='r'?t('gl_r')+' '+fmtL(+S.glowR):'X '+fmtL(+S.glowX||0)+' · Y '+fmtL(+S.glowY||0);el.style.display='block';el.style.left=(e.clientX+16)+'px';el.style.top=(e.clientY-30)+'px';}
 function focoTip(e,f){let el=document.getElementById('focoTip');if(!e){if(el) el.style.display='none';return;}
  if(!el){el=document.createElement('div');el.id='focoTip';el.style.cssText='position:fixed;z-index:80;pointer-events:none;padding:4px 8px;border-radius:7px;background:var(--panel);color:var(--txt);border:1px solid var(--line);font:12px/1.2 ui-monospace,Consolas,monospace;box-shadow:0 4px 12px #0006';document.body.appendChild(el);}
  el.textContent=FDRAG.k==='alto'?'Z '+fmtL(f.z):'X '+fmtL(f.x)+' · Y '+fmtL(f.y);el.style.display='block';el.style.left=(e.clientX+16)+'px';el.style.top=(e.clientY-30)+'px';}
 cv.addEventListener('pointerdown',e=>{if(e.button!==0) return;const h=focoPick(e);if(!h) return;e.stopImmediatePropagation();e.preventDefault();FDRAG.i=h.i;FDRAG.k=h.k;try{cv.setPointerCapture(e.pointerId);}catch(x){}
+ if(h.i===-2){FDRAG.pl=new THREE.Plane(new V3(0,0,1),-1);snd();focoTip(e,{x:0,y:0,z:0});glowTip(e);return;}
  const f=focos()[h.i];if(h.k==='alto'){const P=new V3(f.x,f.y,f.z),nv=Nav.pos().clone().sub(P);nv.z=0;if(nv.lengthSq()<1e-6) nv.set(0,-1,0);nv.normalize();FDRAG.pl=new THREE.Plane().setFromNormalAndCoplanarPoint(nv,P);}
  else FDRAG.pl=new THREE.Plane(new V3(0,0,1),0);snd();focoTip(e,f);},true);
-addEventListener('pointermove',e=>{if(FDRAG.i<0){if(e.buttons===0&&e.target===cv){const h=focoPick(e),k=h?h.i+h.k:'';if(k!==(FOCO.hk2||'')){FOCO.hk2=k;FOCO.hot=h;cv.style.cursor=h?(h.k==='alto'?'ns-resize':'move'):'';if(!h) try{setCursor();}catch(x){}focoFrame();D();}}return;}
- e.stopImmediatePropagation();const f=focos()[FDRAG.i];if(!f) return;FRAY.setFromCamera(ndcOf(e.clientX,e.clientY),Nav.camera);const q=new V3();if(!FRAY.ray.intersectPlane(FDRAG.pl,q)) return;
+addEventListener('pointermove',e=>{if(FDRAG.i===-1){if(e.buttons===0&&e.target===cv){const h=focoPick(e),k=h?h.i+h.k:'';if(k!==(FOCO.hk2||'')){FOCO.hk2=k;FOCO.hot=h;cv.style.cursor=h?(h.k==='alto'?'ns-resize':h.k==='r'?'ew-resize':'move'):'';if(!h) try{setCursor();}catch(x){}focoFrame();D();}}return;}
+ e.stopImmediatePropagation();if(FDRAG.i===-2){FRAY.setFromCamera(ndcOf(e.clientX,e.clientY),Nav.camera);const q=new V3();if(!FRAY.ray.intersectPlane(FDRAG.pl,q)) return;if(FDRAG.k==='c'){S.glowX=Math.round(q.x);S.glowY=Math.round(q.y);}else S.glowR=Math.max(200,Math.round(Math.hypot(q.x-(+S.glowX||0),q.y-(+S.glowY||0))/10)*10);glowUpd();glowHandles();glowTip(e);D();return;}
+ const f=focos()[FDRAG.i];if(!f) return;FRAY.setFromCamera(ndcOf(e.clientX,e.clientY),Nav.camera);const q=new V3();if(!FRAY.ray.intersectPlane(FDRAG.pl,q)) return;
  if(FDRAG.k==='alto') f.z=Math.round(Math.max(50,q.z));else{f.x=Math.round(q.x);f.y=Math.round(q.y);}focoUpdate();focoTip(e,f);D();},true);
-addEventListener('pointerup',e=>{if(FDRAG.i<0) return;e.stopImmediatePropagation();FDRAG.i=-1;FDRAG.pl=null;focoTip(null);saveS();R0('foco_move');try{rebuildModel();updateLight();lightRefresh();}catch(x){}D();},true);
+addEventListener('pointerup',e=>{if(FDRAG.i===-1) return;e.stopImmediatePropagation();FDRAG.i=-1;FDRAG.pl=null;focoTip(null);saveS();R0('foco_move');try{rebuildModel();updateLight();lightRefresh();}catch(x){}D();},true);
 /* panel: los focos */
 function focoHTML(){const F=focos(),sl=(i,k,lab,min,max,st,val,txt)=>`<div class="tsl"><span>${t(lab)}</span><input type="range" data-foco="${i}:${k}" min="${min}" max="${max}" step="${st}" value="${val}"><b data-fv="${i}:${k}">${txt}</b></div>`;
  let h=`<label class="tchk" data-tip-text="${t('fo_show_tt')}"><input type="checkbox" data-tact="foco:show" ${S.focoShow!==false?'checked':''}>${t('fo_show')}</label>`;
@@ -8991,7 +9010,11 @@ function focoAct(v){const F=focos(),p=v.split(':'),k=p[1],i=+p[2];
 /* deslizadores de los focos: se ven en vivo (la luz cambia sin rehacer el modelo) */
 document.addEventListener('input',e=>{const r=e.target;if(!r||!r.dataset||!r.dataset.foco) return;const [i,k]=r.dataset.foco.split(':'),f=focos()[+i];if(!f) return;f[k]=+r.value;
  const b=document.querySelector(`[data-fv="${i}:${k}"]`);if(b) b.textContent=f[k]+(k==='K'?' K':' %');focoUpdate();FOCO.hk='';focoHandles();D();},true);
-document.addEventListener('change',e=>{const r=e.target;if(!r||!r.dataset) return;if(r.dataset.foco){saveS();return;}const v=r.dataset.tact;if(v&&v.startsWith('foco:')){snd();lightAct(v);}},true);
+document.addEventListener('change',e=>{const r=e.target;if(!r||!r.dataset) return;if(r.dataset.foco){saveS();return;}const v=r.dataset.tact;if(v&&(v.startsWith('foco:')||v.startsWith('glow:'))){snd();lightAct(v);}},true);
+Object.assign(L,{gl_h:['Foco del suelo','Focus del terra','Floor light'],gl_r:['Alcance','Abast','Reach'],gl_k:['Intensidad','Intensitat','Intensity'],gl_s:['Difuminado','Difuminat','Softness'],
+ gl_show:['Ver y mover el foco en la escena','Veure i moure el focus en l\'escena','Show and move it in the scene'],gl_show_tt:['Una cruz en el centro (arrástrala para moverlo) y un círculo con un tirador (arrástralo para el alcance)','Una creu al centre (arrossega-la per a moure\'l) i un cercle amb un tirador (arrossega\'l per a l\'abast)','A cross at the centre (drag to move it) and a circle with a handle (drag for the reach)'],
+ gl_o:['Al origen','A l\'origen','To origin'],gl_o_tt:['Pone el centro del foco en el origen (0,0)','Posa el centre del focus en l\'origen (0,0)','Puts the centre at the origin (0,0)'],gl_m:['Al modelo','Al model','To model'],gl_m_tt:['Lo centra una vez en lo dibujado y le da un alcance a su medida. Después no se mueve solo','El centra una vegada en el dibuixat i li dona un abast a la seua mida. Després no es mou sol','Centres it once on the model with a matching reach. It does not move by itself afterwards'],
+ gl_note:['La luz que ilumina el suelo alrededor del trabajo. Se queda donde la pones: no sigue al modelo.','La llum que il·lumina el terra al voltant del treball. Es queda on la poses: no seguix el model.','The light on the floor around your work. It stays where you put it: it does not follow the model.']});
 Object.assign(L,{
  l_src:['Luz','Llum','Light'],l_src_sun:['Natural','Natural','Natural'],l_src_stu:['Estudio','Estudi','Studio'],l_src_both:['Las dos','Les dues','Both'],
  l_src_sun_tt:['<b>Luz natural</b><br>El sol: centro impropio, rayos paralelos y sombra cilíndrica','<b>Llum natural</b><br>El sol: centre impropi, raigs paral·lels i ombra cilíndrica','<b>Natural light</b><br>The sun: point at infinity, parallel rays, cylindrical shadow'],
@@ -9010,6 +9033,7 @@ Object.assign(L,{
 function lightAct(v){if(v.startsWith('lfold:')){const k=v.slice(6);S.lfold=S.lfold||{};const def={nat:S.lightSrc==='studio',stu:S.lightSrc!=='studio'&&S.lightSrc!=='both',sh:false}[k];S.lfold[k]=!(k in S.lfold?S.lfold[k]:def);saveS();refreshTray(true);lightRefresh();return;}
  if(v.startsWith('lsrc:')){S.lightSrc=v.slice(5);if(stuOn()) focos();S.lfold=S.lfold||{};delete S.lfold.nat;delete S.lfold.stu;R('opt',{k:'lightSrc',v:S.lightSrc});}
  else if(v.startsWith('foco:')) focoAct(v);
+ else if(v.startsWith('glow:')) glowAct(v.slice(5));
  else if(v.startsWith('mood:')){const k=v.slice(5),M=MOODS[k];if(M){S.lightK=M.K;S.lightMood=k;if(M.h!=null&&S.lightMode!=='manual') S.sunHour=M.h;R('opt',{k:'lightMood',v:k});}}
  else if(v.startsWith('lq:')){S.shQ=+v.slice(3);R('opt',{k:'shQ',v:S.shQ});}
  else if(v.startsWith('lite:')){S.lite=false;S.liteAuto=false;PF.slow=0;PF.slowN=0;}
