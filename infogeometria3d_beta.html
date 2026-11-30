@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.57-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.58-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -398,7 +398,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.57 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.58 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1152,7 +1152,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.57', APP='infoGEOMETRIA3D';
+const VERSION='0.71.58', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4360,7 +4360,7 @@ function ghostSegs(){const m=App.model,eye=Nav.pos(),fw=Nav.fwd(),out=[],sil=(a,
    en cada fotograma solo se desplaza esa malla en la tarjeta gráfica, sin rehacer el modelo. Así va igual de fluido con modelos grandes */
 const LIVEG=new THREE.Group();LIVEG.matrixAutoUpdate=false;scene.add(LIVEG);
 function liveClear(){for(const c of [...LIVEG.children]){LIVEG.remove(c);c.geometry?.dispose();if(c.material!==MV.edgeMat&&c.material!==MV.backMat&&c.material!==MV.hidMat&&!(c.userData&&c.userData.keepMat)) c.material?.dispose?.();}LIVE.base=null;LIVE.soft=null;}
-function liveXf(M,copy,snap){LIVE.used=true;if(!M.every(x=>isFinite(x))) return;const k=M.map(x=>(+x).toFixed(3)).join()+(copy?'c':'')+(snap?'v'+snap.v:'');if(k===LIVE.key) return;LIVE.key=k;
+function liveXf(M,copy,snap){LIVE.used=true;if(!M.every(x=>isFinite(x))) return;{const L0=labRoot().lab;if(L0&&L0.on&&!App.ctx) LABFAST.on=true;}LIVE.M=M;const k=M.map(x=>(+x).toFixed(3)).join()+(copy?'c':'')+(snap?'v'+snap.v:'');if(k===LIVE.key) return;LIVE.key=k;
  if(snap&&snap.v){liveDo(M,copy,snap);return;}/* arrastrar un vértice suelto deforma: ahí sí se rehace */
  const sel=selSnap();const sk=JSON.stringify(sel);
  /* una cara o unas aristas unidas al resto (la tapa de un cilindro al escalarla, la cara de arriba de una caja al subirla) deforman las caras vecinas: la previa se rehace con el cambio aplicado. Si no, la tapa se vería suelta, separada de sus lados, hasta soltar */
@@ -4371,12 +4371,12 @@ function liveXf(M,copy,snap){LIVE.used=true;if(!M.every(x=>isFinite(x))) return;
   const keepE=new Set(sel.e),keepF=new Set(sel.f),keepI=new Set(sel.i);for(const id of sel.f) for(const e of App.model.f.get(id)?.edges||[]) keepE.add(e);
   const sm=new Model();sm.fromJSON(App.model.toJSON());sm.defs=App.model.defs;sm._noGC=true;sm._live=true;
   try{sm.erase([...sm.e.keys()].filter(id=>!keepE.has(id)),[...sm.f.keys()].filter(id=>!keepF.has(id)),[...sm.ins.keys()].filter(id=>!keepI.has(id)));}catch(e){console.warn(e);}
-  App.preview=sm;rebuildModel();for(const c of [...MV.group.children]){MV.group.remove(c);if(c.userData&&c.userData.ctx){c.geometry?.dispose();c.material?.dispose?.();continue;}LIVEG.add(c);}LIVE.soft=(MV.soft||[]).slice();LIVE.hard=(MV.hard||[]).slice();
+  App.preview=sm;rebuildModel();/* aristas vivas de lo que se mueve, para las vistas provisionales del laboratorio */try{const W=[];for(const e of sm.e.values()){if(e.hid||isSoft(sm,e)) continue;W.push([sm.pos(e.a).clone(),sm.pos(e.b).clone()]);}for(const sg of IW.segs) W.push([sg.a.clone(),sg.b.clone()]);LIVE.labSel=W;}catch(x){LIVE.labSel=null;}for(const c of [...MV.group.children]){MV.group.remove(c);if(c.userData&&c.userData.ctx){c.geometry?.dispose();c.material?.dispose?.();continue;}LIVEG.add(c);}LIVE.soft=(MV.soft||[]).slice();LIVE.hard=(MV.hard||[]).slice();
   LIVE.base={sk,copy:null,sel};}
  if(LIVE.base.copy!==!!copy){/* 2) el resto (sin lo seleccionado si se mueve; todo si se copia) */
   const bm=new Model();bm.fromJSON(App.model.toJSON());bm.defs=App.model.defs;bm._noGC=true;bm._live=true;if(!copy){const s0=LIVE.base.sel;try{bm.erase(s0.e,s0.f,s0.i);}catch(e){console.warn(e);}}
   App.preview=bm;rebuildModel();LIVE.base.copy=!!copy;LIVE.baseSoft=(MV.soft||[]).slice();LIVE.baseHard=(MV.hard||[]).slice();}
- if(LIVEG.matrix&&LIVEG.matrix.fromArray){LIVEG.matrix.fromArray(M);LIVEG.matrixWorldNeedsUpdate=true;}LIVEG.visible=true;
+ if(LIVEG.matrix&&LIVEG.matrix.fromArray){LIVEG.matrix.fromArray(M);LIVEG.matrixWorldNeedsUpdate=true;}LIVEG.visible=true;if(LABFAST.on) labRedraw();
  /* contorno de las superficies curvas que se mueven */
  try{MV.soft=LIVE.baseSoft.concat(LIVE.soft.map(q=>({a:MX.ap(M,q.a),b:MX.ap(M,q.b),n1:MX.nrm(M,q.n1),n2:MX.nrm(M,q.n2)})));}catch(e){}
  try{MV.hard=(LIVE.baseHard||[]).concat((LIVE.hard||[]).map(q=>({a:MX.ap(M,q.a),b:MX.ap(M,q.b),n1:MX.nrm(M,q.n1),n2:q.n2?MX.nrm(M,q.n2):null})));}catch(e){}}
@@ -4384,12 +4384,12 @@ function liveDeforms(sel){if(sel.lab) return true;if(!(sel.e&&sel.e.length)&&!(s
  const V=new Set();for(const id of E){const e=m.e.get(id);if(e){V.add(e.a);V.add(e.b);}}for(const v of V) for(const id of m.v.get(v)?.edges||[]) if(!E.has(id)) return true;return false;}
 function liveDo(M,copy,snap){
  const pm=new Model();pm.fromJSON(App.model.toJSON());pm.defs=App.model.defs;pm._noGC=true;pm._live=true;try{CMDS.xform.apply(pm,{...(snap||selSnap()),ms:[MX.r(M)],copy:!!copy,...(!snap&&App.tool==='move'?{bridge:true}:{})});}catch(e){console.warn(e);}App.preview=pm;rebuildModel();}
-function liveEnd(){LIVE.segs=null;LIVE.dk=null;if(LIVE.key||LIVEG.children.length){LIVE.key=null;liveClear();if(App.preview&&App.preview._live){App.preview=null;rebuildModel();}}}
+function liveEnd(){LIVE.segs=null;LIVE.dk=null;LIVE.labSel=null;LIVE.M=null;if(LABFAST.on){LABFAST.on=false;if(!(LIVE.key||LIVEG.children.length)) rebuildModel();}if(LIVE.key||LIVEG.children.length){LIVE.key=null;liveClear();if(App.preview&&App.preview._live){App.preview=null;rebuildModel();}}}
 /* el fantasma azul marca dónde estaba la pieza: se toma al empezar y no sigue al movimiento (con grupos sus aristas salían de la previa en vivo y se movían con el cuerpo) */
 const xfPolys=M=>{if(!LIVE.key||!LIVE.segs) LIVE.segs=ghostSegs();const G=LIVE.segs;liveXf(M,!!(Tools.cur&&Tools.cur.copy));return G.map(([a,b])=>({pts:[a,b],col:'#8cc6ff',w:1.2}));};
 /* mientras se ve la transformación en vivo, las inferencias siguen usando la geometría original */
 {const _rb=rebuildModel;rebuildModel=function(){const live=!!(App.preview&&App.preview._live);if(live&&!MV.hold) MV.hold={pick:MV.pick,triFace:MV.triFace,triN:MV.triN};if(!live) MV.hold=null;_rb.apply(this,arguments);if(live&&MV.hold){MV.pick=MV.hold.pick;MV.triFace=MV.hold.triFace;MV.triN=MV.hold.triN;}};}
-function commitXform(ms,copy){liveClear();if(App.preview&&App.preview._live){App.preview=null;LIVE.key=null;MV.hold=null;}App.hist.exec('xform',{...selSnap(),ms:ms.map(MX.r),copy:!!copy,...(App.tool==='move'?{bridge:true}:{})});snd();rebuildSel();}
+function commitXform(ms,copy){LABFAST.on=false;LIVE.labSel=null;liveClear();if(App.preview&&App.preview._live){App.preview=null;LIVE.key=null;MV.hold=null;}App.hist.exec('xform',{...selSnap(),ms:ms.map(MX.r),copy:!!copy,...(App.tool==='move'?{bridge:true}:{})});snd();rebuildSel();}
 /* copias en matriz: x5, 5x, *5, 5*, ×5 (repetir) y /5, 5/ (repartir), con o sin espacios */
 function parseArr(txt){const q=txt.trim();let m=q.match(/^[x\*×]\s*(\d+)$/i)||q.match(/^(\d+)\s*[x\*×]$/i);if(m) return {n:clamp(+m[1],1,200),div:false};
  m=q.match(/^\/\s*(\d+)$/)||q.match(/^(\d+)\s*\/$/);return m?{n:clamp(+m[1],1,200),div:true}:null;}
@@ -6274,10 +6274,22 @@ function labMap(F,ab,exact){const th=ab*Math.PI/2,c=Math.cos(th),s=Math.sin(th),
  if(F.am){/* caja de cristal: el PH gira hacia arriba sobre su bisagra con el PV (y=H, z=H) y el PP hacia la derecha sobre la suya (x=0, y=H) */const D=F.H;
   return {PV:(x,z,o=0)=>F.toW(x,D+o+lf,z),PH:(x,y,o=0)=>{o+=lf;const d=D-y;return F.toW(x,D-d*c+o*s,D+d*s+o*c);},PP:(y,z,o=0)=>{const d=D-y;return F.toW(-d*s-o*c,D-d*c+o*s,z);}};}
  return {PV:(x,z,o=0)=>F.toW(x,o+lf,z),PH:(x,y,o=0)=>{o+=lf;return F.toW(x,y*c+o*s,-y*s+o*c);},PP:(y,z,o=0)=>F.toW(-y*s+o*c,y*c+o*s,z)};}
+/* mientras se mueve, gira o escala algo (una pieza o el triedro), las vistas son provisionales: las aristas vivas aplastadas sobre cada plano, sin calcular
+   qué se ve y qué no; las ocultas, las referencias y las proyectantes se apagan. Al soltar se calcula todo en la posición final */
+const LABFAST={on:false};
+function labFastViews(F){const src=(App.preview&&App.preview._live)?App.preview:App.model,W=[];
+ for(const e of src.e.values()){if(e.hid||isSoft(src,e)) continue;W.push([src.pos(e.a),src.pos(e.b)]);}
+ for(const sg of IW.segs) W.push([sg.a,sg.b]);
+ /* la pieza que se mueve a la vez que la previa (sin rehacer el modelo): sus aristas con la transformación de este momento */
+ if(LIVE.base&&LIVEG.visible&&LIVE.labSel&&LIVE.M) for(const [a,b] of LIVE.labSel) W.push([MX.ap(LIVE.M,a),MX.ap(LIVE.M,b)]);
+ const inn=p=>p.x>-1&&p.x<F.L+1&&p.y>-1&&p.z>-1&&(!F.am||(p.y<F.H+1&&p.z<F.H+1)),pv=[],ph=[],pp=[];
+ for(const [a,b] of W){const A=F.toL(a),B=F.toL(b);if(!inn(A.clone().add(B).multiplyScalar(.5))) continue;pv.push([A.x,A.z,B.x,B.z]);ph.push([A.x,A.y,B.x,B.y]);pp.push([A.y,A.z,B.y,B.z]);}
+ const v=a=>({cont:[],vis:a,hid:[]});return {pv:v(pv),ph:v(ph),pp:v(pp),G:{E:[]}};}
+function labRedraw(){for(const c of [...MV.group.children]) if(c.userData&&c.userData.lab){MV.group.remove(c);c.geometry?.dispose();c.material?.dispose?.();}try{drawLab();}catch(x){console.warn(x);}}
 function drawLab(){const L=LAB();if(!L||!L.on||!L.O) return;
  /* grosores por defecto: contorno 1, dintorno 0,5, ocultas 0,25, referencia 0,1 */if((L.wv||0)<1){L.wc=1;L.wd=0.5;L.wh=0.25;L.wr=0.1;}if((L.wv||0)<2){L.hid=true;L.wv=2;}const F=labFrame(L),Mp=labMap(F,labV(L,'ab')),dark=S.theme!=='light',H=F.H,Ln=F.L;
  const quads=[],frame=[],cont=[],vis=[],hidS=[],refs=[],prj=[],seg=(a,b,arr)=>arr.push(a.x,a.y,a.z,b.x,b.y,b.z),quad=(a,b,c2,d)=>{quads.push(a.x,a.y,a.z,b.x,b.y,b.z,c2.x,c2.y,c2.z,a.x,a.y,a.z,c2.x,c2.y,c2.z,d.x,d.y,d.z);seg(a,b,frame);seg(b,c2,frame);seg(c2,d,frame);seg(d,a,frame);};
- const off=Math.max(0.5,Ln*0.0006),V=labViews(F,L),dint=labV(L,'mode')==='cd';
+ const FAST=LABFAST.on,off=Math.max(0.5,Ln*0.0006),V=FAST?labFastViews(F):labViews(F,L),dint=FAST||labV(L,'mode')==='cd';
  const put=(map,v)=>{for(const s2 of v.cont) seg(map(s2[0],s2[1],off),map(s2[2],s2[3],off),cont);if(dint){for(const s2 of v.vis) seg(map(s2[0],s2[1],off*.8),map(s2[2],s2[3],off*.8),vis);if(labV(L,'hid')) for(const s2 of v.hid) seg(map(s2[0],s2[1],off*.6),map(s2[2],s2[3],off*.6),hidS);}};
  const pv=labV(L,'pv'),ph=labV(L,'ph'),pp=labV(L,'pp');
  if(pv){quad(Mp.PV(0,0),Mp.PV(Ln,0),Mp.PV(Ln,H),Mp.PV(0,H));put(Mp.PV,V.pv);}
@@ -6289,7 +6301,7 @@ function drawLab(){const L=LAB();if(!L||!L.on||!L.O) return;
  const PVp=pts(V.pv),PHp=pts(V.ph),PPp=pts(V.pp),ab=labV(L,'ab'),rpp=labV(L,'rpp');
  /* aristas comunes entre planos: europeo, la LT (z=0) y el eje vertical (x=0, y=0); americano, las bisagras de la caja (z=H con el PH, y=H con el PP) */
  const yE=F.yE,zE=F.zE,far=(arr,e)=>arr.reduce((m,v)=>Math.abs(v-e)>Math.abs(m-e)?v:m,arr[0]);
- if(labRefOn(L,'refVH')||labRefOn(L,'refVP')){
+ if(!FAST&&(labRefOn(L,'refVH')||labRefOn(L,'refVP'))){
   /* alzado–planta: por cada abscisa, del punto del alzado más alejado de la LT hasta la LT, y de la LT al más alejado de la planta */
   if(pv&&ph&&labRefOn(L,'refVH')){const yAt=new Map();for(const [x,y] of PHp){const kk=k(x);if(!yAt.has(kk)) yAt.set(kk,[]);yAt.get(kk).push(y);}
    grp(PVp,0,g=>{seg(Mp.PV(g.v,far(g.o,zE)),Mp.PV(g.v,zE),refs);const ys=yAt.get(k(g.v));if(ys) seg(Mp.PH(g.v,yE),Mp.PH(g.v,far(ys,yE)),refs);});}
@@ -6297,7 +6309,7 @@ function drawLab(){const L=LAB();if(!L||!L.on||!L.O) return;
   if(pv&&pp&&labRefOn(L,'refVP')){const yAt=new Map();for(const [y,z] of PPp){const kk=k(z);if(!yAt.has(kk)) yAt.set(kk,[]);yAt.get(kk).push(y);}
    grp(PVp,1,g=>{const xmin=Math.min(...g.o);seg(Mp.PV(xmin,g.v),Mp.PV(0,g.v),refs);const ys=yAt.get(k(g.v));if(ys) seg(Mp.PP(yE,g.v),Mp.PP(far(ys,yE),g.v),refs);});}}
  /* planta–perfil: por cada alejamiento, de la planta a la arista PH–PP y del perfil a la misma arista; al abatir, las dos se unen con el modo elegido */
- if(rpp&&rpp!=='no'&&ph&&pp){const zAt=new Map();for(const [y,z] of PPp){const kk=k(y);if(!zAt.has(kk)) zAt.set(kk,[]);zAt.get(kk).push(z);}
+ if(!FAST&&rpp&&rpp!=='no'&&ph&&pp){const zAt=new Map();for(const [y,z] of PPp){const kk=k(y);if(!zAt.has(kk)) zAt.set(kk,[]);zAt.get(kk).push(z);}
   const O=F.toW(0,yE,zE),lnk=[],rs=[];grp(PHp,1,g=>{const y=g.v,r=Math.abs(y-yE);if(r<1e-6) return;const xmin=Math.min(...g.o);const A=Mp.PH(0,y),B=Mp.PP(y,zE);seg(Mp.PH(xmin,y),A,refs);const zs=zAt.get(k(y));if(zs) seg(B,Mp.PP(y,far(zs,zE)),refs);rs.push(r);
    if(A.distanceTo(B)<Math.max(1,r*0.01)) return;const dA=A.clone().sub(O).normalize(),dB=B.clone().sub(O).normalize(),c=dA.dot(dB);
    if(rpp==='arc'){const ang=Math.acos(Math.max(-1,Math.min(1,c))),ax=new V3().crossVectors(dA,dB).normalize(),N=Math.max(6,Math.ceil(ang/0.08));let P0=A;for(let i=1;i<=N;i++){const P1=O.clone().addScaledVector(dA.clone().applyAxisAngle(ax,ang*i/N),r);seg(P0,P1,lnk);P0=P1;}}
@@ -6307,7 +6319,7 @@ function drawLab(){const L=LAB();if(!L||!L.on||!L.O) return;
   if(rpp==='mir'&&rs.length&&ab>0.01){const sgy=F.am?-1:1,r=Math.max(...rs)*1.1,dA=Mp.PH(0,yE+sgy).sub(Mp.PH(0,yE)).normalize(),dB=Mp.PP(yE+sgy,zE).sub(Mp.PP(yE,zE)).normalize(),c=dA.dot(dB);if(1+c>1e-3) seg(O,O.clone().addScaledVector(dA.clone().add(dB),r/(1+c)),lnk);}
   for(const x of lnk) refs.push(x);}
  /* proyectantes: de cada vértice de la pieza a sus planos (solo con los planos sin abatir) */
- if(labV(L,'prj')&&labV(L,'ab')<0.01){const P=new Map();for(const e of V.G.E){if(e.soft) continue;for(const p of [e.a,e.b]){const kk=[p.x,p.y,p.z].map(v=>Math.round(v)).join();if(!P.has(kk)) P.set(kk,p);}}
+ if(!FAST&&labV(L,'prj')&&labV(L,'ab')<0.01){const P=new Map();for(const e of V.G.E){if(e.soft) continue;for(const p of [e.a,e.b]){const kk=[p.x,p.y,p.z].map(v=>Math.round(v)).join();if(!P.has(kk)) P.set(kk,p);}}
   let n=0;for(const p of P.values()){if(n++>160) break;const W0=F.toW(p.x,p.y,p.z);if(pv) seg(W0,Mp.PV(p.x,p.z),prj);if(ph) seg(W0,Mp.PH(p.x,p.y),prj);if(pp) seg(W0,Mp.PP(p.y,p.z),prj);}}
  const add=o=>{o.userData.ctx=1;o.userData.lab=1;MV.group.add(o);};const col=new THREE.Color(labV(L,'col'));
  if(quads.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(quads,3));add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color(dark?'#3d6fb0':'#9fc2ec'),transparent:true,opacity:dark?.14:.22,depthWrite:false,side:THREE.DoubleSide})));}
