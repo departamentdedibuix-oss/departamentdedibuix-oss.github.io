@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.54-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.55-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -398,7 +398,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.54 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.55 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1152,7 +1152,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.54', APP='infoGEOMETRIA3D';
+const VERSION='0.71.55', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -1909,7 +1909,12 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
   return out;};
  P.bridgeApply=function(plan){for(const b of plan){const r=this.f.get(b.r);if(!r) continue;const mat=r.mat?{...r.mat}:null;this.removeFace(b.r);const n=b.O.length;
    for(let i=0;i<n;i++){const j=(i+1)%n,id=this.face([[b.O[i],b.O[j],b.I[j],b.I[i]]]);if(mat) this.f.get(id).mat={...mat};}}};
- P.xform=function(p){const ms=(p.ms||[p.m]).filter(Boolean);if(!ms.length) return;if(p.bridge&&!p.copy){try{this.bridgeApply(this.bridgePlan(p.f));}catch(x){console.warn(x);}}
+ /* el triedro: su origen y sus ejes siguen la transformación (sin copia); el tamaño de los planos sigue la escala */
+ P.labXform=function(M){const L=this.lab;if(!L||!L.O) return;const O=new V3(...L.O),ux=new V3(...L.ux),uy=new V3(...L.uy),uz=L.uz?new V3(...L.uz):new V3(0,0,1);
+  const O2=MX.ap(M,O),X=MX.ap(M,O.clone().add(ux)).sub(O2),Y=MX.ap(M,O.clone().add(uy)).sub(O2),Z=MX.ap(M,O.clone().add(uz)).sub(O2),sx=X.length(),sy=Y.length(),sz=Z.length();if(sx<1e-9||sy<1e-9||sz<1e-9) return;
+  X.normalize();Y.addScaledVector(X,-Y.dot(X)).normalize();const Zn=new V3().crossVectors(X,Y);if(Zn.dot(Z)<0) Zn.negate();
+  this.lab={...L,O:[O2.x,O2.y,O2.z],ux:[X.x,X.y,X.z],uy:[Y.x,Y.y,Y.z],uz:[Zn.x,Zn.y,Zn.z],L:L.L*sx,H:(L.H||L.L*0.6)*(sy+sz)/2};};
+ P.xform=function(p){const ms=(p.ms||[p.m]).filter(Boolean);if(!ms.length) return;if(p.lab&&!p.copy){try{this.labXform(ms[ms.length-1]);}catch(x){console.warn(x);}}if(p.bridge&&!p.copy){try{this.bridgeApply(this.bridgePlan(p.f));}catch(x){console.warn(x);}}
   const fs=(p.f||[]).filter(id=>this.f.has(id)),es=new Set((p.e||[]).filter(id=>this.e.has(id)));for(const id of fs) for(const e of this.f.get(id).edges) es.add(e);
   const vs=new Set(p.v||[]);for(const id of es){const e=this.e.get(id);vs.add(e.a);vs.add(e.b);}for(const id of fs) for(const l of this.f.get(id).loops) l.forEach(v=>vs.add(v));
   if(!p.copy){const M=ms[ms.length-1],flip=MX.det(M)<0;
@@ -2809,6 +2814,7 @@ function purgeLoose(m){const keep=new Set();for(const r of m.spl||[]) for(const 
  let n=0;for(const [id,v] of [...m.v]){if((v.edges&&v.edges.size)||keep.has(id)) continue;m.v.delete(id);try{const k=m._hk(v.x,v.y,v.z);if(m.vh.get(k)===id) m.vh.delete(k);}catch(e){}n++;}return n;}
 const CMDS={
  box:{key:'cmd_box',apply:(m,p)=>m.addBox(p.x,p.y,p.z,p.w,p.d,p.h)},
+ labset:{key:'cmd_lab',apply:(m,p)=>{m.lab=p.lab?JSON.parse(JSON.stringify(p.lab)):null;}},
  clear:{key:'cmd_clear',apply:m=>{m.clear();/* archivo nuevo: también se cierra el laboratorio diédrico y se quitan las marcas de centro */m.lab=null;m.cmk=[];}},
  load:{key:'cmd_load',apply:(m,p)=>{const r=m.fromJSON(p.model);try{const n=purgeLoose(m);if(n) setTimeout(()=>{try{toast(t('toast_purged').replace('%n',n));}catch(e){}},300);}catch(e){console.warn(e);}return r;}},
  edges:{key:'cmd_edges',apply:(m,p)=>{const ids=m.addPolyline(p.pts,p.closed,p.eye,!!p.of);/* lo que dibuja el usuario es arista marcada, aunque caiga sobre una superficie suave */for(const id of ids||[]){const e=m.e.get(id);if(e){e.hard=true;e.soft=false;if(p.cv) e.curve=true;}}if(p.ctl&&p.ctl.length>=2){m.spl=(m.spl||[]).filter(r=>splLive(m,r));m.spl.push({c:p.ctl.map(q=>q.slice()),cl:!!p.closed});}return ids;}},
@@ -4333,13 +4339,13 @@ Tools.list.free={vcbKey:'vcb_len',
 
 
 /* ============ FASE 4 · HERRAMIENTAS DE MODIFICACIÓN ============ */
-const selSnap=()=>({e:[...Sel.e],f:[...Sel.f],i:[...Sel.i]});
-function ensureSel(e){if(Sel.size()) return true;const h=pickEntity(e.clientX,e.clientY);if(!h) return false;const m=App.model;
+const selSnap=()=>({e:[...Sel.e],f:[...Sel.f],i:[...Sel.i],...(Sel.lab?{lab:true}:{})});
+function ensureSel(e){if(Sel.size()) return true;const h=pickEntity(e.clientX,e.clientY);if((!h||h.t!=='e')&&!App.ctx&&labPick(e.clientX,e.clientY)){Sel.apply({lab:true},'replace');return true;}if(!h) return false;const m=App.model;
  if(h.t==='f') Sel.apply({f:[h.id],e:[...m.f.get(h.id).edges]},'replace');else if(h.t==='e') Sel.apply({e:[h.id]},'replace');else Sel.apply({i:[h.id]},'replace');
  R('sel',{how:'tool',hit:h.t,e:Sel.e.size,f:Sel.f.size,i:Sel.i.size});return true;}
 function selSegs(){const m=App.model,out=[],seen=new Set(),addE=id=>{if(seen.has(id)) return;seen.add(id);const e=m.e.get(id);if(e) out.push([m.pos(e.a),m.pos(e.b)]);};
  Sel.e.forEach(addE);for(const id of Sel.f) m.f.get(id)?.edges.forEach(addE);
- for(const id of Sel.i) for(const s of (IW.by.get(id)?.segs||[])) out.push(s);return out.slice(0,5000);}
+ for(const id of Sel.i) for(const s of (IW.by.get(id)?.segs||[])) out.push(s);if(Sel.lab) for(const sg of labSegs()) out.push(sg);return out.slice(0,5000);}
 const LIVE={key:null,used:false};
 /* fantasma: solo aristas vivas y el contorno de las superficies curvas (visto desde la cámara al empezar), no toda la malla */
 function ghostSegs(){const m=App.model,eye=Nav.pos(),fw=Nav.fwd(),out=[],sil=(a,b,n1,n2)=>{const v=Nav.ortho?fw.clone().negate():eye.clone().sub(a).add(eye.clone().sub(b));return (n1.dot(v)>0)!==(n2.dot(v)>0);},seen=new Set();
@@ -4371,7 +4377,7 @@ function liveXf(M,copy,snap){LIVE.used=true;if(!M.every(x=>isFinite(x))) return;
  /* contorno de las superficies curvas que se mueven */
  try{MV.soft=LIVE.baseSoft.concat(LIVE.soft.map(q=>({a:MX.ap(M,q.a),b:MX.ap(M,q.b),n1:MX.nrm(M,q.n1),n2:MX.nrm(M,q.n2)})));}catch(e){}
  try{MV.hard=(LIVE.baseHard||[]).concat((LIVE.hard||[]).map(q=>({a:MX.ap(M,q.a),b:MX.ap(M,q.b),n1:MX.nrm(M,q.n1),n2:q.n2?MX.nrm(M,q.n2):null})));}catch(e){}}
-function liveDeforms(sel){if(!(sel.e&&sel.e.length)&&!(sel.f&&sel.f.length)) return false;const m=App.model;if(App.tool==='move'&&sel.f&&sel.f.length){try{if(m.bridgePlan(sel.f).length) return true;}catch(x){}}const E=new Set(sel.e||[]);for(const id of sel.f||[]) for(const e of m.f.get(id)?.edges||[]) E.add(e);
+function liveDeforms(sel){if(sel.lab) return true;if(!(sel.e&&sel.e.length)&&!(sel.f&&sel.f.length)) return false;const m=App.model;if(App.tool==='move'&&sel.f&&sel.f.length){try{if(m.bridgePlan(sel.f).length) return true;}catch(x){}}const E=new Set(sel.e||[]);for(const id of sel.f||[]) for(const e of m.f.get(id)?.edges||[]) E.add(e);
  const V=new Set();for(const id of E){const e=m.e.get(id);if(e){V.add(e.a);V.add(e.b);}}for(const v of V) for(const id of m.v.get(v)?.edges||[]) if(!E.has(id)) return true;return false;}
 function liveDo(M,copy,snap){
  const pm=new Model();pm.fromJSON(App.model.toJSON());pm.defs=App.model.defs;pm._noGC=true;pm._live=true;try{CMDS.xform.apply(pm,{...(snap||selSnap()),ms:[MX.r(M)],copy:!!copy,...(!snap&&App.tool==='move'?{bridge:true}:{})});}catch(e){console.warn(e);}App.preview=pm;rebuildModel();}
@@ -4965,6 +4971,7 @@ function shadowRays(){const v=sunVec().v;if(v.z<=0.02) return null;const C=Nav.p
  return RAYV;}
 function drawOverlay(){const g=OV.ctx,d=OV.d||1;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,OV.el.width,OV.el.height);g.setTransform(d,0,0,d,0,0);
  drawNegAxes(g);drawBox(g);
+ /* triedro seleccionado: su marco en el color de la selección */if(Sel.lab){const SG=labSegs();if(SG.length){g.save();g.setLineDash([]);g.lineWidth=2.5;g.strokeStyle=S.theme==='light'?'#1238ff':'#4da3ff';g.beginPath();for(const [A,B] of SG){const a=scr(A),b=scr(B);if(a&&b){g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);}}g.stroke();g.restore();}}
  /* trazado de sombras: rayos paralelos desde cada vértice hasta su sombra en el suelo (lo oculto tras el cuerpo, a trazos) */
  if(false&&S.shRays&&App.mode==='edit'){const R2=shadowRays();if(R2){g.save();const col='37,110,230';
   g.setLineDash([]);g.lineWidth=0.8;g.strokeStyle=`rgba(${col},.85)`;g.beginPath();for(const r of R2.segs) if(!r.h){const a=scr(r.a),b=scr(r.b);if(a&&b){g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);}}g.stroke();
@@ -5036,14 +5043,16 @@ function infLegend(){$('#inflegend').innerHTML=[['end','i_end'],['mid','i_mid'],
 
 /* ============ SELECCIÓN ============ */
 const Sel={e:new Set(),f:new Set(),i:new Set(),
- size(){return this.e.size+this.f.size+this.i.size;},
+ size(){return this.e.size+this.f.size+this.i.size+(this.lab?1:0);},
+ lab:false,
  apply(items,mode){const sets={e:this.e,f:this.f,i:this.i};
-  if(mode==='replace'){this.e.clear();this.f.clear();this.i.clear();}
+  if(mode==='replace'){this.e.clear();this.f.clear();this.i.clear();this.lab=false;}
+  if(items.lab){if(mode==='sub') this.lab=false;else if(mode==='toggle') this.lab=!this.lab;else this.lab=true;}
   for(const k of ['e','f','i']) for(const id of items[k]||[]){const s=sets[k];
    if(mode==='sub') s.delete(id);else if(mode==='toggle'){s.has(id)?s.delete(id):s.add(id);}else s.add(id);}
   rebuildSel();},
- clear(){if(!this.size()) return;this.e.clear();this.f.clear();this.i.clear();rebuildSel();},
- prune(){const m=App.model;for(const id of [...this.e]) if(!m.e.has(id)) this.e.delete(id);for(const id of [...this.f]) if(!m.f.has(id)) this.f.delete(id);for(const id of [...this.i]) if(!m.ins.has(id)) this.i.delete(id);}};
+ clear(){if(!this.size()) return;this.e.clear();this.f.clear();this.i.clear();this.lab=false;rebuildSel();},
+ prune(){const m=App.model;{const L=labRoot().lab;if(!L||!L.on||App.ctx) this.lab=false;}for(const id of [...this.e]) if(!m.e.has(id)) this.e.delete(id);for(const id of [...this.f]) if(!m.f.has(id)) this.f.delete(id);for(const id of [...this.i]) if(!m.ins.has(id)) this.i.delete(id);}};
 const SELV={group:new THREE.Group(),mat:new LineMaterial({color:0x4da3ff,linewidth:S.edge+1.5,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}),fmat:new THREE.ShaderMaterial({uniforms:{uC:{value:new THREE.Color(0x4da3ff)},uA:{value:.07},uPR:{value:Math.min(devicePixelRatio,2)}},
  vertexShader:'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
  fragmentShader:'uniform vec3 uC;uniform float uA;uniform float uPR;void main(){gl_FragColor=vec4(uC,uA);}',
@@ -5346,6 +5355,7 @@ function edgeRun(id){const m=App.model;/* primero la curva con nodos: un trozo s
    if(nx==null||other||!soft||out.includes(nx)) break;out.push(nx);const E=m.e.get(nx);v=E.a===v?E.b:E.a;cur=nx;}}
  return out;}
 function clickSelect(e,count){let hit=pickEntity(e.clientX,e.clientY);const mode=selMode(e),m=App.model;
+ /* el marco del triedro: si no hay una arista más cerca */if(!App.ctx&&(!hit||hit.t!=='e')&&labPick(e.clientX,e.clientY)){Sel.apply({lab:true},mode);snd();return;}
  /* con la topología a la vista, un clic sobre una de sus líneas (arista suave) cuenta como clic en la superficie, no en esa línea */
  if(hit&&hit.t==='e'&&S.faceStyle!=='wire'&&!S.xray){const ed=m.e.get(hit.id);if(ed&&ed.faces.size===2&&isSoft(m,ed)) hit={t:'f',id:[...ed.faces][0]};}
  /* doble clic en un grupo: se entra a editarlo, pero no si se está sumando o quitando (Ctrl, Mayús): eso son dos clics seguidos */
@@ -5382,7 +5392,7 @@ function windowSelect(x0,y0,x1,y1,crossing,mode){const cr=cv.getBoundingClientRe
  Sel.apply({e:[...E],f:[...F],i:[...I]},mode);R('sel',{how:crossing?'crossing':'window',mode,e:Sel.e.size,f:Sel.f.size,rect:[Math.round(r.x0),Math.round(r.y0),Math.round(r.x1),Math.round(r.y1)]});}
 function selectAll(){const m=App.model;Sel.apply({e:[...m.e.keys()],f:[...m.f.keys()],i:[...m.ins.keys()]},'replace');R('sel',{how:'all',e:Sel.e.size,f:Sel.f.size});}
 function invertSel(){const m=App.model;const e=[...m.e.keys()].filter(id=>!Sel.e.has(id)),f=[...m.f.keys()].filter(id=>!Sel.f.has(id));Sel.apply({e,f},'replace');R('sel',{how:'invert',e:Sel.e.size,f:Sel.f.size});}
-function eraseSel(){if(!Sel.size()) return;const p={e:[...Sel.e],f:[...Sel.f],i:[...Sel.i]};Sel.e.clear();Sel.f.clear();Sel.i.clear();App.hist.exec('erase',p);snd('lo');}
+function eraseSel(){if(!Sel.size()) return;if(Sel.lab){Sel.lab=false;const L=labRoot().lab;if(L){const nl=JSON.parse(JSON.stringify(L));nl.on=false;labCommit(nl);rebuildModel();refreshTray(true);}if(!Sel.e.size&&!Sel.f.size&&!Sel.i.size){rebuildSel();snd('lo');return;}}const p={e:[...Sel.e],f:[...Sel.f],i:[...Sel.i]};Sel.e.clear();Sel.f.clear();Sel.i.clear();App.hist.exec('erase',p);snd('lo');}
 function faceArea(f){const m=App.model;let a=0;f.loops.forEach((l,i)=>{const A=newellPts(l.map(id=>m.pos(id))).length()/2;a+=i?-A:A;});return a;}
 function entityInfo(){const m=App.model;let L=0,A=0;for(const id of Sel.e){const e=m.e.get(id);L+=m.pos(e.a).distanceTo(m.pos(e.b));}for(const id of Sel.f) A+=faceArea(m.f.get(id));
  const n=v=>Math.round(v).toLocaleString(lang==='en'?'en-GB':'es-ES');
@@ -6187,19 +6197,21 @@ function techOutline(){const m=App.model,T=[],C=[];let sig=0,cnt=0;
    (delante del PV y encima del PH) y dentro del largo de la LT. Cada vista: contorno (silueta exacta) y dintorno (aristas vistas), con las
    ocultas en discontinua si se piden. El abatimiento lleva el PH y el PP al plano del PV */
 const labRoot=()=>{let r=App.model;for(let c=App.ctx;c;c=c.parent) r=c.root;return r;};
-const LAB=()=>labRoot().lab;
+const LAB=()=>{if(!App.ctx&&App.preview&&App.preview._live&&App.preview.lab) return App.preview.lab;return labRoot().lab;};
+/* cambiar el triedro con deshacer: se guarda como una orden (fuera de la edición de un grupo, donde el historial es el del grupo) */
+function labCommit(nl){const R=labRoot();if(App.ctx){R.lab=nl;return;}App.hist.exec('labset',{lab:nl});}
 const CMP=(p,k)=>k===0?p.x:k===1?p.y:p.z;
 const LABD={sys:'eu',rpp:'no',wh:0.25,wr:0.1,wv:2,mode:'cd',hid:true,ref:false,prj:false,col:'#2f6fd6',wc:1,wd:0.5,pv:true,ph:true,pp:false,ab:0};
 const labV=(L,k)=>L[k]!=null?L[k]:LABD[k];
 /* marco local del triedro: x por la LT, y alejamiento, z cota */
-function labFrame(L){const O=new V3(...L.O),ux=new V3(...L.ux),uy=new V3(...L.uy),uz=new V3(0,0,1),H=L.H||L.L*0.6,am=labV(L,'sys')==='am';
+function labFrame(L){const O=new V3(...L.O),ux=new V3(...L.ux),uy=new V3(...L.uy),uz=L.uz?new V3(...L.uz):new V3(0,0,1),H=L.H||L.L*0.6,am=labV(L,'sys')==='am';
  /* europeo: la pieza en el primer diedro, los planos detrás y debajo; americano: la pieza dentro de una caja de cristal, con el PV delante (y=H), el PH encima (z=H) y el PP a la derecha (x=0) */
- return {O,ux,uy,uz,L:L.L,H,am,yE:am?H:0,zE:am?H:0,toL:p=>{const d=p.clone().sub(O);return new V3(d.dot(ux),d.dot(uy),d.z);},toW:(x,y,z)=>O.clone().addScaledVector(ux,x).addScaledVector(uy,y).addScaledVector(uz,z)};}
+ return {O,ux,uy,uz,L:L.L,H,am,yE:am?H:0,zE:am?H:0,toL:p=>{const d=p.clone().sub(O);return new V3(d.dot(ux),d.dot(uy),d.dot(uz));},toW:(x,y,z)=>O.clone().addScaledVector(ux,x).addScaledVector(uy,y).addScaledVector(uz,z)};}
 /* todo lo dibujado, en coordenadas locales del triedro (triángulos con su orientación y aristas), solo lo del primer diedro */
 function labGather(F){const T=[],E=[];let sig=0;
  const inn=p=>p.x>-1&&p.x<F.L+1&&p.y>-1&&p.z>-1&&(!F.am||(p.y<F.H+1&&p.z<F.H+1));
  const add=(dm,M)=>{const fd=new Map();for(const f of dm.f.values()){if(f.hid) continue;let TT=[];try{TT=triFace(dm,f);}catch(x){}const W=TT.map(t=>t.map(p=>F.toL(MX.ap(M,p))));if(!W.length) continue;
-   const c=W[0][0].clone().add(W[0][1]).add(W[0][2]).multiplyScalar(1/3);if(!inn(c)) continue;const nW=MX.nrm(M,f.normal),n=new V3(nW.dot(F.ux),nW.dot(F.uy),nW.z);fd.set(f.id,n);for(const w of W){T.push({p:w,n});sig+=w[0].x*1.3+w[1].y*0.7+w[2].z*0.3;}}
+   const c=W[0][0].clone().add(W[0][1]).add(W[0][2]).multiplyScalar(1/3);if(!inn(c)) continue;const nW=MX.nrm(M,f.normal),n=new V3(nW.dot(F.ux),nW.dot(F.uy),nW.dot(F.uz));fd.set(f.id,n);for(const w of W){T.push({p:w,n});sig+=w[0].x*1.3+w[1].y*0.7+w[2].z*0.3;}}
   for(const e of dm.e.values()){if(e.hid) continue;const a=F.toL(MX.ap(M,dm.v.get(e.a))),b=F.toL(MX.ap(M,dm.v.get(e.b)));if(!inn(a.clone().add(b).multiplyScalar(.5))) continue;
    E.push({a,b,soft:isSoft(dm,e),ns:[...e.faces].map(id=>fd.get(id)).filter(Boolean)});sig+=a.x*0.37+b.z*0.11;}};
  {const R0=App.model;add(R0,MX.I());R0.walk(R0,MX.I(),null,(dm,M)=>add(dm,M));for(let cc=App.ctx;cc;cc=cc.parent){add(cc.root,MX.I());cc.root.walk(cc.root,MX.I(),null,(dm,M,top)=>{if(top!==cc.iid) add(dm,M);});}}
@@ -6236,7 +6248,7 @@ function labView(G,ax,sg=1){const U=ax===0?1:0,V=ax===2?1:2,uv=p=>[CMP(p,U),CMP(
  for(const sg of hid0){const k=key(sg);if(seen.has(k)) continue;seen.add(k);if(onVis((sg[0]+sg[2])/2,(sg[1]+sg[3])/2)) continue;hid.push(sg);}
  return {cont,vis,hid};}
 const LABC=new Map();
-function labViews(F,L){const G=labGather(F),key=G.sig+'|'+F.L.toFixed(2)+'|'+F.H.toFixed(2)+'|'+(F.am?'am':'eu')+'|'+L.O.join()+'|'+L.ux.join()+'|'+L.uy.join();const c=LABC.get('v');if(c&&c.k===key) return c.v;
+function labViews(F,L){const G=labGather(F),key=G.sig+'|'+F.L.toFixed(2)+'|'+F.H.toFixed(2)+'|'+(F.am?'am':'eu')+'|'+L.O.join()+'|'+L.ux.join()+'|'+L.uy.join()+'|'+(L.uz||[0,0,1]).join();const c=LABC.get('v');if(c&&c.k===key) return c.v;
  /* en el americano el perfil se mira desde la derecha (x negativas), a través del PP */
  const v={pv:labView(G,1),ph:labView(G,2),pp:labView(G,0,F.am?-1:1),G};LABC.set('v',{k:key,v});return v;}
 /* el corazón común: triángulos y aristas candidatas en 2D -> tramos del contorno de la unión */
@@ -6330,8 +6342,13 @@ function labLabels(g){return;const L=LAB();if(!L||!L.on||!L.O) return;const F=la
  if(labV(L,'pv')) lab(Mp.PV(Ln*0.94,H*0.92),'PV');if(labV(L,'ph')) lab(Mp.PH(Ln*0.94,H*0.9),'PH');if(labV(L,'pp')) lab(Mp.PP(H*0.9,H*0.92),'PP');lab(F.toW(Ln*1.03,0,0),'LT',S.theme==='light'?'#1c2536':'#e8f0fb');
  {const q=scr(F.O);if(q){g.fillStyle='#e0453f';g.beginPath();g.arc(q.x,q.y,3.5,0,7);g.fill();lab(F.toW(-Ln*0.03,0,-H*0.04),'O','#e0453f');}}
  g.textAlign='start';g.textBaseline='alphabetic';}
-function labAct(v){const R=labRoot();let L=R.lab;
- if(v==='on'){if(L&&L.on){L.on=false;}else{setTool('labplace');refreshTray(true);return;}}
+/* el triedro como elemento: su marco (bordes de los planos y la LT) se selecciona, se mueve, se gira, se escala y se suprime como una pieza */
+function labSegs(){const L=labRoot().lab;if(!L||!L.on||!L.O||App.ctx) return [];const F=labFrame(L),Mp=labMap(F,labV(L,'ab')),Ln=F.L,H=F.H,out=[],rect=(f)=>{const P=[f(0,0),f(Ln,0),f(Ln,H),f(0,H)];for(let i=0;i<4;i++) out.push([P[i],P[(i+1)%4]]);};
+ if(labV(L,'pv')) rect((a,b)=>Mp.PV(a,b));if(labV(L,'ph')) rect((a,b)=>Mp.PH(a,b));if(labV(L,'pp')){const P=[Mp.PP(0,0),Mp.PP(H,0),Mp.PP(H,H),Mp.PP(0,H)];for(let i=0;i<4;i++) out.push([P[i],P[(i+1)%4]]);}
+ if(!out.length) out.push([F.toW(0,0,0),F.toW(Ln,0,0)]);return out;}
+function labPick(cx,cy){const r=cv.getBoundingClientRect(),mx=cx-r.left,my=cy-r.top;let bd=6;for(const [A,B] of labSegs()){const a=scr(A),b=scr(B);if(!a||!b) continue;if(segDist2D(mx,my,a,b)<bd) return true;}return false;}
+function labAct(v){const R=labRoot();const L0=R.lab;let L=L0?JSON.parse(JSON.stringify(L0)):null;
+ if(v==='on'){if(L&&L.on){L.on=false;Sel.lab=false;}else{setTool('labplace');refreshTray(true);return;}}
  else if(!L) return;
  else if(v==='place'){setTool('labplace');refreshTray(true);snd();return;}
  /* recuperar el último triedro quitado, tal como estaba */
@@ -6340,7 +6357,7 @@ function labAct(v){const R=labRoot();let L=R.lab;
  else if(v==='mode:c'||v==='mode:cd') L.mode=v.slice(5);
  else if(v==='sys:eu'||v==='sys:am') L.sys=v.slice(4);
  else if(v.startsWith('rpp:')){const m=v.slice(4);L.rpp=labV(L,'rpp')===m?'no':m;}/* conmutador: otro clic en el mismo botón lo apaga */
- rebuildModel();refreshTray(true);D();}
+ labCommit(L);rebuildModel();refreshTray(true);D();}
 /* herramienta de colocación: 1 origen, 2 línea de tierra (X positivas y largo), 3 lado del alejamiento positivo */
 Tools.list.labplace={vcbKey:'vcb_dist',
  start(){this.O=null;this.X=null;this.Hset=null;Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return !!this.O;},
@@ -6349,7 +6366,7 @@ Tools.list.labplace={vcbKey:'vcb_dist',
   if(!this.O){this.O=P;Inf.anchor=this.O;Inf.plane={n:new V3(0,0,1),p:this.O};return 'start';}
   if(!this.X){const u=this.ux(P);if(!u) return null;const d=P.clone().sub(this.O);d.z=0;this.Ldist=d.length();if(this.Ldist<1) return null;this.X=u;return 'next';}
   const n=new V3(-this.X.y,this.X.x,0),d=P.clone().sub(this.O),dn=d.dot(n),sgn=dn>=0?1:-1,uy=n.multiplyScalar(sgn),Hd=this.Hset||Math.abs(dn);if(Hd<1) return null;this.place(uy,Hd);return 'end';},
- place(uy,Hd){const R=labRoot(),old=R.lab||{};R.lab={...LABD,...old,on:true,pv:true,ph:true,O:[this.O.x,this.O.y,this.O.z],ux:[this.X.x,this.X.y,0],uy:[uy.x,uy.y,0],L:this.Ldist,H:Hd,ab:0};
+ place(uy,Hd){const R=labRoot(),old=R.lab||{};const nl={...LABD,...old,on:true,pv:true,ph:true,O:[this.O.x,this.O.y,this.O.z],ux:[this.X.x,this.X.y,0],uy:[uy.x,uy.y,0],uz:[0,0,1],L:this.Ldist,H:Hd,ab:0};labCommit(nl);
   this.start();setTool('select');rebuildModel();refreshTray(true);snd();},
  vcb(txt){if(!this.O) return false;const p=parseVCB(txt);if(p.bad||!p.nums.length) return false;const P=Inf.cur?.p;if(!P) return false;
   if(this.X){/* tercer paso: la cifra es el alejamiento (fondo del PH); el lado sale de donde está el cursor */const n=new V3(-this.X.y,this.X.x,0),dn=P.clone().sub(this.O).dot(n),Hd=Math.abs(p.nums[0]);if(Hd<1) return false;this.place(n.multiplyScalar(dn>=0?1:-1),Hd);setHint();D();return true;}
@@ -6514,7 +6531,7 @@ Object.assign(L,{cmd_mat:['Pintar','Pintar','Paint'],cmd_dim:['Acotar','Acotar',
  m_cur:['Material actual','Material actual','Current material'],m_none:['Sin material','Sense material','No material'],m_colors:['Colores','Colors','Colours'],m_tex:['Texturas','Textures','Textures'],m_adj:['Ajustar la textura','Ajustar la textura','Adjust texture'],
  m_size:['Tamaño','Mida','Size'],m_rot:['Giro','Gir','Rotation'],m_ox:['Mover ↔','Moure ↔','Move ↔'],m_oy:['Mover ↕','Moure ↕','Move ↕'],m_tint:['Tinte','Tint','Tint'],m_notint:['Quitar tinte','Llevar tint','Clear tint'],
  m_paint:['Pintar','Pintar','Paint'],m_clear:['Quitar material','Llevar material','Remove material'],m_pick:['Tomar de la selección','Prendre de la selecció','Take from selection'],m_custom:['Otro color…','Un altre color…','Other colour…'],
- m_fin:['Acabado','Acabat','Finish'],fin_mate:['Mate','Mat','Matte'],fin_arc:['Arcilla clara','Argila clara','Light clay'],fin_gri:['Gris medio','Gris mitjà','Mid grey'],fin_arm:['Arcilla marrón','Argila marró','Brown clay'],fin_cer:['Cera roja','Cera roja','Red wax'],tt_fin_arm:['Arcilla marrón de tono medio, como en ZBrush. El sombreado sigue a la cámara.','Argila marró de to mitjà, com a ZBrush. L\'ombrejat segueix la càmera.','Mid-tone brown clay, as in ZBrush. Shading follows the camera.'],tt_fin_cer:['Cera roja, como la de ZBrush: tono medio con un brillo suave arriba. El sombreado sigue a la cámara.','Cera roja, com la de ZBrush: to mitjà amb una brillantor suau dalt. L\'ombrejat segueix la càmera.','Red wax, as in ZBrush: mid tone with a soft highlight on top. Shading follows the camera.'],tt_fin_gri:['Gris medio de modelado, como en ZBrush: bordes oscuros que marcan bien la forma y un brillo arriba. El sombreado sigue a la cámara.','Gris de modelatge, com a ZBrush: vores fosques que marquen bé la forma i una brillantor dalt. L\'ombrejat segueix la càmera.','Sculpting grey, as in ZBrush: dark edges that show the form and a highlight on top. Shading follows the camera.'],fin_set:['Asignar a la selección','Assignar a la selecció','Assign to selection'],fin_clr:['Quitar el propio','Llevar el propi','Remove own'],cmd_fin:['Acabado','Acabat','Finish'],
+ m_fin:['Acabado','Acabat','Finish'],fin_mate:['Mate','Mat','Matte'],fin_arc:['Arcilla clara','Argila clara','Light clay'],fin_gri:['Gris medio','Gris mitjà','Mid grey'],fin_arm:['Arcilla marrón','Argila marró','Brown clay'],fin_cer:['Cera roja','Cera roja','Red wax'],tt_fin_arm:['Arcilla marrón de tono medio, como en ZBrush. El sombreado sigue a la cámara.','Argila marró de to mitjà, com a ZBrush. L\'ombrejat segueix la càmera.','Mid-tone brown clay, as in ZBrush. Shading follows the camera.'],tt_fin_cer:['Cera roja, como la de ZBrush: tono medio con un brillo suave arriba. El sombreado sigue a la cámara.','Cera roja, com la de ZBrush: to mitjà amb una brillantor suau dalt. L\'ombrejat segueix la càmera.','Red wax, as in ZBrush: mid tone with a soft highlight on top. Shading follows the camera.'],tt_fin_gri:['Gris medio de modelado, como en ZBrush: bordes oscuros que marcan bien la forma y un brillo arriba. El sombreado sigue a la cámara.','Gris de modelatge, com a ZBrush: vores fosques que marquen bé la forma i una brillantor dalt. L\'ombrejat segueix la càmera.','Sculpting grey, as in ZBrush: dark edges that show the form and a highlight on top. Shading follows the camera.'],fin_set:['Asignar a la selección','Assignar a la selecció','Assign to selection'],fin_clr:['Quitar el propio','Llevar el propi','Remove own'],cmd_fin:['Acabado','Acabat','Finish'],cmd_lab:['Laboratorio diédrico','Laboratori dièdric','Dihedral lab'],
  tt_fin_g:['Cambia el acabado de todas las piezas que no tienen uno propio.','Canvia l\'acabat de totes les peces que no en tenen un de propi.','Changes the finish of every part without its own.'],
  tt_fin_set:['<b>Asignar</b><br>La pieza seleccionada se queda con este acabado como propio: ya no cambia al elegir otro acabado general (como en ZBrush).','<b>Assignar</b><br>La peça seleccionada es queda amb aquest acabat com a propi: ja no canvia en triar un altre acabat general.','<b>Assign</b><br>The selected part keeps this finish as its own: it no longer follows the general finish.'],
  tt_fin_clr:['<b>Quitar el propio</b><br>La pieza seleccionada vuelve a seguir el acabado general. Su color no cambia.','<b>Llevar el propi</b><br>La peça seleccionada torna a seguir l\'acabat general. El color no canvia.','<b>Remove own</b><br>The selected part follows the general finish again. Its colour stays.'],
@@ -8361,7 +8378,8 @@ function lightCompassBind(root){root.addEventListener('pointerdown',e=>{const sv
   let changed=false;window.__lDrag=true;set(e);const mv=ev=>set(ev),up=()=>{window.__lDrag=false;svg.removeEventListener('pointermove',mv);svg.removeEventListener('pointerup',up);svg.removeEventListener('pointercancel',up);R('opt',{k:'lightDir',v:[S.lightAz,S.lightAlt]});snd();if(changed) lightRefresh();};
   svg.addEventListener('pointermove',mv);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);});}
 lightCompassBind($('#tray'));
-$('#tray').addEventListener('input',e=>{const k=e.target.dataset?.lab;if(!k) return;const L=LAB();if(!L) return;
+let LAB0=null;$('#tray').addEventListener('change',e=>{const k=e.target.dataset?.lab;if(!k||!LAB0) return;const R=labRoot(),nl=JSON.parse(JSON.stringify(R.lab));R.lab=LAB0;LAB0=null;labCommit(nl);rebuildModel();D();});
+$('#tray').addEventListener('input',e=>{const k=e.target.dataset?.lab;if(!k) return;const L=LAB();if(!L) return;if(!LAB0) LAB0=JSON.parse(JSON.stringify(L));
  if(k==='col') L.col=e.target.value;else{const v=+e.target.value;
   /* contorno ≥ dintorno ≥ ocultas: al bajar uno, los más finos bajan con él; uno fino nunca pasa del de encima */
   const setW=(q,val)=>{L[q]=val;const r=document.querySelector(`[data-lab="${q}"]`);if(r) r.value=val;const b2=document.querySelector(`[data-labv="${q}"]`);if(b2) b2.textContent=val+' px';};
