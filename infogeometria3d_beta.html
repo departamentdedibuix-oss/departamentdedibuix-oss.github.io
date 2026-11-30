@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.56-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.57-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -398,7 +398,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.56 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.57 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1152,7 +1152,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.56', APP='infoGEOMETRIA3D';
+const VERSION='0.71.57', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4028,7 +4028,8 @@ function lineSegX(A,u,a,b){const ab=b.clone().sub(a),w0=A.clone().sub(a),uu=u.do
  const sL=(ub*bw-bb*uw)/den,tS=(uu*bw-ub*uw)/den;if(tS<-1e-6||tS>1+1e-6||Math.abs(sL)*Math.sqrt(uu)<1) return null;const P1=A.clone().addScaledVector(u,sL),P2=a.clone().addScaledVector(ab,clamp(tS,0,1));if(P1.distanceTo(P2)>Math.max(0.5,Math.abs(sL)*1e-6)) return null;return P2;}
 /* aristas que pasan cerca del cursor en pantalla (para cruzarlas con la dirección que se sigue) */
 function edgesNear(mx,my,px,XS){const out=[],m=App.model;for(const e of m.e.values()){if(XS&&(XS.v.has(e.a)||XS.v.has(e.b))) continue;const a=m.pos(e.a),b=m.pos(e.b),sa=scr(a),sb=scr(b);if(!sa||!sb) continue;if(segDist2D(mx,my,sa,sb)<px) out.push([a,b]);}
- for(const sg of IW.segs){if(XS&&XS.i.has(sg.i)) continue;const sa=scr(sg.a),sb=scr(sg.b);if(!sa||!sb) continue;if(segDist2D(mx,my,sa,sb)<px) out.push([sg.a,sg.b]);}return out;}
+ for(const sg of IW.segs){if(XS&&XS.i.has(sg.i)) continue;const sa=scr(sg.a),sb=scr(sg.b);if(!sa||!sb) continue;if(segDist2D(mx,my,sa,sb)<px) out.push([sg.a,sg.b]);}
+ if(!(XS&&Sel.lab)) for(const [a,b] of labSegs()){const sa=scr(a),sb=scr(b);if(!sa||!sb) continue;if(segDist2D(mx,my,sa,sb)<px) out.push([a,b]);}return out;}
 function infer(cx,cy){
  const XS=xfSkip();
  const r=cv.getBoundingClientRect(),mx=cx-r.left,my=cy-r.top,ndc=ndcOf(cx,cy);
@@ -4063,6 +4064,7 @@ function infer(cx,cy){
  /* puntos cardinales de los círculos (donde los cruzan las rectas que pasan por el centro siguiendo los ejes): se marcan con el color de su eje. Si coinciden con un vértice, es ese vértice el que se colorea */
  if(!SK) for(const c of allCurves()){if(!c.closed) continue;for(const q of cardPts(m,c)){if(best&&best.kind==='end'&&best.p.distanceTo(q.p)<0.05){best.q=q.k;continue;}if(!best){const b0=best;tryPt(q.p,'edge',15);if(best&&best!==b0) best.q=q.k;}}}
  for(const q of IW.verts){if(XS&&XS.i.has(q.i)) continue;tryPt(q.p,'end',18);}
+ /* el triedro se engancha como lo dibujado: las esquinas de sus planos y el origen (salvo mientras se mueve él mismo) */if(!(XS&&Sel.lab)) for(const q of labPts()) tryPt(q,'end',18);
  if(!best&&!(SK&&SK.has(m.vh.get(m._hk(0,0,0))))) tryPt(new V3(),'origin',18);
  if(!best) for(const e of m.e.values()){/* al extruir: los puntos medios del propio cuerpo también sirven (como sus vértices), salvo los del plano de la cara que se mueve */if(SK&&(SK.has(e.a)||SK.has(e.b))){if(!(Inf.lock&&A)) continue;const a1=m.v.get(e.a),b1=m.v.get(e.b),d=Inf.lock.dir;if(Math.abs(d.x*((a1.x+b1.x)/2-A.x)+d.y*((a1.y+b1.y)/2-A.y)+d.z*((a1.z+b1.z)/2-A.z))<0.5) continue;}/* al mover: una arista que se estira (un extremo se mueve y el otro no) ofrece su punto medio de antes, p. ej. para bajar la tapa de un cilindro hasta media altura */if(XS&&(XS.v.has(e.a)||XS.v.has(e.b))){if(XS.v.has(e.a)&&XS.v.has(e.b)) continue;if(Inf.lock&&A){const a1=m.v.get(e.a),b1=m.v.get(e.b),d=Inf.lock.dir;if(Math.abs(d.x*((a1.x+b1.x)/2-A.x)+d.y*((a1.y+b1.y)/2-A.y)+d.z*((a1.z+b1.z)/2-A.z))<0.5) continue;}}if(SPV&&(SPV.has(e.a)||SPV.has(e.b)||SPV.all.has(e.id!=null?e.id:-1))) continue;if(INV(e)) continue;const a=m.v.get(e.a),b=m.v.get(e.b);tryPt(new V3((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2),'mid',15);}
  if(!best) for(const sg of IW.segs) if(!(XS&&XS.i.has(sg.i))) tryPt(sg.a.clone().add(sg.b).multiplyScalar(.5),'mid',15);
@@ -4099,6 +4101,7 @@ function infer(cx,cy){
  for(const e of m.e.values()){if(XS&&(XS.v.has(e.a)||XS.v.has(e.b))) continue;if(INV(e)) continue;const a=m.pos(e.a),b=m.pos(e.b),sa=scr(a),sb=scr(b);if(!sa||!sb) continue;const d=segDist2D(mx,my,sa,sb);if(d<7) EC.push([d,a,b]);}
  if(EC.length){EC.sort((x,y)=>x[0]-y[0]);let tr=0;for(const [d,a,b] of EC){if(!SEE){if(++tr>4) break;const dr=b.clone().sub(a),q=closestOnLine(a,dr,O,Dr),tq=clamp(q.clone().sub(a).dot(dr)/Math.max(1e-12,dr.lengthSq()),0,1);if(occluded(a.clone().addScaledVector(dr,tq))) continue;}ed=d;eB={a,b};break;}}
  for(const sg of IW.segs){if(XS&&XS.i.has(sg.i)) continue;const sa=scr(sg.a),sb=scr(sg.b);if(!sa||!sb) continue;const d=segDist2D(mx,my,sa,sb);if(d<ed){/* arista de un grupo: tampoco si queda tapada */if(!SEE){const dr=sg.b.clone().sub(sg.a),q=closestOnLine(sg.a,dr,O,Dr),tq=clamp(q.clone().sub(sg.a).dot(dr)/Math.max(1e-12,dr.lengthSq()),0,1);if(occluded(sg.a.clone().addScaledVector(dr,tq))) continue;}ed=d;eB={a:sg.a,b:sg.b};}}
+ /* los bordes de los planos del triedro y la LT: «en arista» */if(!(XS&&Sel.lab)) for(const [la,lb] of labSegs()){const sa=scr(la),sb=scr(lb);if(!sa||!sb) continue;const d=segDist2D(mx,my,sa,sb);if(d<ed){if(!SEE){const dr=lb.clone().sub(la),q=closestOnLine(la,dr,O,Dr),tq=clamp(q.clone().sub(la).dot(dr)/Math.max(1e-12,dr.lengthSq()),0,1);if(occluded(la.clone().addScaledVector(dr,tq))) continue;}ed=d;eB={a:la,b:lb};}}
  /* pie de la perpendicular: cerca de una arista, el punto donde la línea desde el punto de partida le llega en ángulo recto */
  if(eB&&A&&!Inf.lock){const d=eB.b.clone().sub(eB.a),L2=d.lengthSq();if(L2>1e-6){const t=A.clone().sub(eB.a).dot(d)/L2;if(t>1e-4&&t<1-1e-4){const F=eB.a.clone().addScaledVector(d,t);
    if(F.distanceTo(A)>1){const sF=scr(F);if(sF&&Math.hypot(sF.x-mx,sF.y-my)<14&&(SEE||!occluded(F))){Inf.refEdge={dir:d.clone().normalize(),a:eB.a,b:eB.b};return R0(proj(F),'foot',{ea:eB.a,eb:eB.b,dir:F.clone().sub(A).normalize(),seg:[eB.a,eB.b]});}}}}}
@@ -6056,7 +6059,7 @@ t_skin:['Piel','Pell','Skin'],cmd_skin:['Piel (superficie alabeada)','Pell','Ski
  l_mant:['Mantilla','Estoreta','Cutting mat'], l_mant_tt:['Mantilla de corte bajo el modelo (9 × 6 m, cuadros de 10 cm). Solo es un efecto visual: no cambia ninguna medida','Estoreta de tall davall del model (9 × 6 m, quadres de 10 cm). Només és un efecte visual: no canvia cap mesura','Cutting mat under the model (9 × 6 m, 10 cm squares). Just a visual effect: no size changes'], l_mcg:['Mantilla verde','Estoreta verda','Green mat'], l_mcb:['Mantilla azul','Estoreta blava','Blue mat'], l_msz:['Tamaño de la mantilla (metros), siempre centrada en el origen','Mida de l\'estoreta (metres), sempre centrada en l\'origen','Mat size (metres), always centred on the origin'],
  l_mcx:['Otro color para la mantilla','Un altre color per a l\'estoreta','Another mat colour'],
  l_g2:['Tierra','Terra','Dirt'], l_g2_tt:['Suelo de tierra (solo en perspectiva)','Terra (només en perspectiva)','Dirt ground (perspective only)'], l_g3:['Baldosa','Rajola','Tiles'], l_g3_tt:['Baldosas de 50 cm (solo en perspectiva)','Rajoles de 50 cm (només en perspectiva)','50 cm tiles (perspective only)'],
- l_skyh:['Cielo','Cel','Sky'],lab_title:['Laboratorio diédrico','Laboratori dièdric','Dihedral lab'],lab_on:['Sacar el triedro','Traure el tríedre','Show the trihedron'],lab_off:['Quitar el triedro','Llevar el tríedre','Remove the trihedron'],lab_place:['Recolocar','Recol·locar','Re-place'],lab_mc:['Contorno','Contorn','Outline'],lab_mcd:['Contorno y dintorno','Contorn i dintorn','Outline and inner lines'],lab_hid:['Ocultas (discontinuas)','Ocultes (discontínues)','Hidden (dashed)'],lab_ref:['Líneas de referencia','Línies de referència','Reference lines'],lab_prj:['Proyectantes','Projectants','Projectors'],lab_col:['Color','Color','Colour'],lab_wc:['Contorno','Contorn','Outline'],lab_wd:['Dintorno','Dintorn','Inner'],lab_wh:['Ocultas','Ocultes','Hidden'],lab_wr:['Referencia','Referència','Reference'],lab_ab:['Abatimiento','Abatiment','Folding'],lab_size:['Tamaño','Grandària','Size'],
+ l_skyh:['Cielo','Cel','Sky'],lab_title:['Laboratorio diédrico','Laboratori dièdric','Dihedral lab'],lab_on:['Sacar el triedro','Traure el tríedre','Show the trihedron'],lab_off:['Quitar el triedro','Llevar el tríedre','Remove the trihedron'],lab_place:['Recolocar','Recol·locar','Re-place'],lab_mc:['Contorno','Contorn','Outline'],lab_mcd:['Contorno y dintorno','Contorn i dintorn','Outline and inner lines'],lab_hid:['Ocultas (discontinuas)','Ocultes (discontínues)','Hidden (dashed)'],lab_ref:['Líneas de referencia','Línies de referència','Reference lines'],tt_refVH:['<b>Alzado – planta</b><br>Activa o quita las líneas de referencia entre el alzado (PV) y la planta (PH).','<b>Alçat – planta</b><br>Activa o lleva les línies de referència entre l\'alçat (PV) i la planta (PH).','<b>Elevation – plan</b><br>Turns the reference lines between elevation (VP) and plan (HP) on or off.'],tt_refVP:['<b>Alzado – perfil</b><br>Activa o quita las líneas de referencia entre el alzado (PV) y el perfil (PP).','<b>Alçat – perfil</b><br>Activa o lleva les línies de referència entre l\'alçat (PV) i el perfil (PP).','<b>Elevation – profile</b><br>Turns the reference lines between elevation (VP) and profile (PP) on or off.'],tt_rpp_off:['Otro clic en el mismo botón las quita.','Un altre clic en el mateix botó les lleva.','Click again to turn them off.'],lab_prj:['Proyectantes','Projectants','Projectors'],lab_col:['Color','Color','Colour'],lab_wc:['Contorno','Contorn','Outline'],lab_wd:['Dintorno','Dintorn','Inner'],lab_wh:['Ocultas','Ocultes','Hidden'],lab_wr:['Referencia','Referència','Reference'],lab_ab:['Abatimiento','Abatiment','Folding'],lab_size:['Tamaño','Grandària','Size'],
  tt_lab_on:['<b>Triedro de proyección</b><br>Tres clics: el origen O, la línea de tierra (hacia las X positivas; su largo es el tamaño) y el lado del alejamiento positivo.','<b>Tríedre de projecció</b><br>Tres clics: l\'origen O, la línia de terra (cap a les X positives; el seu llarg és la grandària) i el costat de l\'allunyament positiu.','<b>Projection trihedron</b><br>Three clicks: origin O, ground line (towards positive X; its length is the size) and the positive depth side.'],
  tt_lab_place:['<b>Recolocar</b><br>Vuelve a marcar el origen, la línea de tierra y el alejamiento.','<b>Recol·locar</b><br>Torna a marcar l\'origen, la línia de terra i l\'allunyament.','<b>Re-place</b><br>Mark the origin, ground line and depth again.'],lab_eu:['Europeo','Europeu','European'],lab_am:['Americano','Americà','American'],tt_lab_eu:['<b>Sistema europeo</b> (primer diedro)<br>La pieza está entre tú y los planos: el PV detrás, el PH debajo. Al abatir, la planta queda debajo del alzado.','<b>Sistema europeu</b> (primer dièdre)<br>La peça està entre tu i els plans: el PV darrere, el PH davall. En abatre, la planta queda davall de l\'alçat.','<b>European system</b> (first angle)<br>The part is between you and the planes. When unfolded, the plan lies below the elevation.'],tt_lab_am:['<b>Sistema americano</b> (tercer diedro)<br>Los planos están entre tú y la pieza, como una caja de cristal: el PV delante, el PH encima. Al abatir, la planta queda encima del alzado.','<b>Sistema americà</b> (tercer dièdre)<br>Els plans estan entre tu i la peça, com una caixa de vidre: el PV davant, el PH damunt. En abatre, la planta queda damunt de l\'alçat.','<b>American system</b> (third angle)<br>The planes are between you and the part, like a glass box. When unfolded, the plan lies above the elevation.'],lab_restore:['Recuperar el último','Recuperar l\'últim','Restore last'],tt_lab_restore:['<b>Recuperar el último</b><br>Vuelve a sacar el triedro que quitaste, en el mismo sitio y con los mismos ajustes.','<b>Recuperar l\'últim</b><br>Torna a traure el tríedre que vas llevar, al mateix lloc i amb els mateixos ajustos.','<b>Restore last</b><br>Brings back the trihedron you removed, in the same place and with the same settings.'],lab_rpp:['Planta–perfil','Planta–perfil','Plan–profile'],lab_rpp_no:['No','No','Off'],lab_rpp_arc:['Arco','Arc','Arc'],lab_rpp_45:['45°','45°','45°'],lab_rpp_mir:['Espejo','Espill','Mirror'],
  tt_rpp_no:['Sin líneas de referencia entre planta y perfil.','Sense línies de referència entre planta i perfil.','No plan–profile reference lines.'],tt_rpp_arc:['<b>Arco</b><br>Planta y perfil se unen con arcos de centro el origen.','<b>Arc</b><br>Planta i perfil s\'uneixen amb arcs de centre l\'origen.','<b>Arc</b><br>Plan and profile joined by arcs centred on the origin.'],tt_rpp_45:['<b>45°</b><br>Cada línea pasa de la planta al perfil con un tramo a 45°.','<b>45°</b><br>Cada línia passa de la planta al perfil amb un tram a 45°.','<b>45°</b><br>Each line goes from plan to profile with a 45° segment.'],tt_rpp_mir:['<b>Espejo</b><br>Una sola línea a 45° desde el origen: las líneas rebotan en ella.','<b>Espill</b><br>Una sola línia a 45° des de l\'origen: les línies hi reboten.','<b>Mirror</b><br>A single 45° line from the origin: the lines bounce off it.'],
@@ -6203,6 +6206,7 @@ function labCommit(nl){const R=labRoot();if(App.ctx){R.lab=nl;return;}App.hist.e
 const CMP=(p,k)=>k===0?p.x:k===1?p.y:p.z;
 const LABD={sys:'eu',rpp:'no',wh:0.25,wr:0.1,wv:2,mode:'cd',hid:true,ref:false,prj:false,col:'#2f6fd6',wc:1,wd:0.5,pv:true,ph:true,pp:false,ab:0};
 const labV=(L,k)=>L[k]!=null?L[k]:LABD[k];
+/* líneas de referencia por parejas: alzado–planta y alzado–perfil (antes, una sola casilla para las dos) */const labRefOn=(L,k)=>L&&L[k]!=null?!!L[k]:!!(L&&L.ref);
 /* marco local del triedro: x por la LT, y alejamiento, z cota */
 function labFrame(L){const O=new V3(...L.O),ux=new V3(...L.ux),uy=new V3(...L.uy),uz=L.uz?new V3(...L.uz):new V3(0,0,1),H=L.H||L.L*0.6,am=labV(L,'sys')==='am';
  /* europeo: la pieza en el primer diedro, los planos detrás y debajo; americano: la pieza dentro de una caja de cristal, con el PV delante (y=H), el PH encima (z=H) y el PP a la derecha (x=0) */
@@ -6265,7 +6269,7 @@ function sil2D(T,C){if(!T.length) return [];let x0=1e18,y0=1e18,x1=-1e18,y1=-1e1
    const ax=c[0]+dx*ta,ay=c[1]+dy*ta,bx=c[0]+dx*tb,by=c[1]+dy*tb,kk=[Math.round(ax*10),Math.round(ay*10),Math.round(bx*10),Math.round(by*10)],k1=kk.join(),k2=[kk[2],kk[3],kk[0],kk[1]].join();if(seen.has(k1)||seen.has(k2)) continue;seen.add(k1);out.push([ax,ay,bx,by]);}});
  return out;}
 /* posición de los puntos de cada plano, con el abatimiento: el PH gira sobre la LT (lo de delante baja) y el PP sobre la vertical del origen (lo de delante sale hacia fuera) */
-function labMap(F,ab){const th=ab*Math.PI/2,c=Math.cos(th),s=Math.sin(th),lf=Math.max(1,F.L*0.0015);
+function labMap(F,ab,exact){const th=ab*Math.PI/2,c=Math.cos(th),s=Math.sin(th),lf=exact?0:Math.max(1,F.L*0.0015);
  /* PH y PV van un pelo despegados (hacia el primer diedro): si coinciden con el suelo o con una cara del modelo no parpadean (z-fighting) */
  if(F.am){/* caja de cristal: el PH gira hacia arriba sobre su bisagra con el PV (y=H, z=H) y el PP hacia la derecha sobre la suya (x=0, y=H) */const D=F.H;
   return {PV:(x,z,o=0)=>F.toW(x,D+o+lf,z),PH:(x,y,o=0)=>{o+=lf;const d=D-y;return F.toW(x,D-d*c+o*s,D+d*s+o*c);},PP:(y,z,o=0)=>{const d=D-y;return F.toW(-d*s-o*c,D-d*c+o*s,z);}};}
@@ -6285,12 +6289,12 @@ function drawLab(){const L=LAB();if(!L||!L.on||!L.O) return;
  const PVp=pts(V.pv),PHp=pts(V.ph),PPp=pts(V.pp),ab=labV(L,'ab'),rpp=labV(L,'rpp');
  /* aristas comunes entre planos: europeo, la LT (z=0) y el eje vertical (x=0, y=0); americano, las bisagras de la caja (z=H con el PH, y=H con el PP) */
  const yE=F.yE,zE=F.zE,far=(arr,e)=>arr.reduce((m,v)=>Math.abs(v-e)>Math.abs(m-e)?v:m,arr[0]);
- if(labV(L,'ref')){
+ if(labRefOn(L,'refVH')||labRefOn(L,'refVP')){
   /* alzado–planta: por cada abscisa, del punto del alzado más alejado de la LT hasta la LT, y de la LT al más alejado de la planta */
-  if(pv&&ph){const yAt=new Map();for(const [x,y] of PHp){const kk=k(x);if(!yAt.has(kk)) yAt.set(kk,[]);yAt.get(kk).push(y);}
+  if(pv&&ph&&labRefOn(L,'refVH')){const yAt=new Map();for(const [x,y] of PHp){const kk=k(x);if(!yAt.has(kk)) yAt.set(kk,[]);yAt.get(kk).push(y);}
    grp(PVp,0,g=>{seg(Mp.PV(g.v,far(g.o,zE)),Mp.PV(g.v,zE),refs);const ys=yAt.get(k(g.v));if(ys) seg(Mp.PH(g.v,yE),Mp.PH(g.v,far(ys,yE)),refs);});}
   /* alzado–perfil: por cada cota, del punto del alzado más cercano al PP hasta su arista común, y de ahí al más alejado del perfil (al abatir del todo quedan en la misma línea) */
-  if(pv&&pp){const yAt=new Map();for(const [y,z] of PPp){const kk=k(z);if(!yAt.has(kk)) yAt.set(kk,[]);yAt.get(kk).push(y);}
+  if(pv&&pp&&labRefOn(L,'refVP')){const yAt=new Map();for(const [y,z] of PPp){const kk=k(z);if(!yAt.has(kk)) yAt.set(kk,[]);yAt.get(kk).push(y);}
    grp(PVp,1,g=>{const xmin=Math.min(...g.o);seg(Mp.PV(xmin,g.v),Mp.PV(0,g.v),refs);const ys=yAt.get(k(g.v));if(ys) seg(Mp.PP(yE,g.v),Mp.PP(far(ys,yE),g.v),refs);});}}
  /* planta–perfil: por cada alejamiento, de la planta a la arista PH–PP y del perfil a la misma arista; al abatir, las dos se unen con el modo elegido */
  if(rpp&&rpp!=='no'&&ph&&pp){const zAt=new Map();for(const [y,z] of PPp){const kk=k(y);if(!zAt.has(kk)) zAt.set(kk,[]);zAt.get(kk).push(z);}
@@ -6343,15 +6347,19 @@ function labLabels(g){return;const L=LAB();if(!L||!L.on||!L.O) return;const F=la
  {const q=scr(F.O);if(q){g.fillStyle='#e0453f';g.beginPath();g.arc(q.x,q.y,3.5,0,7);g.fill();lab(F.toW(-Ln*0.03,0,-H*0.04),'O','#e0453f');}}
  g.textAlign='start';g.textBaseline='alphabetic';}
 /* el triedro como elemento: su marco (bordes de los planos y la LT) se selecciona, se mueve, se gira, se escala y se suprime como una pieza */
-function labRects(){const L=labRoot().lab;if(!L||!L.on||!L.O||App.ctx) return [];const F=labFrame(L),Mp=labMap(F,labV(L,'ab')),Ln=F.L,H=F.H,out=[];
+function labRects(){const L=labRoot().lab;if(!L||!L.on||!L.O||App.ctx) return [];const F=labFrame(L),Mp=labMap(F,labV(L,'ab'),true),Ln=F.L,H=F.H,out=[];
  if(labV(L,'pv')) out.push([Mp.PV(0,0),Mp.PV(Ln,0),Mp.PV(Ln,H),Mp.PV(0,H)]);if(labV(L,'ph')) out.push([Mp.PH(0,0),Mp.PH(Ln,0),Mp.PH(Ln,H),Mp.PH(0,H)]);if(labV(L,'pp')) out.push([Mp.PP(0,0),Mp.PP(H,0),Mp.PP(H,H),Mp.PP(0,H)]);return out;}
 function labSegs(){const L=labRoot().lab;if(!L||!L.on||!L.O||App.ctx) return [];const out=[];for(const P of labRects()) for(let i=0;i<4;i++) out.push([P[i],P[(i+1)%4]]);
  if(!out.length){const F=labFrame(L);out.push([F.toW(0,0,0),F.toW(F.L,0,0)]);}return out;}
 /* clic sobre el triedro: en su marco (bordes y LT) o dentro de cualquiera de sus planos; dentro del plano solo si no hay una pieza bajo el cursor (los planos son translúcidos: lo de detrás se sigue cogiendo) */
+function labPts(){const L=labRoot().lab;if(!L||!L.on||!L.O||App.ctx) return [];const out=[new V3(...L.O)];for(const P of labRects()) for(const q of P) if(!out.some(o=>o.distanceTo(q)<0.5)) out.push(q);return out;}
 function labPick(cx,cy,inside){const r=cv.getBoundingClientRect(),mx=cx-r.left,my=cy-r.top;let bd=6;for(const [A,B] of labSegs()){const a=scr(A),b=scr(B);if(!a||!b) continue;if(segDist2D(mx,my,a,b)<bd){/* el borde tapado por una pieza no cuenta */const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0,1):.5;let oc=false;try{oc=occluded(A.clone().lerp(B,tt));}catch(x){}if(!oc) return true;}}
  if(!inside) return false;ray.setFromCamera(ndcOf(cx,cy),Nav.camera);const O=ray.ray.origin,D=ray.ray.direction;
  for(const P of labRects()){const u=P[1].clone().sub(P[0]),v=P[3].clone().sub(P[0]),n=new V3().crossVectors(u,v);const dn=n.dot(D);if(Math.abs(dn)<1e-12) continue;const tt=n.dot(P[0].clone().sub(O))/dn;if(tt<=0) continue;
   const q=O.clone().addScaledVector(D,tt).sub(P[0]),a=q.dot(u)/u.lengthSq(),b=q.dot(v)/v.lengthSq();if(a>=0&&a<=1&&b>=0&&b<=1) return true;}return false;}
+/* iconos de la unión planta–perfil: la esquina de la LT y las líneas que pasan de la planta al perfil */
+const LAB_RPP_IC=(()=>{const ax='<path d="M4 3V20H21" stroke-opacity=".45"/>',w=b=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ax}${b}</svg>`;
+ return {arc:w('<path d="M4 9A11 11 0 0 1 15 20M4 14A6 6 0 0 1 10 20"/>'),'45':w('<path d="M4 8H8L15 15V20M4 13H6L10 17V20"/>'),mir:w('<path d="M4 20L19 5" stroke-dasharray="2 2"/><path d="M4 9H15V20M4 14H10V20"/>')};})();
 function labAct(v){const R=labRoot();const L0=R.lab;let L=L0?JSON.parse(JSON.stringify(L0)):null;
  if(v==='on'){if(L&&L.on){L.on=false;Sel.lab=false;}else{setTool('labplace');refreshTray(true);return;}}
  else if(!L) return;
@@ -6359,6 +6367,7 @@ function labAct(v){const R=labRoot();const L0=R.lab;let L=L0?JSON.parse(JSON.str
  /* recuperar el último triedro quitado, tal como estaba */
  else if(v==='restore'){if(!L.O) return;L.on=true;snd();}
  else if(v==='pv'||v==='ph'||v==='pp'||v==='hid'||v==='ref'||v==='prj') L[v]=!labV(L,v);
+ else if(v==='refVH'||v==='refVP') L[v]=!labRefOn(L,v);
  else if(v==='mode:c'||v==='mode:cd') L.mode=v.slice(5);
  else if(v==='sys:eu'||v==='sys:am') L.sys=v.slice(4);
  else if(v.startsWith('rpp:')){const m=v.slice(4);L.rpp=labV(L,'rpp')===m?'no':m;}/* conmutador: otro clic en el mismo botón lo apaga */
@@ -6504,8 +6513,10 @@ const PANEL={
    <div class="trow">${['eu','am'].map(k=>`<button class="tbtn${labV(L,'sys')===k?' on':''}" data-tact="lab:sys:${k}" data-tip-text="${t('tt_lab_'+k)}">${t('lab_'+k)}</button>`).join('')}</div>
    <div class="tsl"><span>${t('lab_ab')}</span><input type="range" data-lab="ab" min="0" max="100" step="1" value="${Math.round(labV(L,'ab')*100)}"><b data-labv="ab">${Math.round(labV(L,'ab')*100)} %</b></div>
    <div class="trow"><button class="tbtn${labV(L,'mode')==='c'?' on':''}" data-tact="lab:mode:c">${t('lab_mc')}</button><button class="tbtn${labV(L,'mode')==='cd'?' on':''}" data-tact="lab:mode:cd">${t('lab_mcd')}</button></div>
-   ${ck('hid','lab_hid')}${ck('prj','lab_prj')}${ck('ref','lab_ref')}
-   <div class="trow" data-tip-text="${t('lab_rpp')}">${['arc','45','mir'].map(m=>`<button class="tbtn${labV(L,'rpp')===m?' on':''}" style="flex:1;padding:3px 2px;font-size:12px" data-tact="lab:rpp:${m}" data-tip-text="${t('tt_rpp_'+m)}">${t('lab_rpp_'+m)}</button>`).join('')}</div>
+   ${ck('hid','lab_hid')}${ck('prj','lab_prj')}
+   <div class="tsub" style="margin-top:8px">${t('lab_ref')}</div>
+   <div class="trow">${[['refVH','PV – PH'],['refVP','PV – PP']].map(([k,lb])=>`<button class="tbtn${labRefOn(L,k)?' on':''}" style="flex:1;font-size:12px" data-tact="lab:${k}" data-tip-text="${t('tt_'+k)}">${lb}</button>`).join('')}</div>
+   <div class="trow" style="align-items:center"><span style="flex:none;font-size:12px;min-width:56px">PH – PP</span>${['arc','45','mir'].map(m=>`<button class="tbtn${labV(L,'rpp')===m?' on':''}" style="flex:1;padding:3px 2px" data-tact="lab:rpp:${m}" data-tip-text="${t('tt_rpp_'+m)}<br><i>${t('tt_rpp_off')}</i>">${LAB_RPP_IC[m]}</button>`).join('')}</div>
    <div class="tsl"><span>${t('lab_col')}</span><input type="color" data-lab="col" value="${labV(L,'col')}" style="height:24px;padding:0;border:none;background:none"><b></b></div>
    <div class="tsl"><span>${t('lab_wc')}</span><input type="range" data-lab="wc" min="0.25" max="4" step="0.05" value="${labV(L,'wc')}"><b data-labv="wc">${labV(L,'wc')} px</b></div>
    <div class="tsl"><span>${t('lab_wd')}</span><input type="range" data-lab="wd" min="0.1" max="4" step="0.05" value="${Math.min(labV(L,'wd'),labV(L,'wc'))}"><b data-labv="wd">${Math.min(labV(L,'wd'),labV(L,'wc'))} px</b></div>
