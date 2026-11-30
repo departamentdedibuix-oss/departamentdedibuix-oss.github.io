@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.53-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.54-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -398,7 +398,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.53 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.54 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1152,7 +1152,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.53', APP='infoGEOMETRIA3D';
+const VERSION='0.71.54', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2809,7 +2809,7 @@ function purgeLoose(m){const keep=new Set();for(const r of m.spl||[]) for(const 
  let n=0;for(const [id,v] of [...m.v]){if((v.edges&&v.edges.size)||keep.has(id)) continue;m.v.delete(id);try{const k=m._hk(v.x,v.y,v.z);if(m.vh.get(k)===id) m.vh.delete(k);}catch(e){}n++;}return n;}
 const CMDS={
  box:{key:'cmd_box',apply:(m,p)=>m.addBox(p.x,p.y,p.z,p.w,p.d,p.h)},
- clear:{key:'cmd_clear',apply:m=>m.clear()},
+ clear:{key:'cmd_clear',apply:m=>{m.clear();/* archivo nuevo: también se cierra el laboratorio diédrico y se quitan las marcas de centro */m.lab=null;m.cmk=[];}},
  load:{key:'cmd_load',apply:(m,p)=>{const r=m.fromJSON(p.model);try{const n=purgeLoose(m);if(n) setTimeout(()=>{try{toast(t('toast_purged').replace('%n',n));}catch(e){}},300);}catch(e){console.warn(e);}return r;}},
  edges:{key:'cmd_edges',apply:(m,p)=>{const ids=m.addPolyline(p.pts,p.closed,p.eye,!!p.of);/* lo que dibuja el usuario es arista marcada, aunque caiga sobre una superficie suave */for(const id of ids||[]){const e=m.e.get(id);if(e){e.hard=true;e.soft=false;if(p.cv) e.curve=true;}}if(p.ctl&&p.ctl.length>=2){m.spl=(m.spl||[]).filter(r=>splLive(m,r));m.spl.push({c:p.ctl.map(q=>q.slice()),cl:!!p.closed});}return ids;}},
  erase:{key:'cmd_erase',apply:(m,p)=>{/* al borrar una línea, el punto donde tocaba otra arista recta desaparece (la arista vuelve a ser una sola, sin un «punto final» fantasma) */const vs=new Set();for(const id of p.e||[]){const e=m.e.get(id);if(e){vs.add(e.a);vs.add(e.b);}}const r=m.erase(p.e||[],p.f||[],p.i||[]);for(const v of vs) if(m.v.has(v)){try{m.heal(v);}catch(x){}}return r;}},
@@ -3763,7 +3763,7 @@ const ray=new THREE.Raycaster(),ground=new THREE.Plane(new V3(0,0,1),0);
 function ndcOf(cx,cy){const r=cv.getBoundingClientRect();return new THREE.Vector2((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);}
 function pick(ndc){
  ray.setFromCamera(ndc,Nav.camera);
- const h=ray.intersectObjects(MV.pick,false);if(h.length) return {p:h[0].point.clone(),k:'f'};
+ const h=pickHits(ray);if(h.length) return {p:h[0].point.clone(),k:'f'};
  const g=new V3();if(ray.ray.intersectPlane(ground,g)&&g.distanceTo(Nav.pos())<Math.max(Nav.dist,Nav.vh)*40&&Math.abs(g.x)<1e6&&Math.abs(g.y)<1e6) return {p:g,k:'g'};
  const pl=new THREE.Plane().setFromNormalAndCoplanarPoint(Nav.fwd(),Nav.target),p=new V3();
  return ray.ray.intersectPlane(pl,p)?{p,k:'v'}:{p:Nav.target.clone(),k:'v'};
@@ -4031,13 +4031,13 @@ function infer(cx,cy){
  const proj=p=>PL?p.clone().addScaledVector(PL.n,-PL.n.dot(p.clone().sub(PL.p))):p;
  const R0=(p,kind,x={})=>({p,kind,mx,my,...x});
  /* pintar busca caras, no puntos: sin referencias ni enganches (pinta la cara que hay bajo el cursor) */
- if(App.tool==='paint'){const h=ray.intersectObjects(MV.pick,false);if(h.length) return R0(h[0].point.clone(),'face',{n:MV.triN[h[0].faceIndex]?.clone(),fid:MV.triFace[h[0].faceIndex],quiet:true});const q=new V3();ray.ray.intersectPlane(new THREE.Plane(new V3(0,0,1),0),q);return R0(q,'ground',{quiet:true});}
- {const T=Tools.cur;if(T&&!A&&((App.tool==='extrude'&&T.f==null&&!T.ln)||(App.tool==='offset'&&T.f==null))){const hf=ray.intersectObjects(MV.pick,false).filter(q=>!(XS&&XS.ft.has(MV.triFace[q.faceIndex])));
+ if(App.tool==='paint'){const h=pickHits(ray);if(h.length) return R0(h[0].point.clone(),'face',{n:MV.triN[h[0].faceIndex]?.clone(),fid:MV.triFace[h[0].faceIndex],quiet:true});const q=new V3();ray.ray.intersectPlane(new THREE.Plane(new V3(0,0,1),0),q);return R0(q,'ground',{quiet:true});}
+ {const T=Tools.cur;if(T&&!A&&((App.tool==='extrude'&&T.f==null&&!T.ln)||(App.tool==='offset'&&T.f==null))){const hf=pickHits(ray).filter(q=>!(XS&&XS.ft.has(MV.triFace[q.faceIndex])));
   if(hf.length){const fi=hf[0].faceIndex,nn=MV.triN[fi];return R0(hf[0].point.clone(),'face',{n:nn?nn.clone():null,fid:MV.triFace[fi]});}}}
  /* escalar, antes de coger un tirador: el cursor reconoce los tiradores de la caja, no los puntos de la malla */
  {const T=Tools.cur;if(T&&App.tool==='scale'&&!T.g&&!A){const B=T.box();if(B){let bg=null,bdd=16;for(const g of T.grips(B)){const q=scr(g.p);if(!q) continue;const d=Math.hypot(q.x-mx,q.y-my);if(d<bdd){bdd=d;bg=g;}}if(bg) return R0(bg.p.clone(),'grip');
    /* fuera de los tiradores no engancha nada (ni vértices de dentro ni cuadrantes): todavía no hay nada que medir. Al arrastrar sí engancha los cuerpos vecinos */
-   const hf=ray.intersectObjects(MV.pick,false);if(hf.length) return R0(hf[0].point.clone(),'free');const g0=new V3();if(ray.ray.intersectPlane(ground,g0)) return R0(g0,'free');}}}
+   const hf=pickHits(ray);if(hf.length) return R0(hf[0].point.clone(),'free');const g0=new V3();if(ray.ray.intersectPlane(ground,g0)) return R0(g0,'free');}}}
  // 1. puntos: punto final, origen, punto medio
  /* alcance del enganche, en píxeles: punto final, centro y nodo 18; punto medio y cuadrante 15 */
  let best=null,bd=XS?12:18;
@@ -4068,7 +4068,7 @@ function infer(cx,cy){
   if(bx&&(db>3||bdx<db)){if(bx.k==='lock') return R0(proj(bx.X),'lock',{dir:bx.d,dk:Inf.lock.kind,rf:{p:bx.X.clone(),kind:'edge'}});Inf.refEdge={dir:bx.eb.clone().sub(bx.ea).normalize(),a:bx.ea,b:bx.eb};return R0(proj(bx.X),'edge',{ea:bx.ea,eb:bx.eb,al:{ref:A.clone(),k:bx.k}});}}
  if(best){if(Inf.lock&&A){const d=Inf.lock.dir,rp=best.p.clone();best.p=A.clone().addScaledVector(d,best.p.clone().sub(A).dot(d));return R0(proj(best.p),'lock',{dir:d,dk:Inf.lock.kind,rf:{p:rp,kind:best.kind}});}{const Rf=A||Inf.cref;if(Rf&&best.kind!=='centro'){const w=best.p.clone().sub(Rf),wl=w.length();if(wl>1) for(const k of 'xyz'){const ax=AXES[k];if(w.clone().addScaledVector(ax,-w.dot(ax)).length()<Math.max(0.05,wl*5e-4)){best.al={ref:Rf.clone(),k};break;}}}}best.p=proj(best.p);return best;}
  // 2. dirección bloqueada
- if(Inf.lock&&A&&SK){const hh=ray.intersectObjects(MV.pick,false);if(hh.length){const fid=MV.triFace[hh[0].faceIndex],F=typeof fid==='number'?m.f.get(fid):null;/* caras del propio cuerpo: sirven de referencia las paralelas a la cara que se empuja (para dejarla enrasada con ellas), no las que se mueven con ella */if(F&&(!SK.has(F.loops[0][0])||(Math.abs(F.normal.dot(Inf.lock.dir))>0.999&&fid!==(Tools.cur&&Tools.cur.f)&&Math.abs(Inf.lock.dir.dot(hh[0].point.clone().sub(A)))>0.5&&!(Tools.cur&&Tools.cur.liveD!=null&&Math.abs(Math.abs(Inf.lock.dir.dot(hh[0].point.clone().sub(A)))-Math.abs(Tools.cur.liveD))<Math.max(1,Math.abs(Tools.cur.liveD)*0.002))))){const d=Inf.lock.dir,q=hh[0].point.clone();return R0(proj(A.clone().addScaledVector(d,q.clone().sub(A).dot(d))),'lock',{dir:d,dk:Inf.lock.kind,rf:{p:q,kind:'face'}});}}}
+ if(Inf.lock&&A&&SK){const hh=pickHits(ray);if(hh.length){const fid=MV.triFace[hh[0].faceIndex],F=typeof fid==='number'?m.f.get(fid):null;/* caras del propio cuerpo: sirven de referencia las paralelas a la cara que se empuja (para dejarla enrasada con ellas), no las que se mueven con ella */if(F&&(!SK.has(F.loops[0][0])||(Math.abs(F.normal.dot(Inf.lock.dir))>0.999&&fid!==(Tools.cur&&Tools.cur.f)&&Math.abs(Inf.lock.dir.dot(hh[0].point.clone().sub(A)))>0.5&&!(Tools.cur&&Tools.cur.liveD!=null&&Math.abs(Math.abs(Inf.lock.dir.dot(hh[0].point.clone().sub(A)))-Math.abs(Tools.cur.liveD))<Math.max(1,Math.abs(Tools.cur.liveD)*0.002))))){const d=Inf.lock.dir,q=hh[0].point.clone();return R0(proj(A.clone().addScaledVector(d,q.clone().sub(A).dot(d))),'lock',{dir:d,dk:Inf.lock.kind,rf:{p:q,kind:'face'}});}}}
  /* con la dirección bloqueada (Mayúsculas o flechas), al pasar por una arista se engancha justo donde la corta */
  if(Inf.lock&&A){let bx=null,bdx=14;for(const [a,b] of edgesNear(mx,my,14,XS)){const X=lineSegX(A,Inf.lock.dir,a,b);if(!X||(!SEE&&occluded(X))) continue;const sX=scr(X);if(!sX) continue;const dpx=Math.hypot(sX.x-mx,sX.y-my);if(dpx<bdx){bdx=dpx;bx=X;}}
   if(bx) return R0(proj(bx),'lock',{dir:Inf.lock.dir,dk:Inf.lock.kind,rf:{p:bx.clone(),kind:'edge'}});}
@@ -4120,12 +4120,12 @@ function infer(cx,cy){
  if(!A&&Inf.cref&&!Inf.lock){let bt=null,bd=10;if(!crefAlive(Inf.cref)) Inf.cref=null;else for(const [ax,k] of [[AXES.z,'z'],[AXES.x,'x'],[AXES.y,'y']]){const P=closestOnLine(Inf.cref,ax,O,Dr);if(!P||P.distanceTo(Inf.cref)<1) continue;const sP=scr(P);if(!sP) continue;const d=Math.hypot(sP.x-mx,sP.y-my);if(d<bd-(k==='z'?0:2)){bd=d;bt=R0(P,'from',{dir:ax,dk:k,ref:Inf.cref.clone(),rk:k});}}if(bt) return bt;}
  /* desde un punto: alineado en un eje con un vértice o punto medio tocado antes, sin tener que partir de él (la esquina de un rectángulo al lado de otro) */
  if(!Inf.lock){const RF=(Inf.refs||[]).filter(p=>(!A||p.distanceTo(A)>1e-6)&&refAlive(p)).slice(0,4);
-  if(RF.length){let n0=null,p0=null;if(PL){n0=PL.n;p0=PL.p;}else{const hh=ray.intersectObjects(MV.pick,false).filter(q=>!(XS&&XS.ft.has(MV.triFace[q.faceIndex])));if(hh.length){n0=MV.triN[hh[0].faceIndex];p0=hh[0].point;}else{n0=AXES.z;p0=new V3();}}
+  if(RF.length){let n0=null,p0=null;if(PL){n0=PL.n;p0=PL.p;}else{const hh=pickHits(ray).filter(q=>!(XS&&XS.ft.has(MV.triFace[q.faceIndex])));if(hh.length){n0=MV.triN[hh[0].faceIndex];p0=hh[0].point;}else{n0=AXES.z;p0=new V3();}}
    if(n0){let bt=null,bd=10;for(const Rf of RF){if(Math.abs(n0.dot(Rf.clone().sub(p0)))>0.5) continue;for(const [ax,k] of [[AXES.x,'x'],[AXES.y,'y'],[AXES.z,'z']]){if(Math.abs(ax.dot(n0))>1e-3) continue;const P=closestOnLine(Rf,ax,O,Dr);if(!P||P.distanceTo(Rf)<1) continue;const sP=scr(P);if(!sP) continue;const d=Math.hypot(sP.x-mx,sP.y-my);if(d<bd){bd=d;bt=R0(proj(P),'from',{dk:k,ref:Rf.clone(),rk:k});/* sin dir: la línea del eje no se dibuja desde el punto de partida (salía en diagonal); solo la de puntos desde el punto tocado */}}}if(bt) return bt;}}}
  // 5. plano de trabajo de la herramienta
  if(PL){const p=new V3();if(ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(PL.n,PL.p),p)) return R0(p,'free');}
  // 6. en cara
- const h=ray.intersectObjects(MV.pick,false).filter(q=>!(XS&&XS.ft.has(MV.triFace[q.faceIndex])));
+ const h=pickHits(ray).filter(q=>!(XS&&XS.ft.has(MV.triFace[q.faceIndex])));
  if(h.length){const fi=h[0].faceIndex,nn=MV.triN[fi];return R0(h[0].point.clone(),'face',{n:nn?nn.clone():null,fid:MV.triFace[fi]});}
  // 7. vista pura (Planta, Alzado, Perfil): en el vacío se dibuja en el plano de la vista que pasa por el origen
  {const vk=viewAx();if(vk&&vk!=='z'){const g2=new V3();if(ray.ray.intersectPlane(new THREE.Plane(AXES[vk].clone(),0),g2)) return R0(g2,'free',{n:AXES[vk].clone()});}}
@@ -4140,7 +4140,7 @@ function planeFrom(inf){if(Inf.planeLock) return {n:AXES[Inf.planeLock].clone(),
     Solo cuentan las caras que se ven; si se ven varias, manda el lado de la arista donde está el cursor (se tantea alrededor del cursor) y, empatadas, la que más mira hacia la cámara */
  if(inf.mx!=null){const tol=Math.max(0.5,Nav.wpp(inf.p)*1.5),W=cv.clientWidth,H=cv.clientHeight;
   const hitAt=(dx,dy,all)=>{const ndc=new THREE.Vector2((inf.mx+dx)/W*2-1,-((inf.my+dy)/H)*2+1);ray.setFromCamera(ndc,Nav.camera);const D=ray.ray.direction;
-   for(const h of ray.intersectObjects(MV.pick,false).slice(0,all?4:1)){const n=MV.triN[h.faceIndex];if(!n) continue;const nn=n.clone();if(h.object.material.side===THREE.BackSide) nn.negate();
+   for(const h of pickHits(ray).slice(0,all?4:1)){const n=MV.triN[h.faceIndex];if(!n) continue;const nn=n.clone();if(h.object.material.side===THREE.BackSide) nn.negate();
     if(nn.dot(D)>0) continue;/* cara de espaldas: no se ve */if(Math.abs(nn.dot(inf.p.clone().sub(h.point)))<tol) return {n:nn,f:-nn.dot(D)};if(!all) break;}return null;};
   {const h0=hitAt(0,0,true);if(h0) return {n:h0.n,p:inf.p.clone()};}
   /* el centro de un círculo está dentro de su cara: si el rayo no la toca, no se tantea */
@@ -4384,7 +4384,10 @@ function commitXform(ms,copy){liveClear();if(App.preview&&App.preview._live){App
 /* copias en matriz: x5, 5x, *5, 5*, ×5 (repetir) y /5, 5/ (repartir), con o sin espacios */
 function parseArr(txt){const q=txt.trim();let m=q.match(/^[x\*×]\s*(\d+)$/i)||q.match(/^(\d+)\s*[x\*×]$/i);if(m) return {n:clamp(+m[1],1,200),div:false};
  m=q.match(/^\/\s*(\d+)$/)||q.match(/^(\d+)\s*\/$/);return m?{n:clamp(+m[1],1,200),div:true}:null;}
-function faceAt(e){ray.setFromCamera(ndcOf(e.clientX,e.clientY),Nav.camera);const h=ray.intersectObjects(MV.pick,false);if(!h.length) return null;return {tag:MV.triFace[h[0].faceIndex],p:h[0].point.clone()};}
+/* rayo sobre las caras: si una cara suelta y la de un grupo están en el mismo sitio (un rectángulo dibujado sobre la base de una pieza agrupada), gana la suelta, que es la que se está dibujando */
+function pickHits(r){const h=r.intersectObjects(MV.pick,false);if(h.length<2) return h;const d0=h[0].distance,eps=Math.max(0.5,d0*2e-4),near=[],rest=[];for(const q of h) (q.distance<=d0+eps?near:rest).push(q);
+ if(near.length<2) return h;const loose=q=>typeof MV.triFace[q.faceIndex]==='number';near.sort((a,b)=>(loose(b)-loose(a))||(a.distance-b.distance));return near.concat(rest);}
+function faceAt(e){ray.setFromCamera(ndcOf(e.clientX,e.clientY),Nav.camera);const h=pickHits(ray);if(!h.length) return null;return {tag:MV.triFace[h[0].faceIndex],p:h[0].point.clone()};}
 const surfOutline=(ids,col)=>{const m=App.model,F=new Set(ids),E=new Set(),out=[];for(const id of ids){const f=m.f.get(id);if(f) for(const eid of f.edges) E.add(eid);}
  for(const eid of E){const e=m.e.get(eid);if(!e) continue;if(isSoft(m,e)&&[...e.faces].every(g=>F.has(g))) continue;out.push({pts:[m.pos(e.a),m.pos(e.b)],col:col||'#ffc53a',dash:[5,4],w:2});}return out;};
 const faceOutline=(fid,col)=>{const m=App.model,f=m.f.get(fid);return f?f.loops.map(l=>({pts:l.map(id=>m.pos(id)),closed:true,col:col||'#ffc53a',dash:[5,4],w:2})):[];};
@@ -4432,7 +4435,7 @@ Tools.list.rotate={vcbKey:'vcb_ang',copyable:1,
  /* en alzado, planta o perfil el transportador se queda en el plano de la vista (giro alrededor del eje que mira a la cámara) */
  plane0(inf){if(!Inf.planeLock){const k=viewAx();if(k) return {n:AXES[k].clone(),p:inf.p.clone()};}
   /* si el punto enganchado (una arista o un vértice de otra pieza) queda detrás de la cara que hay bajo el cursor, manda la cara: el transportador se apoya en ella */
-  if(!Inf.planeLock&&inf.kind!=='face'&&inf.mx!=null){const r=cv.getBoundingClientRect();ray.setFromCamera(ndcOf(inf.mx+r.left,inf.my+r.top),Nav.camera);const h=ray.intersectObjects(MV.pick,false)[0];
+  if(!Inf.planeLock&&inf.kind!=='face'&&inf.mx!=null){const r=cv.getBoundingClientRect();ray.setFromCamera(ndcOf(inf.mx+r.left,inf.my+r.top),Nav.camera);const h=pickHits(ray)[0];
    if(h&&h.distance<ray.ray.origin.distanceTo(inf.p)-1){const n=MV.triN[h.faceIndex];if(n){const nn=n.clone();if(h.object.material&&h.object.material.side===THREE.BackSide) nn.negate();inf.p=h.point.clone();inf.kind='face';inf.n=nn;return {n:nn,p:inf.p.clone()};}}}
   return planeFrom(inf);},
  /* clic y arrastrar desde el centro: la dirección del arrastre (roja, verde o azul) fija el eje de giro */
@@ -5327,7 +5330,7 @@ function pickEntity(cx,cy){const r=cv.getBoundingClientRect(),mx=cx-r.left,my=cy
  /* una arista suelta (p. ej. una diagonal dibujada sobre la tapa de un grupo) tiene preferencia: el grupo solo se coge si su arista está claramente más cerca */
  const lo=best&&best.t==='e'?3:0;
  for(const sg of IW.segs){const a=scr(sg.a),b=scr(sg.b);if(!a||!b) continue;const d=segDist2D(mx,my,a,b);if(d<bd-lo){if(inv){const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0.02,0.98):.5;if(occluded(sg.a.clone().lerp(sg.b,tt))) continue;}bd=d;best={t:'i',id:sg.i};}}
- ray.setFromCamera(ndcOf(cx,cy),Nav.camera);const h=ray.intersectObjects(MV.pick,false);
+ ray.setFromCamera(ndcOf(cx,cy),Nav.camera);const h=pickHits(ray);
  if(h.length){const tg=MV.triFace[h[0].faceIndex];if(best&&best.t==='i') return best;if(typeof tg==='string'){if(!best||h[0].distance<1e18) return best&&best.t==='e'?best:{t:'i',id:+tg.slice(1),face:true};}else if(!best) return {t:'f',id:tg};}
  return best;}
 function surfaceOf(fid){const m=App.model,F=new Set([fid]),st=[fid];while(st.length){const f=m.f.get(st.pop());if(!f) continue;for(const eid of f.edges){const e=m.e.get(eid);if(!e||!isSoft(m,e)) continue;for(const g of e.faces) if(!F.has(g)){F.add(g);st.push(g);}}}return [...F];}
@@ -5369,7 +5372,7 @@ function windowSelect(x0,y0,x1,y1,crossing,mode){const cr=cv.getBoundingClientRe
  for(const e of m.e.values()){const a=S2(e.a),b=S2(e.b);if(crossing?(ins(a)||ins(b)||(a&&b&&segRect(a,b,r))):(ins(a)&&ins(b))) E.add(e.id);}
  for(const f of m.f.values()){if(crossing){if([...f.edges].some(id=>E.has(id))) F.add(f.id);}else if(f.loops[0].every(id=>ins(S2(id)))) F.add(f.id);}
  const I=new Set();for(const [id,g] of IW.by){if(crossing?g.segs.some(([a,b])=>{const sa=scr(a),sb=scr(b);return ins(sa)||ins(sb)||(sa&&sb&&segRect(sa,sb,r));}):g.verts.every(p=>ins(scr(p)))) I.add(id);}
- if(crossing){ray.setFromCamera(ndcOf((x0+x1)/2,(y0+y1)/2),Nav.camera);const h=ray.intersectObjects(MV.pick,false);if(h.length){const tg=MV.triFace[h[0].faceIndex];if(typeof tg==='string') I.add(+tg.slice(1));else F.add(tg);}}
+ if(crossing){ray.setFromCamera(ndcOf((x0+x1)/2,(y0+y1)/2),Nav.camera);const h=pickHits(ray);if(h.length){const tg=MV.triFace[h[0].faceIndex];if(typeof tg==='string') I.add(+tg.slice(1));else F.add(tg);}}
  /* con la topología oculta, curvas y superficies curvas se cogen enteras (ventana: si caben enteras; captura: si se tocan), como con un clic */
  if(S.faceStyle!=='wire'&&!S.xray&&!S.showHidden){try{allCurves();const seenC=new Set();for(const id of [...E]){const c=CURV.by.get(id);if(!c||seenC.has(c)) continue;seenC.add(c);const all=c.edges.every(x=>E.has(x));if(crossing) c.edges.forEach(x=>E.add(x));else if(!all) c.edges.forEach(x=>E.delete(x));}
   const seenS=new Set();for(const fid of [...F]){if(seenS.has(fid)) continue;const sf=surfaceOf(fid);sf.forEach(x=>seenS.add(x));if(sf.length<2) continue;const all=sf.every(x=>F.has(x));if(crossing||all) sf.forEach(x=>F.add(x));else sf.forEach(x=>F.delete(x));}
@@ -8491,7 +8494,7 @@ function rndFocus(cam){const R=RND(),b=App.model.bounds(),fw=new V3(0,0,-1).appl
  const mn=Math.max(1,Math.min(...C)),mx=Math.max(...C),md=Math.max(1,dz(b.getCenter(new V3())));return R.dof==='cerca'?mn+(md-mn)*.25:R.dof==='lejos'?mx-(mx-md)*.25:md;}
 /* modo «clic para enfocar»: el siguiente clic en la vista marca el punto nítido */
 let RNDPICK=false;
-cv.addEventListener('pointerdown',e=>{if(!RNDPICK) return;e.stopImmediatePropagation();e.preventDefault();RNDPICK=false;try{ray.setFromCamera(ndcOf(e.clientX,e.clientY),Nav.camera);const h=ray.intersectObjects(MV.pick,false);let p=h.length?h[0].point:null;if(!p){const q=new V3();if(ray.ray.intersectPlane(new THREE.Plane(new V3(0,0,1),0),q)) p=q;}
+cv.addEventListener('pointerdown',e=>{if(!RNDPICK) return;e.stopImmediatePropagation();e.preventDefault();RNDPICK=false;try{ray.setFromCamera(ndcOf(e.clientX,e.clientY),Nav.camera);const h=pickHits(ray);let p=h.length?h[0].point:null;if(!p){const q=new V3();if(ray.ray.intersectPlane(new THREE.Plane(new V3(0,0,1),0),q)) p=q;}
  if(p){RND().focus=[p.x,p.y,p.z];RND().dof='clic';saveS();toast(t('rn_focus_ok'));}}catch(x){console.warn(x);}snd();D_();},true);
 /* captura de pantalla: la vista tal cual, sin efectos ni cambios de resolución */
 function rndShot(){try{render();cv.toBlob(b=>{if(b) offerDownload((App.fileName?App.fileName+'_captura':'captura_infogeometria3d')+'.png',b);else toast(t('toast_dlno'));},'image/png');}catch(e){toast(t('toast_dlno'));}}
