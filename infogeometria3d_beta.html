@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.77-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.78-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -401,7 +401,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.77 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.78 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1155,7 +1155,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.77', APP='infoGEOMETRIA3D';
+const VERSION='0.71.78', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3008,6 +3008,11 @@ for(const k of ['pushpull','pushsurf','followme','edges','xform','boolobj','shel
    return true;};
   const E2=p.edges.filter(conv);let r;
   if(E2.length===p.edges.length){r=ap(m,p);if(open()>o0) m.fillCracks(Math.max(20,p.d*3),OLD);if(open()<=o0) {try{m._softSeams(m._last||[]);}catch(x){}return r;}m.fromJSON(sn);toastOnce(t('toast_round_no'));return false;}
+  /* mezcla de convexas y cóncavas que se cruzan en una esquina (una caja pegada a otra): primero las convexas y después el rincón, que entonces ya es un contorno seguido (rectas y arcos) y sale con la construcción directa */
+  if(E2.length&&E2.length<p.edges.length){try{const CC=p.edges.filter(q=>!E2.includes(q)).map(q=>[new V3(...q[0]),new V3(...q[1])]),tol=p.d*1.05+0.5;
+    const near=q=>CC.some(([a,b])=>{const ab=b.clone().sub(a),L2=ab.lengthSq();const tt=L2>1e-9?clamp(q.clone().sub(a).dot(ab)/L2,0,1):0;return a.clone().addScaledVector(ab,tt).distanceTo(q)<=tol;});
+    r=ap(m,{...p,edges:E2});if(r!==false&&open()<=o0){const E4=[];for(const e of m.e.values()){if(e.faces.size!==2||isSoft(m,e)) continue;const A=m.pos(e.a),B=m.pos(e.b);if(!near(A)||!near(B)) continue;const sg=[A.toArray(),B.toArray()];if(!conv(sg)) E4.push(sg);}
+     if(E4.length){r=ap(m,{...p,edges:E4});if(r!==false&&open()<=o0){try{m._softSeams(m._last||[]);}catch(x){}return r;}}}}catch(x){console.warn(x);}m.fromJSON(sn);}
   /* con aristas cóncavas: primero se intenta todo junto (el rincón se rellena con su redondeo); si la pieza no queda cerrada, solo las convexas */
   for(const k of [1,1.01,0.99,1.03]){try{r=ap(m,k===1?p:{...p,d:p.d*k});if(r!==false&&open()>o0) m.fillCracks(Math.max(20,p.d*3),OLD);if(r!==false&&open()<=o0) {try{m._softSeams(m._last||[]);}catch(x){}return r;}}catch(x){console.warn(x);}m.fromJSON(sn);}
   if(!E2.length){toastOnce(t('toast_round_conc'));return false;}
