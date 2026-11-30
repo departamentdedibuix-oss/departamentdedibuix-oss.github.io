@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.82-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.83-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -401,7 +401,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.82 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.83 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1155,7 +1155,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.82', APP='infoGEOMETRIA3D';
+const VERSION='0.71.83', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -5308,6 +5308,13 @@ function makeEdgeRound(kind){return {vcbKey:'vcb_dist',lastD:null,
     /* sin tope (rincones entrantes, que la construcción directa no hace): la mitad del lado menor de lo que rodea a las aristas */
     if(!isFinite(md)){const bb=new THREE.Box3();for(const e of L) for(const fid of e.faces){const F=m.f.get(fid);if(F) for(const v of F.loops[0]) bb.expandByPoint(m.pos(v));}const sz=bb.getSize(new V3()),dims=[sz.x,sz.y,sz.z].filter(x=>x>1).sort((a,b)=>a-b);md=dims.length?Math.max(1,Math.floor(dims[0]*0.5)):1000;}
     this._mk=key;this._mv=md;}}
+  /* dos aristas de la selección en la misma cara (la boca de un cajeado y el borde de la pieza, o el rincón y la boca): cada redondeo se come su radio de esa cara, así que no puede pasar de la mitad de lo que las separa */
+  if(L.length>1){try{const sd=(a,b,c,d2)=>{const u=b.clone().sub(a),v=d2.clone().sub(c),w=a.clone().sub(c),A=u.dot(u),B=u.dot(v),C=v.dot(v),D=u.dot(w),E=v.dot(w),den=A*C-B*B;let sc,tc;if(den<1e-9){sc=0;tc=C>1e-12?clamp(E/C,0,1):0;}else{sc=clamp((B*E-C*D)/den,0,1);tc=clamp((A*E-B*D)/den,0,1);}
+     /* afinado: con uno fijo, el mejor del otro */if(C>1e-12) tc=clamp((v.dot(a.clone().addScaledVector(u,sc).sub(c)))/C,0,1);if(A>1e-12) sc=clamp((u.dot(c.clone().addScaledVector(v,tc).sub(a)))/A,0,1);return a.clone().addScaledVector(u,sc).distanceTo(c.clone().addScaledVector(v,tc));};
+    const byF=new Map();for(const e of L) for(const fid of e.faces){if(!byF.has(fid)) byF.set(fid,[]);byF.get(fid).push(e);}let lim=Infinity;
+    for(const [,es] of byF){if(es.length<2||es.length>200) continue;for(let i=0;i<es.length;i++) for(let j=i+1;j<es.length;j++){const e1=es[i],e2=es[j];if(e1.a===e2.a||e1.a===e2.b||e1.b===e2.a||e1.b===e2.b) continue;{const c1=curveOfEdge(e1.id);if(c1&&c1===curveOfEdge(e2.id)) continue;}
+      const A1=m.pos(e1.a),B1=m.pos(e1.b),A2=m.pos(e2.a),B2=m.pos(e2.b);/* tramos de una misma curva (un círculo) muy juntos: no cuentan */const d0=sd(A1,B1,A2,B2);if(d0<1e-6) continue;const t1=B1.clone().sub(A1).normalize(),t2=B2.clone().sub(A2).normalize();if(Math.abs(t1.dot(t2))<0.5) continue;lim=Math.min(lim,d0*0.5*0.95);}}
+    if(isFinite(lim)) md=Math.min(md,Math.max(1,Math.floor(lim*1000)/1000));}catch(x){console.warn(x);}}
   this.maxD=md;this.lines=null;
   /* sin aristas de sólido: esquinas de líneas sueltas seleccionadas */
   if(!out.length&&!this.verts){const C=lineCorners(m,[...Sel.e]);if(C.length){this.lines=C;let mx2=Infinity;for(const c of C){const tm=Math.min(c.m1,c.m2)*0.999;mx2=Math.min(mx2,kind==='chamfer'?tm:tm*Math.tan(c.th/2));}this.maxD=Math.max(1,Math.floor(mx2*1000)/1000);}}
