@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.74-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.75-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -401,7 +401,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.74 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.75 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1155,7 +1155,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.74', APP='infoGEOMETRIA3D';
+const VERSION='0.71.75', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -1325,12 +1325,12 @@ let lang='es';
 const t=k=>L[k]?L[k][LI[lang]]:k;
 
 /* ============ CONFIGURACIÓN ============ */
-const DEF={ctr:true,topoOp:50,edge:0.5,edgeC:1,grid:true,axes:true,gizmo:false,theme:'light',faceStyle:'shaded',xray:false,backEdges:false,fov:40,sound:true,lang:'es',iconSet:'clasico',aa:'alto',units:'m',showHidden:false,shadows:false,sunHour:13,sunMonth:6,sunLight:50,sunDark:30,ao:false,shRays:false,penumbra:true,pro:true,lightMode:'manual',lightAz:225,lightAlt:35,shQ:3};
+const DEF={ctr:true,topoOp:50,edge:0.5,edgeC:1,grid:true,axes:true,gizmo:false,theme:'light',faceStyle:'shaded',xray:false,backEdges:false,fov:40,sound:true,lang:'es',iconSet:'clasico',aa:'alto',units:'m',showHidden:false,shadows:false,sunHour:13,sunMonth:6,sunLight:50,sunDark:30,ao:false,shRays:false,penumbra:true,pro:true,lightMode:'manual',lightAz:45,lightAlt:35,shQ:3};
 const S=Object.assign({},DEF);
 try{Object.assign(S,JSON.parse(localStorage.getItem('infogeo3d_cfg')||'{}'));}catch(e){}
 /* luz por defecto como en diédrico: el sol delante, a la izquierda y arriba (planta hacia abajo-izquierda, alzado hacia arriba-izquierda, las dos a 45°); se aplica una vez a la configuración guardada */
 if(!S.lightV2){S.lightAz=45;S.lightAlt=35;S.lightV2=1;}
-/* ejes nuevos (rojo a la derecha): el observador ha pasado al otro lado, así que el sol gira media vuelta para que la pieza siga iluminada igual (una vez) */if(!S.lightV3){S.lightAz=(((+S.lightAz||0)+180)%360+360)%360;S.lightV3=1;}
+/* las versiones 0.71.73-74 giraron el sol media vuelta al probar los ejes con el rojo a la derecha; al volver al primer octante se deshace (una vez) */if(!S.lightV4){if(S.lightV3) S.lightAz=(((+S.lightAz||0)+180)%360+360)%360;delete S.lightV3;S.lightV4=1;}
 /* las cruces de los centros de los círculos salen activadas por defecto (una vez, también con la configuración guardada) */if(!S.ctrV2){S.ctr=true;S.ctrV2=1;}
 /* topología al 50 % por defecto (una vez, también con la configuración guardada) */if(!S.topoV2){S.topoOp=50;S.topoV2=1;}
 /* el acabado ya no va con el color de pintar (es general o se asigna aparte) */if(S.mat&&typeof S.mat==='object'&&S.mat.fin){delete S.mat.fin;delete S.mat.op;if(!Object.keys(S.mat).length) S.mat=null;}
@@ -3092,11 +3092,11 @@ function mantTex(col){const k=Math.min(0.3,4096/MANT_W),W=Math.round(MANT_W*k),H
  ln(0,Y(0),W,Y(0),.9,3);ln(X(0),0,X(0),H,.9,3);
  for(let x=-MANT_W/2+100;x<MANT_W/2;x+=100){const L=x%500===0?7:4;ln(X(x),Y(0)-L,X(x),Y(0)+L,.85,1.3);}
  for(let y=-MANT_H/2+100;y<MANT_H/2;y+=100){const L=y%500===0?7:4;ln(X(0)-L,Y(y),X(0)+L,Y(y),.85,1.3);}
- /* letras derechas: se leen desde la vista de inicio (el observador en las Y negativas, la X hacia la derecha) */
- const tx2=(str,x,y,al,bl)=>{g.save();g.translate(x,y);g.textAlign=al;g.textBaseline=bl;g.fillText(str,0,0);g.restore();};
- g.fillStyle='rgba(255,255,255,.9)';g.font='bold 30px ui-monospace,Consolas,monospace';tx2('X',W-14,Y(0)-6,'right','bottom');tx2('Y',X(0)+8,14,'left','top');
- /* logotipo: INFO · el cubo escalonado del programa en isométrica · GEOMETRIA, en blanco translúcido como las líneas de la mantilla, en la esquina de delante a la derecha (se lee desde la vista de inicio) */
- {g.save();g.translate(W-40,H-34);g.font='60px Audiowide,sans-serif';g.textBaseline='alphabetic';
+ /* letras giradas media vuelta: se leen derechas desde el primer octante (la vista de inicio) */
+ const tx2=(str,x,y,al,bl)=>{g.save();g.translate(x,y);g.rotate(Math.PI);g.textAlign=al;g.textBaseline=bl;g.fillText(str,0,0);g.restore();};
+ g.fillStyle='rgba(255,255,255,.9)';g.font='bold 30px ui-monospace,Consolas,monospace';tx2('X',W-14,Y(0)+6,'left','bottom');tx2('Y',X(0)-8,14,'left','bottom');
+ /* logotipo: INFO · el cubo escalonado del programa en isométrica · GEOMETRIA, en blanco translúcido como las líneas de la mantilla (girado para leerse desde el primer octante) */
+ {g.save();g.translate(40,34);g.rotate(Math.PI);g.font='60px Audiowide,sans-serif';g.textBaseline='alphabetic';
   const wI=g.measureText('INFO').width,wG=g.measureText('GEOMETRIA').width,U=8.6,KX=1.2247*U,KY=0.7071*U,cw=6*KX,gap=14,cap=43;
   let x0=-(wI+gap+cw+gap+wG);g.fillStyle='rgba(240,248,242,.5)';g.textAlign='left';g.fillText('INFO',x0,0);g.fillText('GEOMETRIA',x0+wI+gap+cw+gap,0);
   /* isométrica de verdad: las tres aristas del cubo miden lo mismo en el dibujo (L), y el contorno es un hexágono regular de lado = radio = 3L */
@@ -3162,7 +3162,7 @@ const AXU={res:{value:new THREE.Vector2(1000,800)},w:{value:1.5}};
 // vista del modelo
 const MV={group:new THREE.Group(),pick:[],triFace:[],triN:[],edgeMat:new LineMaterial({color:0xf2f5fa,linewidth:S.edge,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3}),backMat:lmat({color:0xf2f5fa,linewidth:1,dashed:true,dashSize:40,gapSize:35,depthTest:false,transparent:true,opacity:.4})};
 scene.add(MV.group);
-const FACE_FRONT=new THREE.Color('#c3cddb'), FACE_BACK=new THREE.Color('#7a74a6'), LIGHT=new V3(-.35,.6,.72).normalize();
+const FACE_FRONT=new THREE.Color('#c3cddb'), FACE_BACK=new THREE.Color('#7a74a6'), LIGHT=new V3(.35,-.6,.72).normalize();
 function triFace(m,f){
  const n=f.normal,up=Math.abs(n.z)<.9?new V3(0,0,1):new V3(1,0,0);
  const u=new V3().crossVectors(up,n).normalize(),v=new V3().crossVectors(n,u);
@@ -3449,7 +3449,7 @@ function edgePieces(a,b,tp,u,out){const P={dash:[6,3],dashdot:[12,2.5,1,2.5],dot
 /* ---------- acabados: reflejo del cielo y del suelo (un entorno pintado por código) ---------- */
 const ENV={};
 function envCube(sz,soft){const k=sz+'|'+soft+'|'+(S.theme||'');if(ENV[k]) return ENV[k];if(!THREE.CubeTexture) return null;
- const LD0=(()=>{try{return (LIT()?sunVec().v:LIGHT).clone().normalize();}catch(x){return new V3(-.4,.5,.75).normalize();}})();
+ const LD0=(()=>{try{return (LIT()?sunVec().v:LIGHT).clone().normalize();}catch(x){return new V3(.4,-.5,.75).normalize();}})();
  const sky=(r)=>{/* r: dirección en el mundo (Z arriba) */const z=r.z;let c;if(z>=0){const t=Math.pow(z,.6);c=[214+(176-214)*t,226+(204-226)*t,238+(240-238)*t];}else{const t=Math.min(1,-z*3);c=[200+(132-200)*t,198+(130-198)*t,192+(126-192)*t];}
   const sd=Math.max(0,r.dot(LD0)),sp=soft?Math.pow(sd,6)*90:Math.pow(sd,180)*600+Math.pow(sd,12)*40;return c.map(v=>Math.min(255,v+sp));};
  const dirOf=(f,u,v)=>[[1,-v,-u],[-1,-v,u],[u,1,v],[u,-1,-v],[u,-v,1],[-u,-v,-1]][f];
@@ -3739,10 +3739,9 @@ const Tween={a:null,
   Nav.target.lerpVectors(a.f.t,a.to.t,e);Nav.q.slerpQuaternions(a.f.q,a.to.q,e);Nav.dist=a.f.d+(a.to.d-a.f.d)*e;Nav.vh=a.f.vh+(a.to.vh-a.f.vh)*e;Nav.update();
   if(k>=1) this.a=null;}};
 
-/* ejes como en los programas de CAD: el rojo (X) hacia la derecha, el verde (Y) hacia el fondo a la izquierda y el azul (Z) arriba. El observador está en las X e Y negativas:
-   el alzado mira el plano XZ desde las Y negativas (X a la derecha), la planta desde arriba con la misma X que el alzado (Y hacia arriba),
-   el perfil izquierdo desde las X negativas (a la izquierda del alzado) y el derecho desde las positivas */
-const VIEWS={top:[[0,0,1],[0,1,0]],front:[[0,-1,0],[0,0,1]],back:[[0,1,0],[0,0,1]],left:[[-1,0,0],[0,0,1]],right:[[1,0,0],[0,0,1]],iso:[[-1,-1,1],[0,0,1]],conic:[[-1,-1,1],[0,0,1]],bottom:[[0,0,-1],[0,-1,0]]};
+/* vistas desde el primer octante (X, Y y Z positivos hacia el que mira): el alzado anterior mira el plano XZ desde las Y positivas, la planta superior desde arriba
+   con la misma X que el alzado, el perfil izquierdo desde las X positivas (a la izquierda del alzado) y el derecho desde las negativas */
+const VIEWS={top:[[0,0,1],[0,-1,0]],front:[[0,1,0],[0,0,1]],back:[[0,-1,0],[0,0,1]],left:[[1,0,0],[0,0,1]],right:[[-1,0,0],[0,0,1]],iso:[[1,1,1],[0,0,1]],conic:[[1,1,1],[0,0,1]],bottom:[[0,0,-1],[0,1,0]]};
 function fitState(q){
  let b=App.model.empty?new THREE.Box3(new V3(-2000,-2000,0),new V3(2000,2000,1500)):App.model.bounds();
  if(b.getSize(new V3()).length()<10) b.expandByScalar(500);
@@ -3767,8 +3766,8 @@ function fitAll(src){Tween.start(fitState(Nav.q.clone()));R('fit',src||'button')
 /* vista de partida (al arrancar, con Archivo nuevo y con «Vista inicial»): cónica y de tres cuartos, con la línea del horizonte a la vista
    (un quinto de cielo arriba) y el modelo por debajo del centro, para que se vea bien la cara de arriba (en el cubo, la tapa sale a un tercio de la arista).
    La altura del horizonte solo depende de la inclinación de la cámara; lo bajo que queda el modelo, de hacia dónde mira */
-/* vista de arranque: de tres cuartos, con el rojo hacia la derecha y el verde hacia la izquierda (el observador en las X e Y negativas) */
-function startQ(){const f=0.2,th=Math.atan(Nav.tanH()*(1-2*f)),a=rad(225);return quatLook(new V3(Math.cos(th)*Math.cos(a),Math.cos(th)*Math.sin(a),Math.sin(th)),new V3(0,0,1));}
+/* vista de arranque: desde el primer octante (X, Y y Z positivos hacia el que mira), como el triedro de los libros de dibujo técnico */
+function startQ(){const f=0.2,th=Math.atan(Nav.tanH()*(1-2*f)),a=rad(45);return quatLook(new V3(Math.cos(th)*Math.cos(a),Math.cos(th)*Math.sin(a),Math.sin(th)),new V3(0,0,1));}
 function startState(){const g=0.67,k=1.2,q=startQ(),fs=fitState(q);fs.d*=k;fs.vh*=k;fs.t.addScaledVector(new V3(0,1,0).applyQuaternion(q),(g-0.5)*2*fs.d*Nav.tanH());return fs;}
 function startView(anim=true){if(Nav.ortho){try{setProj(false,false);}catch(e){console.warn(e);}}const fs=startState();
  if(anim) Tween.start(fs);else{Nav.q.copy(fs.q);Nav.target.copy(fs.t);Nav.dist=fs.d;Nav.vh=fs.vh;Nav.update();}App.view='conic';try{updateViewUI();}catch(e){}}
@@ -3797,7 +3796,7 @@ const GZ={size:112,margin:10,scene:new THREE.Scene(),cam:new THREE.OrthographicC
  const mkLabel=(txt,col)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
   x.fillStyle=col;x.beginPath();x.arc(32,32,26,0,7);x.fill();x.fillStyle='#fff';x.font='bold 34px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,32,34);
   const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false}));s.scale.set(.46,.46,1);return s;};
- /* clic en la punta positiva de cada eje: la vista que mira desde ese lado (con los ejes nuevos, +X es el perfil derecho y +Y la vista posterior) */[['X',[1,0,0],'#d84a4a','right','left'],['Y',[0,1,0],'#2f9e5c','back','front'],['Z',[0,0,1],'#3d78dc','top','bottom']].forEach(([n,d,col,vp,vn])=>{
+ [['X',[1,0,0],'#d84a4a','left','right'],['Y',[0,1,0],'#2f9e5c','front','back'],['Z',[0,0,1],'#3d78dc','top','bottom']].forEach(([n,d,col,vp,vn])=>{
   const dir=new V3(...d),c=new THREE.Color(col),mat=new THREE.MeshBasicMaterial({color:c});
   const cyl=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.8,10),mat);cyl.quaternion.setFromUnitVectors(new V3(0,1,0),dir);cyl.position.copy(dir).multiplyScalar(.4);
   const cone=new THREE.Mesh(new THREE.ConeGeometry(.14,.32,14),mat);cone.quaternion.copy(cyl.quaternion);cone.position.copy(dir).multiplyScalar(.95);
@@ -6004,7 +6003,7 @@ Object.assign(L,{sec_align:['Alinear','Alinear','Align'],t_align:['Alinear con o
  h_align1:['Alinear: clic en el cuerpo de referencia','Alinear: clic en el cos de referència','Align: click the reference body'],
  h_align2:['Alinear: elige en el panel cómo se alinea cada eje · Intro acepta · Esc cancela','Alinear: tria al panell com s\'alinea cada eix · Intro accepta · Esc cancel·la','Align: choose each axis in the panel · Enter accepts · Esc cancels'],
  h_align3:['Alinear: el número naranja es la referencia (cámbiala en el panel o con un clic en otro cuerpo) · Intro acepta · Esc cancela','Alinear: el número taronja és la referència (canvia-la al panell o amb un clic en un altre cos) · Intro accepta · Esc cancel·la','Align: the orange number is the reference (change it in the panel or click another body) · Enter accepts · Esc cancels'],
- al_none:['No','No','No'],al_mid:['Centro','Centre','Center'],al_x_min:['Izquierda','Esquerra','Left'],al_x_max:['Derecha','Dreta','Right'],al_y_min:['Delante','Davant','Front'],al_y_max:['Detrás','Darrere','Back'],al_z_min:['Abajo','Baix','Bottom'],al_z_max:['Arriba','Dalt','Top'],
+ al_none:['No','No','No'],al_mid:['Centro','Centre','Center'],/* con la vista del primer octante, la X menor queda a la derecha y la Y menor al fondo: los nombres siguen lo que se ve */al_x_min:['Derecha','Dreta','Right'],al_x_max:['Izquierda','Esquerra','Left'],al_y_min:['Detrás','Darrere','Back'],al_y_max:['Delante','Davant','Front'],al_z_min:['Abajo','Baix','Bottom'],al_z_max:['Arriba','Dalt','Top'],
  al_grouped:['Lo he agrupado para tratarlo como una sola pieza','L\'he agrupat per a tractar-lo com una sola peça','Grouped so it works as a single piece'],al_on:['Encima','Damunt','On top'],al_under:['Debajo','Davall','Below'],
  al_ok:['Aceptar','Acceptar','OK'],al_cancel:['Cancelar','Cancel·lar','Cancel'],al_title:['Alinear','Alinear','Align'],al_ref:['Referencia:','Referència:','Reference:'],al_ref_tt:['Este cuerpo se queda quieto y los demás se alinean con él','Aquest cos es queda quiet i els altres s\'alineen amb ell','This body stays put and the others align to it'],
  al_same:['Haz clic en otro cuerpo: ese ya es el que mueves','Fes clic en un altre cos: eixe ja és el que mous','Click another body: that one is the one you are moving'],
@@ -6058,7 +6057,7 @@ Tools.list.align={vcbKey:'measures',
  panel(on){let el=this.el;if(!on){if(el) el.style.display='none';return;}
   if(!el){el=this.el=document.createElement('div');el.id='alignPanel';el.style.cssText='position:fixed;z-index:72;display:none;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:var(--panel);color:var(--txt);border:1px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.32);font:13px/1.2 system-ui,sans-serif;user-select:none';
    el.onpointerdown=e=>e.stopPropagation();el.onwheel=e=>e.stopPropagation();document.body.appendChild(el);}
-  const AX=[['x','#e5484d',['none','min','mid','max']],['y','#30a46c',['none','min','mid','max']],['z','#3d78dc',['none','min','mid','max','on','under']]];
+  const AX=[['x','#e5484d',['none','max','mid','min']],['y','#30a46c',['none','max','mid','min']],['z','#3d78dc',['none','min','mid','max','on','under']]];
   const mu=this.multi,refRow=mu?'<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap"><span style="margin-right:4px">'+t('al_ref')+'</span>'+mu.ids.map((id,n)=>'<button type="button" data-ref="'+id+'" data-tip-text="'+t('al_ref_tt')+'" style="cursor:pointer;min-width:30px;padding:5px 8px;border-radius:7px;border:1px solid '+(mu.ref===id?'#f0892b':'var(--line)')+';font:inherit;font-weight:700;'+(mu.ref===id?'background:#f0892b;color:#fff':'background:var(--panel2);color:var(--txt)')+'">'+(n+1)+'</button>').join('')+'</div>':'';
   el.innerHTML='<b style="font-size:14px;margin-bottom:2px">'+t('al_title')+'</b>'+refRow+AX.map(([k,c,ops])=>'<div style="display:flex;align-items:center;gap:4px"><b style="width:18px;color:'+c+'">'+k.toUpperCase()+'</b>'+ops.map(o=>'<button type="button" data-ax="'+k+'" data-o="'+o+'" style="cursor:pointer;padding:5px 8px;border-radius:7px;border:1px solid var(--line);font:inherit;transition:transform .08s;'+(this.mode[k]===o?'background:var(--acc);color:#fff;border-color:var(--acc)':'background:var(--panel2);color:var(--txt)')+'">'+t(o==='min'||o==='max'?'al_'+k+'_'+o:'al_'+o)+'</button>').join('')+'</div>').join('')+
    '<div style="display:flex;gap:6px;justify-content:flex-end;margin-top:4px"><button type="button" data-a="cancel" style="cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font:inherit">'+t('al_cancel')+' <kbd>Esc</kbd></button><button type="button" data-a="ok" style="cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;font:inherit;font-weight:600">'+t('al_ok')+' <kbd style="background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.5)">Intro</kbd></button></div>';
@@ -8596,9 +8595,8 @@ function envHTML(){
  <div class="tsub">${t('l_fogh')}</div>
  <label class="tchk"><input type="checkbox" data-tact="tog:fogOn" ${S.fogOn?'checked':''}>${t('l_fogon')}</label>
  ${sl('fogA','l_fog',0,100,1,S.fogA!=null?+S.fogA:50,(S.fogA!=null?+S.fogA:50)+' %',!S.fogOn)}${sl('fogN','l_fogn',0,200,1,S.fogN!=null?+S.fogN:0,(S.fogN!=null?+S.fogN:0)+' m',!S.fogOn)}`;}
-/* el observador está en las Y negativas: en la planta, lo que está más cerca de él (Y negativas) queda más lejos de la LT; la X va hacia la derecha */
-function lightPos(){const v=sunVec(),az=Math.atan2(v.v.x,v.v.y),c=Math.cos(v.alt),x=52*c*Math.sin(az),yd=c*Math.cos(az),sr=52*Math.sqrt(Math.max(0,1-yd*yd));
- return {x:x.toFixed(1),y:(66-52*yd).toFixed(1),z:(-52*Math.sin(v.alt)).toFixed(1),ax:((x<-0.5?-1:1)*52*c).toFixed(1),pr:(52*c).toFixed(1),sec:sr>0.5?`M${(-sr).toFixed(1)} 0A${sr.toFixed(1)} ${sr.toFixed(1)} 0 0 1 ${sr.toFixed(1)} 0`:''};}
+function lightPos(){const v=sunVec(),az=Math.atan2(v.v.x,v.v.y),c=Math.cos(v.alt),x=-52*c*Math.sin(az),yd=c*Math.cos(az),sr=52*Math.sqrt(Math.max(0,1-yd*yd));
+ return {x:x.toFixed(1),y:(66+52*yd).toFixed(1),z:(-52*Math.sin(v.alt)).toFixed(1),ax:((x<-0.5?-1:1)*52*c).toFixed(1),pr:(52*c).toFixed(1),sec:sr>0.5?`M${(-sr).toFixed(1)} 0A${sr.toFixed(1)} ${sr.toFixed(1)} 0 0 1 ${sr.toFixed(1)} 0`:''};}
 function lightSync(){const P=lightPos();
  document.querySelectorAll('.lcsvg').forEach(svg=>{const A=(sel,o)=>{const el=svg.querySelector(sel);if(el) for(const k in o) el.setAttribute(k,o[k]);};
   A('.lc-d1',{cx:P.x,cy:P.y});A('.lc-d2',{cx:P.x,cy:P.z});A('.lc-l1',{x2:P.x,y2:P.y});A('.lc-l2',{x2:P.x,y2:P.z});A('.lc-ref',{x1:P.x,y1:P.z,x2:P.x,y2:P.y});A('.lc-ab',{cx:P.ax,cy:P.z});A('.lc-par',{r:P.pr});A('.lc-sec',{d:P.sec});});
@@ -8629,10 +8627,10 @@ function lightCompassBind(root){root.addEventListener('pointerdown',e=>{const sv
   const set=ev=>{const q=loc(ev);if(S.lightMode!=='manual'){const sv=sunVec();S.lightAz=Math.round((Math.atan2(sv.v.x,sv.v.y)*180/Math.PI+360)%360);S.lightAlt=Math.round(clamp(sv.alt*180/Math.PI,15,89));S.lightMode='manual';changed=true;}
    /* bóveda celeste: el punto se mueve libre por la planta (rumbo y altura) y por el alzado (altura y posición) */
    /* bóveda celeste (solo la mitad superior): en planta el punto va libre y decide delante/detrás; en alzado va libre por el semicírculo y conserva el lado */
-   if(view==='pla'){let x=q.x/52,y=-(q.y-66)/52;const r=Math.hypot(x,y);if(r>1){x/=r;y/=r;}if(Math.hypot(x,y)>1e-3) S.lightAz=(Math.atan2(x,y)*180/Math.PI+360)%360;S.lightAlt=clamp(Math.acos(clamp(Math.hypot(x,y),0,1))*180/Math.PI,15,89);}
+   if(view==='pla'){let x=-q.x/52,y=(q.y-66)/52;const r=Math.hypot(x,y);if(r>1){x/=r;y/=r;}if(Math.hypot(x,y)>1e-3) S.lightAz=(Math.atan2(x,y)*180/Math.PI+360)%360;S.lightAlt=clamp(Math.acos(clamp(Math.hypot(x,y),0,1))*180/Math.PI,15,89);}
    else{let x=q.x/52,z=clamp(-q.y/52,0,1);const r=Math.hypot(x,z);if(r>1){x/=r;z/=r;}const alt=clamp(Math.asin(z)*180/Math.PI,15,89),c=Math.cos(alt*Math.PI/180);
     /* mitad anterior (hacia el observador, lejos de la LT en planta) salvo que la planta lo haya puesto detrás */
-    /* el observador está al sur (Y negativas): «detrás» del plano es el norte */const post=Math.cos((S.lightAlt||0)*Math.PI/180)*Math.cos((S.lightAz||0)*Math.PI/180)>0.03,sx=clamp(x/(c||1e-6),-1,1),yd=Math.sqrt(Math.max(0,1-sx*sx))*(post?1:-1);S.lightAlt=alt;S.lightAz=(Math.atan2(sx,yd)*180/Math.PI+360)%360;}
+    /* el observador está al norte (Y positivas): «detrás» del plano es el sur */const post=Math.cos((S.lightAlt||0)*Math.PI/180)*Math.cos((S.lightAz||0)*Math.PI/180)<-0.03,sx=clamp(-x/(c||1e-6),-1,1),yd=Math.sqrt(Math.max(0,1-sx*sx))*(post?-1:1);S.lightAlt=alt;S.lightAz=(Math.atan2(sx,yd)*180/Math.PI+360)%360;}
    lightLater();lightSync();};
   let changed=false;window.__lDrag=true;set(e);const mv=ev=>set(ev),up=()=>{window.__lDrag=false;svg.removeEventListener('pointermove',mv);svg.removeEventListener('pointerup',up);svg.removeEventListener('pointercancel',up);R('opt',{k:'lightDir',v:[S.lightAz,S.lightAlt]});snd();if(changed) lightRefresh();};
   svg.addEventListener('pointermove',mv);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);});}
@@ -8750,7 +8748,7 @@ function openCfg(){const th=THEMES[S.theme]?S.theme:'dark',isMod=k=>!!(S.custom&
 /* ============ RENDER (cámara): encuadres de 1, 2 y 3 puntos, líneas de fuga, curvilínea, profundidad de campo y render por bloques ============ */
 function RND(){if(!S.rnd||typeof S.rnd!=='object') S.rnd={};const d={res:1920,curv:0,dof:'no',fug:false,hq:false,focus:null};for(const k in d) if(S.rnd[k]===undefined) S.rnd[k]=d[k];return S.rnd;}
 /* encuadre automático de la cámara (siempre en cónica): 1 punto, frontal; 2 puntos, de esquina con la cámara a nivel; 3 puntos, aérea */
-function rndCam(k){if(Nav.ortho){try{setProj(false);}catch(e){}}const D={p1:[0,-1,0],p2:[-1,-1,0],p3:[-1,-1,1.15],p3b:[-1,-1,-0.55]}[k];if(!D) return;
+function rndCam(k){if(Nav.ortho){try{setProj(false);}catch(e){}}const D={p1:[0,1,0],p2:[1,1,0],p3:[1,1,1.15],p3b:[1,1,-0.55]}[k];if(!D) return;
  const dir=new V3(...D).normalize();Tween.a=null;const fs=fitState(quatLook(dir,new V3(0,0,1)));fs.d*=1.08;fs.vh*=1.08;Tween.start(fs);App.view='conic';try{updateViewUI();}catch(e){}snd();D_();}
 function D_(){D();try{refreshTray(true);}catch(e){}}
 /* punto de fuga de una dirección: dónde se ve en pantalla un punto infinitamente lejano en esa dirección (null si es paralela al cuadro) */
