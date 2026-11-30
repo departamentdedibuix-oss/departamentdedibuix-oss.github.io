@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.95-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.96-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -403,7 +403,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.95 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.96 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1157,7 +1157,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.95', APP='infoGEOMETRIA3D';
+const VERSION='0.71.96', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3139,14 +3139,14 @@ const GFADE={value:new THREE.Vector2(1e9,2e9)};const GRID={};const gridGroup=new
 /* alfombrilla de la rejilla (tema ZBrush): el cuadrado de la rejilla en verde oscuro; fuera, el suelo gris. Se pinta como fondo, justo después del cielo, sin profundidad (como la mantilla) */
 /* el suelo del tema Estudio: un foco que ilumina el suelo alrededor del modelo y se va apagando hacia fuera, hasta fundirse con el suelo del cielo
    (como en el taller pop-up). Así el suelo se lee como un suelo y no como un vacío. El centro y el tamaño los da el modelo */
-const GLOW={c:new THREE.Vector2(0,0),r:3000};
+const GLOW={c:new THREE.Vector2(0,0),r:3000};if(!S.glowV2){S.glowV2=1;S.glowR=15000;S.glowK=100;S.glowSoft=100;S.glowX=0;S.glowY=0;S.glowShow=false;}
 const GMAT=(()=>{/* sin «transparent»: así se pinta como fondo, antes que las piezas; la mezcla con el cielo se hace a mano */const mat=new THREE.ShaderMaterial({transparent:false,blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendEquation:THREE.AddEquation,depthTest:false,depthWrite:false,
  uniforms:{uIn:{value:0},uK:{value:1},uC:{value:GLOW.c},uR:{value:GLOW.r},uNear:{value:new THREE.Color('#3f5541')},uFar:{value:new THREE.Color('#1c241d')},uOut:{value:new THREE.Color('#0e0e0e')}},
  vertexShader:'varying vec2 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xy;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:'uniform vec2 uC;uniform float uR,uIn,uK;uniform vec3 uNear,uFar,uOut;varying vec2 vW;void main(){float d=distance(vW,uC)/uR;float g=1.0-smoothstep(uIn,1.0,d);vec3 c=mix(uFar,uNear,clamp(g*g*(3.0-2.0*g)*uK,0.0,2.0));float a=1.0-smoothstep(1.0,2.6,d);gl_FragColor=vec4(mix(uOut,c,a),a);\n#include <colorspace_fragment>\n}'});
  /* compatibilidad: material.color sigue existiendo (es el color de la luz del foco) */mat.color=mat.uniforms.uNear.value;
  const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat);m.renderOrder=-60;m.frustumCulled=false;m.visible=false;scene.add(m);return m;})();
-function glowUpd(){try{const cx=+S.glowX||0,cy=+S.glowY||0,r=Math.max(200,S.glowR!=null?+S.glowR:8000),U=GMAT.material.uniforms;U.uK.value=(S.glowK!=null?+S.glowK:100)/100;U.uIn.value=clamp(1-(S.glowSoft!=null?+S.glowSoft:70)/100,0,0.95);
+function glowUpd(){try{const cx=+S.glowX||0,cy=+S.glowY||0,r=Math.max(200,S.glowR!=null?+S.glowR:15000),U=GMAT.material.uniforms;U.uK.value=(S.glowK!=null?+S.glowK:100)/100;U.uIn.value=clamp(1-(S.glowSoft!=null?+S.glowSoft:100)/100,0,0.95);
  GLOW.c.set(cx,cy);GLOW.r=r;GMAT.material.uniforms.uR.value=r;GMAT.position.x=cx;GMAT.position.y=cy;const k=r*2.7;GMAT.scale.set(k,k,1);}catch(e){}}
 (function buildGrid(){const ext=10000,minor=100,major=1000,pm=[],pM=[];
  for(let i=-ext;i<=ext;i+=minor){if(i===0) continue;const a=(i%major===0)?pM:pm;a.push(-ext,i,0,ext,i,0,i,-ext,0,i,ext,0);}
@@ -3208,7 +3208,7 @@ function mantBuild(){for(const c of [...MANT.g.children]){MANT.g.remove(c);c.geo
  /* se pinta como fondo, justo después del cielo y sin profundidad: nada apoyado en el suelo puede pelearse con ella (sin parpadeos). Marca su zona en el stencil (2) para que la rejilla del suelo no se pinte encima */
  const mat=new THREE.MeshBasicMaterial({map:tx,depthTest:false,depthWrite:false});try{mat.stencilWrite=true;mat.stencilRef=2;mat.stencilFunc=THREE.AlwaysStencilFunc;mat.stencilZPass=THREE.ReplaceStencilOp;}catch(e){}
  const mesh=new THREE.Mesh(geo,mat);mesh.renderOrder=-50;mesh.frustumCulled=false;MANT.g.add(mesh);}
-function updMant(){const on=!!S.mant;MANT.g.visible=on;if(!on) return;const key=mantCol()+'|'+mantSz().join('x');if(MANT.key!==key){MANT.key=key;try{mantBuild();}catch(e){console.warn(e);}}
+function updMant(){S.mant=false;const on=false;MANT.g.visible=on;if(!on) return;const key=mantCol()+'|'+mantSz().join('x');if(MANT.key!==key){MANT.key=key;try{mantBuild();}catch(e){console.warn(e);}}
  /* un pelo por debajo del suelo (lo que se apoya en z = 0 y sus sombras quedan encima) y por encima de la rejilla, que así no se ve dentro de la mantilla */
  MANT.g.position.z=0;}
 try{document.fonts&&document.fonts.ready.then(()=>{MANT.key='';D&&D();});}catch(e){}
@@ -3746,7 +3746,7 @@ function skyTint(){try{const u=SKY.material.uniforms,V=themeVal,TN=lightTint(),t
   hor.lerp(sc.clone().multiply(new THREE.Color(1,0.82,0.7)),0.15*TN.warm).lerp(ac,0.08*TN.cold);top.lerp(top.clone().multiply(ac),0.3);if(TN.warm>0) top.lerp(new THREE.Color(0.55,0.45,0.6),0.08*TN.warm);
   gnd.lerp(gnd.clone().multiply(sc),0.9);if(TN.dim<1){top.multiplyScalar(0.55);hor.multiplyScalar(0.75);gnd.multiplyScalar(0.7);}}
  /* nubes y suelo realista: toman el color de la luz (doradas al ocaso, con la cara en sombra lila) */
- {const dk=S.theme!=='light',sc=new THREE.Color(TN.sun[0],TN.sun[1],TN.sun[2]);u.uCloud.value=S.skyCl?1:0;u.uGndT.value=+S.gndT||0;u.uDark.value=dk?1:0;u.uGndK.value.copy(sc);
+ {const dk=S.theme!=='light',sc=new THREE.Color(TN.sun[0],TN.sun[1],TN.sun[2]);u.uCloud.value=S.skyCl&&S.theme!=='zbrush'?1:0;u.uGndT.value=+S.gndT||0;u.uDark.value=dk?1:0;u.uGndK.value.copy(sc);
   const cl=new THREE.Color(1,1,1).lerp(hor.clone().multiply(sc),0.55*TN.warm),cs=new THREE.Color('#c3c8d6').lerp(top,0.35);if(dk){cl.multiplyScalar(0.32);cs.multiplyScalar(0.25);}u.uCloudC.value.copy(cl);u.uCloudS.value.copy(cs);}
  u.uTop.value.copy(top);u.uHor.value.copy(hor);u.uGnd.value.copy(gnd);u.uGndF.value.copy(gnd).lerp(hor,.35);}catch(e){}}
 function updateLight(){skyTint();const on=LIT();SUN.visible=on&&S.lightSrc!=='studio';HEMI.visible=false;SUN.castShadow=on;CATCH.visible=on&&S.faceStyle!=='wire';
@@ -8835,7 +8835,7 @@ function northLine(){const on=!!S.showNorth||App.tool==='northset';const b=App.m
 /* ============ ILUMINACIÓN: panel compartido (bandeja y desplegable de la barra) ============ */
 function lightHTML(){const LP=lightPos();const hh=Math.floor(S.sunHour),mm=Math.round((S.sunHour-hh)*60),MES=t('p_months').split(','),man=S.lightMode==='manual',q=S.shQ||3;
  const sl=(k,lab,min,max,st,val,txt,dis)=>`<div class="tsl${dis?' dis':''}"><span>${t(lab)}</span><input type="range" data-sun="${k}" min="${min}" max="${max}" step="${st}" value="${val}" ${dis?'disabled':''}><b data-lv="${k}">${txt}</b></div>`;
- const src=S.lightSrc||'sun',SRC=`<div class="trow lsrc">${[['sun','l_src_sun'],['studio','l_src_stu'],['both','l_src_both']].map(([k,l])=>`<button class="tbtn${src===k?' on':''}" data-tact="lsrc:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>`;
+ const src=S.lightSrc||'sun',SRC=`<div class="trow lsrc">${[['sun','l_src_sun'],['studio','l_src_stu']].map(([k,l])=>`<button class="tbtn${src===k?' on':''}" data-tact="lsrc:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>`;
  let SH=`<label class="tchk" data-tip-text="${t('l_techsh_tip')}"><input type="checkbox" data-tact="tog:techSh" ${S.techSh?'checked':''}>${t('l_techsh')}</label>
  ${S.techSh?sl('techFill','l_tfill',0,100,1,S.techFill!=null?+S.techFill:30,(S.techFill!=null?+S.techFill:30)+' %')+sl('techLine','l_tline',0,3,0.25,S.techLine!=null?+S.techLine:0.5,(S.techLine!=null?+S.techLine:0.5)?(S.techLine!=null?+S.techLine:0.5)+' px':t('l_fogoff')):''}
  <label class="tchk"><input type="checkbox" data-tact="tog:shadows" ${S.shadows?'checked':''}>${t('s_shadows')}</label>
@@ -8876,13 +8876,12 @@ function lightHTML(){const LP=lightPos();const hh=Math.floor(S.sunHour),mm=Math.
 /* panel Entorno: cielo, suelo (con la mantilla) y niebla */
 function envHTML(){
  const sl=(k,lab,min,max,st,val,txt,dis)=>`<div class="tsl${dis?' dis':''}"><span>${t(lab)}</span><input type="range" data-sun="${k}" min="${min}" max="${max}" step="${st}" value="${val}" ${dis?'disabled':''}><b data-lv="${k}">${txt}</b></div>`;
- return ` <div class="tsub">${t('l_skyh')}</div>
- <div class="trow">${[[0,'l_sky0'],[1,'l_sky1']].map(([k,l])=>`<button class="tbtn${(S.skyCl?1:0)===k?' on':''}" data-tact="sky:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>
+ const zb=S.theme==='zbrush';return `${zb?'':`<div class="tsub">${t('l_skyh')}</div>
+ <div class="trow">${[[0,'l_sky0'],[1,'l_sky1']].map(([k,l])=>`<button class="tbtn${(S.skyCl?1:0)===k?' on':''}" data-tact="sky:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>`}
  <div class="tsub">${t('l_gndh')}</div>
- <div class="tgrid g3">${[[0,'l_g0'],[1,'l_g1'],[2,'l_g2'],[3,'l_g3'],[4,'l_g4'],[5,'l_g5']].map(([k,l])=>`<button class="tbtn${(+S.gndT||0)===k?' on':''}" data-tact="gnd:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div><div class="tgrid g3" style="margin-top:6px"><button class="tbtn${S.mant?' on':''}" data-tact="mant:tog" data-tip-text="${t('l_mant_tt')}">${t('l_mant')}</button><div style="display:flex;gap:6px">${[['g','l_mcg'],['b','l_mcb']].map(([k,l])=>`<button class="tbtn${mantCol().toLowerCase()===MANT_COL[k]?' on':''}" style="flex:1;min-width:0;padding:5px" data-tact="mant:${k}" data-tip-text="${t(l)}"><span style="display:block;width:100%;height:100%;min-height:22px;border-radius:5px;background:${MANT_COL[k]}"></span></button>`).join('')}</div><div style="display:flex;gap:6px"><label class="tbtn${S.mant&&!Object.values(MANT_COL).includes(mantCol().toLowerCase())?' on':''}" style="position:relative;flex:1;min-width:0;padding:4px;display:flex;align-items:center;justify-content:center;cursor:pointer" data-tip-text="${t('l_mcx')}"><span style="position:relative;width:28px;height:28px;border-radius:50%;background:conic-gradient(#f33,#f3f,#33f,#3ff,#3f3,#ff3,#f33);box-shadow:0 0 0 1px rgba(0,0,0,.18)"><span style="position:absolute;inset:6px;border-radius:50%;background:${mantCol()};box-shadow:0 0 0 2px #fff"></span></span><input type="color" value="${mantCol()}" data-mcol="1" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0"></label><select class="tbtn" data-msz="1" data-tip-text="${t('l_msz')}" style="flex:1;min-width:0;padding:2px 4px;font:inherit;cursor:pointer;text-align:center">${MANT_SZ.map(([w,h],k)=>`<option value="${k}" ${mantSz()[0]===w?'selected':''}>${w/1000}×${h/1000}</option>`).join('')}</select></div></div>
- ${(S.theme==='zbrush')?`<div class="tsub">${t('gl_h')}</div>${sl('glowR','gl_r',500,40000,100,S.glowR!=null?+S.glowR:8000,glowRTxt())}${sl('glowK','gl_k',0,200,1,S.glowK!=null?+S.glowK:100,(S.glowK!=null?+S.glowK:100)+' %')}${sl('glowSoft','gl_s',0,100,1,S.glowSoft!=null?+S.glowSoft:70,(S.glowSoft!=null?+S.glowSoft:70)+' %')}
+ <div class="tgrid g3">${[[0,'l_g0'],[1,'l_g1'],[2,'l_g2'],[3,'l_g3'],[4,'l_g4'],[5,'l_g5']].map(([k,l])=>`<button class="tbtn${(+S.gndT||0)===k?' on':''}" data-tact="gnd:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>
+ ${(S.theme==='zbrush')?`<div class="tsub">${t('gl_h')}</div>${sl('glowR','gl_r',500,40000,100,S.glowR!=null?+S.glowR:15000,glowRTxt())}${sl('glowK','gl_k',0,200,1,S.glowK!=null?+S.glowK:100,(S.glowK!=null?+S.glowK:100)+' %')}${sl('glowSoft','gl_s',0,100,1,S.glowSoft!=null?+S.glowSoft:100,(S.glowSoft!=null?+S.glowSoft:100)+' %')}
  <label class="tchk" data-tip-text="${t('gl_show_tt')}"><input type="checkbox" data-tact="glow:show" ${S.glowShow?'checked':''}>${t('gl_show')}</label>
- <div class="trow"><button class="tbtn" data-tact="glow:origin" data-tip-text="${t('gl_o_tt')}">${t('gl_o')}</button><button class="tbtn" data-tact="glow:model" data-tip-text="${t('gl_m_tt')}">${t('gl_m')}</button></div>
  <p class="muted tnote">${t('gl_note')}</p>`:''}
  <div class="tsub">${t('l_fogh')}</div>
  <label class="tchk"><input type="checkbox" data-tact="tog:fogOn" ${S.fogOn?'checked':''}>${t('l_fogon')}</label>
@@ -8893,7 +8892,7 @@ function lightSync(){const P=lightPos();
  document.querySelectorAll('.lcsvg').forEach(svg=>{const A=(sel,o)=>{const el=svg.querySelector(sel);if(el) for(const k in o) el.setAttribute(k,o[k]);};
   A('.lc-d1',{cx:P.x,cy:P.y});A('.lc-d2',{cx:P.x,cy:P.z});A('.lc-l1',{x2:P.x,y2:P.y});A('.lc-l2',{x2:P.x,y2:P.z});A('.lc-ref',{x1:P.x,y1:P.z,x2:P.x,y2:P.y});A('.lc-ab',{cx:P.ax,cy:P.z});A('.lc-par',{r:P.pr});A('.lc-sec',{d:P.sec});});
  const hh=Math.floor(S.sunHour),mm=Math.round((S.sunHour-hh)*60),MES=t('p_months').split(',');
- const L={techFill:(S.techFill!=null?+S.techFill:30)+' %',techLine:(S.techLine!=null?+S.techLine:0.5)?(S.techLine!=null?+S.techLine:0.5)+' px':t('l_fogoff'),fogA:(S.fogA!=null?+S.fogA:50)+' %',fogN:(S.fogN!=null?+S.fogN:0)+' m',lightK:(S.lightK||6500)+' K',lightAz:Math.round(S.lightAz)+'°',lightAlt:Math.round(S.lightAlt)+'°',sunHour:String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'),sunMonth:MES[S.sunMonth-1]||'',sunLight:S.sunLight,sunDark:S.sunDark,bump:(S.bump!=null?+S.bump:50)+' %',glowR:glowRTxt(),glowK:(S.glowK!=null?+S.glowK:100)+' %',glowSoft:(S.glowSoft!=null?+S.glowSoft:70)+' %'};
+ const L={techFill:(S.techFill!=null?+S.techFill:30)+' %',techLine:(S.techLine!=null?+S.techLine:0.5)?(S.techLine!=null?+S.techLine:0.5)+' px':t('l_fogoff'),fogA:(S.fogA!=null?+S.fogA:50)+' %',fogN:(S.fogN!=null?+S.fogN:0)+' m',lightK:(S.lightK||6500)+' K',lightAz:Math.round(S.lightAz)+'°',lightAlt:Math.round(S.lightAlt)+'°',sunHour:String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'),sunMonth:MES[S.sunMonth-1]||'',sunLight:S.sunLight,sunDark:S.sunDark,bump:(S.bump!=null?+S.bump:50)+' %',glowR:glowRTxt(),glowK:(S.glowK!=null?+S.glowK:100)+' %',glowSoft:(S.glowSoft!=null?+S.glowSoft:100)+' %'};
  document.querySelectorAll('[data-lv]').forEach(b=>{if(b.dataset.lv in L) b.textContent=L[b.dataset.lv];});
  /* los deslizadores siguen al valor en tiempo real (p. ej. al arrastrar el sol en la planta o en el alzado) */
  document.querySelectorAll('input[data-sun]').forEach(r=>{const k=r.dataset.sun,v=S[k];if(v==null||document.activeElement===r&&r.matches(':active')) return;const vv=String(Math.round(+v/(+r.step||1))*(+r.step||1));if(r.value!==vv) r.value=vv;});}
@@ -8909,7 +8908,7 @@ const MOODS={dia:{K:6500,h:12},tarde:{K:5500,h:17,top:'#7d9fcf',hor:'#f3dfb8',gn
    Cada foco ilumina las caras (con su caída de luz con la distancia) y, si se quiere, arroja sombra. En la escena se ve como una bombilla
    con su vertical hasta una cruz en el suelo: la bombilla se arrastra para subir o bajar el foco, la cruz para moverlo por el suelo. */
 const FOCO_MAX=4;
-function stuOn(){return S.lightSrc==='studio'||S.lightSrc==='both';}
+function stuOn(){if(S.lightSrc==='both') S.lightSrc='studio';return S.lightSrc==='studio';}
 function stuOnly(){return S.lightSrc==='studio';}
 function sceneCR(){let b=null;try{b=App.model.bounds();}catch(e){}if(!b||b.isEmpty()) return {c:new V3(0,0,500),R:1500};return {c:b.getCenter(new V3()),R:Math.max(400,b.getSize(new V3()).length()*.5)};}
 function focoNew(k){const {c,R}=sceneCR(),r0=v=>Math.round(v);
@@ -8964,13 +8963,13 @@ function focoFrame(){if(!FOCO.h||!FOCO.h.visible) return;FOCO.hs.forEach((h,i)=>
 
 /* el foco del suelo en la escena: cruz en el centro (se arrastra para moverlo) y un círculo con un tirador (se arrastra para el alcance) */
 const GH={g:null};
-function glowRTxt(){const v=S.glowR!=null?+S.glowR:8000;return (Math.round(v/100)/10).toLocaleString(lang==='en'?'en-GB':'es-ES')+' m';}
+function glowRTxt(){const v=S.glowR!=null?+S.glowR:15000;return (Math.round(v/100)/10).toLocaleString(lang==='en'?'en-GB':'es-ES')+' m';}
 function glowAct(k){if(k==='show') S.glowShow=!S.glowShow;else if(k==='origin'){S.glowX=0;S.glowY=0;}else if(k==='model'){const {c,R}=sceneCR();S.glowX=Math.round(c.x);S.glowY=Math.round(c.y);S.glowR=Math.round(Math.max(1500,R*2.4)/100)*100;}R('opt',{k:'glow',v:k});}
 function glowHandles(){const on=!!S.glowShow&&!!themeVal('mat')&&S.grid!==false;if(!GH.g){const g=new THREE.Group(),col=0xffc53a,mb=new THREE.LineBasicMaterial({color:col,depthTest:false,transparent:true,opacity:.9});
   const P=[];for(let i=0;i<=96;i++){const a=2*Math.PI*i/96;P.push(new V3(Math.cos(a),Math.sin(a),0));}GH.ring=new THREE.Line(new THREE.BufferGeometry().setFromPoints(P),new THREE.LineDashedMaterial({color:col,dashSize:.03,gapSize:.02,depthTest:false,transparent:true,opacity:.85}));GH.ring.computeLineDistances();
   GH.cross=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new V3(-1,0,0),new V3(1,0,0),new V3(0,-1,0),new V3(0,1,0)]),mb);
   GH.knob=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshBasicMaterial({color:col,depthTest:false,transparent:true}));for(const o of [GH.ring,GH.cross,GH.knob]){o.renderOrder=41;g.add(o);}scene.add(g);GH.g=g;}
- GH.g.visible=on;if(!on) return;const cx=+S.glowX||0,cy=+S.glowY||0,r=Math.max(200,S.glowR!=null?+S.glowR:8000),z=1;GH.C=new V3(cx,cy,z);GH.K=new V3(cx+r,cy,z);
+ GH.g.visible=on;if(!on) return;const cx=+S.glowX||0,cy=+S.glowY||0,r=Math.max(200,S.glowR!=null?+S.glowR:15000),z=1;GH.C=new V3(cx,cy,z);GH.K=new V3(cx+r,cy,z);
  GH.ring.position.set(cx,cy,z);GH.ring.scale.set(r,r,1);GH.cross.position.copy(GH.C);GH.knob.position.copy(GH.K);let w=1,wk=1;try{w=Nav.wpp(GH.C);wk=Nav.wpp(GH.K);}catch(e){}GH.cross.scale.setScalar(w*12);GH.knob.scale.setScalar(wk*(FOCO.hot&&FOCO.hot.i===-2&&FOCO.hot.k==='r'?8:6));}
 /* arrastrar: la bombilla sube o baja el foco; la cruz lo lleva por el suelo */
 const FDRAG={i:-1,k:null,pl:null},FRAY=new THREE.Raycaster();
