@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.55-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.56-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -398,7 +398,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.55 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.56 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1152,7 +1152,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.55', APP='infoGEOMETRIA3D';
+const VERSION='0.71.56', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4340,7 +4340,7 @@ Tools.list.free={vcbKey:'vcb_len',
 
 /* ============ FASE 4 · HERRAMIENTAS DE MODIFICACIÓN ============ */
 const selSnap=()=>({e:[...Sel.e],f:[...Sel.f],i:[...Sel.i],...(Sel.lab?{lab:true}:{})});
-function ensureSel(e){if(Sel.size()) return true;const h=pickEntity(e.clientX,e.clientY);if((!h||h.t!=='e')&&!App.ctx&&labPick(e.clientX,e.clientY)){Sel.apply({lab:true},'replace');return true;}if(!h) return false;const m=App.model;
+function ensureSel(e){if(Sel.size()) return true;const h=pickEntity(e.clientX,e.clientY);if(!App.ctx&&(((!h||h.t!=='e')&&labPick(e.clientX,e.clientY))||(!h&&labPick(e.clientX,e.clientY,true)))){Sel.apply({lab:true},'replace');return true;}if(!h) return false;const m=App.model;
  if(h.t==='f') Sel.apply({f:[h.id],e:[...m.f.get(h.id).edges]},'replace');else if(h.t==='e') Sel.apply({e:[h.id]},'replace');else Sel.apply({i:[h.id]},'replace');
  R('sel',{how:'tool',hit:h.t,e:Sel.e.size,f:Sel.f.size,i:Sel.i.size});return true;}
 function selSegs(){const m=App.model,out=[],seen=new Set(),addE=id=>{if(seen.has(id)) return;seen.add(id);const e=m.e.get(id);if(e) out.push([m.pos(e.a),m.pos(e.b)]);};
@@ -5355,7 +5355,7 @@ function edgeRun(id){const m=App.model;/* primero la curva con nodos: un trozo s
    if(nx==null||other||!soft||out.includes(nx)) break;out.push(nx);const E=m.e.get(nx);v=E.a===v?E.b:E.a;cur=nx;}}
  return out;}
 function clickSelect(e,count){let hit=pickEntity(e.clientX,e.clientY);const mode=selMode(e),m=App.model;
- /* el marco del triedro: si no hay una arista más cerca */if(!App.ctx&&(!hit||hit.t!=='e')&&labPick(e.clientX,e.clientY)){Sel.apply({lab:true},mode);snd();return;}
+ /* el triedro: su marco, si no hay una arista más cerca; o el interior de un plano, si no hay ninguna pieza bajo el cursor */if(!App.ctx&&(((!hit||hit.t!=='e')&&labPick(e.clientX,e.clientY))||(!hit&&labPick(e.clientX,e.clientY,true)))){Sel.apply({lab:true},mode);snd();return;}
  /* con la topología a la vista, un clic sobre una de sus líneas (arista suave) cuenta como clic en la superficie, no en esa línea */
  if(hit&&hit.t==='e'&&S.faceStyle!=='wire'&&!S.xray){const ed=m.e.get(hit.id);if(ed&&ed.faces.size===2&&isSoft(m,ed)) hit={t:'f',id:[...ed.faces][0]};}
  /* doble clic en un grupo: se entra a editarlo, pero no si se está sumando o quitando (Ctrl, Mayús): eso son dos clics seguidos */
@@ -6343,10 +6343,15 @@ function labLabels(g){return;const L=LAB();if(!L||!L.on||!L.O) return;const F=la
  {const q=scr(F.O);if(q){g.fillStyle='#e0453f';g.beginPath();g.arc(q.x,q.y,3.5,0,7);g.fill();lab(F.toW(-Ln*0.03,0,-H*0.04),'O','#e0453f');}}
  g.textAlign='start';g.textBaseline='alphabetic';}
 /* el triedro como elemento: su marco (bordes de los planos y la LT) se selecciona, se mueve, se gira, se escala y se suprime como una pieza */
-function labSegs(){const L=labRoot().lab;if(!L||!L.on||!L.O||App.ctx) return [];const F=labFrame(L),Mp=labMap(F,labV(L,'ab')),Ln=F.L,H=F.H,out=[],rect=(f)=>{const P=[f(0,0),f(Ln,0),f(Ln,H),f(0,H)];for(let i=0;i<4;i++) out.push([P[i],P[(i+1)%4]]);};
- if(labV(L,'pv')) rect((a,b)=>Mp.PV(a,b));if(labV(L,'ph')) rect((a,b)=>Mp.PH(a,b));if(labV(L,'pp')){const P=[Mp.PP(0,0),Mp.PP(H,0),Mp.PP(H,H),Mp.PP(0,H)];for(let i=0;i<4;i++) out.push([P[i],P[(i+1)%4]]);}
- if(!out.length) out.push([F.toW(0,0,0),F.toW(Ln,0,0)]);return out;}
-function labPick(cx,cy){const r=cv.getBoundingClientRect(),mx=cx-r.left,my=cy-r.top;let bd=6;for(const [A,B] of labSegs()){const a=scr(A),b=scr(B);if(!a||!b) continue;if(segDist2D(mx,my,a,b)<bd) return true;}return false;}
+function labRects(){const L=labRoot().lab;if(!L||!L.on||!L.O||App.ctx) return [];const F=labFrame(L),Mp=labMap(F,labV(L,'ab')),Ln=F.L,H=F.H,out=[];
+ if(labV(L,'pv')) out.push([Mp.PV(0,0),Mp.PV(Ln,0),Mp.PV(Ln,H),Mp.PV(0,H)]);if(labV(L,'ph')) out.push([Mp.PH(0,0),Mp.PH(Ln,0),Mp.PH(Ln,H),Mp.PH(0,H)]);if(labV(L,'pp')) out.push([Mp.PP(0,0),Mp.PP(H,0),Mp.PP(H,H),Mp.PP(0,H)]);return out;}
+function labSegs(){const L=labRoot().lab;if(!L||!L.on||!L.O||App.ctx) return [];const out=[];for(const P of labRects()) for(let i=0;i<4;i++) out.push([P[i],P[(i+1)%4]]);
+ if(!out.length){const F=labFrame(L);out.push([F.toW(0,0,0),F.toW(F.L,0,0)]);}return out;}
+/* clic sobre el triedro: en su marco (bordes y LT) o dentro de cualquiera de sus planos; dentro del plano solo si no hay una pieza bajo el cursor (los planos son translúcidos: lo de detrás se sigue cogiendo) */
+function labPick(cx,cy,inside){const r=cv.getBoundingClientRect(),mx=cx-r.left,my=cy-r.top;let bd=6;for(const [A,B] of labSegs()){const a=scr(A),b=scr(B);if(!a||!b) continue;if(segDist2D(mx,my,a,b)<bd){/* el borde tapado por una pieza no cuenta */const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0,1):.5;let oc=false;try{oc=occluded(A.clone().lerp(B,tt));}catch(x){}if(!oc) return true;}}
+ if(!inside) return false;ray.setFromCamera(ndcOf(cx,cy),Nav.camera);const O=ray.ray.origin,D=ray.ray.direction;
+ for(const P of labRects()){const u=P[1].clone().sub(P[0]),v=P[3].clone().sub(P[0]),n=new V3().crossVectors(u,v);const dn=n.dot(D);if(Math.abs(dn)<1e-12) continue;const tt=n.dot(P[0].clone().sub(O))/dn;if(tt<=0) continue;
+  const q=O.clone().addScaledVector(D,tt).sub(P[0]),a=q.dot(u)/u.lengthSq(),b=q.dot(v)/v.lengthSq();if(a>=0&&a<=1&&b>=0&&b<=1) return true;}return false;}
 function labAct(v){const R=labRoot();const L0=R.lab;let L=L0?JSON.parse(JSON.stringify(L0)):null;
  if(v==='on'){if(L&&L.on){L.on=false;Sel.lab=false;}else{setTool('labplace');refreshTray(true);return;}}
  else if(!L) return;
