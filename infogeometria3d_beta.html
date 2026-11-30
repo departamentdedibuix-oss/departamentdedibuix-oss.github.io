@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.72.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.72.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -403,7 +403,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.72.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.72.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1157,7 +1157,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.72.0', APP='infoGEOMETRIA3D';
+const VERSION='0.72.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3867,6 +3867,7 @@ const VIEWS={top:[[0,0,1],[0,-1,0]],front:[[0,1,0],[0,0,1]],back:[[0,-1,0],[0,0,
 /* zona libre del visor: sin lo que la tapa (la columna PRO abierta, la tarjeta de la herramienta abajo); en coordenadas de −1 a 1 */
 function fitFree(){const out={x0:-1,x1:1,y0:-1,y1:1};try{const r=cv.getBoundingClientRect();if(!r.width||!r.height) return out;let L=r.left,Rr=r.right,T=r.top,B=r.bottom;
  const pro=document.querySelector('#ltbpro.open');if(pro){const p=pro.getBoundingClientRect();if(p.right>L&&p.right<Rr-100) L=Math.max(L,p.right);}
+ /* la bandeja de la derecha (iconos y panel abierto) tapa el visor por ese lado */const tr=document.querySelector('#tray');if(tr&&tr.offsetParent){const p=tr.getBoundingClientRect();if(p.left<Rr&&p.left>L+100&&p.right>=Rr-2) Rr=p.left;}
  const card=document.querySelector('.stcard');if(card&&card.offsetParent){const c=card.getBoundingClientRect();if(c.height>0&&c.height<r.height*0.4&&c.top>r.top+r.height*0.5) B=Math.min(B,c.top);}
  out.x0=(L-r.left)/r.width*2-1;out.x1=(Rr-r.left)/r.width*2-1;out.y1=1-(T-r.top)/r.height*2;out.y0=1-(B-r.top)/r.height*2;}catch(e){}return out;}
 /* puntos de lo dibujado (los vértices; si son muchísimos, una muestra; si no hay, la caja) */
