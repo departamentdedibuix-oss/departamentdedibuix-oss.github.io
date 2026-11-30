@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.58-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.59-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -325,6 +325,8 @@ body.light #top #infogeo .titulo{stroke:#3d2a00;stroke-width:4px}
 #proBtn b,.probtn b{font-weight:800;padding-left:.16em;white-space:nowrap}#proBtn svg,.probtn svg{width:11px;height:11px;stroke-width:2;transition:transform .2s}#proBtn.on svg,.probtn.on svg{transform:rotate(180deg)}
 body.light #proBtn,body.light .probtn{color:#1d5fa8}.probtn{letter-spacing:.1em!important}
 #ltbpro,.ltbpro{display:flex;flex-direction:column}
+#refwin{position:absolute;z-index:25;min-width:200px;min-height:140px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0009;overflow:hidden;resize:both}#refwin.hidden{display:none}#refwin .rwh{flex:none;display:flex;align-items:center;gap:4px;padding:3px 4px 3px 8px;background:var(--panel2);border-bottom:1px solid var(--line);cursor:move;user-select:none;font-size:12px;color:var(--txt)}#refwin .rwh>svg{width:18px;height:18px}#refwin .rwh i{flex:1}#refwin .rwb{width:26px;height:24px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--txt);border-radius:6px;cursor:pointer;padding:0}#refwin .rwb:hover{background:var(--line)}#refwin .rwb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#refwin .rwbody{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#0005;cursor:default}#refwin .rwbody img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}#refwin.empty .rwbody img{display:none}#refwin .rwbody p{display:none;margin:12px;text-align:center;color:var(--mut);font-size:12px;cursor:pointer}#refwin.empty .rwbody p{display:block}#refwin.min{height:auto!important;min-height:0;resize:none}#refwin.min .rwbody{display:none}#refwin.max{left:8px!important;top:8px!important;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;resize:none}
+/* barra de herramientas fija: columna básica y, a su derecha, la columna PRO */#ltb{width:auto!important;flex-direction:row!important;overflow:hidden!important;padding:0!important}#ltb>.ltcol{flex:none;width:80px;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:3px 0}#ltb>.ltcol::-webkit-scrollbar{display:none}#ltb>#ltbpro{border-left:1px solid var(--line)}@media (max-width:760px){#ltb>.ltcol{width:76px}}
 @media (min-width:761px){#ltb{width:80px}#ltb .tb{grid-template-columns:repeat(2,36px);gap:1px;padding:5px 0}#ltb .tb .btn{width:36px;height:36px;min-width:36px}/* el icono (27 px) en un botón de 36 caía a medio píxel y las líneas centrales salían borrosas: medio píxel de ajuste las deja nítidas */#ltb .tb .btn svg{transform:translate(-.5px,-.5px);overflow:visible}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -398,7 +400,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.58 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.59 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1152,7 +1154,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.58', APP='infoGEOMETRIA3D';
+const VERSION='0.71.59', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -1294,7 +1296,7 @@ Object.assign(L,{
  tb_standard:['Estándar','Estàndard','Standard'],tb_tools:['Herramientas','Eines','Tools'],tb_views:['Vistas','Vistes','Views'],tb_styles:['Estilos','Estils','Styles'],tb_shadows:['Sombras','Ombres','Shadows'],tb_bool:['Booleanas','Booleanes','Booleans'],tb_nav:['Navegación','Navegació','Navigation'],
  tb_grip:['Arrastra para mover la barra. Suéltala arriba para anclarla.','Arrossega per a moure la barra. Deixa-la dalt per a ancorar-la.','Drag to move the toolbar. Drop it at the top to dock it.'],
  e_cut:['Cortar','Retallar','Cut'],e_copy:['Copiar','Copiar','Copy'],e_paste:['Pegar','Enganxar','Paste'],e_selnone:['Anular selección','Anul·lar selecció','Select none'],f_print:['Imprimir','Imprimir','Print'],m_info:['Información del modelo','Informació del model','Model info'],
- t_paint:['Pintar','Pintar','Paint bucket'],t_eraser:['Borrar','Esborrar','Eraser'],t_move:['Mover','Moure','Move'],t_rotate:['Rotar','Rotar','Rotate'],t_scale:['Escalar','Escalar','Scale'],t_extrude:['Extruir','Extruir','Extrude'],t_revolve:['Revolución','Revolució','Revolve'],t_offset:['Equidistancia','Equidistància','Offset'],t_fit:['Zoom extensión','Zoom extensió','Zoom extents'],
+ t_paint:['Pintar','Pintar','Paint bucket'],sec_look:['Pintar y referencia','Pintar i referència','Paint & reference'],t_refimg:['Imagen de referencia','Imatge de referència','Reference image'],tt_refimg:['<b>Imagen de referencia</b><br>Abre una ventana flotante con una foto o un dibujo para modelar mirándolo. Se mueve por su barra, cambia de tamaño por la esquina y se minimiza o se maximiza. Otro clic en este botón la oculta (la imagen se queda guardada).','<b>Imatge de referència</b><br>Obri una finestra flotant amb una foto o un dibuix per a modelar mirant-lo. Es mou per la seua barra, canvia de mida per la cantonada i es minimitza o es maximitza. Un altre clic en aquest botó l\'amaga (la imatge es queda guardada).','<b>Reference image</b><br>Opens a floating window with a photo or drawing to model from. Drag it by its bar, resize it from the corner, minimise or maximise it. Click this button again to hide it (the image is kept).'],rw_title:['Referencia','Referència','Reference'],rw_load:['<b>Cambiar la imagen</b><br>Carga otra foto o dibujo (también puedes arrastrarla aquí).','<b>Canviar la imatge</b><br>Carrega una altra foto o dibuix (també pots arrossegar-la ací).','<b>Change image</b><br>Load another photo or drawing (or drop it here).'],rw_min:['Minimizar','Minimitzar','Minimise'],rw_max:['Maximizar','Maximitzar','Maximise'],rw_rest:['Restaurar el tamaño','Restaurar la mida','Restore size'],rw_close:['Ocultar (la imagen se queda guardada)','Amagar (la imatge es queda guardada)','Hide (the image is kept)'],rw_empty:['Arrastra aquí una imagen o pulsa para cargarla','Arrossega ací una imatge o prem per a carregar-la','Drop an image here or click to load one'],t_eraser:['Borrar','Esborrar','Eraser'],t_move:['Mover','Moure','Move'],t_rotate:['Rotar','Rotar','Rotate'],t_scale:['Escalar','Escalar','Scale'],t_extrude:['Extruir','Extruir','Extrude'],t_revolve:['Revolución','Revolució','Revolve'],t_offset:['Equidistancia','Equidistància','Offset'],t_fit:['Zoom extensión','Zoom extensió','Zoom extents'],
  s_xray:['Rayos X','Raigs X','X-ray'],s_back:['Líneas ocultas','Línies ocultes','Hidden lines'],s_ghosts:['Objetos ocultos (fantasma)','Objectes ocults (fantasma)','Hidden objects (ghost)'],s_wire:['Alambre','Filferro','Wireframe'],s_hidden:['Líneas ocultas','Línies ocultes','Hidden line'],s_shaded:['Sólido','Sòlid','Shaded'],s_textured:['Sólido con texturas','Sòlid amb textures','Shaded with textures'],s_mono:['Monocromo','Monocrom','Monochrome'],s_shadows:['Mostrar sombras','Mostrar ombres','Show shadows'],
  b_union:['Unión','Unió','Union'],b_sub:['Sustracción','Sostracció','Subtract'],b_inter:['Intersección','Intersecció','Intersect'],
  m_toolbars:['Bloques de herramientas','Blocs d\'eines','Tool blocks'],m_facestyle:['Estilo de cara','Estil de cara','Face style'],m_stdviews:['Vistas estándar','Vistes estàndard','Standard views'],m_rec:['Grabar (REC)','Gravar (REC)','Record (REC)'],
@@ -1515,9 +1517,9 @@ Object.assign(ICON,{
  sWire:qcube({hid:'solid',hidCls:'i-b',edge:'i-b'}),
  sHidden:qcube({f:{top:'i-w',front:'i-w',right:'i-w'}}),
  sShaded:qcube({f:{top:'i-f',front:'i-bh',right:'i-bf'}}),
- sTextured:qcube({f:{top:'i-f',front:'i-t',right:'i-bf'},post:'<path d="M4 12.7h11M4 16.3h11M8 9v3.7M12 9v3.7M6 12.7v3.6M10 12.7v3.6M14 12.7v3.6M8 16.3V20M12 16.3V20" stroke-width=".9"/>'}),
+ sTextured:qcube({f:{top:'i-f',front:'i-t',right:'i-bf'},post:'<path class="i-g3" stroke="none" d="M4 9h3.67v3.67H4zM4 16.33h3.67V20H4zM7.67 12.67h3.67v3.66H7.67zM11.33 9H15v3.67h-3.67zM11.33 16.33H15V20h-3.67z"/><path d="M4 9h11v11H4zM4 9l5-5h11l-5 5M15 20l5-5V4"/>'}),
  sMono:qcube({f:{top:'i-g1',front:'i-g2',right:'i-g3'}}),
- shadow:sv('<defs><radialGradient id="igSunG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#fff6c4"/><stop offset=".55" stop-color="#ffd23a" stop-opacity=".85"/><stop offset="1" stop-color="#ffb400" stop-opacity="0"/></radialGradient></defs><circle cx="5.2" cy="5.2" r="5.2" fill="url(#igSunG)" stroke="none"/><circle cx="5.2" cy="5.2" r="1.9" fill="#ffffff" stroke="none"/><path class="i-g3" stroke="none" d="M14.5 20.5l3-3H23l-3 3z"/><path class="i-bh" stroke="none" d="M5.5 11.5h9v9h-9z"/><path class="i-bf" stroke="none" d="M14.5 11.5l3-3v9l-3 3z"/><path class="i-f" stroke="none" d="M5.5 11.5l3-3h9l-3 3z"/><path d="M5.5 11.5h9v9h-9zM5.5 11.5l3-3h9l-3 3M14.5 20.5l3-3v-9"/>'),
+ shadow:sv('<defs><radialGradient id="igSunG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#fff6c4"/><stop offset=".55" stop-color="#ffd23a" stop-opacity=".85"/><stop offset="1" stop-color="#ffb400" stop-opacity="0"/></radialGradient></defs><circle cx="5.2" cy="5.2" r="5.2" fill="url(#igSunG)" stroke="none"/><circle cx="5.2" cy="5.2" r="1.9" fill="#ffffff" stroke="none"/><path class="i-g3" stroke="none" d="M14.5 21.35L17.5 17.5H23L19.15 21.35z"/><path class="i-bh" stroke="none" d="M5.5 11.5h9v9h-9z"/><path class="i-bf" stroke="none" d="M14.5 11.5l3-3v9l-3 3z"/><path class="i-f" stroke="none" d="M5.5 11.5l3-3h9l-3 3z"/><path d="M5.5 11.5h9v9h-9zM5.5 11.5l3-3h9l-3 3M14.5 20.5l3-3v-9"/>'),
  persp:sv('<path d="M3.6 6.2L12 3.4l8.4 2.8L12 9.2zM3.6 6.2l1.6 9.4M12 9.2v12M20.4 6.2l-1.6 9.4M5.2 15.6l6.8 5.6 6.8-5.6"/><path d="M12 3.4v9.2M5.2 15.6l6.8-3 6.8 3" stroke-dasharray="1.4 1.6" opacity=".55"/>'),
  ortho:sv('<path class="i-bf" stroke="none" d="M2.5 7.5l7-3.8 7 3.8-7 3.8z"/><path class="i-f" stroke="none" d="M2.5 7.5l7 3.8v8.4l-7-3.8z"/><path class="i-bh" stroke="none" d="M16.5 7.5v8.4l-7 3.8v-8.4z"/><path d="M2.5 7.5l7-3.8 7 3.8v8.4l-7 3.8-7-3.8zM2.5 7.5l7 3.8 7-3.8M9.5 11.3v8.4"/><path d="M18.5 7.5h4M18.5 11.7h4M18.5 15.9h4" stroke-width="1.3" opacity=".8"/>'),
  /* — bandeja — */
@@ -1553,6 +1555,8 @@ Object.assign(ICON,{flipN:sv('<path d="M4 4h16L4 20z" fill="#ffffff" stroke="non
  unifyN:sv('<path d="M12 3l8.2 4.6L12 12.2 3.8 7.6z" fill="#ffffff" stroke="none"/><path d="M3.8 7.6l8.2 4.6v9.3l-8.2-4.6z" fill="#ffffff" stroke="none"/><path d="M20.2 7.6v9.3L12 21.5v-9.3z" fill="#e9eef5" stroke="none"/><path d="M12 3l8.2 4.6v9.3L12 21.5l-8.2-4.6V7.6zM3.8 7.6l8.2 4.6 8.2-4.6M12 12.2v9.3"/>')});
 Object.assign(ICON,{views:sv('<rect class="i-bh" stroke="none" x="2.5" y="2.5" width="8" height="8" rx="1"/><rect class="i-f" stroke="none" x="13.5" y="2.5" width="8" height="8" rx="1"/><rect class="i-f" stroke="none" x="2.5" y="13.5" width="8" height="8" rx="1"/><rect x="2.5" y="2.5" width="8" height="8" rx="1"/><rect x="13.5" y="2.5" width="8" height="8" rx="1"/><rect x="2.5" y="13.5" width="8" height="8" rx="1"/><path class="i-f" stroke="none" d="M17.5 13.3l3.8 2.1-3.8 2.1-3.8-2.1z"/><path class="i-bh" stroke="none" d="M13.7 15.4l3.8 2.1v4.4l-3.8-2.1z"/><path class="i-bf" stroke="none" d="M21.3 15.4v4.4l-3.8 2.1v-4.4z"/><path d="M17.5 13.3l3.8 2.1v4.4l-3.8 2.1-3.8-2.1v-4.4zM13.7 15.4l3.8 2.1 3.8-2.1M17.5 17.5v4.4" fill="none"/>')});
 Object.assign(ICON,{paint:sv('<g transform="rotate(-18 12 13)"><path class="i-f" d="M5.5 9.5h12l-1.7 10.2a1.5 1.5 0 0 1-1.5 1.3H8.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8 9.5V7.8a3.5 3.5 0 0 1 7 0v1.7" fill="none"/><path class="i-bf" d="M5.6 9.6h11.8l-.4 2.6H6z"/></g><path class="i-bf" d="M20 13c1.5 2.1 2.2 3.4 2.2 4.4a2.2 2.2 0 0 1-4.4 0c0-1 .7-2.3 2.2-4.4z"/>')});
+/* imagen de referencia: un cuadro con montañas y sol */
+Object.assign(ICON,{refimg:sv('<rect class="i-f" stroke="none" x="2.5" y="4.5" width="19" height="15" rx="1.8"/><path class="i-bf" stroke="none" d="M2.5 17.5l5.5-6 4.5 4.5 3-3 6 5.5v.2a1.8 1.8 0 0 1-1.8 1.8H4.3a1.8 1.8 0 0 1-1.8-1.8z"/><circle cx="16.3" cy="9.3" r="1.7"/><rect x="2.5" y="4.5" width="19" height="15" rx="1.8"/><path d="M2.5 17.5l5.5-6 4.5 4.5 3-3 6 5.5" fill="none"/>')});
 const ICON_CLASICO=Object.fromEntries([...new Set([...Object.keys(ICON_V1),'group','undo','redo','shadow','persp','ortho'])].map(k=>[k,(ICON[k]||'').replace('<svg ','<svg class="i2" ')]));
 Object.assign(ICON_CLASICO,{
  pan:'<svg class="i2" viewBox="0 0 24 24"><path class="i-f" stroke-width="1.5" d="M7.6 13.4C7.6 11 7.4 8.2 7.5 6.6A1.35 1.35 0 0 1 10.2 6.5L10.3 11.2L10.3 5.1A1.4 1.4 0 0 1 13.1 5L13.1 11.2L13.1 6.3A1.35 1.35 0 0 1 15.8 6.4L15.8 11.6L15.9 9.1A1.25 1.25 0 0 1 18.4 9.2C18.5 11.5 18.6 14 18.2 16C17.6 19.6 15.4 22 12.6 22C10.2 22 8.8 20.8 7.6 19C6.4 17.2 4.4 14.8 3.6 13.4A1.4 1.4 0 0 1 5.9 12C6.6 12.8 7.1 13.3 7.6 13.4z"/></svg>',
@@ -5949,12 +5953,13 @@ Tools.list.align={vcbKey:'measures',
 const TB_DEF=[
  /* — izquierda, fijas: herramientas básicas a dos columnas — */
  {id:'select',key:'sec_select',side:'l',items:[{tool:'select',i:'select',k:'t_select',tt:'tt_select',kbd:'Espacio'},{tool:'eraser',i:'eraser',k:'t_eraser',tt:'tt_eraser',kbd:'E'}]},
+ {id:'look',key:'sec_look',side:'l',items:[{tool:'paint',i:'paint',k:'t_paint',tt:'tt_paint'},{id:'refimg',i:'refimg',k:'t_refimg',tt:'tt_refimg',f:()=>refImgToggle()}]},
+ {id:'grp',key:'sec_group',side:'l',items:[{id:'group',i:'group',k:'ctx_group',tt:'tt_group',f:()=>makeGroup('group')},{id:'comp',i:'comp',k:'ctx_comp',tt:'tt_comp',f:()=>makeGroup('comp')}]},
  {id:'draw',key:'sec_draw',side:'l',items:[...['line','free','rect','polygon','circle','arc'].map(tl=>({tool:tl,i:'t_'+tl,k:'t_'+tl,tt:'tt_'+tl})),{tool:'offset',i:'offset',k:'t_offset',tt:'tt_offset'},{tool:'spline',i:'spline',k:'t_spline',tt:'tt_spline'}]},
  {id:'build',key:'sec_build',side:'l',items:['extrude','revolve'].map(tl=>({tool:tl,i:tl,k:'t_'+tl,tt:'tt_'+tl}))},
  {id:'model',key:'sec_modify',side:'l',items:['move','rotate','scale','mirror'].map(tl=>({tool:tl,i:tl==='mirror'?'t_mirror':tl,k:'t_'+tl,tt:'tt_'+tl}))},
  {id:'align',key:'sec_align',side:'l',items:[{tool:'align',i:'t_align',k:'t_align',tt:'tt_align'},{id:'floor',i:'t_floor',k:'t_floor',tt:'tt_floor',f:()=>alignFloor()}]},
- {id:'grp',key:'sec_group',side:'l',items:[{id:'group',i:'group',k:'ctx_group',tt:'tt_group',f:()=>makeGroup('group')},{id:'comp',i:'comp',k:'ctx_comp',tt:'tt_comp',f:()=>makeGroup('comp')}]},
- {id:'finish',key:'sec_annot',side:'l',items:[{tool:'note',i:'note',k:'t_note',tt:'tt_note'},{tool:'dim',i:'dim',k:'t_dim',tt:'tt_dim'},{tool:'paint',i:'paint',k:'t_paint',tt:'tt_paint'},{tool:'text3d',i:'text3d',k:'t_text3d',tt:'tt_text3d'}]},
+ {id:'finish',key:'sec_annot',side:'l',items:[{tool:'note',i:'note',k:'t_note',tt:'tt_note'},{tool:'dim',i:'dim',k:'t_dim',tt:'tt_dim'},{tool:'text3d',i:'text3d',k:'t_text3d',tt:'tt_text3d'}]},
  /* — navegación y ayudas de la escena, al final de la barra básica — */
  {id:'navl',key:'tb_nav',side:'l',items:[{tool:'orbit',i:'orbit',k:'t_orbit',tt:'tt_orbit'},{tool:'pan',i:'pan',k:'t_pan',tt:'tt_pan'},{tool:'zoom',i:'zoom',k:'t_zoom',tt:'tt_zoom'},{id:'fit',i:'fit',k:'t_fit',tt:'tt_fit',f:()=>fitAll('button')},{tog:'grid',i:'grid',k:'c_grid'},{tog:'axes',i:'axes',k:'c_axes'}]},
  /* — izquierda, desplegables con el botón PRO — */
@@ -6005,13 +6010,15 @@ function runTbItem(it,b,quiet){closeMenu();
  if(!quiet){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');snd();}R('ui',b.dataset.rec);
  if(it.tool) setTool(it.tool);else if(it.view) viewBtn(it.view);else if(it.style) setStyle(it.style);else if(it.tog) toggleOpt(it.tog);else if(it.proj) setProj(!Nav.ortho);else it.f&&it.f();syncTbState();}
 function buildToolbars(){if(!S.tb||S.tbv!==10){S.tb=TB_DEFAULT();S.tbv=10;}
- $$('.tb').forEach(e=>e.remove());const ltb=$('#ltb'),topg=$('#topg');$$('.probtn,.ltbpro').forEach(e=>e.remove());
- const mkPro=(n,key)=>{const pb=document.createElement('button');pb.className='btn probtn';pb.id=n===1?'proBtn':'proBtn2';pb.dataset.rec='pro'+n;pb.innerHTML='<b>PRO</b><svg viewBox="0 0 12 12"><path d="M2.5 4.2L6 7.8l3.5-3.6"/></svg>';pb.dataset.tipText=t('tt_pro');
+ $$('.tb').forEach(e=>e.remove());const ltb=$('#ltb'),topg=$('#topg');$$('.probtn,.ltbpro,.ltcol').forEach(e=>e.remove());
+ const mkPro=(n,key)=>{const pb=document.createElement('button');pb.className='btn probtn';pb.id=n===1?'proBtn':'proBtn2';pb.dataset.rec='pro'+n;pb.innerHTML='<b>PRO</b><svg viewBox="0 0 12 12"><path d="M4.2 2.5L7.8 6l-3.6 3.5"/></svg>';pb.dataset.tipText=t('tt_pro');
   pb.addEventListener('click',()=>{pb.classList.remove('pop');void pb.offsetWidth;pb.classList.add('pop');snd();if(n===1) setPro(!S.proOpen);else{S.pro2Open=!S.pro2Open;saveS();box.style.display=S.pro2Open?'':'none';pb.classList.toggle('on',!!S.pro2Open);R('ui',S.pro2Open?'pro2_on':'pro2_off');requestAnimationFrame(centerIcons);}});
-  const box=document.createElement('div');box.className='ltbpro';box.id=n===1?'ltbpro':'ltbpro2';const open=n===1?S.proOpen:S.pro2Open;box.style.display=open?'':'none';pb.classList.toggle('on',!!open);return [pb,box];};
+  const box=document.createElement('div');box.className='ltbpro ltcol';box.id=n===1?'ltbpro':'ltbpro2';const open=n===1?S.proOpen:S.pro2Open;box.style.display=open?'':'none';pb.classList.toggle('on',!!open);return [pb,box];};
  const [pb,pro]=mkPro(1),pro2=pro;
- for(const def of TB_DEF){const el=makeTb(def);(def.side==='l'?ltb:def.side==='p'?pro:def.side==='q'?pro2:topg).appendChild(el);}
- ltb.appendChild(pb);ltb.appendChild(pro);
+ /* barra fija: las básicas en una columna (con el botón PRO al final) y las PRO en otra columna a su derecha, que se abre y se cierra sin mover nada */
+ const main=document.createElement('div');main.className='ltcol';main.id='ltbmain';
+ for(const def of TB_DEF){const el=makeTb(def);(def.side==='l'?main:def.side==='p'?pro:def.side==='q'?pro2:topg).appendChild(el);}
+ main.appendChild(pb);ltb.appendChild(main);ltb.appendChild(pro);
  syncTbState();updateUndoUI();$$('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===App.tool));requestAnimationFrame(()=>{fitDock();centerIcons();});}
 function saveTb(){S.tb={hidden:[]};S.tbv=10;saveS();}
 /* plegado según el ancho real: Navegación → Estilo → Vistas pasan a un botón desplegable; en móvil, siempre */
@@ -6566,7 +6573,7 @@ Object.assign(L,{cmd_mat:['Pintar','Pintar','Paint'],cmd_dim:['Acotar','Acotar',
  toast_finset:['Acabado propio: {n}','Acabat propi: {n}','Own finish: {n}'],toast_finclr:['Sigue el acabado general','Segueix l\'acabat general','Follows the general finish'],toast_finsel:['Selecciona antes la pieza','Selecciona abans la peça','Select the part first'],fin_sat:['Satinado','Setinat','Satin'],fin_bri:['Brillante','Brillant','Glossy'],fin_met:['Metálico','Metàl·lic','Metallic'],fin_tra:['Translúcido','Translúcid','Translucent'],m_tr:['Transparencia','Transparència','Transparency'],tt_m_tr:['Cuánto deja ver lo que hay detrás: 5 % casi opaco, 95 % casi invisible.','Quant deixa veure el que hi ha darrere: 5 % quasi opac, 95 % quasi invisible.','How much shows through: 5 % almost opaque, 95 % almost invisible.'],fin_esp:['Espejo','Espill','Mirror'],
  tt_fin_mate:['No refleja: solo luz y sombra.','No reflecteix: només llum i ombra.','No reflections.'],tt_fin_arc:['Como la arcilla de ZBrush: sombreado suave que sigue a la cámara, con la luz arriba a la izquierda. En el modo ZBrush es el acabado general de partida.','Com l\'argila de ZBrush: ombrejat suau que segueix la càmera, amb la llum dalt a l\'esquerra. És l\'acabat de sempre en el mode ZBrush.','Like ZBrush clay: soft shading that follows the camera, lit from the upper left. The default finish in ZBrush mode.'],tt_fin_sat:['Un reflejo suave y difuso.','Un reflex suau i difús.','A soft, diffuse sheen.'],tt_fin_bri:['Refleja el cielo y el brillo del sol.','Reflecteix el cel i la brillantor del sol.','Reflects the sky and the sun highlight.'],tt_fin_met:['El reflejo se tiñe del color de la pieza, como el metal.','El reflex es tinta del color de la peça, com el metall.','The reflection takes the part colour, like metal.'],tt_fin_tra:['Deja ver lo que hay detrás, como el vidrio.','Deixa veure el que hi ha darrere, com el vidre.','See-through, like glass.'],tt_fin_esp:['Refleja casi todo el entorno, como un espejo.','Reflecteix quasi tot l\'entorn, com un espill.','Reflects almost everything, like a mirror.'],
  m_tosel:['Se aplica a las caras seleccionadas','S\'aplica a les cares seleccionades','Applied to the selected faces'],m_hint:['Elige un material y haz clic en las caras','Tria un material i fes clic en les cares','Pick a material and click faces'],
- toast_mstyle:['Estilo de caras cambiado a «Con texturas» para verla','Estil de cares canviat a «Amb textures»','Face style switched to “Textured”'],toast_dimdel:['Cota borrada','Cota esborrada','Dimension erased'],i_dia:['Diámetro','Diàmetre','Diameter'],i_rad:['Radio','Radi','Radius'],i_edgelen:['Longitud de la arista','Longitud de l\'aresta','Edge length'],t_note:['Anotar','Anotar','Note'],t_text3d:['Texto 3D','Text 3D','3D text'],sec_annot:['Anotar y acabar','Anotar i acabar','Annotate & finish'],poly_sides:['lados','costats','sides'],poly_less:['Un lado menos','Un costat menys','One side fewer'],poly_ok:['Vale: dibujar con estos lados','D\'acord: dibuixar amb estos costats','OK: draw with these sides'],poly_more:['Un lado más','Un costat més','One more side'],poly_tip:['Número de lados del polígono. También puedes escribirlo y pulsar Intro.','Nombre de costats del polígon. També pots escriure\'l i polsar Intro.','Number of sides. You can also type it and press Enter.']});
+ toast_mstyle:['Estilo de caras cambiado a «Con texturas» para verla','Estil de cares canviat a «Amb textures»','Face style switched to “Textured”'],toast_dimdel:['Cota borrada','Cota esborrada','Dimension erased'],i_dia:['Diámetro','Diàmetre','Diameter'],i_rad:['Radio','Radi','Radius'],i_edgelen:['Longitud de la arista','Longitud de l\'aresta','Edge length'],t_note:['Anotar','Anotar','Note'],t_text3d:['Texto 3D','Text 3D','3D text'],sec_annot:['Anotar','Anotar','Annotate'],poly_sides:['lados','costats','sides'],poly_less:['Un lado menos','Un costat menys','One side fewer'],poly_ok:['Vale: dibujar con estos lados','D\'acord: dibuixar amb estos costats','OK: draw with these sides'],poly_more:['Un lado más','Un costat més','One more side'],poly_tip:['Número de lados del polígono. También puedes escribirlo y pulsar Intro.','Nombre de costats del polígon. També pots escriure\'l i polsar Intro.','Number of sides. You can also type it and press Enter.']});
 
 /* ---------- material actual ---------- */
 const MATPAL=['#ffffff','#e6e9ed','#b9c0c8','#8a929b','#5b636c','#2b2f36','#f4e3c1','#e2b04a','#f29f3d','#e3672e','#d8433a','#a8323a','#f3c6cf','#d77fa1','#8e5aa8','#5b4fa8','#3b6ea8','#4da3d9','#8fd0e8','#2f8f8a','#7d6a52','#a0522d','#6b4a2f','#c9b79c'];
@@ -8301,14 +8308,45 @@ let _trq=0;
 function refreshTray(all){const T=trayState();if(!T.open&&!all) return;if((window.__lDrag||document.activeElement&&document.activeElement.matches?.('#tray input[type=range]'))&&!all) return;
  for(const s of $$('#tray .tp.exp')){const b=s.querySelector('.tpb'),h=PANEL[s.dataset.p]?.();if(h!==undefined&&b.innerHTML!==h) b.innerHTML=h;}}
 function trayLater(){if(_trq) return;_trq=requestAnimationFrame(()=>{_trq=0;refreshTray();});}
+function trayAutoHide(){const T=trayState();if(T.open&&T.temp){T.temp=false;setTray(false);}}
+cv.addEventListener('pointerdown',trayAutoHide,true);cv.addEventListener('wheel',trayAutoHide,{passive:true});
+{const T0=trayState();if(T0.temp){T0.temp=false;T0.open=false;}}
+/* ---------- imagen de referencia: ventana flotante sobre la escena ---------- */
+const REFW={el:null,img:null,url:null};
+function refImgBuild(){if(REFW.el) return REFW.el;const w=document.createElement('div');w.id='refwin';w.className='hidden';
+ const g=S.refwin||{};w.style.left=(g.x??24)+'px';w.style.top=(g.y??24)+'px';w.style.width=(g.w??380)+'px';w.style.height=(g.h??300)+'px';
+ const ib=(k,i,tip)=>`<button class="rwb" data-rw="${k}" data-tip-text="${tip}">${i}</button>`;
+ w.innerHTML=`<div class="rwh">${ICON.refimg}<span>${t('rw_title')}</span><i></i>${ib('load',ICON.m_file||'',t('rw_load'))}${ib('min','<svg viewBox="0 0 24 24"><path d="M6 17h12"/></svg>',t('rw_min'))}${ib('max','<svg viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1"/></svg>',t('rw_max'))}${ib('close','<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>',t('rw_close'))}</div><div class="rwbody"><img alt=""><p>${t('rw_empty')}</p></div><input type="file" accept="image/*" hidden>`;
+ $('#view').appendChild(w);REFW.el=w;REFW.img=w.querySelector('img');const inp=w.querySelector('input');
+ const save=()=>{if(w.classList.contains('max')||w.classList.contains('min')) return;S.refwin={x:w.offsetLeft,y:w.offsetTop,w:w.offsetWidth,h:w.offsetHeight};saveS();};
+ const load=f=>{if(!f||!/^image\//.test(f.type)) return;const r=new FileReader();r.onload=()=>{refImgSet(r.result);try{IDB.put('refimg',r.result);}catch(e){}};r.readAsDataURL(f);};
+ inp.addEventListener('change',()=>{load(inp.files[0]);inp.value='';});
+ w.addEventListener('click',e=>{const b=e.target.closest('[data-rw]');if(b){snd();const k=b.dataset.rw;
+   if(k==='load') inp.click();else if(k==='close') refImgShow(false);
+   else if(k==='min'){w.classList.toggle('min');w.classList.remove('max');}
+   else if(k==='max'){w.classList.toggle('max');w.classList.remove('min');b.dataset.tipText=t(w.classList.contains('max')?'rw_rest':'rw_max');}return;}
+  if(e.target.closest('.rwbody')&&!REFW.url) inp.click();});
+ w.addEventListener('dragover',e=>{e.preventDefault();});w.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();load(e.dataTransfer.files[0]);});
+ /* mover por la barra (sin salirse de la escena) */
+ const hd=w.querySelector('.rwh');hd.addEventListener('pointerdown',e=>{if(e.target.closest('[data-rw]')||w.classList.contains('max')) return;e.preventDefault();hd.setPointerCapture(e.pointerId);const x0=e.clientX-w.offsetLeft,y0=e.clientY-w.offsetTop,V=$('#view');
+  const mv=ev=>{w.style.left=clamp(ev.clientX-x0,0,Math.max(0,V.clientWidth-60))+'px';w.style.top=clamp(ev.clientY-y0,0,Math.max(0,V.clientHeight-30))+'px';},up=()=>{hd.removeEventListener('pointermove',mv);hd.removeEventListener('pointerup',up);save();};
+  hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up);});
+ hd.addEventListener('dblclick',e=>{if(e.target.closest('[data-rw]')) return;w.classList.toggle('max');w.classList.remove('min');});
+ new ResizeObserver(()=>{clearTimeout(REFW.t);REFW.t=setTimeout(save,300);}).observe(w);
+ return w;}
+function refImgSet(url){refImgBuild();REFW.url=url;REFW.img.src=url||'';REFW.el.classList.toggle('empty',!url);}
+function refImgShow(on){const w=refImgBuild();w.classList.toggle('hidden',!on);S.refOn=!!on;saveS();$$('[data-tbid="refimg"]').forEach(b=>b.classList.toggle('on',!!on));}
+function refImgToggle(){const w=refImgBuild();const on=w.classList.contains('hidden');refImgShow(on);if(on&&!REFW.url) w.querySelector('input').click();}
+setTimeout(async()=>{try{const u=await IDB.get('refimg');if(u){refImgSet(u);if(S.refOn) refImgShow(true);}else refImgSet(null);}catch(e){}},600);
 function setTray(open,focus){const T=trayState();T.open=open;if(focus&&TRAY.some(p=>p.id===focus)&&focus!==T.tab){T.tab=focus;T.exp=[focus];saveS();buildTray();}saveS();
  $('#tray').classList.toggle('open',open);refreshTray();syncTray();R('ui','tray_'+(open?'open':'close')+(focus?'_'+focus:''));
  if(open&&focus) requestAnimationFrame(()=>$(`#tray .tp[data-p="${focus}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'}));}
 $('#tray').addEventListener('click',e=>{const T=trayState();
  const tp=e.target.closest('[data-tp]');if(tp){const id=tp.dataset.tp;snd();tp.classList.remove('pop');void tp.offsetWidth;tp.classList.add('pop');
-  if(id==='_toggle') setTray(!T.open);else if(id==='_close') setTray(false);
-  else if(T.open&&T.tab===id) setTray(false);
-  else setTray(true,id);
+  /* con la bandeja plegada, un icono la abre solo un momento: al hacer clic en la escena, girar o hacer zoom se vuelve a plegar. La flecha la deja abierta o plegada */
+  if(id==='_toggle'){T.temp=false;setTray(!T.open);}else if(id==='_close'){T.temp=false;setTray(false);}
+  else if(T.open&&T.tab===id){T.temp=false;setTray(false);}
+  else{if(!T.open) T.temp=true;setTray(true,id);}
   return;}
  const th=e.target.closest('[data-th]');if(th){const id=th.dataset.th,s=th.parentElement;snd();s.classList.toggle('exp');
   T.exp=$$('#tray .tp.exp').map(x=>x.dataset.p);saveS();refreshTray();syncTray();R('ui','panel_'+id+(s.classList.contains('exp')?'_open':'_close'));return;}
