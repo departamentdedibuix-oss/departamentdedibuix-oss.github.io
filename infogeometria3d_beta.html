@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.69-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.70-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -401,7 +401,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.69 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.70 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1155,7 +1155,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.69', APP='infoGEOMETRIA3D';
+const VERSION='0.71.70', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3167,8 +3167,9 @@ function smoothN1(m,f,v,sf,C,vid){
  const s=new V3();let cnt=0;
  /* media ponderada por área: una cara plana grande junto a un redondeo manda, y así sigue viéndose plana */
  for(const g of G){if(g!==f&&g.normal.dot(f.normal)<=0.82) continue;cnt++;if(g._arv!==window.__mv){const L=g.loops[0],q=new V3();let px=m.v.get(L[L.length-1]);for(const vi of L){const c=m.v.get(vi);if(px&&c){q.x+=(px.y-c.y)*(px.z+c.z);q.y+=(px.z-c.z)*(px.x+c.x);q.z+=(px.x-c.x)*(px.y+c.y);}px=c;}g._ar=q.length()/2;g._arv=window.__mv;}s.addScaledVector(g.normal,Math.max(g._ar,1e-6));}
- if(cnt<2) return f.normal;
- return s.lengthSq()>1e-9?s.normalize():f.normal;}
+ if(cnt<2||s.lengthSq()<=1e-9) return f.normal;s.normalize();
+ /* una cara plana junto a un redondeo tangente (el borde de un agujero redondeado, la esquina de una caja redondeada): la media apenas la inclina, pero esa décima de grado sacaba trocitos de contorno sueltos encima de la cara. Se queda plana */
+ return s.dot(f.normal)>0.9995?f.normal:s;}
 /* contorno (generatrices límite) de las superficies curvas: aristas suaves donde una cara mira a la cámara y la otra no */
 const SIL={l:null};
 /* cilindros y conos de revolución detectados: su contorno aparente se calcula exacto (generatrices límite tangentes) */
@@ -5258,7 +5259,7 @@ function makeEdgeRound(kind){return {vcbKey:'vcb_dist',lastD:null,
  cap(){if(this.verts||!(this.d>this.maxD)) return false;this.d=this.maxD;return true;},
  down(e,inf){if(!this.on){this.cx=e.clientX;this.cy=e.clientY;this.t0=performance.now();if(!Sel.e.size&&!Sel.f.size){const vv=this.vertAt(inf);if(vv){this.verts=[vv];this.on=true;this.sx=inf.mx;this.sy=inf.my;this.P0=inf.p.clone();return 'start';}const h=pickEntity(e.clientX,e.clientY);if(!h||h.t!=='e'){toast(t('toast_roundedge'));return null;}const he=App.model.e.get(h.id);
     /* una línea suelta: se coge toda la polilínea a la que pertenece */
-    if(he&&!he.faces.size){const ch=Tools.list.revolve.chainOf(h.id,new Set());Sel.apply({e:ch&&ch.ids&&ch.ids.length?ch.ids:[h.id]},'replace');}else Sel.apply({e:[h.id]},'replace');}
+    if(he&&!he.faces.size){const ch=Tools.list.revolve.chainOf(h.id,new Set());Sel.apply({e:ch&&ch.ids&&ch.ids.length?ch.ids:[h.id]},'replace');}else{/* una arista de un círculo o de un arco: se coge la curva entera (redondear un solo tramo dejaba una muesca) */let ids=[h.id];try{const c=curveOfEdge(h.id);if(c&&c.edges&&c.edges.length) ids=[...c.edges];}catch(x){}Sel.apply({e:ids},'replace');}}
    if(!this.edges().length&&!(this.lines&&this.lines.length)){toast(t('toast_roundedge'));return null;}this.on=true;this.sx=inf.mx;this.sy=inf.my;this.P0=inf.p.clone();return 'start';}
   if(performance.now()-this.t0<330&&Math.hypot(e.clientX-this.cx,e.clientY-this.cy)<8){if(this.lastD==null) return null;this.d=this.lastD;this.commit();return 'repeat';}
   this.commit();return 'end';},
