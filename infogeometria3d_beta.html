@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.72.2-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.73.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -403,7 +403,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.72.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.73.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1157,7 +1157,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.72.2', APP='infoGEOMETRIA3D';
+const VERSION='0.73.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -1327,13 +1327,14 @@ let lang='es';
 const t=k=>L[k]?L[k][LI[lang]]:k;
 
 /* ============ CONFIGURACIÓN ============ */
-const DEF={ctr:true,topoOp:50,edge:0.5,edgeC:1,grid:true,axes:true,gizmo:false,theme:'light',faceStyle:'shaded',xray:false,backEdges:false,fov:40,sound:true,lang:'es',iconSet:'clasico',aa:'alto',units:'m',showHidden:false,shadows:false,sunHour:13,sunMonth:6,sunLight:50,sunDark:30,ao:false,shRays:false,penumbra:true,pro:true,lightMode:'manual',lightAz:225,lightAlt:35,shQ:3};
+const DEF={ctr:true,topoOp:50,edge:0.5,edgeC:1,grid:true,axes:true,gizmo:false,theme:'light',faceStyle:'shaded',xray:false,backEdges:false,fov:40,sound:true,lang:'es',iconSet:'clasico',aa:'alto',units:'m',showHidden:false,shadows:true,sunHour:13,sunMonth:6,sunLight:50,sunDark:30,ao:false,shRays:false,penumbra:true,pro:true,lightMode:'manual',lightAz:225,lightAlt:35,shQ:3,lightSrc:'sun'};
 const S=Object.assign({},DEF);
 try{Object.assign(S,JSON.parse(localStorage.getItem('infogeo3d_cfg')||'{}'));}catch(e){}
 /* luz por defecto como en diédrico: el sol delante, a la izquierda y arriba (planta hacia abajo-izquierda, alzado hacia arriba-izquierda, las dos a 45°); se aplica una vez a la configuración guardada */
 if(!S.lightV2){S.lightAz=45;S.lightAlt=35;S.lightV2=1;}
 /* las versiones 0.71.73-74 giraron el sol media vuelta al probar los ejes con el rojo a la derecha; al volver al primer octante se deshace (una vez) */if(!S.lightV4){if(S.lightV3) S.lightAz=(((+S.lightAz||0)+180)%360+360)%360;delete S.lightV3;S.lightV4=1;}
 /* el norte pasa al −Y: la luz no se mueve, pero su azimut cambia de número (media vuelta), una vez */if(!S.lightV5){S.lightAz=(((+S.lightAz||0)+180)%360+360)%360;S.lightV5=1;}
+/* luz por defecto (v0.73): natural, con sombras, azimut 230° y altitud 37° (sombra lateral), una vez */if(!S.lightV6){S.lightAz=230;S.lightAlt=37;S.shadows=true;S.lightSrc='sun';S.lightV6=1;}
 /* las cruces de los centros de los círculos salen activadas por defecto (una vez, también con la configuración guardada) */if(!S.ctrV2){S.ctr=true;S.ctrV2=1;}
 /* topología al 50 % por defecto (una vez, también con la configuración guardada) */if(!S.topoV2){S.topoOp=50;S.topoV2=1;}
 /* el acabado ya no va con el color de pintar (es general o se asigna aparte) */if(S.mat&&typeof S.mat==='object'&&S.mat.fin){delete S.mat.fin;delete S.mat.op;if(!Object.keys(S.mat).length) S.mat=null;}
@@ -6876,6 +6877,347 @@ const TRAY=[
  {id:'scenes',i:'p_scene',k:'p_scenes'},
  {id:'rec',i:'p_rec',k:'recs'},
 ];{const O=['tutor','info','comp','mat','views','shadows','env','scenes','render','rec'];TRAY.sort((a,b)=>O.indexOf(a.id)-O.indexOf(b.id));if(BETA){const k=TRAY.findIndex(x=>x.id==='rec');if(k>=0) TRAY.splice(k,1);}}
+/* ============ 3D LB3 · LABORATORIO 3D (solo modo profesor) ============
+   Cuerpos generados de forma paramétrica: cada uno es un grupo que recuerda su receta (tipo + parámetros).
+   Mientras no se edite a mano, al seleccionarlo el panel enseña otra vez sus barras; «Fijar» lo convierte en geometría normal. */
+const LB3T={"P":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,3,16,17,18,7,19,20,21,11,22,23,24,15,25,26,27,18,28,29,30,21,31,32,33,24,34,35,36,27,37,38,39,30,40,41,0,33,42,43,4,36,44,45,8,39,46,47,12,12,13,14,15,48,49,50,51,52,53,54,55,56,57,58,59,15,25,26,27,51,60,61,62,55,63,64,65,59,66,67,68,27,37,38,39,62,69,70,71,65,72,73,74,68,75,76,77,39,46,47,12,71,78,79,48,74,80,81,52,77,82,83,56,56,57,58,59,84,85,86,87,88,89,90,91,92,93,94,95,59,66,67,68,87,96,97,98,91,99,100,101,95,102,103,104,68,75,76,77,98,105,106,107,101,108,109,110,104,111,112,113,77,82,83,56,107,114,115,84,110,116,117,88,113,118,119,92,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,123,136,137,120,127,138,139,124,131,140,141,128,135,142,143,132,132,133,134,135,144,145,146,147,148,149,150,151,68,152,153,154,135,142,143,132,147,155,156,144,151,157,158,148,154,159,160,68,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,164,177,178,161,168,179,180,165,172,181,182,169,176,183,184,173,173,174,175,176,185,186,187,188,189,190,191,192,193,194,195,196,176,183,184,173,188,197,198,185,192,199,200,189,196,201,202,193,203,203,203,203,204,205,206,207,208,208,208,208,209,210,211,212,203,203,203,203,207,213,214,215,208,208,208,208,212,216,217,218,203,203,203,203,215,219,220,221,208,208,208,208,218,222,223,224,203,203,203,203,221,225,226,204,208,208,208,208,224,227,228,209,209,210,211,212,229,230,231,232,233,234,235,236,237,238,239,240,212,216,217,218,232,241,242,243,236,244,245,246,240,247,248,249,218,222,223,224,243,250,251,252,246,253,254,255,249,256,257,258,224,227,228,209,252,259,260,229,255,261,262,233,258,263,264,237,265,265,265,265,266,267,268,269,270,271,272,273,92,119,118,113,265,265,265,265,269,274,275,276,273,277,278,279,113,112,111,104,265,265,265,265,276,280,281,282,279,283,284,285,104,103,102,95,265,265,265,265,282,286,287,266,285,288,289,270,95,94,93,92],"V":[1.4,0.0,2.4,1.4,-0.784,2.4,0.784,-1.4,2.4,0.0,-1.4,2.4,1.3375,0.0,2.53125,1.3375,-0.749,2.53125,0.749,-1.3375,2.53125,0.0,-1.3375,2.53125,1.4375,0.0,2.53125,1.4375,-0.805,2.53125,0.805,-1.4375,2.53125,0.0,-1.4375,2.53125,1.5,0.0,2.4,1.5,-0.84,2.4,0.84,-1.5,2.4,0.0,-1.5,2.4,-0.784,-1.4,2.4,-1.4,-0.784,2.4,-1.4,0.0,2.4,-0.749,-1.3375,2.53125,-1.3375,-0.749,2.53125,-1.3375,0.0,2.53125,-0.805,-1.4375,2.53125,-1.4375,-0.805,2.53125,-1.4375,0.0,2.53125,-0.84,-1.5,2.4,-1.5,-0.84,2.4,-1.5,0.0,2.4,-1.4,0.784,2.4,-0.784,1.4,2.4,0.0,1.4,2.4,-1.3375,0.749,2.53125,-0.749,1.3375,2.53125,0.0,1.3375,2.53125,-1.4375,0.805,2.53125,-0.805,1.4375,2.53125,0.0,1.4375,2.53125,-1.5,0.84,2.4,-0.84,1.5,2.4,0.0,1.5,2.4,0.784,1.4,2.4,1.4,0.784,2.4,0.749,1.3375,2.53125,1.3375,0.749,2.53125,0.805,1.4375,2.53125,1.4375,0.805,2.53125,0.84,1.5,2.4,1.5,0.84,2.4,1.75,0.0,1.875,1.75,-0.98,1.875,0.98,-1.75,1.875,0.0,-1.75,1.875,2.0,0.0,1.35,2.0,-1.12,1.35,1.12,-2.0,1.35,0.0,-2.0,1.35,2.0,0.0,0.9,2.0,-1.12,0.9,1.12,-2.0,0.9,0.0,-2.0,0.9,-0.98,-1.75,1.875,-1.75,-0.98,1.875,-1.75,0.0,1.875,-1.12,-2.0,1.35,-2.0,-1.12,1.35,-2.0,0.0,1.35,-1.12,-2.0,0.9,-2.0,-1.12,0.9,-2.0,0.0,0.9,-1.75,0.98,1.875,-0.98,1.75,1.875,0.0,1.75,1.875,-2.0,1.12,1.35,-1.12,2.0,1.35,0.0,2.0,1.35,-2.0,1.12,0.9,-1.12,2.0,0.9,0.0,2.0,0.9,0.98,1.75,1.875,1.75,0.98,1.875,1.12,2.0,1.35,2.0,1.12,1.35,1.12,2.0,0.9,2.0,1.12,0.9,2.0,0.0,0.45,2.0,-1.12,0.45,1.12,-2.0,0.45,0.0,-2.0,0.45,1.5,0.0,0.225,1.5,-0.84,0.225,0.84,-1.5,0.225,0.0,-1.5,0.225,1.5,0.0,0.15,1.5,-0.84,0.15,0.84,-1.5,0.15,0.0,-1.5,0.15,-1.12,-2.0,0.45,-2.0,-1.12,0.45,-2.0,0.0,0.45,-0.84,-1.5,0.225,-1.5,-0.84,0.225,-1.5,0.0,0.225,-0.84,-1.5,0.15,-1.5,-0.84,0.15,-1.5,0.0,0.15,-2.0,1.12,0.45,-1.12,2.0,0.45,0.0,2.0,0.45,-1.5,0.84,0.225,-0.84,1.5,0.225,0.0,1.5,0.225,-1.5,0.84,0.15,-0.84,1.5,0.15,0.0,1.5,0.15,1.12,2.0,0.45,2.0,1.12,0.45,0.84,1.5,0.225,1.5,0.84,0.225,0.84,1.5,0.15,1.5,0.84,0.15,-1.6,0.0,2.025,-1.6,-0.3,2.025,-1.5,-0.3,2.25,-1.5,0.0,2.25,-2.3,0.0,2.025,-2.3,-0.3,2.025,-2.5,-0.3,2.25,-2.5,0.0,2.25,-2.7,0.0,2.025,-2.7,-0.3,2.025,-3.0,-0.3,2.25,-3.0,0.0,2.25,-2.7,0.0,1.8,-2.7,-0.3,1.8,-3.0,-0.3,1.8,-3.0,0.0,1.8,-1.5,0.3,2.25,-1.6,0.3,2.025,-2.5,0.3,2.25,-2.3,0.3,2.025,-3.0,0.3,2.25,-2.7,0.3,2.025,-3.0,0.3,1.8,-2.7,0.3,1.8,-2.7,0.0,1.575,-2.7,-0.3,1.575,-3.0,-0.3,1.35,-3.0,0.0,1.35,-2.5,0.0,1.125,-2.5,-0.3,1.125,-2.65,-0.3,0.9375,-2.65,0.0,0.9375,-2.0,-0.3,0.9,-1.9,-0.3,0.6,-1.9,0.0,0.6,-3.0,0.3,1.35,-2.7,0.3,1.575,-2.65,0.3,0.9375,-2.5,0.3,1.125,-1.9,0.3,0.6,-2.0,0.3,0.9,1.7,0.0,1.425,1.7,-0.66,1.425,1.7,-0.66,0.6,1.7,0.0,0.6,2.6,0.0,1.425,2.6,-0.66,1.425,3.1,-0.66,0.825,3.1,0.0,0.825,2.3,0.0,2.1,2.3,-0.25,2.1,2.4,-0.25,2.025,2.4,0.0,2.025,2.7,0.0,2.4,2.7,-0.25,2.4,3.3,-0.25,2.4,3.3,0.0,2.4,1.7,0.66,0.6,1.7,0.66,1.425,3.1,0.66,0.825,2.6,0.66,1.425,2.4,0.25,2.025,2.3,0.25,2.1,3.3,0.25,2.4,2.7,0.25,2.4,2.8,0.0,2.475,2.8,-0.25,2.475,3.525,-0.25,2.49375,3.525,0.0,2.49375,2.9,0.0,2.475,2.9,-0.15,2.475,3.45,-0.15,2.5125,3.45,0.0,2.5125,2.8,0.0,2.4,2.8,-0.15,2.4,3.2,-0.15,2.4,3.2,0.0,2.4,3.525,0.25,2.49375,2.8,0.25,2.475,3.45,0.15,2.5125,2.9,0.15,2.475,3.2,0.15,2.4,2.8,0.15,2.4,0.0,0.0,3.15,0.8,0.0,3.15,0.8,-0.45,3.15,0.45,-0.8,3.15,0.0,-0.8,3.15,0.0,0.0,2.85,0.2,0.0,2.7,0.2,-0.112,2.7,0.112,-0.2,2.7,0.0,-0.2,2.7,-0.45,-0.8,3.15,-0.8,-0.45,3.15,-0.8,0.0,3.15,-0.112,-0.2,2.7,-0.2,-0.112,2.7,-0.2,0.0,2.7,-0.8,0.45,3.15,-0.45,0.8,3.15,0.0,0.8,3.15,-0.2,0.112,2.7,-0.112,0.2,2.7,0.0,0.2,2.7,0.45,0.8,3.15,0.8,0.45,3.15,0.112,0.2,2.7,0.2,0.112,2.7,0.4,0.0,2.55,0.4,-0.224,2.55,0.224,-0.4,2.55,0.0,-0.4,2.55,1.3,0.0,2.55,1.3,-0.728,2.55,0.728,-1.3,2.55,0.0,-1.3,2.55,1.3,0.0,2.4,1.3,-0.728,2.4,0.728,-1.3,2.4,0.0,-1.3,2.4,-0.224,-0.4,2.55,-0.4,-0.224,2.55,-0.4,0.0,2.55,-0.728,-1.3,2.55,-1.3,-0.728,2.55,-1.3,0.0,2.55,-0.728,-1.3,2.4,-1.3,-0.728,2.4,-1.3,0.0,2.4,-0.4,0.224,2.55,-0.224,0.4,2.55,0.0,0.4,2.55,-1.3,0.728,2.55,-0.728,1.3,2.55,0.0,1.3,2.55,-1.3,0.728,2.4,-0.728,1.3,2.4,0.0,1.3,2.4,0.224,0.4,2.55,0.4,0.224,2.55,0.728,1.3,2.55,1.3,0.728,2.55,0.728,1.3,2.4,1.3,0.728,2.4,0.0,0.0,0.0,1.425,0.0,0.0,1.425,0.798,0.0,0.798,1.425,0.0,0.0,1.425,0.0,1.5,0.0,0.075,1.5,0.84,0.075,0.84,1.5,0.075,0.0,1.5,0.075,-0.798,1.425,0.0,-1.425,0.798,0.0,-1.425,0.0,0.0,-0.84,1.5,0.075,-1.5,0.84,0.075,-1.5,0.0,0.075,-1.425,-0.798,0.0,-0.798,-1.425,0.0,0.0,-1.425,0.0,-1.5,-0.84,0.075,-0.84,-1.5,0.075,0.0,-1.5,0.075,0.798,-1.425,0.0,1.425,-0.798,0.0,0.84,-1.5,0.075,1.5,-0.84,0.075]};
+const LB3={cat:null,thumbs:new Map(),drag:null};
+/* ---------- constructor de caras ---------- */
+function l3B(){const P=[],D=new Set(),k=q=>q.map(x=>Math.round(x*20)).join(),eq=(a,b)=>Math.abs(a[0]-b[0])<1e-6&&Math.abs(a[1]-b[1])<1e-6&&Math.abs(a[2]-b[2])<1e-6;
+ const B={P,D,key:k,
+  poly(pts){const q=[];for(const p of pts){if(!q.length||!eq(q[q.length-1],p)) q.push(p);}while(q.length>2&&eq(q[0],q[q.length-1])) q.pop();if(q.length<3) return;if(l3Area(q)<1e-6) return;P.push(q);},
+  quad(a,b,c,d){const q=[a,b,c,d].filter((p,i,A)=>!eq(p,A[(i+1)%4]));if(q.length<4){B.poly(q);return;}
+   const n=l3Nrm([a,b,c]),s=Math.max(1e-9,Math.hypot(c[0]-a[0],c[1]-a[1],c[2]-a[2])),dd=Math.abs((d[0]-a[0])*n[0]+(d[1]-a[1])*n[1]+(d[2]-a[2])*n[2]);
+   if(dd<s*2e-4){B.poly([a,b,c,d]);return;}B.poly([a,b,c]);B.poly([a,c,d]);D.add(k(a)+'|'+k(c));D.add(k(c)+'|'+k(a));},
+  grid(G,cu,cv,rev){const nu=G.length,nv=G[0].length;for(let i=0;i<(cu?nu:nu-1);i++){const i2=(i+1)%nu;for(let j=0;j<(cv?nv:nv-1);j++){const j2=(j+1)%nv,a=G[i][j],b=G[i2][j],c=G[i2][j2],d=G[i][j2];rev?B.quad(d,c,b,a):B.quad(a,b,c,d);}}}};
+ return B;}
+function l3Nrm(p){let x=0,y=0,z=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];x+=(a[1]-b[1])*(a[2]+b[2]);y+=(a[2]-b[2])*(a[0]+b[0]);z+=(a[0]-b[0])*(a[1]+b[1]);}const L=Math.hypot(x,y,z)||1;return [x/L,y/L,z/L];}
+function l3Area(p){let x=0,y=0,z=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];x+=(a[1]-b[1])*(a[2]+b[2]);y+=(a[2]-b[2])*(a[0]+b[0]);z+=(a[0]-b[0])*(a[1]+b[1]);}return Math.hypot(x,y,z)/2;}
+function l3Vol(P){let v=0;for(const p of P) for(let i=1;i<p.length-1;i++){const a=p[0],b=p[i],c=p[i+1];v+=(a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]))/6;}return v;}
+const LB3R=d=>d*Math.PI/180,LB3C=Math.cos,LB3S=Math.sin;
+/* revolución de un perfil (r,z) alrededor del eje Z, de a0 a a1 grados; con tapas si el sector no es completo y el perfil es cerrado */
+function l3Rev(B,prof,closed,a0,a1,n,noCap){const full=Math.abs(a1-a0)>=359.999,st=full?n:Math.max(1,Math.round(n*Math.abs(a1-a0)/360)),R=[];
+ for(let k=0;k<(full?st:st+1);k++){const a=LB3R(a0+(a1-a0)*k/st);R.push(prof.map(([r,z])=>[r*LB3C(a),r*LB3S(a),z]));}
+ const np=prof.length;for(let k=0;k<(full?st:st);k++){const A=R[k],C=R[(k+1)%R.length];for(let i=0;i<(closed?np:np-1);i++){const i2=(i+1)%np;B.quad(A[i],C[i],C[i2],A[i2]);}}
+ if(!full&&closed&&!noCap){B.poly(R[0].slice().reverse());B.poly(R[R.length-1].slice());}}
+/* barrido de una sección (puntos 2D) a lo largo de un camino, con marcos de rotación mínima; tw = giro total en grados; sh = desfase al cerrar */
+function l3Sweep(B,path,closed,sec,tw,caps,sh){const n=path.length,T=[];for(let i=0;i<n;i++){const a=path[closed?(i-1+n)%n:Math.max(0,i-1)],b=path[closed?(i+1)%n:Math.min(n-1,i+1)];const v=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=Math.hypot(...v)||1;T.push(v.map(x=>x/l));}
+ const cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nz=a=>{const l=Math.hypot(...a)||1;return a.map(x=>x/l);};
+ let up=Math.abs(T[0][2])<0.9?[0,0,1]:[1,0,0];let N=[nz(cr(cr(T[0],up),T[0]))];
+ for(let i=1;i<n;i++){const v1=[path[i][0]-path[i-1][0],path[i][1]-path[i-1][1],path[i][2]-path[i-1][2]],c1=dt(v1,v1)||1,r=N[i-1],rL=r.map((x,j)=>x-2/c1*dt(v1,r)*v1[j]),tL=T[i-1].map((x,j)=>x-2/c1*dt(v1,T[i-1])*v1[j]),v2=T[i].map((x,j)=>x-tL[j]),c2=dt(v2,v2)||1;N.push(nz(rL.map((x,j)=>x-2/c2*dt(v2,rL)*v2[j])));}
+ let corr=0;if(closed){const Nn=N[n-1],b0=cr(T[0],N[0]);corr=Math.atan2(dt(Nn,b0),dt(Nn,N[0]));}
+ const rings=path.map((P,i)=>{const t=i/(closed?n:Math.max(1,n-1)),a=-corr*t+LB3R(tw||0)*t,Nn=N[i],Bn=cr(T[i],Nn),ca=LB3C(a),sa=LB3S(a);return sec.map(([x,y])=>{const u=x*ca-y*sa,w=x*sa+y*ca;return [P[0]+Nn[0]*u+Bn[0]*w,P[1]+Nn[1]*u+Bn[1]*w,P[2]+Nn[2]*u+Bn[2]*w];});});
+ const m=sec.length;for(let i=0;i<(closed?n:n-1);i++){const A=rings[i],C=rings[(i+1)%n],s=(closed&&i===n-1)?(sh||0):0;for(let j=0;j<m;j++){const j2=(j+1)%m;B.quad(A[j],C[(j+s)%m],C[(j2+s)%m],A[j2]);}}
+ if(!closed&&caps){B.poly(rings[0].slice().reverse());B.poly(rings[n-1].slice());}}
+const l3Circ=(r,n,a0=0)=>Array.from({length:n},(_,i)=>{const a=a0+2*Math.PI*i/n;return [r*LB3C(a),r*LB3S(a)];});
+/* envolvente convexa por planos (para los poliedros): devuelve las caras como polígonos ordenados */
+function l3Hull(V){const F=[],seen=new Set(),n=V.length,E=1e-6;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){const a=V[i],b=V[j],c=V[k];let nn=l3NrmT(a,b,c);if(!nn) continue;let d=nn[0]*a[0]+nn[1]*a[1]+nn[2]*a[2],pos=0,neg=0;
+  for(const p of V){const s=nn[0]*p[0]+nn[1]*p[1]+nn[2]*p[2]-d;if(s>E) pos++;else if(s<-E) neg++;if(pos&&neg) break;}if(pos&&neg) continue;if(pos){nn=nn.map(x=>-x);d=-d;}
+  const key=nn.map(x=>Math.round(x*1e4)).join()+'|'+Math.round(d*1e4);if(seen.has(key)) continue;seen.add(key);
+  const on=V.filter(p=>Math.abs(nn[0]*p[0]+nn[1]*p[1]+nn[2]*p[2]-d)<1e-5),cc=[0,0,0];for(const p of on){cc[0]+=p[0]/on.length;cc[1]+=p[1]/on.length;cc[2]+=p[2]/on.length;}
+  const u=[on[0][0]-cc[0],on[0][1]-cc[1],on[0][2]-cc[2]],ul=Math.hypot(...u);u[0]/=ul;u[1]/=ul;u[2]/=ul;const w=[nn[1]*u[2]-nn[2]*u[1],nn[2]*u[0]-nn[0]*u[2],nn[0]*u[1]-nn[1]*u[0]];
+  on.sort((p,q)=>Math.atan2((p[0]-cc[0])*w[0]+(p[1]-cc[1])*w[1]+(p[2]-cc[2])*w[2],(p[0]-cc[0])*u[0]+(p[1]-cc[1])*u[1]+(p[2]-cc[2])*u[2])-Math.atan2((q[0]-cc[0])*w[0]+(q[1]-cc[1])*w[1]+(q[2]-cc[2])*w[2],(q[0]-cc[0])*u[0]+(q[1]-cc[1])*u[1]+(q[2]-cc[2])*u[2]));F.push(on);}
+ return F;}
+function l3NrmT(a,b,c){const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n);return l<1e-9?null:n.map(x=>x/l);}
+const LB3PHI=(1+Math.sqrt(5))/2;
+function l3Perm(v,even){const P=[[0,1,2],[1,2,0],[2,0,1]],O=[[0,2,1],[2,1,0],[1,0,2]],out=[];for(const p of (even?P:[...P,...O])) out.push([v[p[0]],v[p[1]],v[p[2]]]);return out;}
+function l3Signs(v){const o=[[]];for(const x of v){const n=[];for(const q of o){n.push([...q,x]);if(Math.abs(x)>1e-12) n.push([...q,-x]);}o.length=0;o.push(...n);}return o;}
+function l3Pts(list,even,filt){const S=new Map();for(const v of list) for(const s of l3Signs(v)) for(const p of l3Perm(s,even)){if(filt&&!filt(p)) continue;S.set(p.map(x=>x.toFixed(6)).join(),p);}return [...S.values()];}
+/* poliedros: conjuntos de vértices (coordenadas clásicas) */
+const LB3PV={
+ tetra:()=>[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]],
+ cube:()=>l3Pts([[1,1,1]],false),
+ octa:()=>l3Pts([[1,0,0]],false),
+ dodeca:()=>[...l3Pts([[1,1,1]],false),...l3Pts([[0,1/LB3PHI,LB3PHI]],true)],
+ icosa:()=>l3Pts([[0,1,LB3PHI]],true),
+ ttetra:()=>l3Pts([[3,1,1]],false,p=>p.filter(x=>x<0).length%2===0),
+ cubocta:()=>l3Pts([[1,1,0]],false),
+ tcube:()=>l3Pts([[Math.SQRT2-1,1,1]],false),
+ tocta:()=>l3Pts([[0,1,2]],false),
+ rcubocta:()=>l3Pts([[1,1,1+Math.SQRT2]],false),
+ tcubocta:()=>l3Pts([[1,1+Math.SQRT2,1+2*Math.SQRT2]],false),
+ scube:()=>{const t=1.839286755214161,o=[],S=new Map();for(const s of l3Signs([1,1/t,t])){const pl=s.filter(x=>x>0).length;for(const p of l3Perm(s,true)) if(pl%2===0) S.set(p.map(x=>x.toFixed(6)).join(),p);for(const p of [[s[0],s[2],s[1]],[s[2],s[1],s[0]],[s[1],s[0],s[2]]]) if(pl%2===1) S.set(p.map(x=>x.toFixed(6)).join(),p);}return [...S.values()];},
+ icosido:()=>[...l3Pts([[0,0,LB3PHI]],true),...l3Pts([[.5,LB3PHI/2,LB3PHI*LB3PHI/2]],true)],
+ tdodeca:()=>l3Pts([[0,1/LB3PHI,2+LB3PHI],[1/LB3PHI,LB3PHI,2*LB3PHI],[LB3PHI,2,LB3PHI+1]],true),
+ ticosa:()=>l3Pts([[0,1,3*LB3PHI],[1,2+LB3PHI,2*LB3PHI],[LB3PHI,2,LB3PHI*LB3PHI*LB3PHI]],true),
+ ricosido:()=>l3Pts([[1,1,LB3PHI*LB3PHI*LB3PHI],[LB3PHI*LB3PHI,LB3PHI,2*LB3PHI],[2+LB3PHI,0,LB3PHI*LB3PHI]],true),
+ ticosido:()=>l3Pts([[1/LB3PHI,1/LB3PHI,3+LB3PHI],[2/LB3PHI,LB3PHI,1+2*LB3PHI],[1/LB3PHI,LB3PHI*LB3PHI,-1+3*LB3PHI],[2*LB3PHI-1,2,2+LB3PHI],[LB3PHI,3,2*LB3PHI]],true)};
+const LB3PC=new Map();
+function l3PolyF(k){if(!LB3PC.has(k)){const V=LB3PV[k]();let m=1e9;for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++) m=Math.min(m,Math.hypot(V[i][0]-V[j][0],V[i][1]-V[j][1],V[i][2]-V[j][2]));LB3PC.set(k,l3Hull(V.map(p=>p.map(x=>x/m))));}return LB3PC.get(k);}
+/* superficies de la esfera: UV, geodésica (icosaedro subdividido) y cubo-esfera */
+function l3Geo(f){const F=l3PolyF('icosa'),T=[];const nz=p=>{const l=Math.hypot(...p);return p.map(x=>x/l);};
+ for(const [a,b,c] of F){const P=(i,j)=>{const k=f-i-j;return nz([0,1,2].map(d=>(a[d]*k+b[d]*i+c[d]*j)/f));};for(let i=0;i<f;i++)for(let j=0;j<f-i;j++){T.push([P(i,j),P(i+1,j),P(i,j+1)]);if(i+j<f-1) T.push([P(i+1,j),P(i+1,j+1),P(i,j+1)]);}}
+ return T;}
+/* ---------- catálogo ---------- */
+const LB3N=(es,ca,en)=>[es,ca,en];
+const LB3P={a:LB3N('Ancho','Ample','Width'),b:LB3N('Fondo','Fons','Depth'),h:LB3N('Alto','Alt','Height'),R:LB3N('Radio','Radi','Radius'),R1:LB3N('Radio base','Radi base','Base radius'),R2:LB3N('Radio arriba','Radi dalt','Top radius'),r:LB3N('Radio tubo','Radi tub','Tube radius'),
+ n:LB3N('Lados','Costats','Sides'),seg:LB3N('Segmentos','Segments','Segments'),e:LB3N('Espesor','Gruix','Thickness'),a0:LB3N('Sector desde','Sector des de','Sector from'),a1:LB3N('Sector hasta','Sector fins','Sector to'),
+ rr:LB3N('Redondeo','Arrodoniment','Rounding'),rs:LB3N('Pasos curva','Passos corba','Curve steps'),tw:LB3N('Torsión','Torsió','Twist'),k:LB3N('Corte arriba','Tall dalt','Top cut'),L:LB3N('Arista','Aresta','Edge'),
+ lat0:LB3N('Latitud desde','Latitud des de','Latitude from'),lat1:LB3N('Latitud hasta','Latitud fins','Latitude to'),pitch:LB3N('Paso','Pas','Pitch'),turns:LB3N('Vueltas','Voltes','Turns'),
+ p:LB3N('p (vueltas)','p (voltes)','p (turns)'),q:LB3N('q (cruces)','q (creuaments)','q (crossings)'),w:LB3N('Ancho cinta','Ample cinta','Band width'),half:LB3N('Medias vueltas','Mitges voltes','Half twists'),
+ c:LB3N('Alto (c)','Alt (c)','Height (c)'),ga:LB3N('Giro','Gir','Twist'),amp:LB3N('Amplitud','Amplitud','Amplitude'),wav:LB3N('Ondas','Ones','Waves'),f:LB3N('Frecuencia','Freqüència','Frequency'),
+ sp:LB3N('Altura puntas','Altura puntes','Spike height'),ri:LB3N('Radio interior','Radi interior','Inner radius'),bf:LB3N('Fondo','Fons','Bottom'),e1:LB3N('Forma vertical','Forma vertical','Vertical shape'),e2:LB3N('Forma horizontal','Forma horitzontal','Horizontal shape'),
+ det:LB3N('Detalle','Detall','Detail'),sz:LB3N('Tamaño','Mida','Size'),ty:LB3N('Malla','Malla','Mesh'),sm:LB3N('Acabado','Acabat','Finish'),hole:LB3N('Hueco','Buit','Hole'),sec:LB3N('Sección','Secció','Section'),dome:LB3N('Forma','Forma','Shape')};
+/* parámetro: [clave, min, max, paso, unidad] · opción: [clave, [valores], [etiquetas]] */
+const LB3U={mm:'mm',d:'°',x:'',pc:'%'};
+const LB3CAT=[
+ ['prism',LB3N('Prismas y pirámides','Prismes i piràmides','Prisms and pyramids'),'Los poliedros más sencillos: un polígono que se desplaza (prisma) o que converge en un punto (pirámide). Todas sus caras son planas.'],
+ ['rev',LB3N('Revolución','Revolució','Revolution'),'Un perfil plano que gira alrededor de un eje. Cada punto del perfil describe una circunferencia: por eso todas las secciones perpendiculares al eje son círculos. Con «Sector» el giro no es completo.'],
+ ['plat',LB3N('Platónicos','Platònics','Platonic'),'Los cinco únicos poliedros regulares convexos: todas las caras son el mismo polígono regular y en cada vértice concurren las mismas caras. Platón los asoció a los elementos (fuego, tierra, aire, agua y el cosmos). Cumplen la relación de Euler: V − A + C = 2.'],
+ ['arch',LB3N('Arquimedianos','Arquimedians','Archimedean'),'Poliedros semirregulares: caras regulares de dos o más tipos y todos los vértices iguales. Se obtienen truncando (cortando vértices) o achaflanando los platónicos. Son 13; aquí están todos menos el dodecaedro romo.'],
+ ['star',LB3N('Estrellados y geodésicos','Estrellats i geodèsics','Stellated and geodesic'),'Estrellar es prolongar las caras de un poliedro hasta que vuelven a cortarse. Las geodésicas subdividen el icosaedro y proyectan los puntos sobre una esfera: Buckminster Fuller las usó para sus cúpulas.'],
+ ['hel',LB3N('Hélices y nudos','Hèlixs i nusos','Helices and knots'),'Curvas en el espacio convertidas en tubo. La hélice avanza a la vez que gira (tornillos, muelles, escaleras de caracol, ADN). Los nudos toroidales se enrollan sobre un toro: p vueltas en un sentido y q en el otro.'],
+ ['rul',LB3N('Superficies regladas','Superfícies reglades','Ruled surfaces'),'Superficies formadas por infinitas rectas (generatrices). Si se pueden desplegar sobre un plano (cilindro, cono) son desarrollables; si no, son alabeadas: paraboloide hiperbólico, hiperboloide, conoide, helicoide. La arquitectura las adora porque se construyen con piezas rectas.'],
+ ['quad',LB3N('Cuádricas','Quàdriques','Quadrics'),'Superficies de ecuación de segundo grado (x², y², z²…). Sus secciones planas son siempre cónicas: elipses, parábolas o hipérbolas. Esfera, elipsoide, paraboloides e hiperboloides.'],
+ ['cls',LB3N('Clásicos y topología','Clàssics i topologia','Classics and topology'),'Formas célebres: la tetera de Utah (el «hola mundo» de los gráficos 3D desde 1975), la cinta de Möbius (una sola cara y un solo borde), la botella de Klein y el superelipsoide de Piet Hein.']];
+const lb3sm=['sm',[1,0],[LB3N('Suave','Suau','Smooth'),LB3N('Facetado','Facetat','Faceted')]];
+const LB3BOD=[
+ /* ---- prismas ---- */
+ {id:'box',cat:'prism',n:LB3N('Caja','Caixa','Box'),P:{a:1000,b:1000,h:1000,rr:0,rs:4},S:[['a',10,5000,10,'mm'],['b',10,5000,10,'mm'],['h',10,5000,10,'mm'],['rr',0,500,5,'mm'],['rs',1,12,1,'x']],solid:1,
+  i:'Ortoedro: seis caras rectangulares, opuestas iguales y paralelas. Con «Redondeo» las aristas se convierten en cuartos de cilindro y los vértices en octantes de esfera; con 1 paso de curva sale un chaflán.',fm:'V = a·b·h   ·   A = 2(ab + ah + bh)',
+  g(B,p){const {a,b,h}=p,r=Math.min(p.rr,a/2-1,b/2-1,h/2-1);if(r<=0.5){const c=[[0,0],[a,0],[a,b],[0,b]].map(([x,y])=>[x-a/2,y-b/2]);B.poly(c.map(([x,y])=>[x,y,0]).reverse());B.poly(c.map(([x,y])=>[x,y,h]));for(let i=0;i<4;i++){const [x0,y0]=c[i],[x1,y1]=c[(i+1)%4];B.quad([x0,y0,0],[x1,y1,0],[x1,y1,h],[x0,y0,h]);}return;}
+   const k=Math.max(1,Math.round(p.rs)),hx=a/2-r,hy=b/2-r,hz=h/2-r,C=[];
+   for(let qu=0;qu<4;qu++)for(let i=0;i<=k;i++){const th=Math.PI/2*(qu+i/k),sx=(qu===0||qu===3)?1:-1,sy=qu<2?1:-1,col=[];for(let qv=0;qv<2;qv++)for(let j=0;j<=k;j++){const ph=-Math.PI/2+Math.PI/2*(qv+j/k),sz=qv?1:-1;col.push([sx*hx+r*LB3C(ph)*LB3C(th),sy*hy+r*LB3C(ph)*LB3S(th),h/2+sz*hz+r*LB3S(ph)]);}C.push(col);}
+   B.grid(C,true,false,false);const bot=[],top=[];for(let qu=0;qu<4;qu++){bot.push(C[qu*(k+1)][0]);top.push(C[qu*(k+1)][2*k+1]);}B.poly(bot.reverse());B.poly(top);}},
+ {id:'prism',cat:'prism',n:LB3N('Prisma regular','Prisma regular','Regular prism'),P:{n:6,R:500,h:1000,e:0,tw:0},S:[['n',3,32,1,'x'],['R',10,3000,10,'mm'],['h',10,5000,10,'mm'],['e',0,1000,5,'mm'],['tw',-180,180,1,'d']],solid:1,
+  i:'Dos polígonos regulares iguales y paralelos unidos por rectángulos. Con «Espesor» queda hueco (un tubo poligonal). Con «Torsión» la tapa gira respecto a la base: las caras laterales dejan de ser planas (superficies alabeadas, como el edificio Turning Torso).',fm:'V = Abase·h = (n/2)·R²·sen(360°/n)·h',
+  g(B,p){const n=p.n|0,e=Math.min(p.e,p.R*LB3C(Math.PI/n)-1),st=Math.abs(p.tw)>0.5?Math.max(4,Math.round(Math.abs(p.tw)/6)):1,ring=(R,z,t)=>l3Circ(R,n,Math.PI/2+LB3R(p.tw*t)).map(([x,y])=>[x,y,z]);
+   const O=[],I=[];for(let s=0;s<=st;s++){O.push(ring(p.R,p.h*s/st,s/st));if(e>0) I.push(ring(p.R-e/LB3C(Math.PI/n),p.h*s/st,s/st));}
+   for(let s=0;s<st;s++) for(let i=0;i<n;i++){const j=(i+1)%n;B.quad(O[s][i],O[s][j],O[s+1][j],O[s+1][i]);if(e>0) B.quad(I[s][j],I[s][i],I[s+1][i],I[s+1][j]);}
+   if(e>0){for(let i=0;i<n;i++){const j=(i+1)%n;B.quad(O[0][j],O[0][i],I[0][i],I[0][j]);B.quad(O[st][i],O[st][j],I[st][j],I[st][i]);}}else{B.poly(O[0].slice().reverse());B.poly(O[st]);}}},
+ {id:'pyr',cat:'prism',n:LB3N('Pirámide','Piràmide','Pyramid'),P:{n:4,R:600,h:1000,k:0},S:[['n',3,32,1,'x'],['R',10,3000,10,'mm'],['h',10,5000,10,'mm'],['k',0,95,1,'pc']],solid:1,
+  i:'Un polígono base y triángulos que convergen en el vértice (cúspide). Con «Corte arriba» se secciona por un plano paralelo a la base y queda un tronco de pirámide.',fm:'V = Abase·h / 3   ·   tronco: V = h/3·(A + a + √(A·a))',
+  g(B,p){const n=p.n|0,k=p.k/100,b=l3Circ(p.R,n,Math.PI/2).map(([x,y])=>[x,y,0]);B.poly(b.slice().reverse());if(k<0.005){const A=[0,0,p.h];for(let i=0;i<n;i++) B.poly([b[i],b[(i+1)%n],A]);return;}
+   const t=l3Circ(p.R*k,n,Math.PI/2).map(([x,y])=>[x,y,p.h*(1-k)]);for(let i=0;i<n;i++){const j=(i+1)%n;B.quad(b[i],b[j],t[j],t[i]);}B.poly(t);}},
+ {id:'pyrt',cat:'prism',base:'pyr',n:LB3N('Tronco de pirámide','Tronc de piràmide','Frustum of pyramid'),P:{n:4,R:600,h:1000,k:50}},
+ {id:'bipyr',cat:'prism',n:LB3N('Bipirámide','Bipiràmide','Bipyramid'),P:{n:5,R:500,h:600},S:[['n',3,32,1,'x'],['R',10,3000,10,'mm'],['h',10,5000,10,'mm']],solid:1,
+  i:'Dos pirámides iguales unidas por la base. La de base cuadrada es el octaedro (si las caras son equiláteras). Muchos cristales naturales tienen esta forma.',fm:'V = 2·Abase·h / 3',
+  g(B,p){const n=p.n|0,m=l3Circ(p.R,n,Math.PI/2).map(([x,y])=>[x,y,p.h]),A=[0,0,2*p.h],Z=[0,0,0];for(let i=0;i<n;i++){const j=(i+1)%n;B.poly([m[i],m[j],A]);B.poly([m[j],m[i],Z]);}}},
+ {id:'anti',cat:'prism',n:LB3N('Antiprisma','Antiprisma','Antiprism'),P:{n:6,R:500,h:600},S:[['n',3,32,1,'x'],['R',10,3000,10,'mm'],['h',10,5000,10,'mm']],solid:1,
+  i:'Como un prisma, pero la tapa gira media división y las caras laterales son triángulos en zigzag. El antiprisma de 3 lados con la altura justa es el octaedro.',fm:'caras: 2 n-gonos + 2n triángulos',
+  g(B,p){const n=p.n|0,b=l3Circ(p.R,n,Math.PI/2).map(([x,y])=>[x,y,0]),t=l3Circ(p.R,n,Math.PI/2+Math.PI/n).map(([x,y])=>[x,y,p.h]);B.poly(b.slice().reverse());B.poly(t);for(let i=0;i<n;i++){const j=(i+1)%n;B.poly([b[i],b[j],t[i]]);B.poly([b[j],t[j],t[i]]);}}},
+ {id:'wedge',cat:'prism',n:LB3N('Cuña','Falca','Wedge'),P:{a:1000,b:1000,h:600},S:[['a',10,5000,10,'mm'],['b',10,5000,10,'mm'],['h',10,5000,10,'mm']],solid:1,
+  i:'Prisma triangular tumbado: medio ortoedro cortado por la diagonal. Es la rampa, el plano inclinado de la física.',fm:'V = a·b·h / 2',
+  g(B,p){const {a,b,h}=p,A0=[-a/2,-b/2,0],B0=[a/2,-b/2,0],C0=[-a/2,-b/2,h],A2=[-a/2,b/2,0],B2=[a/2,b/2,0],C2=[-a/2,b/2,h];B.poly([A0,B0,C0]);B.poly([A2,C2,B2]);B.poly([A0,A2,B2,B0]);B.poly([A0,C0,C2,A2]);B.poly([B0,B2,C2,C0]);}},
+ /* ---- revolución ---- */
+ {id:'cyl',cat:'rev',n:LB3N('Cilindro','Cilindre','Cylinder'),P:{R:500,h:1000,n:32,e:0,bf:0,a0:0,a1:360,sm:1},S:[['R',10,3000,10,'mm'],['h',10,5000,10,'mm'],['n',3,96,1,'x'],['e',0,1000,5,'mm'],['bf',0,1000,5,'mm'],['a0',0,359,1,'d'],['a1',1,360,1,'d'],lb3sm],solid:1,curved:1,
+  i:'Un rectángulo que gira alrededor de uno de sus lados. «Espesor» lo vacía (tubo, vaso); «Fondo» decide si el hueco es pasante (0) o ciego, con un fondo de ese grosor. «Sector» abre el giro: medio cilindro, un cuarto…',fm:'V = π·R²·h   ·   A lateral = 2π·R·h',
+  g(B,p){const e=Math.min(p.e,p.R-1),bf=e>0?Math.min(p.bf,p.h-1):0,ri=p.R-e,pr=e>0?(bf>0?[[0,0],[p.R,0],[p.R,p.h],[ri,p.h],[ri,bf],[0,bf]]:[[ri,0],[p.R,0],[p.R,p.h],[ri,p.h]]):[[0,0],[p.R,0],[p.R,p.h],[0,p.h]];l3Rev(B,pr,true,p.a0,Math.max(p.a0+1,p.a1),p.n|0);}},
+ {id:'tube',cat:'rev',base:'cyl',n:LB3N('Tubo','Tub','Tube'),P:{R:400,h:1200,n:32,e:60,bf:0,a0:0,a1:360,sm:1}},
+ {id:'cup',cat:'rev',base:'cyl',n:LB3N('Vaso (hueco ciego)','Got (buit cec)','Cup (blind hole)'),P:{R:400,h:900,n:40,e:30,bf:40,a0:0,a1:360,sm:1}},
+ {id:'washer',cat:'rev',base:'cyl',n:LB3N('Arandela','Volandera','Washer'),P:{R:500,h:80,n:48,e:250,bf:0,a0:0,a1:360,sm:1}},
+ {id:'cone',cat:'rev',n:LB3N('Cono','Con','Cone'),P:{R1:500,R2:0,h:1000,n:32,e:0,a0:0,a1:360,sm:1},S:[['R1',10,3000,10,'mm'],['R2',0,3000,10,'mm'],['h',10,5000,10,'mm'],['n',3,96,1,'x'],['e',0,1000,5,'mm'],['a0',0,359,1,'d'],['a1',1,360,1,'d'],lb3sm],solid:1,curved:1,
+  i:'Un triángulo rectángulo que gira alrededor de un cateto. Si el radio de arriba no es cero, es un tronco de cono (un trapecio que gira). Con «Espesor» la pared es hueca: una pantalla de lámpara, un embudo.',fm:'V = π·h/3·(R₁² + R₁·R₂ + R₂²)',
+  g(B,p){const e=p.e,h=p.h,R1=p.R1,R2=p.R2;let pr;if(e>0){const sl=Math.atan2(R1-R2,h),dx=e/LB3C(sl);pr=[[Math.max(0,R1-dx),0],[R1,0],[R2,h],[Math.max(0,R2-dx),h]];}else pr=[[0,0],[R1,0],[R2,h],[0,h]];l3Rev(B,pr,true,p.a0,Math.max(p.a0+1,p.a1),p.n|0);}},
+ {id:'frust',cat:'rev',base:'cone',n:LB3N('Tronco de cono','Tronc de con','Frustum of cone'),P:{R1:500,R2:250,h:800,n:32,e:0,a0:0,a1:360,sm:1}},
+ {id:'sph',cat:'rev',n:LB3N('Esfera','Esfera','Sphere'),P:{R:500,ty:0,seg:24,lat0:-90,lat1:90,a0:0,a1:360,e:0,sm:1},S:[['R',10,3000,10,'mm'],['ty',[0,1,2],[LB3N('UV','UV','UV'),LB3N('Geodésica','Geodèsica','Geodesic'),LB3N('Cubo','Cub','Cube')]],['seg',4,64,1,'x'],['lat0',-90,89,1,'d'],['lat1',-89,90,1,'d'],['a0',0,359,1,'d'],['a1',1,360,1,'d'],['e',0,1000,5,'mm'],lb3sm],solid:1,curved:1,
+  i:'Una semicircunferencia que gira sobre su diámetro. «Malla» cambia cómo se reparte la superficie: UV (meridianos y paralelos, como un globo terráqueo), geodésica (triángulos casi iguales) o cubo (un cubo inflado, todo cuadriláteros). Con latitudes y sector salen semiesferas, cuartos, casquetes, zonas y gajos; con espesor, esferas huecas o cuencos.',fm:'V = 4/3·π·R³   ·   A = 4π·R²',
+  g(B,p){const R=p.R;if(p.ty===1||p.ty===2){const f=Math.max(1,Math.round(p.seg/4));if(p.ty===1){for(const [a,b,c] of l3Geo(f)) B.poly([a,b,c].map(q=>[q[0]*R,q[1]*R,q[2]*R+R]));return;}
+    const k=Math.max(1,Math.round(p.seg/4)),nz=v=>{const l=Math.hypot(...v);return [v[0]/l*R,v[1]/l*R,v[2]/l*R+R];};for(const [ax,s] of [[0,1],[0,-1],[1,1],[1,-1],[2,1],[2,-1]]){const G=[];for(let i=0;i<=k;i++){const row=[];for(let j=0;j<=k;j++){const u=-1+2*i/k,v=-1+2*j/k,q=[0,0,0];q[ax]=s;q[(ax+1)%3]=u*s;q[(ax+2)%3]=v;row.push(nz(q));}G.push(row);}B.grid(G,false,false,false);}return;}
+   const l0=Math.min(p.lat0,p.lat1-1),l1=Math.max(p.lat1,l0+1),n=Math.max(3,p.seg|0),m=Math.max(2,Math.round(n/2*(l1-l0)/180)),arc=(r)=>Array.from({length:m+1},(_,i)=>{const t=LB3R(l0+(l1-l0)*i/m);return [r*LB3C(t),R+r*LB3S(t)];}),e=Math.min(p.e,R-1);
+   let pr=arc(R);if(e>0) pr=pr.concat(arc(R-e).reverse());else{pr=[[0,R+R*LB3S(LB3R(l0))],...pr,[0,R+R*LB3S(LB3R(l1))]];}l3Rev(B,pr,true,p.a0,Math.max(p.a0+1,p.a1),n);}},
+ {id:'hemi',cat:'rev',base:'sph',n:LB3N('Semiesfera','Semiesfera','Hemisphere'),P:{R:500,ty:0,seg:32,lat0:0,lat1:90,a0:0,a1:360,e:0,sm:1}},
+ {id:'quarter',cat:'rev',base:'sph',n:LB3N('Cuarto de esfera','Quart d\'esfera','Quarter sphere'),P:{R:500,ty:0,seg:32,lat0:0,lat1:90,a0:0,a1:180,e:0,sm:1}},
+ {id:'cap',cat:'rev',base:'sph',n:LB3N('Casquete esférico','Casquet esfèric','Spherical cap'),P:{R:600,ty:0,seg:40,lat0:35,lat1:90,a0:0,a1:360,e:0,sm:1}},
+ {id:'zone',cat:'rev',base:'sph',n:LB3N('Zona esférica','Zona esfèrica','Spherical zone'),P:{R:500,ty:0,seg:40,lat0:-35,lat1:35,a0:0,a1:360,e:0,sm:1}},
+ {id:'wedgs',cat:'rev',base:'sph',n:LB3N('Cuña esférica (gajo)','Falca esfèrica (gruix)','Spherical wedge'),P:{R:500,ty:0,seg:32,lat0:-90,lat1:90,a0:0,a1:60,e:0,sm:1}},
+ {id:'bowl',cat:'rev',base:'sph',n:LB3N('Cuenco (semiesfera hueca)','Bol (semiesfera buida)','Bowl'),P:{R:500,ty:0,seg:40,lat0:-90,lat1:0,a0:0,a1:360,e:40,sm:1}},
+ {id:'caps',cat:'rev',n:LB3N('Cápsula','Càpsula','Capsule'),P:{R:300,h:800,seg:32,sm:1},S:[['R',10,2000,10,'mm'],['h',0,5000,10,'mm'],['seg',8,64,1,'x'],lb3sm],solid:1,curved:1,
+  i:'Un cilindro con dos semiesferas por tapas. Es la forma de las pastillas, los depósitos de gas a presión y las cápsulas espaciales.',fm:'V = π·R²·h + 4/3·π·R³',
+  g(B,p){const R=p.R,m=Math.max(2,Math.round(p.seg/4)),pr=[[0,0]];for(let i=1;i<=m;i++){const t=-Math.PI/2+Math.PI/2*i/m;pr.push([R*LB3C(t),R+R*LB3S(t)]);}for(let i=0;i<=m;i++){const t=Math.PI/2*i/m;pr.push([R*LB3C(t),R+p.h+R*LB3S(t)]);}l3Rev(B,pr,false,0,360,Math.max(6,p.seg|0));}},
+ {id:'tor',cat:'rev',n:LB3N('Toro','Tor','Torus'),P:{R:450,r:150,n:48,seg:20,a0:0,a1:360,e:0,sm:1},S:[['R',10,3000,10,'mm'],['r',5,1500,5,'mm'],['n',3,128,1,'x'],['seg',3,64,1,'x'],['a0',0,359,1,'d'],['a1',1,360,1,'d'],['e',0,700,5,'mm'],lb3sm],solid:1,curved:1,
+  i:'Una circunferencia que gira alrededor de un eje exterior: el donut, la rosquilla, el neumático. «Segmentos» son los lados de la sección (con 4 sale un toro cuadrado). Con «Sector» queda medio toro, tres cuartos… (un codo de tubería). Con «Espesor» es un tubo curvado.',fm:'V = 2π²·R·r²   ·   A = 4π²·R·r',
+  g(B,p){const r=Math.min(p.r,p.R-1),m=Math.max(3,p.seg|0),e=Math.min(p.e,r-1),a1=Math.max(p.a0+1,p.a1),ring=rr=>l3Circ(rr,m,m===4?Math.PI/4:0).map(([x,y])=>[p.R+x,r+y]);if(e<=0){l3Rev(B,ring(r),true,p.a0,a1,p.n|0);return;}
+   const O=ring(r),I=ring(r-e);l3Rev(B,O,true,p.a0,a1,p.n|0,1);l3Rev(B,I.slice().reverse(),true,p.a0,a1,p.n|0,1);if(a1-p.a0<359.999) for(const [ag,s] of [[p.a0,-1],[a1,1]]){const A=LB3R(ag),P3=([rr,z])=>[rr*LB3C(A),rr*LB3S(A),z];for(let i=0;i<m;i++){const j=(i+1)%m,q=[P3(O[i]),P3(O[j]),P3(I[j]),P3(I[i])];B.quad(...(s>0?q:q.reverse()));}}}},
+ {id:'htor',cat:'rev',base:'tor',n:LB3N('Medio toro','Mig tor','Half torus'),P:{R:450,r:150,n:48,seg:20,a0:0,a1:180,e:0,sm:1}},
+ {id:'qtor',cat:'rev',base:'tor',n:LB3N('Tres cuartos de toro','Tres quarts de tor','Three-quarter torus'),P:{R:450,r:150,n:48,seg:20,a0:0,a1:270,e:0,sm:1}},
+ /* ---- poliedros ---- */
+ ...[['tetra','Tetraedro','Tetraedre','Tetrahedron','4 triángulos equiláteros. Fuego. Es la única pirámide regular de caras iguales y es su propio dual.','V = a³/(6√2)   ·   V 4 · A 6 · C 4'],
+  ['cube','Hexaedro (cubo)','Hexaedre (cub)','Hexahedron (cube)','6 cuadrados. Tierra. Llena el espacio sin huecos; su dual es el octaedro.','V = a³   ·   V 8 · A 12 · C 6'],
+  ['octa','Octaedro','Octaedre','Octahedron','8 triángulos equiláteros. Aire. Dos pirámides cuadradas unidas por la base; su dual es el cubo.','V = √2/3·a³   ·   V 6 · A 12 · C 8'],
+  ['dodeca','Dodecaedro','Dodecaedre','Dodecahedron','12 pentágonos regulares. El cosmos (el quinto elemento). Lleno de proporción áurea; su dual es el icosaedro.','V = (15 + 7√5)/4·a³   ·   V 20 · A 30 · C 12'],
+  ['icosa','Icosaedro','Icosaedre','Icosahedron','20 triángulos equiláteros. Agua. Es el poliedro regular con más caras y la base de las cúpulas geodésicas y de muchos virus.','V = 5(3 + √5)/12·a³   ·   V 12 · A 30 · C 20']]
+  .map(([id,es,ca,en,i,fm])=>({id,cat:'plat',n:LB3N(es,ca,en),P:{L:500},S:[['L',10,3000,10,'mm']],solid:1,poly:id,i,fm})),
+ ...[['ttetra','Tetraedro truncado','Tetraedre truncat','Truncated tetrahedron','Cortando los 4 vértices del tetraedro: 4 hexágonos y 4 triángulos.'],
+  ['cubocta','Cuboctaedro','Cuboctaedre','Cuboctahedron','Cortando el cubo hasta los puntos medios de las aristas: 8 triángulos y 6 cuadrados. Sus aristas forman 4 hexágonos completos.'],
+  ['tcube','Cubo truncado','Cub truncat','Truncated cube','Cortando las esquinas del cubo: 8 triángulos y 6 octógonos.'],
+  ['tocta','Octaedro truncado','Octaedre truncat','Truncated octahedron','8 hexágonos y 6 cuadrados. Llena el espacio sin huecos, como el cubo (la espuma de Kelvin).'],
+  ['rcubocta','Rombicuboctaedro','Rombicuboctaedre','Rhombicuboctahedron','8 triángulos y 18 cuadrados. Aparece en el retrato de Luca Pacioli y en muchos dados de rol.'],
+  ['tcubocta','Cuboctaedro truncado','Cuboctaedre truncat','Truncated cuboctahedron','12 cuadrados, 8 hexágonos y 6 octógonos: el gran rombicuboctaedro.'],
+  ['scube','Cubo romo','Cub rom','Snub cube','6 cuadrados y 32 triángulos, girados en espiral: es quiral (tiene versión izquierda y derecha, como las manos).'],
+  ['icosido','Icosidodecaedro','Icosidodecaedre','Icosidodecahedron','20 triángulos y 12 pentágonos: el punto medio entre el dodecaedro y el icosaedro.'],
+  ['tdodeca','Dodecaedro truncado','Dodecaedre truncat','Truncated dodecahedron','20 triángulos y 12 decágonos.'],
+  ['ticosa','Icosaedro truncado (balón)','Icosaedre truncat (pilota)','Truncated icosahedron (football)','12 pentágonos y 20 hexágonos: el balón de fútbol clásico y la molécula de carbono C60 (fullereno).'],
+  ['ricosido','Rombicosidodecaedro','Rombicosidodecaedre','Rhombicosidodecahedron','20 triángulos, 30 cuadrados y 12 pentágonos.'],
+  ['ticosido','Icosidodecaedro truncado','Icosidodecaedre truncat','Truncated icosidodecahedron','30 cuadrados, 20 hexágonos y 12 decágonos: el arquimediano con más vértices (120).']]
+  .map(([id,es,ca,en,i])=>({id,cat:'arch',n:LB3N(es,ca,en),P:{L:250},S:[['L',10,2000,5,'mm']],solid:1,poly:id,i,fm:'caras regulares · V − A + C = 2'})),
+ {id:'stella',cat:'star',n:LB3N('Estrella octángula','Estrella octàngula','Stella octangula'),P:{L:600,sp:100},S:[['L',10,3000,10,'mm'],['sp',0,300,1,'pc']],solid:1,star:'octa',
+  i:'Kepler la bautizó: dos tetraedros entrelazados, o un octaedro con una pirámide sobre cada cara. Con «Altura puntas» al 100 % las caras de las puntas prolongan exactamente las del octaedro.',fm:'8 puntas · 24 triángulos'},
+ {id:'sdodeca',cat:'star',n:LB3N('Pequeño dodecaedro estrellado','Petit dodecaedre estrellat','Small stellated dodecahedron'),P:{L:300,sp:100},S:[['L',10,2000,5,'mm'],['sp',0,300,1,'pc']],solid:1,star:'dodeca',
+  i:'Uno de los poliedros de Kepler-Poinsot: una pirámide pentagonal sobre cada cara del dodecaedro. Al 100 % sus caras forman 12 pentagramas (estrellas de cinco puntas).',fm:'12 puntas · 60 triángulos'},
+ {id:'sicosa',cat:'star',n:LB3N('Icosaedro estrellado','Icosaedre estrellat','Stellated icosahedron'),P:{L:400,sp:100},S:[['L',10,2000,5,'mm'],['sp',0,400,1,'pc']],solid:1,star:'icosa',
+  i:'Una pirámide triangular sobre cada una de las 20 caras del icosaedro: el triakis icosaedro y, con más altura, las estrellas navideñas de papel.',fm:'20 puntas · 60 triángulos'},
+ {id:'geo',cat:'star',n:LB3N('Esfera geodésica','Esfera geodèsica','Geodesic sphere'),P:{R:600,f:3,dome:0},S:[['R',10,4000,10,'mm'],['f',1,10,1,'x'],['dome',[0,1],[LB3N('Esfera','Esfera','Sphere'),LB3N('Cúpula','Cúpula','Dome')]]],solid:1,
+  i:'Cada cara del icosaedro se divide en triángulos («Frecuencia») y los puntos se empujan hasta la esfera. Con pocas piezas distintas se cubre una superficie enorme: la Biosfera de Montreal o el Epcot.',fm:'C = 20·f²   ·   V = 10·f² + 2'},
+ {id:'dome',cat:'star',base:'geo',n:LB3N('Cúpula geodésica','Cúpula geodèsica','Geodesic dome'),P:{R:1500,f:4,dome:1}},
+ /* ---- hélices y nudos ---- */
+ {id:'helix',cat:'hel',n:LB3N('Hélice cilíndrica','Hèlix cilíndrica','Cylindrical helix'),P:{R:400,pitch:200,turns:5,r:25,n:12,sm:1},S:[['R',10,3000,10,'mm'],['pitch',5,2000,5,'mm'],['turns',0.25,30,0.25,'x'],['r',1,500,1,'mm'],['n',3,32,1,'x'],lb3sm],solid:1,curved:1,
+  i:'Curva que da vueltas sobre un cilindro avanzando siempre lo mismo (el paso) por vuelta. Si desenrollas el cilindro, la hélice es una recta inclinada. Tornillos, muelles, escaleras de caracol y la doble hélice del ADN.',fm:'x = R·cos t · y = R·sen t · z = paso·t/2π',
+  g(B,p){const n=Math.max(8,Math.round(p.turns*48)),P=[];for(let i=0;i<=n;i++){const t=2*Math.PI*p.turns*i/n;P.push([p.R*LB3C(t),p.R*LB3S(t),p.r+p.pitch*p.turns*i/n]);}l3Sweep(B,P,false,l3Circ(p.r,p.n|0),0,true);}},
+ {id:'spring',cat:'hel',base:'helix',n:LB3N('Muelle','Moll','Spring'),P:{R:300,pitch:160,turns:7,r:45,n:16,sm:1}},
+ {id:'helixc',cat:'hel',n:LB3N('Hélice cónica','Hèlix cònica','Conical helix'),P:{R1:600,R2:100,pitch:200,turns:6,r:25,n:12,sm:1},S:[['R1',10,3000,10,'mm'],['R2',0,3000,10,'mm'],['pitch',5,2000,5,'mm'],['turns',0.25,30,0.25,'x'],['r',1,500,1,'mm'],['n',3,32,1,'x'],lb3sm],solid:1,curved:1,
+  i:'Como la cilíndrica, pero sobre un cono: el radio cambia de forma uniforme mientras sube. Muelles cónicos, conchas, el tobogán en espiral.',fm:'R(t) = R₁ + (R₂ − R₁)·t',
+  g(B,p){const n=Math.max(8,Math.round(p.turns*48)),P=[];for(let i=0;i<=n;i++){const s=i/n,t=2*Math.PI*p.turns*s,R=p.R1+(p.R2-p.R1)*s;P.push([R*LB3C(t),R*LB3S(t),p.r+p.pitch*p.turns*s]);}l3Sweep(B,P,false,l3Circ(p.r,p.n|0),0,true);}},
+ {id:'spiral',cat:'hel',n:LB3N('Espiral de Arquímedes','Espiral d\'Arquimedes','Archimedean spiral'),P:{pitch:120,turns:4,r:20,n:10,sm:1},S:[['pitch',10,1000,5,'mm'],['turns',0.5,20,0.25,'x'],['r',1,300,1,'mm'],['n',3,32,1,'x'],lb3sm],solid:1,curved:1,
+  i:'Curva plana que se aleja del centro lo mismo en cada vuelta (el paso): los surcos de un disco de vinilo, una manguera enrollada, el muelle de un reloj.',fm:'r = paso·θ / 2π',
+  g(B,p){const n=Math.max(16,Math.round(p.turns*64)),P=[];for(let i=1;i<=n;i++){const t=2*Math.PI*p.turns*i/n,r=p.pitch*t/(2*Math.PI);P.push([r*LB3C(t),r*LB3S(t),p.r]);}l3Sweep(B,P,false,l3Circ(p.r,p.n|0),0,true);}},
+ {id:'knot',cat:'hel',n:LB3N('Nudo toroidal (p, q)','Nus toroidal (p, q)','Torus knot (p, q)'),P:{p:2,q:3,R:400,c:150,r:45,n:12,sm:1},S:[['p',1,9,1,'x'],['q',1,15,1,'x'],['R',50,3000,10,'mm'],['c',10,1500,5,'mm'],['r',2,400,1,'mm'],['n',3,32,1,'x'],lb3sm],solid:1,curved:1,
+  i:'La curva se enrolla sobre un toro: p vueltas alrededor del eje y q alrededor del tubo. (2, 3) es el nudo de trébol; (2, 5) el de cinco lóbulos. Si p y q tienen un divisor común salen varios anillos.',fm:'x = (R + c·cos qt)·cos pt …',
+  g(B,p){const P=Math.round(p.p),Q=Math.round(p.q),n=Math.max(64,(P+Q)*48),pts=[];for(let i=0;i<n;i++){const t=2*Math.PI*i/n,w=p.R+p.c*LB3C(Q*t);pts.push([w*LB3C(P*t),w*LB3S(P*t),p.c+p.r+p.c*LB3S(Q*t)]);}l3Sweep(B,pts,true,l3Circ(p.r,p.n|0),0,false,0);}},
+ /* ---- regladas ---- */
+ {id:'hypar',cat:'rul',n:LB3N('Paraboloide hiperbólico','Paraboloide hiperbòlic','Hyperbolic paraboloid'),P:{a:1200,h:600,n:12},S:[['a',100,5000,10,'mm'],['h',0,3000,10,'mm'],['n',2,40,1,'x']],
+  i:'La «silla de montar». Une dos rectas que se cruzan sin cortarse con rectas que se apoyan en las dos: es doblemente reglada (las aristas que ves son rectas de verdad) y a la vez cuádrica. Félix Candela hizo con ella Los Manantiales de Xochimilco; Gaudí la usó en la Sagrada Familia. También es la forma de las patatas Pringles.',fm:'z = h·(x/a)·(y/a)',
+  g(B,p){const n=p.n|0,G=[];for(let i=0;i<=n;i++){const row=[];for(let j=0;j<=n;j++){const x=-1+2*i/n,y=-1+2*j/n;row.push([x*p.a/2,y*p.a/2,p.h/2+p.h/2*x*y]);}G.push(row);}B.grid(G,false,false,false);}},
+ {id:'hyp1',cat:'rul',n:LB3N('Hiperboloide de una hoja','Hiperboloide d\'una fulla','Hyperboloid of one sheet'),P:{R:450,h:1200,ga:120,n:32},S:[['R',50,3000,10,'mm'],['h',10,5000,10,'mm'],['ga',0,175,1,'d'],['n',3,96,1,'x']],
+  i:'Dos circunferencias paralelas unidas por rectas; al girar la de arriba, las rectas se cruzan y aparece una «cintura». Doblemente reglada: con varillas rectas se hacen torres de refrigeración, la torre Shújov de Moscú o la torre de Kobe.',fm:'x²/a² + y²/a² − z²/c² = 1',
+  g(B,p){const n=p.n|0,s=Math.max(2,Math.round(p.ga/10)+2),G=[];for(let i=0;i<n;i++){const a=2*Math.PI*i/n,b=a+LB3R(p.ga),row=[];for(let k=0;k<=s;k++){const t=k/s,x=(1-t)*p.R*LB3C(a)+t*p.R*LB3C(b),y=(1-t)*p.R*LB3S(a)+t*p.R*LB3S(b);row.push([x,y,p.h*t]);}G.push(row);}B.grid(G,true,false,false);}},
+ {id:'conoid',cat:'rul',n:LB3N('Conoide (Escuelas de Gaudí)','Conoide (Escoles de Gaudí)','Conoid (Gaudí schools)'),P:{a:2000,b:1000,h:600,amp:200,wav:2,n:24},S:[['a',100,8000,10,'mm'],['b',50,5000,10,'mm'],['h',0,3000,10,'mm'],['amp',0,1500,5,'mm'],['wav',0.5,8,0.5,'x'],['n',4,64,1,'x']],
+  i:'Rectas que se apoyan en una recta (la viga central) y en una curva, todas paralelas a un plano. Gaudí cubrió las Escuelas de la Sagrada Familia con un conoide ondulado: con tablillas rectas consiguió un tejado ondulado, resistente y que evacua el agua.',fm:'z = h + amp·sen(2π·ondas·x/a)·(2y/b)',
+  g(B,p){const n=p.n|0,G=[];for(let i=0;i<=n;i++){const x=-p.a/2+p.a*i/n,row=[];for(let j=0;j<=2;j++){const y=-p.b/2+p.b*j/2;row.push([x,y,p.h+p.amp+p.amp*LB3S(2*Math.PI*p.wav*i/n)*(2*y/p.b)]);}G.push(row);}B.grid(G,false,false,false);}},
+ {id:'helicoid',cat:'rul',n:LB3N('Helicoide (tornillo de Arquímedes)','Helicoide (cargol d\'Arquimedes)','Helicoid (Archimedes screw)'),P:{R:500,ri:60,pitch:500,turns:2,n:24},S:[['R',20,3000,10,'mm'],['ri',0,2000,5,'mm'],['pitch',10,3000,10,'mm'],['turns',0.25,10,0.25,'x'],['n',8,96,1,'x']],
+  i:'Rectas perpendiculares a un eje que suben girando: la superficie de una escalera de caracol o del tornillo de Arquímedes para elevar agua. Es una superficie mínima (como una pompa de jabón).',fm:'x = v·cos t · y = v·sen t · z = paso·t/2π',
+  g(B,p){const m=Math.max(4,Math.round(p.turns*p.n)),G=[];for(let i=0;i<=m;i++){const t=2*Math.PI*p.turns*i/m,z=p.pitch*p.turns*i/m,row=[];for(let j=0;j<=3;j++){const v=p.ri+(p.R-p.ri)*j/3;row.push([v*LB3C(t),v*LB3S(t),z]);}G.push(row);}B.grid(G,false,false,false);}},
+ {id:'hypar2',cat:'quad',base:'hypar',n:LB3N('Paraboloide hiperbólico','Paraboloide hiperbòlic','Hyperbolic paraboloid'),P:{a:1200,h:600,n:16}},
+ {id:'hyp1b',cat:'quad',base:'hyp1',n:LB3N('Hiperboloide de una hoja','Hiperboloide d\'una fulla','Hyperboloid of one sheet'),P:{R:450,h:1200,ga:140,n:48}},
+ /* ---- cuádricas ---- */
+ {id:'ellip',cat:'quad',n:LB3N('Elipsoide','El·lipsoide','Ellipsoid'),P:{a:500,b:300,c:350,seg:32,sm:1},S:[['a',10,3000,10,'mm'],['b',10,3000,10,'mm'],['c',10,3000,10,'mm'],['seg',6,64,1,'x'],lb3sm],solid:1,curved:1,
+  i:'Una esfera estirada distinto en cada eje (semiejes a, b, c). Todas sus secciones planas son elipses. Si dos semiejes son iguales es de revolución: un balón de rugby (alargado) o una lenteja (achatado).',fm:'x²/a² + y²/b² + z²/c² = 1   ·   V = 4/3·π·a·b·c',
+  g(B,p){const n=Math.max(6,p.seg|0),m=Math.max(3,Math.round(n/2)),G=[];for(let i=0;i<n;i++){const u=2*Math.PI*i/n,col=[];for(let j=0;j<=m;j++){const v=-Math.PI/2+Math.PI*j/m;col.push([p.a*LB3C(v)*LB3C(u),p.b*LB3C(v)*LB3S(u),p.c+p.c*LB3S(v)]);}G.push(col);}B.grid(G,true,false,false);}},
+ {id:'parab',cat:'quad',n:LB3N('Paraboloide de revolución','Paraboloide de revolució','Paraboloid of revolution'),P:{R:600,h:400,e:30,seg:40,sm:1},S:[['R',10,3000,10,'mm'],['h',10,3000,10,'mm'],['e',0,300,1,'mm'],['seg',8,96,1,'x'],lb3sm],solid:1,curved:1,
+  i:'Una parábola que gira sobre su eje. Todo rayo que llega paralelo al eje rebota hacia el foco: antenas parabólicas, faros de coche, hornos solares y radiotelescopios.',fm:'z = h·(r/R)²   ·   foco a R²/(4h) del vértice',
+  g(B,p){const m=16,pr=[],e=Math.min(p.e,p.R*0.5);for(let i=0;i<=m;i++){const r=p.R*i/m;pr.push([r,p.h*(r/p.R)**2]);}let P2=pr;if(e>0){const inn=pr.map(([r,z])=>[r,z+e]).reverse();P2=pr.concat(inn);l3Rev(B,P2,true,0,360,p.seg|0);}else l3Rev(B,pr,false,0,360,p.seg|0);}},
+ {id:'hyp2',cat:'quad',n:LB3N('Hiperboloide de dos hojas','Hiperboloide de dues fulles','Hyperboloid of two sheets'),P:{a:250,c:200,h:600,seg:40,sm:1},S:[['a',10,2000,5,'mm'],['c',10,2000,5,'mm'],['h',10,3000,10,'mm'],['seg',8,96,1,'x'],lb3sm],curved:1,
+  i:'Una hipérbola que gira sobre el eje que corta a sus dos ramas: salen dos «cuencos» separados que se miran. A diferencia del de una hoja, no contiene ninguna recta.',fm:'z²/c² − x²/a² − y²/a² = 1',
+  g(B,p){const m=20,top=[],bot=[];for(let i=0;i<=m;i++){const z=p.c+(p.h-p.c)*i/m,r=p.a*Math.sqrt(Math.max(0,z*z/(p.c*p.c)-1));top.push([r,p.h+z]);bot.push([r,p.h-z]);}l3Rev(B,top,false,0,360,p.seg|0);l3Rev(B,bot.reverse(),false,0,360,p.seg|0);}},
+ {id:'superq',cat:'quad',n:LB3N('Superelipsoide (Piet Hein)','Superel·lipsoide (Piet Hein)','Superellipsoid (Piet Hein)'),P:{a:500,b:500,c:400,e1:2.5,e2:2.5,seg:40,sm:1},S:[['a',10,3000,10,'mm'],['b',10,3000,10,'mm'],['c',10,3000,10,'mm'],['e1',0.2,8,0.1,'x'],['e2',0.2,8,0.1,'x'],['seg',8,80,1,'x'],lb3sm],solid:1,curved:1,
+  i:'Generaliza el elipsoide cambiando el exponente 2 por otro: con 2 es un elipsoide; al subirlo se acerca a una caja de esquinas redondas; por debajo de 1 se vuelve una estrella. Piet Hein lo popularizó (la plaza Sergels torg de Estocolmo, su «superhuevo»).',fm:'|x/a|ⁿ + |y/b|ⁿ + |z/c|ᵐ = 1',
+  g(B,p){const n=Math.max(8,p.seg|0),m=Math.max(4,Math.round(n/2)),sp=(x,e)=>Math.sign(x)*Math.abs(x)**(2/e),G=[];for(let i=0;i<n;i++){const u=-Math.PI+2*Math.PI*i/n,col=[];for(let j=0;j<=m;j++){const v=-Math.PI/2+Math.PI*j/m;col.push([p.a*sp(LB3C(v),p.e1)*sp(LB3C(u),p.e2),p.b*sp(LB3C(v),p.e1)*sp(LB3S(u),p.e2),p.c+p.c*sp(LB3S(v),p.e1)]);}G.push(col);}B.grid(G,true,false,false);}},
+ /* ---- clásicos ---- */
+ {id:'teapot',cat:'cls',n:LB3N('Tetera de Utah','Tetera de Utah','Utah teapot'),P:{sz:600,det:6,sm:1},S:[['sz',50,3000,10,'mm'],['det',2,14,1,'x'],lb3sm],curved:1,
+  i:'Martin Newell la midió en 1975 con papel milimetrado en la Universidad de Utah: 32 parches de Bézier. Se convirtió en el modelo de prueba de todos los programas 3D (por eso 3ds Max la trae). Es de libre uso.',fm:'32 parches de Bézier bicúbicos'},
+ {id:'mobius',cat:'cls',n:LB3N('Cinta de Möbius','Cinta de Möbius','Möbius strip'),P:{R:500,w:260,e:20,half:1,n:96},S:[['R',50,3000,10,'mm'],['w',10,1500,5,'mm'],['e',2,200,1,'mm'],['half',1,7,1,'x'],['n',24,240,4,'x']],solid:1,
+  i:'Una tira con media vuelta pegada por los extremos: tiene una sola cara y un solo borde (recórrela con el dedo). Con 2 medias vueltas vuelve a tener dos caras; con 3 se anuda. Es el símbolo del reciclaje.',fm:'tira de ancho w con k medias vueltas',
+  g(B,p){const n=p.n|0,P=[];for(let i=0;i<n;i++){const t=2*Math.PI*i/n;P.push([p.R*LB3C(t),p.R*LB3S(t),p.w/2+p.e]);}const k=Math.round(p.half);l3Sweep(B,P,true,[[p.w/2,-p.e/2],[p.w/2,p.e/2],[-p.w/2,p.e/2],[-p.w/2,-p.e/2]],180*k,false,(2*k)%4);}},
+ {id:'klein',cat:'cls',n:LB3N('Botella de Klein','Ampolla de Klein','Klein bottle'),P:{sz:600,seg:48,sm:1},S:[['sz',50,3000,10,'mm'],['seg',16,96,1,'x'],lb3sm],curved:1,
+  i:'Una botella sin interior ni exterior: el cuello atraviesa la pared y se une al fondo por dentro. En 3D tiene que cortarse a sí misma; en 4 dimensiones no le haría falta. Es como una cinta de Möbius cerrada.',fm:'superficie no orientable'},
+ ];
+const LB3BX=new Map(LB3BOD.map(b=>[b.id,b]));
+/* receta completa de un cuerpo (las variantes heredan generador y parámetros de su base) */
+function l3Def(id){const b=LB3BX.get(id);if(!b) return null;if(!b.base) return b;const o=LB3BX.get(b.base);return {...o,...b,S:o.S,g:o.g,i:b.i||o.i,fm:b.fm||o.fm,solid:o.solid,curved:o.curved,poly:o.poly,star:o.star};}
+/* generadores especiales: poliedros, estrellados, geodésica, tetera y Klein */
+function l3Gen(def,p){const B=l3B();
+ if(def.poly){const F=l3PolyF(def.poly);let mz=1e9;for(const f of F) for(const q of f) mz=Math.min(mz,q[2]);for(const f of F) B.poly(f.map(q=>[q[0]*p.L,q[1]*p.L,(q[2]-mz)*p.L]));}
+ else if(def.star){const F=l3PolyF(def.star);const n0=l3Nrm(F[0]),nb=F.find((f,i)=>i&&f.filter(a=>F[0].some(b=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<1e-6)).length>=2),di=Math.PI-Math.acos(Math.max(-1,Math.min(1,n0[0]*l3Nrm(nb)[0]+n0[1]*l3Nrm(nb)[1]+n0[2]*l3Nrm(nb)[2])));
+  const out=[];for(const f of F){const c=[0,0,0];for(const q of f){c[0]+=q[0]/f.length;c[1]+=q[1]/f.length;c[2]+=q[2]/f.length;}const nn=l3Nrm(f),m0=[(f[0][0]+f[1][0])/2,(f[0][1]+f[1][1])/2,(f[0][2]+f[1][2])/2],ap=Math.hypot(m0[0]-c[0],m0[1]-c[1],m0[2]-c[2]),hh=ap*Math.tan(Math.PI-di)*p.sp/100,A=[c[0]+nn[0]*hh,c[1]+nn[1]*hh,c[2]+nn[2]*hh];
+   if(hh<1e-6){out.push(f);continue;}for(let i=0;i<f.length;i++) out.push([f[i],f[(i+1)%f.length],A]);}
+  let mz=1e9;for(const f of out) for(const q of f) mz=Math.min(mz,q[2]);for(const f of out) B.poly(f.map(q=>[q[0]*p.L,q[1]*p.L,(q[2]-mz)*p.L]));}
+ else if(def.id==='geo'||def.base==='geo'){const T=l3Geo(Math.max(1,Math.round(p.f)));const rot=Math.atan2(1,LB3PHI);for(const t of T){const q=t.map(([x,y,z])=>[x,y*LB3C(rot)-z*LB3S(rot),y*LB3S(rot)+z*LB3C(rot)]);if(p.dome&&q.some(v=>v[2]<-1e-6)) continue;B.poly(q.map(v=>[v[0]*p.R,v[1]*p.R,p.dome?v[2]*p.R:v[2]*p.R+p.R]));}}
+ else if(def.id==='teapot'){const V=LB3T.V,P=LB3T.P,k=Math.max(2,p.det|0),s=p.sz/3.15,bz=(t,i)=>[(1-t)**3,3*t*(1-t)**2,3*t*t*(1-t),t**3][i];
+  for(let q=0;q<32;q++){const ix=P.slice(q*16,q*16+16),G=[];for(let a=0;a<=k;a++){const row=[];for(let b=0;b<=k;b++){const u=a/k,v=b/k,o=[0,0,0];for(let i=0;i<4;i++)for(let j=0;j<4;j++){const w=bz(u,i)*bz(v,j),c=ix[i*4+j]*3;o[0]+=w*V[c];o[1]+=w*V[c+1];o[2]+=w*V[c+2];}row.push([o[0]*s,o[1]*s,o[2]*s*1.3]);}G.push(row);}B.grid(G,false,false,true);}}
+ else if(def.id==='klein'){const n=Math.max(16,p.seg|0),m=Math.max(8,Math.round(n/2)),s=p.sz/16,G=[];for(let i=0;i<n;i++){const u=2*Math.PI*i/n,row=[];for(let j=0;j<m;j++){const v=2*Math.PI*j/m;let x,y;const r=4*(1-LB3C(u)/2);if(u<Math.PI){x=6*LB3C(u)*(1+LB3S(u))+r*LB3C(u)*LB3C(v);y=16*LB3S(u)+r*LB3S(u)*LB3C(v);}else{x=6*LB3C(u)*(1+LB3S(u))+r*LB3C(v+Math.PI);y=16*LB3S(u);}row.push([x*s,r*LB3S(v)*s,(y+21)*s]);}G.push(row);}B.grid(G,true,true,false);}
+ else def.g(B,p);
+ if(!(def.id==='geo'||def.base==='geo')||!p.dome){let mz=1e9;for(const q of B.P) for(const v of q) mz=Math.min(mz,v[2]);if(isFinite(mz)&&Math.abs(mz)>1e-6) B.P.splice(0,B.P.length,...B.P.map(q=>q.map(v=>[v[0],v[1],v[2]-mz])));}
+ return B;}
+/* modelo a partir de la receta: caras, aristas suaves (diagonales de cuadriláteros alabeados y, en acabado suave, las superficies curvas) */
+function l3Model(id,p){const def=l3Def(id);const B=l3Gen(def,p);let P=B.P;
+ const sol=def.solid&&!p.dome;if(sol&&l3Vol(P)<0) P=P.map(q=>q.slice().reverse());
+ const mm=new Model();mm._preF=new Set();mm._addPolys(P);if(sol){try{mm.orientClosed();}catch(x){}}
+ const smooth=def.curved&&(p.sm==null||+p.sm===1),k=B.key;
+ for(const e of mm.e.values()){const a=mm.pos(e.a),b=mm.pos(e.b),ka=k([a.x,a.y,a.z]),kb=k([b.x,b.y,b.z]);if(B.D.has(ka+'|'+kb)){e.soft=true;continue;}if(!smooth||e.faces.size!==2) continue;const [f,g]=[...e.faces].map(x=>mm.f.get(x));if(f&&g&&f.normal.dot(g.normal)>0.62) e.soft=true;}
+ return mm;}
+function l3Sig(mm){let s=0;for(const v of mm.v.values()) s+=v.x*1.3+v.y*0.7+v.z;return mm.v.size+'/'+mm.f.size+'/'+Math.round(s);}
+function l3Measure(id,p){try{const def=l3Def(id),B=l3Gen(def,p);let A=0;for(const q of B.P) A+=l3Area(q);return {A,V:def.solid&&!p.dome?Math.abs(l3Vol(B.P)):null};}catch(e){return {A:0,V:null};}}
+/* comandos (con deshacer) */
+CMDS.lab={key:'cmd_lab',apply:(m,p)=>{const mm=l3Model(p.t,p.p),def=l3Def(p.t);const did=m.nid++;m.defs.set(did,{id:did,name:def.n[LI[lang]]||def.n[0],kind:'group',model:mm,lab:{t:p.t,p:{...p.p},sig:l3Sig(mm)}});let ox=p.at[0],oy=p.at[1];if(p.at[2]){let x0=1e18,y0=1e18,y1=-1e18;for(const v of mm.v.values()){x0=Math.min(x0,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y);}if(isFinite(x0)){ox-=x0;oy-=(y0+y1)/2;}}const iid=m.nid++;m.ins.set(iid,{id:iid,def:did,m:MX.T(ox,oy,0)});m._lastI=iid;return iid;}};
+CMDS.labset={key:'cmd_lab',apply:(m,p)=>{const d=m.defs.get(p.did);if(!d) throw new Error('lab');const mm=l3Model(p.t,p.p);d.model=mm;d.lab={t:p.t,p:{...p.p},sig:l3Sig(mm)};}};
+CMDS.labfix={key:'cmd_labfix',apply:(m,p)=>{const d=m.defs.get(p.did);if(d) delete d.lab;}};
+(function(){const P=Model.prototype,_t=P.toJSON,_f=P.fromJSON;
+ P.toJSON=function(){const o=_t.call(this);if(o.defs) for(const r of o.defs){const d=this.defs.get(r[0]);if(d&&d.lab) r[4]={t:d.lab.t,p:d.lab.p,sig:d.lab.sig};}return o;};
+ P.fromJSON=function(d){_f.call(this,d);for(const r of d.defs||[]){if(r[4]&&r[4].t){const df=this.defs.get(r[0]);if(df) df.lab={t:r[4].t,p:{...r[4].p},sig:r[4].sig};}}};})();
+/* cuerpo paramétrico seleccionado (y todavía sin tocar a mano) */
+function l3Sel(){if(Sel.i.size!==1||Sel.f.size||Sel.e.size) return null;const m=App.model,ins=m.ins.get([...Sel.i][0]),d=ins&&m.defs.get(ins.def);if(!d||!d.lab) return null;return {d,ins,live:l3Sig(d.model)===d.lab.sig};}
+/* ---------- miniaturas: el propio cuerpo en axonometría, con caras sombreadas ---------- */
+function l3Thumb(id){if(LB3.thumbs.has(id)) return LB3.thumbs.get(id);const def=l3Def(id),p={...def.P};
+ for(const k of ['n','seg']) if(p[k]>24) p[k]=24;if(p.det) p.det=4;if(p.f>3) p.f=3;
+ let P;try{P=l3Gen(def,p).P;}catch(e){P=[];}
+ const az=LB3R(-35),el=LB3R(28),pr=q=>{const x=q[0]*LB3C(az)-q[1]*LB3S(az),y=q[0]*LB3S(az)+q[1]*LB3C(az);return [x,-(q[2]*LB3C(el)-y*LB3S(el)),y*LB3C(el)+q[2]*LB3S(el)];};
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const F=P.map(q=>{const r=q.map(pr);for(const [x,y] of r){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}const n=l3Nrm(q),d=r.reduce((s,v)=>s+v[2],0)/r.length;return {r,n,d};});
+ const sc=52/Math.max(1,x1-x0,y1-y0),ox=32-(x0+x1)/2*sc,oy=32-(y0+y1)/2*sc,Ld=[-0.35,-0.55,0.76];
+ F.sort((a,b)=>a.d-b.d);let s='';for(const f of F){const nY=f.n[0]*LB3S(az)+f.n[1]*LB3C(az),nd=nY*LB3C(el)+f.n[2]*LB3S(el);if(nd<0&&def.solid) continue;let k=f.n[0]*Ld[0]+f.n[1]*Ld[1]+f.n[2]*Ld[2];if(nd<0) k=-k;k=Math.max(0,k);const l=Math.round(92+k*130)-(nd<0?28:0);
+  s+=`<path d="M${f.r.map(([x,y])=>(ox+x*sc).toFixed(1)+' '+(oy+y*sc).toFixed(1)).join('L')}z" fill="rgb(${l-26},${l-10},${l+10})" stroke="rgb(${l-26},${l-10},${l+10})" stroke-width=".4" stroke-linejoin="round"/>`;}
+ const svg=`<svg viewBox="0 0 64 64" class="labthumb">${s}</svg>`;LB3.thumbs.set(id,svg);return svg;}
+/* ---------- panel ---------- */
+const lb3n=b=>b.n[LI[lang]]||b.n[0];
+const lb3fmt=(v,u)=>u==='d'?Math.round(v)+'°':u==='pc'?Math.round(v)+' %':u==='mm'?Math.round(v)+' mm':(Math.round(v*100)/100).toString();
+function l3HTML(){const sel=l3Sel();if(!LB3.cat) LB3.cat=S.l3Cat||'prism';
+ let h=`<div class="labhead"><b>${t('lab_title')}</b><small>${t('lab_sub')}</small></div>`;
+ if(sel){const d=sel.d,def=l3Def(d.lab.t);if(!def) return h;
+  if(!sel.live){h+=`<div class="labcard"><b>${d.name}</b><p>${t('lab_edited')}</p><div class="trow"><button class="tbtn" data-lab="fix">${t('lab_fix')}</button></div></div>`;}
+  else{const p=d.lab.p,M=l3Measure(d.lab.t,p),m=d.model,u=v=>(v/1e9).toLocaleString(lang==='en'?'en-GB':'es-ES',{maximumFractionDigits:3});
+   h+=`<div class="labcard"><div class="labct">${l3Thumb(d.lab.t)}<div><b>${lb3n(def)}</b><small>${t('lab_param')}</small></div></div><p>${def.i}</p><div class="labfm">${def.fm}</div>
+    <div class="labms"><span>${t('lab_area')}</span><b>${(M.A/1e6).toLocaleString(lang==='en'?'en-GB':'es-ES',{maximumFractionDigits:3})} m²</b>${M.V!=null?`<span>${t('lab_vol')}</span><b>${u(M.V)} m³</b>`:''}<span>${t('lab_vef')}</span><b>${m.v.size} · ${m.e.size} · ${m.f.size}</b>${def.cat==='plat'||def.cat==='arch'||def.star?`<span>Euler</span><b>${m.v.size} − ${m.e.size} + ${m.f.size} = ${m.v.size-m.e.size+m.f.size}</b>`:''}</div></div>`;
+   h+=`<div class="tsub">${t('lab_params')}</div>`;
+   for(const s of def.S||[]){if(Array.isArray(s[1])){const [k,vals,labs]=s;h+=`<div class="labopt"><span>${LB3P[k]?LB3P[k][LI[lang]]:k}</span><div class="trow">${vals.map((v,i)=>`<button class="tbtn${+p[k]===v?' on':''}" data-lab="opt:${k}:${v}">${labs[i][LI[lang]]}</button>`).join('')}</div></div>`;continue;}
+    const [k,mn,mx,st,un]=s;h+=`<div class="tsl"><span>${LB3P[k]?LB3P[k][LI[lang]]:k}</span><input type="range" data-labp="${k}" min="${mn}" max="${mx}" step="${st}" value="${p[k]}"><b data-labv="${k}">${lb3fmt(p[k],un)}</b></div>`;}
+   h+=`<div class="trow"><button class="tbtn" data-lab="reset" data-tip-text="${t('lab_reset_tt')}">${t('lab_reset')}</button><button class="tbtn" data-lab="fix" data-tip-text="${t('lab_fix_tt')}">${t('lab_fix')}</button></div>`;}
+  h+=`<div class="tsub">${t('lab_more')}</div>`;}
+ h+=`<div class="labcats">${LB3CAT.map(([k,n])=>`<button class="labcat${LB3.cat===k?' on':''}" data-lab="cat:${k}">${n[LI[lang]]}</button>`).join('')}</div>`;
+ const C=LB3CAT.find(c=>c[0]===LB3.cat)||LB3CAT[0];
+ h+=`<details class="labinfo"${sel?'':' open'}><summary>${t('lab_what')} ${C[1][LI[lang]].toLowerCase()}?</summary><p>${C[2]}</p></details>`;
+ h+=`<div class="labgrid">${LB3BOD.filter(b=>b.cat===C[0]).map(b=>`<button class="labit" data-lab="add:${b.id}" data-tip-text="<b>${lb3n(b)}</b><br>${t('lab_add_tt')}">${l3Thumb(b.id)}<span>${lb3n(b)}</span></button>`).join('')}</div>`;
+ return h;}
+function l3At(){const m=App.model;try{const b=m.bounds();if(!m.empty&&b&&isFinite(b.max.x)) return [Math.round(b.max.x/10)*10+800,Math.round((b.min.y+b.max.y)/20)*10,1];}catch(e){}try{const tg=Nav.target;return [Math.round(tg.x/10)*10,Math.round(tg.y/10)*10];}catch(e){return [0,0];}}
+function l3Add(id){const def=l3Def(id);if(!def) return;if(App.ctx){toast(t('toast_ctx1'));return;}let r;try{r=App.hist.exec('lab',{t:id,p:{...def.P},at:l3At()});}catch(x){r=false;}if(r===false) return;
+ const m=App.model;Sel.clear();if(m._lastI!=null&&m.ins.has(m._lastI)) Sel.apply({i:[m._lastI]},'replace');snd();rebuildModel();rebuildSel();refreshTray(true);D();
+ try{const tb=$('#tray .tbody');if(tb) tb.scrollTop=0;}catch(e){}}
+function l3Set(k,v,commit){const s=l3Sel();if(!s||!s.live) return;const d=s.d,p={...d.lab.p,[k]:v};
+ if(!commit){if(!LB3.drag||LB3.drag.did!==d.id) LB3.drag={did:d.id,model:d.model,lab:d.lab};try{const mm=l3Model(d.lab.t,p);d.model=mm;d.lab={t:d.lab.t,p,sig:l3Sig(mm)};}catch(e){return;}rebuildModel();rebuildSel();D();
+  const def=l3Def(d.lab.t),sd=(def.S||[]).find(q=>q[0]===k),o=$(`#tray [data-labv="${k}"]`);if(o&&sd) o.textContent=lb3fmt(v,sd[4]);return;}
+ if(LB3.drag&&LB3.drag.did===d.id){d.model=LB3.drag.model;d.lab=LB3.drag.lab;}LB3.drag=null;
+ App.hist.exec('labset',{did:d.id,t:d.lab.t,p});rebuildModel();rebuildSel();refreshTray(true);D();}
+document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('#tray [data-labp]');if(!el) return;l3Set(el.dataset.labp,+el.value,false);});
+document.addEventListener('change',e=>{const el=e.target.closest&&e.target.closest('#tray [data-labp]');if(!el) return;l3Set(el.dataset.labp,+el.value,true);});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-lab]');if(!b) return;e.stopPropagation();snd();const a=b.dataset.lab;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+ if(a.startsWith('cat:')){LB3.cat=a.slice(4);S.l3Cat=LB3.cat;saveS();refreshTray(true);return;}
+ if(a.startsWith('add:')){l3Add(a.slice(4));return;}
+ const s=l3Sel();if(!s) return;
+ if(a.startsWith('opt:')){const [,k,v]=a.split(':');l3Set(k,+v,true);return;}
+ if(a==='reset'){const def=l3Def(s.d.lab.t);App.hist.exec('labset',{did:s.d.id,t:s.d.lab.t,p:{...def.P}});rebuildModel();rebuildSel();refreshTray(true);D();return;}
+ if(a==='fix'){App.hist.exec('labfix',{did:s.d.id});toast(t('lab_fixed'));refreshTray(true);D();return;}},true);
+{const _rs=rebuildSel;rebuildSel=function(){_rs.apply(this,arguments);try{if(trayState().open&&trayState().tab==='lab3d') trayLater();}catch(e){}};}
+if(PROF.on()) TRAY.push({id:'lab3d',i:'p_lab',k:'p_lab',h:'lab_title'});
+ICON.p_lab=sv('<path class="i-f" d="M9.2 3h5.6M10 3v5.6L4.6 18.2A1.9 1.9 0 0 0 6.3 21h11.4a1.9 1.9 0 0 0 1.7-2.8L14 8.6V3"/><path class="i-bf" stroke="none" d="M7.4 14h9.2l2.6 4.6a1 1 0 0 1-.9 1.4H5.7a1 1 0 0 1-.9-1.4z"/><path d="M7.4 14h9.2"/><path class="i-f" d="M11.2 15.6l1.9-1.1 1.9 1.1v2.2l-1.9 1.1-1.9-1.1z" stroke-width="1.1"/>');
+Object.assign(L,{p_lab:['3D Lab','3D Lab','3D Lab'],lab_title:['Laboratorio 3D','Laboratori 3D','3D Laboratory'],lab_sub:['Cuerpos paramétricos · solo modo profesor','Cossos paramètrics · només mode professor','Parametric solids · teacher mode only'],
+ lab_param:['Paramétrico: cambia sus medidas con las barras','Paramètric: canvia les mides amb les barres','Parametric: change its sizes with the sliders'],lab_params:['Parámetros','Paràmetres','Parameters'],lab_more:['Añadir otro cuerpo','Afegir un altre cos','Add another solid'],
+ lab_area:['Área','Àrea','Area'],lab_vol:['Volumen','Volum','Volume'],lab_vef:['Vértices · aristas · caras','Vèrtexs · arestes · cares','Vertices · edges · faces'],
+ lab_reset:['Valores iniciales','Valors inicials','Initial values'],lab_reset_tt:['Devuelve todos los parámetros a sus valores de partida','Torna tots els paràmetres als valors de partida','Puts every parameter back to its starting value'],
+ lab_fix:['Fijar','Fixar','Freeze'],lab_fix_tt:['Lo convierte en un grupo normal para modelarlo con las herramientas (deja de ser paramétrico)','El converteix en un grup normal per a modelar-lo amb les eines (deixa de ser paramètric)','Turns it into a normal group you can model with the tools (no longer parametric)'],
+ lab_fixed:['Fijado: ya es un grupo normal','Fixat: ja és un grup normal','Frozen: it is now a normal group'],lab_edited:['Este cuerpo se ha editado a mano y ya no se puede regenerar con sus parámetros.','Aquest cos s\'ha editat a mà i ja no es pot regenerar amb els paràmetres.','This solid was edited by hand and can no longer be rebuilt from its parameters.'],
+ lab_what:['¿Qué son los','Què són els','What are'],lab_add_tt:['Clic: lo crea en el centro de la vista, seleccionado y listo para cambiar sus parámetros','Clic: el crea al centre de la vista, seleccionat i a punt per a canviar-ne els paràmetres','Click: creates it at the centre of the view, selected and ready to edit'],
+ cmd_lab:['Laboratorio 3D','Laboratori 3D','3D Lab'],cmd_labfix:['Fijar cuerpo paramétrico','Fixar cos paramètric','Freeze parametric solid']});
+{const st=document.createElement('style');st.textContent=`.labhead{display:flex;flex-direction:column;gap:2px;margin:-2px 0 8px}.labhead b{font-size:15px;letter-spacing:.02em}.labhead small{color:var(--mut);font-size:11px}
+.labcats{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}.labcat{border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:14px;padding:4px 9px;font:inherit;font-size:11.5px;cursor:pointer}.labcat:hover{border-color:var(--acc)}
+.labcat.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc2)}
+.labinfo{margin:4px 0 8px;font-size:12px;line-height:1.45;color:var(--mut)}.labinfo summary{cursor:pointer;color:var(--acc2);font-weight:600}.labinfo p{margin:5px 0 0}
+.labgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.labit span{overflow-wrap:anywhere;hyphens:auto;max-width:100%}
+.labit{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px 7px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--panel2) 55%,transparent);color:var(--txt);cursor:pointer;font:inherit;font-size:10.5px;line-height:1.15;text-align:center;min-height:92px;transition:transform .08s,border-color .15s}
+.labit:hover{border-color:var(--acc)}.labit:active{transform:scale(.95)}.labthumb{width:56px;height:56px;display:block}
+.labcard{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:color-mix(in srgb,var(--panel2) 60%,transparent);font-size:12px;line-height:1.45}.labcard p{margin:6px 0}
+.labct{display:flex;gap:10px;align-items:center}.labct .labthumb{width:48px;height:48px;flex:none}.labct b{font-size:13.5px}.labct small{display:block;color:var(--mut);font-size:11px}
+.labfm{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--acc2);margin:6px 0;padding:5px 7px;border-radius:6px;background:rgba(0,0,0,.18)}
+.labms{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:11.5px}.labms span{color:var(--mut)}.labms b{font-variant-numeric:tabular-nums;font-weight:500}
+.labopt{display:flex;flex-direction:column;gap:2px;margin:4px 0}.labopt>span{font-size:12px}.labopt .tbtn{height:28px}`;document.head.appendChild(st);}
+
 function trayState(){if(!S.tray||typeof S.tray!=='object') S.tray={open:innerWidth>900,exp:['tutor'],tab:'tutor'};if(!S.trayV2){S.trayV2=1;S.tray.tab='tutor';S.tray.open=true;S.tray.exp=['tutor'];}if(!Array.isArray(S.tray.exp)) S.tray.exp=['info'];if(!TRAY.some(p=>p.id===S.tray.tab)) S.tray.tab='info';S.tray.exp=[S.tray.tab];return S.tray;}
 const nf=v=>Math.round(v).toLocaleString(lang==='en'?'en-GB':'es-ES');
 const soonBox=ph=>`<div class="tsoon">${ICON.p_tutor}<span>${t('soon_cap')}${ph?' · '+t('phase')+' '+ph:''}</span></div>`;
@@ -6990,7 +7332,7 @@ const matName=mt=>{if(!mt) return t('m_none');const b=mt.t&&TEXMAP.has(mt.t)?tl(
 const matCss=mt=>{if(!mt) return 'background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(128,140,155,.35) 5px 6px)';if(mt.t&&TEXMAP.has(mt.t)){const T=texGet(mt.t);return `background:${mt.c&&mt.c!=='#ffffff'?`linear-gradient(${mt.c},${mt.c}),`:''}url(${T.url}) center/100% 100%;background-blend-mode:multiply`;}return 'background:'+mt.c;};
 function setCurMat(mt,apply){S.mat=mt?{...mt}:null;/* el acabado no va con el color: se asigna aparte */if(S.mat){delete S.mat.fin;delete S.mat.op;if(!Object.keys(S.mat).length) S.mat=null;}saveS();if(apply!==false&&(Sel.f.size||Sel.i.size)){App.hist.exec('mat',{f:[...Sel.f],i:[...Sel.i],mat:S.mat});needTex(S.mat);snd();}refreshTray(true);D();}
 function needTex(mt){if(mt&&mt.t&&S.faceStyle!=='textured'&&S.faceStyle!=='wire'){setStyle('textured');toastOnce(t('toast_mstyle'));}}
-PANEL.render=()=>rndPanel();
+PANEL.render=()=>rndPanel();PANEL.lab3d=l3HTML;
 PANEL.mat=function(){return matHTML0()+`<div class="tsub">${t('l_bump_mat')}</div><div class="tsl" data-tip-text="${t('l_bump_tt')}"><span>${t('l_bump')}</span><input type="range" data-sun="bump" min="0" max="100" step="1" value="${S.bump!=null?+S.bump:50}"><b data-lv="bump">${S.bump!=null?+S.bump:50} %</b></div>`;};function matHTML0(){const cm=curMat(),selN=Sel.f.size+Sel.i.size,rg=(k,lab,min,max,step,val,suf)=>`<div class="mrow"><label>${t(lab)}</label><input type="range" data-mk="${k}" min="${min}" max="${max}" step="${step}" value="${val}"><output>${suf}</output></div>`;
  let h=`<div class="mcur"><i class="mchip" style="${matCss(cm)}"></i><div><small>${t('m_cur')}</small><b>${matName(cm)}</b></div></div>
  <p class="muted tnote">${t(selN?'m_tosel':'m_hint')}</p>
@@ -8741,7 +9083,7 @@ function buildTray(){const T=trayState(),tr=$('#tray');if(!tr) return;
   tg.dataset.tipText=`<b>${t('p_tray')}</b><br>${t('p_traytip')}`;tg.innerHTML='<svg viewBox="0 0 10 16"><path d="M7 3L2.5 8 7 13z"/></svg>';}
  tr.querySelector('.tbody').innerHTML=`<div class="thead">${ICON.tray}<b>${t('p_tray')}</b><span class="grow"></span><button class="btn" data-tp="_close" data-tip-text="${t('close')}">${ICON.chev}</button></div>`
   +`<section class="tp exp tab" data-p="${T.tab}"><div class="tpb"></div></section>`;
- const th=tr.querySelector('.thead');const P0=TRAY.find(p=>p.id===T.tab);th.innerHTML=`${ICON[P0.i]}<b>${t(P0.k)}</b><span class="grow"></span><button class="btn" data-tp="_close" data-tip-text="${t('close')}">${ICON.chev}</button>`;
+ const th=tr.querySelector('.thead');const P0=TRAY.find(p=>p.id===T.tab);th.innerHTML=`${ICON[P0.i]}<b>${t(P0.h||P0.k)}</b><span class="grow"></span><button class="btn" data-tp="_close" data-tip-text="${t('close')}">${ICON.chev}</button>`;
  refreshTray(true);syncTray();}
 /* contorno de la bandeja: UNA sola línea continua (vertical del panel + pestaña activa enlazada por tangencias) */
 function drawTabLine(){const st=document.querySelector('#tray .strip');if(!st) return;let sv=st.querySelector('#tabline');if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='tabline';sv.innerHTML='<path class="tf"/>';st.appendChild(sv);const s2=document.createElementNS('http://www.w3.org/2000/svg','svg');s2.id='tabline2';s2.innerHTML='<path class="ts"/>';st.appendChild(s2);}
