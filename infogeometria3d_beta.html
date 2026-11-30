@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.73-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.74-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -401,7 +401,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.73 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.74 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1155,7 +1155,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.73', APP='infoGEOMETRIA3D';
+const VERSION='0.71.74', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2666,14 +2666,14 @@ const CSG=(()=>{const EPS=1e-3;
    const wIn=(F,n)=>{for(const l of F.loops) for(let i=0;i<l.length;i++){const c=l[i],nx=l[(i+1)%l.length];if((c===e.a&&nx===e.b)||(c===e.b&&nx===e.a)) return new V3().crossVectors(n,this.pos(nx).sub(this.pos(c))).normalize();}
     const w=new V3().crossVectors(n,t).normalize(),ct=F.loops[0].reduce((s,v)=>s.add(this.pos(v)),new V3()).multiplyScalar(1/F.loops[0].length);if(ct.sub(a).dot(w)<0) w.negate();return w;};
    let w1=wIn(F1,n1),w2=wIn(F2,n2);
-   if(w2.dot(n1)>-1e-3) return false;
+   /* rincón entrante (cóncavo): la misma construcción vale (el centro del redondeo queda en el aire y la superficie mira hacia él), así la malla sale limpia como en las convexas */const conc=w2.dot(n1)>1e-3;if(!conc&&w2.dot(n1)>-1e-3) return false;
    let Q,out,td;
    if(cham){td=d;Q=[w1.clone().multiplyScalar(d),w2.clone().multiplyScalar(d)];out=[n1.clone().add(n2).normalize()];}
    else{const bis=w1.clone().add(w2).normalize(),half=Math.acos(clamp(w1.dot(w2),-1,1))/2,C=bis.clone().multiplyScalar(d/Math.sin(half));td=C.dot(w1);
     const u0=w1.clone().multiplyScalar(td).sub(C).multiplyScalar(1/d),u1=w2.clone().multiplyScalar(td).sub(C).multiplyScalar(1/d),al=Math.acos(clamp(u0.dot(u1),-1,1));if(al<1e-3) return false;
     const n=Math.max(2,Math.round(al/(Math.PI/16))),U=[];for(let k=0;k<=n;k++){const s=k/n;U.push(u0.clone().multiplyScalar(Math.sin((1-s)*al)/Math.sin(al)).addScaledVector(u1,Math.sin(s*al)/Math.sin(al)));}
-    Q=U.map(u=>C.clone().addScaledVector(u,d));out=[];for(let k=0;k<n;k++) out.push(U[k].clone().add(U[k+1]).normalize());}
-   ES.set(eid,{e,F1:F1.id,F2:F2.id,a,t,Q,out,td,len:a.distanceTo(b)});touched.set(e.a,null);touched.set(e.b,null);}
+    Q=U.map(u=>C.clone().addScaledVector(u,d));out=[];for(let k=0;k<n;k++){const o=U[k].clone().add(U[k+1]).normalize();out.push(conc?o.negate():o);}}
+   ES.set(eid,{e,F1:F1.id,F2:F2.id,a,t,Q,out,td,len:a.distanceTo(b),conc});touched.set(e.a,null);touched.set(e.b,null);}
   if(!ES.size) return false;
   /* vértices tocados: tres aristas, con una o con las tres tratadas */
   /* las líneas sueltas que salen de un vértice no cuentan (se quedan como estaban) */
@@ -2687,6 +2687,7 @@ const CSG=(()=>{const EPS=1e-3;
    const k=E.filter(e=>ES.has(e.id)).length;const V=this.pos(vid),info={k,V,E:E.map(e=>e.id)};
    if(k===2){const [A,B]=E.filter(e=>ES.has(e.id)),C3=E.find(e=>!ES.has(e.id)),dir=e=>this.pos(e.a===vid?e.b:e.a).sub(V).normalize(),nM=dir(A).sub(dir(B));if(nM.length()<1e-6) return false;nM.normalize();
     const XA=ES.get(A.id),XB=ES.get(B.id);if(Math.abs(dir(C3).dot(nM))>1e-3||Math.abs(XA.td-XB.td)>1e-3||XA.Q.length!==XB.Q.length) return false;info.nM=nM;info.e3=C3.id;}
+   if(k===3&&E.some(e=>ES.get(e.id).conc)) return false;
    if(k===3){const D=E.map(e=>this.pos(e.a===vid?e.b:e.a).sub(V).normalize());if(Math.abs(D[0].dot(D[1]))>0.02||Math.abs(D[0].dot(D[2]))>0.02||Math.abs(D[1].dot(D[2]))>0.02) return false;
     if(E.some(e=>Math.abs(ES.get(e.id).td-d)>1e-3)) return false;info.D=D;info.Cc=V.clone().addScaledVector(D[0],d).addScaledVector(D[1],d).addScaledVector(D[2],d);}
    touched.set(vid,info);}
@@ -2714,6 +2715,9 @@ const CSG=(()=>{const EPS=1e-3;
    flats.push({fid,NL,n:F.normal.clone(),hid:F.hid});}
   for(const [eid,s] of use){const e=this.e.get(eid);if(this.pos(e.a).distanceTo(this.pos(e.b))-s<-1e-6) return false;}
   const P3=x=>typeof x==='number'?this.pos(x):x;
+  /* los agujeros de una cara no pueden salirse de su contorno (un radio mayor que el sitio que hay hasta el borde de la cara) */
+  for(const fl of flats){if(fl.NL.length<2) continue;const n=fl.n,up=Math.abs(n.z)<.9?new V3(0,0,1):new V3(1,0,0),u=new V3().crossVectors(up,n).normalize(),w=new V3().crossVectors(n,u),to2=q=>{const P=P3(q);return [P.dot(u),P.dot(w)];};
+   const O=fl.NL[0].map(to2);for(let h=1;h<fl.NL.length;h++) for(const q of fl.NL[h]){if(!pip(to2(q),O)) return false;}}
   for(const fl of flats){const L=fl.NL[0].map(P3),nn=new V3();for(let i=0;i<L.length;i++){const a=L[i],b=L[(i+1)%L.length];nn.x+=(a.y-b.y)*(a.z+b.z);nn.y+=(a.z-b.z)*(a.x+b.x);nn.z+=(a.x-b.x)*(a.y+b.y);}
    if(L.length<3||nn.dot(fl.n)<-1e-3) return false;if(nn.dot(fl.n)<1e-3) fl.skip=true;}
   /* 2) tiras y esquinas, calculadas antes de tocar el modelo */
