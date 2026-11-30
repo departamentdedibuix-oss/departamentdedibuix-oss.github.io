@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.99-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.72.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -403,7 +403,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.99 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.72.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1157,7 +1157,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.99', APP='infoGEOMETRIA3D';
+const VERSION='0.72.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3864,18 +3864,35 @@ const Tween={a:null,
 /* vistas desde el primer octante (X, Y y Z positivos hacia el que mira): el alzado anterior mira el plano XZ desde las Y positivas, la planta superior desde arriba
    con la misma X que el alzado, el perfil izquierdo desde las X positivas (a la izquierda del alzado) y el derecho desde las negativas */
 const VIEWS={top:[[0,0,1],[0,-1,0]],front:[[0,1,0],[0,0,1]],back:[[0,-1,0],[0,0,1]],left:[[1,0,0],[0,0,1]],right:[[-1,0,0],[0,0,1]],iso:[[1,1,1],[0,0,1]],conic:[[1,1,1],[0,0,1]],bottom:[[0,0,-1],[0,1,0]]};
+/* zona libre del visor: sin lo que la tapa (la columna PRO abierta, la tarjeta de la herramienta abajo); en coordenadas de −1 a 1 */
+function fitFree(){const out={x0:-1,x1:1,y0:-1,y1:1};try{const r=cv.getBoundingClientRect();if(!r.width||!r.height) return out;let L=r.left,Rr=r.right,T=r.top,B=r.bottom;
+ const pro=document.querySelector('#ltbpro.open');if(pro){const p=pro.getBoundingClientRect();if(p.right>L&&p.right<Rr-100) L=Math.max(L,p.right);}
+ const card=document.querySelector('.stcard');if(card&&card.offsetParent){const c=card.getBoundingClientRect();if(c.height>0&&c.height<r.height*0.4&&c.top>r.top+r.height*0.5) B=Math.min(B,c.top);}
+ out.x0=(L-r.left)/r.width*2-1;out.x1=(Rr-r.left)/r.width*2-1;out.y1=1-(T-r.top)/r.height*2;out.y0=1-(B-r.top)/r.height*2;}catch(e){}return out;}
+/* puntos de lo dibujado (los vértices; si son muchísimos, una muestra; si no hay, la caja) */
+function fitPts(){const m=App.model,P=[];try{if(!m.empty){for(const v of m.v.values()) P.push(new V3(v.x,v.y,v.z));for(const id of m.ins.keys()) for(const p of m.instPts(id)) P.push(p);}}catch(e){}
+ if(P.length>6000){const k=Math.ceil(P.length/6000);return P.filter((_,i)=>i%k===0);}return P;}
+/* encuadre: lo dibujado, centrado en la zona libre del visor y ocupando casi toda (un poco de aire alrededor) */
 function fitState(q){
  let b=App.model.empty?new THREE.Box3(new V3(-2000,-2000,0),new V3(2000,2000,1500)):App.model.bounds();
  if(b.getSize(new V3()).length()<10) b.expandByScalar(500);
  const R=new V3(1,0,0).applyQuaternion(q),U=new V3(0,1,0).applyQuaternion(q),B=new V3(0,0,1).applyQuaternion(q);
- let mn=[1e18,1e18,1e18],mx=[-1e18,-1e18,-1e18];
- for(let i=0;i<8;i++){const c=new V3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z);const p=[c.dot(R),c.dot(U),c.dot(B)];for(let j=0;j<3;j++){mn[j]=Math.min(mn[j],p[j]);mx[j]=Math.max(mx[j],p[j]);}}
- const hu=(mx[0]-mn[0])/2,hv=(mx[1]-mn[1])/2,hw=(mx[2]-mn[2])/2;
- const t=R.clone().multiplyScalar((mn[0]+mx[0])/2).addScaledVector(U,(mn[1]+mx[1])/2).addScaledVector(B,(mn[2]+mx[2])/2);
- const a=(Nav.aspect>0&&Number.isFinite(Nav.aspect))?Nav.aspect:1.6,th=Nav.tanH();let d,vh;
- /* margen generoso: lo encuadrado ocupa unos dos tercios del visor y respira */
- if(Nav.ortho){vh=Math.max(2*hv,2*hu/a)*1.55;d=Math.max(vh/(2*th),hw*3+500);}
- else{d=(hw+Math.max(hv/th,hu/(th*a)))*1.5;vh=2*d*th;}
+ let P=App.model.empty?[]:fitPts();if(P.length<2){P=[];for(let i=0;i<8;i++) P.push(new V3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z));}
+ const c0=b.getCenter(new V3()),Q=P.map(p=>{const d=p.clone().sub(c0);return [d.dot(R),d.dot(U),d.dot(B)];});
+ const a=(Nav.aspect>0&&Number.isFinite(Nav.aspect))?Nav.aspect:1.6,th=Nav.tanH(),F=fitFree(),fill=0.84,W=(F.x1-F.x0)*fill,H=(F.y1-F.y0)*fill,cx=(F.x0+F.x1)/2,cy=(F.y0+F.y1)/2;
+ let hw=0;for(const p of Q) hw=Math.max(hw,Math.abs(p[2]));
+ let ox=0,oy=0,d,vh;
+ if(Nav.ortho){let mnx=1e18,mxx=-1e18,mny=1e18,mxy=-1e18;for(const p of Q){mnx=Math.min(mnx,p[0]);mxx=Math.max(mxx,p[0]);mny=Math.min(mny,p[1]);mxy=Math.max(mxy,p[1]);}
+  /* en paralela: alto visible tal que el ancho y el alto quepan en la zona libre; luego se desplaza el centro */
+  vh=Math.max(1,Math.max((mxy-mny)/(H/2),(mxx-mnx)/(W/2)/a));const hy=vh/2,hx=hy*a;ox=(mnx+mxx)/2-cx*hx;oy=(mny+mxy)/2-cy*hy;d=Math.max(vh/(2*th),hw*3+500);}
+ else{let mnx=1e18,mxx=-1e18,mny=1e18,mxy=-1e18;for(const p of Q){mnx=Math.min(mnx,p[0]);mxx=Math.max(mxx,p[0]);mny=Math.min(mny,p[1]);mxy=Math.max(mxy,p[1]);}
+  d=hw+Math.max((mxy-mny)/2/th,(mxx-mnx)/2/(th*a))*1.4+1;
+  /* en cónica: unas pasadas ajustando la distancia y el desplazamiento hasta que lo proyectado llena la zona libre y queda centrado en ella */
+  for(let it=0;it<40;it++){let x0=1e18,x1=-1e18,y0=1e18,y1=-1e18;for(const p of Q){const z=Math.max(1e-3,d-p[2]),sx=(p[0]-ox)/(z*th*a),sy=(p[1]-oy)/(z*th);x0=Math.min(x0,sx);x1=Math.max(x1,sx);y0=Math.min(y0,sy);y1=Math.max(y1,sy);}
+   const s=Math.max((x1-x0)/W,(y1-y0)/H);if(!(s>0)) break;const zc=Math.max(1e-3,d);
+   ox+=((x0+x1)/2-cx)*zc*th*a*0.8;oy+=((y0+y1)/2-cy)*zc*th*0.8;d=hw+(d-hw)*(1+(s-1)*0.7);if(Math.abs(s-1)<0.003&&Math.abs((x0+x1)/2-cx)<0.003&&Math.abs((y0+y1)/2-cy)<0.003) break;}
+  d=Math.max(d,hw+1);vh=2*d*th;}
+ const t=c0.clone().addScaledVector(R,ox).addScaledVector(U,oy);
  return {t,q:q.clone(),d,vh};
 }
 /* botones y teclas de vista: Cónica e Isométrica no reencuadran, parten de donde está la cámara */
