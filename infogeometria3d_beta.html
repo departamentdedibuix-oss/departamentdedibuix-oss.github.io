@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.71.59-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.71.60-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -400,7 +400,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.71.59 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.71.60 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1154,7 +1154,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.71.59', APP='infoGEOMETRIA3D';
+const VERSION='0.71.60', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4978,6 +4978,9 @@ function shadowRays(){const v=sunVec().v;if(v.z<=0.02) return null;const C=Nav.p
  return RAYV;}
 function drawOverlay(){const g=OV.ctx,d=OV.d||1;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,OV.el.width,OV.el.height);g.setTransform(d,0,0,d,0,0);
  drawNegAxes(g);drawBox(g);
+ /* alinear varios: un número sobre cada cuerpo; el de referencia, en naranja */
+ {const T=Tools.list.align;if(App.tool==='align'&&T&&T.multi){g.save();g.font='700 13px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';T.multi.ids.forEach((id,n)=>{const bb=bodyBox({t:'i',id});if(!bb) return;const b=bb.b,P=new V3((b.min.x+b.max.x)/2,(b.min.y+b.max.y)/2,b.max.z),q=scr(P);if(!q) return;const ref=id===T.multi.ref,y=q.y-16;
+   g.beginPath();g.arc(q.x,y,11,0,7);g.fillStyle=ref?'#f0892b':(S.theme==='light'?'#1c2536':'#e8edf3');g.fill();g.lineWidth=2;g.strokeStyle=ref?'#ffffff':'rgba(0,0,0,.35)';g.stroke();g.fillStyle=ref?'#ffffff':(S.theme==='light'?'#ffffff':'#101418');g.fillText(String(n+1),q.x,y+.5);});g.restore();}}
  /* triedro seleccionado: su marco en el color de la selección */if(Sel.lab){const SG=labSegs();if(SG.length){g.save();g.setLineDash([]);g.lineWidth=2.5;g.strokeStyle=S.theme==='light'?'#1238ff':'#4da3ff';g.beginPath();for(const [A,B] of SG){const a=scr(A),b=scr(B);if(a&&b){g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);}}g.stroke();g.restore();}}
  /* trazado de sombras: rayos paralelos desde cada vértice hasta su sombra en el suelo (lo oculto tras el cuerpo, a trazos) */
  if(false&&S.shRays&&App.mode==='edit'){const R2=shadowRays();if(R2){g.save();const col='37,110,230';
@@ -5883,16 +5886,16 @@ Object.assign(L,{sec_group:['Agrupar','Agrupar','Group'],sec_surf:['Superficies'
 L.sec_solids=['Sólidos','Sòlids','Solids'];Object.assign(L,{vcb_div:['Divisiones','Divisions','Divisions'],i_divs:['divisiones','divisions','divisions'],i_typeN:['escribe otro número + Intro','escriu un altre número + Intro','type another number + Enter']});Object.assign(L,{sec_finish:['Acabado','Acabat','Finish'],t_dim:['Acotar','Acotar','Dimension']});
 /* ============ ALINEACIÓN (como Align de 3ds Max) ============ */
 Object.assign(L,{sec_align:['Alinear','Alinear','Align'],t_align:['Alinear con otro cuerpo','Alinear amb un altre cos','Align to another body'],
- tt_align:['<b>Alinear</b><br>Selecciona lo que quieres mover, elige esta herramienta y haz clic en el cuerpo de referencia. En el panel eliges cómo se alinea en cada eje: <b>mínimo</b>, <b>centro</b> o <b>máximo</b> (y en Z, <b>encima</b> o <b>debajo</b>). <kbd>Intro</kbd> acepta, <kbd>Esc</kbd> cancela.','<b>Alinear</b><br>Selecciona el que vols moure, tria aquesta eina i fes clic en el cos de referència. Al panell tries com s\'alinea en cada eix: <b>mínim</b>, <b>centre</b> o <b>màxim</b> (i en Z, <b>damunt</b> o <b>davall</b>). <kbd>Intro</kbd> accepta, <kbd>Esc</kbd> cancel·la.','<b>Align</b><br>Select what you want to move, pick this tool and click the reference body. In the panel choose how each axis aligns: <b>min</b>, <b>center</b> or <b>max</b> (and in Z, <b>on top</b> or <b>below</b>). <kbd>Enter</kbd> accepts, <kbd>Esc</kbd> cancels.'],
+ tt_align:['<b>Alinear</b><br>Selecciona los cuerpos y elige esta herramienta: cada uno lleva un número. En el panel eliges cuál es la <b>referencia</b> y cómo se alinean los demás en cada eje. <kbd>Intro</kbd> acepta, <kbd>Esc</kbd> cancela.','<b>Alinear</b><br>Selecciona els cossos i tria aquesta eina: cadascun porta un número. Al panell tries quin és la <b>referència</b> i com s\'alineen els altres en cada eix. <kbd>Intro</kbd> accepta, <kbd>Esc</kbd> cancel·la.','<b>Align</b><br>Select the bodies and pick this tool: each gets a number. In the panel choose the <b>reference</b> and how the others align on each axis. <kbd>Enter</kbd> accepts, <kbd>Esc</kbd> cancels.'],
  t_floor:['Apoyar en el suelo','Recolzar a terra','Drop to ground'],
- tt_floor:['<b>Apoyar en el suelo</b><br>Sube o baja lo seleccionado hasta que su punto más bajo toque el suelo (Z = 0). Ideal para la esfera o el toroide, que nacen medio hundidos.','<b>Recolzar a terra</b><br>Puja o baixa la selecció fins que el seu punt més baix toque el terra (Z = 0). Ideal per a l\'esfera o el toroide, que naixen mig enfonsats.','<b>Drop to ground</b><br>Moves the selection up or down until its lowest point touches the ground (Z = 0).'],
+ tt_floor:['<b>Apoyar en el suelo</b><br>Sube o baja lo seleccionado hasta que su punto más bajo toque el suelo (Z = 0).','<b>Recolzar a terra</b><br>Puja o baixa la selecció fins que el seu punt més baix toque el terra (Z = 0).','<b>Drop to ground</b><br>Moves the selection up or down until its lowest point touches the ground (Z = 0).'],
  h_align:['Alinear: selecciona primero lo que quieres mover','Alinear: selecciona primer el que vols moure','Align: select what you want to move first'],
  h_align1:['Alinear: clic en el cuerpo de referencia','Alinear: clic en el cos de referència','Align: click the reference body'],
  h_align2:['Alinear: elige en el panel cómo se alinea cada eje · Intro acepta · Esc cancela','Alinear: tria al panell com s\'alinea cada eix · Intro accepta · Esc cancel·la','Align: choose each axis in the panel · Enter accepts · Esc cancels'],
- h_align3:['Alinear: el naranja es la referencia (clic en otro de los seleccionados para cambiarla) · Intro acepta · Esc cancela','Alinear: el taronja és la referència (clic en un altre dels seleccionats per a canviar-la) · Intro accepta · Esc cancel·la','Align: orange is the reference (click another selected body to change it) · Enter accepts · Esc cancels'],
+ h_align3:['Alinear: el número naranja es la referencia (cámbiala en el panel o con un clic en otro cuerpo) · Intro acepta · Esc cancela','Alinear: el número taronja és la referència (canvia-la al panell o amb un clic en un altre cos) · Intro accepta · Esc cancel·la','Align: the orange number is the reference (change it in the panel or click another body) · Enter accepts · Esc cancels'],
  al_none:['No','No','No'],al_mid:['Centro','Centre','Center'],al_x_min:['Izquierda','Esquerra','Left'],al_x_max:['Derecha','Dreta','Right'],al_y_min:['Delante','Davant','Front'],al_y_max:['Detrás','Darrere','Back'],al_z_min:['Abajo','Baix','Bottom'],al_z_max:['Arriba','Dalt','Top'],
  al_grouped:['Lo he agrupado para tratarlo como una sola pieza','L\'he agrupat per a tractar-lo com una sola peça','Grouped so it works as a single piece'],al_on:['Encima','Damunt','On top'],al_under:['Debajo','Davall','Below'],
- al_ok:['Aceptar','Acceptar','OK'],al_cancel:['Cancelar','Cancel·lar','Cancel'],al_title:['Alinear','Alinear','Align'],
+ al_ok:['Aceptar','Acceptar','OK'],al_cancel:['Cancelar','Cancel·lar','Cancel'],al_title:['Alinear','Alinear','Align'],al_ref:['Referencia:','Referència:','Reference:'],al_ref_tt:['Este cuerpo se queda quieto y los demás se alinean con él','Aquest cos es queda quiet i els altres s\'alineen amb ell','This body stays put and the others align to it'],
  al_same:['Haz clic en otro cuerpo: ese ya es el que mueves','Fes clic en un altre cos: eixe ja és el que mous','Click another body: that one is the one you are moving'],
  al_floor_ok:['Apoyado en el suelo','Recolzat a terra','Dropped to the ground'],al_done:['Alineado','Alineat','Aligned']});
 Object.assign(ICON,{
@@ -5931,7 +5934,7 @@ Tools.list.align={vcbKey:'measures',
   d[i]=md==='min'?b0-a0:md==='max'?b1-a1:md==='on'?b1-a0:md==='under'?b0-a1:(b0+b1)/2-(a0+a1)/2;});return MX.T(...d);},
  live(){D();},
  preview(){if(!this.tg) return NONE;if(this.multi){const mu=this.multi,k=mu.mov.map(i=>i+':'+this.M(mu.A.get(i)).slice(12,15).map(x=>x.toFixed(2))).join('|');LIVE.used=true;if(k!==LIVE.key){LIVE.key=k;const pm=new Model();pm.fromJSON(App.model.toJSON());pm.defs=App.model.defs;pm._noGC=true;pm._live=true;for(const i of mu.mov){try{CMDS.xform.apply(pm,{e:[],f:[],i:[i],ms:[MX.r(this.M(mu.A.get(i)))],copy:false});}catch(e){console.warn(e);}}App.preview=pm;rebuildModel();}}const B=this.tg,P=[[B.min.x,B.min.y,B.min.z],[B.max.x,B.min.y,B.min.z],[B.max.x,B.max.y,B.min.z],[B.min.x,B.max.y,B.min.z]].map(a=>new V3(...a)),Q=P.map(p=>new V3(p.x,p.y,B.max.z)),ref=[];for(let k=0;k<4;k++){ref.push({pts:[P[k],P[(k+1)%4]],col:'#ff8c1a',w:1.6,dash:[6,4]},{pts:[Q[k],Q[(k+1)%4]],col:'#ff8c1a',w:1.6,dash:[6,4]},{pts:[P[k],Q[k]],col:'#ff8c1a',w:1.6,dash:[6,4]});}return {polys:[...(this.multi?[]:xfPolys(this.M())),...ref],measure:''};},
- down(e){if(this.multi){const h=pickEntity(e.clientX,e.clientY);if(h&&h.t==='i'&&this.multi.ids.includes(h.id)&&h.id!==this.multi.ref){this.setRef(h.id);snd();D();}return null;}if(this.tg) return null;if(!Sel.size()){ensureSel(e);setHint();D();return null;}
+ down(e){if(this.multi){const h=pickEntity(e.clientX,e.clientY);if(h&&h.t==='i'&&this.multi.ids.includes(h.id)&&h.id!==this.multi.ref){this.setRef(h.id);this.panel(true);snd();D();}return null;}if(this.tg) return null;if(!Sel.size()){ensureSel(e);setHint();D();return null;}
   const h=pickEntity(e.clientX,e.clientY);if(!h){toast(t('h_align1'));return null;}
   selBodies();if((h.t==='f'&&Sel.f.has(h.id))||(h.t==='e'&&Sel.e.has(h.id))||(h.t==='i'&&Sel.i.has(h.id))){toast(t('al_same'));return null;}
   let tg=h;if(h.t!=='i'){const it=connectedOf(h),keep=selSnap(),before=new Set(App.model.ins.keys());App.hist.exec('group',{e:it.e||[],f:it.f||[],i:[],kind:'group'});const nw=[...App.model.ins.keys()].find(k=>!before.has(k));Sel.e.clear();Sel.f.clear();Sel.i.clear();keep.i.forEach(k=>Sel.i.add(k));
@@ -5945,10 +5948,11 @@ Tools.list.align={vcbKey:'measures',
   if(!el){el=this.el=document.createElement('div');el.id='alignPanel';el.style.cssText='position:fixed;z-index:72;display:none;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:var(--panel);color:var(--txt);border:1px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.32);font:13px/1.2 system-ui,sans-serif;user-select:none';
    el.onpointerdown=e=>e.stopPropagation();el.onwheel=e=>e.stopPropagation();document.body.appendChild(el);}
   const AX=[['x','#e5484d',['none','min','mid','max']],['y','#30a46c',['none','min','mid','max']],['z','#3d78dc',['none','min','mid','max','on','under']]];
-  el.innerHTML='<b style="font-size:14px;margin-bottom:2px">'+t('al_title')+'</b>'+AX.map(([k,c,ops])=>'<div style="display:flex;align-items:center;gap:4px"><b style="width:18px;color:'+c+'">'+k.toUpperCase()+'</b>'+ops.map(o=>'<button type="button" data-ax="'+k+'" data-o="'+o+'" style="cursor:pointer;padding:5px 8px;border-radius:7px;border:1px solid var(--line);font:inherit;transition:transform .08s;'+(this.mode[k]===o?'background:var(--acc);color:#fff;border-color:var(--acc)':'background:var(--panel2);color:var(--txt)')+'">'+t(o==='min'||o==='max'?'al_'+k+'_'+o:'al_'+o)+'</button>').join('')+'</div>').join('')+
+  const mu=this.multi,refRow=mu?'<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap"><span style="margin-right:4px">'+t('al_ref')+'</span>'+mu.ids.map((id,n)=>'<button type="button" data-ref="'+id+'" data-tip-text="'+t('al_ref_tt')+'" style="cursor:pointer;min-width:30px;padding:5px 8px;border-radius:7px;border:1px solid '+(mu.ref===id?'#f0892b':'var(--line)')+';font:inherit;font-weight:700;'+(mu.ref===id?'background:#f0892b;color:#fff':'background:var(--panel2);color:var(--txt)')+'">'+(n+1)+'</button>').join('')+'</div>':'';
+  el.innerHTML='<b style="font-size:14px;margin-bottom:2px">'+t('al_title')+'</b>'+refRow+AX.map(([k,c,ops])=>'<div style="display:flex;align-items:center;gap:4px"><b style="width:18px;color:'+c+'">'+k.toUpperCase()+'</b>'+ops.map(o=>'<button type="button" data-ax="'+k+'" data-o="'+o+'" style="cursor:pointer;padding:5px 8px;border-radius:7px;border:1px solid var(--line);font:inherit;transition:transform .08s;'+(this.mode[k]===o?'background:var(--acc);color:#fff;border-color:var(--acc)':'background:var(--panel2);color:var(--txt)')+'">'+t(o==='min'||o==='max'?'al_'+k+'_'+o:'al_'+o)+'</button>').join('')+'</div>').join('')+
    '<div style="display:flex;gap:6px;justify-content:flex-end;margin-top:4px"><button type="button" data-a="cancel" style="cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font:inherit">'+t('al_cancel')+' <kbd>Esc</kbd></button><button type="button" data-a="ok" style="cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;font:inherit;font-weight:600">'+t('al_ok')+' <kbd style="background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.5)">Intro</kbd></button></div>';
   el.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();b.style.transform='scale(.92)';setTimeout(()=>b.style.transform='',90);try{snd();}catch(x){}
-   if(b.dataset.a==='ok') return this.ok();if(b.dataset.a==='cancel') return this.cancel();this.mode[b.dataset.ax]=b.dataset.o;this.panel(true);this.live();});
+   if(b.dataset.a==='ok') return this.ok();if(b.dataset.a==='cancel') return this.cancel();if(b.dataset.ref!=null){this.setRef(+b.dataset.ref);this.panel(true);this.live();return;}this.mode[b.dataset.ax]=b.dataset.o;this.panel(true);this.live();});
   el.style.display='flex';const r=cv.getBoundingClientRect(),w=el.offsetWidth||360;el.style.left=Math.round(r.left+(r.width-w)/2)+'px';el.style.top=Math.round(r.top+14)+'px';}};
 const TB_DEF=[
  /* — izquierda, fijas: herramientas básicas a dos columnas — */
