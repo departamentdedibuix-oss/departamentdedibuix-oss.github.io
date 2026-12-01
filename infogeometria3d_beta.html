@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.75.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.76.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -403,7 +403,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.75.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.76.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2098,7 +2098,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.75.0', APP='infoGEOMETRIA3D';
+const VERSION='0.76.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2767,9 +2767,26 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
   if(f0&&Math.abs(d)>1e-6){const n=f0.normal,p0=this.pos(f0.loops[0][0]),up=Math.abs(n.z)<.9?new V3(0,0,1):new V3(1,0,0),u=new V3().crossVectors(up,n).normalize(),w=new V3().crossVectors(n,u),to2=q=>[q.dot(u),q.dot(w)],O2=f0.loops[0].map(id=>to2(this.pos(id))),H2=f0.loops.slice(1).map(l=>l.map(id=>to2(this.pos(id)))),LV=new Set(f0.loops.flat());
    const inP=(q,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>q[1])!==(b[1]>q[1])&&q[0]<(b[0]-a[0])*(q[1]-a[1])/(b[1]-a[1])+a[0]) c=!c;}return c;};
    for(const e of this.e.values()){if(e.faces.size) continue;const A=this.pos(e.a),B=this.pos(e.b);if(Math.abs(n.dot(A.clone().sub(p0)))>0.05||Math.abs(n.dot(B.clone().sub(p0)))>0.05) continue;const M=to2(A.clone().add(B).multiplyScalar(.5));if(inP(M,O2)&&!H2.some(h=>inP(M,h))) loose.push(e.id);}}
-  const r=this._pushPull0(fid,d,nf);if(r!==false&&loose.length){const de=loose.filter(id=>{const e=this.e.get(id);return e&&!e.faces.size;});if(de.length) this.erase(de,[]);}return r;};
+  const J0=this.toJSON(),defs0=this.defs,comp0=f0?this._comp([fid]):[],S0=comp0.filter(id=>id!==fid),closedS=(()=>{if(!S0.length) return false;const c=new Map();for(const id of S0) for(const eid of this.f.get(id).edges) c.set(eid,(c.get(eid)||0)+1);for(const k of c.values()) if(k!==2) return false;return true;})();
+  let r,err=null;try{r=this._pushPull0(fid,d,nf);}catch(x){err=x;r=false;}
+  if(!nf&&f0){let bad=false;if(r===false) bad=true;else if(d<0&&comp0.length>1){/* hacia dentro nada puede salir de la pieza (profundidad tecleada mayor que la pieza) */const bb=new THREE.Box3();for(const id of comp0){const F=J0.f.find(x=>x[0]===id);}let mn=[1e18,1e18,1e18],mx=[-1e18,-1e18,-1e18];const VJ=new Map(J0.v.map(v=>[v[0],v]));for(const fr of J0.f){if(!comp0.includes(fr[0])) continue;for(const l of fr[1]) for(const vid of l){const q=VJ.get(vid);if(!q) continue;for(let k=0;k<3;k++){mn[k]=Math.min(mn[k],q[k+1]);mx[k]=Math.max(mx[k],q[k+1]);}}}
+   for(const v of this.v.values()){const q=[v.x,v.y,v.z];if(v.edges.size&&q.some((x,k)=>x<mn[k]-0.05||x>mx[k]+0.05)){bad=true;break;}}}
+   if(!bad&&r!==false&&closedS){const comp=new Set();for(const F of this.f.values()) comp.add(F.id);let open=0;for(const e of this.e.values()) if(e.faces.size===1||e.faces.size>2) open++;if(open) bad=true;}
+   if(bad){this.fromJSON(J0);this.defs=defs0;let ok=false;try{ok=this._pushCSG2(fid,d);}catch(x){console.warn(x);ok=false;this.fromJSON(J0);this.defs=defs0;}if(ok){r=true;err=null;}else{this.fromJSON(J0);this.defs=defs0;}}}
+  if(err) throw err;if(r!==false&&loose.length){const de=loose.filter(id=>{const e=this.e.get(id);return e&&!e.faces.size;});if(de.length) this.erase(de,[]);}return r;};
  /* empujar una cara justo hasta una línea marcada en sus vecinas (la caja que sobresale de otra, hasta la cara de la otra): se quita el trozo de en medio
     (la cara y los tramos de sus vecinas entre la posición de partida y la de llegada) y en la llegada queda una cara */
+ /* tras desplazar una cara: se sueldan los vértices que coinciden con otra pieza (dos cajas que se tocan se funden) y, si la cara cae dentro
+    de otra cara coplanaria que mira al revés (el suelo de un vaciado que llega a la base), se abre el agujero en vez de dejar una membrana */
+ P._afterSlide=function(fid,vs){const near=new Set();for(const v of vs) for(const eid of this.v.get(v)?.edges||[]) for(const g of this.e.get(eid).faces) near.add(g);
+  const P=[...vs].map(v=>this.pos(v));for(const F of this.f.values()){if(near.has(F.id)) continue;for(const v of F.loops.flat()){const q=this.pos(v);if(P.some(p=>p.distanceTo(q)<0.05)){near.add(F.id);break;}}}
+  this._weld([...near].filter(id=>this.f.has(id)),0.05);
+  const byK=new Map();for(const F of this.f.values()){const k=[...new Set(F.loops.flat())].sort((x,y)=>x-y).join();if(!byK.has(k)) byK.set(k,[]);byK.get(k).push(F.id);}
+  for(const L of byK.values()) if(L.length>1){const a=this.f.get(L[0]),b=this.f.get(L[1]);if(!a||!b) continue;const opp=a.normal.dot(b.normal)<0;this.removeFace(L[1]);if(opp) this.removeFace(L[0]);}
+  const F=this.f.get(fid);if(F&&F.loops.length===1){const tn=F.normal,td=tn.dot(this.pos(F.loops[0][0])),up=Math.abs(tn.z)<.9?new V3(0,0,1):new V3(1,0,0),u=new V3().crossVectors(up,tn).normalize(),w=new V3().crossVectors(tn,u),to2=id=>{const q=this.pos(id);return [q.dot(u),q.dot(w)];};
+   for(const G of [...this.f.values()]){if(G.id===fid||G.normal.dot(tn)>-0.9999||Math.abs(tn.dot(this.pos(G.loops[0][0]))-td)>0.05) continue;if(F.loops[0].some(v=>G.loops[0].includes(v))) continue;const o2=G.loops[0].map(to2);
+    if(!F.loops[0].every(v=>{const q=to2(v);return pip(q,o2)&&!G.loops.slice(1).some(h=>pip(q,h.map(to2)));})) continue;const GL=G.loops.map(l=>l.slice()),hid=G.hid,mt=G.mat;const hole=F.loops[0].slice();this.removeFace(fid);this.removeFace(G.id);const nid=this.face([...GL,hole]);const NF=this.f.get(nid);if(NF){if(hid) NF.hid=true;if(mt) NF.mat=mt;}break;}}
+  for(const e of [...this.e.values()]) if(!e.faces.size&&(vs.has(e.a)||vs.has(e.b))) this.removeEdge(e.id);};
  P._pushFlush=function(fid,d){const f=this.f.get(fid);if(!f) return false;const n=f.normal.clone(),off=n.clone().multiplyScalar(d),VS=new Set(f.loops.flat());
   /* solo si la cara llega justo a un punto que ya existe en sus vecinas (empujar «hasta un punto»); más allá no se sabe qué hay y se deja como estaba */
   {const p0=this.pos(f.loops[0][0]);let ok=false;for(const eid of f.edges) for(const g of this.e.get(eid).faces){const G=this.f.get(g);if(!G) continue;for(const v of G.loops.flat()) if(!VS.has(v)&&Math.abs(this.pos(v).sub(p0).dot(n)-d)<0.05) ok=true;}if(!ok) return false;}
@@ -2784,6 +2801,8 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
   for(const e of [...this.e.values()]) if(!e.faces.size&&(VS.has(e.a)||VS.has(e.b))) this.removeEdge(e.id);
   return this._degen()===0;};
  P._pushPull0=function(fid,d,nf){let f=this.f.get(fid);if(!f||Math.abs(d)<1e-6) return false;
+  if(nf&&d<0&&f.loops.length===1){/* cara de un sólido con paredes perpendiculares: se dibuja el contorno a esa profundidad (parte las paredes y crea la cara) */const n=f.normal,L=f.loops[0],p0=this.pos(L[0]);let ok=true;for(let i=0;i<L.length&&ok;i++){const a=L[i],b=L[(i+1)%L.length],id=this.ek.get(this._ekey(a,b)),E=id!=null&&this.e.get(id);if(!E||E.faces.size!==2){ok=false;break;}const g=this.f.get([...E.faces].find(x=>x!==fid));if(!g||Math.abs(g.normal.dot(n))>1e-4){ok=false;break;}let mx=0;for(const gl of g.loops) for(const v of gl) mx=Math.max(mx,-this.pos(v).sub(p0).dot(n));if(mx<-d+0.05) ok=false;}
+   if(ok){const pts=L.map(v=>{const q=this.pos(v).addScaledVector(n,d);return [q.x,q.y,q.z];});const eye=this.pos(L[0]).addScaledVector(n,-1e6);this.addPolyline(pts,true,[eye.x,eye.y,eye.z],false);return true;}}
   /* un trazo que entra en la cara y no la cruza deja un «pelo» en su contorno (va y vuelve por la misma arista): se quita antes de empujar */
   {const wh=[];const CL=f.loops.map(l=>{const L=l.slice();let ch=true;while(ch&&L.length>3){ch=false;for(let i=0;i<L.length;i++){const n=L.length,a=L[(i-1+n)%n],c=L[(i+1)%n];if(a===c){wh.push([L[i],a]);for(const k of [i,(i+1)%n].sort((x,y)=>y-x)) L.splice(k,1);ch=true;break;}}}return L;});
    if(wh.length&&CL.every(l=>new Set(l).size>=3)){const hid=f.hid;this.removeFace(fid);this.face(CL,fid);f=this.f.get(fid);if(!f) return false;if(hid) f.hid=true;
@@ -2808,10 +2827,12 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
   // cara de un sólido cuyas vecinas son perpendiculares: se desplaza la cara (la pieza crece o mengua)
   if(!nf&&!lone&&loops.every(l=>ring(l).every(([a,b])=>{const o=others(a,b);return o.length&&o.every(g=>Math.abs(g.normal.dot(n))<1e-4);}))){
    const off=n.clone().multiplyScalar(d),vs=new Set(loops.flat());
+   if(d<0){/* la cara llega justo al otro extremo de todas sus paredes: la pieza desaparece (como en el otro programa) */const p0=this.pos(loops[0][0]);let all=true,cnt=0;for(const l of loops) for(const [a,b] of ring(l)) for(const g of others(a,b)){cnt++;let mx=0;for(const gl of g.loops) for(const id of gl) mx=Math.max(mx,-this.pos(id).sub(p0).dot(n));if(mx<0.05||mx>-d+0.05){all=false;continue;}for(const eid of g.edges){const E=this.e.get(eid);if(!E) continue;const da=-this.pos(E.a).sub(p0).dot(n),db=-this.pos(E.b).sub(p0).dot(n);if(Math.abs(da+d)>0.05||Math.abs(db+d)>0.05) continue;for(const h of E.faces){if(h===g.id) continue;const H=this.f.get(h);if(H&&H.normal.dot(n)>-0.9999) all=false;}}}
+    if(all&&cnt){const comp=this._comp([fid]);this._dropFaces(comp);for(const e of [...this.e.values()]) if(!e.faces.size) this.removeEdge(e.id);try{toast(t('toast_pp_gone'));}catch(x){}return true;}}
    if(d<0){const p0=this.pos(loops[0][0]);let hit=false;for(const l of loops){for(const [a,b] of ring(l)){for(const g of others(a,b)){for(const gl of g.loops){for(const id of gl){if(vs.has(id)) continue;const h=this.pos(id).sub(p0).dot(n);if(h<-1e-6&&h>d-1e-6){hit=true;break;}}if(hit) break;}if(hit) break;}if(hit) break;}if(hit) break;}
     if(hit){/* el cuerpo no está cerrado (p. ej. tras Intersecar caras quedan costuras de tres o cuatro caras) y la booleana no sirve: si la cara llega justo a una línea ya marcada, lo de en medio desaparece */
      const J=this.toJSON(),defs=this.defs;try{return this._pushCSG(fid,d);}catch(err){this.fromJSON(J);this.defs=defs;if(this._pushFlush(fid,d)) return true;throw err;}}}
-   for(const id of vs){const v=this.v.get(id);v.x+=off.x;v.y+=off.y;v.z+=off.z;}this.rehash();this.renorm();return true;}
+   for(const id of vs){const v=this.v.get(id);v.x+=off.x;v.y+=off.y;v.z+=off.z;}this.rehash();this.renorm();this._afterSlide(fid,vs);return true;}
   if(lone&&d<0){n.negate();loops=loops.map(l=>l.slice().reverse());d=-d;}
   const off=n.clone().multiplyScalar(d);
   const merge=[];
@@ -2839,7 +2860,8 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
   /* paredes duplicadas entre dos volúmenes (misma posición): se eliminan, quedan unidos */
   {const key=F=>F.loops[0].slice().sort((a,b)=>a-b).join(',');const seen=new Map(),dup=[];for(const F of this.f.values()){if(F.loops.length!==1) continue;const k=key(F);if(seen.has(k)) dup.push(seen.get(k),F.id);else seen.set(k,F.id);}
    if(dup.length){const es=new Set();for(const id of dup){for(const eid of this.f.get(id)?.edges||[]) es.add(eid);this.removeFace(id);}
-    const kill=[...es].filter(eid=>{const e=this.e.get(eid);if(!e||e.faces.size!==2) return false;const [a,b]=[...e.faces].map(x=>this.f.get(x));return a&&b&&a.normal.dot(b.normal)>0.99999;});
+    const keep=new Set();loops.forEach((l,li)=>l.forEach((a,i)=>{const j=(i+1)%l.length,b=l[j],id=this.ek.get(this._ekey(a,b)),E=id!=null&&this.e.get(id);if(E&&E.hard){keep.add(id);const id2=this.ek.get(this._ekey(top[li][i],top[li][j]));if(id2!=null){keep.add(id2);const E2=this.e.get(id2);if(E2) E2.hard=true;}}}));
+    const kill=[...es].filter(eid=>{const e=this.e.get(eid);if(!e||e.faces.size!==2||keep.has(eid)) return false;const [a,b]=[...e.faces].map(x=>this.f.get(x));return a&&b&&a.normal.dot(b.normal)>0.99999;});
     if(kill.length){const vs=new Set(kill.flatMap(id=>{const e=this.e.get(id);return [e.a,e.b];}));this.erase(kill,[]);for(const v of vs) this.heal(v);}}}
   /* solo se funde con la vecina coplanaria si miran al mismo lado; si miran al revés (la pared nueva cae sobre una cara del sólido por dentro) se anulan después (cancelOpp) */
   merge.splice(0,merge.length,...merge.filter(([a,b])=>{const id=this.ek.get(this._ekey(a,b)),E=id!=null&&this.e.get(id);if(!E||E.faces.size!==2) return false;const [F1,F2]=[...E.faces].map(x=>this.f.get(x));return F1&&F2&&F1.normal.dot(F2.normal)>0.9999;}));
@@ -3459,11 +3481,11 @@ const CSG=(()=>{const EPS=1e-3;
   for(const id of o.i||[]){const I=this.ins.get(id);if(!I) continue;const tm=new Model();tm.defs=this.defs;tm._noGC=true;tm.ins.set(id,{...I,m:I.m.slice()});
    for(let g=0;g<20&&tm.ins.size;g++) tm.explode([...tm.ins.keys()]);add(tm,[...tm.f.keys()]);out.ins.push(id);out.fromIns=true;}
   return out;};
- P.boolObj=function(p){const A=this._boolSide(p.A),B=this._boolSide(p.B);if(!A.tris.length||!B.tris.length) return;
+ P.boolObj=function(p){const nmA=(p.A&&p.A.i||[]).map(id=>{const I=this.ins.get(id);return I&&this.defs.get(I.def)?.name;}).find(Boolean),A=this._boolSide(p.A),B=this._boolSide(p.B);if(!A.tris.length||!B.tris.length) return;
   const r=p.op==='union'?CSG.union(A.tris,B.tris):p.op==='inter'?CSG.intersect(A.tris,B.tris):CSG.subtract(A.tris,B.tris);
   /* planos de cada sólido (para saber de cuál viene cada trozo) y sus aristas vivas (las costuras de uniones anteriores siguen vivas) */
   this._boolPl={A:A.pl,B:B.pl};this._boolHard=[...A.hard,...B.hard];
-  this._dropFaces([...A.drop,...B.drop]);for(const id of [...A.ins,...B.ins]) this.ins.delete(id);this._preF=new Set(this.f.keys());this._addPolys(r);this._finish(A.fromIns||B.fromIns);};
+  this._dropFaces([...A.drop,...B.drop]);for(const id of [...A.ins,...B.ins]) this.ins.delete(id);this._preF=new Set(this.f.keys());this._addPolys(r);this._finish(A.fromIns||B.fromIns);if(nmA&&this._lastI!=null){const I=this.ins.get(this._lastI),D=I&&this.defs.get(I.def);if(D) D.name=nmA;}};
  /* cáscara: vacía el sólido hacia dentro con el grosor t, dejando abierta la cara elegida */
  P.shellObj=function(p){const f0=this.f.get(p.f);if(!f0) return;const t=Math.abs(p.t);if(t<0.5) return;const comp=this._comp([p.f]);
   const VS=new Set();for(const id of comp) for(const l of this.f.get(id).loops) l.forEach(v=>VS.add(v));
@@ -3596,6 +3618,21 @@ const CSG=(()=>{const EPS=1e-3;
   for(let i=1;i<n-1;i++){tr.push([A[0],A[i+1],A[i]]);tr.push([B[0],B[i],B[i+1]]);}for(let i=0;i<n;i++){const j=(i+1)%n;tr.push([A[i],A[j],B[j]]);tr.push([A[i],B[j],B[i]]);}
   let vol=0;for(const [p,q,r] of tr) vol+=p.dot(new V3().crossVectors(q,r));const out=tr.map(T=>T.map(v=>[v.x,v.y,v.z]));return vol<0?out.map(T=>[T[0],T[2],T[1]]):out;};
  /* empujar hacia dentro una cara cuyo barrido tropieza con otra geometría (un cuerpo adosado, un hueco): se resta el volumen barrido */
+ /* Extruir con CSG: el prisma que barre la cara se suma al sólido (si sale hacia fuera) o se resta (si entra). Vale para caras que solo
+    comparten algunas aristas con el sólido (techo sobre una arista, corona sobre una tapa) y para devolver escalones a su sitio */
+ P._pushCSG2=function(fid,d){const f=this.f.get(fid);if(!f||Math.abs(d)<1e-6) return false;const n=f.normal.clone(),comp=this._comp([fid]),isC=ids=>{if(!ids.length) return false;const c=new Map();for(const id of ids) for(const eid of this.f.get(id).edges) c.set(eid,(c.get(eid)||0)+1);for(const k of c.values()) if(k!==2) return false;return true;};
+  const S1=comp.filter(id=>id!==fid);let SOL=null;if(isC(S1)) SOL=S1;else if(isC(comp)) SOL=comp;if(!SOL) return false;
+  const T=triFace(this,f);if(!T.length) return false;const off=n.clone().multiplyScalar(d),sg=Math.sign(d),pr=[],A=p=>[p.x,p.y,p.z],orient=(tri,want)=>{const [a,b,c]=tri,nn=new V3().crossVectors(b.clone().sub(a),c.clone().sub(a));return nn.dot(want)<0?[a,c,b]:tri;};
+  for(const t of T){pr.push(orient(t.map(p=>p.clone()),n.clone().multiplyScalar(-sg)).map(A));pr.push(orient(t.map(p=>p.clone().add(off)),n.clone().multiplyScalar(sg)).map(A));}
+  for(const l of f.loops) for(let i=0;i<l.length;i++){const a=this.pos(l[i]),b=this.pos(l[(i+1)%l.length]),a2=a.clone().add(off),b2=b.clone().add(off),w=new V3().crossVectors(b.clone().sub(a),n);pr.push(orient([a,b,b2],w).map(A));pr.push(orient([a,b2,a2],w).map(A));}
+  /* ¿el lado al que va la cara está dentro del sólido? (rayo con paridad) */
+  const t0=T[0],c0=t0[0].clone().add(t0[1]).add(t0[2]).multiplyScalar(1/3).addScaledVector(n,sg*0.5),dir=new V3(0.5731,0.4127,0.7071).normalize(),ST=this._tris(SOL.filter(id=>id!==fid||SOL===comp));
+  let hits=0;for(const [p,q,r] of ST){const P=new V3(...p),Q=new V3(...q),Rr=new V3(...r),e1=Q.clone().sub(P),e2=Rr.clone().sub(P),h=new V3().crossVectors(dir,e2),a=e1.dot(h);if(Math.abs(a)<1e-12) continue;const fi=1/a,s=c0.clone().sub(P),u=fi*s.dot(h);if(u<0||u>1) continue;const qq=new V3().crossVectors(s,e1),v=fi*dir.dot(qq);if(v<0||u+v>1) continue;if(fi*e2.dot(qq)>1e-6) hits++;}
+  const inside=hits%2===1,base=this._tris(SOL);let res=inside?CSG.subtract(base,pr):CSG.union(base,pr);if(!res||!res.length) return false;
+  const open0=[...this.e.values()].filter(e=>e.faces.size===1).length,drop=new Set(comp);this._dropFaces([...drop]);this._preF=new Set(this.f.keys());const nfc=this._addPolys(res)||[];
+  {const vs=new Set();for(const id of nfc){const F=this.f.get(id);if(F) for(const l of F.loops) for(const v of l) vs.add(v);}for(const v of vs) this.heal(v);}
+  for(const e of [...this.e.values()]) if(!e.faces.size) this.removeEdge(e.id);try{boolSmooth(this);}catch(x){}
+  let open=0;for(const e of this.e.values()) if(e.faces.size===1||e.faces.size>2) open++;if(open>open0) throw new Error('pushCSG2 abierto');return true;};
  P._pushCSG=function(fid,d){const f=this.f.get(fid);if(!f||f.loops.length!==1||d>=0) return false;const n=f.normal.clone(),pts=f.loops[0].map(id=>this.pos(id)),N=pts.length;
   for(let i=0;i<N;i++){const a=pts[i],b=pts[(i+1)%N],c=pts[(i+2)%N];if(new V3().crossVectors(b.clone().sub(a),c.clone().sub(b)).dot(n)<-1e-6) return false;}
   const M=Math.max(10,-d),cut=prism(pts,n,n.clone().multiplyScalar(M),n.clone().multiplyScalar(d)),comp=this._comp([fid]);const open0=[...this.e.values()].filter(e=>e.faces.size===1).length;let r=this._tris(comp);r=CSG.subtract(r,cut);if(!r||!r.length) return false;
@@ -3785,7 +3822,7 @@ const CSG=(()=>{const EPS=1e-3;
  /* aristas sueltas copiadas encima de caras (un círculo sobre un cilindro, una línea sobre una cara): se incrustan y parten esas caras, como si se hubieran dibujado allí */
  /* línea tendida por una malla (la equidistancia sobre una superficie alabeada): cada tramo va dentro de una cara y los puntos de paso están sobre sus aristas.
     Se parten esas aristas y cada cara cruzada se divide en dos por su tramo, cara a cara (sin rehacer planos: en una malla casi plana los planos vecinos se confundían) */
- P.meshCut=function(p){const P=(p.pts||[]).map(a=>new V3(a[0],a[1],a[2])),FS=new Set(p.f||[]),n=P.length;if(n<(p.open?2:3)) return false;const EPS=0.02,VS=0.02,FL=['soft','hard','hid','diag','curve','ons'];
+ P.meshCut=function(p){const P=(p.pts||[]).map(a=>new V3(a[0],a[1],a[2])),FS=new Set(p.f||[]),n=P.length;if(n<(p.open?2:3)) return false;const EPS=0.5,VS=0.3/* el trazado por la superficie deja puntos a décimas de milímetro de las aristas: se pegan a ellas, si no quedarían sueltos */,FL=['soft','hard','hid','diag','curve','ons'];
   const near=(q,a,b)=>{const ab=b.clone().sub(a),L2=ab.lengthSq();if(L2<1e-12) return 1e9;const t=q.clone().sub(a).dot(ab)/L2;if(t<=1e-6||t>=1-1e-6) return 1e9;return a.clone().addScaledVector(ab,t).distanceTo(q);};
   /* 1) vértices: sobre una arista de la zona, se parte; si no, punto suelto dentro de la cara */
   const V=[],onB=[];for(const q of P){let vid=null,bd=EPS,be=null;for(const fid of FS){const f=this.f.get(fid);if(!f) continue;for(const eid of f.edges){const e=this.e.get(eid);if(!e) continue;const A=this.pos(e.a),B=this.pos(e.b);if(A.distanceTo(q)<VS){vid=e.a;be=null;bd=0;break;}if(B.distanceTo(q)<VS){vid=e.b;be=null;bd=0;break;}const d=near(q,A,B);if(d<bd){bd=d;be=eid;}}if(bd===0) break;}
@@ -3807,6 +3844,14 @@ const CSG=(()=>{const EPS=1e-3;
    const run=(x,y)=>{const o=[];let k=x;for(let g=0;g<=L.length;g++){o.push(L[k]);if(k===y) break;k=(k+1)%L.length;}return o;};
    const L1=[...run(i0,i1),...mid.slice().reverse()],L2=[...run(i1,i0),...mid];const src={...F,mat:F.mat?{...F.mat}:null};this.removeFace(F.id);this._cpF(src,[L1]);this._cpF(src,[L2]);ok++;}
   this._last=newE;return ok>0;};
+ /* antes de cortar: entre dos puntos seguidos del trazado se añaden los cruces con las aristas de la zona (si el trazado salta varios triángulos de golpe, sin esto no se sabría qué cara partir y quedaría suelto) */
+ P._meshCut0=P.meshCut;P.meshCut=function(p){try{const FS=new Set(p.f||[]),EG=new Map();for(const fid of FS){const f=this.f.get(fid);if(!f) continue;for(const eid of f.edges) if(!EG.has(eid)){const e=this.e.get(eid);if(e) EG.set(eid,[this.pos(e.a),this.pos(e.b)]);}}
+  const P0=(p.pts||[]).map(a=>new V3(a[0],a[1],a[2])),n=P0.length,out=[];if(n<2||EG.size>20000) return this._meshCut0(p);
+  const segN=p.open?n-1:n;for(let i=0;i<n;i++){out.push(P0[i]);if(i>=segN) continue;const A=P0[i],B=P0[(i+1)%n],u=B.clone().sub(A),L=u.length();if(L<1e-6) continue;const tol=Math.max(0.5,0.08*L),X=[];
+   for(const [a,b] of EG.values()){const v=b.clone().sub(a),w0=A.clone().sub(a),aa=u.dot(u),bb=u.dot(v),cc=v.dot(v),dd=u.dot(w0),ee=v.dot(w0),den=aa*cc-bb*bb;if(Math.abs(den)<1e-9) continue;const s1=(bb*ee-cc*dd)/den,s2=(aa*ee-bb*dd)/den;if(s1<=0.002||s1>=0.998||s2<=0.002||s2>=0.998) continue;
+    const q1=A.clone().addScaledVector(u,s1),q2=a.clone().addScaledVector(v,s2);if(q1.distanceTo(q2)>tol) continue;if(q2.distanceTo(A)<0.3||q2.distanceTo(B)<0.3) continue;X.push([s1,q2]);}
+   X.sort((x,y)=>x[0]-y[0]);for(const [,q] of X) if(q.distanceTo(out[out.length-1])>0.3) out.push(q);}
+  return this._meshCut0({...p,pts:out.map(q=>[q.x,q.y,q.z])});}catch(x){console.warn(x);return this._meshCut0(p);}};
  P.imprint=function(ids){const NE=new Set((ids||[]).filter(id=>{const e=this.e.get(id);return e&&!e.faces.size;}));if(!NE.size||NE.size>3000) return 0;
   const ET=Model.TOL*5,TP=0.05,mn=new V3(1e18,1e18,1e18),mx=new V3(-1e18,-1e18,-1e18);
   const grow=(a,b,q)=>{a.x=Math.min(a.x,q.x);a.y=Math.min(a.y,q.y);a.z=Math.min(a.z,q.z);b.x=Math.max(b.x,q.x);b.y=Math.max(b.y,q.y);b.z=Math.max(b.z,q.z);};
@@ -3870,7 +3915,7 @@ const CMDS={
   const done=new Set();for(const ids of G.values()) if(ids.length>1){if(m.pushSurface(ids,p.d)){n++;for(const id of ids) done.add(id);}}
   for(const g of sig){if(done.has(g.id)) continue;const id=find(g);if(id==null) continue;m.pushPull(id,p.d,!!p.nf);n++;}if(!n) throw new Error('pushmulti');}},
  xform:{key:'cmd_xform',apply:(m,p)=>m.xform(p)},
- followme:{key:'cmd_followme',apply:(m,p)=>m.followMe(p.path,p.closed,p.f,p.rev,p.pf)},
+ followme:{key:'cmd_followme',apply:(m,p)=>{const hadF=new Set();for(const e of m.e.values()) if(e.faces.size) hadF.add(e.id);const r=m.followMe(p.path,p.closed,p.f,p.rev,p.pf);/* el camino separado del perfil: si su cara se ha ido, sus líneas sueltas sobran */try{if(r!==false&&p.path&&p.path.length>2){const P=p.path.map(q=>new V3(q[0],q[1],q[2])),on=v=>{const q=m.pos(v);return P.some(x=>x.distanceTo(q)<0.05);},de=[];for(const e of m.e.values()) if(!e.faces.size&&hadF.has(e.id)&&on(e.a)&&on(e.b)) de.push(e.id);if(de.length) m.erase(de,[]);}}catch(x){console.warn(x);}return r;}},
  group:{key:'cmd_group',apply:(m,p)=>m.makeGroup(p)},
  rename:{key:'cmd_rename',apply:(m,p)=>{const d=m.defs.get(p.def);if(!d) throw new Error('rename');d.name=String(p.name||'').slice(0,80)||d.name;}},
  defsort:{key:'cmd_defsort',apply:(m,p)=>{const old=m.defs,nm=new Map();for(const id of p.ids||[]) if(old.has(id)) nm.set(id,old.get(id));for(const [k,v] of old) if(!nm.has(k)) nm.set(k,v);old.clear();for(const [k,v] of nm) old.set(k,v);}},
@@ -3938,7 +3983,7 @@ function dblWalls(m,oldF,touch){const inner=(L2,H)=>{for(let i=0;i<L2.length;i++
   if(r!==false){let sn0=null,b00=0;const open0=()=>{let c=0;for(const e of m.e.values()) if(e.faces.size===1||e.faces.size>2) c++;return c;};
    try{dblWalls(m,oldF,()=>{if(sn0==null){sn0=m.toJSON();b00=open0();}});if(sn0!=null&&open0()>b00) m.fromJSON(sn0);}catch(x){console.warn(x);if(sn0!=null) m.fromJSON(sn0);}}
   /* con Ctrl (cara nueva de partida) el contorno de la cara empujada se queda como arista: no se funde */
-  try{if(r!==false&&!p.nf){const kill=[];for(const e of m.e.values()){if((old.has(e.id)&&!corner0.has(e.id))||e.faces.size!==2||e.soft||e.curve) continue;const [fa,fb]=[...e.faces].map(id=>m.f.get(id));if(!fa||!fb||fa.normal.dot(fb.normal)<0.9999999) continue;const pa=m.pos(fa.loops[0][0]);if([...fb.loops[0]].every(v=>Math.abs(fa.normal.dot(m.pos(v).sub(pa)))<0.002)) kill.push(e);}
+  try{if(r!==false&&!p.nf){const kill=[];for(const e of m.e.values()){if((old.has(e.id)&&!corner0.has(e.id))||e.faces.size!==2||e.soft||e.curve||e.hard) continue;const [fa,fb]=[...e.faces].map(id=>m.f.get(id));if(!fa||!fb||fa.normal.dot(fb.normal)<0.9999999) continue;const pa=m.pos(fa.loops[0][0]);if([...fb.loops[0]].every(v=>Math.abs(fa.normal.dot(m.pos(v).sub(pa)))<0.002)) kill.push(e);}
    if(kill.length){const vs=new Set(kill.flatMap(e=>[e.a,e.b])),_ne=m._newE;m._newE=new Set();try{m.erase(kill.map(e=>e.id),[]);}finally{m._newE=_ne;}for(const v of vs) if(m.v.has(v)) m.heal(v);}}}catch(x){console.warn(x);}
   const open1=()=>{let c=0;for(const e of m.e.values()) if(e.faces.size===1||e.faces.size>2) c++;return c;};/* la copia de seguridad solo se hace si de verdad hay algo que limpiar (no en cada paso del empuje en vivo) */
   let sn=null,b0=0;const touch=()=>{if(sn==null){sn=m.toJSON();b0=open1();}},guard=fn=>{try{fn();}catch(x){console.warn(x);if(sn!=null) m.fromJSON(sn);return;}if(sn!=null&&open1()>b0) m.fromJSON(sn);};
@@ -4517,7 +4562,7 @@ function finProps(fin,xr,op){if(!fin) return {};const env=(sz,soft)=>{try{return
  return {};}
 function rebuildModel(){window.__aoDirty=true;try{glowUpd();}catch(e){}window.__mv=(window.__mv||0)+1;if(typeof CURV!=='undefined') CURV.list=null;
  for(const c of [...MV.group.children]){MV.group.remove(c);c.geometry?.dispose();if(c.material!==MV.edgeMat&&c.material!==MV.backMat&&c.material!==MV.hidMat&&!(c.userData&&c.userData.keepMat)) c.material?.dispose?.();}
- MV.pick=[];MV.triFace=[];MV.triN=[];IW.clear();const m=App.preview||App.model,st=S.faceStyle||'shaded',showSoft=st==='wire'||!!S.xray;
+ MV.pick=[];MV.ctxPick=[];MV.triFace=[];MV.triN=[];IW.clear();const m=App.preview||App.model,st=S.faceStyle||'shaded',showSoft=st==='wire'||!!S.xray;
  const FF=new THREE.Color(themeVal('faceF')),FB=new THREE.Color(themeVal('faceB')),FH=new THREE.Color(themeVal('hidden')),FM=new THREE.Color(themeVal('mono'));
  const pos=[],cf=[],cb=[],kfa=[],kfb=[],ep=[],uv=[],tmat=[],TIDX=new Map(),TLST=[null];
  /* aristas con estilo propio: se agrupan por color, grosor y tipo; los trazos se cortan aquí, en unidades del modelo (como la escala de línea de un CAD) */
@@ -4714,12 +4759,12 @@ function updateLight(){skyTint();const on=LIT();SUN.visible=on&&S.lightSrc!=='st
 var LSH={c:null,R:0,v:null,k:''};
 function fitShadow(){if(!LSH.c||!SUN.castShadow) return;
  /* el suelo que recoge las sombras va un pelo por debajo de z=0: si coincide con una cara apoyada en el suelo, las dos se pelean al orbitar y la sombra parpadea entre clara y oscura */
- CATCH.position.z=0;const R=LSH.R,full=R*1.25;/* zona del mapa algo más ceñida a lo que se mira (antes 1,8): el doble de puntos de sombra por metro y menos dientes de sierra */let view=Nav.ortho?(Nav.vh||Nav.dist)*1.2:viewDepth()*1.3;
+ CATCH.position.z=0;const R=LSH.R,full=R*1.25;/* zona del mapa algo más ceñida a lo que se mira (antes 1,8): el doble de puntos de sombra por metro y menos dientes de sierra *//* en cónica, la zona es la que se ve alrededor del punto que se mira (no el centro de toda la escena: en una escena grande y repartida eso alejaba el mapa y la sombra salía a escalones o borrosa) */let view=Nav.ortho?(Nav.vh||Nav.dist)*1.2:Nav.dist*Math.max(1,Nav.tanH()*(Nav.aspect||1.4)*2.2);
  /* tamaños escalonados (para que no parpadee al hacer zoom) y nunca mayor que la escena */
  let Rs=Math.min(full,Math.max(200,Math.pow(1.3,Math.ceil(Math.log(Math.max(1,view))/Math.log(1.3)))));
  const ms=SUN.shadow.mapSize.x||2048,tex=2*Rs/ms,v=LSH.v,/* los mismos ejes que usa la cámara de sombras (mira al objetivo con «arriba» = Y): solo así el ajuste a la rejilla coincide con los puntos reales del mapa y la sombra no baila al mover la vista */up=Math.abs(v.y)<0.999?new V3(0,1,0):new V3(0,0,1),ax=new V3().crossVectors(up,v).normalize(),ay=new V3().crossVectors(v,ax).normalize();
  /* centro: lo que se mira, ajustado a la rejilla de píxeles del mapa para que la sombra no tiemble al desplazar */
- const T=Rs>=full?LSH.c:(Nav.ortho?Nav.target:viewFocus()),cx=Math.round(T.dot(ax)/tex)*tex,cy=Math.round(T.dot(ay)/tex)*tex,cz=LSH.c.dot(v),k=Rs.toFixed(1)+'|'+cx.toFixed(1)+'|'+cy.toFixed(1);if(k===LSH.k) return;LSH.k=k;
+ const T=Rs>=full?LSH.c:Nav.target,cx=Math.round(T.dot(ax)/tex)*tex,cy=Math.round(T.dot(ay)/tex)*tex,cz=LSH.c.dot(v),k=Rs.toFixed(1)+'|'+cx.toFixed(1)+'|'+cy.toFixed(1);if(k===LSH.k) return;LSH.k=k;
  const C=new V3().addScaledVector(ax,cx).addScaledVector(ay,cy).addScaledVector(v,cz);SUN.position.copy(C).addScaledVector(v,R*3);SUN.target.position.copy(C);SUN.target.updateMatrixWorld();SUN.updateMatrixWorld();
  const sc=SUN.shadow.camera;sc.left=-Rs;sc.right=Rs;sc.top=Rs;sc.bottom=-Rs;
  /* profundidad ajustada a la escena y margen de sombra medido en unidades reales (un punto del mapa, no un porcentaje de toda la profundidad): así la sombra nace pegada al pie del objeto */
@@ -5327,6 +5372,9 @@ function infer(cx,cy){
  if(PL){const p=new V3();if(ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(PL.n,PL.p),p)) return R0(p,'free');}
  // 6. en cara
  const h=pickHits(ray).filter(q=>!(XS&&XS.ft.has(MV.triFace[q.faceIndex])));
+ /* editando un grupo: también las caras de fuera (las tenues) valen para «En cara», si están más cerca que las del grupo */
+ {let hc=null;if(App.ctx&&MV.ctxPick&&MV.ctxPick.length){try{hc=ray.intersectObjects(MV.ctxPick,false)[0]||null;}catch(x){hc=null;}}
+  if(hc&&(!h.length||hc.distance<h[0].distance-0.5)){const nn=hc.face?hc.face.normal.clone():null;if(nn&&nn.dot(Dr)>0) nn.negate();return R0(hc.point.clone(),'face',{n:nn,fid:null,ctxF:1});}}
  if(h.length){const fi=h[0].faceIndex,nn=MV.triN[fi];return R0(h[0].point.clone(),'face',{n:nn?nn.clone():null,fid:MV.triFace[fi]});}
  // 7. vista pura (Planta, Alzado, Perfil): en el vacío se dibuja en el plano de la vista que pasa por el origen
  {const vk=viewAx();if(vk&&vk!=='z'){const g2=new V3();if(ray.ray.intersectPlane(new THREE.Plane(AXES[vk].clone(),0),g2)) return R0(g2,'free',{n:AXES[vk].clone()});}}
@@ -5362,9 +5410,9 @@ function selVolume(){const m=App.model;if(Sel.f.size<4) return null;for(const id
 const fmtL=v=>{const u=S.units||'mm',k=UNIT[u],a=Math.abs(v)/k,dec=u==='m'?3:u==='cm'?1:0;let s=Math.abs(a-Math.round(a))<(u==='mm'?0.05:1e-6)?String(Math.round(a)):a.toFixed(dec||1);return s.replace('.',lang==='en'?'.':',')+' '+u;};
 function parseVCB(txt,multi){txt=txt.trim();const sm=txt.match(/^(\d+)\s*s$/i);if(sm) return {segs:+sm[1],nums:[]};
  let mode=null;if(/^\[.*\]$/.test(txt)){mode='abs';txt=txt.slice(1,-1);}else if(/^<.*>$/.test(txt)){mode='rel';txt=txt.slice(1,-1);}
- const num=s=>{const mm=s.trim().replace(',','.').match(/^(-?\d*\.?\d+)\s*(mm|cm|m)?$/i);if(!mm) return NaN;return +mm[1]*({m:1000,cm:10,mm:1}[(mm[2]||S.units||'mm').toLowerCase()]);};
- let parts;if(txt.includes(';')) parts=txt.split(';');else if(mode) parts=txt.split(',');else parts=[txt];
- const nums=parts.map(num);if(nums.some(isNaN)) return {nums:[],bad:true};return {mode,nums};}
+ let hint=false;const num=s=>{const mm=s.trim().replace(',','.').match(/^(-?\d*\.?\d+)\s*(mm|cm|m)?$/i);if(!mm) return NaN;const u=(mm[2]||S.units||'mm').toLowerCase();if(!mm[2]&&u==='m'&&Math.abs(+mm[1])>=100){hint=true;return +mm[1];}return +mm[1]*({m:1000,cm:10,mm:1}[u]);};
+ let parts;if(txt.includes(';')) parts=txt.split(';');else if(mode) parts=txt.split(',');else if(/^\s*-?\d+\s*,\s*-?\d+\s*$/.test(txt)&&txt.split(',').every(q=>Math.abs(+q)>=100)) parts=txt.split(',');else parts=[txt];
+ const nums=parts.map(num);if(nums.some(isNaN)) return {nums:[],bad:true};if(hint){try{toast(t('toast_mmhint'));}catch(x){}}return {mode,nums};}
 function dp(pts,tol){if(pts.length<3) return pts;let mi=0,md=0;const a=pts[0],b=pts[pts.length-1],ab=b.clone().sub(a),L2=ab.lengthSq()||1e-9;
  for(let i=1;i<pts.length-1;i++){const t=clamp(pts[i].clone().sub(a).dot(ab)/L2,0,1),d=a.clone().addScaledVector(ab,t).distanceTo(pts[i]);if(d>md){md=d;mi=i;}}
  if(md<=tol) return [a,b];return [...dp(pts.slice(0,mi+1),tol).slice(0,-1),...dp(pts.slice(mi),tol)];}
@@ -5801,16 +5849,16 @@ function connectedFaces(F){const m=App.model,FS=new Set(F),seen=new Set([F[0]]),
 function meshOffPrep(F){const m=App.model,FS=new Set(F),tris=[],adj=new Map(),pk=p=>Math.round(p.x*1000)+','+Math.round(p.y*1000)+','+Math.round(p.z*1000),ek=(a,b)=>{const x=pk(a),y=pk(b);return x<y?x+'|'+y:y+'|'+x;};
  for(const id of FS){const f=m.f.get(id);if(!f) continue;for(const T of triFace(m,f)){const n=T[1].clone().sub(T[0]).cross(T[2].clone().sub(T[0]));if(n.length()<1e-12) continue;n.normalize();const i=tris.length;tris.push({T,n});for(const [a,b] of [[T[0],T[1]],[T[1],T[2]],[T[2],T[0]]]){const k=ek(a,b);if(!adj.has(k)) adj.set(k,[]);adj.get(k).push(i);}}}
  /* borde: aristas de una sola cara de la zona, orientadas como el contorno de esa cara */
- const nxt=new Map(),EW=new Map();for(const id of FS){const f=m.f.get(id);if(!f) continue;const C=f.loops[0].reduce((a,v)=>a.add(m.pos(v)),new V3()).multiplyScalar(1/f.loops[0].length);
-  for(const l of f.loops) for(let i=0;i<l.length;i++){const a=l[i],b=l[(i+1)%l.length],e=m.e.get(m.ek.get(m._ekey(a,b)));if(!e) continue;if([...e.faces].filter(x=>FS.has(x)).length!==1) continue;
-   if(nxt.has(a)) return null;nxt.set(a,b);const A=m.pos(a),B=m.pos(b),t=B.clone().sub(A).normalize();let w=new V3().crossVectors(f.normal,t).normalize();if(w.dot(C.clone().sub(A.clone().add(B).multiplyScalar(.5)))<0) w.negate();EW.set(a,w);}}
+ const nxt=new Map(),EW=new Map();/* caras dibujadas sueltas pueden mirar a lados distintos: se orientan todas como la primera */let REF=null;for(const id of FS){const f=m.f.get(id);if(f){REF=f.normal.clone();break;}}for(const id of FS){const f=m.f.get(id);if(!f) continue;const sgn=REF&&f.normal.dot(REF)<0?-1:1,FN=f.normal.clone().multiplyScalar(sgn);const C=f.loops[0].reduce((a,v)=>a.add(m.pos(v)),new V3()).multiplyScalar(1/f.loops[0].length);
+  for(const l0 of f.loops){const l=sgn<0?l0.slice().reverse():l0;for(let i=0;i<l.length;i++){const a=l[i],b=l[(i+1)%l.length],e=m.e.get(m.ek.get(m._ekey(a,b)));if(!e) continue;if([...e.faces].filter(x=>FS.has(x)).length!==1) continue;
+   if(nxt.has(a)) return null;nxt.set(a,b);const A=m.pos(a),B=m.pos(b),t=B.clone().sub(A).normalize();let w=new V3().crossVectors(FN,t).normalize();if(w.dot(C.clone().sub(A.clone().add(B).multiplyScalar(.5)))<0) w.negate();EW.set(a,w);}}}
  if(!nxt.size) return null;const used=new Set(),loops=[];for(const st of nxt.keys()){if(used.has(st)) continue;const L=[];let v=st;for(let g=0;g<20000;g++){if(used.has(v)) break;used.add(v);L.push(v);v=nxt.get(v);if(v==null) return null;}if(v!==st) return null;
   loops.push({P:L.map(x=>m.pos(x)),W:L.map(x=>EW.get(x))});}
  /* tope: hasta donde se encuentran los dos bordes de enfrente (el centro). Desde cada punto del borde se lanza un rayo hacia dentro y se mira dónde corta el borde opuesto: la mitad de esa distancia */
  let mn=1e18;const segs=[];for(const L2 of loops) for(let j=0;j<L2.P.length;j++) segs.push([L2.P[j],L2.P[(j+1)%L2.P.length],L2,j]);
  for(const Lp of loops){const n=Lp.P.length;for(let i=0;i<n;i++){const P=Lp.P[i];for(const w of [Lp.W[i],Lp.W[(i-1+n)%n].clone().add(Lp.W[i]).normalize()]){let best=1e18;
    for(const [a,b,L2,j] of segs){if(L2===Lp&&(j===i||j===(i-1+n)%n)) continue;const u=b.clone().sub(a),w0=P.clone().sub(a),A=w.dot(w),B=w.dot(u),C=u.dot(u),D=w.dot(w0),E=u.dot(w0),den=A*C-B*B;if(Math.abs(den)<1e-9) continue;
-    const tt=(B*E-C*D)/den,ss=(A*E-B*D)/den;if(tt<=1e-6||ss<-0.02||ss>1.02) continue;const g=P.clone().addScaledVector(w,tt).distanceTo(a.clone().addScaledVector(u,clamp(ss,0,1)));if(g>Math.max(2,tt*0.2)) continue;if(tt<best) best=tt;}
+    const tt=(B*E-C*D)/den,ss=(A*E-B*D)/den;if(tt<=1e-6||ss<-0.02||ss>1.02) continue;/* un rayo que corre a lo largo del borde (en una esquina) no cuenta */if(Math.abs(w.dot(u))/Math.sqrt(A*C)>0.9) continue;const g=P.clone().addScaledVector(w,tt).distanceTo(a.clone().addScaledVector(u,clamp(ss,0,1)));if(g>Math.max(2,tt*0.2)) continue;if(tt<best) best=tt;}
    if(best<1e17) mn=Math.min(mn,best/2);}}}
  if(!(mn<1e17)) mn=1000;
  return {tris,adj,ek,loops,faces:FS,maxD:Math.max(1,mn*0.98)};}
@@ -7795,7 +7843,7 @@ function drawCtx(){const c=App.ctx,TH=themeVal,w=view.clientWidth,h=view.clientH
    put(d.model,Mi);walk(d.model,Mi,tp,dep+1,sub);}};
  walk(R,MX.I(),null,0,c.kind==='comp');}
  if(cp.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(cp,3));
-  const mm=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color(TH('faceF')),transparent:true,opacity:S.theme==='light'?.45:.22,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}));mm.renderOrder=-1;MV.group.add(mm);}
+  const mm=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color(TH('faceF')),transparent:true,opacity:S.theme==='light'?.45:.22,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}));mm.renderOrder=-1;MV.group.add(mm);MV.ctxPick=[mm];}
  if(ce.length){const g=new LineSegmentsGeometry();g.setPositions(ce);const lm=new LineMaterial({color:new THREE.Color(TH('edge')),linewidth:1,transparent:true,opacity:.22,depthWrite:false});lm.resolution.set(w,h);MV.group.add(new LineSegments2(g,lm));}
  const b=App.model.bounds();if(b.isEmpty()) return;const pad=Math.max(5,b.getSize(new V3()).length()*.015);b.expandByScalar(pad);
  const C=[];for(let k=0;k<8;k++) C.push(new V3(k&1?b.max.x:b.min.x,k&2?b.max.y:b.min.y,k&4?b.max.z:b.min.z));const bp=[];
@@ -7803,7 +7851,7 @@ function drawCtx(){const c=App.ctx,TH=themeVal,w=view.clientWidth,h=view.clientH
  const g=new LineSegmentsGeometry();g.setPositions(bp);const dz=b.getSize(new V3()).length()/70;
  const lm=new LineMaterial({color:new THREE.Color(S.theme==='light'?'#4a5562':'#b9c8da'),linewidth:1.3,dashed:true,dashSize:dz,gapSize:dz*.7});lm.resolution.set(w,h);
  const l=new LineSegments2(g,lm);l.computeLineDistances();MV.group.add(l);}
-Object.assign(L,{ctx_close:['Cerrar grupo','Tancar grup','Close group'],ctx_editing:['Editando','Editant','Editing'],ctx_exit:['Esc o clic fuera para salir','Esc o clic fora per a eixir','Esc or click outside to exit'],cmd_setdef:['Editar grupo o componente','Editar grup o component','Edit group or component'],toast_ctx1:['Cierra primero el grupo que estás editando','Tanca primer el grup que estàs editant','Close the group you are editing first'],
+Object.assign(L,{ctx_close:['Cerrar grupo','Tancar grup','Close group'],ctx_editing:['Editando','Editant','Editing'],ctx_exit:['Esc o clic fuera para salir','Esc o clic fora per a eixir','Esc or click outside to exit'],toast_pp_gone:['La cara ha llegado al otro lado: la pieza desaparece (Ctrl+Z para deshacer)','La cara ha arribat a l\'altre costat: la peça desapareix (Ctrl+Z per a desfer)','The face reached the other side: the piece disappears (Ctrl+Z to undo)'],toast_mmhint:['Medida muy grande para metros: se ha leído en milímetros (escribe «m» detrás si de verdad son metros)','Mesura molt gran per a metres: s\'ha llegit en mil·límetres','Very large for metres: read as millimetres (type «m» if you really mean metres)'],cmd_setdef:['Editar grupo o componente','Editar grup o component','Edit group or component'],toast_ctx1:['Cierra primero el grupo que estás editando','Tanca primer el grup que estàs editant','Close the group you are editing first'],
  toast_ingroup:['Está dentro de un grupo: haz doble clic para editarlo','És dins d\'un grup: fes doble clic per a editar-lo','It is inside a group: double-click to edit it']});
 /* ============ BANDEJA DERECHA (paneles plegables) ============ */
 const TRAY=[
@@ -8096,9 +8144,9 @@ function l3Model(id,p){const def=l3Def(id);const B=l3Gen(def,p);let P=B.P;
 function l3Sig(mm){let s=0;for(const v of mm.v.values()) s+=v.x*1.3+v.y*0.7+v.z;return mm.v.size+'/'+mm.f.size+'/'+Math.round(s);}
 function l3Measure(id,p){try{const def=l3Def(id),B=l3Gen(def,p);let A=0;for(const q of B.P) A+=l3Area(q);return {A,V:def.solid&&!p.dome?Math.abs(l3Vol(B.P)):null};}catch(e){return {A:0,V:null};}}
 /* comandos (con deshacer) */
-CMDS.lab={key:'cmd_lab',apply:(m,p)=>{const mm=l3Model(p.t,p.p),def=l3Def(p.t);const did=m.nid++;m.defs.set(did,{id:did,name:def.n[LI[lang]]||def.n[0],kind:'group',model:mm,lab:{t:p.t,p:{...p.p},sig:l3Sig(mm)}});let ox=p.at[0],oy=p.at[1];if(p.at[2]){let x0=1e18,y0=1e18,y1=-1e18;for(const v of mm.v.values()){x0=Math.min(x0,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y);}if(isFinite(x0)){ox-=x0;oy-=(y0+y1)/2;}}const iid=m.nid++;m.ins.set(iid,{id:iid,def:did,m:MX.T(ox,oy,0)});m._lastI=iid;return iid;}};
-CMDS.labset={key:'cmd_lab',apply:(m,p)=>{const d=m.defs.get(p.did);if(!d) throw new Error('lab');const mm=l3Model(p.t,p.p);d.model=mm;d.lab={t:p.t,p:{...p.p},sig:l3Sig(mm)};}};
-CMDS.labfix={key:'cmd_labfix',apply:(m,p)=>{const d=m.defs.get(p.did);if(d) delete d.lab;}};
+CMDS.l3add={key:'cmd_lab',apply:(m,p)=>{const mm=l3Model(p.t,p.p),def=l3Def(p.t);const did=m.nid++;m.defs.set(did,{id:did,name:def.n[LI[lang]]||def.n[0],kind:'group',model:mm,lab:{t:p.t,p:{...p.p},sig:l3Sig(mm)}});let ox=p.at[0],oy=p.at[1];if(p.at[2]){let x0=1e18,y0=1e18,y1=-1e18;for(const v of mm.v.values()){x0=Math.min(x0,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y);}if(isFinite(x0)){ox-=x0;oy-=(y0+y1)/2;}}const iid=m.nid++;m.ins.set(iid,{id:iid,def:did,m:MX.T(ox,oy,0)});m._lastI=iid;return iid;}};
+CMDS.l3set={key:'cmd_lab',apply:(m,p)=>{const d=m.defs.get(p.did);if(!d) throw new Error('lab');const mm=l3Model(p.t,p.p);d.model=mm;d.lab={t:p.t,p:{...p.p},sig:l3Sig(mm)};}};
+CMDS.l3fix={key:'cmd_labfix',apply:(m,p)=>{const d=m.defs.get(p.did);if(d) delete d.lab;}};
 (function(){const P=Model.prototype,_t=P.toJSON,_f=P.fromJSON;
  P.toJSON=function(){const o=_t.call(this);if(o.defs) for(const r of o.defs){const d=this.defs.get(r[0]);if(d&&d.lab) r[4]={t:d.lab.t,p:d.lab.p,sig:d.lab.sig};}return o;};
  P.fromJSON=function(d){_f.call(this,d);for(const r of d.defs||[]){if(r[4]&&r[4].t){const df=this.defs.get(r[0]);if(df) df.lab={t:r[4].t,p:{...r[4].p},sig:r[4].sig};}}};})();
@@ -8141,14 +8189,14 @@ function l3HTML(){const sel=l3Sel();if(!LB3.cat) LB3.cat=S.l3Cat||'prism';const 
  h+=`<div class="labgrid">${LB3BOD.filter(b=>b.cat===C[0]).map(b=>`<button class="labit" data-lab="add:${b.id}" data-tip-text="<b>${lb3n(b)}</b><br>${t('lab_add_tt')}">${l3Thumb(b.id)}<span>${lb3n(b)}</span></button>`).join('')}</div>`;
  return h;}
 function l3At(){const m=App.model;try{const b=m.bounds();if(!m.empty&&b&&isFinite(b.max.x)) return [Math.round(b.max.x/10)*10+800,Math.round((b.min.y+b.max.y)/20)*10,1];}catch(e){}try{const tg=Nav.target;return [Math.round(tg.x/10)*10,Math.round(tg.y/10)*10];}catch(e){return [0,0];}}
-function l3Add(id,pp){const def=l3Def(id);if(!def) return;if(App.ctx){toast(t('toast_ctx1'));return;}let r;try{r=App.hist.exec('lab',{t:id,p:{...(pp||def.P)},at:l3At()});}catch(x){r=false;}if(r===false) return;
+function l3Add(id,pp){const def=l3Def(id);if(!def) return;if(App.ctx){toast(t('toast_ctx1'));return;}let r;try{r=App.hist.exec('l3add',{t:id,p:{...(pp||def.P)},at:l3At()});}catch(x){r=false;}if(r===false) return;
  const m=App.model;Sel.clear();if(m._lastI!=null&&m.ins.has(m._lastI)) Sel.apply({i:[m._lastI]},'replace');snd();rebuildModel();rebuildSel();refreshTray(true);D();
  try{const tb=$('#tray .tbody');if(tb) tb.scrollTop=0;}catch(e){}}
 function l3Set(k,v,commit){const s=l3Sel();if(!s||!s.live) return;const d=s.d,p={...d.lab.p,[k]:v};
  if(!commit){if(!LB3.drag||LB3.drag.did!==d.id) LB3.drag={did:d.id,model:d.model,lab:d.lab};try{const mm=l3Model(d.lab.t,p);d.model=mm;d.lab={t:d.lab.t,p,sig:l3Sig(mm)};}catch(e){return;}rebuildModel();rebuildSel();D();
   const def=l3Def(d.lab.t),sd=(def.S||[]).find(q=>q[0]===k),o=$(`#tray [data-labv="${k}"]`);if(o&&sd) o.textContent=lb3fmt(v,sd[4]);return;}
  if(LB3.drag&&LB3.drag.did===d.id){d.model=LB3.drag.model;d.lab=LB3.drag.lab;}LB3.drag=null;
- App.hist.exec('labset',{did:d.id,t:d.lab.t,p});rebuildModel();rebuildSel();refreshTray(true);D();}
+ App.hist.exec('l3set',{did:d.id,t:d.lab.t,p});rebuildModel();rebuildSel();refreshTray(true);D();}
 document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('#tray [data-labp]');if(!el) return;l3Set(el.dataset.labp,+el.value,false);});
 document.addEventListener('change',e=>{const el=e.target.closest&&e.target.closest('#tray [data-labp]');if(!el) return;l3Set(el.dataset.labp,+el.value,true);});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-lab]');if(!b) return;e.stopPropagation();snd();const a=b.dataset.lab;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
@@ -8159,11 +8207,11 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  const s=l3Sel();if(!s) return;
  if(a==='anim'){l3Anim(s.d);return;}
  if(a==='favsave'){const def=l3Def(s.d.lab.t);S.labFav=S.labFav||[];S.labFav.push({t:s.d.lab.t,p:{...s.d.lab.p},n:lb3n(def)+' '+(S.labFav.length+1)});saveS();toast(t('lab_favok'));refreshTray(true);return;}
- if(a==='unf'){const m=App.model;let at=[0,0];try{const bb=m.bounds();at=[Math.round(bb.max.x+600),Math.round(bb.min.y)];}catch(x){}const r=App.hist.exec('labunf',{t:s.d.lab.t,p:{...s.d.lab.p},at});if(r===false){toast(t('lab_unf_bad'));return;}rebuildModel();D();toast(t('lab_unf_ok'));return;}
+ if(a==='unf'){const m=App.model;let at=[0,0];try{const bb=m.bounds();at=[Math.round(bb.max.x+600),Math.round(bb.min.y)];}catch(x){}const r=App.hist.exec('l3unf',{t:s.d.lab.t,p:{...s.d.lab.p},at});if(r===false){toast(t('lab_unf_bad'));return;}rebuildModel();D();toast(t('lab_unf_ok'));return;}
  if(a==='dual'){l3AddDual(s);return;}
  if(a.startsWith('opt:')){const [,k,v]=a.split(':');l3Set(k,+v,true);return;}
- if(a==='reset'){const def=l3Def(s.d.lab.t);App.hist.exec('labset',{did:s.d.id,t:s.d.lab.t,p:{...def.P}});rebuildModel();rebuildSel();refreshTray(true);D();return;}
- if(a==='fix'){App.hist.exec('labfix',{did:s.d.id});toast(t('lab_fixed'));refreshTray(true);D();return;}},true);
+ if(a==='reset'){const def=l3Def(s.d.lab.t);App.hist.exec('l3set',{did:s.d.id,t:s.d.lab.t,p:{...def.P}});rebuildModel();rebuildSel();refreshTray(true);D();return;}
+ if(a==='fix'){App.hist.exec('l3fix',{did:s.d.id});toast(t('lab_fixed'));refreshTray(true);D();return;}},true);
 {const _rs=rebuildSel;rebuildSel=function(){_rs.apply(this,arguments);try{if(trayState().open&&trayState().tab==='lab3d') trayLater();}catch(e){}};}
 if(PROF.on()) TRAY.push({id:'lab3d',i:'p_lab',k:'p_lab',h:'lab_title'});
 ICON.p_lab=sv('<path class="i-f" d="M9.2 3h5.6M10 3v5.6L4.6 18.2A1.9 1.9 0 0 0 6.3 21h11.4a1.9 1.9 0 0 0 1.7-2.8L14 8.6V3"/><path class="i-bf" stroke="none" d="M7.4 14h9.2l2.6 4.6a1 1 0 0 1-.9 1.4H5.7a1 1 0 0 1-.9-1.4z"/><path d="M7.4 14h9.2"/><path class="i-f" d="M11.2 15.6l1.9-1.1 1.9 1.1v2.2l-1.9 1.1-1.9-1.1z" stroke-width="1.1"/>');
@@ -8237,9 +8285,9 @@ function l3GDodF(){if(L3DC.has('gd')) return L3DC.get('gd');const F=l3PolyF('ico
 function l3AddDual(s){const k=l3Def(s.d.lab.t).poly;if(!k) return;const F=l3PolyF(k),f=F[0],n=l3Nrm(f),rin=Math.abs(n[0]*f[0][0]+n[1]*f[0][1]+n[2]*f[0][2]),L=s.d.lab.p.L;
  let mzP=1e9;for(const g of F) for(const q of g) mzP=Math.min(mzP,q[2]);const DF=l3DualF(k);let mzD=1e9;for(const g of DF) for(const q of g) mzD=Math.min(mzD,q[2]);
  /* los vértices del dual en el centro de las caras: radio = apotema del poliedro (las caras salen hacia fuera de la mitad para que se vean) */
- const R=rin*L*1.0001;const ok=App.hist.exec('lab',{t:'dual_'+k,p:{R,col:0},at:[0,0]});if(ok===false) return;const m=App.model,ins=m.ins.get(m._lastI),M0=s.ins.m;ins.m=M0.slice();ins.m[14]=M0[14]+(-mzP*L)-(-mzD*R);
+ const R=rin*L*1.0001;const ok=App.hist.exec('l3add',{t:'dual_'+k,p:{R,col:0},at:[0,0]});if(ok===false) return;const m=App.model,ins=m.ins.get(m._lastI),M0=s.ins.m;ins.m=M0.slice();ins.m[14]=M0[14]+(-mzP*L)-(-mzD*R);
  Sel.clear();Sel.apply({i:[m._lastI]},'replace');rebuildModel();rebuildSel();refreshTray(true);D();toast(t('lab_dual_ok'));}
-CMDS.labunf={key:'cmd_unfold',apply:(m,p)=>{const tmp=l3Model(p.t,p.p);if(!tmp.defs) tmp.defs=new Map();if(!tmp.ins) tmp.ins=new Map();tmp.unfoldObj({f:[...tmp.f.keys()],at:[0,0,0]});const ins=tmp.ins.get(tmp._lastI),d=ins&&tmp.defs.get(ins.def);if(!d) throw new Error('unfold');
+CMDS.l3unf={key:'cmd_unfold',apply:(m,p)=>{const tmp=l3Model(p.t,p.p);if(!tmp.defs) tmp.defs=new Map();if(!tmp.ins) tmp.ins=new Map();tmp.unfoldObj({f:[...tmp.f.keys()],at:[0,0,0]});const ins=tmp.ins.get(tmp._lastI),d=ins&&tmp.defs.get(ins.def);if(!d) throw new Error('unfold');
  const did=m.nid++;m.defs.set(did,{id:did,name:t('lab_unf')+' · '+lb3n(l3Def(p.t)),kind:'group',model:d.model});const iid=m.nid++;m.ins.set(iid,{id:iid,def:did,m:MX.T(p.at[0],p.at[1],0)});m._lastI=iid;}};
 /* ---------- fórmula con los números puestos (volumen exacto) ---------- */
 function l3FV(def,p){const b=def.base||def.id,loc=lang==='en'?'en-GB':'es-ES',f=x=>x.toLocaleString(loc,{maximumFractionDigits:3}),m=x=>f(x/1000),full=p.a1==null||(p.a1-p.a0)>=359.999,res=v=>' = '+f(v)+' m³',PI=Math.PI;
