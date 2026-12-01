@@ -584,7 +584,7 @@ body:has(#app.clean) #cleanTag{display:block;position:fixed;top:10px;left:12px;z
   <header class="top" id="top">
     <div class="brand">
       <a class="logo-link" href="https://infogeometria.blogspot.com/" target="_blank" rel="noopener" title="infogeometria.blogspot.com"><img id="logo" alt="Infogeometria" width="345" height="50"></a>
-      <div class="bt" id="btExam" role="button" tabindex="0" data-l10n="title" title="Volver a la portada"><span id="examLbl">Tangencias · 3.º ESO</span><b class="lamTit"><i class="t1">EXAMEN</i><i class="ty">·</i><i class="t2">CIRCUITO DE VELOCIDAD</i></b><span class="lamver" title="Versión de la aplicación">v1.13</span></div>
+      <div class="bt" id="btExam" role="button" tabindex="0" data-l10n="title" title="Volver a la portada"><span id="examLbl">Tangencias · 3.º ESO</span><b class="lamTit"><i class="t1">EXAMEN</i><i class="ty">·</i><i class="t2">CIRCUITO DE VELOCIDAD</i></b><span class="lamver" title="Versión de la aplicación">v1.14</span></div>
     </div>
     
     <nav class="tabs" id="tabs" role="tablist" data-l10n="aria-label" aria-label="Ejercicios del examen"></nav>
@@ -815,7 +815,7 @@ var IMG_GEOM={"P0": [409.6, 264.0], "N0": [217.20000000000002, 1217.600000000000
   utils.appendChild(dd);dd.querySelector('#langMenu').appendChild(lang);
   $('oReset').insertAdjacentHTML('beforebegin','<label class="colrow"><span>Color del trazado auxiliar</span><input type="color" id="oCAux"></label><label class="colrow"><span>Color del trazado final</span><input type="color" id="oCFin"></label><label class="colrow"><span>Color de las tangencias</span><input type="color" id="oCTg"></label><label class="colrow"><span>Color de los tiradores</span><input type="color" id="oCHd"></label><label id="oHdSRow"><span><span>Tamaño de los tiradores</span> <b id="vHdS"></b></span><input type="range" id="oHdS" min="1" max="8" step="0.5"></label><label class="colrow" id="oHdTRow"><span>Tipo de tiradores</span><select id="oHdT"></select></label><label class="colrow chk" id="oHdARow"><span>Animar los tiradores</span><input type="checkbox" id="oHdA"></label><label class="colrow chk" id="oImgEdRow"><span>Editar imágenes y vectores</span><input type="checkbox" id="oImgEd"></label><div class="colrow vec" id="oVecRow"><span>Vector extra de este logo</span><span><button type="button" id="oVecAdd">Cargar DXF…</button> <button type="button" id="oVecDel">Quitar</button></span><input type="file" id="oVecIn" accept=".dxf" hidden></div><label id="oFillARow"><span><span>Opacidad del velado</span> <b id="vFillA"></b></span><input type="range" id="oFillA" min="10" max="100" step="5"></label><label class="colrow" id="oCFillRow"><span>Velado de este logo</span><span><select id="oCFillM"><option value="s">un color</option><option value="h">izquierda / derecha</option><option value="v">arriba / abajo</option><option value="g">degradado</option></select></span></label><label class="colrow" id="oCFillRow2"><span></span><span><input type="color" id="oCFill"> <input type="color" id="oCFill2"> <input type="color" id="oCFill3"> <input type="color" id="oCFill4"></span></label>');
   app.insertAdjacentHTML('beforeend','<input type="file" id="lamFileIn" accept=".dxf" hidden>');stage.insertAdjacentHTML('beforeend','<div id="lamTg" hidden></div>');var lp=$('oPaper');if(lp&&lp.closest('label'))lp.closest('label').style.display='none';
-  try{if(localStorage.getItem('tang.mini')==='1')app.classList.add('mini');if(localStorage.getItem('tang.ctrl')==='1')ctrl.classList.add('on');}catch(e){}
+  try{if(localStorage.getItem('tang.mini')==='1')app.classList.add('mini');if(localStorage.getItem('tang.ctrl')!=='0')ctrl.classList.add('on');}catch(e){}
 })();
 </script>
 <script>
@@ -48378,7 +48378,8 @@ function layout(){
   const vb=viewBox();view=makeView(D,vb[0],vb[1],vb[2],vb[3],cssW<600?16:30);
 }
 /* Zona donde se encuadra el dibujo: en las partes del polígono, sin el selector de la izquierda ni la leyenda de la derecha */
-function viewBox(){
+function viewBox(){const __r=viewBox0();const ov=window.__lamCtrlH||0;if(ov>0)__r[3]=Math.max(__r[3]*.55,__r[3]-ov);return __r;}
+function viewBox0(){
   const lg=D&&D.els.find(e=>e.type==='cleg'||e.type==='eleg');
   if(!lg||cssW<820||cleanView)return[sheet.x,sheet.y,sheet.w,sheet.h];// en pantallas estrechas no hay leyenda
   const W=widths({S:Math.min(sheet.w,sheet.h)/(2.6*R)},false),s=clamp(W.font*.8,13,19);
@@ -48641,7 +48642,7 @@ function buildFicha(){
   $('fName').textContent=tr(D.name);$('fDiv').textContent=tr(D.div);altKey='';altSync();
   $('fNote').hidden=!D.note;$('fNote').textContent=tr(D.note||'');
   $('steps').innerHTML=D.steps.map((s,k)=>`<li><button class="scard" type="button" data-k="${k}" data-state="pending" title="${tf('Animar el paso {0}',k+1)}"><span class="badge">${k+1}</span><span class="stx">${tr(s)}</span><canvas aria-hidden="true"></canvas></button></li>`).join('');
-  $('blocks').innerHTML=D.st.map((st,k)=>`<div class="blk" style="flex:${(st.t1-st.t0).toFixed(3)} 1 0"><div class="fill"></div><span>${k+1}</span></div>`).join('');
+  $('blocks').innerHTML=(()=>{const T=window.__lamPbT;if(!T||!T.length){window.__lamGrp=null;return D.st.map((st,k)=>`<div class="blk" style="flex:${(st.t1-st.t0).toFixed(3)} 1 0"><div class="fill"></div><span>${k+1}</span></div>`).join('');}const G=[];for(let i=0;i<T.length;i++)G.push({ks:[]});D.st.forEach((st,k)=>{let i=0;for(let j=0;j<T.length;j++)if(T[j]!=null&&st.t0>=T[j]-1e-6)i=j;G[i].ks.push(k);});const GG=G.filter(g=>g.ks.length);GG.forEach(g=>{g.t0=D.st[g.ks[0]].t0;g.t1=D.st[g.ks[g.ks.length-1]].t1;});window.__lamGrp=GG;return GG.map((g,i)=>`<div class="blk pbk" title="Problema ${i+1} · ${g.ks.length} pasos" style="flex:${(g.t1-g.t0).toFixed(3)} 1 0"><div class="fill"></div>${g.ks.slice(1).map(k=>`<i class="tk" style="left:${((D.st[k].t0-g.t0)/(g.t1-g.t0)*100).toFixed(2)}%"></i>`).join('')}<span>${i+1}</span></div>`).join('');})();
   renderThumbs();buildNav();
 }
 $('steps').addEventListener('click',e=>{const b=e.target.closest('.scard');if(b)playStep(+b.dataset.k);});
@@ -48665,15 +48666,15 @@ function updateUI(){
   const key=k+'|'+fin;
   if(key!==lastStateKey){lastStateKey=key;const kk=k<0?0:k;document.querySelectorAll('.scard').forEach((c,i)=>{c.dataset.state=fin||i<kk?'done':i===kk?'cur':'pending';});}
   const NS=D.st.length;
-  const cp=examTag()+' · '+exTitle(D);if($('cPoly').textContent!==cp){lamTgBadge();{const hb=document.querySelector('#btExam b');if(hb&&!hb.querySelector('.t1')){hb.className='lamTit';hb.innerHTML='<i class=t1>EXAMEN</i><i class=ty>·</i><i class=t2>CIRCUITO DE VELOCIDAD</i>';const bt=hb.parentNode;if(bt&&!bt.querySelector('.lamver'))hb.insertAdjacentHTML('afterend','<span class=lamver>v1.13</span>');}}$('cPoly').textContent=cp;const ct=document.getElementById('cleanTag');if(ct)ct.textContent=cp;}
+  const cp=examTag()+' · '+exTitle(D);if($('cPoly').textContent!==cp){lamTgBadge();{const hb=document.querySelector('#btExam b');if(hb&&!hb.querySelector('.t1')){hb.className='lamTit';hb.innerHTML='<i class=t1>EXAMEN</i><i class=ty>·</i><i class=t2>CIRCUITO DE VELOCIDAD</i>';const bt=hb.parentNode;if(bt&&!bt.querySelector('.lamver'))hb.insertAdjacentHTML('afterend','<span class=lamver>v1.14</span>');}}$('cPoly').textContent=cp;const ct=document.getElementById('cleanTag');if(ct)ct.textContent=cp;}
   const text=tr(D.name);if(text!==lastCap){$('cText').textContent=text;lastCap=text;}
-  $('stepNow').textContent=tf('Paso {0}/{1}',k<0?0:k+1,NS);
+  {const GG=window.__lamGrp;if(GG){let gi=0;for(let i=0;i<GG.length;i++)if(k>=GG[i].ks[0])gi=i;const g=GG[gi],j=k<0?0:g.ks.indexOf(k)+1;$('stepNow').innerHTML=`<b>Problema ${gi+1}</b> · paso ${j}/${g.ks.length}`;$('stepNow').title=`Paso ${k<0?0:k+1} de ${NS} del examen`;}else $('stepNow').textContent=tf('Paso {0}/{1}',k<0?0:k+1,NS);}
   $('bPlay').innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M6.5 5h3.8v14H6.5zM13.7 5h3.8v14h-3.8z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
   $('bPlay').setAttribute('aria-label',playing?tf('Pausar'):tf('Reproducir'));
   $('startBtn').hidden=!(t<=1e-6&&!playing);altSync();whySync();
   $('pnav').hidden=!(fin||(!playing&&t>=D.total-.35));
   const blks=document.querySelectorAll('#blocks .blk');
-  D.st.forEach((st,i)=>{if(!blks[i])return;const f=clamp((t-st.t0)/(st.t1-st.t0));blks[i].firstChild.style.width=(f*100)+'%';blks[i].classList.toggle('full',f>=.999);blks[i].classList.toggle('part',f>.15&&f<.999);});
+  (window.__lamGrp||D.st).forEach((st,i)=>{if(!blks[i])return;const f=clamp((t-st.t0)/(st.t1-st.t0));blks[i].firstChild.style.width=(f*100)+'%';blks[i].classList.toggle('full',f>=.999);blks[i].classList.toggle('part',f>.15&&f<.999);});
   const tlw=$('tl').clientWidth;$('tlThumb').style.left=(t/D.total*tlw)+'px';
   $('tl').setAttribute('aria-valuenow',Math.round(t/D.total*100));
   $('tl').setAttribute('aria-valuetext',k<0?tf('Sin empezar'):tf('Paso {0} de {1}',k+1,NS));
@@ -48871,7 +48872,7 @@ function applyStatic(){
 function setLang(l){
   LANG=['es','va','en'].includes(l)?l:'es';
   try{localStorage.setItem('poli.lang',LANG);}catch(e){}
-  document.documentElement.lang=LANG==='va'?'ca-ES-valencia':LANG;document.title='Examen · Circuito de velocidad · INFOGEOMETRIA · v1.13';
+  document.documentElement.lang=LANG==='va'?'ca-ES-valencia':LANG;document.title='Examen · Circuito de velocidad · INFOGEOMETRIA · v1.14';
   applyStatic();document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG?'true':'false'));
 }
 function uiLang(){return LANGS.has('en')?'en':(LANGS.has('es')?'es':'va');}
@@ -49787,7 +49788,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 setInterval(function(){var T=window.__lamPbT,P=window.__poli;if(!T||!P)return;var t=P.t,k=0;for(var i=0;i<T.length;i++)if(t>=T[i]-1e-6)k=i;if(k===cur&&document.querySelector('.tab[aria-selected=true]'))return;cur=k;document.querySelectorAll('.tab[data-pb]').forEach(function(b){var on=+b.dataset.pb===k;b.setAttribute('aria-selected',on?'true':'false');if(on&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'});});},200);})();</script>
 <style>#tabs .tab.examPlay{border-color:#f6b51e!important;background:linear-gradient(180deg,rgba(246,181,30,.22),rgba(246,181,30,.08))!important}#tabs .tab.examPlay small,#tabs .tab.examPlay .tn{color:#f6b51e!important;font-weight:800}
 #examPlayOv{position:fixed;inset:0;z-index:99999;background:#07111f;opacity:0;transition:opacity .55s ease}#examPlayOv.on{opacity:1}#examPlayOv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#07111f}
-#examPlayOv button{position:absolute;left:10px;top:10px;z-index:2;font:700 13px "Exo 2",system-ui,sans-serif;color:#e6eef8;background:rgba(12,26,46,.82);border:1px solid #1f3a5f;border-radius:8px;padding:7px 11px;cursor:pointer;opacity:.75}#examPlayOv button:hover{opacity:1}</style>
+#examPlayOv .exTop{position:absolute;left:10px;top:10px;z-index:2;display:flex;gap:8px}#examPlayOv .exTop button{display:flex;align-items:center;justify-content:center;gap:7px;height:38px;font:700 14px "Exo 2",system-ui,sans-serif;color:#e6eef8;background:rgba(12,26,46,.88);border:1px solid #2a4a74;border-radius:9px;padding:0 13px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .12s,background .15s}#examPlayOv .exTop button:hover{background:rgba(22,44,76,.95);border-color:#f6b51e}#examPlayOv .exTop button:active{transform:scale(.93)}#examPlayOv .exTop .exFs{width:38px;padding:0}#examPlayOv .exTop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}#examPlayOv .exTop .exBack svg{width:17px;height:17px}@media (max-height:480px){#examPlayOv .exTop{left:6px;top:6px;gap:6px}#examPlayOv .exTop button{height:32px;font-size:12.5px;padding:0 10px}#examPlayOv .exTop .exFs{width:32px}}</style>
 <script id="examGame" type="text/plain"><!doctype html>
 <html lang="es">
 <head>
@@ -49798,7 +49799,7 @@ setInterval(function(){var T=window.__lamPbT,P=window.__poli;if(!T||!P)return;va
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Saira+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
 <@script>
-document.write('<style>header,#pal,#side,footer,#cv,#ov,#selbar,#sheetbar,#toast{display:none!important}html,body{background:#07111f!important}#ghud .gh-map{width:17em!important;height:12.6em!important;pointer-events:auto!important;cursor:pointer}#ghud .gh-map.exbig{width:min(46em,72vw)!important;height:min(33em,62vh)!important}#ghud.has-results .gh-race{display:block!important;z-index:3}#ghud.gh-compact .gh-map.exbig{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:94vw!important;height:88vh!important;background:rgba(7,13,24,.97)!important;z-index:9}#ghud.has-results .gh-race>*:not(.gh-tr),#ghud.has-results .gh-tr .gh-btns{display:none!important}</style>');
+document.write('<style>header,#pal,#side,footer,#cv,#ov,#selbar,#sheetbar,#toast{display:none!important}html,body{background:#07111f!important}#ghud .gh-map{width:17em!important;height:12.6em!important;pointer-events:auto!important;cursor:pointer}#ghud .gh-map.exbig{width:min(46em,72vw)!important;height:min(33em,62vh)!important}#ghud .gh-tl{top:3.7em!important}#ghud.gh-compact .gh-map:not(.exbig){width:13em!important;height:9.6em!important}#ghud.gh-compact .gh-tl{top:3em!important}#ghud.has-results .gh-race{display:block!important;z-index:3}#ghud.gh-compact .gh-map.exbig{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:94vw!important;height:88vh!important;background:rgba(7,13,24,.97)!important;z-index:9}#ghud.has-results .gh-race>*:not(.gh-tr),#ghud.has-results .gh-tr .gh-btns{display:none!important}</style>');
 /* ===== EXAMEN · modo «A jugar»: el circuito del examen dentro del juego de karts ===== */
 (function(){
   // almacenamiento propio (no toca lo guardado por la app del circuito isométrico)
@@ -57547,18 +57548,36 @@ G.hud = (() => {
 </script>
 <script>(function(){var ov=null;
 function close(){if(!ov)return;var o=ov;ov=null;try{o.querySelector('iframe').contentWindow.postMessage('examGameStop','*');}catch(e){}o.classList.remove('on');setTimeout(function(){o.remove();},450);}
-function open(){if(ov)return;try{var P=window.__poli;if(P&&P.D)P.t=P.D.total;}catch(e){}
-  ov=document.createElement('div');ov.id='examPlayOv';ov.innerHTML='<button type="button" title="Salir del juego y volver al trazado del examen">← Volver al examen</button><iframe allow="fullscreen; gamepad; autoplay" title="A jugar: el circuito del examen"></iframe>';
-  document.body.appendChild(ov);ov.querySelector('button').addEventListener('click',close);
+var FS_ON='<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>',FS_OFF='<svg viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>';function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}function fsSync(){if(!ov)return;var b=ov.querySelector('.exFs');if(!b)return;var on=!!fsEl();b.innerHTML=on?FS_OFF:FS_ON;b.title=on?'Salir de pantalla completa':'Pantalla completa';}function fsToggle(){var d=document,el=d.documentElement;try{if(fsEl()){(d.exitFullscreen||d.webkitExitFullscreen).call(d);}else{var r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(function(){});}}catch(e){}try{var f=ov&&ov.querySelector('iframe');if(f)f.contentWindow.focus();}catch(e){}}['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,fsSync);});function open(){if(ov)return;try{var P=window.__poli;if(P&&P.D)P.t=P.D.total;}catch(e){}
+  ov=document.createElement('div');ov.id='examPlayOv';ov.innerHTML='<div class="exTop"><button type="button" class="exBack" title="Salir del juego y volver al trazado del examen"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Volver al examen</span></button><button type="button" class="exFs" title="Pantalla completa (entrar o salir)"></button></div><iframe allow="fullscreen; gamepad; autoplay" title="A jugar: el circuito del examen"></iframe>';
+  document.body.appendChild(ov);ov.querySelector('.exBack').addEventListener('click',close);ov.querySelector('.exFs').addEventListener('click',fsToggle);fsSync();
   var f=ov.querySelector('iframe');f.srcdoc=document.getElementById('examGame').textContent.split('<@').join('<');f.addEventListener('load',function(){try{f.contentWindow.focus();}catch(e){}});
   requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('on');});});}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tab[data-play]');if(!b)return;e.stopPropagation();e.preventDefault();open();},true);
 function geo(){var o=[];try{var D=window.__poli.D,R=D.sheetRect,x0=R.x0,y0=R.y0;D.els.forEach(function(e){var k=e.lamk==='tg'?'g':e.style==='poly'?'p':e.style==='thin'?'t':e.given?'d':null;if(!k)return;
     if(e.type==='line'){if(e.given&&(Math.abs(e.p.x-e.q.x)>250||Math.abs(e.p.y-e.q.y)>170))return;o.push({k:k,l:[e.p.x-x0,e.p.y-y0,e.q.x-x0,e.q.y-y0]});}
     else if(e.type==='arc')o.push({k:k,a:[e.c.x-x0,e.c.y-y0,e.r,e.a0,e.a1]});});}catch(x){}return o;}
-addEventListener('message',function(e){if(e.data==='examGameHello'&&ov){try{ov.querySelector('iframe').contentWindow.postMessage({type:'examGeo',els:geo()},'*');}catch(x){}return;}if(e.data==='examGameExit')close();else if(e.data==='examGameReady'&&ov){var b=ov.querySelector('button');if(b)b.style.display='none';}});})();</script>
+addEventListener('message',function(e){if(e.data==='examGameHello'&&ov){try{ov.querySelector('iframe').contentWindow.postMessage({type:'examGeo',els:geo()},'*');}catch(x){}return;}if(e.data==='examGameExit')close();else if(e.data==='examGameReady'&&ov){}else if(e.data==='examGameFs')fsToggle();});})();</script>
 <style>#pnav{display:none!important}#examPlayBig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);z-index:6;font:800 22px "Exo 2",system-ui,sans-serif;letter-spacing:.04em;color:#07111f;background:linear-gradient(180deg,#ffd15a,#f6b51e);border:0;border-radius:14px;padding:16px 30px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 3px rgba(7,17,31,.6);opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}#examPlayBig.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}#examPlayBig:hover{filter:brightness(1.08)}#examPlayBig:active{transform:translate(-50%,-50%) scale(.96)}</style>
 <script>(function(){var b=null;setInterval(function(){var P=window.__poli;if(!P||!P.D)return;if(!b){var h=document.getElementById('lamTg');if(!h||!h.parentNode)return;b=document.createElement('button');b.id='examPlayBig';b.type='button';b.className='tab';b.setAttribute('data-play','1');b.title='Conduce el circuito del examen: elige kart y número de vueltas';b.textContent='▶  A JUGAR';h.parentNode.appendChild(b);}
 b.classList.toggle('on',P.t>=P.D.total-.05);},250);
 document.addEventListener('click',function(e){var P=window.__poli;if(!b||e.target===b||!P||!P.D||P.t<P.D.total-.05||!b.parentNode.contains(e.target)||(e.target.closest&&e.target.closest('button,.tab,input,select,a')))return;e.stopPropagation();e.preventDefault();b.click();},true);})();</script>
+<style>
+.tl .blk.pbk{min-width:30px}
+.tl .blk .tk{position:absolute;top:24%;bottom:24%;width:0;border-left:1.5px solid currentColor;color:var(--ink);opacity:.32;z-index:1;pointer-events:none}
+.tl .blk.pbk span{z-index:2;left:7px;font-size:14px}
+.stepnow{min-width:10.6em;font-size:15px}.stepnow b{font-weight:700;color:var(--acc,#f6b51e)}
+.stage>.ctrl{flex-wrap:wrap;row-gap:8px}
+.stage>.ctrl .opts{flex-wrap:nowrap;margin-left:auto}
+.stage>.ctrl .tlbox{flex:1 1 300px;min-width:0}
+.stage>.ctrl.narrow .tlbox{order:3;flex:1 1 100%}
+.stage>.ctrl .tl{flex:1 1 240px;min-width:0}
+@media (max-width:640px){.stage>.ctrl .tlbox{flex-wrap:wrap;row-gap:6px;justify-content:center}.stage>.ctrl .stepnow{min-width:0;flex:1 1 100%;text-align:center}.stage>.ctrl .tl{flex:1 1 100%}.tl .blk.pbk{min-width:22px}.tl .blk.pbk span{left:4px;font-size:12px}}
+@media (max-height:640px) and (min-width:700px){#app{min-height:0!important;height:100%!important}}
+</style>
+<script>(function(){function go(){var c=document.querySelector('.stage>.ctrl');if(!c){setTimeout(go,300);return;}
+function fit(){var w=c.clientWidth;c.classList.toggle('narrow',w<1180);}fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(c);else addEventListener('resize',fit);}go();})();</script>
+<script>(function(){function go(){var c=document.querySelector('.stage>.ctrl');if(!c){setTimeout(go,300);return;}
+var last=-1;function upd(){var h=c.classList.contains('on')?c.offsetHeight:0;if(h===last)return;last=h;window.__lamCtrlH=h;try{kick();}catch(e){}}
+upd();if(window.ResizeObserver)new ResizeObserver(upd).observe(c);new MutationObserver(upd).observe(c,{attributes:true,attributeFilter:['class']});}go();})();</script>
 </body></html>
