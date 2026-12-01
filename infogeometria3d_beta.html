@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.79.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.80.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -403,7 +403,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.79.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.80.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2098,7 +2098,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.79.0', APP='infoGEOMETRIA3D';
+const VERSION='0.80.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8762,6 +8762,17 @@ addEventListener('keyup',e=>{if(PH.keys[e.key]){PH.keys[e.key]=false;e.stopImmed
 /* escenario: un JSON de infoGEOMETRIA cargado como mundo fijo (no se mezcla con el modelo) */
 function phSceneFrom(j,name){const md=j.model||j,mm=new Model();mm.fromJSON(md);const T=[];const add=(dm,M)=>{for(const fc of dm.f.values()){if(fc.hid) continue;for(const tr of triFace(dm,fc)) T.push(M?tr.map(p=>MX.ap(M,p)):tr);}};add(mm,null);mm.walk(mm,MX.I(),null,(dm,M)=>add(dm,M));if(!T.length) throw new Error('vacío');PH.scene={T,name};}
 function phLoadScene(){const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.onchange=async()=>{const f=inp.files[0];if(!f) return;try{phSceneFrom(JSON.parse(await f.text()),f.name);toast(t('ph_scene_ok').replace('{n}',f.name));refreshTray(true);}catch(e){console.warn(e);toast(t('ph_scene_bad'));}};inp.click();}
+/* coche de ejemplo: chasis (caja) y cuatro ruedas (cilindros) como grupos dentro de un grupo, con el papel «Vehículo» ya puesto */
+function phDemoCar(){if(App.ctx){toast(t('toast_ctx1'));return;}if(typeof l3Model!=='function'){toast(t('ph_fail2'));return;}const m=App.model,X=(ty,p)=>App.hist.exec(ty,p);
+ const add=(t2,p)=>{X('l3add',{t:t2,p,at:[0,0]});return m._lastI;},
+  place=(id,M3,cx,cy,z0)=>{const ins=m.ins.get(id),d=m.defs.get(ins.def),bb=d.model.bounds();const P=[];for(const x of [bb.min.x,bb.max.x]) for(const y of [bb.min.y,bb.max.y]) for(const z of [bb.min.z,bb.max.z]) P.push(MX.ap(M3,new V3(x,y,z)));
+   const mnx=Math.min(...P.map(q=>q.x)),mxx=Math.max(...P.map(q=>q.x)),mny=Math.min(...P.map(q=>q.y)),mxy=Math.max(...P.map(q=>q.y)),mnz=Math.min(...P.map(q=>q.z));const M=M3.slice();M[12]+=cx-(mnx+mxx)/2;M[13]+=cy-(mny+mxy)/2;M[14]+=z0-mnz;ins.m=M;};
+ /* sitio libre a la derecha de lo que haya */let ox=0;try{const b=m.bounds();if(!b.isEmpty()) ox=Math.ceil((b.max.x+2000)/500)*500;}catch(e){}
+ const R=220,W=160;const ch=add('box',{a:2200,b:1000,h:380,rr:60,rs:4});place(ch,MX.I(),ox,0,R*0.7);
+ const Wd=[];for(const [x,y] of [[750,1],[750,-1],[-750,1],[-750,-1]]){const id=add('cyl',{R,h:W,n:28,e:0,bf:0,a0:0,a1:360,sm:1});/* el eje del cilindro (Z) pasa a ser el eje Y: rueda de lado */place(id,[1,0,0,0, 0,0,1,0, 0,-1,0,0, 0,0,0,1],ox+x,y*(500+W/2+10),0);Wd.push(id);}
+ const before=new Set(m.ins.keys());X('group',{i:[ch,...Wd]});const car=[...m.ins.keys()].find(k=>!before.has(k));if(car==null){toast(t('ph_fail2'));return;}
+ X('physcfg',{id:car,c:{...PHC0,r:'veh',mat:'wood',fwd:1}});try{const d=m.defs.get(m.ins.get(car).def);if(d) d.name=t('ph_carname');}catch(e){}
+ Sel.clear();Sel.apply({i:[car]},'replace');rebuildModel();rebuildSel();try{const ins=m.ins.get(car),c=new V3(ox,0,400);Nav.target.copy(c);if(Nav.dist<6000) Nav.dist=6000;Nav.update();}catch(e){}refreshTray(true);snd();toast(t('ph_democar_ok'));D();}
 /* ---------- panel ---------- */
 const PHI_={play:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></svg>',reset:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4v4h4"/></svg>',keep:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',step:'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 5v14l9-7zM16 5h3v14h-3z" fill="currentColor"/></svg>'};
 function phHTML(){const nf2=(v,d=2)=>v.toLocaleString(lang==='en'?'en-GB':'es-ES',{maximumFractionDigits:d}),ch=(k,lab,on)=>`<label class="tchk" data-tip-text="${t(lab+'_tt')}"><input type="checkbox" data-ph="${k}" ${on?'checked':''}>${t(lab)}</label>`;
@@ -8769,6 +8780,7 @@ function phHTML(){const nf2=(v,d=2)=>v.toLocaleString(lang==='en'?'en-GB':'es-ES
  h+=`<div class="trow"><button class="tbtn phbig${PH.run&&!PH.paused?' on':''}" data-ph="play" data-tip-text="${t('ph_play_tt')}">${PH.run&&!PH.paused?PHI_.pause+t('ph_pause'):PHI_.play+(PH.run?t('ph_resume'):t('ph_play'))}</button><button class="tbtn" data-ph="reset" data-tip-text="${t('ph_reset_tt')}"${PH.run?'':' disabled'}>${PHI_.reset}${t('ph_reset')}</button></div>`;
  h+=`<div class="trow"><button class="tbtn" data-ph="keep" data-tip-text="${t('ph_keep_tt')}"${PH.run?'':' disabled'}>${PHI_.keep}${t('ph_keep')}</button><button class="tbtn" data-ph="step" data-tip-text="${t('ph_step_tt')}"${PH.run?'':' disabled'}>${PHI_.step}${t('ph_step')}</button></div>`;
  {const n=PH.recs.length,sel=Sel.i.size===1&&phC([...Sel.i][0]).r==='veh';h+=`<p class="phstat">${PH.msg||(PH.run?t((PH.paused?'ph_st_pause':'ph_st_run')+(n===1?'1':'')).replace('{n}',n):t('ph_st_idle'))}</p><p class="labdni phdni">${t(PH.veh||sel?'ph_dni_veh':'ph_dni')}</p>`;}
+ if(!PH.run) h+=`<div class="tsub">${t('ph_demo')}</div><div class="trow"><button class="tbtn" data-ph="democar" data-tip-text="${t('ph_democar_tt')}">🚗 ${t('ph_democar')}</button></div><p class="labdni">${t('ph_veh_how')}</p>`;
  h+=`<div class="tsub">${t('ph_drag')}</div><div class="trow">${[['sling','ph_sling'],['hand','ph_hand']].map(([k,l])=>`<button class="tbtn${PH.tool===k?' on':''}" data-ph="tool:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>`;
  h+=`<div class="tsub">${t('ph_time')}</div><div class="trow">${[1,0.5,0.25,0.1].map(v=>`<button class="tbtn${PH.speed===v?' on':''}" data-ph="spd:${v}" data-tip-text="${t('ph_spd_tt').replace('{v}',String(v).replace('.',','))}">×${String(v).replace('.',',')}</button>`).join('')}</div>`;
  h+=`<div class="tsub">${t('ph_grav')}</div><div class="trow">${PHG.map(([k,g])=>`<button class="tbtn${Math.abs(PH.g-g)<0.01?' on':''}" data-ph="g:${g}" data-tip-text="g = ${nf2(g)} m/s²">${t('ph_g_'+k)}</button>`).join('')}</div><div class="tsl"><span>g</span><input type="range" data-phg min="0" max="30" step="0.01" value="${PH.g}" data-tip-text="${t('ph_gsl_tt')}"><b data-phgv>${nf2(PH.g)} m/s²</b></div>`;
@@ -8791,7 +8803,7 @@ function phHTML(){const nf2=(v,d=2)=>v.toLocaleString(lang==='en'?'en-GB':'es-ES
 function phCfg(f){const ins=[...Sel.i][0];if(ins==null) return;const c=phC(ins);f(c);App.hist.exec('physcfg',{id:ins,c});refreshTray(true);}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-ph]');if(!b||b.tagName==='INPUT') return;e.stopPropagation();snd();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');const a=b.dataset.ph;
  if(a==='play'){phPlay();return;}if(a==='reset'){phStop(false);return;}if(a==='keep'){phStop(true);return;}if(a==='step'){phStepOnce();return;}
- if(a==='scene'){phLoadScene();return;}if(a==='scenex'){PH.scene=null;refreshTray(true);return;}
+ if(a==='scene'){phLoadScene();return;}if(a==='democar'){phDemoCar();return;}if(a==='scenex'){PH.scene=null;refreshTray(true);return;}
  if(a.startsWith('tool:')){PH.tool=a.slice(5);refreshTray(true);return;}if(a.startsWith('spd:')){PH.speed=+a.slice(4);refreshTray(true);return;}
  if(a.startsWith('g:')){PH.g=+a.slice(2);phGrav();refreshTray(true);return;}
  const [k,v]=a.split(':');if(['r','m','sh','j','pv','ax','fwd'].includes(k)) phCfg(c=>{c[k==='m'?'mat':k]=(k==='fwd')?+v:v;if(k==='m') c.fm=1;});},true);
@@ -8853,7 +8865,7 @@ Object.assign(L,{
  ph_pv_tt:['Dónde se sujeta la pieza (se ve en naranja antes de simular)','On se subjecta la peça (es veu en taronja abans de simular)','Where the piece is held (shown in orange before simulating)'],
  ph_ax_tt:['Gira alrededor del eje {a} (se ve con su color antes de simular)','Gira al voltant de l\'eix {a} (es veu amb el seu color abans de simular)','Turns around the {a} axis (shown in its colour before simulating)'],
  ph_fixmat:['Con material, una pieza fija cambia el rozamiento y el rebote de lo que choca con ella (rampa de hielo, pared de goma). Sin elegirlo, manda el material de la pieza que choca.','Amb material, una peça fixa canvia el fregament i el rebot del que hi xoca (rampa de gel, paret de goma). Sense triar-lo, mana el material de la peça que xoca.','With a material, a fixed piece changes the friction and bounce of whatever hits it (ice ramp, rubber wall). Without one, the material of the moving piece decides.'],
- ph_gsl_tt:['Gravedad a tu gusto, de 0 a 30 m/s² (la Tierra: 9,81)','Gravetat al teu gust, de 0 a 30 m/s²','Any gravity from 0 to 30 m/s²'],ph_mot_tt:['Velocidad del motor de la bisagra en vueltas por minuto (negativo: al revés; 0: sin motor)','Velocitat del motor en voltes per minut (negatiu: al revés)','Hinge motor speed in rpm (negative: reverse; 0: no motor)'],ph_up:['Enderezar','Redreçar','Right it'],ph_up_tt:['Pone el vehículo de pie si ha volcado (tecla E)','Posa el vehicle dret si ha bolcat (tecla E)','Puts the vehicle back on its wheels (key E)'],
+ ph_gsl_tt:['Gravedad a tu gusto, de 0 a 30 m/s² (la Tierra: 9,81)','Gravetat al teu gust, de 0 a 30 m/s²','Any gravity from 0 to 30 m/s²'],ph_mot_tt:['Velocidad del motor de la bisagra en vueltas por minuto (negativo: al revés; 0: sin motor)','Velocitat del motor en voltes per minut (negatiu: al revés)','Hinge motor speed in rpm (negative: reverse; 0: no motor)'],ph_demo:['Ejemplo','Exemple','Example'],ph_democar:['Crear un coche de ejemplo','Crear un cotxe d\'exemple','Create a sample car'],ph_democar_tt:['Crea un coche listo para conducir: un chasis y cuatro ruedas, cada rueda como grupo dentro del coche, con el papel «Vehículo» ya puesto. Pulsa Simular y conduce con las flechas','Crea un cotxe a punt per a conduir: xassís i quatre rodes, amb el paper «Vehicle» ja posat. Prem Simular i condueix amb les fletxes','Creates a ready-to-drive car: a chassis and four wheels, with the «Vehicle» role already set. Press Simulate and drive with the arrows'],ph_democar_ok:['Coche listo: pulsa «Simular» y conduce con las flechas (Mayús turbo, Espacio freno de mano, E enderezar)','Cotxe a punt: prem «Simular» i condueix amb les fletxes','Car ready: press «Simulate» and drive with the arrows'],ph_carname:['Coche','Cotxe','Car'],ph_veh_how:['Tu propio coche: agrupa la carrocería y las ruedas (cada rueda, un grupo redondo abajo), selecciónalo y elige el papel «Vehículo».','El teu cotxe: agrupa la carrosseria i les rodes (cada roda, un grup redó baix), selecciona\'l i tria el paper «Vehicle».','Your own car: group the body and the wheels (each wheel a round group at the bottom), select it and choose the «Vehicle» role.'],ph_up:['Enderezar','Redreçar','Right it'],ph_up_tt:['Pone el vehículo de pie si ha volcado (tecla E)','Posa el vehicle dret si ha bolcat (tecla E)','Puts the vehicle back on its wheels (key E)'],
  ph_noface:['{n} pieza(s) sin caras no tienen física (no tienen volumen)','{n} peça/peces sense cares no tenen física','{n} piece(s) without faces have no physics']});
 
 function trayState(){if(!S.tray||typeof S.tray!=='object') S.tray={open:innerWidth>900,exp:['tutor'],tab:'tutor'};if(!S.trayV2){S.trayV2=1;S.tray.tab='tutor';S.tray.open=true;S.tray.exp=['tutor'];}if(!Array.isArray(S.tray.exp)) S.tray.exp=['info'];if(!TRAY.some(p=>p.id===S.tray.tab)) S.tray.tab='info';S.tray.exp=[S.tray.tab];return S.tray;}
