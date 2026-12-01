@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.80.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.81.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -403,7 +403,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.80.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.81.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2098,7 +2098,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.80.0', APP='infoGEOMETRIA3D';
+const VERSION='0.81.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8613,7 +8613,7 @@ function phLoad(){if(PH.A) return Promise.resolve(PH.A);if(PH.loading) return PH
   Fac({wasmBinary:bin}).then(A=>{PH.A=A;res({A});});}catch(e){rej(e);}}).then(o=>o.A);return PH.loading;}
 /* triángulos (mundo) de una instancia; «skip» = instancias anidadas que no se incluyen (las ruedas de un vehículo) */
 function phTris(ins,out,skip,M0){const m=App.model,d=m.defs.get(ins.def);if(!d) return out;const MM=M0||ins.m,add=(dm,M)=>{for(const f of dm.f.values()){if(f.hid) continue;const col=f.mat&&f.mat.c||null;for(const tr of triFace(dm,f)){const tt=tr.map(p=>MX.ap(M,p));if(col) tt.col=col;out.push(tt);}}};add(d.model,MM);
- for(const i2 of d.model.ins.values()){if(i2.hid||(skip&&skip.has(i2.id))) continue;phTris(i2,out,null,MX.mul(MM,i2.m));}return out;}
+ for(const i2 of d.model.ins.values()){if(i2.hid||(skip&&skip.has(i2))) continue;phTris(i2,out,skip,MX.mul(MM,i2.m));}return out;}
 function phVol(T,c){let v=0;for(const [a,b,q] of T){const ax=a.x-c.x,ay=a.y-c.y,az=a.z-c.z,bx=b.x-c.x,by=b.y-c.y,bz=b.z-c.z,cx=q.x-c.x,cy=q.y-c.y,cz=q.z-c.z;v+=(ax*(by*cz-bz*cy)-ay*(bx*cz-bz*cx)+az*(bx*cy-by*cx))/6;}return Math.abs(v)/1e9;}
 function phBox(T){const mn=new V3(1e18,1e18,1e18),mx=new V3(-1e18,-1e18,-1e18);for(const t of T) for(const p of t){mn.min(p);mx.max(p);}return [mn,mx];}
 function phMassT(T,id){if(!T.length) return null;const [mn,mx]=phBox(T),c=mn.clone().add(mx).multiplyScalar(.5);let V=phVol(T,c);const bb=(mx.x-mn.x)*(mx.y-mn.y)*(mx.z-mn.z)/1e9;if(!(V>bb*0.02)) V=Math.max(bb*0.3,1e-6);const mt=PHMAT[phC(id).mat]||PHMAT.wood;return {V,rho:mt[1],m:V*mt[1],T,c,mn,mx};}
@@ -8642,9 +8642,15 @@ function phMat(){if(PH.mat) return PH.mat;let LD=new V3(-.4,-.6,.7).normalize(),
 function phProxy(T,c,col){const pos=[],cl=[],C0=new THREE.Color(col||themeVal('faceF')||'#e6e6e6'),CC=new Map();for(const t of T){let k=C0;if(t.col&&!col){k=CC.get(t.col);if(!k){k=new THREE.Color(t.col);CC.set(t.col,k);}}for(const p of t){pos.push(p.x-c.x,p.y-c.y,p.z-c.z);cl.push(k.r,k.g,k.b);}}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(phNormals(pos),3));geo.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));
  const mesh=new THREE.Mesh(geo,phMat());mesh.castShadow=true;mesh.receiveShadow=true;const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,28),new THREE.LineBasicMaterial({color:0x000000}));const o=new THREE.Group();o.add(mesh,ed);o.position.copy(c);PH.grp.add(o);return o;}
 /* ruedas de un vehículo: grupos anidados de forma cilíndrica que están abajo */
-function phWheels(ins){const m=App.model,d=m.defs.get(ins.def);if(!d||!d.model.ins) return [];const all=phBox(phTris(ins,[]));const zmin=all[0].z,H=all[1].z-all[0].z,out=[];
- for(const i2 of d.model.ins.values()){if(i2.hid) continue;const T=phTris(i2,[],null,MX.mul(ins.m,i2.m));if(!T.length) continue;const [mn,mx]=phBox(T),s=[mx.x-mn.x,mx.y-mn.y,mx.z-mn.z],o=[0,1,2].sort((a,b)=>s[a]-s[b]);
-  const round=Math.abs(s[o[1]]-s[o[2]])<0.18*s[o[2]]&&s[o[0]]<0.8*s[o[2]]&&o[0]!==2;if(!round||mn.z>zmin+H*0.35) continue;out.push({id:i2.id,T,c:mn.clone().add(mx).multiplyScalar(.5),r:s[o[2]]/2,w:s[o[0]],ax:o[0]});}return out;}
+function phWheels(ins){const m=App.model,d=m.defs.get(ins.def);if(!d||!d.model.ins) return [];const all=phBox(phTris(ins,[]));const zmin=all[0].z,H=all[1].z-all[0].z,C=[];
+ /* candidatas: grupos redondos de la parte baja; si un grupo no es rueda (p. ej. un eje con dos ruedas) se mira dentro, hasta 3 niveles */
+ const look=(dm,M,lv)=>{for(const i2 of dm.ins.values()){if(i2.hid) continue;const M2=MX.mul(M,i2.m),T=phTris(i2,[],null,M2);if(!T.length) continue;const [mn,mx]=phBox(T),s=[mx.x-mn.x,mx.y-mn.y,mx.z-mn.z],o=[0,1,2].sort((a,b)=>s[a]-s[b]);
+  const round=Math.abs(s[o[1]]-s[o[2]])<0.18*s[o[2]]&&s[o[0]]<0.8*s[o[2]]&&o[0]!==2;
+  if(round&&mn.z<=zmin+H*0.35){C.push({id:i2.id,o:i2,T,mn,c:mn.clone().add(mx).multiplyScalar(.5),r:s[o[2]]/2,w:s[o[0]],ax:o[0]});continue;}
+  const d2=m.defs.get(i2.def);if(lv<3&&d2&&d2.model.ins&&d2.model.ins.size&&mn.z<=zmin+H*0.35) look(d2.model,M2,lv+1);}};
+ look(d.model,ins.m,0);if(!C.length) return [];
+ /* una rueda pisa el suelo: fuera aros, tapas o faros redondos que quedan en alto (más de un cuarto de su radio por encima de la rueda más baja) */
+ const zw=Math.min(...C.map(w=>w.mn.z));return C.filter(w=>w.mn.z<=zw+Math.max(0.25*w.r,0.03*H));}
 function phStart(){const A=PH.A,m=App.model;Sel.clear();try{rebuildSel();}catch(e){}
  const cfg=new A.btDefaultCollisionConfiguration(),disp=new A.btCollisionDispatcher(cfg),bp=new A.btDbvtBroadphase(),sol=new A.btSequentialImpulseConstraintSolver(),w=new A.btDiscreteDynamicsWorld(disp,bp,sol,cfg);
  try{A.btGImpactCollisionAlgorithm.prototype.registerAlgorithm(disp);}catch(e){try{new A.btGImpactCollisionAlgorithm().registerAlgorithm(disp);}catch(x){}}
@@ -8681,7 +8687,7 @@ function phJoint(rec,c,M){const A=PH.A,mn=M.mn,mx=M.mx,P=phPivot(c,M);
   PH.w.addConstraint(s,true);PH.keep.push(fa,fb,s);rec.b.setActivationState(4);rec.spring=P;}}
 /* vehículo: chasis (todo menos las ruedas) + ruedas de rayo de Bullet; el morro va hacia el lado más largo, y se puede invertir */
 function phVehicle(ins,c){const A=PH.A,W=phWheels(ins);if(W.length<3){toast(W.length?t('ph_veh_few').replace('{n}',W.length):t('ph_veh_nowheels'));return false;}
- const T=phTris(ins,[],new Set(W.map(w=>w.id)));if(!T.length) return false;const M=phMassT(T,ins.id),[mn,mx]=phBox(phTris(ins,[]));const fa=(mx.x-mn.x)>=(mx.y-mn.y)?0:1,fwd=+c.fwd||1;
+ const T=phTris(ins,[],new Set(W.map(w=>w.o)));if(!T.length) return false;const M=phMassT(T,ins.id),[mn,mx]=phBox(phTris(ins,[]));const fa=(mx.x-mn.x)>=(mx.y-mn.y)?0:1,fwd=+c.fwd||1;
  /* el vehículo de Bullet solo trabaja con «derecha = X local, delante = Y local»: el chasis se gira para que su Y local mire al morro */
  const F=fa===0?new V3(fwd,0,0):new V3(0,fwd,0),q=new THREE.Quaternion().setFromAxisAngle(new V3(0,0,1),Math.atan2(-F.x,F.y)),qi=q.clone().invert(),loc=p=>p.clone().sub(M.c).applyQuaternion(qi);
  const TL=M.T.map(t=>{const u=t.map(p=>loc(p).add(M.c));if(t.col) u.col=t.col;return u;});
@@ -8693,7 +8699,7 @@ function phVehicle(ins,c){const A=PH.A,W=phWheels(ins);if(W.length<3){toast(W.le
   const o=phProxy(w.T,w.c,w.T.some(t=>t.col)?null:'#3a3f47');wh.push({o,front,i});});
  /* giro de reposo de cada rueda: la copia se dibuja con el giro de Bullet respecto a ese reposo */
  for(const wq of wh){try{veh.updateWheelTransform(wq.i,false);const r=veh.getWheelTransformWS(wq.i).getRotation();wq.q0i=new THREE.Quaternion(r.x(),r.y(),r.z(),r.w()).invert();wq.c0=W[wq.i].c.clone();}catch(e){wq.q0i=new THREE.Quaternion();}}
- const rec={id:ins.id,M0:ins.m.slice(),c:M.c.clone(),b,o:phProxy(TL,M.c),m:mass,z0:M.c.z,trail:[],veh:1,W,wh,qi,q0:q.clone()};rec.o.quaternion.copy(q);PH.recs.push(rec);ins.hid=true;PH.veh={rec,veh,steer:0,fa,fwd};
+ const rec={id:ins.id,M0:ins.m.slice(),c:M.c.clone(),b,o:phProxy(TL,M.c),m:mass,z0:M.c.z,trail:[],veh:1,W,wh,qi,q0:q.clone()};rec.o.quaternion.copy(q);PH.recs.push(rec);ins.hid=true;PH.veh={rec,veh,steer:0,fa,fwd,aMax:(()=>{/* control de tracción: sin caballitos; la aceleración no pasa de la que levantaría las ruedas delanteras (a·h < g·d) */const R=WL.filter((p,i)=>!(p.y>mid)),dR=R.length?Math.abs(R.reduce((s2,p)=>s2+p.y,0)/R.length):1,h=Math.max(1,-Math.min(...WL.map((p,i)=>p.z-W[i].r)));return Math.max(1.5,0.75*9.81*dR/h);})(),nd:Math.max(1,W.length-WL.filter(p=>p.y>mid).length)};
  if(S.phFollow==null) S.phFollow=true;return true;}
 function phInPanel(){try{return !!(S.tray&&S.tray.open&&S.tray.tab==='phys');}catch(e){return true;}}
 function phFrame(){try{phPreview();}catch(e){}if(!PH.run){window.__phT='';return;}if(!phInPanel()){phStop(false);return;}const now=performance.now();let dt=Math.min(1/10,(now-PH.last)/1000)*PH.speed;PH.last=now;if(!PH.paused&&PH.w) phStep(dt);window.__phT=PH.t.toFixed(3);phBand();phHud();phFollow();D();}
@@ -8707,7 +8713,7 @@ function phStep(dt){const A=PH.A;if(PH.veh) phDrive(dt);PH.w.stepSimulation(dt,1
  phViz();}
 function phDrive(dt){const V=PH.veh,K=PH.keys,veh=V.veh,sp=veh.getCurrentSpeedKmHour(),m=V.rec.m,turbo=K.Shift?2.2:1;let F=0,br=0;
  /* resistencia del aire (½·ρ·Cx·S·v², aquí k·v²): el coche llega a una velocidad máxima de unos 120 km/h (180 con turbo) */try{const A=PH.A,lv=V.rec.b.getLinearVelocity(),vx=lv.x(),vy=lv.y(),vz=lv.z(),vv=Math.hypot(vx,vy,vz);if(vv>0.1){const k=m*7/(33.3*33.3),f=-k*vv,fo=new A.btVector3(f*vx,f*vy,f*vz);V.rec.b.applyCentralForce(fo);A.destroy(fo);}}catch(e){}
- if(K.ArrowUp) F=m*7*turbo;else if(K.ArrowDown){if(sp>2) br=m*0.06;else F=-m*4;}
+ /* fuerza total repartida entre las ruedas motrices (las de detrás) */const nd=V.nd||2,am=V.aMax||99;if(K.ArrowUp) F=m*Math.min(5*turbo,am)/nd;else if(K.ArrowDown){if(sp>2) br=m*0.06;else F=-m*Math.min(3,am)/nd;}
  const tgt=(K.ArrowLeft?1:0)-(K.ArrowRight?1:0),lim=Math.max(0.12,0.5-Math.abs(sp)/260);V.steer+=Math.max(-dt*2.5,Math.min(dt*2.5,tgt*lim-V.steer));
  for(const wq of V.rec.wh){if(wq.front) veh.setSteeringValue(V.steer,wq.i);else veh.applyEngineForce(F,wq.i);veh.setBrake(K[' ']&&!wq.front?m*0.12:br,wq.i);}}
 /* enderezar el vehículo volcado (tecla E): de pie, un poco más alto, mirando hacia donde iba */
@@ -8763,6 +8769,16 @@ addEventListener('keyup',e=>{if(PH.keys[e.key]){PH.keys[e.key]=false;e.stopImmed
 function phSceneFrom(j,name){const md=j.model||j,mm=new Model();mm.fromJSON(md);const T=[];const add=(dm,M)=>{for(const fc of dm.f.values()){if(fc.hid) continue;for(const tr of triFace(dm,fc)) T.push(M?tr.map(p=>MX.ap(M,p)):tr);}};add(mm,null);mm.walk(mm,MX.I(),null,(dm,M)=>add(dm,M));if(!T.length) throw new Error('vacío');PH.scene={T,name};}
 function phLoadScene(){const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.onchange=async()=>{const f=inp.files[0];if(!f) return;try{phSceneFrom(JSON.parse(await f.text()),f.name);toast(t('ph_scene_ok').replace('{n}',f.name));refreshTray(true);}catch(e){console.warn(e);toast(t('ph_scene_bad'));}};inp.click();}
 /* coche de ejemplo: chasis (caja) y cuatro ruedas (cilindros) como grupos dentro de un grupo, con el papel «Vehículo» ya puesto */
+/* ruedas sueltas: grupos redondos de fuera que están pegados a la parte baja del coche (el caso típico: se agrupó la carrocería sin las ruedas) */
+function phLoose(ins){const m=App.model;let B;try{B=phBox(phTris(ins,[]));}catch(e){return [];}const [mn,mx]=B,H=mx.z-mn.z,pad=0.25*Math.max(mx.x-mn.x,mx.y-mn.y),out=[];
+ for(const i2 of m.ins.values()){if(i2===ins||i2.hid) continue;const T=phTris(i2,[]);if(!T.length) continue;const [a,b]=phBox(T),s=[b.x-a.x,b.y-a.y,b.z-a.z],o=[0,1,2].sort((x,y)=>s[x]-s[y]);
+  const round=Math.abs(s[o[1]]-s[o[2]])<0.18*s[o[2]]&&s[o[0]]<0.8*s[o[2]]&&o[0]!==2;if(!round) continue;
+  if(b.x<mn.x-pad||a.x>mx.x+pad||b.y<mn.y-pad||a.y>mx.y+pad||a.z>mn.z+0.35*Math.max(H,s[o[2]])) continue;out.push({id:i2.id,a});}
+ if(!out.length) return [];const zw=Math.min(...out.map(w=>w.a.z),mn.z);return out.filter(w=>w.a.z<=zw+0.1*Math.max(H,1)).map(w=>w.id);}
+function phVehGrab(id){const m=App.model,ins=m.ins.get(id);if(!ins||App.ctx) return;const L=phLoose(ins);if(!L.length) return;const c=phC(id),d0=m.defs.get(ins.def),nm=d0&&d0.name;
+ const before=new Set(m.ins.keys());App.hist.exec('group',{i:[id,...L]});const car=[...m.ins.keys()].find(k=>!before.has(k));if(car==null){toast(t('ph_fail2'));return;}
+ App.hist.exec('physcfg',{id:car,c:{...c,r:'veh'}});try{const d=m.defs.get(m.ins.get(car).def);if(d&&nm) d.name=nm;}catch(e){}
+ Sel.clear();Sel.apply({i:[car]},'replace');rebuildModel();rebuildSel();refreshTray(true);snd();toast(t('ph_grab_ok').replace('{n}',L.length));D();}
 function phDemoCar(){if(App.ctx){toast(t('toast_ctx1'));return;}if(typeof l3Model!=='function'){toast(t('ph_fail2'));return;}const m=App.model,X=(ty,p)=>App.hist.exec(ty,p);
  const add=(t2,p)=>{X('l3add',{t:t2,p,at:[0,0]});return m._lastI;},
   place=(id,M3,cx,cy,z0)=>{const ins=m.ins.get(id),d=m.defs.get(ins.def),bb=d.model.bounds();const P=[];for(const x of [bb.min.x,bb.max.x]) for(const y of [bb.min.y,bb.max.y]) for(const z of [bb.min.z,bb.max.z]) P.push(MX.ap(M3,new V3(x,y,z)));
@@ -8788,7 +8804,7 @@ function phHTML(){const nf2=(v,d=2)=>v.toLocaleString(lang==='en'?'en-GB':'es-ES
  h+=`<div class="tsub">${t('ph_scene')}</div><div class="trow"><button class="tbtn" data-ph="scene" data-tip-text="${t('ph_scene_tt')}">${t('ph_scene_load')}</button>${PH.scene?`<button class="tbtn" data-ph="scenex">${t('ph_scene_del')}</button>`:''}</div>${PH.scene?`<p class="labdni">${PH.scene.name} · ${PH.scene.T.length} ${t('ph_tris')}</p>`:''}`;
  const m=App.model;if(Sel.i.size===1&&!PH.run){const ins=m.ins.get([...Sel.i][0]),d=ins&&m.defs.get(ins.def);if(d){const c=phC(ins.id),M=phMass(ins);
   h+=`<div class="tsub">${t('ph_obj')}</div><div class="labcard"><b>${d.name}</b><div class="labopt"><span>${t('ph_role')}</span><div class="tgrid g3">${[['dyn','ph_dyn'],['fix','ph_fix'],['off','ph_off'],['veh','ph_veh'],['goal','ph_goalr']].map(([k,l])=>`<button class="tbtn${c.r===k?' on':''}" data-ph="r:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div></div>`;
-  if(c.r==='veh'){const W=phWheels(ins);h+=`<p class="labdni">${W.length>=3?t('ph_veh_ok').replace('{n}',W.length):W.length?t('ph_veh_few').replace('{n}',W.length):t('ph_veh_nowheels')}</p><div class="labopt"><span>${t('ph_veh_front')}</span><div class="trow">${[[1,'ph_veh_f1'],[-1,'ph_veh_f2']].map(([v,l])=>`<button class="tbtn${(+c.fwd||1)===v?' on':''}" data-ph="fwd:${v}">${t(l)}</button>`).join('')}</div></div>`;}
+  if(c.r==='veh'){const W=phWheels(ins);h+=`<p class="labdni">${W.length>=3?t('ph_veh_ok').replace('{n}',W.length):W.length?t('ph_veh_few').replace('{n}',W.length):t('ph_veh_nowheels')}</p>${(()=>{if(W.length>=3||PH.run) return '';const Lw=phLoose(ins);return Lw.length?`<p class="labdni">${t('ph_loose').replace('{n}',Lw.length)}</p><div class="trow"><button class="tbtn" data-ph="vehgrab" data-tip-text="${t('ph_grab_tt')}">🛞 ${t('ph_grab').replace('{n}',Lw.length)}</button></div>`:'';})()}<div class="labopt"><span>${t('ph_veh_front')}</span><div class="trow">${[[1,'ph_veh_f1'],[-1,'ph_veh_f2']].map(([v,l])=>`<button class="tbtn${(+c.fwd||1)===v?' on':''}" data-ph="fwd:${v}">${t(l)}</button>`).join('')}</div></div>`;}
   const matRow=()=>`<div class="labopt"><span>${t('ph_mat')}</span><div class="tgrid g3">${Object.entries(PHMAT).map(([k,v])=>`<button class="tbtn${c.mat===k?' on':''}" data-ph="m:${k}" data-tip-text="ρ ${nf2(v[1])} kg/m³ · μ ${nf2(v[2])} · e ${nf2(v[3])}">${v[0][LI[lang]]}</button>`).join('')}</div></div>`;
   if(c.r==='fix'||c.r==='goal') h+=matRow()+`<p class="labdni">${t('ph_fixmat')}</p>`;
   if(c.r==='dyn'){h+=matRow();
@@ -8803,7 +8819,7 @@ function phHTML(){const nf2=(v,d=2)=>v.toLocaleString(lang==='en'?'en-GB':'es-ES
 function phCfg(f){const ins=[...Sel.i][0];if(ins==null) return;const c=phC(ins);f(c);App.hist.exec('physcfg',{id:ins,c});refreshTray(true);}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-ph]');if(!b||b.tagName==='INPUT') return;e.stopPropagation();snd();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');const a=b.dataset.ph;
  if(a==='play'){phPlay();return;}if(a==='reset'){phStop(false);return;}if(a==='keep'){phStop(true);return;}if(a==='step'){phStepOnce();return;}
- if(a==='scene'){phLoadScene();return;}if(a==='democar'){phDemoCar();return;}if(a==='scenex'){PH.scene=null;refreshTray(true);return;}
+ if(a==='scene'){phLoadScene();return;}if(a==='democar'){phDemoCar();return;}if(a==='vehgrab'){const id=[...Sel.i][0];if(id!=null) phVehGrab(id);return;}if(a==='scenex'){PH.scene=null;refreshTray(true);return;}
  if(a.startsWith('tool:')){PH.tool=a.slice(5);refreshTray(true);return;}if(a.startsWith('spd:')){PH.speed=+a.slice(4);refreshTray(true);return;}
  if(a.startsWith('g:')){PH.g=+a.slice(2);phGrav();refreshTray(true);return;}
  const [k,v]=a.split(':');if(['r','m','sh','j','pv','ax','fwd'].includes(k)) phCfg(c=>{c[k==='m'?'mat':k]=(k==='fwd')?+v:v;if(k==='m') c.fm=1;});},true);
@@ -8865,7 +8881,7 @@ Object.assign(L,{
  ph_pv_tt:['Dónde se sujeta la pieza (se ve en naranja antes de simular)','On se subjecta la peça (es veu en taronja abans de simular)','Where the piece is held (shown in orange before simulating)'],
  ph_ax_tt:['Gira alrededor del eje {a} (se ve con su color antes de simular)','Gira al voltant de l\'eix {a} (es veu amb el seu color abans de simular)','Turns around the {a} axis (shown in its colour before simulating)'],
  ph_fixmat:['Con material, una pieza fija cambia el rozamiento y el rebote de lo que choca con ella (rampa de hielo, pared de goma). Sin elegirlo, manda el material de la pieza que choca.','Amb material, una peça fixa canvia el fregament i el rebot del que hi xoca (rampa de gel, paret de goma). Sense triar-lo, mana el material de la peça que xoca.','With a material, a fixed piece changes the friction and bounce of whatever hits it (ice ramp, rubber wall). Without one, the material of the moving piece decides.'],
- ph_gsl_tt:['Gravedad a tu gusto, de 0 a 30 m/s² (la Tierra: 9,81)','Gravetat al teu gust, de 0 a 30 m/s²','Any gravity from 0 to 30 m/s²'],ph_mot_tt:['Velocidad del motor de la bisagra en vueltas por minuto (negativo: al revés; 0: sin motor)','Velocitat del motor en voltes per minut (negatiu: al revés)','Hinge motor speed in rpm (negative: reverse; 0: no motor)'],ph_demo:['Ejemplo','Exemple','Example'],ph_democar:['Crear un coche de ejemplo','Crear un cotxe d\'exemple','Create a sample car'],ph_democar_tt:['Crea un coche listo para conducir: un chasis y cuatro ruedas, cada rueda como grupo dentro del coche, con el papel «Vehículo» ya puesto. Pulsa Simular y conduce con las flechas','Crea un cotxe a punt per a conduir: xassís i quatre rodes, amb el paper «Vehicle» ja posat. Prem Simular i condueix amb les fletxes','Creates a ready-to-drive car: a chassis and four wheels, with the «Vehicle» role already set. Press Simulate and drive with the arrows'],ph_democar_ok:['Coche listo: pulsa «Simular» y conduce con las flechas (Mayús turbo, Espacio freno de mano, E enderezar)','Cotxe a punt: prem «Simular» i condueix amb les fletxes','Car ready: press «Simulate» and drive with the arrows'],ph_carname:['Coche','Cotxe','Car'],ph_veh_how:['Tu propio coche: agrupa la carrocería y las ruedas (cada rueda, un grupo redondo abajo), selecciónalo y elige el papel «Vehículo».','El teu cotxe: agrupa la carrosseria i les rodes (cada roda, un grup redó baix), selecciona\'l i tria el paper «Vehicle».','Your own car: group the body and the wheels (each wheel a round group at the bottom), select it and choose the «Vehicle» role.'],ph_up:['Enderezar','Redreçar','Right it'],ph_up_tt:['Pone el vehículo de pie si ha volcado (tecla E)','Posa el vehicle dret si ha bolcat (tecla E)','Puts the vehicle back on its wheels (key E)'],
+ ph_gsl_tt:['Gravedad a tu gusto, de 0 a 30 m/s² (la Tierra: 9,81)','Gravetat al teu gust, de 0 a 30 m/s²','Any gravity from 0 to 30 m/s²'],ph_mot_tt:['Velocidad del motor de la bisagra en vueltas por minuto (negativo: al revés; 0: sin motor)','Velocitat del motor en voltes per minut (negatiu: al revés)','Hinge motor speed in rpm (negative: reverse; 0: no motor)'],ph_demo:['Ejemplo','Exemple','Example'],ph_democar:['Crear un coche de ejemplo','Crear un cotxe d\'exemple','Create a sample car'],ph_democar_tt:['Crea un coche listo para conducir: un chasis y cuatro ruedas, cada rueda como grupo dentro del coche, con el papel «Vehículo» ya puesto. Pulsa Simular y conduce con las flechas','Crea un cotxe a punt per a conduir: xassís i quatre rodes, amb el paper «Vehicle» ja posat. Prem Simular i condueix amb les fletxes','Creates a ready-to-drive car: a chassis and four wheels, with the «Vehicle» role already set. Press Simulate and drive with the arrows'],ph_loose:['Hay {n} ruedas sueltas pegadas al coche, pero fuera de su grupo.','Hi ha {n} rodes soltes tocant el cotxe, però fora del seu grup.','There are {n} loose wheels next to the car, outside its group.'],ph_grab:['Meter las {n} ruedas en el coche','Ficar les {n} rodes en el cotxe','Put the {n} wheels into the car'],ph_grab_tt:['Agrupa el coche con las ruedas sueltas que tiene pegadas abajo; luego ya puedes simular','Agrupa el cotxe amb les rodes soltes que té tocant baix; després ja pots simular','Groups the car with the loose wheels touching its bottom; then you can simulate'],ph_grab_ok:['{n} ruedas metidas en el coche: elige el lado del morro y pulsa «Simular»','{n} rodes ficades en el cotxe: tria el costat del morro i prem «Simular»','{n} wheels added to the car: choose the front side and press «Simulate»'],ph_democar_ok:['Coche listo: pulsa «Simular» y conduce con las flechas (Mayús turbo, Espacio freno de mano, E enderezar)','Cotxe a punt: prem «Simular» i condueix amb les fletxes','Car ready: press «Simulate» and drive with the arrows'],ph_carname:['Coche','Cotxe','Car'],ph_veh_how:['Tu propio coche: agrupa la carrocería y las ruedas (cada rueda, un grupo redondo abajo), selecciónalo y elige el papel «Vehículo».','El teu cotxe: agrupa la carrosseria i les rodes (cada roda, un grup redó baix), selecciona\'l i tria el paper «Vehicle».','Your own car: group the body and the wheels (each wheel a round group at the bottom), select it and choose the «Vehicle» role.'],ph_up:['Enderezar','Redreçar','Right it'],ph_up_tt:['Pone el vehículo de pie si ha volcado (tecla E)','Posa el vehicle dret si ha bolcat (tecla E)','Puts the vehicle back on its wheels (key E)'],
  ph_noface:['{n} pieza(s) sin caras no tienen física (no tienen volumen)','{n} peça/peces sense cares no tenen física','{n} piece(s) without faces have no physics']});
 
 function trayState(){if(!S.tray||typeof S.tray!=='object') S.tray={open:innerWidth>900,exp:['tutor'],tab:'tutor'};if(!S.trayV2){S.trayV2=1;S.tray.tab='tutor';S.tray.open=true;S.tray.exp=['tutor'];}if(!Array.isArray(S.tray.exp)) S.tray.exp=['info'];if(!TRAY.some(p=>p.id===S.tray.tab)) S.tray.tab='info';S.tray.exp=[S.tray.tab];return S.tray;}
