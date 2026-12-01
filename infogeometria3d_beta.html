@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.78.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.79.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -403,7 +403,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.78.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.79.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2098,7 +2098,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.78.0', APP='infoGEOMETRIA3D';
+const VERSION='0.79.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8177,7 +8177,7 @@ function l3Gen(def,p){const B=l3B();
   for(let q=0;q<32;q++){const ix=P.slice(q*16,q*16+16),G=[];for(let a=0;a<=k;a++){const row=[];for(let b=0;b<=k;b++){const u=a/k,v=b/k,o=[0,0,0];for(let i=0;i<4;i++)for(let j=0;j<4;j++){const w=bz(u,i)*bz(v,j),c=ix[i*4+j]*3;o[0]+=w*V[c];o[1]+=w*V[c+1];o[2]+=w*V[c+2];}row.push([o[0]*s,o[1]*s,o[2]*s*1.3]);}G.push(row);}B.grid(G,false,false,true);}}
  else if(def.id==='klein'){const n=Math.max(16,p.seg|0),m=Math.max(8,Math.round(n/2)),s=p.sz/16,G=[];for(let i=0;i<n;i++){const u=2*Math.PI*i/n,row=[];for(let j=0;j<m;j++){const v=2*Math.PI*j/m;let x,y;const r=4*(1-LB3C(u)/2);if(u<Math.PI){x=6*LB3C(u)*(1+LB3S(u))+r*LB3C(u)*LB3C(v);y=16*LB3S(u)+r*LB3S(u)*LB3C(v);}else{x=6*LB3C(u)*(1+LB3S(u))+r*LB3C(v+Math.PI);y=16*LB3S(u);}row.push([x*s,r*LB3S(v)*s,(y+21)*s]);}G.push(row);}B.grid(G,true,true,false);}
  else def.g(B,p);
- if(!(def.id==='conoid'||def.base==='conoid'||def.dual)){let mz=1e9;for(const q of B.P) for(const v of q) mz=Math.min(mz,v[2]);if(isFinite(mz)&&Math.abs(mz)>1e-6) B.P.splice(0,B.P.length,...B.P.map(q=>q.map(v=>[v[0],v[1],v[2]-mz])));B.RU.splice(0,B.RU.length,...B.RU.map(q=>q.map(v=>[v[0],v[1],v[2]-mz])));}
+ if(!(def.id==='conoid'||def.base==='conoid'||(def.dual&&def.cat==='hid'))){let mz=1e9;for(const q of B.P) for(const v of q) mz=Math.min(mz,v[2]);if(isFinite(mz)&&Math.abs(mz)>1e-6) B.P.splice(0,B.P.length,...B.P.map(q=>q.map(v=>[v[0],v[1],v[2]-mz])));B.RU.splice(0,B.RU.length,...B.RU.map(q=>q.map(v=>[v[0],v[1],v[2]-mz])));}
  return B;}
 /* modelo a partir de la receta: caras, aristas suaves (diagonales de cuadriláteros alabeados y, en acabado suave, las superficies curvas) */
 function l3Model(id,p){const def=l3Def(id);const B=l3Gen(def,p);let P=B.P;
@@ -8191,7 +8191,9 @@ function l3Model(id,p){const def=l3Def(id);const B=l3Gen(def,p);let P=B.P;
 function l3Shells(mm){const seen=new Set(),C=[];for(const id of mm.f.keys()){if(seen.has(id)) continue;const c=mm._comp([id]);for(const x of c) seen.add(x);C.push(c);}if(C.length<2) return;
  const vol=c=>{let v=0;for(const id of c){const f=mm.f.get(id),L=f.loops[0].map(x=>mm.pos(x));for(let i=1;i<L.length-1;i++) v+=L[0].dot(new V3().crossVectors(L[i],L[i+1]));}return v/6;};
  const V=C.map(vol);let big=0;for(let i=1;i<C.length;i++) if(Math.abs(V[i])>Math.abs(V[big])) big=i;
- C.forEach((c,i)=>{const want=i===big?1:-1;if(V[i]*want<0) for(const id of c){const f=mm.f.get(id);f.loops=f.loops.map(l=>l.slice().reverse());f.normal=mm.normalOf(f.loops[0]);}});}
+ const bx=c=>{const b=[1e18,1e18,1e18,-1e18,-1e18,-1e18];for(const id of c) for(const v of mm.f.get(id).loops[0]){const q=mm.pos(v);b[0]=Math.min(b[0],q.x);b[1]=Math.min(b[1],q.y);b[2]=Math.min(b[2],q.z);b[3]=Math.max(b[3],q.x);b[4]=Math.max(b[4],q.y);b[5]=Math.max(b[5],q.z);}return b;},BB=bx(C[big]),inside=c=>{const b=bx(c);return b[0]>=BB[0]-1e-6&&b[1]>=BB[1]-1e-6&&b[2]>=BB[2]-1e-6&&b[3]<=BB[3]+1e-6&&b[4]<=BB[4]+1e-6&&b[5]<=BB[5]+1e-6;};
+ /* solo es cáscara interior (volumen −) la que está dentro de la grande; las demás piezas sueltas (anillos de un enlace) van hacia fuera */
+ C.forEach((c,i)=>{const want=i===big||!inside(c)||Math.abs(V[i])>0.9*Math.abs(V[big])?1:-1;if(V[i]*want<0) for(const id of c){const f=mm.f.get(id);f.loops=f.loops.map(l=>l.slice().reverse());f.normal=mm.normalOf(f.loops[0]);}});}
 function l3Sig(mm){let s=0;for(const v of mm.v.values()) s+=v.x*1.3+v.y*0.7+v.z;return mm.v.size+'/'+mm.f.size+'/'+Math.round(s);}
 function l3Measure(id,p){try{const def=l3Def(id),B=l3Gen(def,p);let A=0;for(const q of B.P) A+=l3Area(q);return {A,V:def.solid&&!p.dome?Math.abs(l3Vol(B.P)):null};}catch(e){return {A:0,V:null};}}
 /* comandos (con deshacer) */
@@ -8229,7 +8231,7 @@ function l3HTML(){const sel=l3Sel();if(!LB3.cat) LB3.cat=S.l3Cat||'prism';const 
    const an=l3AnimK(def,p);h+=`<div class="trow">${an?`<button class="tbtn" data-lab="anim" data-tip-text="${t('lab_anim_tt')}">▶ ${t('lab_anim')}</button>`:''}<button class="tbtn" data-lab="unf" data-tip-text="${t(l3Devable(def)?'lab_unf_tt':'lab_unf_no')}"${l3Devable(def)?'':' style="opacity:.45"'}>${t('lab_unf')}</button></div>
     <div class="trow"><button class="tbtn" data-lab="favsave" data-tip-text="${t('lab_favsave_tt')}">★ ${t('lab_favsave')}</button>${def.cat==='plat'?`<button class="tbtn" data-lab="dual" data-tip-text="${t('lab_dual_tt')}">${t('lab_dual')}</button>`:''}</div>`;
    h+=l3DHTML(def,p);const sec=LB3.sec;h+=`<div class="tsub">${t('lab_sec')}</div><label class="tchk" data-tip-text="${t('lab_sec_tt')}"><input type="checkbox" data-labx="on" ${sec.on?'checked':''}>${t('lab_sec_on')}</label>`;
-   if(sec.on) h+=`<div class="tsl"><span>${t('lab_sec_h')}</span><input type="range" data-labs="h" min="0" max="100" step="1" value="${sec.h}"><b data-labsv="h">${sec.h} %</b></div><div class="tsl"><span>${t('lab_sec_t')}</span><input type="range" data-labs="t" min="0" max="90" step="1" value="${sec.t}"><b data-labsv="t">${sec.t}°</b></div><p class="labsecn" data-labsn>${l3SecName(def,p)}</p>`;
+   if(sec.on) h+=`<div class="tsl"><span>${t('lab_sec_h')}</span><input type="range" data-tip-text="${t('lab_sec_h_tt')}" data-labs="h" min="0" max="100" step="1" value="${sec.h}"><b data-labsv="h">${sec.h} %</b></div><div class="tsl"><span>${t('lab_sec_t')}</span><input type="range" data-tip-text="${t('lab_sec_t_tt')}" data-labs="t" min="0" max="90" step="1" value="${sec.t}"><b data-labsv="t">${sec.t}°</b></div><p class="labsecn" data-labsn>${l3SecName(def,p)}</p>`;
    if(L3X.ru) h+=`<label class="tchk" data-tip-text="${t('lab_rul_tt')}"><input type="checkbox" data-labx="rul" ${S.labRul!==false?'checked':''}>${t('lab_rul')}</label>`;
    h+=`<div class="tsub">${t('lab_params')}</div><p class="labdni">${t('lab_hdni')}</p>`;
    for(const s of def.S||[]){if(Array.isArray(s[1])){const [k,vals,labs]=s;h+=`<div class="labopt"><span>${l3Lbl(def,k)}</span><div class="trow">${vals.map((v,i)=>`<button class="tbtn${+(p[k]||0)===v?' on':''}" data-lab="opt:${k}:${v}" data-tip-text="${l3Lbl(def,k)}: ${labs[i][LI[lang]]}">${labs[i][LI[lang]]}</button>`).join('')}</div></div>`;continue;}
@@ -8366,7 +8368,7 @@ function l3DevRev(def,p){const b=def.base||def.id;if(b!=='cyl'&&b!=='cone') retu
  /* abanico centrado hacia arriba: el vértice del cono en el origen */const a0=-th/2,a1=th/2;
  if(sm<1e-6) out.push([[0,0],...arc(S1,a0,a1)]);else out.push([...arc(S1,a0,a1),...arc(S2,a1,a0)]);
  out.push(circ(0,S1+big,big));if(sm>1e-6) out.push(circ(0,S2-sm,sm));return out;}
-function l3Devable(def){const b=def.base||def.id;return !def.curved||b==='cyl'||b==='cone'||b==='box'||b==='prism';}
+function l3Devable(def){const b=def.base||def.id;/* las regladas alabeadas (paraboloide hiperbólico, hiperboloide, conoide, helicoide) y la cinta de Möbius tampoco se desarrollan */if(['hypar','hyp1','conoid','helicoid','mobius','klein','teapot'].includes(b)) return false;return !def.curved||b==='cyl'||b==='cone'||b==='box'||b==='prism';}
 CMDS.l3unf={key:'cmd_unfold',apply:(m,p)=>{const def0=l3Def(p.t),DR=l3DevRev(def0,p.p);if(DR){const mm=new Model();for(const q of DR){let P=q;let a=0;for(let i=0;i<P.length;i++){const u=P[i],v=P[(i+1)%P.length];a+=u[0]*v[1]-v[0]*u[1];}if(a<0) P=P.slice().reverse();const ids=P.map(v=>mm.vertex(v[0],v[1],0));const fid=mm.face([ids]),F=mm.f.get(fid);if(F&&F.normal.z<0){F.loops=F.loops.map(l=>l.slice().reverse());F.normal=mm.normalOf(F.loops[0]);}}for(const e of mm.e.values()) e.hard=true;
   const did=m.nid++;m.defs.set(did,{id:did,name:t('lab_unf')+' · '+lb3n(def0),kind:'group',model:mm});const iid=m.nid++;m.ins.set(iid,{id:iid,def:did,m:MX.T(p.at[0],p.at[1],0)});m._lastI=iid;return;}
  if(def0.curved&&!l3Devable(def0)) throw new Error('nodev');const tmp=l3Model(p.t,p.p);if(!tmp.defs) tmp.defs=new Map();if(!tmp.ins) tmp.ins=new Map();tmp.unfoldObj({f:[...tmp.f.keys()],at:[0,0,0]});const ins=tmp.ins.get(tmp._lastI),d=ins&&tmp.defs.get(ins.def);if(!d) throw new Error('unfold');
@@ -8471,7 +8473,7 @@ const L3TX={
  dual_tetra:['El dual inscrit: els vèrtexs al centre de les cares de l\'altre poliedre.','The inscribed dual: vertices at the face centres of the other polyhedron.']};
 for(const k of ['dual_cube','dual_octa','dual_dodeca','dual_icosa']) L3TX[k]=L3TX.dual_tetra;
 Object.assign(L,{lab_mesh:['(malla)','(malla)','(mesh)'],lab_anim:['Ver cómo se genera','Veure com es genera','See how it is made'],lab_anim_tt:['Anima la medida que construye la forma: el perfil que gira, la altura que crece, la recta que se tuerce…','Anima la mida que construeix la forma','Animates the size that builds the shape'],
- lab_unf:['Desarrollo','Desenvolupament','Net'],lab_unf_tt:['Saca el desarrollo plano a la derecha del modelo (para recortar y montar)','Trau el desenvolupament pla a la dreta del model','Lays the flat net to the right of the model'],lab_unf_ok:['Desarrollo creado a la derecha','Desenvolupament creat a la dreta','Net created on the right'],lab_from:['de','de','from'],lab_to:['a','a','to'],lab_open:['— (superficie abierta)','— (superfície oberta)','— (open surface)'],lab_sl_tt:['Arrastra la barra (de {a} a {b}) o el tirador en la escena','Arrossega la barra (de {a} a {b}) o el tirador a l\'escena','Drag the slider ({a} to {b}) or the handle in the scene'],
+ lab_unf:['Desarrollo','Desenvolupament','Net'],lab_unf_tt:['Saca el desarrollo plano a la derecha del modelo (para recortar y montar)','Trau el desenvolupament pla a la dreta del model','Lays the flat net to the right of the model'],lab_unf_ok:['Desarrollo creado a la derecha','Desenvolupament creat a la dreta','Net created on the right'],lab_sec_h_tt:['Altura del plano de corte, de 0 % (abajo) a 100 % (arriba)','Altura del pla de tall, de 0 % a 100 %','Height of the cutting plane, 0 % to 100 %'],lab_sec_t_tt:['Inclinación del plano de corte: 0° horizontal, 90° vertical','Inclinació del pla de tall: 0° horitzontal, 90° vertical','Tilt of the cutting plane: 0° horizontal, 90° vertical'],lab_from:['de','de','from'],lab_to:['a','a','to'],lab_open:['— (superficie abierta)','— (superfície oberta)','— (open surface)'],lab_sl_tt:['Arrastra la barra (de {a} a {b}) o el tirador en la escena','Arrossega la barra (de {a} a {b}) o el tirador a l\'escena','Drag the slider ({a} to {b}) or the handle in the scene'],
  lab_sec_tt:['Corta el cuerpo con un plano: la línea rosa es la sección y su nombre sale debajo','Talla el cos amb un pla: la línia rosa és la secció','Cuts the solid with a plane: the pink line is the section'],lab_rul_tt:['Dibuja en naranja las rectas que forman la superficie','Dibuixa en taronja les rectes que formen la superfície','Draws in orange the straight lines that make the surface'],
  lab_cat_tt:['Ver los cuerpos de «{c}»','Veure els cossos de «{c}»','Show the «{c}» solids'],lab_fav_tt:['Tus variantes guardadas (con sus medidas)','Les teues variants guardades','Your saved variants'],lab_about:['Sobre «{c}»','Sobre «{c}»','About «{c}»'],
  lab_unf_no:['No se puede desarrollar: es una superficie de doble curvatura (esfera, toro, hélice…). Solo se desarrollan los poliedros, el cilindro y el cono','No es pot desenvolupar: és una superfície de doble curvatura (esfera, tor, hèlix…). Només es desenvolupen els poliedres, el cilindre i el con','It cannot be unfolded: it is a doubly curved surface (sphere, torus, helix…). Only polyhedra, cylinders and cones unfold'],lab_unf_part:['Con hueco, fondo o sector, el desarrollo sale por caras (aproximado)','Amb buit, fons o sector, el desenvolupament ix per cares (aproximat)','With a hole, bottom or sector the net is made face by face (approximate)'],lab_unf_bad:['Este cuerpo no se puede desarrollar en un plano','Aquest cos no es pot desenvolupar','This solid cannot be unfolded'],
