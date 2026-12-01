@@ -584,7 +584,7 @@ body:has(#app.clean) #cleanTag{display:block;position:fixed;top:10px;left:12px;z
   <header class="top" id="top">
     <div class="brand">
       <a class="logo-link" href="https://infogeometria.blogspot.com/" target="_blank" rel="noopener" title="infogeometria.blogspot.com"><img id="logo" alt="Infogeometria" width="345" height="50"></a>
-      <div class="bt" id="btExam" role="button" tabindex="0" data-l10n="title" title="Volver a la portada"><span id="examLbl">Tangencias · 3.º ESO</span><b class="lamTit"><i class="t1">EXAMEN</i><i class="ty">·</i><i class="t2">CIRCUITO DE VELOCIDAD</i></b><span class="lamver" title="Versión de la aplicación">v1.14</span></div>
+      <div class="bt" id="btExam" role="button" tabindex="0" data-l10n="title" title="Volver a la portada"><span id="examLbl">Tangencias · 3.º ESO</span><b class="lamTit"><i class="t1">EXAMEN</i><i class="ty">·</i><i class="t2">CIRCUITO DE VELOCIDAD</i></b><span class="lamver" title="Versión de la aplicación">v1.15</span></div>
     </div>
     
     <nav class="tabs" id="tabs" role="tablist" data-l10n="aria-label" aria-label="Ejercicios del examen"></nav>
@@ -777,7 +777,7 @@ body:has(#app.clean) #cleanTag{display:block;position:fixed;top:10px;left:12px;z
 </section>
 <div id="errbox" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#fff3f0;color:#7a1d12;border:2px solid #c0392b;border-radius:8px;padding:10px 12px;font:14px/1.4 system-ui,sans-serif"></div>
 <script>
-window.addEventListener('error',function(e){var b=document.getElementById('errbox');if(!b)return;var l='es';try{l=localStorage.getItem('poli.lang')||'es';}catch(_){}
+window.addEventListener('error',function(e){var b=document.getElementById('errbox');if(!b)return;if(/ResizeObserver loop/i.test(String(e&&e.message||''))){if(e.stopImmediatePropagation)e.stopImmediatePropagation();return;}var l='es';try{l=localStorage.getItem('poli.lang')||'es';}catch(_){}
   var M={es:['La animación ha encontrado un error: ','. Recarga la página y, si se repite, copia este mensaje.'],va:['L’animació ha trobat un error: ','. Torna a carregar la pàgina i, si es repeteix, copia aquest missatge.'],en:['The animation has run into an error: ','. Reload the page and, if it happens again, copy this message.']}[l]||[];
   b.hidden=false;var st=(e.error&&e.error.stack||'').split('\n').slice(0,6).map(function(x){return x.trim().replace(/\(.*?([^\/]+:\d+:\d+)\)/,'($1)')}).join(' | ');b.style.whiteSpace='pre-wrap';b.style.userSelect='text';b.textContent=(M[0]||'Error: ')+(e.message||e)+(M[1]||'')+'\n'+st;});
 </script>
@@ -48666,7 +48666,7 @@ function updateUI(){
   const key=k+'|'+fin;
   if(key!==lastStateKey){lastStateKey=key;const kk=k<0?0:k;document.querySelectorAll('.scard').forEach((c,i)=>{c.dataset.state=fin||i<kk?'done':i===kk?'cur':'pending';});}
   const NS=D.st.length;
-  const cp=examTag()+' · '+exTitle(D);if($('cPoly').textContent!==cp){lamTgBadge();{const hb=document.querySelector('#btExam b');if(hb&&!hb.querySelector('.t1')){hb.className='lamTit';hb.innerHTML='<i class=t1>EXAMEN</i><i class=ty>·</i><i class=t2>CIRCUITO DE VELOCIDAD</i>';const bt=hb.parentNode;if(bt&&!bt.querySelector('.lamver'))hb.insertAdjacentHTML('afterend','<span class=lamver>v1.14</span>');}}$('cPoly').textContent=cp;const ct=document.getElementById('cleanTag');if(ct)ct.textContent=cp;}
+  const cp=examTag()+' · '+exTitle(D);if($('cPoly').textContent!==cp){lamTgBadge();{const hb=document.querySelector('#btExam b');if(hb&&!hb.querySelector('.t1')){hb.className='lamTit';hb.innerHTML='<i class=t1>EXAMEN</i><i class=ty>·</i><i class=t2>CIRCUITO DE VELOCIDAD</i>';const bt=hb.parentNode;if(bt&&!bt.querySelector('.lamver'))hb.insertAdjacentHTML('afterend','<span class=lamver>v1.15</span>');}}$('cPoly').textContent=cp;const ct=document.getElementById('cleanTag');if(ct)ct.textContent=cp;}
   const text=tr(D.name);if(text!==lastCap){$('cText').textContent=text;lastCap=text;}
   {const GG=window.__lamGrp;if(GG){let gi=0;for(let i=0;i<GG.length;i++)if(k>=GG[i].ks[0])gi=i;const g=GG[gi],j=k<0?0:g.ks.indexOf(k)+1;$('stepNow').innerHTML=`<b>Problema ${gi+1}</b> · paso ${j}/${g.ks.length}`;$('stepNow').title=`Paso ${k<0?0:k+1} de ${NS} del examen`;}else $('stepNow').textContent=tf('Paso {0}/{1}',k<0?0:k+1,NS);}
   $('bPlay').innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M6.5 5h3.8v14H6.5zM13.7 5h3.8v14h-3.8z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
@@ -48872,7 +48872,7 @@ function applyStatic(){
 function setLang(l){
   LANG=['es','va','en'].includes(l)?l:'es';
   try{localStorage.setItem('poli.lang',LANG);}catch(e){}
-  document.documentElement.lang=LANG==='va'?'ca-ES-valencia':LANG;document.title='Examen · Circuito de velocidad · INFOGEOMETRIA · v1.14';
+  document.documentElement.lang=LANG==='va'?'ca-ES-valencia':LANG;document.title='Examen · Circuito de velocidad · INFOGEOMETRIA · v1.15';
   applyStatic();document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG?'true':'false'));
 }
 function uiLang(){return LANGS.has('en')?'en':(LANGS.has('es')?'es':'va');}
@@ -49799,6 +49799,7 @@ setInterval(function(){var T=window.__lamPbT,P=window.__poli;if(!T||!P)return;va
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Saira+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
 <@script>
+addEventListener('error',function(e){if(/ResizeObserver loop/i.test(String(e&&e.message||''))&&e.stopImmediatePropagation)e.stopImmediatePropagation();},true);
 document.write('<style>header,#pal,#side,footer,#cv,#ov,#selbar,#sheetbar,#toast{display:none!important}html,body{background:#07111f!important}#ghud .gh-map{width:17em!important;height:12.6em!important;pointer-events:auto!important;cursor:pointer}#ghud .gh-map.exbig{width:min(46em,72vw)!important;height:min(33em,62vh)!important}#ghud .gh-tl{top:3.7em!important}#ghud.gh-compact .gh-map:not(.exbig){width:13em!important;height:9.6em!important}#ghud.gh-compact .gh-tl{top:3em!important}#ghud.has-results .gh-race{display:block!important;z-index:3}#ghud.gh-compact .gh-map.exbig{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:94vw!important;height:88vh!important;background:rgba(7,13,24,.97)!important;z-index:9}#ghud.has-results .gh-race>*:not(.gh-tr),#ghud.has-results .gh-tr .gh-btns{display:none!important}</style>');
 /* ===== EXAMEN · modo «A jugar»: el circuito del examen dentro del juego de karts ===== */
 (function(){
@@ -57532,7 +57533,7 @@ G.hud = (() => {
     c.strokeStyle='#ff3b30';c.lineWidth=1.6*u;c.beginPath();X.cons.tan.forEach(function(t){var a=M(t[0][0],t[0][1]),o=M(t[1][0],t[1][1]),dx=a[0]-o[0],dy=a[1]-o[1],l=Math.hypot(dx,dy)||1,h=2.6*u;c.moveTo(a[0]-dx/l*h,a[1]-dy/l*h);c.lineTo(a[0]+dx/l*h,a[1]+dy/l*h);});c.stroke();c.restore();};
   (function tip(){var m=document.querySelector('#ghud .gh-map');if(m)m.title='Clic: agrandar o reducir el plano del circuito';else setTimeout(tip,500);})();
   document.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('#ghud .gh-map');if(!m)return;m.classList.toggle('exbig');try{G.hud.layout();}catch(x){}});
-  (function ro(){var m=document.querySelector('#ghud .gh-map');if(!m){setTimeout(ro,500);return;}if(window.ResizeObserver)new ResizeObserver(function(){try{G.hud.layout();}catch(x){}}).observe(m);})();
+  (function ro(){var m=document.querySelector('#ghud .gh-map');if(!m){setTimeout(ro,500);return;}var rq=0;if(window.ResizeObserver)new ResizeObserver(function(){if(rq)return;rq=requestAnimationFrame(function(){rq=0;try{G.hud.layout();}catch(x){}});}).observe(m);})();
   // ---- salir del juego = volver al examen
   var _sm=window.setMode;window.setMode=function(m){if(m==='ed'){try{G.exit();}catch(e){}try{parent.postMessage('examGameExit','*');}catch(e){}return;}return _sm(m);};
   addEventListener('message',function(e){if(e.data==='examGameStop'){try{G.exit();}catch(x){}}
@@ -57576,8 +57577,8 @@ document.addEventListener('click',function(e){var P=window.__poli;if(!b||e.targe
 @media (max-height:640px) and (min-width:700px){#app{min-height:0!important;height:100%!important}}
 </style>
 <script>(function(){function go(){var c=document.querySelector('.stage>.ctrl');if(!c){setTimeout(go,300);return;}
-function fit(){var w=c.clientWidth;c.classList.toggle('narrow',w<1180);}fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(c);else addEventListener('resize',fit);}go();})();</script>
+var raf=0;function fit(){var w=c.clientWidth,n=w<1180;if(c.classList.contains('narrow')!==n)c.classList.toggle('narrow',n);}function q(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;fit();});}fit();if(window.ResizeObserver)new ResizeObserver(q).observe(c);addEventListener('resize',q);}go();})();</script>
 <script>(function(){function go(){var c=document.querySelector('.stage>.ctrl');if(!c){setTimeout(go,300);return;}
 var last=-1;function upd(){var h=c.classList.contains('on')?c.offsetHeight:0;if(h===last)return;last=h;window.__lamCtrlH=h;try{kick();}catch(e){}}
-upd();if(window.ResizeObserver)new ResizeObserver(upd).observe(c);new MutationObserver(upd).observe(c,{attributes:true,attributeFilter:['class']});}go();})();</script>
+var raf2=0;function q2(){if(raf2)return;raf2=requestAnimationFrame(function(){raf2=0;upd();});}upd();if(window.ResizeObserver)new ResizeObserver(q2).observe(c);new MutationObserver(q2).observe(c,{attributes:true,attributeFilter:['class']});}go();})();</script>
 </body></html>
