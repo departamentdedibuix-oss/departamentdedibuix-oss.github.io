@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.100.2-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.101.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.100.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.101.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.100.2', APP='infoGEOMETRIA3D';
+const VERSION='0.101.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8135,7 +8135,7 @@ const LB3BOD=[
  {id:'washer',cat:'rev',base:'cyl',n:LB3N('Arandela','Volandera','Washer'),P:{R:500,h:80,n:48,e:250,bf:0,a0:0,a1:360,sm:1}},
  {id:'cone',cat:'rev',n:LB3N('Cono','Con','Cone'),P:{R1:500,R2:0,h:1000,n:32,e:0,a0:0,a1:360,sm:1},S:[['R1',10,3000,10,'mm'],['R2',0,3000,10,'mm'],['h',10,5000,10,'mm'],['n',3,96,1,'x'],['e',0,1000,5,'mm'],['a0',0,359,1,'d'],['a1',1,360,1,'d'],lb3sm],solid:1,curved:1,
   i:'Un triángulo rectángulo que gira alrededor de un cateto. Si el radio de arriba no es cero, es un tronco de cono (un trapecio que gira). Con «Espesor» la pared es hueca: una pantalla de lámpara, un embudo.',fm:'V = π·h/3·(R₁² + R₁·R₂ + R₂²)',
-  g(B,p){const e=p.e,h=p.h,R1=p.R1,R2=p.R2;let pr;if(e>0){const sl=Math.atan2(R1-R2,h),dx=e/LB3C(sl);pr=[[Math.max(0,R1-dx),0],[R1,0],[R2,h],[Math.max(0,R2-dx),h]];}else pr=[[0,0],[R1,0],[R2,h],[0,h]];l3Rev(B,pr,true,p.a0,Math.max(p.a0+1,p.a1),p.n|0);}},
+  g(B,p){const e=p.e,h=p.h,R1=p.R1,R2=p.R2;let pr;if(e>0){const sl=Math.atan2(R1-R2,h),dx=e/LB3C(sl);/* la pared interior es paralela a la exterior (misma generatriz desplazada el espesor): si se cierra antes de llegar arriba, el hueco acaba en su propio vértice, sobre el eje */if(R1-dx<=0.5&&R2-dx<=0.5) pr=[[0,0],[R1,0],[R2,h],[0,h]];else if(R2-dx>=0.5&&R1-dx>=0.5) pr=[[R1-dx,0],[R1,0],[R2,h],[R2-dx,h]];else if(R2-dx<0.5){const hi=h*(R1-dx)/(R1-R2);pr=[[R1-dx,0],[R1,0],[R2,h],...(R2>0.5?[[0,h]]:[]),[0,hi]];}else{const hi=h*(dx-R1)/(R2-R1);pr=[[0,0],[R1,0],[R2,h],[R2-dx,h],[0,hi]];}}else pr=[[0,0],[R1,0],[R2,h],[0,h]];l3Rev(B,pr,true,p.a0,Math.max(p.a0+1,p.a1),p.n|0);}},
  {id:'frust',cat:'rev',base:'cone',n:LB3N('Tronco de cono','Tronc de con','Frustum of cone'),P:{R1:500,R2:250,h:800,n:32,e:0,a0:0,a1:360,sm:1}},
  {id:'sph',cat:'rev',n:LB3N('Esfera','Esfera','Sphere'),P:{R:500,ty:0,seg:24,lat0:-90,lat1:90,a0:0,a1:360,e:0,sm:1},S:[['R',10,3000,10,'mm'],['ty',[0,1,2],[LB3N('UV','UV','UV'),LB3N('Geodésica','Geodèsica','Geodesic'),LB3N('Cubo','Cub','Cube')]],['seg',4,64,1,'x'],['lat0',-90,89,1,'d'],['lat1',-89,90,1,'d'],['a0',0,359,1,'d'],['a1',1,360,1,'d'],['e',0,1000,5,'mm'],lb3sm],solid:1,curved:1,
   i:'Una semicircunferencia que gira sobre su diámetro. «Malla» cambia cómo se reparte la superficie: UV (meridianos y paralelos, como un globo terráqueo), geodésica (triángulos casi iguales) o cubo (un cubo inflado, todo cuadriláteros). Con latitudes y sector salen semiesferas, cuartos, casquetes, zonas y gajos; con espesor, esferas huecas o cuencos.',fm:'V = 4/3·π·R³   ·   A = 4π·R²',
@@ -8610,7 +8610,7 @@ function l3HSpecs(d){const key=d.id+'|'+JSON.stringify(d.lab.p);if(L3H.key===key
  return L3H.list;}
 function l3HEl(){if(L3H.el) return L3H.el;const w=document.createElement('div');w.id='l3h';document.body.appendChild(w);L3H.el=w;
  const st=document.createElement('style');st.textContent=`#l3h{position:fixed;left:0;top:0;width:0;height:0;z-index:24;pointer-events:none}#l3h .h{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#3f8cff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5);pointer-events:auto;cursor:grab;touch-action:none;transition:transform .1s}
-#l3h .h.ang{background:#ff9a2e}#l3h .h.cnt{border-radius:3px;cursor:ew-resize}#l3h .h:hover,#l3h .h.on{transform:scale(1.35)}#l3h .h.on{cursor:grabbing}#l3h .v{position:absolute;transform:translate(12px,-26px);background:rgba(8,16,26,.9);color:#fff;font:600 12px/1.2 ui-monospace,monospace;padding:3px 7px;border-radius:6px;white-space:nowrap;pointer-events:none}`;document.head.appendChild(st);
+#l3h .n{position:absolute;transform:translate(11px,-7px);font:600 11px/1.15 system-ui,sans-serif;font-style:normal;color:#fff;background:rgba(8,16,26,.62);padding:1px 6px 2px;border-radius:5px;white-space:nowrap;pointer-events:none}#l3h .h.ang{background:#ff9a2e}#l3h .h.cnt{border-radius:3px;cursor:ew-resize}#l3h .h:hover,#l3h .h.on{transform:scale(1.35)}#l3h .h.on{cursor:grabbing}#l3h .v{position:absolute;transform:translate(12px,-26px);background:rgba(8,16,26,.9);color:#fff;font:600 12px/1.2 ui-monospace,monospace;padding:3px 7px;border-radius:6px;white-space:nowrap;pointer-events:none}`;document.head.appendChild(st);
  w.addEventListener('wheel',e=>{e.preventDefault();try{cv.dispatchEvent(new WheelEvent('wheel',e));}catch(x){}},{passive:false});
  w.addEventListener('pointerdown',e=>{const h=e.target.closest('.h');if(!h) return;if(e.button!==0){/* rueda o botón derecho sobre un tirador: orbitar o desplazar, como en el resto del área gráfica */try{cv.dispatchEvent(new PointerEvent('pointerdown',e));cv.dispatchEvent(new MouseEvent('mousedown',e));}catch(x){}e.preventDefault();return;}e.preventDefault();e.stopPropagation();const s=l3Sel();if(!s||!s.live) return;const sp=L3H.list[+h.dataset.i];if(!sp) return;
   L3H.dlist=L3H.list.slice();L3H.drag={sp,did:s.d.id,x:e.clientX,y:e.clientY,v0:+s.d.lab.p[sp.k],v:+s.d.lab.p[sp.k],M:s.ins.m.slice(),id:e.pointerId};try{h.setPointerCapture(e.pointerId);}catch(x){}h.classList.add('on');snd();});
@@ -8623,11 +8623,11 @@ function l3HEl(){if(L3H.el) return L3H.el;const w=document.createElement('div');
  return w;}
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
- const sig=s.d.id+':'+list.map(x=>x.k).join();if(L3H.built!==sig||el.childElementCount!==list.length+1){L3H.built=sig;
-  el.innerHTML=list.map((sp,i)=>{const nm=LB3P[sp.k]?LB3P[sp.k][LI[lang]]:sp.k;return `<i class="h${sp.cnt?' cnt':sp.s[4]==='d'?' ang':''}" data-i="${i}" data-tip-text="<b>${nm}</b><br>${t(sp.cnt?'lab_hn_tt':'lab_h_tt')}"></i>`;}).join('')+'<b class="v" style="display:none"></b>';}
+ const sig=s.d.id+':'+list.map(x=>x.k).join();if(L3H.built!==sig||el.childElementCount!==list.length*2+1){L3H.built=sig;
+  el.innerHTML=list.map((sp,i)=>{const nm=LB3P[sp.k]?LB3P[sp.k][LI[lang]]:sp.k;return `<i class="h${sp.cnt?' cnt':sp.s[4]==='d'?' ang':''}" data-i="${i}" data-tip-text="<b>${nm}</b><br>${t(sp.cnt?'lab_hn_tt':'lab_h_tt')}"></i>`;}).join('')+'<b class="v" style="display:none"></b>'+list.map((sp,i)=>`<em class="n" data-n="${i}">${LB3P[sp.k]?LB3P[sp.k][LI[lang]]:sp.k}</em>`).join('');}
  const H=el.querySelectorAll('.h'),V=el.querySelector('.v');
- list.forEach((sp,i)=>{const n=H[i];if(!n) return;if(g&&g.sp!==sp){n.style.display='none';return;}let P=new V3(...sp.pt);if(g){const dv=g.v-g.v0;P=new V3(sp.pt[0]+sp.dir[0]*dv,sp.pt[1]+sp.dir[1]*dv,sp.pt[2]+sp.dir[2]*dv);}
-  const q=scr(MX.ap(g?g.M:s.ins.m,P));const x=q?r.left+q.x:-99,y=q?r.top+q.y:-99,vis=q&&x>=r.left&&y>=r.top&&x<=xR&&y<=r.bottom/* no encima de la bandeja de la derecha */;n.style.display=vis?'':'none';n.style.left=x.toFixed(1)+'px';n.style.top=y.toFixed(1)+'px';
+ list.forEach((sp,i)=>{const n=H[i];if(!n) return;if(g&&g.sp!==sp){n.style.display='none';const lb=el.querySelector('.n[data-n="'+i+'"]');if(lb) lb.style.display='none';return;}let P=new V3(...sp.pt);if(g){const dv=g.v-g.v0;P=new V3(sp.pt[0]+sp.dir[0]*dv,sp.pt[1]+sp.dir[1]*dv,sp.pt[2]+sp.dir[2]*dv);}
+  const q=scr(MX.ap(g?g.M:s.ins.m,P));const x=q?r.left+q.x:-99,y=q?r.top+q.y:-99,vis=q&&x>=r.left&&y>=r.top&&x<=xR&&y<=r.bottom/* no encima de la bandeja de la derecha */;n.style.display=vis?'':'none';n.style.left=x.toFixed(1)+'px';n.style.top=y.toFixed(1)+'px';{const lb=el.querySelector('.n[data-n="'+i+'"]');if(lb){lb.style.display=vis&&!g?'':'none';lb.style.left=n.style.left;lb.style.top=n.style.top;}}
   if(g){const nm=LB3P[sp.k]?LB3P[sp.k][LI[lang]]:sp.k;V.style.display='';V.style.left=n.style.left;V.style.top=n.style.top;V.textContent=nm+': '+lb3fmt(g.v,sp.s[4]);}});
  if(!g) V.style.display='none';}
 Object.assign(L,{lab_hn_tt:['Arrastra a derecha o izquierda para cambiar el número de lados · Mayús: más despacio · doble clic: valor inicial','Arrossega a dreta o esquerra per a canviar el nombre de costats · Maj: més a poc a poc · doble clic: valor inicial','Drag right or left to change the number of sides · Shift: slower · double-click: initial value'],lab_h_tt:['Arrastra para cambiar la medida · Mayús: ajuste fino · doble clic: valor inicial','Arrossega per a canviar la mida · Maj: ajust fi · doble clic: valor inicial','Drag to change the size · Shift: fine · double-click: initial value'],
