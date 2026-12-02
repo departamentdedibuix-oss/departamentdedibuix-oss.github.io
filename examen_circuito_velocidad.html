@@ -584,7 +584,7 @@ body:has(#app.clean) #cleanTag{display:block;position:fixed;top:10px;left:12px;z
   <header class="top" id="top">
     <div class="brand">
       <a class="logo-link" href="https://infogeometria.blogspot.com/" target="_blank" rel="noopener" title="infogeometria.blogspot.com"><img id="logo" alt="Infogeometria" width="345" height="50"></a>
-      <div class="bt" id="btExam" role="button" tabindex="0" data-l10n="title" title="Volver a la portada"><span id="examLbl">Tangencias · 3.º ESO</span><b class="lamTit"><i class="t1">EXAMEN</i><i class="ty">·</i><i class="t2">CIRCUITO DE VELOCIDAD</i></b><span class="lamver" title="Versión de la aplicación">v1.15</span></div>
+      <div class="bt" id="btExam" role="button" tabindex="0" data-l10n="title" title="Volver a la portada"><span id="examLbl">Tangencias · 3.º ESO</span><b class="lamTit"><i class="t1">EXAMEN</i><i class="ty">·</i><i class="t2">CIRCUITO DE VELOCIDAD</i></b><span class="lamver" title="Versión de la aplicación">v1.17</span></div>
     </div>
     
     <nav class="tabs" id="tabs" role="tablist" data-l10n="aria-label" aria-label="Ejercicios del examen"></nav>
@@ -48666,7 +48666,7 @@ function updateUI(){
   const key=k+'|'+fin;
   if(key!==lastStateKey){lastStateKey=key;const kk=k<0?0:k;document.querySelectorAll('.scard').forEach((c,i)=>{c.dataset.state=fin||i<kk?'done':i===kk?'cur':'pending';});}
   const NS=D.st.length;
-  const cp=examTag()+' · '+exTitle(D);if($('cPoly').textContent!==cp){lamTgBadge();{const hb=document.querySelector('#btExam b');if(hb&&!hb.querySelector('.t1')){hb.className='lamTit';hb.innerHTML='<i class=t1>EXAMEN</i><i class=ty>·</i><i class=t2>CIRCUITO DE VELOCIDAD</i>';const bt=hb.parentNode;if(bt&&!bt.querySelector('.lamver'))hb.insertAdjacentHTML('afterend','<span class=lamver>v1.15</span>');}}$('cPoly').textContent=cp;const ct=document.getElementById('cleanTag');if(ct)ct.textContent=cp;}
+  const cp=examTag()+' · '+exTitle(D);if($('cPoly').textContent!==cp){lamTgBadge();{const hb=document.querySelector('#btExam b');if(hb&&!hb.querySelector('.t1')){hb.className='lamTit';hb.innerHTML='<i class=t1>EXAMEN</i><i class=ty>·</i><i class=t2>CIRCUITO DE VELOCIDAD</i>';const bt=hb.parentNode;if(bt&&!bt.querySelector('.lamver'))hb.insertAdjacentHTML('afterend','<span class=lamver>v1.17</span>');}}$('cPoly').textContent=cp;const ct=document.getElementById('cleanTag');if(ct)ct.textContent=cp;}
   const text=tr(D.name);if(text!==lastCap){$('cText').textContent=text;lastCap=text;}
   {const GG=window.__lamGrp;if(GG){let gi=0;for(let i=0;i<GG.length;i++)if(k>=GG[i].ks[0])gi=i;const g=GG[gi],j=k<0?0:g.ks.indexOf(k)+1;$('stepNow').innerHTML=`<b>Problema ${gi+1}</b> · paso ${j}/${g.ks.length}`;$('stepNow').title=`Paso ${k<0?0:k+1} de ${NS} del examen`;}else $('stepNow').textContent=tf('Paso {0}/{1}',k<0?0:k+1,NS);}
   $('bPlay').innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M6.5 5h3.8v14H6.5zM13.7 5h3.8v14h-3.8z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
@@ -48872,7 +48872,7 @@ function applyStatic(){
 function setLang(l){
   LANG=['es','va','en'].includes(l)?l:'es';
   try{localStorage.setItem('poli.lang',LANG);}catch(e){}
-  document.documentElement.lang=LANG==='va'?'ca-ES-valencia':LANG;document.title='Examen · Circuito de velocidad · INFOGEOMETRIA · v1.15';
+  document.documentElement.lang=LANG==='va'?'ca-ES-valencia':LANG;document.title='Examen · Circuito de velocidad · INFOGEOMETRIA · v1.17';
   applyStatic();document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG?'true':'false'));
 }
 function uiLang(){return LANGS.has('en')?'en':(LANGS.has('es')?'es':'va');}
@@ -48946,7 +48946,7 @@ function selectPoly(i,fromUser){
     if(e.pointerType==='touch'){touches.delete(e.pointerId);if(pinch){if(touches.size<2)pinch=null;st=null;return;}}
     if(pan&&e.pointerId===pan.id){pan=null;el.classList.remove('pan');return;}
     if(!st||e.pointerId!==st.id)return;const was=st;st=null;el.classList.remove('scrub','goL','goR');
-    if(!was.drag&&e.type==='pointerup'){toggle();flash();return;}
+    if(!was.drag&&e.type==='pointerup'){if(!starCur&&!playing&&t>=D.total-1e-6&&window.__examOpenGame){window.__examOpenGame();return;}toggle();flash();return;}
     // al deslizar hacia delante con el polígono terminado: el polígono siguiente
     if(was.drag&&e.type==='pointerup'){const dx=e.clientX-was.x;
       if(was.star){if(starCur&&starCur.t>=starCur.SD.total-1e-6){starDone.push(starCur.k);starCur=null;kick();}}
@@ -49800,7 +49800,7 @@ setInterval(function(){var T=window.__lamPbT,P=window.__poli;if(!T||!P)return;va
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Saira+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
 <@script>
 addEventListener('error',function(e){if(/ResizeObserver loop/i.test(String(e&&e.message||''))&&e.stopImmediatePropagation)e.stopImmediatePropagation();},true);
-document.write('<style>header,#pal,#side,footer,#cv,#ov,#selbar,#sheetbar,#toast{display:none!important}html,body{background:#07111f!important}#ghud .gh-map{width:17em!important;height:12.6em!important;pointer-events:auto!important;cursor:pointer}#ghud .gh-map.exbig{width:min(46em,72vw)!important;height:min(33em,62vh)!important}#ghud .gh-tl{top:3.7em!important}#ghud.gh-compact .gh-map:not(.exbig){width:13em!important;height:9.6em!important}#ghud.gh-compact .gh-tl{top:3em!important}#ghud.has-results .gh-race{display:block!important;z-index:3}#ghud.gh-compact .gh-map.exbig{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:94vw!important;height:88vh!important;background:rgba(7,13,24,.97)!important;z-index:9}#ghud.has-results .gh-race>*:not(.gh-tr),#ghud.has-results .gh-tr .gh-btns{display:none!important}</style>');
+document.write('<style>header,#pal,#side,footer,#cv,#ov,#selbar,#sheetbar,#toast{display:none!important}html,body{background:#07111f!important}#ghud .gh-map{width:17em!important;height:12.6em!important;pointer-events:auto!important;cursor:pointer}#ghud .gh-map.exbig{width:min(46em,72vw)!important;height:min(33em,62vh)!important}#ghud .gh-tl{top:3.7em!important}#ghud.gh-compact .gh-map:not(.exbig){width:13em!important;height:9.6em!important}#ghud.gh-compact.gh-touch .gh-map:not(.exbig){width:11.2em!important;height:8.2em!important}#ghud.gh-compact .gh-tl{top:3em!important}#ghud.has-results .gh-race{display:block!important;z-index:3}#ghud.gh-compact .gh-map.exbig{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:94vw!important;height:88vh!important;background:rgba(7,13,24,.97)!important;z-index:9}#ghud.has-results .gh-race>*:not(.gh-tr),#ghud.has-results .gh-tr .gh-btns{display:none!important}</style>');
 /* ===== EXAMEN · modo «A jugar»: el circuito del examen dentro del juego de karts ===== */
 (function(){
   // almacenamiento propio (no toca lo guardado por la app del circuito isométrico)
@@ -50157,15 +50157,21 @@ body.driving #app{grid-template-rows:1fr!important}body.driving main{grid-templa
 #ghud .gh-tb svg{width:1.7em;height:1.7em}
 #ghud .gh-tb span{font-size:.72em;font-weight:800;letter-spacing:.08em}
 #ghud .gh-tb.gh-down{transform:scale(.93)}
-#ghud .gh-steer{position:absolute;left:.6em;bottom:.6em;display:flex;gap:.7em;padding:.4em;pointer-events:auto;touch-action:none}
-#ghud .gh-steer .gh-tb{width:5.6em;height:5.6em;pointer-events:none}
-#ghud .gh-steer .gh-tb svg{width:2.8em;height:2.8em}
-#ghud .gh-steer .gh-tb.gh-down{background:rgba(244,248,255,.9);color:#0a1322}
+#ghud .gh-steer{position:absolute;left:0;bottom:0;width:46%;height:72%;pointer-events:auto;touch-action:none}
+#ghud .gh-joy{position:absolute;left:1.3em;bottom:1.1em;width:8.6em;height:8.6em;margin:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(7,13,24,.18) 0,rgba(7,13,24,.5) 70%);border:.15em solid rgba(244,248,255,.5);box-shadow:0 .3em 1em rgba(0,0,0,.35);transition:opacity .2s}
+#ghud .gh-joy.gh-live{transition:none;border-color:rgba(244,248,255,.8)}
+#ghud .gh-joy i{position:absolute;top:50%;width:1.9em;height:1.9em;margin-top:-.95em;color:#fff;opacity:.5;transition:opacity .1s}
+#ghud .gh-joy i svg{width:100%;height:100%;display:block}
+#ghud .gh-joy .gh-tb-l{left:.45em}#ghud .gh-joy .gh-tb-r{right:.45em}
+#ghud .gh-joy i.gh-down{opacity:1}
+#ghud .gh-joy-k{position:absolute;left:50%;top:50%;width:3.9em;height:3.9em;margin:-1.95em 0 0 -1.95em;border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#fff 0,#dfe7f2 55%,#aab8cc 100%);box-shadow:0 .25em .7em rgba(0,0,0,.5),inset 0 -.15em .3em rgba(0,0,0,.18)}
 #ghud .gh-acts{position:absolute;right:1em;bottom:1em;width:11.6em;height:11.5em}
 #ghud .gh-acts .gh-tb{position:absolute}
-#ghud .gh-tb-gas{right:0;bottom:0;width:6em;height:6em;border-color:var(--gh-ok);background:rgba(18,110,58,.5);border-radius:1.9em .6em 1.9em .6em}
+#ghud .gh-tb-gas{right:0;bottom:0;width:6em;height:6em;border-color:rgba(244,248,255,.75);background:rgba(60,70,86,.5);border-radius:1.9em .6em 1.9em .6em}
 #ghud .gh-tb-gas svg{width:2.2em;height:2.2em}
-#ghud .gh-tb-gas.gh-down,#ghud .gh-tb-gas.gh-auto{background:rgba(47,224,127,.88);color:#04130a}
+#ghud .gh-tb-gas.gh-auto{background:rgba(236,241,248,.62);color:#0a1322}#ghud .gh-tb-gas.gh-down{background:rgba(236,241,248,.9);color:#0a1322}
 #ghud .gh-tb-gas small{display:none;position:absolute;top:-.75em;right:-.4em;padding:.22em .55em .18em;font-size:.66em;font-weight:900;letter-spacing:.08em;font-style:normal;color:#04130a;background:#fff;border-radius:.35em}
 #ghud .gh-tb-gas.gh-auto small{display:block}
 #ghud .gh-tb-brake{right:6.9em;bottom:0;border-color:#ff6b78;background:rgba(130,16,30,.5)}
@@ -54807,9 +54813,9 @@ G.Game = (() => {
   function setupKarts() {
     const P = prefs(), n = G.Karts.count, nR = Math.min(G.cfg.rivals || 7, 9), order = [];
     for (let k = 1; k < n; k++) order.push((P.player + k * 3) % n); const uniq = [...new Set(order)].filter((k) => k !== P.player); for (let k = 0; k < n; k++) if (k !== P.player && !uniq.includes(k)) uniq.push(k);
-    GA.karts = []; const base = [.80, .895, .975][G.cfg.diff ?? 1];
+    GA.karts = []; const base = [.78, .87, .965][G.cfg.diff ?? 1];
     for (let i = 0; i < nR; i++) { const m = uniq[i % uniq.length], k = newKart(m, 0, G.Karts.PILOTS[m % G.Karts.PILOTS.length], false, i);
-      k.ai = { skill: base + .05 * (1 - i / Math.max(1, nR - 1)) - .012 * (i % 2), lane: 0, laneT: 0, trickT: 0, turboT: 2 + i * .7 }; GA.karts.push(k); }
+      k.ai = { skill: base + .025 * (1 - i / Math.max(1, nR - 1)) - .012 * (i % 2), lane: 0, laneT: 0, trickT: 0, turboT: 2 + i * .7 }; GA.karts.push(k); }
     me = newKart(P.player, P.hues[P.player] || 0, G.t('you'), true, nR); GA.karts.push(me); GA.me = me;
     for (const k of GA.karts) { k.f = T.frame(k.s, k.f); pose(k, 0); }
   }
@@ -54879,7 +54885,7 @@ G.Game = (() => {
 
   function aiInput(k, dt) { const A = k.ai, f = k.f, N = T.N, i = f.i, v = Math.max(k.v, 1);
     // velocidad objetivo (con goma elástica suave respecto al jugador)
-    let gapP = me ? me.prog - k.prog : 0, rb = gclamp(gapP / 220, -.05, .06);
+    let gapP = me ? me.prog - k.prog : 0, rb = gclamp(gapP / 180, -.09, .06);   // goma: si el rival se escapa, levanta el pie
     const la = Math.round(gclamp(v * .35, 2, 12)); let vt = vTab[T.idx(i + la)] * (A.skill + rb);
     const fast = k.boostT > 0 || k.turboOn; if (fast) vt += 8;
     // carril: por dentro de la curva que viene, más el desvío para adelantar o esquivar
@@ -55015,7 +55021,7 @@ G.Game = (() => {
     const off = (surf === 'grass' || surf === 'gravel' || surf === 'dirt') && k.shieldT <= 0;
     // turbo de barra e impulsos
     const wantT = can && inp.turbo && k.turbo > .02 && k.v > 1; if (wantT && !k.turboOn && k.isPlayer) sfx('turboOn');
-    k.turboOn = wantT; k.turbo = wantT ? Math.max(0, k.turbo - dt / 6.4) : Math.min(1, k.turbo + dt / 8);
+    k.turboOn = wantT; k.turbo = wantT ? Math.max(0, k.turbo - dt / (k.ai && !k.isPlayer ? 3.2 : 6.4)) : Math.min(1, k.turbo + dt / 8);
     const fast = k.turboOn || k.boostT > 0;
     let vmax = k.st.vmax * (k.ai ? Math.min(1.03, .93 + .08 * k.ai.skill) : 1); if (off) vmax = surf === 'gravel' ? 15 : surf === 'dirt' ? 20 : 17; if (fast) vmax += 11 * k.st.turboK;
     if (!off && k.draft > .8) vmax += 3.5 * Math.min(1, (k.draft - .8) / .8);
@@ -56573,7 +56579,7 @@ G.hud = (() => {
           '</div>' +
           '<div class="gh-count"><div class="gh-count-in"><div class="gh-gantry">' + lamp + lamp + lamp + '</div><div class="gh-count-n"></div></div></div>' +
           '<div class="gh-touchc">' +
-            '<div class="gh-steer"><div class="gh-tb gh-tb-l">' + IC.left + '</div><div class="gh-tb gh-tb-r">' + IC.right + '</div></div>' +
+            '<div class="gh-steer"><div class="gh-joy"><i class="gh-tb-l">' + IC.left + '</i><i class="gh-tb-r">' + IC.right + '</i><b class="gh-joy-k"></b></div></div>' +
             '<div class="gh-acts">' +
               '<div class="gh-tb gh-tb-turbo" data-tb="turbo">' + IC.bolt + '<span data-t="tTurbo"></span></div>' +
               '<div class="gh-tb gh-tb-drift" data-tb="drift">' + IC.drift + '<span data-t="tDrift"></span></div>' +
@@ -56613,7 +56619,7 @@ G.hud = (() => {
     R.toast = q('.gh-toast'); R.toastIn = q('.gh-toast-in');
     R.count = q('.gh-count'); R.countIn = q('.gh-count-in'); R.gantry = q('.gh-gantry'); R.countN = q('.gh-count-n');
     R.lamps = [].slice.call(root.querySelectorAll('.gh-lamp'));
-    R.touchc = q('.gh-touchc'); R.steer = q('.gh-steer'); R.tbL = q('.gh-tb-l'); R.tbR = q('.gh-tb-r');
+    R.touchc = q('.gh-touchc'); R.steer = q('.gh-steer'); R.tbL = q('.gh-tb-l'); R.tbR = q('.gh-tb-r'); R.joy = q('.gh-joy'); R.joyK = q('.gh-joy-k');
     R.tb = {}; [].forEach.call(root.querySelectorAll('.gh-tb[data-tb]'), (el) => { R.tb[el.dataset.tb] = el; });
     R.introT = q('.gh-intro-t'); R.introS = q('.gh-intro-s');
     R.menu = q('.gh-menu'); R.results = q('.gh-results'); R.pause = q('.gh-pause');
@@ -57252,13 +57258,14 @@ G.hud = (() => {
     held.gas = held.brake = held.drift = held.turbo = 0; steerPts.clear(); steerTarget = 0; touch.steer = 0;
     for (const k in tbIds) tbIds[k].clear();
     if (steerRaf) { cancelAnimationFrame(steerRaf); steerRaf = 0; }
+    if (built && R.joy) { R.joy.classList.remove('gh-live'); R.joy.style.left = ''; R.joy.style.bottom = ''; R.joyK.style.transform = ''; }
     if (built) { for (const k in R.tb) R.tb[k].classList.remove('gh-down'); R.tbL.classList.remove('gh-down'); R.tbR.classList.remove('gh-down'); }
     gasSync();
   }
   // rampa suave del volante: gira a 5,5 /s y vuelve al centro a 9 /s
   function steerTick(now) {
     const dt = steerT ? clamp((now - steerT) / 1000, 0, 0.1) : 0.016; steerT = now;     // la marca de rAF puede ser anterior al toque: nunca dt negativo
-    const cur = touch.steer, tgt = steerTarget, rate = (tgt === 0 || tgt * cur < 0) ? 9 : 5.5;
+    const cur = touch.steer, tgt = steerTarget, rate = tgt === 0 ? 10 : 7;   // sigue al pulgar con un poco de suavidad
     let v = cur + Math.sign(tgt - cur) * rate * dt;
     if ((tgt - cur) * (tgt - v) <= 0) v = tgt;
     touch.steer = v;
@@ -57267,8 +57274,7 @@ G.hud = (() => {
   function steerSync() {
     let last = 0; steerPts.forEach((d) => { last = d; });     // manda el último dedo que tocó
     steerTarget = last;
-    R.tbL.classList.toggle('gh-down', last < 0); R.tbR.classList.toggle('gh-down', last > 0);
-    if (last && touch.steer * last < 0.25) touch.steer = touch.steer * last < 0 ? 0 : Math.max(Math.abs(touch.steer), 0.25) * last;   // arranque inmediato
+    R.tbL.classList.toggle('gh-down', last < -.12); R.tbR.classList.toggle('gh-down', last > .12);
     if (!steerRaf && touch.steer !== steerTarget) { steerT = 0; steerRaf = requestAnimationFrame(steerTick); }
   }
   function touchBind() {
@@ -57283,12 +57289,21 @@ G.hud = (() => {
       el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
       el.addEventListener('contextmenu', stop);
     });
-    // volante: una sola zona con dos mitades; se puede deslizar el dedo de ◀ a ▶ sin levantarlo
-    const pad = R.steer; let rc = null;
-    const side = (e) => (e.clientX < rc.left + rc.width / 2 ? -1 : 1);
-    pad.addEventListener('pointerdown', (e) => { stop(e); capture(pad, e); rc = pad.getBoundingClientRect(); steerPts.delete(e.pointerId); steerPts.set(e.pointerId, side(e)); steerSync(); });
-    pad.addEventListener('pointermove', (e) => { if (!rc || !steerPts.has(e.pointerId)) return; const d = side(e); if (steerPts.get(e.pointerId) !== d) { steerPts.set(e.pointerId, d); steerSync(); } });
-    const up = (e) => { if (steerPts.delete(e.pointerId)) steerSync(); };
+    // volante: joystick analógico que aparece bajo el pulgar (mitad izquierda); solo cuenta el eje horizontal
+    const pad = R.steer, joy = R.joy, knob = R.joyK; let jc = null, jid = null;
+    const joyR = () => joy.offsetWidth * .36;                    // recorrido del mando
+    const joyVal = (dx) => { const r = joyR(), x = clamp(dx / r, -1, 1), a = Math.abs(x), dz = .1;   // zona muerta + curva suave: poco giro con poco movimiento
+      return a < dz ? 0 : Math.sign(x) * Math.pow((a - dz) / (1 - dz), 1.6); };
+    const joyPlace = (x, y) => { const pr = pad.getBoundingClientRect(), w = joy.offsetWidth, h = joy.offsetHeight;
+      const l = clamp(x - pr.left - w / 2, 4, pr.width - w - 4), b = clamp(pr.bottom - y - h / 2, 4, pr.height - h - 4);
+      joy.style.left = l + 'px'; joy.style.bottom = b + 'px'; jc = pr.left + l + w / 2; };
+    const joyKnob = (dx) => { const r = joyR(); knob.style.transform = 'translateX(' + clamp(dx, -r, r).toFixed(1) + 'px)'; };
+    const joyRest = () => { jid = null; jc = null; joy.classList.remove('gh-live'); joy.style.left = ''; joy.style.bottom = ''; knob.style.transform = ''; };
+    pad.addEventListener('pointerdown', (e) => { stop(e); capture(pad, e); jid = e.pointerId; joy.classList.add('gh-live'); joyPlace(e.clientX, e.clientY); joyKnob(0); steerPts.delete(e.pointerId); steerPts.set(e.pointerId, 0); steerSync(); });
+    pad.addEventListener('pointermove', (e) => { if (e.pointerId !== jid || jc == null || !steerPts.has(e.pointerId)) return; let dx = e.clientX - jc; const r = joyR();
+      if (Math.abs(dx) > r * 1.15) { jc += dx - Math.sign(dx) * r * 1.15; dx = e.clientX - jc; }   // si el pulgar se pasa, la base le sigue: cambiar de lado es inmediato
+      joyKnob(dx); steerPts.set(e.pointerId, joyVal(dx)); steerSync(); });
+    const up = (e) => { if (steerPts.delete(e.pointerId)) { if (e.pointerId === jid) joyRest(); steerSync(); } };
     pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up); pad.addEventListener('lostpointercapture', up);
     pad.addEventListener('contextmenu', stop);
     // sin gestos del navegador (zoom, desplazamiento) sobre los controles
@@ -57554,7 +57569,7 @@ var FS_ON='<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4
   document.body.appendChild(ov);ov.querySelector('.exBack').addEventListener('click',close);ov.querySelector('.exFs').addEventListener('click',fsToggle);fsSync();
   var f=ov.querySelector('iframe');f.srcdoc=document.getElementById('examGame').textContent.split('<@').join('<');f.addEventListener('load',function(){try{f.contentWindow.focus();}catch(e){}});
   requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('on');});});}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tab[data-play]');if(!b)return;e.stopPropagation();e.preventDefault();open();},true);
+window.__examOpenGame=open;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tab[data-play]');if(!b)return;e.stopPropagation();e.preventDefault();open();},true);
 function geo(){var o=[];try{var D=window.__poli.D,R=D.sheetRect,x0=R.x0,y0=R.y0;D.els.forEach(function(e){var k=e.lamk==='tg'?'g':e.style==='poly'?'p':e.style==='thin'?'t':e.given?'d':null;if(!k)return;
     if(e.type==='line'){if(e.given&&(Math.abs(e.p.x-e.q.x)>250||Math.abs(e.p.y-e.q.y)>170))return;o.push({k:k,l:[e.p.x-x0,e.p.y-y0,e.q.x-x0,e.q.y-y0]});}
     else if(e.type==='arc')o.push({k:k,a:[e.c.x-x0,e.c.y-y0,e.r,e.a0,e.a1]});});}catch(x){}return o;}
