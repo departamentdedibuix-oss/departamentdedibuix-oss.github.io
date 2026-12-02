@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.108.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.108.2-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.108.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.108.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.108.1', APP='infoGEOMETRIA3D';
+const VERSION='0.108.2', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8661,6 +8661,9 @@ function gzEye(C){return Nav.ortho?Nav.back():Nav.pos().sub(C).normalize();}
 /* unidades del modelo que mide un píxel a la altura del gizmo */
 function gzUnit(C){const a=scr(C),b=scr(C.clone().add(Nav.right().multiplyScalar(100)));if(!a||!b) return null;const d=Math.hypot(b.x-a.x,b.y-a.y);return d>1e-6?100/d:null;}
 function gzScaleM(a,f,C){const m=MX.I(),v=[a.x,a.y,a.z];for(let c=0;c<3;c++) for(let r=0;r<3;r++) m[c*4+r]=(c===r?1:0)+(f-1)*v[r]*v[c];return MX.about(m,C);}
+const g3Mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+/* luz del gizmo: desde arriba a la izquierda del que mira */
+function G3LIT(eye){const r=Nav.right(),up=new V3().crossVectors(r,eye).normalize();if(up.dot(new V3(0,0,1))<0&&false) up.negate();return eye.clone().multiplyScalar(0.55).addScaledVector(up,-0.62).addScaledVector(r,-0.56).normalize();}
 function gzEl(){if(G3.el) return G3.el;const w=document.createElement('div');w.id='gz3';document.body.appendChild(w);G3.el=w;
  const st=document.createElement('style');st.textContent=`#gz3{position:fixed;left:0;top:0;width:0;height:0;z-index:23;pointer-events:none;-webkit-user-select:none;user-select:none}#gz3 svg{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:visible;pointer-events:none}
 #gz3 g[data-h]{cursor:grab}#gz3 .hit{stroke:transparent;fill:transparent;pointer-events:all;touch-action:none}#gz3 .vis{pointer-events:none;transition:stroke-width .08s}
@@ -8677,7 +8680,7 @@ function gzEl(){if(G3.el) return G3.el;const w=document.createElement('div');w.i
  let h='<svg><circle class="oc h"/><circle class="oc"/>';
  for(let k=0;k<3;k++) h+=`<g class="rg" data-h="r${k}"${tip('gz_r',G3N[k])}><path class="bk" stroke="${G3COL[k]}"/><path class="hit"/><path class="vis" stroke="${G3COL[k]}"/></g>`;
  for(let k=0;k<3;k++) h+=`<g class="ar" data-h="m${k}"${tip('gz_m',G3N[k])}><line class="hit"/><line class="vis ln" stroke="${G3COL[k]}"/><polygon class="vis ca" fill="${G3LT[k]}" stroke="${G3LT[k]}"/><polygon class="vis cb" fill="${G3DK[k]}" stroke="${G3DK[k]}"/><text fill="${G3COL[k]}">${G3N[k]}</text></g>`;
- for(let k=0;k<3;k++) h+=`<g class="sc" data-h="s${k}"${tip('gz_s',G3N[k])}><g class="mv"><rect class="hit" x="-11" y="-11" width="22" height="22"/><polygon class="vis ct" points="0,-8 6.9,-4 0,0 -6.9,-4" fill="${G3LT[k]}"/><polygon class="vis cl" points="-6.9,-4 0,0 0,8 -6.9,4" fill="${G3COL[k]}"/><polygon class="vis cr" points="6.9,-4 0,0 0,8 6.9,4" fill="${G3DK[k]}"/></g></g>`;
+ for(let k=0;k<3;k++) h+=`<g class="sc" data-h="s${k}"${tip('gz_s',G3N[k])}><circle class="hit" r="12"/><polygon class="vis"/><polygon class="vis"/><polygon class="vis"/></g>`;
  h+=`<g class="un" data-h="u"${tip('gz_u','')}><rect class="hit" width="18" height="18"/><rect class="vis" width="14" height="14" rx="2"/></g></svg>`;
  h+=`<div class="gzb"><button data-gz="solo"${tip('gz_b_solo','')}></button><button data-gz="ctr"${tip('gz_b_ctr','')}><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></button><button data-gz="world"${tip('gz_b_world','')}><svg viewBox="0 0 24 24"><path d="M5 4v15h15"/><path d="M5 4l-2.2 3.4M5 4l2.2 3.4M20 19l-3.4-2.2M20 19l-3.4 2.2"/><path d="M9.5 15l5.5-5.5" stroke-opacity=".7"/></svg></button><button data-gz="num"${tip('gz_b_num','')}><svg viewBox="0 0 24 24"><path d="M3 16.5V8l-1.6 1.3M7.6 9.6c.3-2.2 4-2.2 4 .2 0 1.9-3.6 3.4-4 6.7h4.3M15.2 8.4h4l-2.4 3.3c3.6-.3 3.5 4.9.3 4.9-1.200 0-2-.5-2.4-1.300" stroke-width="1.6"/></svg></button></div><b class="v" style="display:none"></b>`;
  w.innerHTML=h;
@@ -8730,7 +8733,9 @@ function gz3Frame(){const on=App.tool==='gizmo3'&&App.mode==='edit'&&Sel.size()>
     if(pf){if(front||pf.front) fr+='M'+pf.s+'L'+s;else bk+='M'+pf.s+'L'+s;}pf={s,front};}
    const P=n.children;P[0].setAttribute('d',bk);P[1].setAttribute('d',all);P[2].setAttribute('d',fr||all);show(n,!!all);return;}
   if(ty==='m'||ty==='s'){const tip=S2(C.clone().addScaledVector(ax[k],Lw));if(!tip){show(n,false);return;}let dx=tip[0]-cx,dy=tip[1]-cy;const l=Math.hypot(dx,dy);if(l<16){show(n,false);return;}dx/=l;dy/=l;
-   if(ty==='s'){n.children[0].setAttribute('transform','translate('+f1(cx+dx*l*0.6)+' '+f1(cy+dy*l*0.6)+')');show(n,true);return;}
+   if(ty==='s'){/* cubito de verdad: orientado con los ejes del gizmo y en la misma perspectiva que la escena; se ven sus tres caras de delante, cada una con su luz */const Pc=C.clone().addScaledVector(ax[k],Lw*0.6),hs=7.5*u,qc=S2(Pc);if(!qc){show(n,false);return;}n.children[0].setAttribute('cx',f1(qc[0]));n.children[0].setAttribute('cy',f1(qc[1]));
+    const F=[0,1,2].map(j=>{const sg=ax[j].dot(eye)>=0?1:-1,a=ax[(j+1)%3],b=ax[(j+2)%3],fc=Pc.clone().addScaledVector(ax[j],sg*hs),pts=[[1,1],[-1,1],[-1,-1],[1,-1]].map(([x,y])=>S2(fc.clone().addScaledVector(a,x*hs).addScaledVector(b,y*hs)));return {pts,li:ax[j].clone().multiplyScalar(sg).dot(G3LIT(eye)),fa:Math.abs(ax[j].dot(eye))};}).sort((x,y)=>x.fa-y.fa);
+    F.forEach((f,i)=>{const e=n.children[1+i];if(f.pts.some(x=>!x)){e.setAttribute('points','');return;}e.setAttribute('points',f.pts.map(x=>f1(x[0])+','+f1(x[1])).join(' '));e.setAttribute('fill',g3Mix(G3DK[k],G3LT[k],Math.max(0,Math.min(1,0.5+0.62*f.li))));});show(n,true);return;}
    const bx=tip[0]-dx*19,by=tip[1]-dy*19,sx=cx+dx*Math.min(15,l*0.2),sy=cy+dy*Math.min(15,l*0.2),P=n.children;for(const L2 of [P[0],P[1]]){L2.setAttribute('x1',f1(sx));L2.setAttribute('y1',f1(sy));L2.setAttribute('x2',f1(L2===P[0]?tip[0]:bx));L2.setAttribute('y2',f1(L2===P[0]?tip[1]:by));}
    {/* cono: media cara en luz y media en sombra; la luz viene de arriba a la izquierda */const lit=(-dy*-0.6+dx*-0.8)>0?1:-1,t0=f1(tip[0])+','+f1(tip[1]),b0=f1(bx)+','+f1(by),c1=f1(bx-dy*7*lit)+','+f1(by+dx*7*lit),c2=f1(bx+dy*7*lit)+','+f1(by-dx*7*lit);P[2].setAttribute('points',t0+' '+b0+' '+c1);P[3].setAttribute('points',t0+' '+b0+' '+c2);}P[4].setAttribute('x',f1(tip[0]+dx*13));P[4].setAttribute('y',f1(tip[1]+dy*13));show(n,true);return;}
   n.children[0].setAttribute('x',f1(cx-9));n.children[0].setAttribute('y',f1(cy-9));n.children[1].setAttribute('x',f1(cx-7));n.children[1].setAttribute('y',f1(cy-7));show(n,true);});
@@ -8852,8 +8857,8 @@ function v104Frame(){gFrame();
 (function v104Loop(){let n=0;(function f(){requestAnimationFrame(f);if((n++%3)===0){try{v104Frame();}catch(e){}}})();})();
 
 /* ===== INTERSECCIÓN EN VIVO: la línea donde la pieza seleccionada corta a las demás, mientras se mueve y también parada ===== */
-Object.assign(L,{s_ix:['Intersección en vivo','Intersecció en viu','Live intersection'],ix_leg:['Intersección entre piezas','Intersecció entre peces','Intersection between pieces'],ix_heavy:['Piezas muy densas: la intersección se calcula al soltar','Peces molt denses: la intersecció es calcula en soltar','Very dense pieces: the intersection is computed on release'],
- ix_tt:['<b>Intersección en vivo</b><br>Dibuja la línea donde la pieza seleccionada corta a las demás, también mientras la mueves. Es solo una vista previa: no cambia el modelo.','<b>Intersecció en viu</b><br>Dibuixa la línia on la peça seleccionada talla les altres, també mentre la mous. És només una vista prèvia: no canvia el model.','<b>Live intersection</b><br>Draws the line where the selected piece cuts the others, also while you move it. Preview only: the model is not changed.']});
+Object.assign(L,{s_ix:['Arista de intersección','Aresta d\'intersecció','Intersection edge'],ix_leg:['Intersección entre piezas','Intersecció entre peces','Intersection between pieces'],ix_heavy:['Piezas muy densas: la intersección se calcula al soltar','Peces molt denses: la intersecció es calcula en soltar','Very dense pieces: the intersection is computed on release'],
+ ix_tt:['<b>Intersección en vivo</b><br>Dibuja, como una arista fina más, la línea donde la pieza seleccionada corta a las demás, también mientras la mueves. Es solo una vista previa: no cambia el modelo.','<b>Intersecció en viu</b><br>Dibuixa la línia on la peça seleccionada talla les altres, també mentre la mous. És només una vista prèvia: no canvia el model.','<b>Live intersection</b><br>Draws the line where the selected piece cuts the others, also while you move it. Preview only: the model is not changed.']});
 if(S.ixLive===undefined) S.ixLive=true;
 const IX={el:null,segs:new Float64Array(0),n:0,sig:'',cam:'',loc:new Map(),wld:new Map(),heavy:false,fr:0};
 function ixLocal(def){const d=App.model.defs.get(def);if(!d) return null;const k=def+':'+d.model.f.size+':'+d.model.v.size+':'+d.model.nid+':'+d.model.ins.size;let c=IX.loc.get(def);if(c&&c.k===k) return c;
@@ -8894,23 +8899,18 @@ function ixCompute(){const m=App.model,live=!!(LIVE.key&&LIVE.M),copy=live&&/c(v
    for(const i of fa){const p=i*6,t=A.bb;for(const j of fb){const q=j*6,u=Bw.bb;if(t[p]>u[q+3]||u[q]>t[p+3]||t[p+1]>u[q+4]||u[q+1]>t[p+4]||t[p+2]>u[q+5]||u[q+2]>t[p+5]) continue;
      if(ixTT(A.w,i*9,Bw.w,j*9,seg,0)) out.push(seg[0],seg[1],seg[2],seg[3],seg[4],seg[5]);}}}}
  IX.segs=Float64Array.from(out);IX.n=out.length/6;}
-function ixEl(){if(IX.el) return IX.el;const w=document.createElement('div');w.id='ixov';document.body.appendChild(w);IX.el=w;
- const st=document.createElement('style');st.textContent='#ixov{position:fixed;left:0;top:0;width:0;height:0;z-index:21;pointer-events:none}#ixov svg{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:visible;pointer-events:none}#ixov path{fill:none;stroke-linecap:round;stroke-linejoin:round}#ixov .h{stroke:rgba(10,12,16,.55);stroke-width:4.5}#ixov .l{stroke:var(--acc,#ff9127);stroke-width:2.2}#ixov .lg{position:fixed;display:none;align-items:center;gap:7px;padding:3px 9px;border-radius:10px;background:rgba(20,22,26,.82);color:#fff;font:600 11.5px/1.3 system-ui,sans-serif;white-space:nowrap}#ixov .lg i{width:20px;height:0;border-top:2.5px solid var(--acc,#ff9127);border-radius:2px}';document.head.appendChild(st);
- w.innerHTML='<svg><path class="h"/><path class="l"/></svg><div class="lg"><i></i><span></span></div>';return w;}
+/* se dibuja como una arista interior más: línea fina del color y el grosor de las aristas, dentro de la escena (las caras la tapan igual que a cualquier arista) */
+function ixShow(on){const o=IX.obj;if(!on){if(o&&o.visible){o.visible=false;dirty=true;}return;}
+ const P=IX.segs,col=themeVal('edge')||'#1c2536',w=Math.max(0.5,+S.edge||1);
+ if(!IX.obj){IX.mat=lmat({color:new THREE.Color(col),linewidth:w});IX.obj=new LineSegments2(new LineSegmentsGeometry(),IX.mat);IX.obj.renderOrder=2;IX.obj.frustumCulled=false;scene.add(IX.obj);}
+ const g=new LineSegmentsGeometry();g.setPositions(Array.from(P.subarray(0,IX.n*6)));try{IX.obj.geometry.dispose();}catch(e){}IX.obj.geometry=g;IX.mat.color.set(col);IX.mat.linewidth=w;try{IX.mat.resolution.copy(MV.edgeMat.resolution);}catch(e){}IX.obj.visible=true;dirty=true;}
 function ixFrame(){const on=S.ixLive!==false&&App.mode==='edit'&&Sel.i.size>0&&!(App.preview&&!App.preview._live)&&!(typeof PH!=='undefined'&&PH.run);
- if(!on){if(IX.el&&IX.shown){IX.shown=false;IX.el.style.display='none';}IX.sig='';return;}
+ if(!on){ixShow(false);IX.sig='';return;}
  const m=App.model,live=!!(LIVE.key&&LIVE.M);IX.fr++;
- if(live||IX.fr%6===0||!IX.sig){let sig=(live?LIVE.key:'')+'|'+m.ins.size+'|'+(App.hist&&App.hist.u?App.hist.u.length:0)+'|'+(App.ctx?App.ctx.iid:'');for(const id of Sel.i){const i=m.ins.get(id);if(i) sig+='|'+id+':'+i.def+':'+i.m[12].toFixed(1)+','+i.m[13].toFixed(1)+','+i.m[14].toFixed(1)+','+i.m[0].toFixed(3)+','+i.m[5].toFixed(3)+','+i.m[10].toFixed(3)+','+i.m[1].toFixed(3);}
-  if(sig!==IX.sig){IX.sig=sig;try{ixCompute();}catch(e){console.warn(e);IX.n=0;}IX.cam='';}}
- const el=ixEl(),cam=Nav.camera,r=cv.getBoundingClientRect();if(!IX.n){if(IX.shown){IX.shown=false;el.style.display='none';}return;}
- const E=cam.matrixWorldInverse.elements,Pm=cam.projectionMatrix.elements,ck=E[0].toFixed(5)+E[5].toFixed(5)+E[9].toFixed(5)+E[12].toFixed(2)+E[13].toFixed(2)+E[14].toFixed(2)+Pm[0].toFixed(5)+Pm[5].toFixed(5)+r.left+','+r.top+','+r.width+','+IX.n+IX.sig.length;
- if(!IX.shown){IX.shown=true;el.style.display='';IX.cam='';}if(ck===IX.cam) return;IX.cam=ck;
- const M=new Float64Array(16);for(let c=0;c<4;c++) for(let rr=0;rr<4;rr++){let s=0;for(let k=0;k<4;k++) s+=Pm[k*4+rr]*E[c*4+k];M[c*4+rr]=s;}
- const S2=IX.segs,W=r.width,H=r.height;let d='';const pr=(x,y,z)=>{const w=M[3]*x+M[7]*y+M[11]*z+M[15];if(w<=1e-6) return null;return [r.left+((M[0]*x+M[4]*y+M[8]*z+M[12])/w+1)*0.5*W,r.top+(1-(M[1]*x+M[5]*y+M[9]*z+M[13])/w)*0.5*H];};
- for(let i=0;i<IX.n;i++){const o=i*6,a=pr(S2[o],S2[o+1],S2[o+2]),b=pr(S2[o+3],S2[o+4],S2[o+5]);if(!a||!b) continue;d+='M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+'L'+b[0].toFixed(1)+' '+b[1].toFixed(1);}
- const P=el.querySelectorAll('path');P[0].setAttribute('d',d);P[1].setAttribute('d',d);
- const lg=el.querySelector('.lg');if(d){lg.style.display='flex';lg.lastChild.textContent=t('ix_leg')+(IX.heavy?' · '+t('ix_heavy'):'');lg.style.left=(r.left+12)+'px';lg.style.top=(r.bottom-64)+'px';}else lg.style.display='none';}
+ if(live||IX.fr%6===0||!IX.sig){let sig=(live?LIVE.key:'')+'|'+m.ins.size+'|'+(App.hist&&App.hist.u?App.hist.u.length:0)+'|'+(App.ctx?App.ctx.iid:'')+'|'+S.theme+'|'+S.edge;for(const id of Sel.i){const i=m.ins.get(id);if(i) sig+='|'+id+':'+i.def+':'+i.m[12].toFixed(1)+','+i.m[13].toFixed(1)+','+i.m[14].toFixed(1)+','+i.m[0].toFixed(3)+','+i.m[5].toFixed(3)+','+i.m[10].toFixed(3)+','+i.m[1].toFixed(3);}
+  if(sig!==IX.sig){IX.sig=sig;try{ixCompute();}catch(e){console.warn(e);IX.n=0;}if(IX.n) ixShow(true);else ixShow(false);}}}
 (function ixLoop(){requestAnimationFrame(ixLoop);try{ixFrame();}catch(e){}})();
+window.__IX=IX;
 
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
