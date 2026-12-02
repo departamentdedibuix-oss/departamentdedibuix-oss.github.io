@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.89.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.90.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.89.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.90.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.89.1', APP='infoGEOMETRIA3D';
+const VERSION='0.90.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4553,16 +4553,22 @@ function envCube(sz,soft){const k=sz+'|'+soft+'|'+(S.theme||'');if(ENV[k]) retur
  const T=new THREE.CubeTexture(imgs);if(THREE.SRGBColorSpace) T.colorSpace=THREE.SRGBColorSpace;T.needsUpdate=true;ENV[k]=T;return T;}
 /* acabado arcilla (como el material de ZBrush): un matcap claro generado aquí; la luz viene de arriba a la izquierda y de frente, sigue a la cámara; sombras cálidas suaves, sin negro */
 /* matcaps (como los materiales de ZBrush), generados aquí: «arc» arcilla clara y cálida; «gri» gris de modelado, con los bordes oscuros y un brillo arriba */
+const VOLS=[{dk:0,hz:0,bn:0,w:0,g:1,rim:0,rp:2.5,sp:0,sn:30,cm:1,cd:1,cf:0,cg:0},
+ {dk:.04,hz:.12,bn:.10,w:.12,g:1.15,rim:.16,rp:2.6,sp:.03,sn:28,cm:.96,cd:.86,cf:.06,cg:.10},
+ {dk:.08,hz:.18,bn:.14,w:.18,g:1.3,rim:.26,rp:2.4,sp:.06,sn:32,cm:.92,cd:.74,cf:.14,cg:.25},
+ {dk:.14,hz:.24,bn:.18,w:.22,g:1.45,rim:.38,rp:2.2,sp:.10,sn:40,cm:.88,cd:.62,cf:.24,cg:.45}];
+const volLv=()=>{const v=S.vol==null?VOL_DEF:+S.vol;return v>=0&&v<VOLS.length?Math.round(v):VOL_DEF;},volP=()=>VOLS[volLv()],VOL_DEF=2;
+const VOLU={K:{value:new THREE.Vector4(0,0,2.5,30)},L:{value:new THREE.Vector3(0,0,1)}};
 const CAPS={arc:{L:[-0.42,0.52,0.74],wrap:0.3,g:1.25,lit:[248,243,237],mid:[214,203,195],dk:[160,143,134],fe:2.5,fk:0.16,s1:24,k1:22,s2:5,k2:8},
  gri:{L:[-0.45,0.45,0.77],S:[-0.15,0.8,0.58],wrap:0.25,g:1,lit:[168,168,170],mid:[122,122,124],dk:[80,80,82],fe:1.8,fk:0.55,s1:45,k1:70,s2:6,k2:10},
  arm:{L:[-0.45,0.45,0.77],S:[-0.15,0.8,0.58],wrap:0.25,g:1,lit:[200,150,116],mid:[152,106,78],dk:[96,64,46],fe:1.8,fk:0.5,s1:45,k1:45,s2:6,k2:8,topo:'#6b4532'},
  cer:{L:[-0.45,0.45,0.77],S:[-0.15,0.8,0.58],wrap:0.25,g:1,lit:[222,128,104],mid:[172,80,62],dk:[104,42,34],fe:1.8,fk:0.5,s1:45,k1:70,s2:12,k2:18,topo:'#7c2c24'}},CAPT={};
-function capTex(k){if(CAPT[k]) return CAPT[k];const P=CAPS[k]||CAPS.arc,sz=256,c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d'),im=g.createImageData(sz,sz);
+function capTex(k){const lv=k==='arc'?volLv():0,ck=k+'|'+lv;if(CAPT[ck]) return CAPT[ck];let P=CAPS[k]||CAPS.arc;if(lv){const Q=VOLS[lv];P={...P,mid:P.mid.map(v=>v*Q.cm),dk:P.dk.map(v=>v*Q.cd),fk:P.fk+Q.cf,g:P.g+Q.cg};}const sz=256,c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d'),im=g.createImageData(sz,sz);
  const L=new V3(...P.L).normalize(),H=(P.S?new V3(...P.S):L.clone().add(new V3(0,0,1))).normalize();
  for(let y=0;y<sz;y++) for(let x=0;x<sz;x++){let u=2*(x+.5)/sz-1,v=1-2*(y+.5)/sz;const r=Math.hypot(u,v);if(r>0.999){u/=r/0.999;v/=r/0.999;}const nz=Math.sqrt(Math.max(0,1-u*u-v*v)),N=new V3(u,v,nz);
   const d=Math.max(0,(N.dot(L)+P.wrap)/(1+P.wrap)),sh=Math.pow(d,P.g),fr=Math.pow(1-nz,P.fe),dh=Math.max(0,N.dot(H)),sp=Math.pow(dh,P.s1)*P.k1+Math.pow(dh,P.s2)*P.k2;
   const i=(y*sz+x)*4;for(let k=0;k<3;k++){const a=sh<0.5?P.dk[k]+(P.mid[k]-P.dk[k])*sh*2:P.mid[k]+(P.lit[k]-P.mid[k])*(sh-0.5)*2;im.data[i+k]=Math.max(0,Math.min(255,a*(1-P.fk*fr)+sp));}im.data[i+3]=255;}
- g.putImageData(im,0,0);const T=new THREE.CanvasTexture(c);if(THREE.SRGBColorSpace) T.colorSpace=THREE.SRGBColorSpace;T.needsUpdate=true;CAPT[k]=T;return T;}
+ g.putImageData(im,0,0);const T=new THREE.CanvasTexture(c);if(THREE.SRGBColorSpace) T.colorSpace=THREE.SRGBColorSpace;T.needsUpdate=true;CAPT[ck]=T;return T;}
 const clayCap=()=>capTex('arc'),isCap=f=>!!CAPS[f];
 /* topología de los matcaps cálidos (arcilla marrón y cera roja): un tono más oscuro del mismo material (armónico), salvo que el usuario haya elegido su color de topología */
 const topoOfF=(f,st)=>{if(!f||(st!=='shaded'&&st!=='textured')||S.xray) return '';const c=S.custom&&S.custom[S.theme];if(c&&c.topo!==undefined) return '';const k=finOf(f.mat);return CAPS[k]?CAPS[k].topo:'';};
@@ -4585,13 +4591,15 @@ function rebuildModel(){window.__aoDirty=true;try{glowUpd();}catch(e){}window.__
  for(const c of [...MV.group.children]){MV.group.remove(c);c.geometry?.dispose();if(c.material!==MV.edgeMat&&c.material!==MV.backMat&&c.material!==MV.hidMat&&!(c.userData&&c.userData.keepMat)) c.material?.dispose?.();}
  MV.pick=[];MV.ctxPick=[];MV.triFace=[];MV.triN=[];IW.clear();const m=App.preview||App.model,st=S.faceStyle||'shaded',showSoft=st==='wire'||!!S.xray;
  const FF=new THREE.Color(themeVal('faceF')),FB=new THREE.Color(themeVal('faceB')),FH=new THREE.Color(themeVal('hidden')),FM=new THREE.Color(themeVal('mono'));
- const pos=[],cf=[],cb=[],kfa=[],kfb=[],ep=[],uv=[],tmat=[],TIDX=new Map(),TLST=[null];
+ const pos=[],cf=[],cb=[],cva=[],kfa=[],kfb=[],ep=[],uv=[],tmat=[],TIDX=new Map(),TLST=[null];
  /* aristas con estilo propio: se agrupan por color, grosor y tipo; los trazos se cortan aquí, en unidades del modelo (como la escala de línea de un CAD) */
  const EST=new Map(),eu=(()=>{try{const b=(App.model).bounds();if(b.isEmpty()) return 20;return clamp(b.getSize(new V3()).length()/220,2,400);}catch(x){return 20;}})();
  const stE=(a,b,st)=>{const k=(st.c||'')+'|'+(st.w??'')+'|'+(st.t||'solid');let B=EST.get(k);if(!B) EST.set(k,B={st,p:[]});edgePieces(new V3(a.x,a.y,a.z),new V3(b.x,b.y,b.z),st.t,eu,B.p);};
  const STUO=stuOnly(),lit=LIT(),LD=STUO?(focoKeyDir()||LIGHT):(lit||S.lightMode==='manual')?sunVec().v:LIGHT,cK=lit?.28+.4*S.sunLight/100:.42,nrm=[];MV.soft=[];MV.hard=[];
- const kOf=v=>STUO?0.3+0.08*Math.max(0,v.z):(1-cK)+cK*Math.max(0,v.dot(LD)),TN=lightTint(),kCol=(base,v)=>{const c=base.clone();if(TN.neutral||STUO) return c.multiplyScalar(kOf(v));const d=Math.max(0,v.dot(LD));c.r*=TN.amb[0]*(1-cK)+TN.sun[0]*cK*d;c.g*=TN.amb[1]*(1-cK)+TN.sun[1]*cK*d;c.b*=TN.amb[2]*(1-cK)+TN.sun[2]*cK*d;return c;};
- const spos=[],snrm=[],slk=[],cpos=[];/* sombra arrojada sobre una cara = quitarle la luz directa: queda igual de oscura que su sombra propia */const sst=x=>{const d=Math.max(0,x);return Math.min(cK*d/((1-cK)+cK*d),shadowOp());};
+ const VP=volP(),cK2=Math.min(.82,cK+VP.dk),/* luz ambiente: más del cielo que del suelo, y un poco de luz reflejada en el lado opuesto al sol (deja ver la sombra propia más oscura junto al límite) */kA=v=>(1-cK2)*((1-VP.hz)+VP.hz*v.z+VP.bn*Math.max(0,-v.dot(LD))*(1-Math.max(0,v.z))),/* luz directa, algo envolvente */kD=v=>cK2*Math.pow(Math.max(0,(v.dot(LD)+VP.w)/(1+VP.w)),VP.g);
+ VOLU.L.value.copy(LD);VOLU.K.value.set(STUO||st==='hidden'?0:VP.rim,STUO||st==='hidden'?0:VP.sp,VP.rp,VP.sn);
+ const kOf=v=>STUO?0.3+0.08*Math.max(0,v.z):kA(v)+kD(v),TN=lightTint(),kCol=(base,v)=>{const c=base.clone();if(TN.neutral||STUO) return c.multiplyScalar(kOf(v));const A=kA(v),Dd=kD(v);c.r*=TN.amb[0]*A+TN.sun[0]*Dd;c.g*=TN.amb[1]*A+TN.sun[1]*Dd;c.b*=TN.amb[2]*A+TN.sun[2]*Dd;return c;};
+ const spos=[],snrm=[],slk=[],cpos=[];/* sombra arrojada sobre una cara = quitarle la luz directa: queda igual de oscura que su sombra propia */const sst=v=>{const A=kA(v),Dd=kD(v);return Math.min(Dd/Math.max(1e-6,A+Dd),shadowOp());};
  MV.smt=[];const addF=(tris,n,tag,vns,mat,dsc)=>{/* vértice polo (la punta del cono): su normal media apunta al eje y raya la superficie; en cada triángulo toma la de sus dos vecinos */if(vns) for(let ti=0;ti<vns.length;ti++){const q=vns[ti];if(!q||q.length!==3) continue;for(let j=0;j<3;j++){const a=q[(j+1)%3],b=q[(j+2)%3];if(q[j].dot(n)<0.9&&a.dot(n)>0.97&&b.dot(n)>0.97){q[j]=a.clone().add(b).normalize();break;}}}const MT=matInfo(mat,st);let mIx=0;{/* un material por textura y acabado (mate, satinado, brillante, metálico, translúcido, espejo) */const fin0=finOf(mat),fin=(st==='shaded'||st==='textured')&&fin0&&fin0!=='mate'&&(!isCap(fin0)||clayOK())?fin0:'',op=fin==='tra'?(mat&&mat.fin?(mat.op!=null?+mat.op:null):gOp()):null,key=(MT.tex||'')+'|'+fin+(op!=null?':'+op:'');if(key!=='|'){if(!TIDX.has(key)){TIDX.set(key,TLST.length);TLST.push({tex:MT.tex||null,fin,op});}mIx=TIDX.get(key);}}const hasT=!!(mIx&&TLST[mIx].tex);if(vns) for(let ti=0;ti<tris.length;ti++){const q=vns[ti];if(q[0].dot(n)<0.99999||q[1].dot(n)<0.99999||q[2].dot(n)<0.99999) MV.smt.push({p:tris[ti],n:q,tag});}const gnd=Math.abs(n.z)>0.999&&tris.every(t=>t.every(p=>Math.abs(p.z)<0.5)),lf=lit&&n.dot(LD)>0.02;
   /* superficies curvas: los triángulos grandes se parten (solo para pintar) para que el sombreado por vértice no deje bandas, como en el cono */
   const dd=dsc!==undefined?dsc:TEXD.get(tag),T2=[],V2=[],U2=[];const sub=(t,v,u,l)=>{const e3=[t[0].distanceTo(t[1]),t[1].distanceTo(t[2]),t[2].distanceTo(t[0])],asp=Math.max(...e3)/Math.max(1e-9,Math.min(...e3));/* solo los triángulos alargados (la punta del cono) se parten: en la esfera o en una booleana no hace falta y multiplicaba los triángulos */const ok=l>=2||asp<2.5||(v[0].dot(v[1])>0.995&&v[1].dot(v[2])>0.995&&v[2].dot(v[0])>0.995);if(ok){T2.push(t);V2.push(v);U2.push(u);return;}
@@ -4600,8 +4608,8 @@ function rebuildModel(){window.__aoDirty=true;try{glowUpd();}catch(e){}window.__
    sub([t[0],P3[0],P3[2]],[v[0],N3[0],N3[2]],U([u&&u[0],W3[0],W3[2]]),l+1);sub([P3[0],t[1],P3[1]],[N3[0],v[1],N3[1]],U([W3[0],u&&u[1],W3[1]]),l+1);sub([P3[2],P3[1],t[2]],[N3[2],N3[1],v[2]],U([W3[2],W3[1],u&&u[2]]),l+1);sub([P3[0],P3[1],P3[2]],[N3[0],N3[1],N3[2]],U(W3),l+1);};
   for(let ti=0;ti<tris.length;ti++){const t=tris[ti],u=hasT?texTri(t,n,mat,dd):null;if(vns&&t.every(p=>isFinite(p.x+p.y+p.z))) sub(t,vns[ti],u,0);else{T2.push(t);V2.push(vns?vns[ti]:null);U2.push(u);}}
   tris=T2;vns=vns?V2:null;
-  for(let ti=0;ti<tris.length;ti++){const tri=tris[ti];if(!tri.every(p=>isFinite(p.x+p.y+p.z))) continue;MV.triFace.push(tag);MV.triN.push(n);tmat.push(mIx);if(lit&&!gnd) for(const p of tri) cpos.push(p.x,p.y,p.z);if(lf){/* superficie curva con la luz casi de canto: su sombra sobre sí misma sale dentada (facetas); ahí la cara ya está oscura por su orientación, así que la sombra arrojada se desvanece */const cv=vns&&vns[ti]&&vns[ti].some(q=>q.dot(n)<0.99999),nl=n.dot(LD),fd=cv?Math.min(1,Math.max(0,(nl-0.06)/0.34)):1,fz=fd*fd*(3-2*fd);tri.forEach((p,j)=>{spos.push(p.x,p.y,p.z);snrm.push(n.x,n.y,n.z);slk.push(sst((vns?vns[ti][j]:n).dot(LD))*fz);});}
-  const UVt=hasT?U2[ti]:null;for(let j=0;j<3;j++){const p=tri[j],vn=vns?vns[ti][j]:n,k=kOf(vn),kb=kOf(vn.clone().negate());let c1,c2;
+  for(let ti=0;ti<tris.length;ti++){const tri=tris[ti];if(!tri.every(p=>isFinite(p.x+p.y+p.z))) continue;MV.triFace.push(tag);MV.triN.push(n);tmat.push(mIx);if(lit&&!gnd) for(const p of tri) cpos.push(p.x,p.y,p.z);if(lf){/* superficie curva con la luz casi de canto: su sombra sobre sí misma sale dentada (facetas); ahí la cara ya está oscura por su orientación, así que la sombra arrojada se desvanece */const cv=vns&&vns[ti]&&vns[ti].some(q=>q.dot(n)<0.99999),nl=n.dot(LD),fd=cv?Math.min(1,Math.max(0,(nl-0.06)/0.34)):1,fz=fd*fd*(3-2*fd);tri.forEach((p,j)=>{spos.push(p.x,p.y,p.z);snrm.push(n.x,n.y,n.z);slk.push(sst(vns?vns[ti][j]:n)*fz);});}
+  const UVt=hasT?U2[ti]:null,cvT=vns&&vns[ti]&&vns[ti].some(q=>q.dot(n)<0.99999)?1:0;for(let j=0;j<3;j++){cva.push(cvT);const p=tri[j],vn=vns?vns[ti][j]:n,k=kOf(vn),kb=kOf(vn.clone().negate());let c1,c2;
    if(st==='hidden'){c1=FH;c2=FH;}else if(st==='mono'){c1=kCol(FM,vn);c2=kCol(FM,vn.clone().negate());}else if(mIx&&isCap(TLST[mIx].fin)){c1=(MT.col||FF).clone().multiplyScalar(0.86+0.14*Math.max(0,vn.dot(LD)));c2=kCol(FB,vn.clone().negate());}else{c1=kCol(MT.col||FF,vn);c2=kCol(FB,vn.clone().negate());}
    if(UVt&&UVt[j]){const q=UVt[j];uv.push(q[0],q[1]);}else uv.push(0,0);kfa.push(st==='hidden'?1:(mIx&&isCap(TLST[mIx].fin))?0.86+0.14*Math.max(0,vn.dot(LD)):kOf(vn));kfb.push(st==='hidden'?1:kOf(vn.clone().negate()));pos.push(p.x,p.y,p.z);nrm.push(vn.x,vn.y,vn.z);cf.push(c1.r,c1.g,c1.b);cb.push(c2.r,c2.g,c2.b);}}};
  let TEXD=new Map();if(st==='textured'){try{TEXD=texSurf(m);}catch(e){console.warn(e);}}
@@ -4623,7 +4631,7 @@ function rebuildModel(){window.__aoDirty=true;try{glowUpd();}catch(e){}window.__
  if(pos.length){
   const pa=new THREE.Float32BufferAttribute(pos,3);
   const g1=new THREE.BufferGeometry();g1.setAttribute('position',pa);g1.setAttribute('color',new THREE.Float32BufferAttribute(cf,3));g1.computeBoundingSphere();
-  const g2=new THREE.BufferGeometry();g2.setAttribute('position',pa);g2.setAttribute('color',new THREE.Float32BufferAttribute(cb,3));g2.computeBoundingSphere();g1.setAttribute('kf',new THREE.Float32BufferAttribute(kfa,1));g2.setAttribute('kf',new THREE.Float32BufferAttribute(kfb,1));
+  const g2=new THREE.BufferGeometry();g2.setAttribute('position',pa);g2.setAttribute('color',new THREE.Float32BufferAttribute(cb,3));g2.computeBoundingSphere();g1.setAttribute('kf',new THREE.Float32BufferAttribute(kfa,1));g1.setAttribute('cv',new THREE.Float32BufferAttribute(cva,1));g2.setAttribute('kf',new THREE.Float32BufferAttribute(kfb,1));
   const xr=!!S.xray&&st!=='wire',mo={vertexColors:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1,transparent:xr,opacity:xr?.45:1,depthWrite:!xr,/* las caras del modelo marcan sus píxeles: el suelo que recoge sombras no se pinta encima de ellas */stencilWrite:!xr,stencilRef:1,stencilFunc:THREE.AlwaysStencilFunc,stencilZPass:THREE.ReplaceStencilOp};
   const na=new THREE.Float32BufferAttribute(nrm,3);g1.setAttribute('normal',na);g2.setAttribute('normal',na);
   let fmat=stuPatch(new THREE.MeshBasicMaterial({...mo,side:THREE.FrontSide}));
@@ -11493,14 +11501,16 @@ const STU={n:{value:0},p:{value:[0,1,2,3].map(()=>new THREE.Vector3())},c:{value
 /* las caras se pintan con su color ya sombreado por el sol (por vértice); aquí se les suma, píxel a píxel, la luz de los focos */
 function stuPatch(mat){const prev=mat.onBeforeCompile,pk=mat.customProgramCacheKey,cap=!!mat.isMeshMatcapMaterial;
  mat.onBeforeCompile=(sd,r)=>{try{if(prev&&prev!==THREE.Material.prototype.onBeforeCompile) prev.call(mat,sd,r);}catch(e){console.warn(e);}
-  Object.assign(sd.uniforms,{uSn:STU.n,uSp:STU.p,uSc:STU.c,uSd:STU.d,uSco:STU.co,uSci:STU.ci,uSdc:STU.dc,uSmk:STU.mk});
-  sd.vertexShader=sd.vertexShader.replace('#include <common>','#include <common>\nattribute float kf;varying float vKf;varying vec3 vSP;varying vec3 vSN;').replace('#include <project_vertex>','#include <project_vertex>\n vKf=kf;vSP=(modelMatrix*vec4(transformed,1.0)).xyz;vSN=normalize(mat3(modelMatrix)*normal);');
+  Object.assign(sd.uniforms,{uVolK:VOLU.K,uVolL:VOLU.L,uSn:STU.n,uSp:STU.p,uSc:STU.c,uSd:STU.d,uSco:STU.co,uSci:STU.ci,uSdc:STU.dc,uSmk:STU.mk});
+  sd.vertexShader=sd.vertexShader.replace('#include <common>','#include <common>\nattribute float kf;attribute float cv;varying float vCv;varying float vKf;varying vec3 vSP;varying vec3 vSN;').replace('#include <project_vertex>','#include <project_vertex>\n vCv=cv;vKf=kf;vSP=(modelMatrix*vec4(transformed,1.0)).xyz;vSN=normalize(mat3(modelMatrix)*normal);');
   const F='uniform int uSn;uniform vec3 uSp[4];uniform vec3 uSc[4];uniform vec3 uSd[4];uniform vec4 uSco;uniform vec4 uSci;uniform vec4 uSdc;uniform float uSmk;varying float vKf;varying vec3 vSP;varying vec3 vSN;\n'+
-   'vec3 stuAcc(){vec3 N=normalize(vSN);if(!gl_FrontFacing) N=-N;vec3 a=vec3(0.0);for(int i=0;i<4;i++){if(i>=uSn) break;vec3 L=uSp[i]-vSP;float d=max(length(L),1e-3);L/=d;float nl=max(dot(N,L),0.0);float at=min(uSdc[i]*uSdc[i]/(d*d),1.3);float cn=smoothstep(uSco[i],uSci[i],dot(-L,uSd[i]));a+=uSc[i]*nl*at*cn;}return a;}';
+   'vec3 stuAcc(){vec3 N=normalize(vSN);if(!gl_FrontFacing) N=-N;vec3 a=vec3(0.0);for(int i=0;i<4;i++){if(i>=uSn) break;vec3 L=uSp[i]-vSP;float d=max(length(L),1e-3);L/=d;float nl=max(dot(N,L),0.0);float at=min(uSdc[i]*uSdc[i]/(d*d),1.3);float cn=smoothstep(uSco[i],uSci[i],dot(-L,uSd[i]));a+=uSc[i]*nl*at*cn;}return a;}\n'+
+   'uniform vec4 uVolK;uniform vec3 uVolL;varying float vCv;\n'+
+   'void volAcc(inout vec3 c){if(vCv<0.5||uVolK.x+uVolK.y<=0.0) return;vec3 N=normalize(vSN);if(!gl_FrontFacing) N=-N;vec3 V=isOrthographic?normalize(vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2])):normalize(cameraPosition-vSP);float nv=clamp(dot(N,V),0.0,1.0);c*=1.0-uVolK.x*pow(1.0-nv,uVolK.z);float nh=max(dot(N,normalize(uVolL+V)),0.0);c+=vec3(uVolK.y*pow(nh,uVolK.w))*smoothstep(-0.05,0.15,dot(N,uVolL));}';
   sd.fragmentShader=sd.fragmentShader.replace('#include <common>','#include <common>\n'+F);
   if(cap) sd.fragmentShader=sd.fragmentShader.replace('vec3 outgoingLight = diffuseColor.rgb * matcapColor.rgb;','vec3 outgoingLight = diffuseColor.rgb * matcapColor.rgb * uSmk;if(uSn>0) outgoingLight+=diffuseColor.rgb/max(vKf,0.05)*stuAcc();');
-  else sd.fragmentShader=sd.fragmentShader.replace('#include <aomap_fragment>','if(uSn>0) diffuseColor.rgb+=diffuseColor.rgb/max(vKf,0.05)*stuAcc();\n#include <aomap_fragment>');};
- mat.customProgramCacheKey=()=>'stu1|'+(pk?pk.call(mat):'');return mat;}
+  else sd.fragmentShader=sd.fragmentShader.replace('#include <aomap_fragment>','volAcc(diffuseColor.rgb);if(uSn>0) diffuseColor.rgb+=diffuseColor.rgb/max(vKf,0.05)*stuAcc();\n#include <aomap_fragment>');};
+ mat.customProgramCacheKey=()=>'stu2|'+(pk?pk.call(mat):'');return mat;}
 const FOCO={sp:[],h:null,hs:[],hk:''};
 function focoUpdate(){const on=stuOn(),F=on?focos():[],{c,R}=sceneCR(),lit=LIT();let n=0;
  for(let i=0;i<FOCO_MAX;i++){const f=F[i];let sp=FOCO.sp[i];
