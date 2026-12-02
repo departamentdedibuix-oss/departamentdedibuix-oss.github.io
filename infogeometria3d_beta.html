@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.106.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.107.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.106.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.107.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.106.1', APP='infoGEOMETRIA3D';
+const VERSION='0.107.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -7177,7 +7177,7 @@ function solidsPop(b){let p=document.getElementById('solidsPop');if(p&&p.style.d
 const MENUS={
  file:()=>[{i:'newf',k:'f_new',f:fileNew},{i:'open',k:'f_open',f:()=>$('#fileModel').click()},{i:'save',k:'f_save',f:saveModel},null,
   {i:'import',k:'m_import',sub:'imp'},{i:'export',k:'m_export',sub:'exp'}],
- imp:()=>[{i:'cube',k:'i_model',f:()=>$('#fileModel').click()},{i:'cube',k:'i_mesh',f:()=>{REF.nextModel=true;$('#fileRef').click();}},...(BETA?[]:[{i:'list',k:'i_rec',f:()=>$('#fileRec').click()}]),null,{i:'eye',k:'i_ref',f:()=>{REF.nextModel=false;$('#fileRef').click();}}],
+ imp:()=>[{i:'refimg',k:'t_refimg',f:()=>refImgToggle()},null,{i:'cube',k:'i_model',f:()=>$('#fileModel').click()},{i:'cube',k:'i_mesh',f:()=>{REF.nextModel=true;$('#fileRef').click();}},...(BETA?[]:[{i:'list',k:'i_rec',f:()=>$('#fileRec').click()}]),null,{i:'eye',k:'i_ref',f:()=>{REF.nextModel=false;$('#fileRef').click();}}],
  exp:()=>[{i:'image',k:'e_png',f:exportPNG},{i:'image',k:'e_pdf',f:exportPDF},null,{i:'cube',k:'e_model',f:saveModel},...(BETA?[]:[{i:'rec',k:'e_rec',f:exportLastRec}])],
  edit:()=>[{i:'undo',k:'undo',f:doUndo,kbd:'Ctrl+Z'},{i:'redo',k:'redo',f:doRedo,kbd:'Ctrl+Y'},null,
   {i:'xcircle',k:'ctx_erase',f:eraseSel,kbd:'Supr'},null,
@@ -7318,7 +7318,7 @@ Tools.list.align={vcbKey:'measures',
 const TB_DEF=[
  /* — izquierda, fijas: herramientas básicas a dos columnas — */
  {id:'select',key:'sec_select',side:'l',items:[{tool:'select',i:'select',k:'t_select',tt:'tt_select',kbd:'Espacio'},{tool:'eraser',i:'eraser',k:'t_eraser',tt:'tt_eraser',kbd:'E'}]},
- {id:'grp',key:'sec_group',side:'l',items:[{id:'group',i:'group',k:'ctx_group',tt:'tt_group',f:()=>makeGroup('comp')},{id:'refimg',i:'refimg',k:'t_refimg',tt:'tt_refimg',f:()=>refImgToggle()},{tool:'gizmo3',i:'t_gizmo3',k:'t_gizmo3',tt:'tt_gizmo3',kbd:'W',solo:1}]},
+ {id:'grp',key:'sec_group',side:'l',items:[{id:'group',i:'group',k:'ctx_group',tt:'tt_group',f:()=>makeGroup('comp')},{tool:'gizmo3',i:'t_gizmo3',k:'t_gizmo3',tt:'tt_gizmo3',kbd:'W'}]},
  {id:'draw',key:'sec_draw',side:'l',items:[...['line','free','rect','polygon','circle','arc'].map(tl=>({tool:tl,i:'t_'+tl,k:'t_'+tl,tt:'tt_'+tl})),{tool:'offset',i:'offset',k:'t_offset',tt:'tt_offset'},{tool:'spline',i:'spline',k:'t_spline',tt:'tt_spline'}]},
  {id:'build',key:'sec_build',side:'l',items:['extrude','revolve'].map(tl=>({tool:tl,i:tl,k:'t_'+tl,tt:'tt_'+tl}))},
  {id:'model',key:'sec_modify',side:'l',items:['move','rotate','scale','mirror'].map(tl=>({tool:tl,i:tl==='mirror'?'t_mirror':tl,k:'t_'+tl,tt:'tt_'+tl}))},
