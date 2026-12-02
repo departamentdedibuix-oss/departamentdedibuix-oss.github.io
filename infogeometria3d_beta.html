@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.104.2-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.104.3-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.104.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.104.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.104.2', APP='infoGEOMETRIA3D';
+const VERSION='0.104.3', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8700,7 +8700,7 @@ function gzEl(){if(G3.el) return G3.el;const w=document.createElement('div');w.i
   else{if(g.solo) return;const f=Math.max(0.02,Math.exp(((e.clientX-g.x)-(e.clientY-g.y))/170));M=MX.about(MX.S(f,f,f),C0);txt='×'+f.toFixed(2);}
   if(!M||!M.every(x=>isFinite(x))) return;g.M=M;g.txt=txt;
   if(g.solo){/* candado abierto: solo se lleva el gizmo */if(g.ty==='r') G3.ax=g.ax0.map(v=>MX.dir(M,v).normalize());else G3.C=MX.ap(M,C0);return;}
-  D();});
+  if(!g.raf){g.raf=requestAnimationFrame(()=>{g.raf=0;if(G3.drag===g) D();});}});
  const up=e=>{const g=G3.drag;if(!g||(e.pointerId!=null&&e.pointerId!==g.id)) return;G3.drag=null;g.h.classList.remove('on');try{g.h.releasePointerCapture(g.id);}catch(x){}
   if(g.solo||!g.M||!g.moved||e.type==='pointercancel'){if(!g.solo){try{liveEnd();}catch(x){}}D();return;}gzCommit(g.M,g.ty==='r');};
  w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
@@ -8724,7 +8724,7 @@ function gz3Frame(){const on=App.tool==='gizmo3'&&App.mode==='edit'&&Sel.size()>
  const c=scr(C),u=gzUnit(C);if(!c||!u){el.style.display='none';return;}el.style.display='';
  const r=cv.getBoundingClientRect(),ox=r.left,oy=r.top,PX=G3.PX,Lw=PX*u,eye=gzEye(C),S2=p=>{const q=scr(p);return q?[ox+q.x,oy+q.y]:null;},cx=ox+c.x,cy=oy+c.y,f1=x=>x.toFixed(1);
  const G=el.querySelectorAll('g[data-h]'),show=(n,v)=>{const s=v?'':'none';if(n.style.display!==s) n.style.display=s;};
- G.forEach(n=>{const id=n.dataset.h,ty=id[0],k=+id[1]||0,act=!g||g.h===n;if(!act){show(n,false);return;}
+ G.forEach(n=>{const id=n.dataset.h,ty=id[0],k=+id[1]||0,act=!g||g.h===n||g.solo;if(!act){show(n,false);return;}
   if(ty==='r'){const a=ax[(k+1)%3],b=ax[(k+2)%3],R=Lw*0.8;let fr='',bk='',all='',pf=null;for(let i=0;i<=72;i++){const th=i/72*Math.PI*2,d=a.clone().multiplyScalar(Math.cos(th)).addScaledVector(b,Math.sin(th)),q=S2(C.clone().addScaledVector(d,R));if(!q){pf=null;continue;}const front=d.dot(eye)>=-0.02,s=f1(q[0])+' '+f1(q[1]);all+=(all?'L':'M')+s;
     if(pf){if(front||pf.front) fr+='M'+pf.s+'L'+s;else bk+='M'+pf.s+'L'+s;}pf={s,front};}
    const P=n.children;P[0].setAttribute('d',bk);P[1].setAttribute('d',all);P[2].setAttribute('d',fr||all);show(n,!!all);return;}
@@ -8747,6 +8747,9 @@ Tools.list.gizmo3={vcbKey:'measures',noVcb:1,copyable:1,copy:false,
  move(){Inf.cur=null;},
  preview(){const g=G3.drag;if(!g||!g.M||g.solo) return NONE;return {polys:xfPolys(g.M),measure:g.txt||'',label:copyLbl(this)};},
  hint(){return 'h_gizmo3';}};
+
+/* el gizmo se dibuja con su propio reloj: la escena 3D solo se repinta cuando cambia, y el gizmo (botones, candado, moverlo solo) tiene que responder al instante */
+(function g3Loop(){requestAnimationFrame(g3Loop);try{if(App.tool==='gizmo3'||(G3.el&&G3.el.style.display!=='none')) gz3Frame();}catch(e){}})();
 
 /* ===== v0.104: Grupo único (enlazado con sus copias) · Booleana en un solo botón con panel · Sobre superficie en un desplegable ===== */
 Object.assign(L,{ctx_group:['Grupo','Grup','Group'],toast_comp:['Grupo creado','Grup creat','Group created'],p_kind_comp:['Grupo','Grup','Group'],ctx_uniq:['Hacer único','Fer únic','Make unique'],
@@ -8844,6 +8847,8 @@ const SURFS={last:'sline',shown:''};
 function v104Frame(){gFrame();
  if(App.tool==='bool'&&App.mode==='edit'){if(!BL.on) blStart();}else if(BL.on){BL.on=false;BL.O=[];BL.segs.clear();if(BL.el) BL.el.style.display='none';}
  const act=SURFT.includes(App.tool);if(act) SURFS.last=App.tool;const k=SURFS.last+(act?'+':'-');if(k!==SURFS.shown){const b=document.querySelector('#ltb [data-tbid="onsurf"]');if(b){SURFS.shown=k;b.classList.toggle('on',act);b.innerHTML=(ICON[SURFS.last]||ICON['t_'+SURFS.last]||'')+'<i class="car"></i>';}}}
+
+(function v104Loop(){let n=0;(function f(){requestAnimationFrame(f);if((n++%3)===0){try{v104Frame();}catch(e){}}})();})();
 
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
