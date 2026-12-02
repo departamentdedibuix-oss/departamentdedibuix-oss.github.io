@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.107.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.108.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.107.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.108.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.107.1', APP='infoGEOMETRIA3D';
+const VERSION='0.108.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -7330,10 +7330,10 @@ const TB_DEF=[
  {id:'navb',key:'tb_nav',side:'l',items:[{tool:'orbit',i:'orbit',k:'t_orbit'},{tool:'pan',i:'pan',k:'t_pan'},{tool:'zoom',i:'zoom',k:'t_zoom'},{id:'fit',i:'fit',k:'t_fit',f:()=>fitAll('button')}]},
  /* — izquierda, desplegables con el botón PRO — */
  /* — PRO: por lo que hace cada herramienta. Todas con su botón; solo los sólidos rápidos van juntos en uno — */
- {id:'psurf',key:'sec_surf',side:'p',items:[{tool:'loft',i:'t_loft',k:'t_loft',tt:'tt_loft'},{tool:'skin',i:'t_skin',k:'t_skin',tt:'tt_skin'},{tool:'struct',i:'t_struct',k:'t_struct',tt:'tt_struct'},{tool:'terrain',i:'terrain',k:'t_terrain',tt:'tt_terrain'}]},
+ {id:'psurf',key:'sec_surf',side:'p',items:[{tool:'loft',i:'t_loft',k:'t_loft',tt:'tt_loft'},{tool:'skin',i:'t_skin',k:'t_skin',tt:'tt_skin'},{tool:'struct',i:'t_struct',k:'t_struct',tt:'tt_struct'},{tool:'selt',i:'t_selt',k:'t_selt',tt:'tt_selt'}]},
  {id:'pedge',key:'sec_edges',side:'p',items:[{tool:'fillet',i:'t_fillet',k:'t_fillet',tt:'tt_fillet'},{tool:'chamfer',i:'t_chamfer',k:'t_chamfer',tt:'tt_chamfer'},{tool:'soften',i:'t_soften',k:'t_soften',tt:'tt_soften'},{tool:'subdiv',i:'subdiv',k:'t_subdiv',tt:'tt_subdiv'}]},
  {id:'pdef',key:'sec_deform',side:'p',items:[{tool:'ffd',i:'ffd',k:'t_ffd',tt:'tt_ffd',wide:1},{tool:'bend',i:'t_bend',k:'t_bend',tt:'tt_bend'},{tool:'twist',i:'t_twist',k:'t_twist',tt:'tt_twist'},{tool:'taper',i:'t_taper',k:'t_taper',tt:'tt_taper'},{tool:'shear',i:'t_shear',k:'t_shear',tt:'tt_shear'}]},
- {id:'ponsurf',key:'sec_onsurf',side:'p',items:[{id:'onsurf',i:'sline',k:'sec_onsurf',tt:'tt_onsurf',dd:1,solo:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="onsurf"]');if(b) surfPop(b);}}]},
+ {id:'ponsurf',key:'sec_onsurf',side:'p',items:[{tool:'terrain',i:'terrain',k:'t_terrain',tt:'tt_terrain'},{id:'onsurf',i:'sline',k:'sec_onsurf',tt:'tt_onsurf',dd:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="onsurf"]');if(b) surfPop(b);}}]},
  {id:'bool',key:'sec_solids',side:'p',items:[{id:'solids',i:'pBox',k:'sec_prim',tt:'tt_solids',dd:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="solids"]');if(b) solidsPop(b);}},{tool:'bool',i:'t_bool',k:'t_bool',tt:'tt_bool'},{tool:'shell',i:'bShell',k:'b_shell',tt:'tt_shell'},{tool:'thick',i:'thick',k:'t_thick',tt:'tt_thick'}]},
  {id:'q_eng',key:'sec_eng',side:'p',items:['arrl','arrp','arrpath','unfold','cutpl','section'].map(tl=>({tool:tl,i:tl,k:'t_'+tl,tt:'tt_'+tl}))},
  {id:'ptube',key:'sec_tubes',side:'p',items:[{tool:'tubee',i:'tubee',k:'t_tubee',tt:'tt_tubee'},{tool:'tubef',i:'tubef',k:'t_tubef',tt:'tt_tubef'}]},
@@ -7341,7 +7341,7 @@ const TB_DEF=[
  {id:'proj',key:'tb_proj',side:'t',items:[{proj:1,i:'ortho',k:'v_pcyl'}]},
  {id:'views',key:'tb_views',side:'t',collapse:1,fixed:1,cur:()=>({iso:'vIso',front:'vFront',top:'vTop',left:'vLeft',right:'vRight',back:'vBack',bottom:'vBottom'})[App.view]||'vIso',items:[{view:'iso',i:'vIso',k:'v_iso',tt:'tt_viso',kbd:'1'},{view:'front',i:'vFront',k:'v_front',kbd:'2'},{view:'top',i:'vTop',k:'v_top',kbd:'3'},{view:'left',i:'vLeft',k:'v_left',kbd:'4'},{view:'right',i:'vRight',k:'v_right',kbd:'5'},{view:'back',i:'vBack',k:'v_back',kbd:'6'},{view:'bottom',i:'vBottom',k:'v_bottom',kbd:'7'}]},
  /* estilos: un solo botón desplegable arriba con todos (el panel lateral de estilos ya no hace falta) */
- {id:'styles',key:'tb_styles',side:'t',collapse:1,fixed:1,cur:()=>({wire:'sWire',shaded:'sShaded',textured:'sTextured'})[S.faceStyle||'shaded']||'sShaded',items:[{style:'wire',i:'sWire',k:'s_wire'},{style:'shaded',i:'sShaded',k:'s_shaded'},{style:'textured',i:'sTextured',k:'s_textured'},{tog:'xray',i:'sXray',k:'s_xray',kbd:'Y',sep:1},{tog:'backEdges',i:'sBack',k:'s_back',kbd:'O'},{tog:'showHidden',i:'sTopo',k:'v_hidden',kbd:'T'},{tog:'triView',i:'sTri',k:'s_tri'},{tog:'ghosts',i:'eye',k:'s_ghosts'}]},
+ {id:'styles',key:'tb_styles',side:'t',collapse:1,fixed:1,cur:()=>({wire:'sWire',shaded:'sShaded',textured:'sTextured'})[S.faceStyle||'shaded']||'sShaded',items:[{style:'wire',i:'sWire',k:'s_wire'},{style:'shaded',i:'sShaded',k:'s_shaded'},{style:'textured',i:'sTextured',k:'s_textured'},{tog:'xray',i:'sXray',k:'s_xray',kbd:'Y',sep:1},{tog:'backEdges',i:'sBack',k:'s_back',kbd:'O'},{tog:'showHidden',i:'sTopo',k:'v_hidden',kbd:'T'},{tog:'triView',i:'sTri',k:'s_tri'},{tog:'ghosts',i:'eye',k:'s_ghosts'},{tog:'ixLive',i:'bInter',k:'s_ix',tt:'ix_tt'}]},
  /* las sombras van aparte, en su propio botón: no se pliegan con los estilos */
  {id:'sun',key:'tb_shadows',side:'t',items:[{tog:'shadows',i:'shadow',k:'s_shadows',tt:'tt_shadows'}]},
 ];
@@ -8645,7 +8645,7 @@ Object.assign(L,{t_gizmo3:['Gizmo 3D','Gizmo 3D','3D Gizmo'],
  x_gz_m:['flecha: mover en un eje','fletxa: moure en un eix','arrow: move along an axis'],x_gz_p:['cuadrado: mover en un plano','quadrat: moure en un pla','square: move in a plane'],
  x_gz_r:['aro: girar','anell: girar','ring: rotate'],x_gz_s:['cubo: escalar en un eje','cub: escalar en un eix','cube: scale along an axis'],x_gz_u:['centro amarillo: escalar entero','centre groc: escalar sencer','yellow centre: scale everything'],
  x_gz_d:['en un cubo: simetría','en un cub: simetria','on a cube: mirror'],x_gz_sh:['giros de 15° en 15°','girs de 15° en 15°','15° rotation steps'],x_gz_alt:['mover solo el gizmo','moure només el gizmo','move the gizmo only'],x_gz_cl:['coger una pieza (Mayús: añadir)','agafar una peça (Majús: afegir)','grab a piece (Shift: add)']});
-Object.assign(ICON,{t_gizmo3:sv('<circle cx="12" cy="16.1" r="6.3" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M12 16.1V6.2" stroke="#3f84ea" stroke-width="1.8" fill="none"/><path d="M12 1.6l2.5 4.8h-5z" fill="#3f84ea" stroke="none"/><path d="M12 16.1l6.93 4" stroke="#e5493f" stroke-width="1.8" fill="none"/><path d="M22.91 22.4l-5.18-.22 2.4-4.16z" fill="#e5493f" stroke="none"/><path d="M12 16.1l-6.93 4" stroke="#2fa862" stroke-width="1.8" fill="none"/><path d="M1.09 22.4l5.18-.22-2.4-4.16z" fill="#2fa862" stroke="none"/><rect x="9.7" y="13.8" width="4.6" height="4.6" rx=".6" fill="#ffc53a" stroke="#1b1d21" stroke-width=".9"/>')});
+Object.assign(ICON,{t_gizmo3:sv('<circle cx="12" cy="15.3" r="6.3" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M12 15.3L12 6.5" stroke="#3f84ea" stroke-width="1.8" stroke-linecap="butt" fill="none"/><path d="M12 1.7L14.5 6.5L9.5 6.5z" fill="#3f84ea" stroke="none"/><path d="M12 15.3L19.621 19.7" stroke="#e5493f" stroke-width="1.8" stroke-linecap="butt" fill="none"/><path d="M23.778 22.1L18.371 21.865L20.871 17.535z" fill="#e5493f" stroke="none"/><path d="M12 15.3L4.379 19.7" stroke="#2fa862" stroke-width="1.8" stroke-linecap="butt" fill="none"/><path d="M0.222 22.1L3.129 17.535L5.629 21.865z" fill="#2fa862" stroke="none"/><rect x="9.7" y="13" width="4.6" height="4.6" rx=".6" fill="#ffc53a" stroke="#1b1d21" stroke-width=".9"/>')});
 OPT_X.gizmo3=[['Clic','x_gz_cl'],['Arrastrar','x_gz_m'],['Arrastrar ','x_gz_p'],[' Arrastrar','x_gz_r'],[' Arrastrar ','x_gz_s'],['  Arrastrar','x_gz_u'],['Doble clic','x_gz_d'],['Mayús','x_gz_sh'],['Alt','x_gz_alt'],['Esc','o_cancel']];
 {const st=document.createElement('style');st.textContent='#ltb .btn[data-tool="gizmo3"] svg{width:32px;height:32px;transform:none}';document.head.appendChild(st);}
 const G3={el:null,C:null,ax:null,key:'',solo:false,world:false,drag:null,fr:0,bc:null,settle:0,PX:108},G3COL=['#e5493f','#2fa862','#3f84ea'],G3N=['X','Y','Z'],G3PL=['YZ','XZ','XY'];
@@ -8851,6 +8851,67 @@ function v104Frame(){gFrame();
  const act=SURFT.includes(App.tool);if(act) SURFS.last=App.tool;const k=SURFS.last+(act?'+':'-');if(k!==SURFS.shown){const b=document.querySelector('#ltb [data-tbid="onsurf"]');if(b){SURFS.shown=k;b.classList.toggle('on',act);b.innerHTML=(ICON[SURFS.last]||ICON['t_'+SURFS.last]||'')+'<i class="car"></i>';}}}
 
 (function v104Loop(){let n=0;(function f(){requestAnimationFrame(f);if((n++%3)===0){try{v104Frame();}catch(e){}}})();})();
+
+/* ===== INTERSECCIÓN EN VIVO: la línea donde la pieza seleccionada corta a las demás, mientras se mueve y también parada ===== */
+Object.assign(L,{s_ix:['Intersección en vivo','Intersecció en viu','Live intersection'],ix_leg:['Intersección entre piezas','Intersecció entre peces','Intersection between pieces'],ix_heavy:['Piezas muy densas: la intersección se calcula al soltar','Peces molt denses: la intersecció es calcula en soltar','Very dense pieces: the intersection is computed on release'],
+ ix_tt:['<b>Intersección en vivo</b><br>Dibuja la línea donde la pieza seleccionada corta a las demás, también mientras la mueves. Es solo una vista previa: no cambia el modelo.','<b>Intersecció en viu</b><br>Dibuixa la línia on la peça seleccionada talla les altres, també mentre la mous. És només una vista prèvia: no canvia el model.','<b>Live intersection</b><br>Draws the line where the selected piece cuts the others, also while you move it. Preview only: the model is not changed.']});
+if(S.ixLive===undefined) S.ixLive=true;
+const IX={el:null,segs:new Float64Array(0),n:0,sig:'',cam:'',loc:new Map(),wld:new Map(),heavy:false,fr:0};
+function ixLocal(def){const d=App.model.defs.get(def);if(!d) return null;const k=def+':'+d.model.f.size+':'+d.model.v.size+':'+d.model.nid+':'+d.model.ins.size;let c=IX.loc.get(def);if(c&&c.k===k) return c;
+ const T=phTris({def,m:MX.I()},[],null,MX.I()),a=new Float64Array(T.length*9);for(let i=0;i<T.length;i++) for(let j=0;j<3;j++){const p=T[i][j];a[i*9+j*3]=p.x;a[i*9+j*3+1]=p.y;a[i*9+j*3+2]=p.z;}c={k,a};IX.loc.set(def,c);if(IX.loc.size>80) IX.loc.delete(IX.loc.keys().next().value);return c;}
+function ixWorld(L0,M){const a=L0.a,n=a.length/9,w=new Float64Array(a.length),bb=new Float64Array(n*6),B=[1e18,1e18,1e18,-1e18,-1e18,-1e18];
+ for(let i=0;i<n;i++){const o=i*9,q=i*6;bb[q]=bb[q+1]=bb[q+2]=1e18;bb[q+3]=bb[q+4]=bb[q+5]=-1e18;for(let j=0;j<3;j++){const x=a[o+j*3],y=a[o+j*3+1],z=a[o+j*3+2],X=M[0]*x+M[4]*y+M[8]*z+M[12],Y=M[1]*x+M[5]*y+M[9]*z+M[13],Z=M[2]*x+M[6]*y+M[10]*z+M[14];w[o+j*3]=X;w[o+j*3+1]=Y;w[o+j*3+2]=Z;
+   if(X<bb[q]) bb[q]=X;if(Y<bb[q+1]) bb[q+1]=Y;if(Z<bb[q+2]) bb[q+2]=Z;if(X>bb[q+3]) bb[q+3]=X;if(Y>bb[q+4]) bb[q+4]=Y;if(Z>bb[q+5]) bb[q+5]=Z;}
+  for(let c=0;c<3;c++){if(bb[q+c]<B[c]) B[c]=bb[q+c];if(bb[q+3+c]>B[3+c]) B[3+c]=bb[q+3+c];}}return {w,bb,B,n};}
+/* corte de dos triángulos (Möller): devuelve el segmento común en out, o false */
+function ixTT(A,ia,Bt,ib,out,oo){const ax=A[ia],ay=A[ia+1],az=A[ia+2],e1x=A[ia+3]-ax,e1y=A[ia+4]-ay,e1z=A[ia+5]-az,e2x=A[ia+6]-ax,e2y=A[ia+7]-ay,e2z=A[ia+8]-az;
+ const n1x=e1y*e2z-e1z*e2y,n1y=e1z*e2x-e1x*e2z,n1z=e1x*e2y-e1y*e2x,d1=-(n1x*ax+n1y*ay+n1z*az);
+ const bx=Bt[ib],by=Bt[ib+1],bz=Bt[ib+2],f1x=Bt[ib+3]-bx,f1y=Bt[ib+4]-by,f1z=Bt[ib+5]-bz,f2x=Bt[ib+6]-bx,f2y=Bt[ib+7]-by,f2z=Bt[ib+8]-bz;
+ const n2x=f1y*f2z-f1z*f2y,n2y=f1z*f2x-f1x*f2z,n2z=f1x*f2y-f1y*f2x,d2=-(n2x*bx+n2y*by+n2z*bz);
+ const l1=Math.hypot(n1x,n1y,n1z),l2=Math.hypot(n2x,n2y,n2z);if(l1<1e-9||l2<1e-9) return false;const e1=1e-7*l1,e2=1e-7*l2;
+ let u0=n2x*A[ia]+n2y*A[ia+1]+n2z*A[ia+2]+d2,u1=n2x*A[ia+3]+n2y*A[ia+4]+n2z*A[ia+5]+d2,u2=n2x*A[ia+6]+n2y*A[ia+7]+n2z*A[ia+8]+d2;
+ if(Math.abs(u0)<e2*1e3) u0=e2*1e3;if(Math.abs(u1)<e2*1e3) u1=e2*1e3;if(Math.abs(u2)<e2*1e3) u2=e2*1e3;if((u0>0&&u1>0&&u2>0)||(u0<0&&u1<0&&u2<0)) return false;
+ let v0=n1x*Bt[ib]+n1y*Bt[ib+1]+n1z*Bt[ib+2]+d1,v1=n1x*Bt[ib+3]+n1y*Bt[ib+4]+n1z*Bt[ib+5]+d1,v2=n1x*Bt[ib+6]+n1y*Bt[ib+7]+n1z*Bt[ib+8]+d1;
+ if(Math.abs(v0)<e1*1e3) v0=e1*1e3;if(Math.abs(v1)<e1*1e3) v1=e1*1e3;if(Math.abs(v2)<e1*1e3) v2=e1*1e3;if((v0>0&&v1>0&&v2>0)||(v0<0&&v1<0&&v2<0)) return false;
+ const Dx=n1y*n2z-n1z*n2y,Dy=n1z*n2x-n1x*n2z,Dz=n1x*n2y-n1y*n2x;if(Math.hypot(Dx,Dy,Dz)<1e-9*l1*l2) return false;
+ const P=IXP;ixCut(A,ia,u0,u1,u2,P,0);ixCut(Bt,ib,v0,v1,v2,P,6);
+ let s0=Dx*P[0]+Dy*P[1]+Dz*P[2],s1=Dx*P[3]+Dy*P[4]+Dz*P[5],t0=Dx*P[6]+Dy*P[7]+Dz*P[8],t1=Dx*P[9]+Dy*P[10]+Dz*P[11],a0=0,a1=3,b0=6,b1=9;
+ if(s0>s1){const q=s0;s0=s1;s1=q;a0=3;a1=0;}if(t0>t1){const q=t0;t0=t1;t1=q;b0=9;b1=6;}
+ const lo=s0>t0?a0:b0,hi=s1<t1?a1:b1,slo=Math.max(s0,t0),shi=Math.min(s1,t1);if(!(shi>slo)) return false;
+ out[oo]=P[lo];out[oo+1]=P[lo+1];out[oo+2]=P[lo+2];out[oo+3]=P[hi];out[oo+4]=P[hi+1];out[oo+5]=P[hi+2];return true;}
+const IXP=new Float64Array(12);
+function ixCut(T,i,d0,d1,d2,P,o){/* el vértice que queda solo a un lado y los dos cortes de sus aristas con el plano */let a,b,c,da,db,dc;
+ if((d0>0)===(d1>0)){a=6;b=0;c=3;da=d2;db=d0;dc=d1;}else if((d0>0)===(d2>0)){a=3;b=0;c=6;da=d1;db=d0;dc=d2;}else{a=0;b=3;c=6;da=d0;db=d1;dc=d2;}
+ const t1=da/(da-db),t2=da/(da-dc);for(let k=0;k<3;k++){const pa=T[i+a+k];P[o+k]=pa+(T[i+b+k]-pa)*t1;P[o+3+k]=pa+(T[i+c+k]-pa)*t2;}}
+function ixCompute(){const m=App.model,live=!!(LIVE.key&&LIVE.M),copy=live&&/c(v\d+)?$/.test(LIVE.key),ML=live?LIVE.M:null,sel=[...Sel.i].slice(0,8),out=[];IX.heavy=false;
+ const world=(id,M)=>{const ins=m.ins.get(id);if(!ins||ins.hid) return null;const L0=ixLocal(ins.def);if(!L0||!L0.a.length) return null;const MM=M?MX.mul(M,ins.m):ins.m,k=L0.k+'|'+MM.map(x=>(+x).toFixed(2)).join();let c=IX.wld.get(id+(M?'L':''));if(c&&c.k===k) return c.W;const W=ixWorld(L0,MM);IX.wld.set(id+(M?'L':''),{k,W});return W;};
+ if(IX.wld.size>400) IX.wld.clear();const seg=new Float64Array(6);let budget=live?260000:1500000;
+ for(const sid of sel){const A=world(sid,ML);if(!A) continue;
+  for(const [oid,oi] of m.ins){if(oid===sid&&!copy) continue;if(sel.includes(oid)&&!copy&&oid<sid) continue;if(oi.hid) continue;const Bw=world(oid,(sel.includes(oid)&&!copy)?ML:null);if(!Bw) continue;const a=A.B,b=Bw.B;
+   if(a[0]>b[3]||b[0]>a[3]||a[1]>b[4]||b[1]>a[4]||a[2]>b[5]||b[2]>a[5]) continue;
+   const fa=[],fb=[];for(let i=0;i<A.n;i++){const q=i*6,t=A.bb;if(!(t[q]>b[3]||b[0]>t[q+3]||t[q+1]>b[4]||b[1]>t[q+4]||t[q+2]>b[5]||b[2]>t[q+5])) fa.push(i);}
+   for(let i=0;i<Bw.n;i++){const q=i*6,t=Bw.bb;if(!(t[q]>a[3]||a[0]>t[q+3]||t[q+1]>a[4]||a[1]>t[q+4]||t[q+2]>a[5]||a[2]>t[q+5])) fb.push(i);}
+   if(fa.length*fb.length>budget){IX.heavy=true;continue;}budget-=fa.length*fb.length;
+   for(const i of fa){const p=i*6,t=A.bb;for(const j of fb){const q=j*6,u=Bw.bb;if(t[p]>u[q+3]||u[q]>t[p+3]||t[p+1]>u[q+4]||u[q+1]>t[p+4]||t[p+2]>u[q+5]||u[q+2]>t[p+5]) continue;
+     if(ixTT(A.w,i*9,Bw.w,j*9,seg,0)) out.push(seg[0],seg[1],seg[2],seg[3],seg[4],seg[5]);}}}}
+ IX.segs=Float64Array.from(out);IX.n=out.length/6;}
+function ixEl(){if(IX.el) return IX.el;const w=document.createElement('div');w.id='ixov';document.body.appendChild(w);IX.el=w;
+ const st=document.createElement('style');st.textContent='#ixov{position:fixed;left:0;top:0;width:0;height:0;z-index:21;pointer-events:none}#ixov svg{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:visible;pointer-events:none}#ixov path{fill:none;stroke-linecap:round;stroke-linejoin:round}#ixov .h{stroke:rgba(10,12,16,.55);stroke-width:4.5}#ixov .l{stroke:var(--acc,#ff9127);stroke-width:2.2}#ixov .lg{position:fixed;display:none;align-items:center;gap:7px;padding:3px 9px;border-radius:10px;background:rgba(20,22,26,.82);color:#fff;font:600 11.5px/1.3 system-ui,sans-serif;white-space:nowrap}#ixov .lg i{width:20px;height:0;border-top:2.5px solid var(--acc,#ff9127);border-radius:2px}';document.head.appendChild(st);
+ w.innerHTML='<svg><path class="h"/><path class="l"/></svg><div class="lg"><i></i><span></span></div>';return w;}
+function ixFrame(){const on=S.ixLive!==false&&App.mode==='edit'&&Sel.i.size>0&&!(App.preview&&!App.preview._live)&&!(typeof PH!=='undefined'&&PH.run);
+ if(!on){if(IX.el&&IX.shown){IX.shown=false;IX.el.style.display='none';}IX.sig='';return;}
+ const m=App.model,live=!!(LIVE.key&&LIVE.M);IX.fr++;
+ if(live||IX.fr%6===0||!IX.sig){let sig=(live?LIVE.key:'')+'|'+m.ins.size+'|'+(App.hist&&App.hist.u?App.hist.u.length:0)+'|'+(App.ctx?App.ctx.iid:'');for(const id of Sel.i){const i=m.ins.get(id);if(i) sig+='|'+id+':'+i.def+':'+i.m[12].toFixed(1)+','+i.m[13].toFixed(1)+','+i.m[14].toFixed(1)+','+i.m[0].toFixed(3)+','+i.m[5].toFixed(3)+','+i.m[10].toFixed(3)+','+i.m[1].toFixed(3);}
+  if(sig!==IX.sig){IX.sig=sig;try{ixCompute();}catch(e){console.warn(e);IX.n=0;}IX.cam='';}}
+ const el=ixEl(),cam=Nav.camera,r=cv.getBoundingClientRect();if(!IX.n){if(IX.shown){IX.shown=false;el.style.display='none';}return;}
+ const E=cam.matrixWorldInverse.elements,Pm=cam.projectionMatrix.elements,ck=E[0].toFixed(5)+E[5].toFixed(5)+E[9].toFixed(5)+E[12].toFixed(2)+E[13].toFixed(2)+E[14].toFixed(2)+Pm[0].toFixed(5)+Pm[5].toFixed(5)+r.left+','+r.top+','+r.width+','+IX.n+IX.sig.length;
+ if(!IX.shown){IX.shown=true;el.style.display='';IX.cam='';}if(ck===IX.cam) return;IX.cam=ck;
+ const M=new Float64Array(16);for(let c=0;c<4;c++) for(let rr=0;rr<4;rr++){let s=0;for(let k=0;k<4;k++) s+=Pm[k*4+rr]*E[c*4+k];M[c*4+rr]=s;}
+ const S2=IX.segs,W=r.width,H=r.height;let d='';const pr=(x,y,z)=>{const w=M[3]*x+M[7]*y+M[11]*z+M[15];if(w<=1e-6) return null;return [r.left+((M[0]*x+M[4]*y+M[8]*z+M[12])/w+1)*0.5*W,r.top+(1-(M[1]*x+M[5]*y+M[9]*z+M[13])/w)*0.5*H];};
+ for(let i=0;i<IX.n;i++){const o=i*6,a=pr(S2[o],S2[o+1],S2[o+2]),b=pr(S2[o+3],S2[o+4],S2[o+5]);if(!a||!b) continue;d+='M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+'L'+b[0].toFixed(1)+' '+b[1].toFixed(1);}
+ const P=el.querySelectorAll('path');P[0].setAttribute('d',d);P[1].setAttribute('d',d);
+ const lg=el.querySelector('.lg');if(d){lg.style.display='flex';lg.lastChild.textContent=t('ix_leg')+(IX.heavy?' · '+t('ix_heavy'):'');lg.style.left=(r.left+12)+'px';lg.style.top=(r.bottom-64)+'px';}else lg.style.display='none';}
+(function ixLoop(){requestAnimationFrame(ixLoop);try{ixFrame();}catch(e){}})();
 
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
