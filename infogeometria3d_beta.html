@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.108.2-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.108.3-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.108.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.108.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.108.2', APP='infoGEOMETRIA3D';
+const VERSION='0.108.3', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8858,7 +8858,7 @@ function v104Frame(){gFrame();
 
 /* ===== INTERSECCIÓN EN VIVO: la línea donde la pieza seleccionada corta a las demás, mientras se mueve y también parada ===== */
 Object.assign(L,{s_ix:['Arista de intersección','Aresta d\'intersecció','Intersection edge'],ix_leg:['Intersección entre piezas','Intersecció entre peces','Intersection between pieces'],ix_heavy:['Piezas muy densas: la intersección se calcula al soltar','Peces molt denses: la intersecció es calcula en soltar','Very dense pieces: the intersection is computed on release'],
- ix_tt:['<b>Intersección en vivo</b><br>Dibuja, como una arista fina más, la línea donde la pieza seleccionada corta a las demás, también mientras la mueves. Es solo una vista previa: no cambia el modelo.','<b>Intersecció en viu</b><br>Dibuixa la línia on la peça seleccionada talla les altres, també mentre la mous. És només una vista prèvia: no canvia el model.','<b>Live intersection</b><br>Draws the line where the selected piece cuts the others, also while you move it. Preview only: the model is not changed.']});
+ ix_tt:['<b>Intersección en vivo</b><br>Dibuja siempre, como una arista fina más, la línea donde dos grupos se cortan, también mientras mueves uno. Es solo una vista previa: no cambia el modelo.','<b>Intersecció en viu</b><br>Dibuixa la línia on la peça seleccionada talla les altres, també mentre la mous. És només una vista prèvia: no canvia el model.','<b>Live intersection</b><br>Draws the line where the selected piece cuts the others, also while you move it. Preview only: the model is not changed.']});
 if(S.ixLive===undefined) S.ixLive=true;
 const IX={el:null,segs:new Float64Array(0),n:0,sig:'',cam:'',loc:new Map(),wld:new Map(),heavy:false,fr:0};
 function ixLocal(def){const d=App.model.defs.get(def);if(!d) return null;const k=def+':'+d.model.f.size+':'+d.model.v.size+':'+d.model.nid+':'+d.model.ins.size;let c=IX.loc.get(def);if(c&&c.k===k) return c;
@@ -8887,27 +8887,32 @@ const IXP=new Float64Array(12);
 function ixCut(T,i,d0,d1,d2,P,o){/* el vértice que queda solo a un lado y los dos cortes de sus aristas con el plano */let a,b,c,da,db,dc;
  if((d0>0)===(d1>0)){a=6;b=0;c=3;da=d2;db=d0;dc=d1;}else if((d0>0)===(d2>0)){a=3;b=0;c=6;da=d1;db=d0;dc=d2;}else{a=0;b=3;c=6;da=d0;db=d1;dc=d2;}
  const t1=da/(da-db),t2=da/(da-dc);for(let k=0;k<3;k++){const pa=T[i+a+k];P[o+k]=pa+(T[i+b+k]-pa)*t1;P[o+3+k]=pa+(T[i+c+k]-pa)*t2;}}
-function ixCompute(){const m=App.model,live=!!(LIVE.key&&LIVE.M),copy=live&&/c(v\d+)?$/.test(LIVE.key),ML=live?LIVE.M:null,sel=[...Sel.i].slice(0,8),out=[];IX.heavy=false;
- const world=(id,M)=>{const ins=m.ins.get(id);if(!ins||ins.hid) return null;const L0=ixLocal(ins.def);if(!L0||!L0.a.length) return null;const MM=M?MX.mul(M,ins.m):ins.m,k=L0.k+'|'+MM.map(x=>(+x).toFixed(2)).join();let c=IX.wld.get(id+(M?'L':''));if(c&&c.k===k) return c.W;const W=ixWorld(L0,MM);IX.wld.set(id+(M?'L':''),{k,W});return W;};
- if(IX.wld.size>400) IX.wld.clear();const seg=new Float64Array(6);let budget=live?260000:1500000;
- for(const sid of sel){const A=world(sid,ML);if(!A) continue;
-  for(const [oid,oi] of m.ins){if(oid===sid&&!copy) continue;if(sel.includes(oid)&&!copy&&oid<sid) continue;if(oi.hid) continue;const Bw=world(oid,(sel.includes(oid)&&!copy)?ML:null);if(!Bw) continue;const a=A.B,b=Bw.B;
+function ixCompute(){const m=App.model,live=!!(LIVE.key&&LIVE.M),copy=live&&/c(v\d+)?$/.test(LIVE.key),ML=live?LIVE.M:null,out=[];IX.heavy=false;IX.pair=IX.pair||new Map();
+ const world=(id,M)=>{const ins=m.ins.get(id);if(!ins||ins.hid) return null;const L0=ixLocal(ins.def);if(!L0||!L0.a.length) return null;const MM=M?MX.mul(M,ins.m):ins.m,k=L0.k+'|'+MM.map(x=>(+x).toFixed(2)).join();const ck=id+(M?'L':'');let c=IX.wld.get(ck);if(c&&c.k===k) return c.W;const W=ixWorld(L0,MM);W.k=k;IX.wld.set(ck,{k,W});return W;};
+ if(IX.wld.size>600) IX.wld.clear();if(IX.pair.size>4000) IX.pair.clear();
+ /* todas las piezas (grupos) a la vista; lo que se está moviendo, en su posición en vivo; con copia, el original se queda y la copia es una pieza más */
+ const items=[];let n=0;for(const [id,ins] of m.ins){if(ins.hid) continue;if(++n>160) break;const mov=live&&Sel.i.has(id);if(mov&&copy){const a=world(id,null),b=world(id,ML);if(a) items.push(a);if(b) items.push(b);}else{const w=world(id,mov?ML:null);if(w) items.push(w);}}
+ const seg=new Float64Array(6);let budget=live?260000:2000000;
+ for(let x=0;x<items.length;x++){const A=items[x];for(let y=x+1;y<items.length;y++){const Bw=items[y],a=A.B,b=Bw.B;
    if(a[0]>b[3]||b[0]>a[3]||a[1]>b[4]||b[1]>a[4]||a[2]>b[5]||b[2]>a[5]) continue;
-   const fa=[],fb=[];for(let i=0;i<A.n;i++){const q=i*6,t=A.bb;if(!(t[q]>b[3]||b[0]>t[q+3]||t[q+1]>b[4]||b[1]>t[q+4]||t[q+2]>b[5]||b[2]>t[q+5])) fa.push(i);}
-   for(let i=0;i<Bw.n;i++){const q=i*6,t=Bw.bb;if(!(t[q]>a[3]||a[0]>t[q+3]||t[q+1]>a[4]||a[1]>t[q+4]||t[q+2]>a[5]||a[2]>t[q+5])) fb.push(i);}
-   if(fa.length*fb.length>budget){IX.heavy=true;continue;}budget-=fa.length*fb.length;
-   for(const i of fa){const p=i*6,t=A.bb;for(const j of fb){const q=j*6,u=Bw.bb;if(t[p]>u[q+3]||u[q]>t[p+3]||t[p+1]>u[q+4]||u[q+1]>t[p+4]||t[p+2]>u[q+5]||u[q+2]>t[p+5]) continue;
-     if(ixTT(A.w,i*9,Bw.w,j*9,seg,0)) out.push(seg[0],seg[1],seg[2],seg[3],seg[4],seg[5]);}}}}
+   const pk=A.k+'#'+Bw.k;let res=IX.pair.get(pk);
+   if(!res){const fa=[],fb=[];for(let i=0;i<A.n;i++){const q=i*6,t=A.bb;if(!(t[q]>b[3]||b[0]>t[q+3]||t[q+1]>b[4]||b[1]>t[q+4]||t[q+2]>b[5]||b[2]>t[q+5])) fa.push(i);}
+    for(let i=0;i<Bw.n;i++){const q=i*6,t=Bw.bb;if(!(t[q]>a[3]||a[0]>t[q+3]||t[q+1]>a[4]||a[1]>t[q+4]||t[q+2]>a[5]||a[2]>t[q+5])) fb.push(i);}
+    if(fa.length*fb.length>budget){IX.heavy=true;continue;}budget-=fa.length*fb.length;res=[];
+    for(const i of fa){const p=i*6,t=A.bb;for(const j of fb){const q=j*6,u=Bw.bb;if(t[p]>u[q+3]||u[q]>t[p+3]||t[p+1]>u[q+4]||u[q+1]>t[p+4]||t[p+2]>u[q+5]||u[q+2]>t[p+5]) continue;
+      if(ixTT(A.w,i*9,Bw.w,j*9,seg,0)) res.push(seg[0],seg[1],seg[2],seg[3],seg[4],seg[5]);}}
+    IX.pair.set(pk,res);}
+   for(let i=0;i<res.length;i++) out.push(res[i]);}}
  IX.segs=Float64Array.from(out);IX.n=out.length/6;}
 /* se dibuja como una arista interior más: línea fina del color y el grosor de las aristas, dentro de la escena (las caras la tapan igual que a cualquier arista) */
 function ixShow(on){const o=IX.obj;if(!on){if(o&&o.visible){o.visible=false;dirty=true;}return;}
  const P=IX.segs,col=themeVal('edge')||'#1c2536',w=Math.max(0.5,+S.edge||1);
  if(!IX.obj){IX.mat=lmat({color:new THREE.Color(col),linewidth:w});IX.obj=new LineSegments2(new LineSegmentsGeometry(),IX.mat);IX.obj.renderOrder=2;IX.obj.frustumCulled=false;scene.add(IX.obj);}
  const g=new LineSegmentsGeometry();g.setPositions(Array.from(P.subarray(0,IX.n*6)));try{IX.obj.geometry.dispose();}catch(e){}IX.obj.geometry=g;IX.mat.color.set(col);IX.mat.linewidth=w;try{IX.mat.resolution.copy(MV.edgeMat.resolution);}catch(e){}IX.obj.visible=true;dirty=true;}
-function ixFrame(){const on=S.ixLive!==false&&App.mode==='edit'&&Sel.i.size>0&&!(App.preview&&!App.preview._live)&&!(typeof PH!=='undefined'&&PH.run);
+function ixFrame(){const on=S.ixLive!==false&&App.mode==='edit'&&App.model.ins.size>1&&!(App.preview&&!App.preview._live)&&!(typeof PH!=='undefined'&&PH.run);
  if(!on){ixShow(false);IX.sig='';return;}
  const m=App.model,live=!!(LIVE.key&&LIVE.M);IX.fr++;
- if(live||IX.fr%6===0||!IX.sig){let sig=(live?LIVE.key:'')+'|'+m.ins.size+'|'+(App.hist&&App.hist.u?App.hist.u.length:0)+'|'+(App.ctx?App.ctx.iid:'')+'|'+S.theme+'|'+S.edge;for(const id of Sel.i){const i=m.ins.get(id);if(i) sig+='|'+id+':'+i.def+':'+i.m[12].toFixed(1)+','+i.m[13].toFixed(1)+','+i.m[14].toFixed(1)+','+i.m[0].toFixed(3)+','+i.m[5].toFixed(3)+','+i.m[10].toFixed(3)+','+i.m[1].toFixed(3);}
+ if(live||IX.fr%6===0||!IX.sig){let sig=(live?LIVE.key:'')+'|'+m.ins.size+'|'+(App.hist&&App.hist.u?App.hist.u.length:0)+'|'+(App.ctx?App.ctx.iid:'')+'|'+S.theme+'|'+S.edge;{let c=0;for(const [id,i] of m.ins){if(++c>160) break;sig+='|'+id+(i.hid?'h':'')+':'+i.def+':'+i.m[12].toFixed(1)+','+i.m[13].toFixed(1)+','+i.m[14].toFixed(1)+','+i.m[0].toFixed(3)+','+i.m[5].toFixed(3)+','+i.m[10].toFixed(3)+','+i.m[1].toFixed(3)+','+i.m[2].toFixed(3);}}for(const id of []){const i=m.ins.get(id);if(i) sig+='|'+id+':'+i.def+':'+i.m[12].toFixed(1)+','+i.m[13].toFixed(1)+','+i.m[14].toFixed(1)+','+i.m[0].toFixed(3)+','+i.m[5].toFixed(3)+','+i.m[10].toFixed(3)+','+i.m[1].toFixed(3);}
   if(sig!==IX.sig){IX.sig=sig;try{ixCompute();}catch(e){console.warn(e);IX.n=0;}if(IX.n) ixShow(true);else ixShow(false);}}}
 (function ixLoop(){requestAnimationFrame(ixLoop);try{ixFrame();}catch(e){}})();
 window.__IX=IX;
