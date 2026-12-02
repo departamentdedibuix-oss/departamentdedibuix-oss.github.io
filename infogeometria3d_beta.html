@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.103.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.104.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.103.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.104.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.103.0', APP='infoGEOMETRIA3D';
+const VERSION='0.104.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2997,11 +2997,11 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
   for(const id of fs) this.removeFace(id);
   for(const id of es){const e=this.e.get(id);if(e&&!e.faces.size) this.removeEdge(id);}
   const kind=p.kind==='comp'?'comp':'group',n=[...this.defs.values()].filter(d=>d.kind===kind).length+1;
-  const did=this.nid++;this.defs.set(did,{id:did,name:p.name||(kind==='comp'?'Componente ':'Grupo ')+n,kind,model:mm});
+  const did=this.nid++;this.defs.set(did,{id:did,name:p.name||'Grupo '+n,kind,model:mm});
   const iid=this.nid++;this.ins.set(iid,{id:iid,def:did,m:MX.I()});return iid;};
  /* hacer único: la instancia pasa a tener su propia definición (copia), y lo que se cambie en ella ya no se repite en las demás copias */
  P.uniq=function(ids){const out=[];for(const id of ids||[]){const i=this.ins.get(id);if(!i) continue;const d=this.defs.get(i.def);if(!d) continue;const mm=new Model();mm.fromJSON(JSON.parse(JSON.stringify(d.model.toJSON())));
-   const n=[...this.defs.values()].filter(x=>x.kind===d.kind).length+1,did=this.nid++;this.defs.set(did,{...d,id:did,name:d.kind==='comp'?(d.name||'Componente')+' #'+n:'Grupo '+n,model:mm});i.def=did;out.push(did);}return out;};
+   const n=[...this.defs.values()].filter(x=>x.kind===d.kind).length+1,did=this.nid++;this.defs.set(did,{...d,id:did,name:d.kind==='comp'?(d.name||'Grupo')+' #'+n:'Grupo '+n,model:mm});i.def=did;out.push(did);}return out;};
  /* ¿cuántas instancias (en todo el modelo, también dentro de otras definiciones) usan esta definición? */
  P.defUses=function(did){let n=0;for(const i of this.ins.values()) if(i.def===did) n++;for(const d of this.defs.values()) for(const i of d.model.ins.values()) if(i.def===did) n++;return n;};
  P.explode=function(ids){for(const id of ids){const i=this.ins.get(id);if(!i) continue;const d=this.defs.get(i.def);this.ins.delete(id);if(!d) continue;
@@ -4999,7 +4999,7 @@ render._i=function(){
  {const w=prWant();if(Math.abs(renderer.getPixelRatio()-w)>1e-3){renderer.setPixelRatio(w);renderer.setSize(view.clientWidth,view.clientHeight,false);}}
  updateSky();renderer.setClearColor((THEMES[S.theme]||THEMES.dark).hor);gridGroup.visible=S.grid;try{const mc=themeVal('mat');GMAT.visible=!!(S.grid&&mc);if(mc){const U=GMAT.material.uniforms;U.uNear.value.set(themeVal('glow')||mc);U.uFar.value.set(mc);U.uOut.value.set(themeVal('gnd'));}}catch(e){}try{updMant();}catch(e){}axesGroup.visible=S.axes;
  renderer.setScissorTest(false);renderer.setViewport(0,0,cv.clientWidth,cv.clientHeight);
- SELV.group.visible=!App.preview;/* la rejilla va un pelo por debajo del suelo (por encima si miras desde abajo): lo dibujado en el suelo la tapa */try{const vdz=viewDepth(),cz=Nav.pos().z;gridGroup.position.z=(cz>=0?-1:1)*Math.max(0.5,vdz*1.5e-3);/* la alfombrilla, a la misma altura que la rejilla: si no, en perspectiva su borde no coincide con la última línea */GMAT.position.z=gridGroup.position.z;}catch(e){}gridLOD();try{focoFrame();glowHandles();}catch(e){}try{l3HFrame();}catch(e){}try{gz3Frame();}catch(e){}try{phFrame();}catch(e){}AXU.res.value.set(Math.max(1,cv.clientWidth),Math.max(1,cv.clientHeight));if(Nav.ortho) GFADE.value.set(1e9,2e9);else{const vd=viewDepth();GFADE.value.set(vd*2.2,vd*6);}{const q=performance.now();updSil();PF.tS=performance.now()-q;}try{fitShadow();}catch(e){}/* el mapa de sombras solo se rehace si cambia algo que la proyecta (modelo, luz, encuadre de la sombra), no en cada fotograma al orbitar */try{if(renderer.shadowMap){renderer.shadowMap.autoUpdate=false;const sg=window.__mv+'|'+LSH.k+'|'+SUN.castShadow+'|'+SUN.position.x.toFixed(1)+','+SUN.position.y.toFixed(1)+','+SUN.position.z.toFixed(1)+'|'+(App.preview?1:0)+'|'+S.penumbra+'|'+(window.__phT||'')+'|'+((typeof LIVE!=='undefined'&&LIVE.key)||'');if(sg!==PF.sg){PF.sg=sg;renderer.shadowMap.needsUpdate=true;PF.shN++;}}}catch(e){}{const q=performance.now();if(!(S.ao&&!S.lite&&S.faceStyle!=='wire'&&!S.xray&&!REAL.fail&&REAL.render())) renderer.render(scene,Nav.camera);PF.tG=performance.now()-q;}
+ SELV.group.visible=!App.preview;/* la rejilla va un pelo por debajo del suelo (por encima si miras desde abajo): lo dibujado en el suelo la tapa */try{const vdz=viewDepth(),cz=Nav.pos().z;gridGroup.position.z=(cz>=0?-1:1)*Math.max(0.5,vdz*1.5e-3);/* la alfombrilla, a la misma altura que la rejilla: si no, en perspectiva su borde no coincide con la última línea */GMAT.position.z=gridGroup.position.z;}catch(e){}gridLOD();try{focoFrame();glowHandles();}catch(e){}try{l3HFrame();}catch(e){}try{gz3Frame();}catch(e){}try{v104Frame();}catch(e){}try{phFrame();}catch(e){}AXU.res.value.set(Math.max(1,cv.clientWidth),Math.max(1,cv.clientHeight));if(Nav.ortho) GFADE.value.set(1e9,2e9);else{const vd=viewDepth();GFADE.value.set(vd*2.2,vd*6);}{const q=performance.now();updSil();PF.tS=performance.now()-q;}try{fitShadow();}catch(e){}/* el mapa de sombras solo se rehace si cambia algo que la proyecta (modelo, luz, encuadre de la sombra), no en cada fotograma al orbitar */try{if(renderer.shadowMap){renderer.shadowMap.autoUpdate=false;const sg=window.__mv+'|'+LSH.k+'|'+SUN.castShadow+'|'+SUN.position.x.toFixed(1)+','+SUN.position.y.toFixed(1)+','+SUN.position.z.toFixed(1)+'|'+(App.preview?1:0)+'|'+S.penumbra+'|'+(window.__phT||'')+'|'+((typeof LIVE!=='undefined'&&LIVE.key)||'');if(sg!==PF.sg){PF.sg=sg;renderer.shadowMap.needsUpdate=true;PF.shN++;}}}catch(e){}{const q=performance.now();if(!(S.ao&&!S.lite&&S.faceStyle!=='wire'&&!S.xray&&!REAL.fail&&REAL.render())) renderer.render(scene,Nav.camera);PF.tG=performance.now()-q;}
  if(false){GZ.cam.position.copy(new V3(0,0,10).applyQuaternion(Nav.q));GZ.cam.quaternion.copy(Nav.q);
   renderer.autoClear=false;renderer.clearDepth();renderer.setScissorTest(true);
   renderer.setScissor(GZ.margin,GZ.margin,GZ.size,GZ.size);renderer.setViewport(GZ.margin,GZ.margin,GZ.size,GZ.size);
@@ -6343,7 +6343,7 @@ function drawOverlay(){const g=OV.ctx,d=OV.d||1;g.setTransform(1,0,0,1,0,0);g.cl
   /* mientras se dibuja un círculo o un polígono, la cruz del centro se ve desde el primer momento (la misma que queda al terminar) */
   {const T=Tools.cur;if(T&&(App.tool==='circle'||App.tool==='polygon')){if(T.C) cross(T.C,4);else if(Inf.cur&&Inf.cur.p) cross(Inf.cur.p,4);}}
   if(S.ctr!==false) for(const q of App.model.cmk||[]){const P=new V3(q[0],q[1],q[2]),s2=scr(P);if(!s2||!centerVisible(P)) continue;cross(P,4);g.beginPath();g.arc(s2.x,s2.y,5,0,7);g.stroke();}}
- cornerUI();try{if(RND().fug&&!Nav.ortho&&!RNDJOB) drawFugas(g,Nav.camera,cv.clientWidth,cv.clientHeight,scr);}catch(e){}const T=Tools.cur,lg=$('#inflegend');if(!T||App.mode!=='edit'){lg.style.display='none';liveEnd();return;}lg.style.display=(App.tool==='paint'||App.tool==='gizmo3')?'none':'';const TH=THEMES[S.theme]||THEMES.dark;
+ cornerUI();try{if(RND().fug&&!Nav.ortho&&!RNDJOB) drawFugas(g,Nav.camera,cv.clientWidth,cv.clientHeight,scr);}catch(e){}const T=Tools.cur,lg=$('#inflegend');if(!T||App.mode!=='edit'){lg.style.display='none';liveEnd();return;}lg.style.display=(App.tool==='paint'||App.tool==='gizmo3'||App.tool==='bool')?'none':'';const TH=THEMES[S.theme]||THEMES.dark;
  LIVE.used=false;const inf=Inf.cur,pv=T.preview?T.preview():NONE;if(!LIVE.used) liveEnd();
  /* marca «se hará una copia»: un + macizo, con el mismo lenguaje que las marcas de selección (oscuro con filo blanco, sin círculo ni amarillo) */
  if(inf&&inf.mx!=null&&(T.copy||T.nf)){const bx=inf.mx+13,by=inf.my-12,a=5.5,h=1.7;g.setLineDash([]);g.lineJoin='miter';g.beginPath();g.moveTo(bx-h,by-a);g.lineTo(bx+h,by-a);g.lineTo(bx+h,by-h);g.lineTo(bx+a,by-h);g.lineTo(bx+a,by+h);g.lineTo(bx+h,by+h);g.lineTo(bx+h,by+a);g.lineTo(bx-h,by+a);g.lineTo(bx-h,by+h);g.lineTo(bx-a,by+h);g.lineTo(bx-a,by-h);g.lineTo(bx-h,by-h);g.closePath();g.strokeStyle='#ffffff';g.lineWidth=2.4;g.stroke();g.fillStyle='#10233a';g.fill();}
@@ -6794,7 +6794,7 @@ function openCtx(cx,cy){const hit=pickEntity(cx,cy);
  const items=has?[
    ['info','ctx_info',entityInfo],['trash','ctx_erase',eraseSel,'Supr'],['eye','ctx_hide',()=>{App.hist.exec('flag',{e:[...Sel.e],f:[...Sel.f],i:[...Sel.i],k:'hid'});Sel.clear();snd('lo');}],...(anyHid?[['eye','ctx_unhide',()=>{App.hist.exec('flag',{all:true,k:'unhide'});snd();}]]:[]),
    ['select','ctx_selall',selectAll,'Ctrl+A'],['invert','ctx_invert',invertSel,'Ctrl+Mayús+I'],null,
-   ['group','ctx_group',()=>makeGroup('group'),'U'],['comp','ctx_comp',()=>makeGroup('comp'),'G'],['comp','ctx_uniq',uniqable.length?()=>{try{App.hist.exec('uniq',{i:uniqable});snd();toast(t('toast_uniq'));}catch(x){}}:null],...(Sel.i.size?[['cube','ctx_explode',explodeSel]]:[]),null,
+   ['group','ctx_group',()=>makeGroup('comp'),'G'],['comp','ctx_uniq',uniqable.length?()=>{try{App.hist.exec('uniq',{i:uniqable});snd();toast(t('toast_uniq'));}catch(x){}}:null],...(Sel.i.size?[['cube','ctx_explode',explodeSel]]:[]),null,
    ...(Sel.f.size?[['flipN','ctx_flip',()=>{App.hist.exec('flip',{f:[...Sel.f]});snd();}],['unifyN','ctx_unify',()=>{const m=App.model;App.hist.exec('orient',{f:[...Sel.f]});snd();toast(t('toast_unify').replace('{n}',m._oriN||0));}]]:[]),
    /* suavizar aristas de lo seleccionado: abre la herramienta con su ángulo, ya aplicada a la selección */...(Sel.f.size||Sel.e.size||Sel.i.size?[['t_soften','ctx_soften',()=>{setTool('soften');snd();}]]:[]),
    /* siempre a la vista; activo con dos o más cosas (caras sueltas, grupos o las dos) */...[['bInter','ctx_intersect',Sel.f.size+Sel.i.size>=2?()=>{const m=App.model;App.hist.exec('intersect',{f:[...Sel.f],i:[...Sel.i]});const n=m._ixN||0;Sel.clear();snd(n?'':'lo');toast(n?t('toast_ix').replace('{n}',ixDesc(m._ixD,n)):t('toast_ix0'));}:null]],
@@ -7057,7 +7057,7 @@ addEventListener('keydown',e=>{
  else if(k==='o'){toggleOpt('backEdges');toast(t('s_back')+(S.backEdges?' ✓':' ✕'));}else if(k==='t'){toggleOpt('showHidden');toast(t('v_hidden')+(S.showHidden?' ✓':' ✕'));}else if(k==='y'){/* rayos X con la Y (la X se escribe en las fórmulas de copias, x4, x5…) */toggleOpt('xray');toast(t('s_xray')+(S.xray?' ✓':' ✕'));}else if(k==='v') setTool('revolve');else if(k==='h') setTool('pan');
  else if(k==='l') setTool('line');else if(k==='r') setTool('rect');else if(k==='c') setTool('circle');else if(k==='a') setTool('arc');else if(k==='n') setTool('polygon');else if(k==='e') setTool('eraser');
  else if({m:'move',q:'rotate',s:'scale',p:'extrude',f:'offset',w:'gizmo3'}[k]) setTool({m:'move',q:'rotate',s:'scale',p:'extrude',f:'offset',w:'gizmo3'}[k]);
- else if(k==='g') makeGroup('comp');else if(k==='u') makeGroup('group');
+ else if(k==='g'||k==='u') makeGroup('comp');
  else if(k==='b') setTool('paint');else if(k==='d') setTool('dim');
  else if(k==='z'&&e.shiftKey) fitAll('key');else if(k==='z') setTool('zoom');
 
@@ -7118,7 +7118,7 @@ const DROPCUR="url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 addEventListener('keydown',e=>{if(e.key==='Alt'&&App.tool==='paint'){cv.style.cursor=DROPCUR;e.preventDefault();}});
 addEventListener('keyup',e=>{if(e.key==='Alt'&&App.tool==='paint'){e.preventDefault();setCursor();}});
 addEventListener('blur',()=>{if(App.tool==='paint') setCursor();});
-function setCursor(){cv.style.cursor={select:'default',gizmo3:'default',orbit:'move',pan:'grab',zoom:'ns-resize',eraser:PICKBOX,paint:PAINTCUR}[App.tool]||(Tools.cur?CROSSCUR:'default');}
+function setCursor(){cv.style.cursor={select:'default',gizmo3:'default',bool:'default',orbit:'move',pan:'grab',zoom:'ns-resize',eraser:PICKBOX,paint:PAINTCUR}[App.tool]||(Tools.cur?CROSSCUR:'default');}
 function setHint(){updStTool();setTimeout(()=>{const ch=document.getElementById('cmdhint');if(ch) ch.textContent=$('#hint').textContent;if(!Tools.cur){const cm=document.getElementById('cmdmeas');if(cm){cm._k='';cm.innerHTML='';}}},0);$('#hint').textContent=Player.on?t('h_play'):(matchMedia('(pointer:coarse)').matches?t('h_touch')+' · ':'')+(Tools.cur?t(Tools.cur.hint()).replace('{n}',Tools.cur.N??''):(App.tool==='select'&&Sel.size()?t('sel_sum').replace('{e}',Sel.e.size).replace('{f}',Sel.f.size)+' · ':'')+t('h_'+App.tool));}
 /* pantalla completa: el navegador se queda la tecla Esc para salir de ella. Abierto en su propia página (Chrome, Edge) se captura Esc: una pulsación corta cancela
    la herramienta como siempre y, para salir, se mantiene pulsada. Dentro de un iframe (el blog) no se puede: ese Esc que saca de la pantalla completa hace también lo de Esc */
@@ -7317,7 +7317,7 @@ Tools.list.align={vcbKey:'measures',
 const TB_DEF=[
  /* — izquierda, fijas: herramientas básicas a dos columnas — */
  {id:'select',key:'sec_select',side:'l',items:[{tool:'select',i:'select',k:'t_select',tt:'tt_select',kbd:'Espacio'},{tool:'eraser',i:'eraser',k:'t_eraser',tt:'tt_eraser',kbd:'E'}]},
- {id:'grp',key:'sec_group',side:'l',items:[{id:'group',i:'group',k:'ctx_group',tt:'tt_group',f:()=>makeGroup('group')},{id:'comp',i:'comp',k:'ctx_comp',tt:'tt_comp',f:()=>makeGroup('comp')},{id:'refimg',i:'refimg',k:'t_refimg',tt:'tt_refimg',f:()=>refImgToggle()},{tool:'gizmo3',i:'t_gizmo3',k:'t_gizmo3',tt:'tt_gizmo3',kbd:'W'}]},
+ {id:'grp',key:'sec_group',side:'l',items:[{id:'group',i:'group',k:'ctx_group',tt:'tt_group',f:()=>makeGroup('comp')},{id:'refimg',i:'refimg',k:'t_refimg',tt:'tt_refimg',f:()=>refImgToggle()},{tool:'gizmo3',i:'t_gizmo3',k:'t_gizmo3',tt:'tt_gizmo3',kbd:'W',solo:1}]},
  {id:'draw',key:'sec_draw',side:'l',items:[...['line','free','rect','polygon','circle','arc'].map(tl=>({tool:tl,i:'t_'+tl,k:'t_'+tl,tt:'tt_'+tl})),{tool:'offset',i:'offset',k:'t_offset',tt:'tt_offset'},{tool:'spline',i:'spline',k:'t_spline',tt:'tt_spline'}]},
  {id:'build',key:'sec_build',side:'l',items:['extrude','revolve'].map(tl=>({tool:tl,i:tl,k:'t_'+tl,tt:'tt_'+tl}))},
  {id:'model',key:'sec_modify',side:'l',items:['move','rotate','scale','mirror'].map(tl=>({tool:tl,i:tl==='mirror'?'t_mirror':tl,k:'t_'+tl,tt:'tt_'+tl}))},
@@ -7332,8 +7332,8 @@ const TB_DEF=[
  {id:'psurf',key:'sec_surf',side:'p',items:[{tool:'loft',i:'t_loft',k:'t_loft',tt:'tt_loft'},{tool:'skin',i:'t_skin',k:'t_skin',tt:'tt_skin'},{tool:'struct',i:'t_struct',k:'t_struct',tt:'tt_struct'},{tool:'terrain',i:'terrain',k:'t_terrain',tt:'tt_terrain'}]},
  {id:'pedge',key:'sec_edges',side:'p',items:[{tool:'fillet',i:'t_fillet',k:'t_fillet',tt:'tt_fillet'},{tool:'chamfer',i:'t_chamfer',k:'t_chamfer',tt:'tt_chamfer'},{tool:'soften',i:'t_soften',k:'t_soften',tt:'tt_soften'},{tool:'subdiv',i:'subdiv',k:'t_subdiv',tt:'tt_subdiv'}]},
  {id:'pdef',key:'sec_deform',side:'p',items:[{tool:'ffd',i:'ffd',k:'t_ffd',tt:'tt_ffd',wide:1},{tool:'bend',i:'t_bend',k:'t_bend',tt:'tt_bend'},{tool:'twist',i:'t_twist',k:'t_twist',tt:'tt_twist'},{tool:'taper',i:'t_taper',k:'t_taper',tt:'tt_taper'},{tool:'shear',i:'t_shear',k:'t_shear',tt:'tt_shear'}]},
- {id:'ponsurf',key:'sec_onsurf',side:'p',items:[{tool:'sline',i:'sline',k:'t_sline',tt:'tt_sline'},{tool:'sspline',i:'sspline',k:'t_sspline',tt:'tt_sspline'},{tool:'srect',i:'srect',k:'t_srect',tt:'tt_srect'},{tool:'scirc',i:'scirc',k:'t_scirc',tt:'tt_scirc'},{tool:'soffset',i:'soffset',k:'t_soffset',tt:'tt_soffset'},{tool:'spush',i:'spush',k:'t_spush',tt:'tt_spush'}]},
- {id:'bool',key:'sec_solids',side:'p',items:[{id:'solids',i:'pBox',k:'sec_prim',tt:'tt_solids',dd:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="solids"]');if(b) solidsPop(b);}},{id:'union',i:'bUnion',k:'b_union',tt:'tt_union',f:()=>doBool('union')},{id:'subtract',i:'bSub',k:'b_sub',tt:'tt_sub',f:()=>doBool('sub')},{id:'intersect',i:'bInter',k:'b_inter',tt:'tt_inter',f:()=>doBool('inter')},{tool:'shell',i:'bShell',k:'b_shell',tt:'tt_shell'},{tool:'thick',i:'thick',k:'t_thick',tt:'tt_thick'}]},
+ {id:'ponsurf',key:'sec_onsurf',side:'p',items:[{id:'onsurf',i:'sline',k:'sec_onsurf',tt:'tt_onsurf',dd:1,solo:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="onsurf"]');if(b) surfPop(b);}}]},
+ {id:'bool',key:'sec_solids',side:'p',items:[{id:'solids',i:'pBox',k:'sec_prim',tt:'tt_solids',dd:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="solids"]');if(b) solidsPop(b);}},{tool:'bool',i:'t_bool',k:'t_bool',tt:'tt_bool'},{tool:'shell',i:'bShell',k:'b_shell',tt:'tt_shell'},{tool:'thick',i:'thick',k:'t_thick',tt:'tt_thick'}]},
  {id:'q_eng',key:'sec_eng',side:'p',items:['arrl','arrp','arrpath','unfold','cutpl','section'].map(tl=>({tool:tl,i:tl,k:'t_'+tl,tt:'tt_'+tl}))},
  {id:'ptube',key:'sec_tubes',side:'p',items:[{tool:'tubee',i:'tubee',k:'t_tubee',tt:'tt_tubee'},{tool:'tubef',i:'tubef',k:'t_tubef',tt:'tt_tubef'}]},
  /* — arriba: vistas, navegación y estilo — */
@@ -7660,7 +7660,7 @@ function enterEdit(iid){{const r0=App.model,i0=r0.ins.get(iid),d0=i0&&r0.defs.ge
  Tools.cur?.start?.();Inf.reset();Sel.e.clear();Sel.f.clear();Sel.i.clear();
  App.ctx={root,iid,def:ins.def,name:d.name,kind:d.kind,M,Minv:MX.inv(M),before:JSON.stringify(stripDefs(em.toJSON())),hist:App.hist,parent:App.ctx||null,rootBefore:App.ctx?null:root.toJSON(),touched:App.ctx?App.ctx.touched:new Set()};
  App.model=em;App.hist=new History(em,(kind,dd)=>{R('ctx_'+kind,{type:dd.type});rebuildModel();updateUndoUI();});
- rebuildModel();updateUndoUI();ctxBadge();R('ui','edit_enter');snd();}
+ rebuildModel();updateUndoUI();ctxBadge();R('ui','edit_enter');snd();try{const n=ctxDefUses(ins.def);if(d.kind==='comp'&&n>1) toast(t('g_warn').replace('{n}',gLinked(n-1)));}catch(e){}}
 function exitEdit(){const c=App.ctx;if(!c) return;Tools.cur?.start?.();Inf.reset();
  const em=App.model,_mv=(em.dims||[]).splice(0),now=JSON.stringify(stripDefs(em.toJSON()));App.model=c.root;App.hist=c.hist;App.ctx=c.parent||null;
  if(now!==c.before){const back=new Model();back.fromJSON(JSON.parse(now));back._noGC=true;const Mi=c.Minv,flip=MX.det(Mi)<0;
@@ -7678,7 +7678,7 @@ function exitEdit(){const c=App.ctx;if(!c) return;Tools.cur?.start?.();Inf.reset
  Sel.e.clear();Sel.f.clear();Sel.i.clear();if(App.model.ins.has(c.iid)) Sel.i.add(c.iid);
  rebuildModel();updateUndoUI();ctxBadge();R('ui','edit_exit');snd('lo');}
 function ctxBadge(){const b=$('#ctxbadge');if(!b) return;const c=App.ctx;b.style.display=c?'flex':'none';
- if(c){const path=[];for(let q=c;q;q=q.parent) path.unshift(q.name);b.innerHTML=`${ICON[c.kind==='comp'?'comp':'group']}<span>${t('ctx_editing')}</span><b>${path.join(' › ')}</b><span>· ${t('ctx_exit')}</span>`;}}
+ if(c){const path=[];for(let q=c;q;q=q.parent) path.unshift(q.name);b.innerHTML=`${ICON[c.kind==='comp'?'comp':'group']}<span>${t('ctx_editing')}</span><b>${path.join(' › ')}</b><span>· ${t('ctx_exit')}</span>${gCtxExtra(c)}`;}}
 /* lo de fuera, tenue; y la caja discontinua del grupo que se edita */
 /* estilo «Objetos ocultos»: lo que se ha ocultado se ve como un fantasma (transparente y sin engancharse) */
 /* sombra técnica: la proyección horizontal (ortogonal) de la pieza sobre el plano geometral, pintada como una sombra; no depende del sol */
@@ -8745,6 +8745,103 @@ Tools.list.gizmo3={vcbKey:'measures',copyable:1,copy:false,
  move(){Inf.cur=null;},
  preview(){const g=G3.drag;if(!g||!g.M||g.solo) return NONE;return {polys:xfPolys(g.M),measure:g.txt||'',label:copyLbl(this)};},
  hint(){return 'h_gizmo3';}};
+
+/* ===== v0.104: Grupo único (enlazado con sus copias) · Booleana en un solo botón con panel · Sobre superficie en un desplegable ===== */
+Object.assign(L,{ctx_group:['Grupo','Grup','Group'],toast_comp:['Grupo creado','Grup creat','Group created'],p_kind_comp:['Grupo','Grup','Group'],ctx_uniq:['Hacer único','Fer únic','Make unique'],
+ tt_group:['<b>Grupo</b> <kbd>G</kbd><br>Agrupa lo seleccionado en una pieza: deja de pegarse al resto del modelo. Si la copias, las copias quedan <b>enlazadas</b>: lo que cambies en una cambia en todas. Con <b>Hacer único</b> una copia se independiza.','<b>Grup</b> <kbd>G</kbd><br>Agrupa la selecció en una peça: deixa d\'apegar-se a la resta del model. Si la copies, les còpies queden <b>enllaçades</b>: el que canvies en una canvia en totes. Amb <b>Fer únic</b> una còpia s\'independitza.','<b>Group</b> <kbd>G</kbd><br>Groups the selection into one piece that no longer sticks to the rest. Copies stay <b>linked</b>: a change in one changes them all. <b>Make unique</b> sets a copy free.'],
+ g_linked:['enlazado con {n}','enllaçat amb {n}','linked with {n}'],g_copy1:['copia','còpia','copy'],g_copyn:['copias','còpies','copies'],g_lk1:['copia enlazada','còpia enllaçada','linked copy'],g_lkn:['copias enlazadas','còpies enllaçades','linked copies'],
+ g_warn:['Este grupo tiene {n}: lo que cambies aquí cambia en todas','Aquest grup té {n}: el que canvies ací canvia en totes','This group has {n}: what you change here changes in all of them'],
+ g_uniq_tt:['<b>Hacer único</b><br>Esta copia deja de estar enlazada con las demás: lo que cambies en ella ya no se repite','<b>Fer únic</b><br>Aquesta còpia deixa d\'estar enllaçada amb les altres: el que canvies en ella ja no es repeteix','<b>Make unique</b><br>This copy is no longer linked to the others: changes stop repeating'],
+ g_badge_tt:['<b>Grupo enlazado</b><br>Tiene {n}: lo que cambies al editarlo cambia en todas.<br><b>Clic: hacer único</b> (esta copia se independiza)','<b>Grup enllaçat</b><br>Té {n}: el que canvies en editar-lo canvia en totes.<br><b>Clic: fer únic</b> (aquesta còpia s\'independitza)','<b>Linked group</b><br>It has {n}: what you change when editing changes in all.<br><b>Click: make unique</b> (this copy is set free)'],
+ t_bool:['Booleana','Booleana','Boolean'],
+ tt_bool:['<b>Booleana</b><br>Unión, resta e intersección de sólidos en una sola herramienta. Selecciona las piezas (o haz clic en ellas), elige la operación en el panel y mira el resultado antes de aplicarlo. En la resta se ve qué pieza <b>se queda</b> y cuál <b>se quita</b> (en rojo); <b>Invertir</b> las cambia.','<b>Booleana</b><br>Unió, resta i intersecció de sòlids en una sola eina. Selecciona les peces (o fes clic en elles), tria l\'operació al panell i mira el resultat abans d\'aplicar-lo. En la resta es veu quina peça <b>es queda</b> i quina <b>es lleva</b> (en roig); <b>Invertir</b> les canvia.','<b>Boolean</b><br>Union, subtraction and intersection of solids in one tool. Select the pieces (or click them), pick the operation in the panel and see the result before applying. In a subtraction you see which piece <b>stays</b> and which is <b>removed</b> (in red); <b>Swap</b> exchanges them.'],
+ h_bool:['Booleana: haz clic en las piezas que quieras combinar · Elige unión, resta o intersección en el panel · En la resta, clic en una pieza: esa es la que se queda · Mayús + clic: quitar una pieza de la lista · Intro: aplicar · Esc: cancelar','Booleana: fes clic en les peces que vulgues combinar · Tria unió, resta o intersecció al panell · En la resta, clic en una peça: eixa és la que es queda · Majús + clic: llevar una peça de la llista · Intro: aplicar · Esc: cancel·lar','Boolean: click the pieces to combine · Pick union, subtraction or intersection in the panel · In a subtraction, click a piece: that one stays · Shift + click: drop a piece from the list · Enter: apply · Esc: cancel'],
+ bl_union:['Unión','Unió','Union'],bl_sub:['Resta','Resta','Subtract'],bl_inter:['Intersección','Intersecció','Intersect'],
+ bl_need:['Haz clic en dos o más sólidos','Fes clic en dos o més sòlids','Click two or more solids'],bl_n:['{n} piezas','{n} peces','{n} pieces'],
+ bl_keep:['Se queda','Es queda','Stays'],bl_cut:['Se quita','Es lleva','Removed'],bl_swap:['Invertir','Invertir','Swap'],bl_swapn:['Cambiar la que se queda','Canviar la que es queda','Change the one that stays'],
+ bl_swap_tt:['<b>Invertir</b><br>Cambia qué pieza se queda y cuál se quita. También puedes hacer clic en la pieza que quieres conservar','<b>Invertir</b><br>Canvia quina peça es queda i quina es lleva. També pots fer clic en la peça que vols conservar','<b>Swap</b><br>Exchanges which piece stays and which is removed. You can also click the piece you want to keep'],
+ bl_apply:['Aplicar','Aplicar','Apply'],bl_cancel:['Cancelar','Cancel·lar','Cancel'],bl_bad:['No se puede calcular con estas piezas: tienen que ser sólidos cerrados que se toquen','No es pot calcular amb aquestes peces: han de ser sòlids tancats que es toquen','Cannot compute with these pieces: they must be closed solids that touch'],
+ bl_prev:['Lo que ves es el resultado. No se hace hasta que pulses Aplicar','El que veus és el resultat. No es fa fins que prems Aplicar','What you see is the result. Nothing is done until you press Apply'],
+ bl_orig:['Piezas de origen','Peces d\'origen','Source pieces'],
+ x_bl_click:['añadir una pieza; en la resta, la que se queda','afegir una peça; en la resta, la que es queda','add a piece; in a subtraction, the one that stays'],x_bl_sh:['quitar una pieza de la lista','llevar una peça de la llista','drop a piece from the list'],x_bl_en:['aplicar','aplicar','apply'],
+ tt_onsurf:['<b>Sobre superficie</b><br>Dibujar y trabajar encima de una superficie curva: línea, spline, rectángulo, círculo, equidistancia y empujar. Pulsa para elegir la herramienta','<b>Sobre superfície</b><br>Dibuixar i treballar damunt d\'una superfície corba: línia, spline, rectangle, cercle, equidistància i espentar. Prem per triar l\'eina','<b>On surface</b><br>Draw and work on a curved surface: line, spline, rectangle, circle, offset and push. Click to pick the tool']});
+Object.assign(ICON,{t_bool:sv('<rect x="3" y="3" width="12" height="12" rx="1.2"/><circle cx="15" cy="15" r="6.2"/><path d="M8.8 15A6.2 6.2 0 0 1 15 8.8V15z" fill="currentColor" fill-opacity=".55" stroke="none"/>'),
+ g_link:sv('<path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.2 1.2"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.2-1.2"/>'),
+ g_unlink:sv('<path d="M13.5 6.2L14 5.700a4.2 4.2 0 0 1 6 6l-2 2"/><path d="M10.500 17.800l-.5.5a4.2 4.2 0 0 1-6-6l2-2"/><path d="M8 3v2.500M3 8h2.500M16 21v-2.500M21 16h-2.500"/>')});
+OPT_X.bool=[['Clic','x_bl_click'],['Mayús+Clic','x_bl_sh'],['Intro','x_bl_en'],['Esc','o_cancel']];
+/* ---------- GRUPO: copias enlazadas ---------- */
+const gCopies=n=>(n)+' '+t(n===1?'g_copy1':'g_copyn'),gLinked=n=>(n)+' '+t(n===1?'g_lk1':'g_lkn');
+function gUniqHere(){const c=App.ctx;if(!c) return;const iid=c.iid;exitEdit();try{App.hist.exec('uniq',{i:[iid]});snd();toast(t('toast_uniq'));}catch(x){console.warn(x);}enterEdit(iid);}
+function gCtxExtra(c){let n=0;try{n=ctxDefUses(c.def);}catch(e){}if(c.kind!=='comp'||n<2) return '';
+ return `<span class="glk" data-tip-text="${t('g_warn').replace('{n}',gLinked(n-1))}">${ICON.g_link}${t('g_linked').replace('{n}',gCopies(n-1))}</span><button type="button" class="guq" data-tip-text="${t('g_uniq_tt')}">${ICON.g_unlink}${t('ctx_uniq')}</button>`;}
+const GB={el:null,P:null,n:0,id:null,fr:0};
+function gBadgeEl(){if(GB.el) return GB.el;const b=document.createElement('button');b.id='glinkb';b.type='button';document.body.appendChild(b);GB.el=b;
+ const st=document.createElement('style');st.textContent=`#glinkb{all:unset;position:fixed;z-index:22;display:none;align-items:center;gap:4px;padding:2px 8px 2px 6px;border-radius:12px;background:rgba(20,22,26,.86);border:1px solid var(--acc);color:#fff;font:700 11.5px/1.3 system-ui,sans-serif;cursor:pointer;transform:translate(8px,-100%);white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .08s}#glinkb:active{transform:translate(8px,-100%) scale(.92)}#glinkb svg{width:14px;height:14px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ctxbadge .glk{display:inline-flex;align-items:center;gap:4px;color:var(--acc);font-weight:700;pointer-events:auto}#ctxbadge .glk svg,#ctxbadge .guq svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#ctxbadge .guq{all:unset;pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:11px;background:var(--acc);color:#14161a;font-weight:700;transition:transform .08s}#ctxbadge .guq:active{transform:scale(.92)}`;document.head.appendChild(st);
+ b.addEventListener('click',e=>{e.stopPropagation();if(GB.id==null) return;try{App.hist.exec('uniq',{i:[GB.id]});snd();toast(t('toast_uniq'));}catch(x){}GB.fr=0;GB.id=null;});
+ return b;}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#ctxbadge .guq')){e.stopPropagation();gUniqHere();}},true);
+function gFrame(){const one=App.mode==='edit'&&Sel.i.size===1&&!Sel.e.size&&!Sel.f.size&&!App.preview&&!(typeof G3!=='undefined'&&G3.drag)&&!LIVE.key;
+ if(!one){if(GB.el&&GB.el.style.display!=='none') GB.el.style.display='none';GB.id=null;return;}
+ const id=[...Sel.i][0];if(GB.id!==id||(GB.fr++%15)===0){GB.id=id;GB.n=0;GB.P=null;const m=App.model,i=m.ins.get(id),d=i&&m.defs.get(i.def);if(d&&d.kind==='comp'){let n=0;try{n=ctxDefUses(d.id);}catch(e){}GB.n=n;if(n>1){const b=selBox();if(b) GB.P=new V3(b.max.x,b.max.y,b.max.z);}}}
+ const el=gBadgeEl();if(GB.n<2||!GB.P){el.style.display='none';return;}const q=scr(GB.P);if(!q){el.style.display='none';return;}const r=cv.getBoundingClientRect();
+ const k=String(GB.n);if(el.dataset.n!==k){el.dataset.n=k;el.innerHTML=ICON.g_link+'×'+GB.n;el.dataset.tipText=t('g_badge_tt').replace('{n}',gLinked(GB.n-1));}
+ el.style.display='inline-flex';el.style.left=(r.left+q.x).toFixed(1)+'px';el.style.top=(r.top+q.y).toFixed(1)+'px';}
+/* ---------- BOOLEANA: un botón, panel flotante y vista previa ---------- */
+const BL={on:false,O:[],op:'union',keep:0,ok:false,el:null,sig:'',x:null,y:null,segs:new Map()};
+const blId=o=>o.i.length?'i'+o.i[0]:'f'+o.f[0];
+function blName(o){if(o.i.length){const m=App.model,i=m.ins.get(o.i[0]),d=i&&m.defs.get(i.def);return (d&&d.name)||t('ctx_group');}return t('ctx_group');}
+function blSegs(o){const k=blId(o);if(BL.segs.has(k)) return BL.segs.get(k);const out=[],m=App.model;try{if(o.i.length){const I=m.ins.get(o.i[0]),d=I&&m.defs.get(I.def);if(d){const E=[...d.model.e.values()],hard=E.filter(e=>!isSoft(d.model,e)),use=hard.length>=3?hard.concat(E.filter(e=>isSoft(d.model,e)).filter((e,j)=>j%6===0)):E,st=Math.max(1,Math.ceil(use.length/1800));for(let j=0;j<use.length;j+=st){const e=use[j];out.push([MX.ap(I.m,d.model.pos(e.a)),MX.ap(I.m,d.model.pos(e.b))]);}}}
+  else{const seen=new Set();for(const fid of o.f){const F=m.f.get(fid);if(F) for(const eid of F.edges){if(seen.has(eid)) continue;seen.add(eid);const e=m.e.get(eid);if(e) out.push([m.pos(e.a).clone(),m.pos(e.b).clone()]);}}}}catch(e){console.warn(e);}BL.segs.set(k,out);return out;}
+function blClosed(o){const m=App.model;return o.i.length||(o.f.length>=4&&o.f.every(id=>{const F=m.f.get(id);return F&&[...F.edges].every(eid=>{const e=m.e.get(eid);return e&&e.faces.size===2;});}));}
+function blOrder(){const O=BL.O.slice();if(BL.keep>0&&BL.keep<O.length){const k=O.splice(BL.keep,1)[0];O.unshift(k);}return O;}
+function blParams(){const O=blOrder(),op=BL.op;return O.length>2?['boolmulti',{op,O}]:['boolobj',{op,A:O[0],B:O[1]}];}
+function blPreview(){clearPreview();BL.ok=false;if(BL.O.length>=2&&BL.O.every(blClosed)){const [k,p]=blParams();try{previewCmd(k,JSON.parse(JSON.stringify(p)));BL.ok=!!App.preview;}catch(e){console.warn(e);BL.ok=false;}}blPanel();D();}
+function blSync(){/* la selección acompaña a la lista */Sel.e.clear();Sel.f.clear();Sel.i.clear();Sel.lab=false;for(const o of BL.O){o.i.forEach(x=>Sel.i.add(x));o.f.forEach(x=>Sel.f.add(x));}rebuildSel();}
+function blStart(){BL.on=true;BL.segs.clear();if(Sel.e.size||Sel.f.size){try{groupLoose();}catch(e){}}BL.O=selObjects().filter(o=>o.i.length||o.f.length);BL.keep=0;blPreview();}
+function blApply(){if(!BL.ok||BL.O.length<2) return;const [k,p]=blParams(),op=BL.op;clearPreview();try{App.hist.exec(k,p);}catch(e){console.warn(e);toast(t('bl_bad'));blPreview();return;}
+ const m=App.model;Sel.clear();if(m._lastI!=null&&m.ins.has(m._lastI)) Sel.apply({i:[m._lastI]},'replace');else if(m._last) Sel.apply({f:m._last},'replace');m._lastI=null;snd();toast(t('bl_'+op)+' ✓');BL.O=[];setTool('select');}
+function blEl(){if(BL.el) return BL.el;const w=document.createElement('div');w.id='boolp';document.body.appendChild(w);BL.el=w;
+ const st=document.createElement('style');st.textContent=`#boolp{position:fixed;z-index:40;width:264px;display:none;border-radius:12px;background:var(--panel,#23262b);color:var(--txt,#e8eaee);border:1px solid var(--line,#3a3d43);box-shadow:0 8px 28px rgba(0,0,0,.45);font:13px/1.35 system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#boolp .bh{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;cursor:move;border-bottom:1px solid var(--line,#3a3d43);font-weight:700;touch-action:none}#boolp .bh svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}#boolp .bh span{flex:1}
+#boolp button{all:unset;box-sizing:border-box;cursor:pointer;transition:transform .08s,background .12s}#boolp button:active{transform:scale(.94)}#boolp .bx{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:16px}#boolp .bx:hover{background:rgba(128,128,128,.25)}
+#boolp .ops{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 10px 6px}#boolp .ops button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;border-radius:9px;border:1px solid var(--line,#3a3d43);font-size:11.5px;font-weight:600}#boolp .ops button svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}#boolp .ops button:hover{background:rgba(128,128,128,.16)}#boolp .ops button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 22%,transparent);box-shadow:inset 0 -2px 0 var(--acc)}
+#boolp .bd{padding:4px 12px 8px;display:flex;flex-direction:column;gap:6px}#boolp .row{display:flex;align-items:center;gap:7px;min-height:20px}#boolp .row b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}#boolp .sw{flex:none;width:14px;height:14px;border-radius:3px;border:1.5px solid currentColor}#boolp .sw.k{background:#b9b3ae}#boolp .sw.c{background:rgba(232,72,58,.3);border-color:#e8483a}#boolp .sw.o{border-style:dashed;opacity:.7}
+#boolp .mut{color:var(--mut,#9aa0a8);font-size:11.5px}#boolp .bad{color:#ff8a7a;font-size:12px}#boolp .swap{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;border:1px solid var(--line,#3a3d43);font-weight:600}#boolp .swap:hover{background:rgba(128,128,128,.16)}
+#boolp .ft{display:flex;gap:8px;padding:8px 10px 10px;border-top:1px solid var(--line,#3a3d43)}#boolp .ft button{flex:1;text-align:center;padding:7px 4px;border-radius:8px;font-weight:700;border:1px solid var(--line,#3a3d43)}#boolp .ft .ap{background:var(--acc);border-color:var(--acc);color:#14161a}#boolp .ft .ap.dis{opacity:.4;cursor:not-allowed}`;document.head.appendChild(st);
+ w.addEventListener('pointerdown',e=>{const h=e.target.closest('.bh');if(!h||e.target.closest('button')) return;const r=w.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;h.setPointerCapture(e.pointerId);const mv=ev=>{BL.x=Math.max(0,Math.min(innerWidth-80,ev.clientX-ox));BL.y=Math.max(0,Math.min(innerHeight-40,ev.clientY-oy));w.style.left=BL.x+'px';w.style.top=BL.y+'px';},up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);};h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);});
+ w.addEventListener('click',e=>{const b=e.target.closest('[data-bl]');if(!b) return;const a=b.dataset.bl;try{snd();}catch(x){}
+  if(a==='x') setTool('select');else if(a==='ap') blApply();else if(a==='swap'){BL.keep=(BL.keep+1)%Math.max(1,BL.O.length);blPreview();}else{BL.op=a;blPreview();}});
+ return w;}
+function blPanel(){const w=blEl(),n=BL.O.length,op=BL.op,tip=s=>String(s).replace(/"/g,'&quot;');
+ let h=`<div class="bh">${ICON.t_bool}<span>${t('t_bool')}</span><button class="bx" data-bl="x" data-tip-text="${t('bl_cancel')} · Esc">✕</button></div><div class="ops">`+[['union','bUnion'],['sub','bSub'],['inter','bInter']].map(([k,i])=>`<button data-bl="${k}" class="${op===k?'on':''}" data-tip-text="${tip(t(k==='union'?'tt_union':k==='sub'?'tt_bool':'tt_inter'))}">${ICON[i]||''}${t('bl_'+k)}</button>`).join('')+'</div><div class="bd">';
+ if(n<2) h+=`<div class="mut">${t('bl_need')}${n?' · '+t('bl_n').replace('{n}',n):''}</div>`;
+ else{if(op==='sub'){const O=blOrder();h+=`<div class="row"><i class="sw k"></i><span>${t('bl_keep')}:</span><b>${blName(O[0])}</b></div><div class="row"><i class="sw c"></i><span>${t('bl_cut')}:</span><b>${O.length===2?blName(O[1]):t('bl_n').replace('{n}',O.length-1)}</b></div><button class="swap" data-bl="swap" data-tip-text="${tip(t('bl_swap_tt'))}">⇄ ${t(n===2?'bl_swap':'bl_swapn')}</button>`;}
+  else h+=`<div class="row"><i class="sw o"></i><span class="mut">${t('bl_orig')} · ${t('bl_n').replace('{n}',n)}</span></div>`;
+  h+=BL.ok?`<div class="mut">${t('bl_prev')}</div>`:`<div class="bad">${t('bl_bad')}</div>`;}
+ h+=`</div><div class="ft"><button data-bl="x">${t('bl_cancel')}</button><button class="ap${BL.ok&&n>=2?'':' dis'}" data-bl="ap" data-tip-text="${t('bl_apply')} · Intro">${t('bl_apply')}</button></div>`;
+ w.innerHTML=h;w.style.display='block';if(BL.x==null){const r=cv.getBoundingClientRect();BL.x=r.left+14;BL.y=r.top+48;}w.style.left=BL.x+'px';w.style.top=BL.y+'px';}
+Tools.list.bool={vcbKey:'measures',start(){Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return false;},
+ down(e,inf){Inf.cur=null;const pv=App.preview;if(pv){App.preview=null;rebuildModel();}let h=null;try{h=pickEntity(e.clientX,e.clientY);}catch(x){}
+  if(h){let o=null;if(h.t==='i') o={i:[h.id],f:[],e:[]};else{try{const c=connectedOf(h);Sel.apply({e:c.e||[],f:c.f||[]},'replace');groupLoose();if(Sel.i.size) o={i:[[...Sel.i][0]],f:[],e:[]};}catch(x){console.warn(x);}}
+   if(o){const k=blId(o),j=BL.O.findIndex(q=>blId(q)===k);if(e.shiftKey){if(j>=0){BL.O.splice(j,1);if(BL.keep>=BL.O.length||j===BL.keep) BL.keep=0;else if(j<BL.keep) BL.keep--;}}else if(j<0) BL.O.push(o);else BL.keep=j;}}
+  blSync();blPreview();return null;},
+ move(){Inf.cur=null;},enter(){blApply();},
+ preview(){if(!BL.on||BL.O.length<2) return NONE;const P=[],O=blOrder();O.forEach((o,j)=>{const cut=BL.op==='sub'&&j>0;if(BL.op==='sub'&&j===0) return;for(const [a,b] of blSegs(o)) P.push(cut?{pts:[a,b],col:'rgba(232,72,58,.62)',w:1.1}:{pts:[a,b],col:'rgba(150,160,175,.5)',w:1,dash:[4,4]});});return {polys:P,measure:'',label:''};},
+ hint(){return 'h_bool';}};
+/* ---------- SOBRE SUPERFICIE: un botón desplegable ---------- */
+const SURFT=['sline','sspline','srect','scirc','soffset','spush'];
+function surfPop(b){let p=document.getElementById('surfPop');if(p&&p.style.display==='grid'){p.style.display='none';return;}closeMenu();
+ if(!p){p=document.createElement('div');p.id='surfPop';p.className='dropdown';p.style.cssText='display:none;grid-template-columns:repeat(3,42px);gap:3px;padding:5px;min-width:0';document.body.appendChild(p);
+  p.innerHTML=SURFT.map(k=>'<button type="button" data-k="'+k+'" data-tip-text="'+String(t('tt_'+k)).replace(/"/g,'&quot;')+'">'+(ICON[k]||ICON['t_'+k]||'')+'</button>').join('');
+  p.querySelectorAll('button').forEach(x=>x.onclick=e=>{e.stopPropagation();snd();p.style.display='none';R('ui','surf_'+x.dataset.k);setTool(x.dataset.k);});
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#surfPop,[data-tbid="onsurf"]')) p.style.display='none';});}
+ p.querySelectorAll('button').forEach(x=>x.classList.toggle('on',App.tool===x.dataset.k));
+ p.style.display='grid';const r=b.getBoundingClientRect();p.style.left=Math.round(r.right+6)+'px';p.style.top=Math.round(Math.max(4,Math.min(r.top,innerHeight-p.offsetHeight-6)))+'px';}
+const SURFS={last:'sline',shown:''};
+function v104Frame(){gFrame();
+ if(App.tool==='bool'&&App.mode==='edit'){if(!BL.on) blStart();}else if(BL.on){BL.on=false;BL.O=[];BL.segs.clear();if(BL.el) BL.el.style.display='none';}
+ const act=SURFT.includes(App.tool);if(act) SURFS.last=App.tool;const k=SURFS.last+(act?'+':'-');if(k!==SURFS.shown){const b=document.querySelector('#ltb [data-tbid="onsurf"]');if(b){SURFS.shown=k;b.classList.toggle('on',act);b.innerHTML=(ICON[SURFS.last]||ICON['t_'+SURFS.last]||'')+'<i class="car"></i>';}}}
 
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
