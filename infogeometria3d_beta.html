@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.109.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.109.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.109.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.109.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.109.0', APP='infoGEOMETRIA3D';
+const VERSION='0.109.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -7107,7 +7107,7 @@ $('#vcb').addEventListener('input',e=>{VCB.buf=e.target.value;e.target.classList
 $('#vcb').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=e.target.value;if(v) applyVCB(v);e.target.blur();}else if(e.key==='Escape'){VCB.set('');e.target.blur();}});
 /* ============ ACCIONES ============ */
 function setTool(name){if(App.tool===name) return;Inf.cref=null;if(!['select','eraser','orbit','pan','zoom'].includes(name)) App.lastCmd=name;Inf.skipV=null;Inf.planeLock=null;LIVE.key=null;try{liveClear();}catch(e){}MV.hold=null;if(App.preview){App.preview=null;rebuildModel();}Tools.list.extrude.nf=false;try{Tools.list.spush.nf=false;}catch(e){}Tools.list.scale&&(Tools.list.scale.copy=false);App.tool=name;R('tool',name);if(['orbit','pan','zoom'].includes(name)&&S.navTool!==name){S.navTool=name;try{saveS();setTimeout(navSync,0);}catch(e){}}
- Tools.cur?.start?.();Inf.reset();VCB.set('');Tools.cur=Tools.list[name]||null;if(Tools.cur) Tools.cur.start();
+ Tools.cur?.start?.();Inf.reset();VCB.set('');Tools.cur=Tools.list[name]||null;App._toolT=performance.now();if(Tools.cur) Tools.cur.start();
  $('#vcb').disabled=!Tools.cur;$('#vcbLbl').textContent=Tools.cur?t(Tools.cur.vcbKey):t('measures');D();$$('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===name));setCursor();setHint();try{cmdLog('▸ '+t('t_'+name));const ct=document.getElementById('cmdtool');if(ct) ct.textContent=t('t_'+name)+' ›';}catch(e){}}
 const toolIco=tl=>({psolid:'pBox',divide:'t_line',shell:'bShell',select:'select',eraser:'eraser',orbit:'orbit',pan:'pan',zoom:'zoom',move:'move',rotate:'rotate',scale:'scale',extrude:'extrude',offset:'offset',spline:'spline',revolve:'revolve',place:'comp',paint:'paint',dim:'dim',note:'note',text3d:'text3d'})[tl]||'t_'+tl;
 const PICKBOX="url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='17' height='17'><rect x='4.5' y='4.5' width='8' height='8' fill='none' stroke='white' stroke-width='3'/><rect x='4.5' y='4.5' width='8' height='8' fill='none' stroke='black' stroke-width='1.2'/></svg>\") 8 8, crosshair";
@@ -11376,7 +11376,7 @@ Tools.list.subdiv={vcbKey:'vcb_levels',
 
 /* ---------- DEFORMACIÓN LIBRE (FFD) ---------- */
 Tools.list.ffd={vcbKey:'measures',rcEnter:1,
- start(){this.O=null;this.B=null;this.C=null;this.g=null;this.ax=null;this._lk='';clearPreview();Inf.anchor=null;Inf.plane=null;Inf.lock=null;this.panel(false);},busy(){return !!this.O;},
+ start(){this.O=null;this.B=null;this.C=null;this.g=null;this.ax=null;this._lk='';clearPreview();Inf.anchor=null;Inf.plane=null;Inf.lock=null;this.panel(false);if(App.tool==='ffd'&&performance.now()-(App._toolT||0)<80&&Sel.size()){setTimeout(()=>{if(App.tool!=='ffd'||this.O) return;try{if(Sel.e.size||Sel.f.size){try{groupLoose();}catch(e){}}const O=selObjects()[0];if(O){this.O=O;if(!this.setup()) this.O=null;else{try{setHint();}catch(e){}D();}}}catch(e){console.warn(e);}},0);}},busy(){return !!this.O;},
  /* puntos de control por eje (X, Y, Z), de 2 a 6; 2×2×2 son solo las esquinas */
  get N(){const n=Array.isArray(S.ffdN)&&S.ffdN.length===3?S.ffdN:[3,3,3];return n.map(v=>clamp(v|0,2,6));},
  id(i,j,k){const n=this.N;return (i*n[1]+j)*n[2]+k;},
