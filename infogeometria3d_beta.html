@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.88.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.89.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.88.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.89.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.88.0', APP='infoGEOMETRIA3D';
+const VERSION='0.89.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -7481,13 +7481,44 @@ function kcLabel(e){const k=e.key;if(k==='Control') return 'Ctrl';if(k==='Shift'
 function kcDraw(){if(!KC.el){const d=document.createElement('div');d.id='keycast';const st=document.createElement('style');st.textContent='#keycast{position:absolute;left:12px;z-index:22;display:flex;align-items:center;gap:6px;pointer-events:none}#keycast b{min-width:38px;height:38px;padding:0 12px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:var(--panel);color:var(--txt);border:1.5px solid var(--acc);border-bottom-width:5px;font:700 16px system-ui,sans-serif;box-shadow:0 5px 16px rgba(0,0,0,.35);animation:kcpop .09s ease-out}#keycast i{font-style:normal;font-weight:700;color:var(--txt);opacity:.7}@keyframes kcpop{from{transform:translateY(-3px) scale(.92)}to{transform:none}}';document.head.appendChild(st);($('#view')||document.body).appendChild(d);KC.el=d;}
  const el=KC.el,V=[...KC.m.values()];if(!V.length||S.keycast===false){el.style.display='none';el._h='';return;}const ord=x=>x==='Ctrl'?0:x==='Alt'?1:x==='⌘'?2:x===t('kc_shift')?3:4;V.sort((a,b)=>ord(a)-ord(b));const h=V.map(x=>`<b>${x}</b>`).join('<i>+</i>');if(el._h!==h){el._h=h;el.innerHTML=h;}el.style.display='flex';
  try{const v=$('#view').getBoundingClientRect(),c=document.querySelector('.stcard'),cb=c&&c.offsetParent?c.getBoundingClientRect():null;el.style.bottom=((cb?v.bottom-cb.top:0)+10)+'px';}catch(x){el.style.bottom='70px';}}
-addEventListener('keydown',e=>{if(S.keycast===false) return;const tg=e.target,inp=tg&&tg.closest&&tg.closest('input,textarea,select,[contenteditable]');if(inp&&inp.id!=='vcb'&&e.key.length===1&&!e.ctrlKey&&!e.metaKey) return;const l=kcLabel(e);if(!l) return;KC.m.set(e.code||e.key,l);kcDraw();},true);
-addEventListener('keyup',e=>{if(e.key==='Meta'||e.key==='Control') {for(const [c,l] of [...KC.m]) if(l.length===1) KC.m.delete(c);}KC.m.delete(e.code||e.key);kcDraw();},true);
+addEventListener('keydown',e=>{if(S.keycast===false||typeof e.key!=='string') return;const tg=e.target,inp=tg&&tg.closest&&tg.closest('input,textarea,select,[contenteditable]');if(inp&&inp.id!=='vcb'&&e.key.length===1&&!e.ctrlKey&&!e.metaKey) return;const l=kcLabel(e);if(!l) return;KC.m.set(e.code||e.key,l);kcDraw();},true);
+addEventListener('keyup',e=>{if(typeof e.key!=='string'){KC.m.clear();kcDraw();return;}if(e.key==='Meta'||e.key==='Control') {for(const [c,l] of [...KC.m]) if(l.length===1) KC.m.delete(c);}KC.m.delete(e.code||e.key);kcDraw();},true);
 for(const ev of ['blur','visibilitychange','contextmenu']) addEventListener(ev,()=>{KC.m.clear();kcDraw();});
 
 /* la tira de pestañas no puede quedar tapada: los botones se encogen y se deja sitio a los botones de diagnóstico cuando la bandeja está plegada */
 (function(){const st0=document.createElement('style');st0.textContent='#tray .strip .btn{height:auto;flex:0 1 42px;min-height:27px}';document.head.appendChild(st0);
  const stripFit=()=>{try{const st=document.querySelector('#tray .strip'),tr=document.getElementById('tray'),dr=document.getElementById('diagRow');if(!st||!tr) return;const pb=(dr&&dr.offsetHeight&&tr.offsetWidth<150?dr.offsetHeight+18:8)+'px';if(st.style.paddingBottom!==pb){st.style.paddingBottom=pb;st.style.boxSizing='border-box';st.style.maxHeight='100%';try{drawTabLine();}catch(e){}}}catch(e){}};setInterval(stripFit,400);addEventListener('resize',()=>setTimeout(stripFit,50));})();
+
+/* ===== redondeo de un sólido convexo entero (cualquier número de aristas por vértice: pirámides, bipirámides…) =====
+   se encoge el sólido una distancia r (cada cara hacia dentro) y se le suma una esfera de radio r: caras planas, bandas cilíndricas tangentes y casquetes esféricos en los vértices */
+Model.prototype._roundConvex=function(p,r){try{if(typeof l3Clip!=='function'||!p.edges||!p.edges.length) return false;const m=this,E0=[];
+ for(const [pa,pb] of p.edges){const va=m._vfind(...pa),vb=m._vfind(...pb);if(va==null||vb==null) return false;const eid=m.ek.get(m._ekey(va,vb)),e=eid!=null&&m.e.get(eid);if(!e||e.faces.size!==2) return false;E0.push(e);}
+ const comp=m._comp([[...E0[0].faces][0]]),cs=new Set(comp),sel=new Set(E0.map(e=>e.id)),PL=[],VS=new Set();let val4=false;
+ for(const fid of comp){const F=m.f.get(fid);if(!F||F.loops.length!==1) return false;const n=F.normal,h=n.dot(m.pos(F.loops[0][0]));if(!PL.some(q=>q.n.dot(n)>0.999999&&Math.abs(q.h-h)<1e-3)) PL.push({n:n.clone(),h});for(const v of F.loops[0]) VS.add(v);
+  for(const eid of F.edges){const e=m.e.get(eid);if(!e||e.faces.size!==2) return false;const [a,b]=[...e.faces];if(!cs.has(a)||!cs.has(b)) return false;if(m.f.get(a).normal.dot(m.f.get(b).normal)<0.999999&&!sel.has(eid)) return false;}}
+ for(const v of VS){const q=m.pos(v);for(const pl of PL) if(pl.n.dot(q)>pl.h+0.05) return false;let k=0;for(const id of m.v.get(v).edges){const e=m.e.get(id);if(e&&e.faces.size===2&&sel.has(id)) k++;}if(k>3) val4=true;}
+ if(!val4&&!p.forceConvex) return false;
+ /* sólido encogido */
+ const bb=new THREE.Box3();for(const v of VS) bb.expandByPoint(m.pos(v));const c0=bb.getCenter(new V3()),S=bb.getSize(new V3()).length()*2+10,bx=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(q=>[c0.x+q[0]*S,c0.y+q[1]*S,c0.z+q[2]*S]);
+ let Q=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].map(f=>f.map(i=>bx[i]));for(const pl of PL){Q=l3Clip(Q,[pl.n.x,pl.n.y,pl.n.z],pl.h-r);if(!Q.length) return false;}
+ Q=Q.filter(f=>f.length>=3&&l3Area(f)>1e-3);if(Q.length<4) return false;for(const f of Q) for(const q of f) if(Math.abs(q[0]-c0.x)>S*0.9||Math.abs(q[1]-c0.y)>S*0.9||Math.abs(q[2]-c0.z)>S*0.9) return false;
+ const key=q=>Math.round(q[0]*1e3)+','+Math.round(q[1]*1e3)+','+Math.round(q[2]*1e3),FN=Q.map(f=>{const n=l3Nrm(f);return new V3(n[0],n[1],n[2]);}),EM=new Map(),VM=new Map();
+ Q.forEach((f,fi)=>{for(let i=0;i<f.length;i++){const a=f[i],b=f[(i+1)%f.length],ka=key(a),kb=key(b);if(ka===kb) continue;const k=ka<kb?ka+'|'+kb:kb+'|'+ka;if(!EM.has(k)) EM.set(k,{a:ka<kb?a:b,b:ka<kb?b:a,F:[]});EM.get(k).F.push(fi);if(!VM.has(ka)) VM.set(ka,{p:a,F:new Set()});VM.get(ka).F.add(fi);}});
+ /* arco entre las normales de dos caras: siempre los mismos puntos, se recorra en el sentido que se recorra */
+ const AC=new Map(),arc=(f,g)=>{const lo=Math.min(f,g),hi=Math.max(f,g),k=lo+'_'+hi;if(!AC.has(k)){const A=FN[lo],B=FN[hi],ang=Math.acos(Math.max(-1,Math.min(1,A.dot(B)))),K=Math.max(2,Math.ceil(ang/(Math.PI/2)*7)),L=[];for(let i=0;i<=K;i++){const t=i/K,sa=Math.sin((1-t)*ang),sb=Math.sin(t*ang),sn=Math.sin(ang)||1;L.push(i===0?A.clone():i===K?B.clone():A.clone().multiplyScalar(sa/sn).addScaledVector(B,sb/sn).normalize());}AC.set(k,L);}const L=AC.get(k);return f===lo?L:L.slice().reverse();};
+ const out=[],put=(pts,ref)=>{const P3=pts.map(q=>[q.x,q.y,q.z]);for(let i=P3.length-1;i>0;i--) if(key(P3[i])===key(P3[i-1])) P3.splice(i,1);if(P3.length>1&&key(P3[0])===key(P3[P3.length-1])) P3.pop();if(P3.length<3||l3Area(P3)<1e-4) return;const n=l3Nrm(P3);if(n[0]*ref.x+n[1]*ref.y+n[2]*ref.z<0) P3.reverse();out.push(P3);},V=q=>new V3(q[0],q[1],q[2]);
+ Q.forEach((f,fi)=>put(f.map(q=>V(q).addScaledVector(FN[fi],r)),FN[fi]));
+ for(const e of EM.values()){if(e.F.length!==2) return false;const [f,g]=e.F;if(FN[f].dot(FN[g])>0.999999) continue;const L=arc(f,g),a=V(e.a),b=V(e.b);for(let i=0;i<L.length-1;i++) put([a.clone().addScaledVector(L[i],r),b.clone().addScaledVector(L[i],r),b.clone().addScaledVector(L[i+1],r),a.clone().addScaledVector(L[i+1],r)],L[i].clone().add(L[i+1]));}
+ for(const vx of VM.values()){const F=[...vx.F];if(F.length<3) continue;const c=new V3();for(const f of F) c.add(FN[f]);if(c.length()<1e-6) return false;c.normalize();const u=new V3().crossVectors(Math.abs(c.z)<0.9?new V3(0,0,1):new V3(1,0,0),c).normalize(),w=new V3().crossVectors(c,u);
+  F.sort((a,b)=>Math.atan2(FN[a].dot(w),FN[a].dot(u))-Math.atan2(FN[b].dot(w),FN[b].dot(u)));const Bd=[];for(let i=0;i<F.length;i++){const L=arc(F[i],F[(i+1)%F.length]);for(let k=0;k<L.length-1;k++) Bd.push(L[k]);}
+  const R=Math.max(2,Math.round(Bd.length/F.length)),P0=V(vx.p),ring=j=>Bd.map(b=>j===0?b:b.clone().multiplyScalar(1-j/R).addScaledVector(c,j/R).normalize());let prev=ring(0);
+  for(let j=1;j<=R;j++){const cur=j===R?null:ring(j);for(let i=0;i<Bd.length;i++){const i2=(i+1)%Bd.length,a=prev[i],b=prev[i2];if(cur) put([P0.clone().addScaledVector(a,r),P0.clone().addScaledVector(b,r),P0.clone().addScaledVector(cur[i2],r),P0.clone().addScaledVector(cur[i],r)],a.clone().add(b));else put([P0.clone().addScaledVector(a,r),P0.clone().addScaledVector(b,r),P0.clone().addScaledVector(c,r)],c);}prev=cur;}}
+ if(out.length<8) return false;
+ /* se cambia el sólido viejo por el nuevo */
+ m._dropFaces(comp);for(const e of [...m.e.values()]) if(!e.faces.size&&VS.has(e.a)&&VS.has(e.b)) m.removeEdge(e.id);m._preF=new Set(m.f.keys());const nfc=m._addPolys(out)||[];
+ for(const fid of nfc){const F=m.f.get(fid);if(!F) continue;for(const eid of F.edges){const e=m.e.get(eid);if(!e||e.faces.size!==2||e.soft) continue;const [a,b]=[...e.faces].map(x=>m.f.get(x));if(a&&b&&a.normal.dot(b.normal)>0.9){e.soft=true;e.hard=false;}}}
+ return true;}catch(err){console.warn('roundConvex',err);return false;}};
+(function(){const R0=Model.prototype.roundObj;Model.prototype.roundObj=function(p){const d=Math.abs(p.d);if(d>=0.5&&p.kind==='fillet'&&!p.lines&&(!p.verts||!p.verts.length)&&p.edges&&p.edges.length){const snap=this.toJSON?null:null;if(this._roundConvex(p,d)) return;}return R0.call(this,p);};})();
 
 function updStTool(){try{trayLater();}catch(e){}const tl=App.tool,ic=toolIco(tl),el=$('#stTool');
  if(el) el.innerHTML=(ICON[ic]||'')+'<b>'+t('t_'+tl)+'</b>';$('.vcb')?.classList.toggle('wait',!!Tools.cur);}
