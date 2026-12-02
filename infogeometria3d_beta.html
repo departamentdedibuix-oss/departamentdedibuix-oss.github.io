@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.109.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.110.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.109.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.110.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.109.1', APP='infoGEOMETRIA3D';
+const VERSION='0.110.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8867,6 +8867,7 @@ function v104Frame(){gFrame();
 
 (function v104Loop(){let n=0;(function f(){requestAnimationFrame(f);if((n++%3)===0){try{v104Frame();}catch(e){}}})();})();
 
+setTimeout(()=>{try{if(!PROF.on()&&(S.ao||S.penumbra!==false)){S.ao=false;S.penumbra=false;saveS();try{lightRefresh();}catch(e){}try{rebuildModel();}catch(e){}}}catch(e){}},400);
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
  const sig=s.d.id+':'+list.map(x=>x.k).join();if(L3H.built!==sig||el.childElementCount!==list.length*2+1){L3H.built=sig;
@@ -11685,8 +11686,8 @@ function lightHTML(){const LP=lightPos();const hh=Math.floor(S.sunHour),mm=Math.
  let SH=`<label class="tchk" data-tip-text="${t('l_techsh_tip')}"><input type="checkbox" data-tact="tog:techSh" ${S.techSh?'checked':''}>${t('l_techsh')}</label>
  ${S.techSh?sl('techFill','l_tfill',0,100,1,S.techFill!=null?+S.techFill:50,(S.techFill!=null?+S.techFill:50)+' %')+sl('techLine','l_tline',0,2,0.25,S.techLine!=null?+S.techLine:0,(S.techLine!=null?+S.techLine:0)?(S.techLine!=null?+S.techLine:0)+' px':t('l_fogoff')):''}
  <label class="tchk"><input type="checkbox" data-tact="tog:shadows" ${S.shadows?'checked':''}>${t('s_shadows')}</label>
- <label class="tchk"><input type="checkbox" data-tact="tog:ao" ${S.ao?'checked':''}>${t('p_ao')}</label>
- <label class="tchk" data-tip-text="${t('l_pen_tip')}"><input type="checkbox" data-tact="tog:penumbra" ${S.penumbra!==false?'checked':''}>${t('l_pen')}</label>
+ ${PROF.on()?`<label class="tchk"><input type="checkbox" data-tact="tog:ao" ${S.ao?'checked':''}>${t('p_ao')}</label>
+ <label class="tchk" data-tip-text="${t('l_pen_tip')}"><input type="checkbox" data-tact="tog:penumbra" ${S.penumbra!==false?'checked':''}>${t('l_pen')}</label>`:''}
  <label class="tchk" data-tip-text="${t('l_edgesh_tip')}"><input type="checkbox" data-tact="tog:edgeSh" ${S.edgeSh===true?'checked':''}>${t('l_edgesh')}</label>
 
  ${S.lite?`<div class="muted tnote" style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="flex:1">${t('l_litewarn')}</span><button class="tbtn" style="flex:none" data-tact="lite:0">${t('l_liteoff')}</button></div>`:''}
@@ -12817,7 +12818,7 @@ A.push({id:'c_esfera',grp:'cuerpos',curso:'2eso',title:'Esfera',sub:'Círculo en
 window.LSHL={lite(){let ch=0;if(S.ao){S.ao=false;saveS();ch=1;}if(S.penumbra!==false){S.penumbra=false;saveS();try{updateLight();}catch(e){}ch=1;}if(S.edgeSh===true){S.edgeSh=false;saveS();ch=1;}if(ch){try{rebuildModel();trayLater();}catch(e){}D();}}};
 const P6=[];P6.push({demo:'sombras',t:'<b>Mira:</b> tres formas de ver mejor lo que has construido: las <b>sombras</b>, la <b>topología</b> y las <b>líneas ocultas</b>.'});
  P6.push({re:0,hs:'[data-tp="shadows"]',t:'<b>Ahora tú.</b> Abre el panel de <b>Sombras</b>, a la derecha.',w:{poll:()=>{const T=trayState();return T.open&&T.tab==='shadows';}}});
- P6.push({hs:'label:has(> input[data-tact="tog:shadows"])',t:'Marca <b>solo «Mostrar sombras»</b>. <b>Oclusión ambiental</b>, <b>penumbra</b> y <b>sombras de aristas</b> déjalas <b>desmarcadas</b>.',why:'Esas tres gastan mucha potencia y los portátiles van justos: con «Mostrar sombras» basta para entender la luz.',init:()=>{window.LSHL.lite();if(S.shadows){setShadows(false);try{lightRefresh();trayLater();}catch(e){}}},w:{poll:()=>!!S.shadows&&!S.ao&&S.penumbra===false&&S.edgeSh!==true}});
+ P6.push({hs:'label:has(> input[data-tact="tog:shadows"])',t:'Marca <b>solo «Mostrar sombras»</b>. Lo demás déjalo <b>desmarcado</b>.',why:'Con «Mostrar sombras» basta para entender la luz, y el portátil va más suelto.',init:()=>{window.LSHL.lite();if(S.shadows){setShadows(false);try{lightRefresh();trayLater();}catch(e){}}},w:{poll:()=>!!S.shadows&&!S.ao&&S.penumbra===false&&S.edgeSh!==true}});
  P6.push({hs:'.tp[data-p="shadows"]',t:'Ahora <b>cambia la dirección de la luz</b> y mira cómo se mueven las sombras.',why:'Las demás opciones no hace falta tocarlas.',init:m=>{m.l0=[S.lightMode,S.lightAz,S.lightAlt,S.sunHour,S.sunMonth].join();},w:{poll:m=>[S.lightMode,S.lightAz,S.lightAlt,S.sunHour,S.sunMonth].join()!==m.l0&&!window.__lDrag}});
  P6.push({hs:'[data-tog="showHidden"]',keys:['t'],kcap:'Tecla <b>T</b>: topología',t:'Activa la <b>topología</b>: pulsa la tecla <kbd>T</kbd> o este botón de arriba.',init:m=>{if(S.showHidden) toggleOpt('showHidden');},w:{poll:()=>!!S.showHidden}});
  P6.push({t:'Esto es la <b>topología</b>: la malla de caras con la que está hecha cada superficie curva. En la esfera la forman <b>paralelos y meridianos</b>; en el cilindro y el cono, las <b>generatrices</b> que van de la base hacia arriba. El prisma y la pirámide no tienen: cada cara es una sola cara plana.',why:'Vuelve a pulsar <kbd>T</kbd> cuando quieras ocultarla.',w:{manual:1}});
