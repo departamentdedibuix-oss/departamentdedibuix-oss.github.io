@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.99.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.100.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.99.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.100.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.99.0', APP='infoGEOMETRIA3D';
+const VERSION='0.100.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -13368,29 +13368,45 @@ loco_all(D){return LOCO_PRAC.whole(D,'La <b>locomotora</b> terminada: 22 piezas,
 
 for(let k=0;k<8;k++) DEMOS['ave_'+k]=X=>AVE_PRAC.demo(X,k);for(let k=0;k<22;k++) DEMOS['loco_'+k]=X=>LOCO_PRAC.demo(X,k);for(let k=0;k<9;k++) DEMOS['robot_'+k]=X=>ROBOT_PRAC.demo(X,k);
 /* ---------- el instructor ---------- */
+/* candados de publicación: lo bloqueado no lo ve el alumno. LES_LOCK0 es la lista publicada (va dentro del programa); el profesor la cambia en su ordenador con los candados y la copia para publicarla */
+const LES_LOCK0=[];
+const lesStu=()=>BETA||!!S.lesStudent;
+const lesLk=id=>{if(!BETA&&S.lesLock&&Object.prototype.hasOwnProperty.call(S.lesLock,id)) return !!S.lesLock[id];return LES_LOCK0.includes(id);};
+const lesLkList=()=>{const ids=new Set(LES_LOCK0);for(const k in (S.lesLock||{})){if(S.lesLock[k]) ids.add(k);else ids.delete(k);}return [...ids].sort();};
+const lesLkBtn=(id,what)=>{if(lesStu()) return '';const on=lesLk(id);return `<button class="les-lk${on?' on':''}" data-leslk="${id}" data-tip-text="${on?`<b>Bloqueado</b>: los alumnos no ven ${what}.<br>Clic para publicarlo`:`<b>Publicado</b>: los alumnos ven ${what}.<br>Clic para bloquearlo`}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.2" ${on?'fill="currentColor" fill-opacity=".28"':''}/><path d="${on?'M8 10.5V7.5a4 4 0 0 1 8 0v3':'M8 10.5V7.5a4 4 0 0 1 7.6-1.7'}"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg></button>`;};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-leslk]');if(!b) return;e.preventDefault();e.stopPropagation();if(BETA) return;try{snd();}catch(x){}const id=b.dataset.leslk;S.lesLock=S.lesLock||{};S.lesLock[id]=!lesLk(id);saveS();refreshTray(true);},true);
+{const cs=document.createElement('style');cs.textContent='#tray .les-lk{flex:none;width:30px;height:28px;margin-left:6px;border-radius:8px;border:1px solid rgba(120,130,145,.4);background:transparent;color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .1s}#tray .les-lk:hover{color:var(--txt);border-color:var(--txt)}#tray .les-lk:active{transform:scale(.88)}#tray .les-lk.on{color:var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}'+
+ '#tray .lescur.lkd>summary>.lcur-n,#tray .lescur.lkd>summary>.lcur-c,#tray .lesit.lkd>summary>.li-n,#tray .lesit.lkd>summary>.li-t{opacity:.45}'+
+ /* saber dónde estás: curso abierto, bloque desplegado y lección en marcha, con el color de acento (naranja en el tema oscuro); lo plegado, en gris */
+ '#tray .lescur[open]>summary{background:color-mix(in srgb,var(--acc) 24%,transparent);box-shadow:inset 4px 0 0 var(--acc)}#tray .lescur[open]>summary .lcur-n{color:var(--txt)}'+
+ '#tray .lesit[open]{border-color:var(--acc)}#tray .lesit[open]>summary{background:color-mix(in srgb,var(--acc) 13%,transparent)}#tray .lesit[open]>summary .li-n{background:var(--acc);color:#fff}'+
+ '#tray .lesit.on{border:2px solid var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}#tray .lc-now{background:var(--acc);color:#fff}#tray .li-sub.on{border:2px solid var(--acc)}#tray .li-sub.on .ls-n{background:var(--acc);color:#fff}'+
+ '#tray .les-lkbar{margin:10px 2px 4px;padding:9px 10px;border-radius:10px;border:1px dashed rgba(120,130,145,.5);font-size:12px;line-height:1.35;color:var(--mut)}#tray .les-lkbar b{color:var(--txt)}#tray .les-lkbar button{margin-top:7px;padding:5px 10px;border-radius:8px;border:1px solid var(--acc);background:transparent;color:var(--txt);font:600 12px system-ui;cursor:pointer}#tray .les-lkbar button:hover{background:var(--acc);color:#fff}';document.head.appendChild(cs);}
 var Tut={on:false,L:null,i:0,done:false,mx:0,my:0,speed:1,playing:false,mem:{},
  items(){/* elementos de primer nivel: las lecciones sueltas y los grupos (la 2 con sus 2.1…2.6) */const out=[],seen=new Set();for(const l of LESSONS){if(l.grp){if(seen.has(l.grp)) continue;seen.add(l.grp);out.push({id:l.grp,curso:l.curso,grp:1,kids:LESSONS.filter(x=>x.grp===l.grp)});}else out.push({id:l.id,curso:l.curso,L:l});}
   const ord=S.lesOrder2||[],hid=new Set();return out.filter(x=>!hid.has(x.id)).sort((a,b)=>{const ia=ord.indexOf(a.id),ib=ord.indexOf(b.id);return (ia<0?1e9:ia)-(ib<0?1e9:ib);});},
- flat(cur){const A=[];for(const it of this.items()) if(!cur||it.curso===cur) A.push(...(it.grp?it.kids:[it.L]).filter(l=>!l.soon));return A;},
+ flat(cur){const A=[];for(const it of this.items()) if((!cur||it.curso===cur)&&!(lesStu()&&(lesLk(it.id)||lesLk(it.curso||'2eso')))) A.push(...(it.grp?it.kids:[it.L]).filter(l=>!l.soon));return A;},
  isDone(l){return !!(S.lesDone||{})[l.id];},
  free(){return MASTER&&!S.lesStudent;},
  locked(l){/* todas abiertas también para el alumno: sin progresión tipo juego */return false;},
- numOf(l){const it=this.items().filter(x=>x.curso===l.curso),k=it.findIndex(x=>x.grp?x.kids.includes(l):x.L===l);if(k<0) return '';const x=it[k];return x.grp?`${k+1}.${x.kids.indexOf(l)+1}`:String(k+1);},
+ numOf(l){const it=this.items().filter(x=>x.curso===l.curso&&!(lesStu()&&lesLk(x.id))),k=it.findIndex(x=>x.grp?x.kids.includes(l):x.L===l);if(k<0) return '';const x=it[k];return x.grp?`${k+1}.${x.kids.indexOf(l)+1}`:String(k+1);},
  chip(l){if(l.soon) return '<i class="lc-lock" data-tip-text="Esta práctica todavía se está preparando">En preparación</i>';const cur=this.on&&this.L===l;if(cur) return `<i class="lc-now">${t('les_now')} · ${this.i+1}/${l.steps.length}</i>`;if(this.isDone(l)) return '<i class="lc-ok" data-tip-text="Lección terminada">✔</i>';if(this.locked(l)) return '<i class="lc-lock" data-tip-text="Termina antes la lección anterior">🔒</i>';return '';},
  playBtn(l){if(l.soon) return '<button class="lc-play" disabled data-tip-text="En preparación: todavía no se puede empezar">▶</button>';const cur=this.on&&this.L===l,lk=this.locked(l);return `<button class="lc-play" data-tact="les:${l.id}" ${lk?'disabled':''} data-tip-text="${lk?'Bloqueada: termina antes la lección anterior':cur?t('les_restart'):this.isDone(l)?'Repetir la lección':t('les_start')}">${cur?'↺':this.isDone(l)?'↻':'▶'}</button>`;},
  html(){const op=new Set(S.lesOpen2||['intro0']);let h='';
-  for(const c of CURSOS){const IT=this.items().filter(x=>(x.curso||'2eso')===c.id),cop=(S.lesOpen||['2eso']).includes(c.id);
+  const stu=lesStu();for(const c of CURSOS){if(stu&&lesLk(c.id)) continue;const IT=this.items().filter(x=>(x.curso||'2eso')===c.id&&!(stu&&lesLk(x.id))),cop=(S.lesOpen||['2eso']).includes(c.id);
    const rows=IT.map((it,k)=>{const L=(it.grp?it.kids:[it.L]).filter(l=>!l.soon),nd=L.filter(l=>this.isDone(l)).length,cur=this.on&&L.includes(this.L),lk=L.every(l=>this.locked(l)),title=it.grp?LGRP[it.id].title:it.L.title,sub=it.grp?LGRP[it.id].sub:it.L.sub;
     const st=cur?'<i class="lc-now">En curso</i>':!L.length?'<i class="lc-pr">En preparación</i>':nd===L.length?'<i class="lc-ok">✔</i>':lk?'<i class="lc-lock">🔒</i>':it.grp&&nd?`<i class="lc-pr">${nd}/${L.length}</i>`:'';
     const body=it.grp?`<div class="li-subs">${it.kids.map(l=>`<div class="li-sub${this.on&&this.L===l?' on':''}${this.locked(l)?' lk':''}"><span class="ls-n">${this.numOf(l)}</span><span class="ls-t"><b>${l.title}</b><small>${l.sub}</small>${this.chip(l)?`<span class="li-st">${this.chip(l)}</span>`:''}</span>${this.playBtn(l)}</div>`).join('')}</div>`
      :`<div class="li-one"><span class="ls-t"><small>${sub}</small></span><div class="li-row"><small class="ls-c">${it.L.steps.length} ${t('les_steps')}</small>${this.chip(it.L)}<span class="tk-sp"></span>${this.playBtn(it.L)}</div></div>`;
     const mst='';
-    return `<details class="lesit${cur?' on':''}${lk?' lk':''}" data-lid="${it.id}" ${op.has(it.id)||cur?'open':''}><summary><span class="li-n">${k+1}</span><span class="li-t"><b>${title}</b>${it.grp?`<small>${sub}</small>`:''}${st?`<span class="li-st">${st}</span>`:''}</span></summary>${body}${mst}</details>`;}).join('');
-   h+=`<details class="lescur" data-cur="${c.id}" ${cop?'open':''}><summary><span class="lcur-n">${c.n}</span><span class="lcur-c">${IT.length} ${t(IT.length===1?'les_one':'les_many')}</span></summary>${rows||`<p class="tnone">${t('les_none')}</p>`}</details>`;}
+    return `<details class="lesit${cur?' on':''}${lk?' lk':''}${lesLk(it.id)?' lkd':''}" data-lid="${it.id}" ${op.has(it.id)||cur?'open':''}><summary><span class="li-n">${k+1}</span><span class="li-t"><b>${title}</b>${it.grp?`<small>${sub}</small>`:''}${st?`<span class="li-st">${st}</span>`:''}</span>${lesLkBtn(it.id,'esta lección')}</summary>${body}${mst}</details>`;}).join('');
+   h+=`<details class="lescur${lesLk(c.id)?' lkd':''}" data-cur="${c.id}" ${cop?'open':''}><summary><span class="lcur-n">${c.n}</span><span class="lcur-c">${IT.length} ${t(IT.length===1?'les_one':'les_many')}</span>${lesLkBtn(c.id,'este curso')}</summary>${rows||`<p class="tnone">${t('les_none')}</p>`}</details>`;}
+  if(!BETA&&!S.lesStudent){const n=lesLkList().length;h+=`<div class="les-lkbar"><b>Candados</b>: lo bloqueado no lo verán los alumnos. Aquí lo ves al momento; a ellos les llega cuando se publique una versión con esta lista (${n} bloqueado${n===1?'':'s'}).<br><button data-tact="leslkcopy" data-tip-text="Copia la lista de lo bloqueado para pegársela a Claude y que la publique">Copiar la lista para publicarla</button></div>`;}
   if(MASTER) h+=`<div class="les-mst"><button data-tact="lesstu" class="${S.lesStudent?'on':''}" data-tip-text="Ver las lecciones con los candados, como las verá el alumno">${S.lesStudent?'☑':'☐'} Ver como alumno</button><span class="tk-sp" style="flex:1"></span><button data-tact="lesreset" data-tip-text="Borrar el progreso de las lecciones guardado en este navegador">Borrar progreso</button></div>`;
   return h;},
  act(v){if(!v.startsWith('les')) return false;const [k,id]=v.split(':');
   if(k==='les'){const l=LESSONS.find(x=>x.id===id);if(l&&l.soon){toast('Esta práctica todavía se está preparando');return true;}if(l&&this.locked(l)){toast('Termina antes la lección anterior');return true;}this.start(id);return true;}if(!MASTER) return true;
+  if(k==='leslkcopy'){const tx='BLOQUEOS infoGEOMETRIA3D: '+JSON.stringify(lesLkList());try{navigator.clipboard.writeText(tx).then(()=>toast('Lista copiada: pégasela a Claude para publicarla'),()=>prompt('Copia esta lista:',tx));}catch(x){try{prompt('Copia esta lista:',tx);}catch(y){}}return true;}
   if(k==='lesstu'){S.lesStudent=!S.lesStudent;saveS();refreshTray(true);return true;}
   if(k==='lesreset'){S.lesDone={};S.lesBody={};saveS();toast('Progreso borrado');refreshTray(true);return true;}
   const all=this.items(),i=all.findIndex(x=>x.id===id),ord=all.map(x=>x.id);
@@ -13402,7 +13418,7 @@ var Tut={on:false,L:null,i:0,done:false,mx:0,my:0,speed:1,playing:false,mem:{},
  itemOf(l){return l.grp||l.id;},
  openOnly(l){S.lesOpen2=[this.itemOf(l)];saveS();},
  start(id){const L=LESSONS.find(l=>l.id===id);if(!L||L.soon) return;if(this.locked(L)){toast('Termina antes la lección anterior');return;}this.stopRun();
-  if(L.clean&&!App.model.empty&&App.model.f.size&&(App.hist.u||[]).length&&!(this.prevL&&this.prevL.clean)){this.ask={L,text:'Esta lección empieza con el área de trabajo <b>vacía</b>. Lo que tienes dibujado se borrará (podrás recuperarlo con <kbd>Ctrl</kbd>+<kbd>Z</kbd>).'};this.on=true;this.L=L;this.i=0;this.card();return;}
+  if(L.clean&&!App.model.empty&&(App.model.f.size||App.model.ins.size)&&!(this.prevL&&this.prevL.clean)){this.ask={L,text:'Esta lección empieza con el área de trabajo <b>vacía</b>. Lo que tienes dibujado se borrará (podrás recuperarlo con <kbd>Ctrl</kbd>+<kbd>Z</kbd>).'};this.on=true;this.L=L;this.i=0;this.card();return;}
   this.begin(L);},
  begin(L){/* volver a empezar: se borra solo el cuerpo de esta lección (lo guardado al terminarla y lo hecho en el intento en curso) */if(!L.clean){this.q=1;try{const cur=this.on&&this.L===L&&this.sig0?LX.made(this.sig0):null;const B={f:[...((S.lesBody||{})[L.id]||{}).f||[],...(cur?cur.f:[])],e:[...((S.lesBody||{})[L.id]||{}).e||[],...(cur?cur.e:[])]};LX.wipe(B);}catch(e){console.warn(e);}finally{this.q=0;}}this.ask=null;this.prevL=L;this.cardPos=null;{const c=document.getElementById('tutCard');if(c){c.style.left='';c.style.top='';}}this.L=L;this.i=0;this.on=true;this.mem={};this.snaps={};this.target=null;this.ghostFaded=false;try{this.ghostOff();}catch(e){}this._evq=null;this._rjOn=false;this.t0=Date.now();this.err=0;this.scn=null;this.playing=false;
   this.q=1;try{if(L.clean&&!App.model.empty) App.hist.exec('clear');Sel.clear();setTool('select');
