@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.118.2-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.118.3-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.118.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.118.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.118.2', APP='infoGEOMETRIA3D';
+const VERSION='0.118.3', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -6363,7 +6363,8 @@ function drawOverlay(){const g=OV.ctx,d=OV.d||1;g.setTransform(1,0,0,1,0,0);g.cl
  for(const pl of pv.polys){if(pl.auto){const np=pl.pts.length,ns=pl.closed?np:np-1;g.strokeStyle=pl.col||TH.pv;g.lineWidth=pl.w||1.6;for(let i=0;i<ns;i++){const a=pl.pts[i],b=pl.pts[(i+1)%np];if(!path([a,b],false)) continue;const hid=!centerVisible(a.clone().add(b).multiplyScalar(.5));g.setLineDash(hid?[4,4]:[]);g.globalAlpha=hid?.55:1;g.stroke();}g.globalAlpha=1;g.setLineDash([]);continue;}
   if(!path(pl.pts,pl.closed)) continue;if(pl.fill){g.fillStyle=pl.fill;g.fill();}if(pl.dash&&pl.col==='#ffc53a'){g.setLineDash([]);g.strokeStyle='#ffe8a8';g.lineWidth=pl.w||1.6;g.stroke();}g.setLineDash(pl.dash||[]);g.strokeStyle=pl.col||TH.pv;g.lineWidth=pl.w||1.6;g.stroke();
   /* el tramo que sigue un eje (o va bloqueado en él) se pinta del color del eje: rojo X, verde Y, azul Z */
-  if(!pl.col&&!pl.closed&&axC&&pl.pts.length>=2&&pl.pts[pl.pts.length-1].distanceTo(inf.p)<1e-6&&path(pl.pts.slice(-2),false)){g.setLineDash([]);g.strokeStyle=axC;g.lineWidth=Math.max(2,(pl.w||1.6)+0.6);g.stroke();}}
+  const axG=axC||(()=>{try{if(!inf||!inf.p||!Inf.anchor||pl.col||pl.closed||pl.pts.length<2) return null;const a=pl.pts[pl.pts.length-2],b=pl.pts[pl.pts.length-1];if(a.distanceTo(Inf.anchor)>1e-4) return null;const d=b.clone().sub(a),l=d.length();if(l<1) return null;for(const k of ['x','y','z']) if(Math.abs(d[k])/l>0.9999995) return INF_COL[k];}catch(x){}return null;})();
+   if(!pl.col&&!pl.closed&&axG&&pl.pts.length>=2&&pl.pts[pl.pts.length-1].distanceTo(inf.p)<1e-6&&path(pl.pts.slice(-2),false)){g.setLineDash([]);g.strokeStyle=axG;g.lineWidth=Math.max(2,(pl.w||1.6)+0.6);g.stroke();}}
  g.setLineDash([]);
  if(pv.grips) for(const gr of pv.grips){const q=scr(gr.p);if(!q) continue;g.setLineDash([]);g.lineWidth=1.2;g.strokeStyle='#3a2a00';
   if(gr.anchor){g.fillStyle='#fff';g.beginPath();g.arc(q.x,q.y,4.5,0,7);g.fill();g.stroke();g.fillStyle=AMARILLO;g.beginPath();g.arc(q.x,q.y,2.2,0,7);g.fill();continue;}
@@ -8726,7 +8727,7 @@ function gzEl(){if(G3.el) return G3.el;const w=document.createElement('div');w.i
  w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
  w.addEventListener('dblclick',e=>{if(!G3.C||G3.arr||performance.now()-(G3.mvT||0)<500) return;{const ha=e.target.closest('[data-h^="m"],[data-h^="p"],[data-h^="r"]');if(ha&&!ha.classList.contains('deg')){e.preventDefault();e.stopPropagation();gaStart({m:'lin',p:'rect',r:'pol'}[ha.dataset.h[0]],+ha.dataset.h[1],e);return;}}const h=e.target.closest('[data-h^="s"]');if(!h||!G3.C) return;e.preventDefault();e.stopPropagation();const k=+h.dataset.h[1];gzCommit(gzScaleM(G3.ax[k],-1,G3.C),false,true);toast(t('gz_mirror').replace('{a}',G3N[k]));});
  w.addEventListener('click',e=>{const b=e.target.closest('[data-gz]');if(!b) return;e.stopPropagation();const a=b.dataset.gz;try{snd();}catch(x){}
-  if(a==='solo') G3.solo=!G3.solo;else if(a==='ctr'){G3.C=gzCenter();G3.bc=G3.C?G3.C.clone():null;}else if(a==='world'){G3.world=!G3.world;G3.ax=gzAxes();}else if(a==='num'){S.gzNum=S.gzNum===false;try{saveS();}catch(x){}}else if(a==='mag'){S.gzMag=!S.gzMag;try{saveS();}catch(x){}}try{updOpts();}catch(x){}});
+  if(a==='solo') G3.solo=!G3.solo;else if(a==='ctr'){G3.C=gzCenter();G3.bc=G3.C?G3.C.clone():null;}else if(a==='world'){G3.world=!G3.world;G3.ax=gzAxes();}else if(a==='num'){S.gzNum=S.gzNum===false;try{saveS();}catch(x){}}else if(a==='mag'){S.gzMag=(S.gzMag===false);try{saveS();}catch(x){}}try{updOpts();}catch(x){}});
  return w;}
 /* aplica el cambio; el gizmo acompaña a la pieza (y conserva el giro que se le haya dado) */
 function gzCommit(M,rot,mirror){const T=Tools.list.gizmo3,copy=!!T.copy,k0=JSON.stringify(selSnap());commitXform([M],copy);T.copy=false;const k1=JSON.stringify(selSnap());
@@ -8769,7 +8770,7 @@ function gz3Frame(){const on=App.tool==='gizmo3'&&App.mode==='edit'&&Sel.size()>
  el.querySelectorAll('circle.oc').forEach(o=>{o.setAttribute('cx',f1(cx));o.setAttribute('cy',f1(cy));o.setAttribute('r',f1(PX*0.92));});
  const B=el.querySelector('.gzb'),V=el.querySelector('.v');show(B,!g);
  if(!g){const tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right;let by=cy-PX-58;if(by<r.top+6) by=Math.min(r.bottom-44,cy+PX+26);B.style.left=f1(Math.max(r.left+60,Math.min(xR-60,cx)))+'px';B.style.top=f1(by)+'px';
-  const bs=B.children[0],so=G3.solo?'1':'0';if(bs.dataset.o!==so){bs.dataset.o=so;bs.innerHTML=G3LOCK(G3.solo);}bs.classList.toggle('on',G3.solo);B.children[2].classList.toggle('on',G3.world);B.children[3].classList.toggle('on',S.gzNum!==false);if(B.children[4]) B.children[4].classList.toggle('on',!!S.gzMag);}
+  const bs=B.children[0],so=G3.solo?'1':'0';if(bs.dataset.o!==so){bs.dataset.o=so;bs.innerHTML=G3LOCK(G3.solo);}bs.classList.toggle('on',G3.solo);B.children[2].classList.toggle('on',G3.world);B.children[3].classList.toggle('on',S.gzNum!==false);if(B.children[4]) B.children[4].classList.toggle('on',S.gzMag!==false);}
  try{gmDraw(g,w,cx,cy,ox,oy);}catch(x){}if(g&&g.txt&&g.moved&&S.gzNum!==false){V.style.display='';V.textContent=g.txt+(Tools.list.gizmo3.copy&&!g.solo?'  +'+t('i_copy'):'');V.style.left=f1(cx)+'px';V.style.top=f1(cy)+'px';}else V.style.display='none';
  if(G3.arr){const A=G3.arr;show(B,false);V.classList.add('big');V.style.display='';V.textContent=A.ty==='rect'?A.n+' × '+A.n2:A.ty==='pol'?'×'+A.n+'  ·  360°':'×'+A.n;V.style.left=f1(cx)+'px';V.style.top=f1(cy)+'px';}else V.classList.remove('big');
  {const cp=el.querySelector('svg.cp'),onc=!!Tools.list.gizmo3.copy&&!(g&&g.solo)&&!G3.solo;if(onc){cp.style.display='';cp.style.left=f1(cx)+'px';cp.style.top=f1(cy)+'px';}else if(cp.style.display!=='none') cp.style.display='none';}}
@@ -8819,7 +8820,7 @@ function gaEnd(ok){const A=G3.arr;if(!A) return;G3.arr=null;window.removeEventLi
 /* ===== v0.118.0 · IMÁN del gizmo: alinear con otras piezas al mover (caras y centro de sus cajas) y a los ejes al girar (cada 90°) ===== */
 function gmBoxes(){const out=[];try{for(const id of App.model.ins.keys()){if(Sel.i.has(id)) continue;const b=new THREE.Box3();for(const sg of (IW.by.get(id)?.segs||[])){b.expandByPoint(sg[0]);b.expandByPoint(sg[1]);}if(!b.isEmpty()) out.push(b);}}catch(e){}return out;}
 const gmWA=v=>{for(let i=0;i<3;i++) if(Math.abs(v.getComponent(i))>0.9995) return i;return -1;},GMK=['x','y','z'];
-function gmDo(g,d){if(g.mg===undefined) g.mg=(S.gzMag&&!g.solo&&Sel.size())?{B:selBox(),O:(Sel.i.size&&!Sel.e.size&&!Sel.f.size)?gmBoxes():[]}:null;if(!g.mg||!g.mg.B) return null;const a=gmWA(g.ax0[g.k]);if(a<0) return null;
+function gmDo(g,d){if(g.mg===undefined) g.mg=(S.gzMag!==false&&!g.solo&&Sel.size())?{B:selBox(),O:(Sel.i.size&&!Sel.e.size&&!Sel.f.size)?gmBoxes():[]}:null;if(!g.mg||!g.mg.B) return null;const a=gmWA(g.ax0[g.k]);if(a<0) return null;
  const axs=g.ty==='m'?[a]:[(a+1)%3,(a+2)%3],B=g.mg.B,out=[],thr=9*(gzUnit(g.C0)||1),c0=B.getCenter(new V3()).add(d),dg=B.getSize(new V3()).length();
  for(const ax of axs){const k=GMK[ax];let best=null;const mine=[B.min[k]+d[k],(B.min[k]+B.max[k])/2+d[k],B.max[k]+d[k]];
   for(const O of g.mg.O){if(O.getCenter(new V3()).distanceTo(c0)>1.5*(dg+O.getSize(new V3()).length())) continue;const th=[O.min[k],(O.min[k]+O.max[k])/2,O.max[k]];
@@ -8827,7 +8828,7 @@ function gmDo(g,d){if(g.mg===undefined) g.mg=(S.gzMag&&!g.solo&&Sel.size())?{B:s
   /* el plano geometral: solo la base de la pieza se pega al suelo (también con geometría suelta) */if(ax===2){const dl=-mine[0];if(Math.abs(dl)<=thr&&(!best||Math.abs(dl)<best.w)) best={w:Math.abs(dl),dl,i:0,j:0,O:null,v:0,ground:true};}
   if(best){d[k]+=best.dl;out.push({a:ax,...best});}}
  return out.length?out:null;}
-function gmRot(g,a){if(g.mr===undefined){g.mr=null;if(S.gzMag&&!g.solo){const n=g.ax0[g.k],wi=gmWA(n);let ph=0,abs=false,e1=null;if(wi>=0){e1=new V3().setComponent((wi+1)%3,1);const P=gzInsAx();if(P){const p=P.find(v=>Math.abs(v.dot(n))<0.02);if(p){const e2=new V3().crossVectors(n,e1);ph=Math.atan2(p.dot(e2),p.dot(e1));abs=true;}}}g.mr={ph,abs,wi};}}
+function gmRot(g,a){if(g.mr===undefined){g.mr=null;if(S.gzMag!==false&&!g.solo){const n=g.ax0[g.k],wi=gmWA(n);let ph=0,abs=false,e1=null;if(wi>=0){e1=new V3().setComponent((wi+1)%3,1);const P=gzInsAx();if(P){const p=P.find(v=>Math.abs(v.dot(n))<0.02);if(p){const e2=new V3().crossVectors(n,e1);ph=Math.atan2(p.dot(e2),p.dot(e1));abs=true;}}}g.mr={ph,abs,wi};}}
  g.rs=null;if(!g.mr) return a;const q=Math.PI/2,tot=g.mr.ph+a,r=Math.round(tot/q)*q,dl=r-tot;if(Math.abs(dl)<3.5*Math.PI/180){if(Math.abs(a+dl)>1e-4||g.mr.abs) g.rs={n:Math.round(tot/q),abs:g.mr.abs,wi:g.mr.wi};return a+dl;}return a;}
 function gmDraw(g,w,cx,cy,ox,oy){const svg=w.querySelector('svg'),lb=w.querySelector('.mgl');if(!svg||!lb) return;let G=svg.querySelector('.mgv');if(!G){G=document.createElementNS('http://www.w3.org/2000/svg','g');G.setAttribute('class','mgv');let h='';for(let i=0;i<3;i++) h+='<line/><circle r="3.2"/>';G.innerHTML=h;svg.appendChild(G);}
  const L=[...G.querySelectorAll('line')],Cc=[...G.querySelectorAll('circle')],li=LI[lang]||0;let n=0,txt=[];const put=(p1,p2,col,dot)=>{const a=scr(p1),b=scr(p2);if(!a||!b||n>=3) return;const l=L[n],c=Cc[n];l.setAttribute('x1',(ox+a.x).toFixed(1));l.setAttribute('y1',(oy+a.y).toFixed(1));l.setAttribute('x2',(ox+b.x).toFixed(1));l.setAttribute('y2',(oy+b.y).toFixed(1));l.setAttribute('stroke',col);l.style.display='';if(dot){const d=scr(dot);if(d){c.setAttribute('cx',(ox+d.x).toFixed(1));c.setAttribute('cy',(oy+d.y).toFixed(1));c.setAttribute('fill',col);c.style.display='';}else c.style.display='none';}else c.style.display='none';n++;};
