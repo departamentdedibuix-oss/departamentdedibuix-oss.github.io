@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.122.3-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.122.4-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.122.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.122.4 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.122.3', APP='infoGEOMETRIA3D';
+const VERSION='0.122.4', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4801,17 +4801,17 @@ function updateLight(){skyTint();const on=LIT();SUN.visible=on&&S.lightSrc!=='st
 var LSH={c:null,R:0,v:null,k:''};
 function fitShadow(){if(!LSH.c||!SUN.castShadow) return;
  /* el suelo que recoge las sombras va un pelo por debajo de z=0: si coincide con una cara apoyada en el suelo, las dos se pelean al orbitar y la sombra parpadea entre clara y oscura */
- CATCH.position.z=0;const R=LSH.R,full=R*1.25;/* zona del mapa algo más ceñida a lo que se mira (antes 1,8): el doble de puntos de sombra por metro y menos dientes de sierra *//* en cónica, la zona es la que se ve alrededor del punto que se mira (no el centro de toda la escena: en una escena grande y repartida eso alejaba el mapa y la sombra salía a escalones o borrosa) */let view=Nav.ortho?(Nav.vh||Nav.dist)*1.2:Nav.dist*Math.max(1,Nav.tanH()*(Nav.aspect||1.4)*2.2);
+ CATCH.position.z=0;let xB=null;try{const pv=App.preview;if(pv&&pv.bounds&&pv.f){const pb=pv.bounds();if(!pb.isEmpty()) xB=pb.clone();}}catch(x){}try{if(typeof LIVE!=='undefined'&&LIVE.key&&LIVE.M){if(LSH.lvK!==LIVE.key){LSH.lvK=LIVE.key;LSH.lvB=null;const sb=selBox();if(sb){const o=new THREE.Box3();for(let q=0;q<8;q++) o.expandByPoint(MX.ap(LIVE.M,new V3(q&1?sb.max.x:sb.min.x,q&2?sb.max.y:sb.min.y,q&4?sb.max.z:sb.min.z)));LSH.lvB=o;}}if(LSH.lvB) xB=xB?xB.union(LSH.lvB):LSH.lvB.clone();}}catch(x){}let Lc=LSH.c,R=LSH.R;if(xB&&LSH.b){const b2=LSH.b.clone().union(xB);b2.expandByPoint(new V3(b2.min.x,b2.min.y,0));if(b2.getSize(new V3()).length()*.75>LSH.R*1.02){Lc=b2.getCenter(new V3());R=b2.getSize(new V3()).length()*.75;}}const full=R*1.25;/* zona del mapa algo más ceñida a lo que se mira (antes 1,8): el doble de puntos de sombra por metro y menos dientes de sierra *//* en cónica, la zona es la que se ve alrededor del punto que se mira (no el centro de toda la escena: en una escena grande y repartida eso alejaba el mapa y la sombra salía a escalones o borrosa) */let view=Nav.ortho?(Nav.vh||Nav.dist)*1.2:Nav.dist*Math.max(1,Nav.tanH()*(Nav.aspect||1.4)*2.2);
  /* tamaños escalonados (para que no parpadee al hacer zoom) y nunca mayor que la escena */
  let Rs=Math.min(full,Math.max(200,Math.pow(1.3,Math.ceil(Math.log(Math.max(1,view))/Math.log(1.3)))));
  const ms=SUN.shadow.mapSize.x||2048,tex=2*Rs/ms,v=LSH.v,/* los mismos ejes que usa la cámara de sombras (mira al objetivo con «arriba» = Y): solo así el ajuste a la rejilla coincide con los puntos reales del mapa y la sombra no baila al mover la vista */up=Math.abs(v.y)<0.999?new V3(0,1,0):new V3(0,0,1),ax=new V3().crossVectors(up,v).normalize(),ay=new V3().crossVectors(v,ax).normalize();
  /* centro: lo que se mira, ajustado a la rejilla de píxeles del mapa para que la sombra no tiemble al desplazar */
- const T=Rs>=full?LSH.c:Nav.target,cx=Math.round(T.dot(ax)/tex)*tex,cy=Math.round(T.dot(ay)/tex)*tex,cz=LSH.c.dot(v);let pvB=null;try{const pv=App.preview;if(pv&&pv.bounds&&pv.f){const pb=pv.bounds();if(!pb.isEmpty()) pvB=pb;}}catch(x){}const k=Rs.toFixed(1)+'|'+cx.toFixed(1)+'|'+cy.toFixed(1)+(pvB?'|'+[pvB.min.x,pvB.min.y,pvB.min.z,pvB.max.x,pvB.max.y,pvB.max.z].map(q=>Math.round(q/25)).join(','):'');if(k===LSH.k) return;LSH.k=k;
+ const T=Rs>=full?Lc:Nav.target,cx=Math.round(T.dot(ax)/tex)*tex,cy=Math.round(T.dot(ay)/tex)*tex,cz=Lc.dot(v);const pvB=xB;const k=Rs.toFixed(1)+'|'+cx.toFixed(1)+'|'+cy.toFixed(1)+(pvB?'|'+[pvB.min.x,pvB.min.y,pvB.min.z,pvB.max.x,pvB.max.y,pvB.max.z].map(q=>Math.round(q/25)).join(','):'');if(k===LSH.k) return;LSH.k=k;
  const C=new V3().addScaledVector(ax,cx).addScaledVector(ay,cy).addScaledVector(v,cz);SUN.position.copy(C).addScaledVector(v,R*3);SUN.target.position.copy(C);SUN.target.updateMatrixWorld();SUN.updateMatrixWorld();
  const sc=SUN.shadow.camera;sc.left=-Rs;sc.right=Rs;sc.top=Rs;sc.bottom=-Rs;
  /* profundidad ajustada a la escena y margen de sombra medido en unidades reales (un punto del mapa, no un porcentaje de toda la profundidad): así la sombra nace pegada al pie del objeto */
  let dn=1e18,df=-1e18;const bb=LSH.b&&pvB?LSH.b.clone().union(pvB):(LSH.b||pvB);if(bb){for(const x of [bb.min.x,bb.max.x]) for(const y of [bb.min.y,bb.max.y]) for(const z of [bb.min.z,bb.max.z]){const d=(SUN.position.x-x)*v.x+(SUN.position.y-y)*v.y+(SUN.position.z-z)*v.z;if(d<dn) dn=d;/* la sombra cae en el suelo más allá de la caja: el fondo llega hasta donde toca tierra el rayo que pasa por cada esquina, o la sombra sale cortada */const dg=d+Math.max(0,z)/Math.max(.05,v.z);if(dg>df) df=dg;}}
- if(!(df>dn)){dn=R*.5;df=R*6;}const pad=Math.max(50,R*0.05);sc.near=Math.max(1,dn-pad);sc.far=df+pad;sc.updateProjectionMatrix();
+ if(df>dn&&v.z>0){for(const sx of [-Rs,Rs]) for(const sy of [-Rs,Rs]){const qz=C.z+ax.z*sx+ay.z*sy;if(qz>0){const dq=R*3+qz/Math.max(.05,v.z);if(dq>df) df=dq;}}}if(!(df>dn)){dn=R*.5;df=R*6;}const pad=Math.max(50,R*0.05);sc.near=Math.max(1,dn-pad);sc.far=df+pad;sc.updateProjectionMatrix();
  /* con penumbra el filtro mira más puntos alrededor y necesita más margen, o las caras casi de canto a la luz salen rayadas */const pen=!S.lite&&S.penumbra!==false;{const nb=tex*(pen?3:1.6);if(NB.ok){NB.u.value=nb;SUN.shadow.normalBias=0;}else SUN.shadow.normalBias=nb;}SUN.shadow.bias=-Math.max(0.3,tex*(pen?1.8:1.0))/(sc.far-sc.near);LSH.Rs=Rs;}
 /* oclusión ambiental (GTAO de three.js, se carga solo si hace falta) */
 const REAL={comp:null,rp:null,ao:null,aoScene:new THREE.Scene(),ortho:null,fail:false,loading:false,w:0,h:0,
