@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.118.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.118.2-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.118.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.118.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.118.1', APP='infoGEOMETRIA3D';
+const VERSION='0.118.2', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -5638,7 +5638,7 @@ function ghostSegs(){const m=App.model,eye=Nav.pos(),fw=Nav.fwd(),out=[],sil=(a,
 /* vista previa en vivo de mover/girar/escalar/copiar: al empezar se separa lo seleccionado en su propia malla (una sola vez) y el resto se dibuja aparte;
    en cada fotograma solo se desplaza esa malla en la tarjeta gráfica, sin rehacer el modelo. Así va igual de fluido con modelos grandes */
 const LIVEG=new THREE.Group();LIVEG.matrixAutoUpdate=false;scene.add(LIVEG);
-function liveClear(){for(const c of [...LIVEG.children]){LIVEG.remove(c);c.geometry?.dispose();if(c.material!==MV.edgeMat&&c.material!==MV.backMat&&c.material!==MV.hidMat&&!(c.userData&&c.userData.keepMat)) c.material?.dispose?.();}LIVE.base=null;LIVE.soft=null;}
+function liveClear(){try{liveTechOff();LIVE.tsh=null;}catch(x){}for(const c of [...LIVEG.children]){LIVEG.remove(c);c.geometry?.dispose();if(c.material!==MV.edgeMat&&c.material!==MV.backMat&&c.material!==MV.hidMat&&!(c.userData&&c.userData.keepMat)) c.material?.dispose?.();}LIVE.base=null;LIVE.soft=null;}
 function liveXf(M,copy,snap){LIVE.used=true;if(!M.every(x=>isFinite(x))) return;{const L0=labRoot().lab;if(L0&&L0.on&&!App.ctx) LABFAST.on=true;}LIVE.M=M;const k=M.map(x=>(+x).toFixed(3)).join()+(copy?'c':'')+(snap?'v'+snap.v:'');if(k===LIVE.key) return;LIVE.key=k;
  if(snap&&snap.v){liveDo(M,copy,snap);return;}/* arrastrar un vértice suelto deforma: ahí sí se rehace */
  const sel=selSnap();const sk=JSON.stringify(sel);
@@ -5650,12 +5650,12 @@ function liveXf(M,copy,snap){LIVE.used=true;if(!M.every(x=>isFinite(x))) return;
   const keepE=new Set(sel.e),keepF=new Set(sel.f),keepI=new Set(sel.i);for(const id of sel.f) for(const e of App.model.f.get(id)?.edges||[]) keepE.add(e);
   const sm=new Model();sm.fromJSON(App.model.toJSON());sm.defs=App.model.defs;sm._noGC=true;sm._live=true;
   try{sm.erase([...sm.e.keys()].filter(id=>!keepE.has(id)),[...sm.f.keys()].filter(id=>!keepF.has(id)),[...sm.ins.keys()].filter(id=>!keepI.has(id)));}catch(e){console.warn(e);}
-  App.preview=sm;rebuildModel();/* aristas vivas de lo que se mueve, para las vistas provisionales del laboratorio */try{const W=[];for(const e of sm.e.values()){if(e.hid||isSoft(sm,e)) continue;W.push([sm.pos(e.a).clone(),sm.pos(e.b).clone()]);}for(const sg of IW.segs) W.push([sg.a.clone(),sg.b.clone()]);LIVE.labSel=W;}catch(x){LIVE.labSel=null;}for(const c of [...MV.group.children]){MV.group.remove(c);if(c.userData&&c.userData.ctx){c.geometry?.dispose();c.material?.dispose?.();continue;}LIVEG.add(c);}LIVE.soft=(MV.soft||[]).slice();LIVE.hard=(MV.hard||[]).slice();
+  App.preview=sm;rebuildModel();try{LIVE.tsh=techTris3(sm);}catch(x){LIVE.tsh=null;}/* aristas vivas de lo que se mueve, para las vistas provisionales del laboratorio */try{const W=[];for(const e of sm.e.values()){if(e.hid||isSoft(sm,e)) continue;W.push([sm.pos(e.a).clone(),sm.pos(e.b).clone()]);}for(const sg of IW.segs) W.push([sg.a.clone(),sg.b.clone()]);LIVE.labSel=W;}catch(x){LIVE.labSel=null;}for(const c of [...MV.group.children]){MV.group.remove(c);if(c.userData&&c.userData.ctx){c.geometry?.dispose();c.material?.dispose?.();continue;}LIVEG.add(c);}LIVE.soft=(MV.soft||[]).slice();LIVE.hard=(MV.hard||[]).slice();
   LIVE.base={sk,copy:null,sel};}
  if(LIVE.base.copy!==!!copy){/* 2) el resto (sin lo seleccionado si se mueve; todo si se copia) */
   const bm=new Model();bm.fromJSON(App.model.toJSON());bm.defs=App.model.defs;bm._noGC=true;bm._live=true;if(!copy){const s0=LIVE.base.sel;try{bm.erase(s0.e,s0.f,s0.i);}catch(e){console.warn(e);}}
   App.preview=bm;rebuildModel();LIVE.base.copy=!!copy;LIVE.baseSoft=(MV.soft||[]).slice();LIVE.baseHard=(MV.hard||[]).slice();}
- if(LIVEG.matrix&&LIVEG.matrix.fromArray){LIVEG.matrix.fromArray(M);LIVEG.matrixWorldNeedsUpdate=true;}LIVEG.visible=true;if(LABFAST.on) labRedraw();
+ if(LIVEG.matrix&&LIVEG.matrix.fromArray){LIVEG.matrix.fromArray(M);LIVEG.matrixWorldNeedsUpdate=true;}LIVEG.visible=true;try{liveTech(M);}catch(x){}if(LABFAST.on) labRedraw();
  /* contorno de las superficies curvas que se mueven */
  try{MV.soft=LIVE.baseSoft.concat(LIVE.soft.map(q=>({a:MX.ap(M,q.a),b:MX.ap(M,q.b),n1:MX.nrm(M,q.n1),n2:MX.nrm(M,q.n2)})));}catch(e){}
  try{MV.hard=(LIVE.baseHard||[]).concat((LIVE.hard||[]).map(q=>({a:MX.ap(M,q.a),b:MX.ap(M,q.b),n1:MX.nrm(M,q.n1),n2:q.n2?MX.nrm(M,q.n2):null})));}catch(e){}}
@@ -7931,7 +7931,12 @@ Tools.list.labplace={vcbKey:'vcb_dist',
 /* Gaspard Monge, el padre del sistema diédrico */
 function mongeBio(){openModal(`<h3 style="margin:0 0 8px">Gaspard Monge (1746 – 1818)</h3><p style="margin:0 0 10px;line-height:1.5">${t('monge_bio')}</p><div class="foot"><button class="pbtn" id="mgOk">${t('close')}</button></div>`);$('#mgOk').onclick=()=>{snd('lo');closeModal();};}
 
-function drawTechShadow(){const m=App.model,cp=[],Z=0.4;let n=0;const add=(dm,M)=>{for(const f of dm.f.values()){if(f.hid) continue;if(++n>60000) return;let T=[];try{T=triFace(dm,f);}catch(x){}for(const t of T){const a=MX.ap(M,t[0]),b=MX.ap(M,t[1]),c=MX.ap(M,t[2]);
+function techTris3(m){const P=[];let n=0;const add=(dm,M)=>{for(const f of dm.f.values()){if(f.hid) continue;if(++n>60000) return;let T=[];try{T=triFace(dm,f);}catch(x){}for(const t of T) for(const q of t){const a=MX.ap(M,q);P.push(a.x,a.y,a.z);}}};add(m,MX.I());m.walk(m,MX.I(),null,(dm,M)=>add(dm,M));return P;}
+function liveTechOff(){const o=LIVE.tshM;if(o){try{scene.remove(o);o.geometry.dispose();o.material.dispose();}catch(x){}LIVE.tshM=null;}}
+function liveTech(M){const P=LIVE.tsh,fo=S.techFill!=null?+S.techFill:50;if(!P||!P.length||App.ctx||!(S.techSh&&!S.shadows&&(S.faceStyle||'shaded')!=='wire')||fo<=0){liveTechOff();return;}
+ let o=LIVE.tshM;if(!o||o.userData.n!==P.length){liveTechOff();const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(P.length),3));const mt=new THREE.MeshBasicMaterial({color:new THREE.Color(SHADOW_COL()),transparent:true,opacity:fo/100*0.85,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});try{if(THREE.NotEqualStencilFunc!=null){mt.stencilWrite=true;mt.stencilRef=1;mt.stencilFunc=THREE.NotEqualStencilFunc;mt.stencilZPass=THREE.ReplaceStencilOp;mt.stencilFail=THREE.KeepStencilOp;mt.stencilZFail=THREE.KeepStencilOp;}}catch(x){}o=new THREE.Mesh(g,mt);o.renderOrder=1;o.frustumCulled=false;o.userData.n=P.length;scene.add(o);LIVE.tshM=o;}
+ const A=o.geometry.attributes.position.array;for(let i=0;i<P.length;i+=3){const x=P[i],y=P[i+1],z=P[i+2];A[i]=M[0]*x+M[4]*y+M[8]*z+M[12];A[i+1]=M[1]*x+M[5]*y+M[9]*z+M[13];A[i+2]=0.45;}o.geometry.attributes.position.needsUpdate=true;}
+function drawTechShadow(){const m=(App.preview&&App.preview._live)?App.preview:App.model,cp=[],Z=0.4;let n=0;const add=(dm,M)=>{for(const f of dm.f.values()){if(f.hid) continue;if(++n>60000) return;let T=[];try{T=triFace(dm,f);}catch(x){}for(const t of T){const a=MX.ap(M,t[0]),b=MX.ap(M,t[1]),c=MX.ap(M,t[2]);
   if(Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x))<1e-6) continue;cp.push(a.x,a.y,Z,b.x,b.y,Z,c.x,c.y,Z);}}};
  add(m,MX.I());m.walk(m,MX.I(),null,(dm,M)=>add(dm,M));for(let cc=App.ctx;cc;cc=cc.parent){add(cc.root,MX.I());cc.root.walk(cc.root,MX.I(),null,(dm,M,top)=>{if(top!==cc.iid) add(dm,M);});}
  if(!cp.length) return;
