@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.121.2-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.122.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.121.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.122.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.121.2', APP='infoGEOMETRIA3D';
+const VERSION='0.122.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -7687,7 +7687,7 @@ function exitEdit(){const c=App.ctx;if(!c) return;Tools.cur?.start?.();Inf.reset
  Sel.e.clear();Sel.f.clear();Sel.i.clear();if(App.model.ins.has(c.iid)) Sel.i.add(c.iid);
  rebuildModel();updateUndoUI();ctxBadge();R('ui','edit_exit');snd('lo');}
 function ctxBadge(){const b=$('#ctxbadge');if(!b) return;const c=App.ctx;b.style.display=c?'flex':'none';
- if(c){const path=[];for(let q=c;q;q=q.parent) path.unshift(q.name);b.innerHTML=`${ICON[c.kind==='comp'?'comp':'group']}<span>${t('ctx_editing')}</span><b>${path.join(' › ')}</b><span>· ${t('ctx_exit')}</span>${gCtxExtra(c)}`;}}
+ if(c){const path=[];for(let q=c;q;q=q.parent) path.unshift(q.name);b.innerHTML=`${ICON[c.kind==='comp'?'comp':'group']}<span>${t('ctx_editing')}</span><b>${path.join(' › ')}</b><span>· ${t('ctx_exit')}</span>${gCtxExtra(c)}${MV.ctxLinks?`<span class="ctxlk" data-n="${MV.ctxLinks}" style="display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding-left:10px;border-left:1px solid rgba(128,128,128,.5)"><i style="width:18px;height:11px;border:2px dashed #ff9127;border-radius:2px;display:inline-block"></i>${['marco naranja: copia enlazada','marc taronja: còpia enllaçada','orange frame: linked copy'][LI[S.lang]||0]}</span>`:''}`;}}
 /* lo de fuera, tenue; y la caja discontinua del grupo que se edita */
 /* estilo «Objetos ocultos»: lo que se ha ocultado se ve como un fantasma (transparente y sin engancharse) */
 /* sombra técnica: la proyección horizontal (ortogonal) de la pieza sobre el plano geometral, pintada como una sombra; no depende del sol */
@@ -7963,23 +7963,30 @@ function drawGhosts(){const m=App.model,defs=m.defs,TH=themeVal,w=view.clientWid
   const mm=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color('#7fa6d9'),transparent:true,opacity:.18,depthWrite:false,side:THREE.DoubleSide}));mm.renderOrder=2;MV.group.add(mm);}
  if(ce.length){const g=new LineSegmentsGeometry();g.setPositions(ce);const lm=new LineMaterial({color:new THREE.Color('#5d86bf'),linewidth:1,transparent:true,opacity:.55,depthWrite:false});lm.resolution.set(w,h);const l=new LineSegments2(g,lm);l.renderOrder=2;MV.group.add(l);}}
 function ctxRef(a,b){if(CTXW.segs.length>20000) return;CTXW.segs.push({a,b,i:'ctx'});const K=CTXW.k||(CTXW.k=new Set());for(const p of [a,b]){const k=Math.round(p.x*100)+','+Math.round(p.y*100)+','+Math.round(p.z*100);if(K.has(k)) continue;K.add(k);CTXW.verts.push({p,i:'ctx'});}}
-function drawCtx(){const c=App.ctx,TH=themeVal,w=view.clientWidth,h=view.clientHeight,cp=[],ce=[];
- const addTri=(tris)=>{for(const tri of tris) for(const p of tri) cp.push(p.x,p.y,p.z);};
+function drawCtx(){const c=App.ctx,TH=themeVal,w=view.clientWidth,h=view.clientHeight,cp=[],ce=[],lp=[],le=[],lb=[];
+ const addTri=(tris,lk)=>{const A=lk?lp:cp;for(const tri of tris) for(const p of tri) A.push(p.x,p.y,p.z);};
  /* todo lo de fuera, tenue: cada nivel de los grupos en los que se ha entrado, sin el grupo que se está editando dentro de él */
  for(let cc=c;cc;cc=cc.parent){const R=cc.root;
  for(const f of R.f.values()) if(!f.hid) addTri(triFace(R,f));
- for(const e of R.e.values()){if(e.hid) continue;const a=R.v.get(e.a),b=R.v.get(e.b);ce.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!(e.faces.size===2&&isSoft(R,e))) ctxRef(new V3(a.x,a.y,a.z),new V3(b.x,b.y,b.z));}
+ for(const e of R.e.values()){if(e.hid) continue;const a=R.v.get(e.a),b=R.v.get(e.b);if(!(e.faces.size===2&&isSoft(R,e))){ce.push(a.x,a.y,a.z,b.x,b.y,b.z);ctxRef(new V3(a.x,a.y,a.z),new V3(b.x,b.y,b.z));}}
  /* las demás copias del componente que se edita se dibujan con lo que se está editando ahora: los cambios se ven en todas a la vez */
  const live=(App.preview&&App.preview.f&&!LIVE.base)?App.preview:App.model,ed=c.def,
-  put=(dm,M)=>{for(const f of dm.f.values()) if(!f.hid) addTri(triFace(dm,f).map(t=>t.map(p=>MX.ap(M,p))));
-   for(const e of dm.e.values()){if(e.hid) continue;const a=MX.ap(M,dm.v.get(e.a)),b=MX.ap(M,dm.v.get(e.b));ce.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!(e.faces.size===2&&isSoft(dm,e))) ctxRef(a,b);}},
-  walk=(mm,M,top,dep,sub)=>{if(dep>40) return;for(const i of mm.ins.values()){if(i.hid) continue;const d=R.defs.get(i.def);if(!d) continue;const Mi=MX.mul(M,i.m),tp=top??i.id;if(tp===cc.iid) continue;
-   if(sub&&i.def===ed){const T=MX.mul(Mi,c.Minv);put(live,T);walk(live,T,tp,dep+1,false);continue;}
-   put(d.model,Mi);walk(d.model,Mi,tp,dep+1,sub);}};
+  put=(dm,M,lk)=>{for(const f of dm.f.values()) if(!f.hid) addTri(triFace(dm,f).map(t=>t.map(p=>MX.ap(M,p))),lk);
+   for(const e of dm.e.values()){if(e.hid) continue;const a=MX.ap(M,dm.v.get(e.a)),b=MX.ap(M,dm.v.get(e.b));if(lk){if(!(e.faces.size===2&&isSoft(dm,e))) le.push(a.x,a.y,a.z,b.x,b.y,b.z);}else if(!(e.faces.size===2&&isSoft(dm,e))) ce.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!(e.faces.size===2&&isSoft(dm,e))) ctxRef(a,b);}},
+  walk=(mm,M,top,dep,sub,lk)=>{if(dep>40) return;for(const i of mm.ins.values()){if(i.hid) continue;const d=R.defs.get(i.def);if(!d) continue;const Mi=MX.mul(M,i.m),tp=top??i.id;if(tp===cc.iid) continue;
+   if(sub&&i.def===ed){const T=MX.mul(Mi,c.Minv);put(live,T,true);walk(live,T,tp,dep+1,false,true);if(cc===c){try{const bb=live.bounds();if(!bb.isEmpty()) lb.push([bb,T]);}catch(x){}}continue;}
+   put(d.model,Mi,lk);walk(d.model,Mi,tp,dep+1,sub,lk);}};
  walk(R,MX.I(),null,0,c.kind==='comp');}
  if(cp.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(cp,3));
   const mm=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color(TH('faceF')),transparent:true,opacity:S.theme==='light'?.45:.22,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}));mm.renderOrder=-1;MV.group.add(mm);MV.ctxPick=[mm];}
  if(ce.length){const g=new LineSegmentsGeometry();g.setPositions(ce);const lm=new LineMaterial({color:new THREE.Color(TH('edge')),linewidth:1,transparent:true,opacity:.22,depthWrite:false});lm.resolution.set(w,h);MV.group.add(new LineSegments2(g,lm));}
+ /* copias enlazadas: a color normal y con marco discontinuo naranja (lo que se cambie aquí cambia también en ellas) */
+ if(lp.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));g.computeVertexNormals();const col=[],N=g.getAttribute('normal'),F=new THREE.Color(TH('faceF')),Lg=new V3(.35,-.6,.72).normalize();for(let k=0;k<N.count;k++){const sh=0.62+0.38*Math.abs(N.getX(k)*Lg.x+N.getY(k)*Lg.y+N.getZ(k)*Lg.z);col.push(F.r*sh,F.g*sh,F.b*sh);}g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  const mm=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}));MV.group.add(mm);}
+ if(le.length){const g=new LineSegmentsGeometry();g.setPositions(le);const lm=new LineMaterial({color:new THREE.Color(TH('edge')),linewidth:Math.max(1,S.edge||1)});lm.resolution.set(w,h);MV.group.add(new LineSegments2(g,lm));}
+ for(const [bb,T] of lb){const b2=bb.clone(),pd=Math.max(5,b2.getSize(new V3()).length()*.015);b2.expandByScalar(pd);const Cc=[];for(let k=0;k<8;k++) Cc.push(MX.ap(T,new V3(k&1?b2.max.x:b2.min.x,k&2?b2.max.y:b2.min.y,k&4?b2.max.z:b2.min.z)));const q2=[];for(const [p,q] of [[0,1],[1,3],[3,2],[2,0],[4,5],[5,7],[7,6],[6,4],[0,4],[1,5],[2,6],[3,7]]) q2.push(Cc[p].x,Cc[p].y,Cc[p].z,Cc[q].x,Cc[q].y,Cc[q].z);
+  const g=new LineSegmentsGeometry();g.setPositions(q2);const dz2=Cc[0].distanceTo(Cc[7])/70,lm=new LineMaterial({color:new THREE.Color('#ff9127'),linewidth:1.6,dashed:true,dashSize:dz2,gapSize:dz2*.7});lm.resolution.set(w,h);const l=new LineSegments2(g,lm);l.computeLineDistances();MV.group.add(l);}
+ MV.ctxLinks=lb.length;try{const cb=document.getElementById('ctxbadge'),old=cb&&cb.querySelector('.ctxlk');if(cb&&(lb.length?(!old||old.dataset.n!==String(lb.length)):!!old)) ctxBadge();}catch(x){}
  const b=App.model.bounds();if(b.isEmpty()) return;const pad=Math.max(5,b.getSize(new V3()).length()*.015);b.expandByScalar(pad);
  const C=[];for(let k=0;k<8;k++) C.push(new V3(k&1?b.max.x:b.min.x,k&2?b.max.y:b.min.y,k&4?b.max.z:b.min.z));const bp=[];
  for(const [p,q] of [[0,1],[1,3],[3,2],[2,0],[4,5],[5,7],[7,6],[6,4],[0,4],[1,5],[2,6],[3,7]]) bp.push(C[p].x,C[p].y,C[p].z,C[q].x,C[q].y,C[q].z);
