@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.116.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.117.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.116.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.117.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.116.0', APP='infoGEOMETRIA3D';
+const VERSION='0.117.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -9083,6 +9083,46 @@ function enBtns(){const top=document.getElementById('top');if(!top) return;const
  if(!a){a=document.createElement('button');a.className='btn';a.id='en_b1';a.innerHTML=EN_IC.send;a.onclick=()=>{try{snd();}catch(e){}enDeliver();};ref.parentNode.insertBefore(a,ref);b=document.createElement('button');b.className='btn';b.id='en_b2';b.innerHTML=EN_IC.inbox;b.onclick=()=>{try{snd();}catch(e){}enInbox();};ref.parentNode.insertBefore(b,ref);}
  a.dataset.tipText=enT('deliver_tt');b.dataset.tipText=enT('inbox_tt');const pr=PROF.on();if((b.style.display!=='none')!==pr) b.style.display=pr?'':'none';}
 setTimeout(()=>{try{enBtns();}catch(e){console.warn(e);}},700);setInterval(()=>{try{enBtns();}catch(e){}},1500);
+
+/* ===== v0.117.0 · ESCENAS: vistas guardadas con el archivo, en el panel y como pestañas sobre el dibujo ===== */
+const SC={cur:null,max:12,lock:0,sig:''};
+(function(){const P=Model.prototype,_t=P.toJSON,_f=P.fromJSON;P.toJSON=function(){const o=_t.call(this);if(this.scenes&&this.scenes.length) o.scenes=JSON.parse(JSON.stringify(this.scenes));return o;};
+ P.fromJSON=function(d){const keep=this.scenes;_f.call(this,d);/* deshacer y rehacer no tocan las escenas */this.scenes=SC.lock?keep:(d&&Array.isArray(d.scenes)?JSON.parse(JSON.stringify(d.scenes)):undefined);};
+ setTimeout(()=>{try{const H=History.prototype;for(const k of ['undo','redo']){const f=H[k];H[k]=function(){SC.lock++;try{return f.apply(this,arguments);}finally{SC.lock--;}};}}catch(e){console.warn(e);}},0);})();
+Object.assign(L,{sc_new:['Escena {n}','Escena {n}','Scene {n}'],sc_go:['Escena: {n}','Escena: {n}','Scene: {n}'],sc_added:['Escena guardada: {n}','Escena guardada: {n}','Scene saved: {n}'],sc_upd_ok:['«{n}» actualizada con la vista actual','«{n}» actualitzada amb la vista actual','«{n}» updated to the current view'],sc_max:['Máximo {n} escenas: borra alguna','Màxim {n} escenes: esborra\'n alguna','Up to {n} scenes: delete one'],
+ sc_add_tt:['<b>Añadir escena</b><br>Guarda la vista que tienes ahora (cámara, proyección y campo visual) con un nombre. Va con el archivo.','<b>Afegir escena</b><br>Guarda la vista que tens ara (càmera, projecció i camp visual) amb un nom. Va amb l\'arxiu.','<b>Add scene</b><br>Saves the current view (camera, projection, field of view) under a name. Stored in the file.'],
+ sc_go_tt:['<b>{n}</b><br>Clic: ir a esta escena · Doble clic: cambiar el nombre','<b>{n}</b><br>Clic: anar a aquesta escena · Doble clic: canviar el nom','<b>{n}</b><br>Click: go to this scene · Double click: rename'],
+ sc_ren:['Cambiar el nombre','Canviar el nom','Rename'],sc_upd:['Actualizar con la vista actual','Actualitzar amb la vista actual','Update to the current view'],sc_del:['Borrar la escena','Esborrar l\'escena','Delete scene'],sc_up:['Subir en la lista','Pujar en la llista','Move up'],sc_dn:['Bajar en la lista','Baixar en la llista','Move down'],sc_ren_t:['Nombre de la escena','Nom de l\'escena','Scene name'],
+ sc_note:['Cada escena guarda una vista. Aparecen también como pestañas arriba del dibujo: un clic te lleva a ella. Se guardan con el archivo; deshacer no las borra.','Cada escena guarda una vista. Apareixen també com a pestanyes dalt del dibuix: un clic t\'hi porta. Es guarden amb l\'arxiu; desfer no les esborra.','Each scene stores a view. They also show as tabs above the drawing: one click takes you there. Saved with the file; undo does not remove them.'],sc_none:['Aún no hay escenas','Encara no hi ha escenes','No scenes yet']});
+function scRoot(){let m=App.model;try{if(App.ctx){let c=App.ctx;while(c.parent) c=c.parent;m=c.root;}}catch(e){}return m;}
+function scL(){const m=scRoot();return m.scenes||(m.scenes=[]);}
+function scRefresh(){SC.sig='';try{refreshTray(true);}catch(e){}try{scTabs();}catch(e){}}
+function scAdd(){const Ls=scL();if(Ls.length>=SC.max){toast(t('sc_max').replace('{n}',SC.max));return;}let n=Ls.length+1;const names=new Set(Ls.map(s=>s.name));while(names.has(t('sc_new').replace('{n}',n))) n++;const s={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:t('sc_new').replace('{n}',n),cam:Nav.getState()};Ls.push(s);SC.cur=s.id;try{snd();}catch(e){}toast(t('sc_added').replace('{n}',s.name));scRefresh();}
+function scGo(id){const s=scL().find(x=>x.id===id);if(!s) return;const c=s.cam;try{Tween.a=null;}catch(e){}
+ if(!!c.o!==!!Nav.ortho||(c.fov&&!c.o&&Math.abs(c.fov-Nav.persp.fov)>0.5)){Nav.setState(c);}else{try{Tween.start({t:new V3().fromArray(c.t),q:new THREE.Quaternion().fromArray(c.q).normalize(),d:c.d,vh:c.vh});}catch(e){Nav.setState(c);}}
+ SC.cur=id;try{App.view=c.o?App.view:'conic';updateViewUI();}catch(e){}try{projBadge(true);}catch(e){}try{snd();}catch(e){}toast(t('sc_go').replace('{n}',s.name));D();scRefresh();}
+function scAct(a){const [k,id]=a.split(':'),Ls=scL(),i=Ls.findIndex(x=>x.id===id),s=Ls[i];if(k==='add'){scAdd();return;}if(!s) return;
+ if(k==='go') scGo(id);else if(k==='del'){Ls.splice(i,1);if(SC.cur===id) SC.cur=null;try{snd();}catch(e){}scRefresh();}
+ else if(k==='up'&&i>0){[Ls[i-1],Ls[i]]=[Ls[i],Ls[i-1]];scRefresh();}else if(k==='dn'&&i<Ls.length-1){[Ls[i+1],Ls[i]]=[Ls[i],Ls[i+1]];scRefresh();}
+ else if(k==='upd'){s.cam=Nav.getState();SC.cur=id;try{snd();}catch(e){}toast(t('sc_upd_ok').replace('{n}',s.name));scRefresh();}
+ else if(k==='ren'){askName(t('sc_ren_t'),s.name,n=>{n=String(n||'').trim().slice(0,28);if(n){s.name=n;scRefresh();}});}}
+const SC_IC={pen:'<svg viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.5 4l3.500 3.500L8.500 19z" stroke-linejoin="round"/></svg>',upd:'<svg viewBox="0 0 24 24"><path d="M4 9h3l1.500-2.500h7L17 9h3v10H4z" stroke-linejoin="round"/><circle cx="12" cy="13.500" r="3"/></svg>',del:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg>',dn:'<svg viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'};
+const scEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function scPanel(){const Ls=scL(),ib=(a,ic,tt)=>`<button class="scib" data-sc="${a}" data-tip-text="${t(tt)}">${SC_IC[ic]}</button>`;
+ return `<style>#tray .scrow{display:flex;align-items:center;gap:2px;margin:3px 0;border-radius:8px;border:1px solid transparent}#tray .scrow.on{border-color:var(--acc)}#tray .scrow .scn{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;padding:7px 8px;border-radius:7px;font-weight:600;background:none;border:0;color:inherit;font:inherit;font-weight:600}#tray .scrow .scn:hover{background:rgba(127,127,127,.18)}#tray .scib{all:unset;box-sizing:border-box;width:26px;height:26px;display:grid;place-items:center;border-radius:6px;cursor:pointer;flex:none;transition:transform .08s}#tray .scib:hover{background:rgba(127,127,127,.25)}#tray .scib:active{transform:scale(.86)}#tray .scib svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}</style>
+ <div class="trow"><button class="tbtn" data-sc="add" data-tip-text="${t('sc_add_tt')}">${ICON.newf}${t('p_addscene')}</button></div>
+ ${Ls.length?Ls.map((s,i)=>`<div class="scrow${scActive(s)?' on':''}"><button class="scn" data-sc="go:${s.id}" data-tip-text="${t('sc_go_tt').replace('{n}',scEsc(s.name))}">${i+1}. ${scEsc(s.name)}</button>${ib('up:'+s.id,'up','sc_up')}${ib('dn:'+s.id,'dn','sc_dn')}${ib('ren:'+s.id,'pen','sc_ren')}${ib('upd:'+s.id,'upd','sc_upd')}${ib('del:'+s.id,'del','sc_del')}</div>`).join(''):`<p class="muted tnote">${t('sc_none')}</p>`}<p class="muted tnote">${t('sc_note')}</p>`;};
+function scActive(s){if(SC.cur!==s.id) return false;try{const c=s.cam,n=Nav.getState();return !!c.o===!!n.o&&Math.abs(c.d-n.d)<Math.max(2,c.d*0.004)&&Math.hypot(c.t[0]-n.t[0],c.t[1]-n.t[1],c.t[2]-n.t[2])<Math.max(2,c.d*0.004)&&Math.abs(c.q[0]*n.q[0]+c.q[1]*n.q[1]+c.q[2]*n.q[2]+c.q[3]*n.q[3])>0.9999;}catch(e){return false;}}
+setTimeout(()=>{try{PANEL.scenes=scPanel;}catch(e){console.warn(e);}},0);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sc]');if(!b) return;e.stopPropagation();e.preventDefault();scAct(b.dataset.sc);},true);
+document.addEventListener('dblclick',e=>{const b=e.target.closest&&e.target.closest('#sctabs [data-sc^="go:"]');if(!b) return;e.stopPropagation();e.preventDefault();scAct('ren:'+b.dataset.sc.slice(3));},true);
+/* pestañas sobre el dibujo: arriba a la izquierda; el cartel de la proyección baja una fila */
+function scTabs(){const view=document.getElementById('view');if(!view) return;let el=document.getElementById('sctabs');const Ls=(scRoot().scenes)||[],lt=S.theme==='light',sig=lang+lt+Ls.map(s=>s.id+s.name+(scActive(s)?1:0)).join('|');
+ if(!el){el=document.createElement('div');el.id='sctabs';view.appendChild(el);const st=document.createElement('style');st.textContent='#sctabs{position:absolute;top:8px;left:12px;z-index:4;display:flex;gap:5px;max-width:calc(100% - 110px);overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#sctabs::-webkit-scrollbar{display:none}#sctabs button{all:unset;box-sizing:border-box;cursor:pointer;white-space:nowrap;font:600 12px/1 system-ui,sans-serif;padding:7px 11px;border-radius:9px;background:var(--scb);color:var(--scf);border:1px solid var(--scl);transition:transform .08s,background .12s;flex:none;max-width:150px;overflow:hidden;text-overflow:ellipsis}#sctabs button:hover{filter:brightness(1.15)}#sctabs button:active{transform:scale(.93)}#sctabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}#sctabs button.pl{padding:5px 7px;display:grid;place-items:center}#sctabs button.pl svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}#view.hassc #projbadge{top:44px}#view.hassc>#viewbadge{top:72px}';document.head.appendChild(st);
+  for(const n of ['pointerdown','mousedown','pointerup','mouseup','wheel']) el.addEventListener(n,e=>e.stopPropagation());}
+ const has=Ls.length>0&&App.mode==='edit';view.classList.toggle('hassc',has);el.style.display=has?'flex':'none';if(!has||sig===SC.sig) return;SC.sig=sig;el.style.cssText+=lt?';--scb:#ffffffd8;--scf:#1d2530;--scl:#c9d4e4':';--scb:#17191de0;--scf:#e8ecf2;--scl:#4a4d54';
+ el.innerHTML=Ls.map(s=>`<button class="${scActive(s)?'on':''}" data-sc="go:${s.id}" data-tip-text="${t('sc_go_tt').replace('{n}',scEsc(s.name))}">${scEsc(s.name)}</button>`).join('')+(Ls.length<SC.max?`<button class="pl" data-sc="add" data-tip-text="${t('sc_add_tt')}">${SC_IC.plus}</button>`:'');}
+setInterval(()=>{try{scTabs();}catch(e){}},350);
 
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
