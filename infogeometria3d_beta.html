@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.118.4-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.118.5-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.118.4 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.118.5 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.118.4', APP='infoGEOMETRIA3D';
+const VERSION='0.118.5', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8727,7 +8727,7 @@ function gzEl(){if(G3.el) return G3.el;const w=document.createElement('div');w.i
  w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
  w.addEventListener('dblclick',e=>{if(!G3.C||G3.arr||performance.now()-(G3.mvT||0)<500) return;{const ha=e.target.closest('[data-h^="m"],[data-h^="p"],[data-h^="r"]');if(ha&&!ha.classList.contains('deg')){e.preventDefault();e.stopPropagation();gaStart({m:'lin',p:'rect',r:'pol'}[ha.dataset.h[0]],+ha.dataset.h[1],e);return;}}const h=e.target.closest('[data-h^="s"]');if(!h||!G3.C) return;e.preventDefault();e.stopPropagation();const k=+h.dataset.h[1];gzCommit(gzScaleM(G3.ax[k],-1,G3.C),false,true);toast(t('gz_mirror').replace('{a}',G3N[k]));});
  w.addEventListener('click',e=>{const b=e.target.closest('[data-gz]');if(!b) return;e.stopPropagation();const a=b.dataset.gz;try{snd();}catch(x){}
-  if(a==='solo') G3.solo=!G3.solo;else if(a==='ctr'){G3.C=gzCenter();G3.bc=G3.C?G3.C.clone():null;}else if(a==='world'){G3.world=!G3.world;G3.ax=gzAxes();}else if(a==='num'){S.gzNum=S.gzNum===false;try{saveS();}catch(x){}}else if(a==='mag'){S.gzMag=(S.gzMag===false);try{saveS();}catch(x){}}try{updOpts();}catch(x){}});
+  if(a==='solo') G3.solo=!G3.solo;else if(a==='ctr'){G3.C=gzCenter();G3.bc=G3.C?G3.C.clone():null;}else if(a==='world'){G3.world=!G3.world;S.gzWorld=G3.world;try{saveS();}catch(x){}G3.ax=gzAxes();}else if(a==='num'){S.gzNum=S.gzNum===false;try{saveS();}catch(x){}}else if(a==='mag'){S.gzMag=(S.gzMag===false);try{saveS();}catch(x){}}try{updOpts();}catch(x){}});
  return w;}
 /* aplica el cambio; el gizmo acompaña a la pieza (y conserva el giro que se le haya dado) */
 function gzCommit(M,rot,mirror){const T=Tools.list.gizmo3,copy=!!T.copy,k0=JSON.stringify(selSnap());commitXform([M],copy);T.copy=false;const k1=JSON.stringify(selSnap());
@@ -8775,7 +8775,7 @@ function gz3Frame(){const on=App.tool==='gizmo3'&&App.mode==='edit'&&Sel.size()>
  if(G3.arr){const A=G3.arr;show(B,false);V.classList.add('big');V.style.display='';V.textContent=A.ty==='rect'?A.n+' × '+A.n2:A.ty==='pol'?'×'+A.n+'  ·  360°':'×'+A.n;V.style.left=f1(cx)+'px';V.style.top=f1(cy)+'px';}else V.classList.remove('big');
  {const cp=el.querySelector('svg.cp'),onc=!!Tools.list.gizmo3.copy&&!(g&&g.solo)&&!G3.solo;if(onc){cp.style.display='';cp.style.left=f1(cx)+'px';cp.style.top=f1(cy)+'px';}else if(cp.style.display!=='none') cp.style.display='none';}}
 Tools.list.gizmo3={vcbKey:'measures',noVcb:1,copyable:1,copy:false,
- start(){if(G3.drag){try{G3.el.classList.remove('drag');}catch(e){}G3.drag=null;try{liveEnd();}catch(e){}}this.copy=false;Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return !!G3.drag;},
+ start(){/* ejes de la escena por defecto; se recuerda lo último que eligió el usuario */try{const w=S.gzWorld!==false;if(G3.world!==w){G3.world=w;G3.key='';}}catch(e){}if(G3.drag){try{G3.el.classList.remove('drag');}catch(e){}G3.drag=null;try{liveEnd();}catch(e){}}this.copy=false;Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return !!G3.drag;},
  /* clic fuera del gizmo: coge la pieza que hay debajo (lo suelto, entero: todo lo que está unido) */
  down(e,inf){Inf.cur=null;if(e.altKey&&Sel.i.size&&!Sel.e.size&&!Sel.f.size){const h=pickEntity(e.clientX,e.clientY);if(h&&h.t==='i'&&!Sel.i.has(h.id)){const b=bodyBox(h),B=selBox();if(b&&B){const d=b.b.getCenter(new V3()).sub(B.getCenter(new V3()));gzCommit(MX.T(d.x,d.y,d.z));try{snd();toast(t('gm_cc'));}catch(x){}D();}return null;}}const ctl=e.ctrlKey||e.metaKey,prev=(e.shiftKey||ctl)?selSnap():null;Sel.e.clear();Sel.f.clear();Sel.i.clear();Sel.lab=false;const h=pickEntity(e.clientX,e.clientY);
   if(h&&h.t!=='i'){try{const c=connectedOf(h);Sel.apply({e:c.e||[],f:c.f||[],i:c.i||[]},'replace');}catch(x){ensureSel(e);}}else if(!ensureSel(e)) rebuildSel();
