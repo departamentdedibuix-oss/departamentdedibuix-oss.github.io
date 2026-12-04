@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.124.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.124.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.124.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.124.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.124.0', APP='infoGEOMETRIA3D';
+const VERSION='0.124.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -9370,7 +9370,7 @@ function phX_step(dt,s,nf){const A=PH.A,K=PH.keys;
  if(s.id==='puente'&&PH.veh&&!s.end&&s.x.gapx){const p=PH.veh.rec.o.position,on=p.x>s.x.gapx[0]&&p.x<s.x.gapx[1]&&p.z>s.x.H*0.5,T=phPuT(s);if(on){s.tOn=(s.tOn||0)+dt;if(s.tOn>T&&!s.brk){s.brk=true;/* ceden las uniones más cercanas al coche */const gl=PH.glue.filter(g=>g.con&&!g.x).map(g=>{const pa=g.la.clone().applyQuaternion(g.a.o.quaternion).add(g.a.o.position);return [Math.abs(pa.x-p.x),g];}).sort((u,v)=>u[0]-v[0]);for(const q of gl.filter((q2,i)=>i<3||q2[1].la.clone().applyQuaternion(q2[1].a.o.quaternion).add(q2[1].a.o.position).x>p.x-700)){try{PH.w.removeConstraint(q[1].con);q[1].con=null;}catch(e){console.warn(e);}q[1].a.b.activate(true);if(q[1].b) q[1].b.b.activate(true);}phSfx('hit',1);}}}
  if(s.id==='lab'&&s.ball&&!s.end){const gx=((K.ArrowRight?1:0)-(K.ArrowLeft?1:0))*3.2,gy=((K.ArrowUp?1:0)-(K.ArrowDown?1:0))*3.2;s.gx=(s.gx||0)+(gx-(s.gx||0))*Math.min(1,dt*6);s.gy=(s.gy||0)+(gy-(s.gy||0))*Math.min(1,dt*6);const gv=new A.btVector3(s.gx,s.gy,-PH.g);PH.w.setGravity(gv);A.destroy(gv);s.ball.b.activate(true);
   const p=s.ball.o.position;for(const tr of (s.x.traps||[])) if(Math.hypot(p.x-tr[0],p.y-tr[1])<125){s.end=true;s.ball.o.visible=false;phFreeze(s.ball,true);phCard({win:false,title:t('phg_lab_ko'),lines:[t('phg_lab_tip')]});return;}
-  const g=s.x.goal;if(g&&Math.hypot(p.x-g[0],p.y-g[1])<150){s.end=true;s.tEnd=PH.t;PH.goalHit=true;const tt=PH.t-s.t0,T=[[10,16],[9,15],[14,22]][s.lv-1]||[12,20];phSetV(s.ball.b,0,0,0);phFreeze(s.ball,true);PH.best['lab'+s.lv]=Math.min(PH.best['lab'+s.lv]??1e9,tt);phCard({win:true,title:t('phg_lab_ok').replace('{t}',nf(tt,1)),stars:tt<=T[0]?3:tt<=T[1]?2:1,lines:[`${t('phg_level')} ${s.lv} / ${PHLV.lab} · ${t('phg_best')} ${nf(PH.best['lab'+s.lv],1)} s`]});}}
+  const g=s.x.goal;if(g&&Math.hypot(p.x-g[0],p.y-g[1])<150){s.end=true;s.tEnd=PH.t;PH.goalHit=true;const tt=PH.t-s.t0,T=[[19,27],[11,17],[21,30]][s.lv-1]||[20,30];phSetV(s.ball.b,0,0,0);phFreeze(s.ball,true);PH.best['lab'+s.lv]=Math.min(PH.best['lab'+s.lv]??1e9,tt);phCard({win:true,title:t('phg_lab_ok').replace('{t}',nf(tt,1)),stars:tt<=T[0]?3:tt<=T[1]?2:1,lines:[`${t('phg_level')} ${s.lv} / ${PHLV.lab} · ${t('phg_best')} ${nf(PH.best['lab'+s.lv],1)} s`]});}}
  if(s.id==='ark'&&s.ball&&s.arm&&!s.end){const b=s.ball.b,pa=s.arm.o.position,bp=s.ball.o.position,v0=s.v0,lim=s.x.wx/2-500;let pv=((K.ArrowRight?1:0)-(K.ArrowLeft?1:0))*6.5;if((pa.x>lim&&pv>0)||(pa.x<-lim&&pv<0)) pv=0;phSetV(s.arm.b,pv,0,0);
   if(s.wait!=null){phTeleport(s.ball,{x:pa.x,y:s.py+200,z:s.bz});if(PH.t>=s.wait){const a=(Math.random()-0.5)*0.9;phSetV(b,v0*Math.sin(a),v0*Math.cos(a),0);s.wait=null;phSfx('shot',0.6);}return;}
   const lv=b.getLinearVelocity();let vx=lv.x(),vy=lv.y();
