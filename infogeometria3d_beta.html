@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.125.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.125.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.125.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.125.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.125.0', APP='infoGEOMETRIA3D';
+const VERSION='0.125.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -9422,7 +9422,7 @@ function phY_step(dt,s,nf){const A=PH.A,K=PH.keys,ax=(K.ArrowRight?1:0)-(K.Arrow
  if(s.id==='tank'&&s.ball){const me=s.ball,hd=q=>new V3(q.h0,0,0).applyQuaternion(q.o.quaternion),drive=(q,f,tn,S)=>{const u=hd(q);phSetV(q.b,u.x*f*S,u.y*f*S,0);phSetW(q.b,0,0,tn);return u;},
    fire=(q,pool)=>{const bl=pool.find(z=>!z.live);if(!bl) return;const u=hd(q),p=q.o.position;phFreeze(bl,false);phXf(bl,{x:p.x+u.x*520,y:p.y+u.y*520,z:140});phSetV(bl.b,u.x*7,u.y*7,0);bl.live=PH.t;bl.own=q;bl.o.visible=true;phSfx('shot',0.5);};
   drive(me,ay,-ax*2.4,2.3);if(K[' ']&&!s.sp&&PH.t>s.cool){fire(me,s.am);s.cool=PH.t+0.4;}s.sp=!!K[' '];
-  for(const f of s.foes){if(f.dead) continue;const p=f.o.position,mp=me.o.position,u=hd(f),d=Math.hypot(mp.x-p.x,mp.y-p.y);let da=Math.atan2(mp.y-p.y,mp.x-p.x)-Math.atan2(u.y,u.x);da=Math.atan2(Math.sin(da),Math.cos(da));{const fv=f.b.getLinearVelocity(),fsp=Math.hypot(fv.x(),fv.y()),want=d>2600?1:d<1400?-0.5:0.15;if(want>0.5&&fsp<0.25) f.stk=(f.stk||0)+dt;else f.stk=0;if(f.stk>0.5){f.esc=PH.t+1.1;f.ed=Math.random()<0.5?1:-1;f.stk=0;}if(PH.t<(f.esc||0)) drive(f,-1,f.ed*1.8,1.3);else if(PH.t<(f.esc||0)+0.9) drive(f,1,f.ed*0.9,1.3);else drive(f,want,Math.max(-1.6,Math.min(1.6,da*3)),1.3);}if(Math.abs(da)<0.14&&PH.t>f.cool){fire(f,s.eb);f.cool=PH.t+2.1-0.25*s.lv+Math.random()*0.6;}}
+  for(const f of s.foes){if(f.dead) continue;const p=f.o.position,mp=me.o.position,u=hd(f),d=Math.hypot(mp.x-p.x,mp.y-p.y);let da=Math.atan2(mp.y-p.y,mp.x-p.x)-Math.atan2(u.y,u.x);da=Math.atan2(Math.sin(da),Math.cos(da));{const fv=f.b.getLinearVelocity(),fsp=Math.hypot(fv.x(),fv.y()),want=d>2600?1:d<1400?-0.5:0.15;if(want>0.5&&fsp<0.25) f.stk=(f.stk||0)+dt;else f.stk=0;if(f.stk>0.5){f.esc=PH.t+1.1;f.ed=Math.random()<0.5?1:-1;f.stk=0;}if(f.esc&&PH.t<f.esc) drive(f,-1,(f.ed||1)*1.8,1.3);else if(f.esc&&PH.t<f.esc+0.9) drive(f,1,(f.ed||1)*0.9,1.3);else drive(f,want,Math.max(-1.6,Math.min(1.6,da*3)),1.3);}if(Math.abs(da)<0.14&&PH.t>f.cool){fire(f,s.eb);f.cool=PH.t+2.1-0.25*s.lv+Math.random()*0.6;}}
   for(const bl of [...s.am,...s.eb]){if(!bl.live) continue;const v=bl.b.getLinearVelocity(),sp=Math.hypot(v.x(),v.y())||1,p=bl.o.position;phSetV(bl.b,v.x()/sp*7,v.y()/sp*7,0);let dead=PH.t-bl.live>3.2;
    for(const q of [me,...s.foes]){if(q.dead||q===bl.own||(q!==me&&bl.own!==me)) continue;if(Math.hypot(q.o.position.x-p.x,q.o.position.y-p.y)<340){dead=true;q.hp--;phSfx('hit',0.9);if(q.hp<=0&&q!==me){q.dead=true;phGone(q);}}}
    if(dead){bl.live=null;phXf(bl,{x:bl.c.x,y:bl.c.y,z:bl.c.z});phSetV(bl.b,0,0,0);phFreeze(bl,true);}}
@@ -9431,8 +9431,9 @@ function phY_step(dt,s,nf){const A=PH.A,K=PH.keys,ax=(K.ArrowRight?1:0)-(K.Arrow
  if(s.id==='pin'&&s.ball){const b=s.ball,gv=new A.btVector3(0,-3.6,-PH.g);PH.w.setGravity(gv);A.destroy(gv);b.b.activate(true);const p=b.o.position;
   if(s.wait!=null){phXf(b,{x:300,y:2700,z:s.bz});phSetV(b.b,0,0,0);if(PH.t>=s.wait){s.wait=null;phSetV(b.b,(Math.random()-0.5)*3,-1,0);}}
   const lv=b.b.getLinearVelocity();let vx=lv.x(),vy=lv.y(),bx=p.x/1000,by=p.y/1000,moved=false;
-  s.fl.forEach((f,i)=>{const sd=i?-1:1,key=i?K.ArrowRight:K.ArrowLeft,tg=key?0.5:-0.5,a0=s.fa[i],a1=a0+Math.max(-10*dt,Math.min(17*dt,tg-a0)),w=dt>0?(a1-a0)/dt:0;s.fa[i]=a1;const px=-sd*0.95,py=-2.6,dxu=sd*Math.cos(a1),dyu=Math.sin(a1);phXf(f,{x:(px+dxu*0.4)*1000,y:(py+dyu*0.4)*1000,z:f.c.z},[0,0,Math.sin(sd*a1/2),Math.cos(sd*a1/2)]);
-   const tq=Math.max(0,Math.min(0.8,(bx-px)*dxu+(by-py)*dyu)),qx=px+dxu*tq,qy=py+dyu*tq,dd=Math.hypot(bx-qx,by-qy),R=0.11+0.065;if(dd<R&&dd>1e-4&&s.wait==null){const nx=(bx-qx)/dd,ny=(by-qy)/dd,wz=sd*w,vsx=-wz*(qy-py),vsy=wz*(qx-px),rel=(vx-vsx)*nx+(vy-vsy)*ny;if(rel<0){vx-=1.5*rel*nx;vy-=1.5*rel*ny;}bx=qx+nx*R;by=qy+ny*R;moved=true;}});
+  s.fl.forEach((f,i)=>{const sd=i?-1:1,key=i?K.ArrowRight:K.ArrowLeft,tg=key?0.5:-0.5,aS=s.fa[i],aE=aS+Math.max(-10*dt,Math.min(17*dt,tg-aS)),w=dt>0?(aE-aS)/dt:0,px=-sd*0.95,py=-2.6,nS=Math.max(1,Math.ceil(Math.abs(aE-aS)/0.06));s.fa[i]=aE;{const dxe=sd*Math.cos(aE),dye=Math.sin(aE);phXf(f,{x:(px+dxe*0.4)*1000,y:(py+dye*0.4)*1000,z:f.c.z},[0,0,Math.sin(sd*aE/2),Math.cos(sd*aE/2)]);}
+   for(let k=1;k<=nS;k++){const a1=aS+(aE-aS)*k/nS,dxu=sd*Math.cos(a1),dyu=Math.sin(a1);
+   const tq=Math.max(0,Math.min(0.8,(bx-px)*dxu+(by-py)*dyu)),qx=px+dxu*tq,qy=py+dyu*tq,dd=Math.hypot(bx-qx,by-qy),R=0.11+0.065;if(dd<R&&dd>1e-4&&s.wait==null){const nx=(bx-qx)/dd,ny=(by-qy)/dd,wz=sd*w,vsx=-wz*(qy-py),vsy=wz*(qx-px),rel=(vx-vsx)*nx+(vy-vsy)*ny;if(rel<0){vx-=1.5*rel*nx;vy-=1.5*rel*ny;}bx=qx+nx*R;by=qy+ny*R;moved=true;}}});
   if(s.wait==null){for(let i=0;i<s.x.bump.length;i++){const bm=s.x.bump[i],dx=bx-bm[0]/1000,dy=by-bm[1]/1000,dd=Math.hypot(dx,dy);if(dd<bm[2]/1000+0.11+0.02&&PH.t>(s.bt[i]||0)){s.bt[i]=PH.t+0.18;const sp=Math.max(4.5,Math.hypot(vx,vy));vx=dx/dd*sp;vy=dy/dd*sp;s.pts+=50;phSfx('tick',0.9);moved=true;}}
    const sp=Math.hypot(vx,vy);if(sp>10){vx*=10/sp;vy*=10/sp;moved=true;}if(moved){phXf(b,{x:bx*1000,y:by*1000,z:s.bz});phSetV(b.b,vx,vy,0);}
    if(s.pts>=s.x.goal){s.end=true;PH.goalHit=true;phFreeze(b,true);phCard({win:true,title:t('phg_pin_ok'),stars:s.lives,lines:[`${t('phg_pts')}: <b>${s.pts}</b> · ${t('phg_lives')}: ${s.lives} / 3`,`${t('phg_level')} ${s.lv} / ${PHLV.pin}`]});return;}
@@ -9449,7 +9450,7 @@ function phY_step(dt,s,nf){const A=PH.A,K=PH.keys,ax=(K.ArrowRight?1:0)-(K.Arrow
  if(s.id==='hoc'&&s.ball){const b=s.ball,p=b.o.position,W2=s.x.w[0]/2,H2=s.x.w[1]/2,GW2=700,me=s.arm,ai=s.ai,mp=me.o.position,ap=ai.o.position,wait=s.wait!=null;
   let vx=ax*4.4,vy=ay*4.4;if((mp.y>-260&&vy>0)||(mp.y<-H2+230&&vy<0)) vy=0;if((mp.x>W2-230&&vx>0)||(mp.x<-W2+230&&vx<0)) vx=0;phSetV(me.b,vx,vy,0);
   /* ordenador: espera en casa durante el saque; rodea el disco si está por debajo; golpea hacia abajo */
-  const S=[2.1,2.9,3.7][s.lv-1],att=!wait&&p.y>60;let tx=0,ty=2500;if(att){if(ap.y<p.y+150){tx=p.x+(ap.x>=p.x?1:-1)*480;ty=Math.min(H2-250,p.y+520);}else{tx=p.x;ty=p.y-80;}}else if(!wait) tx=p.x*0.6;tx=Math.max(-W2+240,Math.min(W2-240,tx));ty=Math.max(270,Math.min(H2-240,ty));
+  const S=[2.3,3.3,4.6][s.lv-1],att=!wait&&p.y>60;let tx=0,ty=2500;if(att){if(ap.y<p.y+150){tx=p.x+(ap.x>=p.x?1:-1)*480;ty=Math.min(H2-250,p.y+520);}else{tx=p.x;ty=p.y-80;}}else if(!wait) tx=p.x*0.6;tx=Math.max(-W2+240,Math.min(W2-240,tx));ty=Math.max(270,Math.min(H2-240,ty));
   let dx=tx-ap.x,dy=ty-ap.y;const dl=Math.hypot(dx,dy);if(dl>40){dx=dx/dl*S;dy=dy/dl*S;}else{dx=0;dy=0;}phSetV(ai.b,dx,dy,0);
   if(wait){phXf(b,{x:0,y:s.srv*900,z:s.bz});phSetV(b.b,0,0,0);if(PH.t>=s.wait&&Math.hypot(mp.x,mp.y-s.srv*900)>420&&Math.hypot(ap.x,ap.y-s.srv*900)>420){s.wait=null;s.tMove=PH.t;}return;}
   const v=b.b.getLinearVelocity();let px=p.x,py=p.y,pvx=v.x(),pvy=v.y(),fix=false;
@@ -9502,6 +9503,7 @@ function phX_parts(id,lv,H){const {box,cyl,sph,dec,N,FIX,OFF,DYN,x,flag}=H;
 function phSetV(rb,vx,vy,vz){const A=PH.A,v=new A.btVector3(vx,vy,vz);rb.setLinearVelocity(v);A.destroy(v);}
 function phX_start(s,g){const A=PH.A;if(!g) return;phY_start(s,g);
  if(g.id==='torre'){const kg=new Set(g.kings||[]);for(const r of PH.recs) if(kg.has(r.id)) r.king=true;s.pts=0;}
+ if(g.id==='cat') setTimeout(()=>{try{toast(t('phg_cat_how'));}catch(e){}},400);
  if(g.id==='canicas'){s.hold=true;s.bet=null;for(const r of PH.recs) if(r.pin) phFreeze(r,true);}
  if(g.id==='lab'&&s.ball){s.ball.b.setActivationState(4);s.ball.b.setDamping(0.12,0.25);s.t0=PH.t;}
  if(g.id==='ark'&&s.ball&&s.arm){for(const r of PH.recs) if(r.pin) phFreeze(r,true);const f=(rb,a,b,c,d,e,f2)=>{const lf=new A.btVector3(a,b,c),af=new A.btVector3(d,e,f2);rb.setLinearFactor(lf);rb.setAngularFactor(af);A.destroy(lf);A.destroy(af);rb.setActivationState(4);rb.setDamping(0,0);};f(s.ball.b,1,1,0,0,0,0);f(s.arm.b,1,0,0,0,0,0);try{s.ball.b.setFriction(0);s.ball.b.setRestitution(1);s.arm.b.setFriction(0);}catch(e){}s.lives=3;s.left=PH.recs.filter(r=>r.pin).length;s.pts=0;s.wait=1.2;s.v0=4+0.6*s.lv;s.py=s.arm.c.y;s.pz=s.arm.c.z;s.bz=s.ball.c.z;}}
@@ -9536,7 +9538,7 @@ setTimeout(()=>{try{Object.assign(L,{phg_torre_d:['Derriba a los reyes azules co
  phg_canicas_d:['Tres canicas del mismo tamaño, de madera, acero y goma, bajan por tres calles. ¿Cuál llegará antes? Pulsa «Simular» y haz clic en la canica por la que apuestas: en ese momento salen las tres.','Tres bales de la mateixa mida, de fusta, acer i goma, baixen per tres carrers. Quina arribarà abans? Prem «Simular» i fes clic en la bala per la qual apostes: en eixe moment ixen les tres.','Three marbles of equal size — wood, steel and rubber — roll down three lanes. Which arrives first? Press «Simulate» and click the marble you bet on: all three start at that moment.'],
  phg_canicas_k:['<kbd>Clic</kbd> en una canica: apostar y dar la salida · <kbd>P</kbd> pausa · <kbd>R</kbd> reiniciar','<kbd>Clic</kbd> en una bala: apostar i donar l\'eixida · <kbd>P</kbd> pausa · <kbd>R</kbd> reiniciar','<kbd>Click</kbd> a marble: bet and start · <kbd>P</kbd> pause · <kbd>R</kbd> restart'],
  phg_cat_d:['Objetivo: que la bola caiga en la diana roja y blanca. Tienes tres bolas. Antes de soltar, sube o baja el brazo con ↑ ↓: cambia el ángulo y con él la distancia. Tras cada tiro verás si te has quedado corto o largo: corrige y repite. La raya roja del suelo marca la distancia de la diana.','Objectiu: que la bola caiga en la diana roja i blanca. Tens tres boles. Abans de soltar, puja o baixa el braç amb ↑ ↓: canvia l\'angle i amb ell la distància. Després de cada tir veuràs si t\'has quedat curt o llarg: corregeix i repeteix. La ratlla roja del terra marca la distància de la diana.','Goal: land the ball on the red and white target. You have three balls. Before releasing, raise or lower the arm with ↑ ↓: it changes the angle and so the distance. After each shot you see whether it fell short or long: correct and repeat. The red ground line marks the target distance.'],
- phg_cat_hold:['↑ ↓ mover el brazo · Espacio: disparar','↑ ↓ moure el braç · Espai: disparar','↑ ↓ move the arm · Space: fire'],
+ phg_cat_hold:['↑ ↓ mover el brazo · Espacio o clic: disparar','↑ ↓ moure el braç · Espai o clic: disparar','↑ ↓ move the arm · Space or click: fire'],phg_cat_how:['Flechas ↑ ↓: sube o baja el brazo. Espacio o clic en la catapulta: dispara a la diana.','Fletxes ↑ ↓: puja o baixa el braç. Espai o clic en la catapulta: dispara a la diana.','Arrows ↑ ↓: raise or lower the arm. Space or click the catapult: fire at the target.'],
  phg_cat_k:['<kbd>↑</kbd><kbd>↓</kbd> subir o bajar el brazo · <kbd>Espacio</kbd> disparar · <kbd>P</kbd> pausa · <kbd>R</kbd> reiniciar','<kbd>↑</kbd><kbd>↓</kbd> pujar o baixar el braç · <kbd>Espai</kbd> disparar · <kbd>P</kbd> pausa · <kbd>R</kbd> reiniciar','<kbd>↑</kbd><kbd>↓</kbd> raise or lower the arm · <kbd>Space</kbd> fire · <kbd>P</kbd> pause · <kbd>R</kbd> restart'],
  phg_pu_hold:['Aguante','Aguant','Holds for'],phg_puente_d:['Elige el material de las uniones y cruza hasta la Meta. El acero aguanta siempre. La madera y la cuerda solo aguantan el peso del coche un momento (lo marca «Aguante»): coge carrerilla y pasa deprisa, con turbo si hace falta. Cuanto más débil el material, más estrellas.','Tria el material de les unions i creua fins a la Meta. L\'acer aguanta sempre. La fusta i la corda només aguanten el pes del cotxe un moment (ho marca «Aguant»): agafa carrereta i passa de pressa, amb turbo si cal. Com més feble el material, més estreles.','Choose the joint material and cross to the Goal. Steel always holds. Wood and rope only hold the car for a moment (shown as «Holds for»): take a run-up and cross fast, with turbo if needed. The weaker the material, the more stars.'],
  phg_intro:['Elige un juego, pulsa «Montar en la escena» y después «Simular».','Tria un joc, prem «Muntar en l\'escena» i després «Simular».','Pick a game, press «Set up on stage» and then «Simulate».']});}catch(e){}},0);
@@ -10264,7 +10266,7 @@ function phGameStart(){const m=App.model,A=PH.A,g=m.game&&m.game.id?m.game:null;
 const PHG_MAX={torre:3};
 function phGameTool(){const id=PH.gs&&PH.gs.id;return (id==='bolos'||id==='golf'||id==='torre')?'sling':PH.tool;}
 function phGameGrab(rec){const s=PH.gs;if(!s||!s.id) return true;if(PHX.has(s.id)) return false;if(s.id==='canicas'){if(s.hold&&rec.pin){s.bet=rec;s.hold=false;s.t0=PH.t;for(const r of PH.recs) if(r.pin) phFreeze(r,false);phSfx('go');}return false;}if(['bolos','golf','torre'].includes(s.id)&&s.ball){if(rec!==s.ball){toast(t('phg_onlyball'));return false;}if(s.end||(PHG_MAX[s.id]&&s.shots>=PHG_MAX[s.id])){toast(t('phg_noshots'));return false;}if(s.tShot!=null&&s.id!=='golf'){return false;}if(s.id==='golf'){const v=rec.b.getLinearVelocity();if(Math.hypot(v.x(),v.y(),v.z())>0.5){toast(t('phg_golf_wait'));return false;}}}
- if(s.id==='luna'&&PH.ship&&rec===PH.ship.rec) return false;if(s.id==='cat'&&(rec===s.arm||rec===s.cur)) return false;return true;}
+ if(s.id==='luna'&&PH.ship&&rec===PH.ship.rec) return false;if(s.id==='cat'){if(s.hold) phGameKey(' ');return false;}return true;}
 function phGameShot(rec,v){const s=PH.gs;if(!s) return;rec.vskip=2;if(s.id==='bolos'||s.id==='golf') v.z=0;if(s.ball&&rec===s.ball){s.shots++;s.tShot=PH.t;rec.thrown=true;if(s.id==='bolos') s.th++;}phSfx('shot',Math.min(1,v.length()/20));}
 function phGameKey(k){const s=PH.gs;if(!PH.run||!s) return false;if(k===' '&&s.id==='cat'&&s.arm&&s.cur){if(s.hold&&!PH.paused){s.hold=false;s.tRel=PH.t;s.landed=false;s.range=null;phFreeze(s.arm,false);phFreeze(s.cur,false);PH.focus=s.cur;phSfx('shot',1);}return true;}return false;}
 /* catapulta: inclinar el brazo (y la bola que lleva) alrededor del eje antes de soltar */
