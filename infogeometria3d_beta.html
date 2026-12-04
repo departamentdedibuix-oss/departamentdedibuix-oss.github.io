@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.128.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.129.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.128.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.129.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.128.0', APP='infoGEOMETRIA3D';
+const VERSION='0.129.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2967,8 +2967,12 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
   if(!closed){F.push(ids[0].slice().reverse());F.push(ids[R-1].slice());}
   // orientación: volumen con signo positivo = normales hacia fuera
   let vol=0;for(const l of F){const P0=this.pos(l[0]);for(let i=1;i<l.length-1;i++){const a=this.pos(l[i]),b=this.pos(l[i+1]);vol+=P0.dot(new V3().crossVectors(a,b));}}
-  const NS=new Set(F.map(l=>this.face([vol<0?l.slice().reverse():l]))),kill=[];
-  for(const e of this.e.values()){if(e.faces.size!==2) continue;const [a,b]=[...e.faces];if(!NS.has(a)&&!NS.has(b)) continue;const fa=this.f.get(a),fb=this.f.get(b);
+  const FI=F.map(l=>this.face([vol<0?l.slice().reverse():l])),NS=new Set(FI),kill=[];
+  /* barrido abierto (revolución de menos de 360°): las dos caras de corte, la del perfil de salida y la de llegada, son dos caras distintas.
+     Donde se tocan (el tramo del perfil que está en el eje) hay una arista de verdad: es la intersección de dos planos. Se marca como arista viva,
+     igual que una línea dibujada a mano sobre una cara, para que ni se suavice (ángulos de 120° a 240°) ni se fundan las dos caras a 180° */
+  const CAP=!closed&&FI.length>=2&&FI[FI.length-2]!=null&&FI[FI.length-1]!=null?[FI[FI.length-2],FI[FI.length-1]]:null,capE=new Set();
+  for(const e of this.e.values()){if(e.faces.size!==2) continue;const [a,b]=[...e.faces];if(!NS.has(a)&&!NS.has(b)) continue;if(CAP&&((a===CAP[0]&&b===CAP[1])||(a===CAP[1]&&b===CAP[0]))){e.hard=true;e.soft=false;capE.add(e.id);continue;}const fa=this.f.get(a),fb=this.f.get(b);
    /* dos caras nuevas del barrido solo se funden si son coplanarias de verdad: fundir dos tramos «casi» alineados (el empalme entre dos arcos) da una cara alabeada que no se puede dibujar y deja un hueco */
    const both=NS.has(a)&&NS.has(b),tolN=both?0.9999999:0.99999,tolD=both?0.002:0.05;
    if(this._swNoMerge&&both){if(fa.normal.dot(fb.normal)>0.99999){e.soft=true;e.hard=false;}continue;}
@@ -2980,8 +2984,10 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
    /* el perfil apoyado en mitad de una arista del camino dejó un vértice de más en esa arista: se retira para que el sólido cierre */
    for(const v of pv) if(this.v.has(v)) this.heal(v);}
   /* revolución y caminos curvos: las aristas entre pasos del barrido se suavizan (sin facetado) */
-  for(let k=closed?0:1;k<(closed?R:R-1);k++){const A=ids[k];for(let i=0;i<L;i++){const a=A[i],b=A[(i+1)%L];if(a===b) continue;const id=this.ek.get(this._ekey(a,b));const e=id!=null&&this.e.get(id);if(!e||e.faces.size!==2) continue;
+  for(let k=closed?0:1;k<(closed?R:R-1);k++){const A=ids[k];for(let i=0;i<L;i++){const a=A[i],b=A[(i+1)%L];if(a===b) continue;const id=this.ek.get(this._ekey(a,b));const e=id!=null&&this.e.get(id);if(!e||e.faces.size!==2||capE.has(e.id)) continue;
    const [fa,fb]=[...e.faces].map(x=>this.f.get(x));if(fa&&fb){const d=fa.normal.dot(fb.normal);if(d>0.5&&d<0.99999){e.soft=true;e.hard=false;}}}}
+  /* (si al limpiar vértices de más la arista del eje se rehízo, sigue siendo arista viva) */
+  if(CAP&&this.f.has(CAP[0])&&this.f.has(CAP[1])) for(const eid of this.f.get(CAP[0]).edges){const e=this.e.get(eid);if(e&&e.faces.has(CAP[1])){e.hard=true;e.soft=false;}}
   /* el camino cerrado que no llegó a soldarse con el barrido (el perfil no pasaba justo por un vértice suyo) queda como un segundo ecuador suelto pegado a la superficie: se quita */
   if(closed){const tolP=Math.max(1,W[0].distanceTo(W[1])*0.15),loose=[];for(let k=0;k<N;k++){const a=this._vfind(W[k].x,W[k].y,W[k].z),b=this._vfind(W[(k+1)%N].x,W[(k+1)%N].y,W[(k+1)%N].z);if(a==null||b==null) continue;const id=this.ek.get(this._ekey(a,b)),e=id!=null&&this.e.get(id);if(e&&e.faces.size===0) loose.push(id);}
    const sd=(p,a,b)=>{const ab=b.clone().sub(a),t=clamp(p.clone().sub(a).dot(ab)/Math.max(1e-12,ab.lengthSq()),0,1);return a.clone().addScaledVector(ab,t).distanceTo(p);},RN=rings.length,near=p=>{for(let k=0;k<RN;k++){const A=rings[k],B=rings[(k+1)%RN];for(let i=0;i<A.length;i++) if(sd(p,A[i],B[i])<tolP) return true;}return false;};
@@ -6114,7 +6120,7 @@ function selPath(){const m=App.model;
  while(cur!=null&&ids.length<=adj.size){ids.push(cur);const nx=adj.get(cur).find(x=>x!==prev&&!(closed&&x===ids[0]&&ids.length<3)&&!ids.includes(x));prev=cur;cur=nx??null;}
  if(ids.length!==adj.size) return null;const PP=ids.map(id=>m.pos(id));return {pts:PP,closed,rev:closed?null:arcOf(PP)};}
 Tools.list.revolve={vcbKey:'measures',
- start(){this.lv=null;if(this.pf){this.pf=null;clearPreview();}Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return !!(this.lv||this.pf);},
+ start(){const had=!!(this.lv||this.pf);this.lv=null;this.pf=null;this._lk=null;clearTimeout(this._lt);if(had) clearPreview();Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return !!(this.lv||this.pf);},
  /* ---- barrido progresivo: perfil primero; después se lleva el cursor por el camino y el volumen va creciendo hasta el clic ---- */
  chainOf(eid,skip){const m=App.model;const run=edgeRun(eid);let ids=run&&run.length>1?run:null;
   if(!ids){/* polilínea suelta: se sigue mientras cada vértice una solo dos aristas */ids=[eid];const seen=new Set(ids);for(const end of [0,1]){let e=m.e.get(eid),v=end?e.b:e.a;for(let g=0;g<5000;g++){const nx=[...m.v.get(v).edges].filter(x=>!seen.has(x)&&!skip.has(x));if(m.v.get(v).edges.size!==2||nx.length!==1) break;seen.add(nx[0]);ids.push(nx[0]);const e2=m.e.get(nx[0]);v=e2.a===v?e2.b:e2.a;}}}
@@ -6137,10 +6143,23 @@ Tools.list.revolve={vcbKey:'measures',
   if(Math.abs(ray.ray.direction.dot(L.n))<0.03||!ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(L.n,L.C),q)) return null;const d=q.sub(L.C);if(d.length()<L.R*0.02) return null;return Math.atan2(L.n.dot(new V3().crossVectors(L.u,d)),L.u.dot(d));},
  snapA(a){const L=this.lv,mx=L.max;if(L.closed){a=clamp(a,-mx,mx);if(Math.abs(a)>mx-0.07) return Math.sign(a)*mx;}else a=clamp(a,0,mx);if(mx-Math.abs(a)<0.05) return Math.sign(a||1)*mx;
   const q=Math.PI/4,k=Math.round(a/q);if(k!==0&&Math.abs(a-k*q)<0.045) a=k*q;return a;},
- move(e){if(this.pf){this.pfPick(e);this.pfProgress(e);this.pfLive();return;}if(!this.lv){this.hover=faceAt(e);return;}const L=this.lv,a=this.angAt(e);if(a==null) return;if(L.last!=null){let da=a-L.last;while(da>Math.PI) da-=2*Math.PI;while(da<-Math.PI) da+=2*Math.PI;L.acc+=da;}else L.acc=a;L.last=a;L.acc=clamp(L.acc,-L.max-0.3,L.max+0.3);L.ang=this.snapA(L.acc);},
+ move(e){if(this.pf){this.pfPick(e);this.pfProgress(e);this.pfLive();return;}if(!this.lv){this.hover=faceAt(e);return;}const L=this.lv,a=this.angAt(e);if(a==null) return;if(L.last!=null){let da=a-L.last;while(da>Math.PI) da-=2*Math.PI;while(da<-Math.PI) da+=2*Math.PI;L.acc+=da;}else L.acc=a;L.last=a;L.acc=clamp(L.acc,-L.max-0.3,L.max+0.3);L.ang=this.snapA(L.acc);this.lvLive();},
+ /* vista previa en VOLUMEN mientras se gira: el sólido de verdad (caras sombreadas y aristas), hecho con la misma orden que al confirmar.
+    Con perfiles de muchos puntos la previa va con menos pasos (k) para que siga el cursor sin tirones; al confirmar sale con todos */
+ lvParams(a,k){const L=this.lv;
+  if(L.line) return ['revl',{pts:L.prof.map(arr3),closed:L.line.cl,c:arr3(L.C),n:arr3(L.n),a:Math.abs(a)>=L.max-1e-6?Math.sign(a||1)*2*Math.PI:a,eye:Nav.pos().toArray().map(r1),...(k>1?{seg:Math.max(8,Math.round(24/k))}:{})}];
+  if(Math.abs(a)>=L.max-1e-6&&k<=1) return ['followme',L.full];
+  if(Math.abs(a)>=L.max-1e-6&&L.closed){const n=Math.max(8,Math.round(2*Math.PI/(L.step*k))),P=[];for(let i=0;i<n;i++) P.push(arr3(this.rotP(L.W0,Math.sign(a||1)*2*Math.PI*i/n)));return ['followme',{path:P,closed:true,f:L.f}];}
+  const st=L.step*k,n=Math.max(1,Math.ceil(Math.abs(a)/st-1e-6)),P=[];for(let i=0;i<n;i++) P.push(this.rotP(L.W0,Math.sign(a)*i*st));P.push(this.rotP(L.W0,a));
+  return ['followme',{path:P.map(arr3),closed:false,f:L.f,rev:{c:arr3(L.C),n:arr3(L.n)}}];},
+ lvLive(){const L=this.lv;if(!L) return;const a=L.ang||0;if(Math.abs(a)<0.01){clearTimeout(this._lt);clearPreview();this._lk=null;return;}
+  /* pasos de la previa: según lo que pese el perfil y lo que tardó la anterior */
+  if(L.pk==null){const q=L.prof.length*Math.ceil(L.max/L.step);L.pk=q>4000?3:q>1500?2:1;}
+  if(this._ld>90&&L.pk<4&&this._lk){L.pk++;this._ld=0;}
+  const [k,p]=this.lvParams(a,L.pk);try{PROU.live(this,k,p);}catch(x){console.warn(x);}},
  rotP(p,a){const L=this.lv,d=p.clone().sub(L.C),c=Math.cos(a),s2=Math.sin(a);return L.C.clone().add(d.clone().multiplyScalar(c)).add(new V3().crossVectors(L.n,d).multiplyScalar(s2)).addScaledVector(L.n,L.n.dot(d)*(1-c));},
  arcPath(a){const L=this.lv,st=L.step,n=Math.max(1,Math.ceil(Math.abs(a)/st-1e-6)),out=[];for(let k=0;k<n;k++) out.push(this.rotP(L.W0,Math.sign(a)*k*st));out.push(this.rotP(L.W0,a));return out;},
- commitLive(a){const L=this.lv;if(!L||Math.abs(a)<0.01) return false;
+ commitLive(a){const L=this.lv;if(!L||Math.abs(a)<0.01) return false;clearTimeout(this._lt);this._lk=null;clearPreview();
   if(L.line){const ok=App.hist.exec('revl',{pts:L.prof.map(arr3),closed:L.line.cl,c:arr3(L.C),n:arr3(L.n),a:Math.abs(a)>=L.max-1e-6?Math.sign(a||1)*2*Math.PI:a,eye:Nav.pos().toArray().map(r1),...(L.line.rib?{rib:L.line.rib}:{})});this.lv=null;Sel.clear();if(ok!==false) snd();else toast(t('toast_weave_bad'));return true;}
   if(Math.abs(a)>=L.max-1e-6) App.hist.exec('followme',L.full);
   else App.hist.exec('followme',{path:this.arcPath(a).map(arr3),closed:false,f:L.f,rev:{c:arr3(L.C),n:arr3(L.n)}});
@@ -6191,8 +6210,8 @@ Tools.list.revolve={vcbKey:'measures',
   if(this.lv){const L=this.lv,a=L.ang||0,deg=Math.abs(a)*180/Math.PI;const PC=L.line?L.line.cl:true;polys.push({pts:L.prof,closed:PC,col:L.line?'#ff6fd8':'#8cc6ff',w:L.line?2.4:1.6});
    if(Math.abs(a)>0.01){const AP=this.arcPath(a);polys.push({pts:AP,col:'#ff6fd8',w:3});
     /* estela del barrido: el perfil en cada paso y las líneas que deja cada vértice */
-    const ks=AP.length,every=Math.max(1,Math.round(ks/12));for(let k=every;k<ks-1;k+=every){const ak=Math.sign(a)*k*L.step;polys.push({pts:L.prof.map(p=>this.rotP(p,ak)),closed:PC,col:'#8cc6ff',w:1});}
-    const ev=Math.max(1,Math.round(L.prof.length/12));for(let i=0;i<L.prof.length;i+=ev){const tr=[];for(let k=0;k<ks-1;k++) tr.push(this.rotP(L.prof[i],Math.sign(a)*k*L.step));tr.push(this.rotP(L.prof[i],a));polys.push({pts:tr,col:'#8cc6ff',w:1});}
+    const ks=AP.length,every=Math.max(1,Math.round(ks/12));if(!App.preview){for(let k=every;k<ks-1;k+=every){const ak=Math.sign(a)*k*L.step;polys.push({pts:L.prof.map(p=>this.rotP(p,ak)),closed:PC,col:'#8cc6ff',w:1});}
+    const ev=Math.max(1,Math.round(L.prof.length/12));for(let i=0;i<L.prof.length;i+=ev){const tr=[];for(let k=0;k<ks-1;k++) tr.push(this.rotP(L.prof[i],Math.sign(a)*k*L.step));tr.push(this.rotP(L.prof[i],a));polys.push({pts:tr,col:'#8cc6ff',w:1});}}
     polys.push({pts:L.prof.map(p=>this.rotP(p,a)),closed:PC,col:'#22c8ff',w:2.6});polys.push({pts:[L.C,this.rotP(L.W0,a)],dash:[5,4],col:'#ffc53a',w:1.4});}
    polys.push({pts:[L.C,L.W0],dash:[5,4],col:'#ffc53a',w:1.4});const full=Math.abs(a)>=L.max-1e-6;
    return {polys,measure:deg.toFixed(deg%1<0.05||deg%1>0.95?0:1)+'°',label:full?t(L.closed?'i_rev_full':'i_rev_end'):''};}
@@ -7085,7 +7104,7 @@ function toolKey(e){const T=Tools.cur,k=e.key;
   R('lock',{tool:App.tool,key:k,lock:Inf.lock?Inf.lock.kind:null,plane:Inf.planeLock});reInfer();D();return true;}
  if(k==='Shift'){SHIFT.held=true;if(!e.repeat) shiftTryLock();return false;}
  if(T.noVcb) return false;
- if(/^[0-9]$/.test(k)||/^[\[<\-\/\*.,]$/.test(k)||(!VCB.buf&&/^x$/i.test(k)&&T.last&&T.last.copy)||(VCB.buf&&/^[.,;\]>a-zA-Z °º×]$/.test(k))){e.preventDefault();VCB.set(VCB.buf+k);return true;}
+ if(/^[0-9]$/.test(k)||/^[\[<\-\/\*.,]$/.test(k)||(!VCB.buf&&/^x$/i.test(k)&&T.last&&T.last.copy)||(VCB.buf&&/^[.,;\]>a-zA-Z °º×]$/.test(k))||(VCB.buf&&k==='%'&&T.vcbPct)){e.preventDefault();VCB.set(VCB.buf+k);return true;}
  return false;}
 const CTRLTAP={solo:false};
 function ctrlTap(){if(!Tools.cur||App.mode!=='edit'||!$('#modal').classList.contains('hidden')) return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
@@ -7338,6 +7357,7 @@ const TB_DEF=[
  /* — izquierda, desplegables con el botón PRO — */
  /* — PRO: por lo que hace cada herramienta. Todas con su botón; solo los sólidos rápidos van juntos en uno — */
  {id:'psurf',key:'sec_surf',side:'p',items:[{tool:'loft',i:'t_loft',k:'t_loft',tt:'tt_loft'},{tool:'skin',i:'t_skin',k:'t_skin',tt:'tt_skin'},{tool:'struct',i:'t_struct',k:'t_struct',tt:'tt_struct'},{tool:'terrain',i:'terrain',k:'t_terrain',tt:'tt_terrain'}]},
+ {id:'pxt',key:'sec_xt',side:'p',items:[{tool:'xtaper',i:'t_xtaper',k:'t_xtaper',tt:'tt_xtaper'},{tool:'xtwist',i:'t_xtwist',k:'t_xtwist',tt:'tt_xtwist'}]},
  {id:'pedge',key:'sec_edges',side:'p',items:[{tool:'fillet',i:'t_fillet',k:'t_fillet',tt:'tt_fillet'},{tool:'chamfer',i:'t_chamfer',k:'t_chamfer',tt:'tt_chamfer'},{tool:'soften',i:'t_soften',k:'t_soften',tt:'tt_soften'},{tool:'subdiv',i:'subdiv',k:'t_subdiv',tt:'tt_subdiv'}]},
  {id:'pdef',key:'sec_deform',side:'p',items:[{tool:'ffd',i:'ffd',k:'t_ffd',tt:'tt_ffd',wide:1},{tool:'bend',i:'t_bend',k:'t_bend',tt:'tt_bend'},{tool:'twist',i:'t_twist',k:'t_twist',tt:'tt_twist'},{tool:'taper',i:'t_taper',k:'t_taper',tt:'tt_taper'},{tool:'shear',i:'t_shear',k:'t_shear',tt:'tt_shear'}]},
  {id:'ponsurf',key:'sec_onsurf',side:'p',items:[{id:'onsurf',i:'sline',k:'sec_onsurf',tt:'tt_onsurf',dd:1,solo:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="onsurf"]');if(b) surfPop(b);}}]},
@@ -7452,6 +7472,7 @@ function toolOpts(){const T=Tools.cur,tl=App.tool,o=[];if(App.mode!=='edit') ret
  if(['shear','twist','taper','bend'].includes(tl)){axes(T.axis,null,t('o_axis'));if(tl==='bend') tog('↓',t('o_inv'),T.dir<0,key('ArrowDown'),t('o_tt_inv'));info('Mayús',t('o_15'));}
  if(tl==='cutpl'||tl==='section'){if(T.O) axes(T.ax,null,t('o_plane'));if(tl==='cutpl'&&T.pl) o.push({k:'↓',l:t('o_side'),fn:key('ArrowDown'),tip:t('o_tt_side')});}
  if(tl==='arrp') axes(T.axis,null,t('o_axis'));
+ if(tl==='xtaper'||tl==='xtwist') xtOpts(T,tl,o);
  if(tl==='arrpath') tog('↓',t('o_follow'),T.follow,key('ArrowDown'),t('o_tt_follow'));
  if(tl==='ffd'&&T.g){axes(T.ax,null,t('o_axis'));}
  if(tl==='fillet'||tl==='chamfer'||tl==='offset') info(t('o_dbl'),t('o_repeat'));
@@ -9899,6 +9920,212 @@ setTimeout(()=>{try{clkBtn();const mark=e=>{if(e.isTrusted) CLK.last=performance
  cv.addEventListener('pointerdown',e=>{if(!S.clicks||!e.isTrusted) return;if(e.button===0) clkPlay('left');else if(e.button===2) clkPlay('right');},true);
  /* tono de «hecho»: solo si la orden viene de un gesto reciente de la persona (no en demostraciones ni minijuegos) */
  const ex=App.hist.exec;App.hist.exec=function(ty,p){const r=ex.call(this,ty,p);try{if(S.clicks&&r!==false&&performance.now()-CLK.last<1500&&this.m===App.model){clearTimeout(CLK.t);CLK.t=setTimeout(clkDone,90);}}catch(e){}return r;};window.__CLK=CLK;}catch(e){console.warn('clk',e);}},0);
+
+/* ============ v0.129.0 · PRO: EXTRUSIÓN CÓNICA y EXTRUSIÓN CON GIRO ============
+   Las dos levantan una cara como la extrusión de siempre y, sin salir de la herramienta, un segundo gesto (o valor) cambia la cara de arriba:
+   · cónica: se escala respecto al centro de la cara (0 = punta: pirámide o cono · 0,5 = tronco · más de 1 = ensancha)
+   · con giro: gira alrededor de su centro (eje = normal de la cara); la altura se reparte en pasos para que las paredes no se deformen (columna salomónica)
+   Una sola orden del modelo (xtrude) hace las dos cosas; cada herramienta la llama con su parámetro. */
+Object.assign(L,{t_xtaper:['Extrusión cónica','Extrusió cònica','Taper extrude'],t_xtwist:['Extrusión con giro','Extrusió amb gir','Twist extrude'],sec_xt:['Extrusiones','Extrusions','Extrusions'],
+ cmd_xtaper:['Extrusión cónica','Extrusió cònica','Taper extrude'],cmd_xtwist:['Extrusión con giro','Extrusió amb gir','Twist extrude'],
+ tt_xtaper:['<b>Extrusión cónica</b><br>Levanta una cara y estrecha o ensancha la de arriba. <b>1.º</b> clic en la cara. <b>2.º</b> mueve y clic (o escribe la altura). <b>3.º</b> acerca el cursor al centro para estrechar, aléjalo para ensanchar, y clic; o escribe el factor: <b>0</b> acaba en punta (pirámide, cono), <b>0,5</b> tronco, <b>1,5</b> ensancha. También en porcentaje: <b>50%</b>.',
+  '<b>Extrusió cònica</b><br>Alça una cara i estreny o eixampla la de dalt. <b>1r</b> clic en la cara. <b>2n</b> mou i clic (o escriu l\'altura). <b>3r</b> acosta el cursor al centre per a estrényer, allunya\'l per a eixamplar, i clic; o escriu el factor: <b>0</b> acaba en punta (piràmide, con), <b>0,5</b> tronc, <b>1,5</b> eixampla. També en percentatge: <b>50%</b>.',
+  '<b>Taper extrude</b><br>Raises a face and narrows or widens the top. <b>1</b> click the face. <b>2</b> move and click (or type the height). <b>3</b> move towards the centre to narrow, away to widen, and click; or type the factor: <b>0</b> ends in a point (pyramid, cone), <b>0.5</b> frustum, <b>1.5</b> widens. Percent works too: <b>50%</b>.'],
+ tt_xtwist:['<b>Extrusión con giro</b><br>Levanta una cara y gira la de arriba alrededor de su centro: una columna salomónica. <b>1.º</b> clic en la cara. <b>2.º</b> mueve y clic (o escribe la altura). <b>3.º</b> gira el cursor alrededor del centro y clic, o escribe los grados (<b>90</b>, <b>360</b>…). La altura se reparte en pasos: <kbd>↑</kbd> más, <kbd>↓</kbd> menos, o escribe <b>12s</b>.',
+  '<b>Extrusió amb gir</b><br>Alça una cara i gira la de dalt al voltant del seu centre: una columna salomònica. <b>1r</b> clic en la cara. <b>2n</b> mou i clic (o escriu l\'altura). <b>3r</b> gira el cursor al voltant del centre i clic, o escriu els graus (<b>90</b>, <b>360</b>…). L\'altura es repartix en passos: <kbd>↑</kbd> més, <kbd>↓</kbd> menys, o escriu <b>12s</b>.',
+  '<b>Twist extrude</b><br>Raises a face and turns the top about its centre: a twisted column. <b>1</b> click the face. <b>2</b> move and click (or type the height). <b>3</b> swing the cursor around the centre and click, or type the degrees (<b>90</b>, <b>360</b>…). The height is split into steps: <kbd>↑</kbd> more, <kbd>↓</kbd> fewer, or type <b>12s</b>.'],
+ h_xtaper:['Extrusión cónica: clic en una cara','Extrusió cònica: clic en una cara','Taper extrude: click a face'],h_xtaper0:['Extrusión cónica: clic en una cara','Extrusió cònica: clic en una cara','Taper extrude: click a face'],
+ h_xtaper1:['Extrusión cónica: mueve y clic, o escribe la altura + Intro · Retroceso: elegir otra cara · Esc: cancelar','Extrusió cònica: mou i clic, o escriu l\'altura + Intro · Retrocés: triar una altra cara · Esc: cancel·lar','Taper extrude: move and click, or type the height + Enter · Backspace: pick another face · Esc: cancel'],
+ h_xtaper2:['Extrusión cónica: mueve hacia el centro (estrecha) o hacia fuera (ensancha) y clic · o escribe el factor + Intro (0 = punta, 0,5 = tronco, 1,5 = ensancha; también 50%) · Retroceso: volver a la altura · Esc: cancelar','Extrusió cònica: mou cap al centre (estreny) o cap a fora (eixampla) i clic · o escriu el factor + Intro (0 = punta, 0,5 = tronc, 1,5 = eixampla; també 50%) · Retrocés: tornar a l\'altura · Esc: cancel·lar','Taper extrude: move towards the centre (narrow) or away (widen) and click · or type the factor + Enter (0 = point, 0.5 = frustum, 1.5 = widen; 50% works too) · Backspace: back to the height · Esc: cancel'],
+ h_xtwist:['Extrusión con giro: clic en una cara','Extrusió amb gir: clic en una cara','Twist extrude: click a face'],h_xtwist0:['Extrusión con giro: clic en una cara','Extrusió amb gir: clic en una cara','Twist extrude: click a face'],
+ h_xtwist1:['Extrusión con giro: mueve y clic, o escribe la altura + Intro · Retroceso: elegir otra cara · Esc: cancelar','Extrusió amb gir: mou i clic, o escriu l\'altura + Intro · Retrocés: triar una altra cara · Esc: cancel·lar','Twist extrude: move and click, or type the height + Enter · Backspace: pick another face · Esc: cancel'],
+ h_xtwist2:['Extrusión con giro: mueve el cursor alrededor del centro para girar y clic · o escribe los grados + Intro · ↑ ↓: más o menos pasos (o 12s) · Mayús: de 15 en 15 · Retroceso: volver a la altura · Esc: cancelar','Extrusió amb gir: mou el cursor al voltant del centre per a girar i clic · o escriu els graus + Intro · ↑ ↓: més o menys passos (o 12s) · Majús: de 15 en 15 · Retrocés: tornar a l\'altura · Esc: cancel·lar','Twist extrude: move the cursor around the centre to turn and click · or type the degrees + Enter · ↑ ↓: more or fewer steps (or 12s) · Shift: 15° steps · Backspace: back to the height · Esc: cancel'],
+ toast_xt_face:['Haz clic en una cara','Fes clic en una cara','Click a face'],toast_xt_out:['Esta cara no es de un sólido cerrado: solo se puede extruir hacia fuera','Esta cara no és d\'un sòlid tancat: només es pot extruir cap a fora','This face is not on a closed solid: it can only be extruded outwards'],
+ i_xt_tip:['en punta','en punta','to a point'],i_xt_frus:['tronco','tronc','frustum'],i_xt_wide:['ensanchada','eixamplada','widened'],i_xt_prism:['recta','recta','straight'],i_xt_steps:['pasos','passos','steps'],i_xt_step:['paso','pas','step'],i_xt_cut:['vaciado','buidatge','pocket'],
+ o_xt_more:['Más pasos','Més passos','More steps'],o_xt_less:['Menos pasos','Menys passos','Fewer steps'],o_xt_tt_steps:['<b>Pasos del giro</b> <kbd>↑</kbd> <kbd>↓</kbd><br>La altura se reparte en pasos, cada uno girado un poco más. De entrada sale uno cada 10°. También puedes escribir <b>12s</b>.','<b>Passos del gir</b> <kbd>↑</kbd> <kbd>↓</kbd><br>L\'altura es repartix en passos, cadascun girat un poc més. D\'entrada n\'ix un cada 10°. També pots escriure <b>12s</b>.','<b>Twist steps</b> <kbd>↑</kbd> <kbd>↓</kbd><br>The height is split into steps, each turned a little more. One every 10° by default. You can also type <b>12s</b>.'],
+ o_xt_auto:['Pasos automáticos','Passos automàtics','Automatic steps'],o_xt_tt_auto:['<b>Pasos automáticos</b><br>Vuelve a un paso cada 10° de giro.','<b>Passos automàtics</b><br>Torna a un pas cada 10° de gir.','<b>Automatic steps</b><br>Back to one step every 10° of twist.'],
+ o_xt_back:['Paso anterior','Pas anterior','Previous step'],o_xt_tt_back:['<b>Paso anterior</b> <kbd>Retroceso</kbd><br>Del factor o del giro vuelves a la altura; de la altura, a elegir otra cara.','<b>Pas anterior</b> <kbd>Retrocés</kbd><br>Del factor o del gir tornes a l\'altura; de l\'altura, a triar una altra cara.','<b>Previous step</b> <kbd>Backspace</kbd><br>From the factor or twist back to the height; from the height, back to picking a face.'],
+ o_xt_point:['En punta','En punta','To a point'],o_xt_tt_point:['<b>En punta</b> (factor 0)<br>La cara de arriba se cierra en un vértice: un cuadrado da una pirámide y un círculo, un cono.','<b>En punta</b> (factor 0)<br>La cara de dalt es tanca en un vèrtex: un quadrat dona una piràmide i un cercle, un con.','<b>To a point</b> (factor 0)<br>The top closes into one vertex: a square gives a pyramid, a circle a cone.'],
+ o_xt_half:['Tronco a la mitad','Tronc a la meitat','Half-size frustum'],o_xt_tt_half:['<b>Tronco</b> (factor 0,5)<br>La cara de arriba queda a la mitad de tamaño.','<b>Tronc</b> (factor 0,5)<br>La cara de dalt queda a la meitat de grandària.','<b>Frustum</b> (factor 0.5)<br>The top is half the size.'],
+ x_xt_pct:['porcentaje: 50% = factor 0,5','percentatge: 50% = factor 0,5','percent: 50% = factor 0.5'],x_xt_ns:['número de pasos','nombre de passos','number of steps'],x_xt_neg:['negativo: gira al otro lado','negatiu: gira a l\'altre costat','negative: turns the other way'],
+ x_xt_in:['hacia dentro de un sólido: vaciado','cap a dins d\'un sòlid: buidatge','into a solid: pocket'],o_xt_height:['altura','altura','height']});
+
+const XT={MAXN:240,STEP:10,MAXM:48,MAXQ:6000,TAU:0.1};
+const xtSteps=deg=>Math.abs(deg)<1e-9?1:clamp(Math.ceil(Math.abs(deg)/XT.STEP-1e-9),1,XT.MAXN);
+/* giro: cada lado del contorno se reparte en trozos. Entre dos pasos, un lado largo barre una superficie alabeada (su borde de arriba está girado respecto al de abajo);
+   partida en solo dos triángulos sale en dientes de sierra. El alabeo de cada trozo es (largo del trozo × giro del paso) / (largo de la generatriz): se trocea hasta dejarlo en unos 6° */
+function xtDiv(pa,pb,C,D,h,dl){const len=pa.distanceTo(pb);if(!(dl>1e-9)||len<1e-6) return 1;const w=pa.clone().add(pb).multiplyScalar(.5).sub(C),rho=w.addScaledVector(D,-w.dot(D)).length(),r=Math.sqrt(h*h+rho*dl*rho*dl);return clamp(Math.ceil(len/(XT.TAU*r/dl)-1e-9),1,XT.MAXM);}
+function xtPlan(loopsP,C,D,H,N,ang){const h=H/N,dl=Math.abs(ang)/N,M=loopsP.map(l=>l.map((p,i)=>xtDiv(p,l[(i+1)%l.length],C,D,h,dl)));let tot=0;for(const l of M) for(const x of l) tot+=x;
+ if(tot*N>XT.MAXQ){const kk=XT.MAXQ/(tot*N);for(const l of M) for(let i=0;i<l.length;i++) l[i]=Math.max(1,Math.floor(l[i]*kk));}return M;}
+/* centro de la cara: el centro de gravedad de su contorno exterior (no la media de sus vértices: un círculo con más puntos en un lado no se descentra) */
+function xtCenter(m,f){const P=f.loops[0].map(v=>m.pos(v)),n=f.normal,{u,v}=basis(n),o=P[0];let A=0,cx=0,cy=0;const Q=P.map(p=>{const d=p.clone().sub(o);return [d.dot(u),d.dot(v)];});
+ for(let i=0;i<Q.length;i++){const a=Q[i],b=Q[(i+1)%Q.length],c=a[0]*b[1]-b[0]*a[1];A+=c;cx+=(a[0]+b[0])*c;cy+=(a[1]+b[1])*c;}
+ if(Math.abs(A)<1e-9) return P.reduce((s,p)=>s.add(p),new V3()).multiplyScalar(1/P.length);return o.clone().addScaledVector(u,cx/(3*A)).addScaledVector(v,cy/(3*A));}
+/* ¿la cara está suelta (se levanta un cuerpo nuevo con su base) o es la piel de un volumen (el cuerpo nuevo queda soldado a él)? Mismo criterio que la extrusión */
+Model.prototype.xtInfo=function(fid){const f=this.f.get(fid);if(!f) return null;const lone0=[...f.edges].every(eid=>this.e.get(eid).faces.size===1);let pb=false;
+ if(!lone0){const seen=new Set([fid]),st=[fid];let g=0;while(st.length&&g++<4000&&!pb){const G=this.f.get(st.pop());if(!G) continue;const gc=G.loops[0].reduce((a,id)=>a.add(this.pos(id)),new V3()).multiplyScalar(1/G.loops[0].length);
+   for(const eid of G.edges){const E=this.e.get(eid);if(!E) continue;for(const h of E.faces){if(seen.has(h)) continue;const Hh=this.f.get(h);if(!Hh) continue;if(Math.abs(Hh.normal.dot(f.normal))>0.9999){seen.add(h);st.push(h);continue;}
+    const hc=Hh.loops[0].reduce((a,id)=>a.add(this.pos(id)),new V3()).multiplyScalar(1/Hh.loops[0].length);if(hc.sub(gc).dot(f.normal)<-1e-6){pb=true;break;}}if(pb) break;}}}
+ const lone=lone0||!pb;let closed=false;if(!lone){closed=true;for(const id of this._comp([fid])){for(const eid of this.f.get(id).edges){const e=this.e.get(eid);if(!e||e.faces.size!==2){closed=false;break;}}if(!closed) break;}}
+ return {lone,closed};};
+Model.prototype.xtrude=function(p){const fid=p.f,f=this.f.get(fid);if(!f) throw new Error('xtrude');
+ const d=+p.d,k=Math.max(0,p.k==null?1:+p.k),deg=+p.a||0,ang=deg*Math.PI/180;if(!isFinite(d)||Math.abs(d)<0.5||!isFinite(k)||!isFinite(ang)) throw new Error('xtrude');
+ /* sin estrechar y sin girar es la extrusión de siempre */
+ if(Math.abs(k-1)<1e-9&&Math.abs(deg)<1e-9) return CMDS.pushpull.apply(this,{f:fid,d:Math.round(d*1000)/1000});
+ const info=this.xtInfo(fid),lone=info.lone,D=f.normal.clone().multiplyScalar(d<0?-1:1),H=Math.abs(d),apex=k<1e-9;
+ let N=Math.round(+p.n||0);if(!(N>=1)) N=xtSteps(deg);N=Math.abs(deg)<1e-9?1:clamp(N,1,XT.MAXN);
+ const C=xtCenter(this,f),tf=(P,t)=>{const w=P.clone().sub(C).multiplyScalar(1+(k-1)*t);if(ang) w.applyAxisAngle(D,ang*t);return C.clone().add(w).addScaledVector(D,H*t);};
+ if(!lone&&d<0){if(!info.closed) throw new Error('xtrude abierto');return this._xtCut(fid,C,D,H,k,ang,p.pv?Math.min(N,16):N,!!p.pv);}
+ const subV=new Set(),visE=new Set([...f.edges].filter(id=>{const e=this.e.get(id);return e&&!isSoft(this,e);}));
+ if(ang){const L0=f.loops.map(l=>l.slice()),PL=L0.map(l=>l.map(v=>this.pos(v))),MM=xtPlan(PL,C,D,H,N,ang);
+  L0.forEach((l,li)=>l.forEach((a,i)=>{const b=l[(i+1)%l.length],M=MM[li][i];if(M<2) return;let eid=this.ek.get(this._ekey(a,b));const e0=eid!=null&&this.e.get(eid);if(!e0) return;const wasVis=visE.has(eid),fl={hard:!!e0.hard,soft:!!e0.soft,curve:!!e0.curve,hid:!!e0.hid,nc:!!e0.nc},pa=PL[li][i],pb=PL[li][(i+1)%l.length],ch=[a];
+   for(let j=1;j<M;j++){const vid=this.splitEdge(eid,pa.clone().lerp(pb,j/M));if(vid==null||vid===a||vid===b||ch.includes(vid)) continue;ch.push(vid);subV.add(vid);eid=this.ek.get(this._ekey(vid,b));if(eid==null) break;}
+   ch.push(b);for(let j=0;j<ch.length-1;j++){const e=this.e.get(this.ek.get(this._ekey(ch[j],ch[j+1])));if(e){for(const q in fl) if(fl[q]) e[q]=true;if(wasVis) visE.add(e.id);}}}));}
+ /* contornos en el sentido de la extrusión (antihorario mirando desde la punta) */
+ const loops=f.loops.map(l=>d<0?l.slice().reverse():l.slice()),P0=new Map();for(const l of loops) for(const v of l) P0.set(v,this.pos(v));
+ const cvV=new Set();for(const v of P0.keys()){let c=0;for(const eid of this.v.get(v).edges){const e=this.e.get(eid);if(e&&e.curve) c++;}if(c>=2) cvV.add(v);}
+ const eOf=(a,b)=>{const id=this.ek.get(this._ekey(a,b));return id!=null?this.e.get(id):null;};
+ const cvE=loops.map(l=>l.map((a,i)=>{const e=eOf(a,l[(i+1)%l.length]);return !!(e&&e.curve);})),mat=f.mat,hid=f.hid,baseE=[...f.edges];
+ this.removeFace(fid);const made=[];
+ if(lone){const id=this.face(loops.map(l=>l.slice().reverse()));made.push(id);if(mat) this.f.get(id).mat=mat;if(hid) this.f.get(id).hid=true;}
+ const rings=[loops];let apexId=null;
+ for(let j=1;j<=N;j++){const t=j/N;if(j===N&&apex){const q=C.clone().addScaledVector(D,H);apexId=this.vertex(q.x,q.y,q.z);rings.push(loops.map(l=>l.map(()=>apexId)));}
+  else rings.push(loops.map(l=>l.map(v=>{const q=tf(P0.get(v),t);return this.vertex(q.x,q.y,q.z);})));}
+ const clean=l=>{const o=[];for(const v of l) if(o[o.length-1]!==v) o.push(v);while(o.length>1&&o[0]===o[o.length-1]) o.pop();return new Set(o).size>=3?o:null;};
+ const mk=l=>{const o=clean(l);if(!o) return null;const id=this.face([o]);made.push(id);return id;},dgE=(a,b)=>{const e=eOf(a,b);if(e){e.soft=true;e.hard=false;e.diag=true;}};
+ loops.forEach((L0,li)=>{const n=L0.length;
+  /* los cuadriláteros alabeados se parten siempre por la misma diagonal (la corta del primer tramo): sin zigzag */
+  let dg=0;if(ang){const A=rings[0][li],B=rings[1][li];dg=this.pos(A[0]).distanceTo(this.pos(B[1%n]))<=this.pos(A[1%n]).distanceTo(this.pos(B[0]))?0:1;}
+  for(let j=0;j<N;j++){const A=rings[j][li],B=rings[j+1][li];for(let i=0;i<n;i++){const i2=(i+1)%n,a=A[i],b=A[i2],a2=B[i],b2=B[i2];
+   if(a2===b2) mk([a,b,a2]);else if(!ang) mk([a,b,b2,a2]);
+   else if(dg===0){mk([a,b,b2]);mk([a,b2,a2]);dgE(a,b2);}else{mk([a,b,a2]);mk([b,b2,a2]);dgE(b,a2);}}}});
+ if(!apex){const TL=rings[N].map(clean);if(TL.every(Boolean)){const id=this.face(TL);made.push(id);if(mat) this.f.get(id).mat=mat;if(hid) this.f.get(id).hid=true;}else throw new Error('xtrude degenerada');}
+ /* aristas: los anillos intermedios del giro son suaves; arriba, la arista es curva si lo era la de abajo; las generatrices de los vértices de curva (círculos, arcos) son suaves y las de las esquinas se ven */
+ loops.forEach((L0,li)=>{const n=L0.length;
+  for(let j=1;j<N;j++) for(let i=0;i<n;i++){const e=eOf(rings[j][li][i],rings[j][li][(i+1)%n]);if(e&&e.faces.size===2){e.soft=true;e.hard=false;}}
+  if(!apex) for(let i=0;i<n;i++) if(cvE[li][i]){const e=eOf(rings[N][li][i],rings[N][li][(i+1)%n]);if(e) e.curve=true;}
+  for(let j=0;j<N;j++) for(let i=0;i<n;i++){const a=rings[j][li][i],a2=rings[j+1][li][i];if(a===a2||!(cvV.has(L0[i])||subV.has(L0[i]))) continue;const e=eOf(a,a2);if(!e||e.faces.size!==2) continue;const [fa,fb]=[...e.faces].map(x=>this.f.get(x));if(fa&&fb&&fa.normal.dot(fb.normal)>0.5){e.soft=true;e.hard=false;}}});
+ /* sobre un sólido: si una pared nueva sigue en el mismo plano que la cara vecina (un tronco que continúa otro con la misma pendiente), la arista de la base sobra */
+ if(!lone&&!ang){const kill=[];for(const eid of baseE){const e=this.e.get(eid);if(!e||e.faces.size!==2||e.hard||e.curve||e.soft) continue;const [fa,fb]=[...e.faces].map(x=>this.f.get(x));if(!fa||!fb||fa.normal.dot(fb.normal)<0.9999999) continue;const pa=this.pos(fa.loops[0][0]);
+   if(fb.loops.flat().every(v=>Math.abs(fa.normal.dot(this.pos(v).sub(pa)))<0.002)&&fa.loops.length===1&&fb.loops.length===1) kill.push(eid);}
+  if(kill.length){const vs=new Set(kill.flatMap(id=>{const e=this.e.get(id);return [e.a,e.b];}));this.erase(kill,[]);for(const v of vs) if(this.v.has(v)) this.heal(v);}}
+ /* una arista que se veía sigue viéndose: el contorno de la base no se suaviza solo porque la pared nueva arranque con poca inclinación */
+ for(const id of visE){const e=this.e.get(id);if(e&&e.faces.size===2&&!e.soft&&!e.hard&&isSoft(this,e)) e.hard=true;}
+ this._last=made.filter(id=>this.f.has(id));return true;};
+/* hacia dentro de un sólido: se resta el cuerpo (un vaciado con conicidad o con giro), como hace la extrusión cuando la cara atraviesa la pieza.
+   Si la resta no deja la pieza cerrada (caras del vaciado que rozan justo una arista o una pared), se repite con el cuerpo una pizca más pequeño o más grande */
+Model.prototype._xtCut=function(fid,C,D,H,k,ang,N,pv){const J0=this.toJSON(),defs0=this.defs,bad=()=>{let c=0;for(const e of this.e.values()) if(e.faces.size===1||e.faces.size>2) c++;return c;},b0=bad();let last=null;
+ for(const sc of (pv?[1,0.9994]:[1,0.9994,1.0006,0.9982])){if(sc!==1){this.fromJSON(J0);this.defs=defs0;}
+  try{this._xtCut1(this.f.get(fid),C,D,H,k,ang,N,sc);if(bad()<=b0) return true;last=new Error('xtrude abierto');}catch(x){last=x;}}
+ this.fromJSON(J0);this.defs=defs0;throw last||new Error('xtrude');};
+Model.prototype._xtCut1=function(f,C,D,H,k,ang,N,sc){const n0=f.normal.clone(),comp=this._comp([f.id]),apex=k<1e-9,e0=0.5,t0=-e0/H,TR=triFace(this,f),tr=[];
+ const tf=(P,t)=>{const w=P.clone().sub(C).multiplyScalar((1+(k-1)*t)*sc);if(ang) w.applyAxisAngle(D,ang*t);return C.clone().add(w).addScaledVector(D,H*t);};
+ const orph0=new Set();for(const v of this.v.values()) if(!v.edges.size) orph0.add(v.id);
+ for(const T of TR) tr.push(T.map(P=>tf(P,t0)));if(!apex) for(const T of TR){const Q=T.map(P=>tf(P,1));tr.push([Q[0],Q[2],Q[1]]);}
+ const ts=[t0];for(let j=1;j<=N;j++) ts.push(j/N);
+ for(const l of f.loops){const L1=l.slice().reverse().map(v=>this.pos(v)),Lr=[];L1.forEach((pa,i)=>{const pb=L1[(i+1)%L1.length],M=ang?xtDiv(pa,pb,C,D,H/N,Math.abs(ang)/N):1;for(let j=0;j<M;j++) Lr.push(pa.clone().lerp(pb,j/M));});const n=Lr.length;let prev=Lr.map(P=>tf(P,ts[0]));
+  for(let j=1;j<ts.length;j++){const lastR=j===ts.length-1&&apex,cur=lastR?null:Lr.map(P=>tf(P,ts[j])),ap=lastR?C.clone().addScaledVector(D,H):null;
+   for(let i=0;i<n;i++){const i2=(i+1)%n,a=prev[i],b=prev[i2];if(lastR){tr.push([a,b,ap]);continue;}const a2=cur[i],b2=cur[i2];if(!ang){tr.push([a,b,b2,a2]);continue;}tr.push([a,b,b2]);tr.push([a,b2,a2]);}
+   if(cur) prev=cur;}}
+ let vol=0;for(const T of tr) for(let i=1;i<T.length-1;i++) vol+=T[0].dot(new V3().crossVectors(T[i],T[i+1]));const Bt=tr.map(T=>(vol<0?T.slice().reverse():T).map(q=>[q.x,q.y,q.z])),Bpl=[];
+ for(const T of tr){const nn=new V3().crossVectors(T[1].clone().sub(T[0]),T[2].clone().sub(T[0]));if(nn.length()<1e-9) continue;nn.normalize();if(vol<0) nn.negate();Bpl.push({n:nn,d:nn.dot(T[0])});}
+ /* las líneas dibujadas sobre las caras de la pieza (fuera del vaciado) no se pierden: se apuntan y se vuelven a grabar */
+ const p0=this.pos(f.loops[0][0]),{u:uu,v:ww}=basis(n0),to2=q=>[q.dot(uu),q.dot(ww)],O2=f.loops[0].map(v=>to2(this.pos(v))),H2=f.loops.slice(1).map(l=>l.map(v=>to2(this.pos(v))));
+ const inCut=q=>{const dd=-n0.dot(q.clone().sub(p0));if(dd<-1||dd>H+1) return false;const t=clamp(dd/H,0,1),s=1+(k-1)*t;if(s<1e-6) return false;const w=q.clone().sub(C).addScaledVector(D,-dd);if(ang) w.applyAxisAngle(D,-ang*t);const q2=to2(C.clone().add(w.multiplyScalar(1/s)));return pip(q2,O2)&&!H2.some(h=>pip(q2,h));};
+ const keepL=[];for(const id of comp){for(const eid of this.f.get(id).edges){const e=this.e.get(eid);if(!e||e.faces.size!==2||f.edges.has(eid)) continue;const [a,b]=[...e.faces].map(x=>this.f.get(x));if(!a||!b||a.normal.dot(b.normal)<0.99999) continue;
+   const P1=this.pos(e.a),P2=this.pos(e.b);if(inCut(P1.clone().add(P2).multiplyScalar(.5))) continue;if(!keepL.some(q=>q[2]===eid)) keepL.push([P1,P2,eid]);}}
+ const A=this._boolSide({f:[...comp]}),r=CSG.subtract(A.tris,Bt);if(!r||!r.length) throw new Error('xtrude vacía');
+ this._boolPl={A:A.pl,B:Bpl};this._boolHard=A.hard;this._lastI=null;this._dropFaces(A.drop);this._preF=new Set(this.f.keys());const nfc=this._addPolys(r)||[];this._finish(false);
+ /* vértices de más en línea recta (donde el vaciado toca justo una arista de la pieza) y vértices que se han quedado sin aristas */
+ {const vs=new Set();for(const id of nfc){const F=this.f.get(id);if(F) for(const l of F.loops) for(const v of l) vs.add(v);}for(const v of vs) if(this.v.has(v)){try{this.heal(v);}catch(x){}}}
+ try{boolSmooth(this);}catch(x){}
+ if(keepL.length){try{const E0=new Set(this.e.keys()),nw=[];for(const [P1,P2] of keepL){const va=this.vertex(P1.x,P1.y,P1.z),vb=this.vertex(P2.x,P2.y,P2.z);if(va===vb) continue;const ex=this.ek.get(this._ekey(va,vb));if(ex!=null) continue;const id=this.edge(va,vb);if(id!=null&&!E0.has(id)) nw.push(id);}
+  if(nw.length){this.imprint(nw);const de=[];for(const id of nw){const e=this.e.get(id);if(e&&!e.faces.size) de.push(id);}for(const e of this.e.values()) if(!E0.has(e.id)&&!e.faces.size&&!de.includes(e.id)) de.push(e.id);if(de.length) this.erase(de,[]);}}catch(x){console.warn(x);}}
+ for(const [id,v] of [...this.v]) if(!v.edges.size&&!orph0.has(id)){this.v.delete(id);this.vh.delete(this._hk(v.x,v.y,v.z));}
+ return true;};
+/* la orden: si el resultado deja más bordes abiertos que antes, no vale (el historial lo deshace y avisa) */
+{const xtApply=(m,p)=>{/* bordes abiertos (aristas de una sola cara): no puede haber más que antes */const open=()=>{let c=0;for(const e of m.e.values()) if(e.faces.size===1) c++;return c;},o0=open(),r=m.xtrude(p);if(r===false) throw new Error('xtrude');if(open()>o0) throw new Error('xtrude abierto');return r;};
+ const reg=()=>{CMDS.xtaper={key:'cmd_xtaper',apply:xtApply};CMDS.xtwist={key:'cmd_xtwist',apply:xtApply};History.CHECK.add('xtaper');History.CHECK.add('xtwist');};
+ try{reg();}catch(e){setTimeout(()=>{try{reg();}catch(x){console.warn('xtrude',x);}},0);}}
+
+/* ---------- las dos herramientas (misma mecánica; cambia el segundo parámetro) ---------- */
+const XT_COL='#38bdf8';
+function xtLbl(T){try{if(Tools.cur===T){const l=document.getElementById('vcbLbl');if(l) l.textContent=t(T.vcbKey);}}catch(e){}}
+function makeXt(kind){const TW=kind==='xtwist';return {rcEnter:1,vcbPct:!TW,ph:0,f:null,ns:0,
+ get vcbKey(){return this.ph===2?(TW?'vcb_ang':'vcb_taper'):'vcb_dist';},
+ start(){const had=this.f!=null;this.f=null;this.ph=0;this.d=0;this.k=1;this.a=0;this.hover=null;this.acc=0;this.lastA=null;this.x0=null;this.info=null;this._lk='';clearTimeout(this._lt);if(had) clearPreview();Inf.skipV=null;Inf.anchor=null;Inf.plane=null;Inf.lock=null;xtLbl(this);},
+ busy(){return this.f!=null;},
+ steps(){return this.ns||xtSteps(this.a);},
+ params(pv){const r3=x=>Math.round(x*1000)/1000;return {f:this.f,d:r3(this.d),k:TW?1:r3(this.k),a:TW?r3(this.a):0,...(TW&&this.ns?{n:this.ns}:{}),...(pv?{pv:1}:{})};},
+ live(){if(this.f==null||Math.abs(this.d)<0.5){clearTimeout(this._lt);clearPreview();this._lk='';return;}try{PROU.live(this,kind,this.params(true));}catch(x){console.warn(x);}},
+ lockN(){Inf.anchor=this.P0;Inf.lock={dir:this.n.clone(),kind:'norm'};},
+ dNow(){const P=Inf.cur?.p;if(!P||!this.P0) return this.d||0;const v=P.clone().sub(this.P0).dot(this.n);if(!isFinite(v)) return this.d||0;let lim=20000;try{const b=App.model.bounds();if(!b.isEmpty()) lim=Math.max(5000,b.getSize(new V3()).length()*8);}catch(e){}
+  let d=Math.round(clamp(v,-lim,lim)*1000)/1000;this.blocked=false;if(d<0&&this.info&&!this.info.lone&&!this.info.closed){d=0;this.blocked=true;}return d;},
+ /* del cursor al segundo parámetro. Cónica: la cara de arriba pasa por el cursor (en el centro, punta). Giro: el ángulo que barre el cursor alrededor del eje, acumulado para pasar de 180° y dar varias vueltas.
+    Con la cara de arriba vista de canto no hay dónde apuntar: entonces cuenta el desplazamiento horizontal del ratón */
+ param(e){const r=PROU.ray(e),sg=this.d<0?-1:1,Dn=this.n.clone().multiplyScalar(sg),Ct=this.C.clone().addScaledVector(this.n,this.d),den=r.D.dot(this.n);let w=null;
+  if(Math.abs(den)>0.2){const tt=this.n.dot(Ct.clone().sub(r.O))/den;if(tt>0) w=r.O.clone().addScaledVector(r.D,tt).sub(Ct);}
+  if(TW){let a;
+   if(w){if(w.length()<this.Rmax*0.04) return;const an=Math.atan2(Dn.dot(new V3().crossVectors(this.u,w)),this.u.dot(w));if(this.lastA!=null){let da=an-this.lastA;while(da>Math.PI) da-=2*Math.PI;while(da<-Math.PI) da+=2*Math.PI;this.acc+=da;}this.lastA=an;a=this.acc*180/Math.PI;}
+   else{if(this.x0==null){this.x0=e.clientX;this.a0=this.a;}a=this.a0+(e.clientX-this.x0)*0.5;this.lastA=null;this.acc=a*Math.PI/180;}
+   a=clamp(a,-3600,3600);if(e.shiftKey) a=Math.round(a/15)*15;else{const q=Math.round(a/15)*15;a=Math.abs(a-q)<2.5?q:Math.round(a);}this.a=a||0;return;}
+  let kk;
+  if(w){const L=w.length();kk=L/this.refR(w);}
+  else{const q=closestOnLine(this.C,this.n,r.O,r.D),o=r.O.clone().addScaledVector(r.D,Math.max(0,q.clone().sub(r.O).dot(r.D)));kk=o.distanceTo(q)/this.Rmax;}
+  kk=Math.round(clamp(kk,0,10)*100)/100;if(kk<0.04) kk=0;else if(Math.abs(kk-1)<0.03) kk=1;else if(Math.abs(kk-0.5)<0.015) kk=0.5;this.k=kk;},
+ /* distancia del centro al contorno en la dirección del cursor (si el centro cae fuera de la cara, la del vértice más lejano) */
+ refR(w){const dir=[w.dot(this.u),w.dot(this.v)],L=Math.hypot(dir[0],dir[1]);if(L<1e-9) return this.Rmax;dir[0]/=L;dir[1]/=L;let best=0;const Q=this.Q;
+  for(let i=0;i<Q.length;i++){const a=Q[i],b=Q[(i+1)%Q.length],ex=b[0]-a[0],ey=b[1]-a[1],den=dir[0]*ey-dir[1]*ex;if(Math.abs(den)<1e-12) continue;const s=(a[0]*ey-a[1]*ex)/den,uu=(a[0]*dir[1]-a[1]*dir[0])/den;if(s>1e-9&&uu>=-1e-9&&uu<=1+1e-9&&s>best) best=s;}
+  return best>1e-6?best:this.Rmax;},
+ pickFace(h,e){const m=App.model,f=m.f.get(h.tag);if(!f) return null;this.f=h.tag;this.n=f.normal.clone();this.P0=h.p.clone();this.C=xtCenter(m,f);const B=basis(this.n);this.u=B.u;this.v=B.v;
+  this.Q=f.loops[0].map(id=>{const q=m.pos(id).sub(this.C);return [q.dot(this.u),q.dot(this.v)];});this.Rmax=Math.max(1e-6,...this.Q.map(q=>Math.hypot(q[0],q[1])));this.loopsP=f.loops.map(l=>l.map(id=>m.pos(id)));this.info=m.xtInfo(h.tag);
+  this.ph=1;this.d=0;this.k=1;this.a=0;this.acc=0;this.lastA=null;this.x0=null;
+  {const SV=new Set(f.loops.flat()),st=[...SV];while(st.length){const v=m.v.get(st.pop());if(!v) continue;for(const eid of v.edges){const ed=m.e.get(eid);if(!ed) continue;for(const q of [ed.a,ed.b]) if(!SV.has(q)){SV.add(q);st.push(q);}}}Inf.skipV=SV;}
+  this.lockN();xtLbl(this);snd();return 'start';},
+ setD(d){this.d=d;this.ph=2;this.acc=0;this.lastA=null;this.x0=null;Inf.anchor=null;Inf.lock=null;xtLbl(this);this._lk='';this.live();},
+ move(e,inf){if(this.f==null){this.hover=faceAt(e);return;}if(this.ph===1){this.d=this.dNow();this.live();return;}this.param(e);this.live();},
+ down(e,inf){
+  if(this.f==null){const h=faceAt(e);if(!h){toast(t('toast_xt_face'));return null;}if(typeof h.tag!=='number'){toast(t('toast_ingroup'));return null;}return this.pickFace(h,e);}
+  if(this.ph===1){const d=this.dNow();if(Math.abs(d)<0.5){if(this.blocked) toast(t('toast_xt_out'));return null;}this.setD(d);snd();return 'next';}
+  this.param(e);this.commit();return 'end';},
+ commit(){const p=this.params(false);clearTimeout(this._lt);this._lk='';clearPreview();const ok0=this.f!=null&&Math.abs(this.d)>=0.5;this.start();if(!ok0) return false;const ok=App.hist.exec(kind,p);Sel.clear();if(ok!==false) snd();return ok!==false;},
+ enter(){if(this.f==null) return false;if(this.ph===1){const d=this.dNow();if(Math.abs(d)<0.5) return true;this.setD(d);setHint();return true;}this.commit();return true;},
+ back(){if(this.f==null) return false;if(this.ph===2){this.ph=1;this.k=1;this.a=0;this.lockN();xtLbl(this);this._lk='';this.live();return true;}this.start();return true;},
+ setSteps(n){this.ns=n?clamp(Math.round(n),1,XT.MAXN):0;this._lk='';if(this.f!=null) this.live();toast(this.ns?this.ns+' '+t(this.ns===1?'i_xt_step':'i_xt_steps'):t('o_xt_auto'));},
+ key(kk){if(TW&&(kk==='ArrowUp'||kk==='ArrowDown')){const c=this.steps(),st=c<12?1:c<40?2:4;this.setSteps(Math.max(1,c+(kk==='ArrowUp'?st:-st)));return true;}/* con la cara elegida, las otras flechas no cambian el bloqueo de la dirección */return this.f!=null;},
+ vcb(txt){const s=String(txt).trim();if(this.f==null) return false;
+  if(TW){const ms=s.match(/^(\d+)\s*s$/i);if(ms){const n=+ms[1];if(n<1||n>XT.MAXN) return false;this.setSteps(n);return true;}}
+  if(this.ph===1){const v=parseVCB(s);if(v.bad||!v.nums||!v.nums.length) return false;let d=v.nums[0];if(!isFinite(d)||Math.abs(d)<0.5) return false;if(this.d<0&&d>0) d=-d;
+   if(d<0&&this.info&&!this.info.lone&&!this.info.closed){toast(t('toast_xt_out'));return true;}this.setD(d);return true;}
+  if(TW){const ma=s.match(/^([+-]?\d+(?:[.,]\d+)?)\s*(?:°|º|d|g)?$/i);if(!ma) return false;let a=+ma[1].replace(',','.');if(!isFinite(a)||Math.abs(a)>3600) return false;if(this.a<0&&a>0&&!/^\+/.test(s)) a=-a;this.a=a;return this.commit()||true;}
+  const mk=s.match(/^(\d+(?:[.,]\d+)?)\s*(%)?\s*[x×]?$/i);if(!mk) return false;let kk=+mk[1].replace(',','.');if(mk[2]) kk/=100;if(!isFinite(kk)||kk<0||kk>50) return false;if(kk<0.005) kk=0;this.k=kk;return this.commit()||true;},
+ topLoops(){const sg=this.d<0?-1:1,Dn=this.n.clone().multiplyScalar(sg),H=Math.abs(this.d),kk=TW?1:this.k,an=TW?this.a*Math.PI/180:0;
+  return this.loopsP.map(l=>l.map(P=>{const w=P.clone().sub(this.C).multiplyScalar(kk);if(an) w.applyAxisAngle(Dn,an);return this.C.clone().add(w).addScaledVector(Dn,H);}));},
+ kLbl(){const kk=this.k;return '× '+String(kk).replace('.',lang==='en'?'.':',')+' · '+t(kk===0?'i_xt_tip':kk<1?'i_xt_frus':kk>1?'i_xt_wide':'i_xt_prism');},
+ preview(){if(this.f==null){return this.hover&&typeof this.hover.tag==='number'?{polys:faceOutline(this.hover.tag),measure:''}:NONE;}
+  const polys=[],d=this.d,Ct=this.C.clone().addScaledVector(this.n,d),cut=d<0&&this.info&&!this.info.lone;
+  if(!App.preview) for(const l of this.loopsP) polys.push({pts:l,closed:true,col:'#ffc53a',dash:[5,4],w:2});
+  if(Math.abs(d)>=0.5){polys.push({pts:[this.C,Ct],col:XT_COL,w:1.6,dash:[5,4]});const TL=this.topLoops();
+   if(!TW&&this.k===0){/* punta */}else for(const l of TL) polys.push({pts:l,closed:true,col:XT_COL,w:this.ph===2?2.4:1.6});
+   if(TW&&this.ph===2){/* dos radios: de dónde sale el giro y hasta dónde llega */const P=this.loopsP[0][0],r0=P.clone().addScaledVector(this.n,d);polys.push({pts:[Ct,r0],col:XT_COL,w:1.2,dash:[5,4]});polys.push({pts:[Ct,TL[0][0]],col:XT_COL,w:1.8});}}
+  if(this.ph===1) return {polys,measure:fmtL(d),label:(cut?t('i_xt_cut')+' · ':'')+fmtL(Math.abs(d))};
+  if(TW){const n=this.steps();return {polys,measure:String(this.a).replace('.',lang==='en'?'.':',')+'°',label:String(this.a).replace('.',lang==='en'?'.':',')+'° · '+n+' '+t(n===1?'i_xt_step':'i_xt_steps')};}
+  return {polys,measure:'× '+String(this.k).replace('.',lang==='en'?'.':','),label:this.kLbl()};},
+ hint(){return 'h_'+kind+(this.f==null?0:this.ph);}};}
+Tools.list.xtaper=makeXt('xtaper');Tools.list.xtwist=makeXt('xtwist');
+PRO_TOOLS.push('xtaper','xtwist');
+/* «DNI» de las dos herramientas: lo que no sale solo (clic, teclear, Intro y Esc ya los pone la tarjeta) */
+function xtOpts(T,tl,o){const K=a=>()=>{try{toolKey({key:a,repeat:false,preventDefault(){}});}catch(e){console.warn(e);}},busy=T.f!=null;
+ if(tl==='xtwist'){const n=T.steps();o.push({k:'↑',l:t('o_xt_more'),fn:K('ArrowUp'),tip:t('o_xt_tt_steps')});o.push({k:'↓',l:t('o_xt_less'),fn:K('ArrowDown'),tip:t('o_xt_tt_steps')});
+  o.push({k:(T.ns||12)+'s',l:(T.ns?T.ns+' ':'')+t('x_xt_ns'),info:1,tip:t('o_xt_tt_steps')});if(T.ns) o.push({k:'10°',l:t('o_xt_auto'),fn:()=>T.setSteps(0),tip:t('o_xt_tt_auto')});
+  if(T.ph===2){o.push({k:'Mayús',l:t('o_15'),info:1});o.push({k:'−90',l:t('x_xt_neg'),info:1});}}
+ else if(T.ph===2){o.push({k:'0',l:t('o_xt_point'),fn:()=>{T.k=0;T.commit();},tip:t('o_xt_tt_point')});o.push({k:'0,5',l:t('o_xt_half'),fn:()=>{T.k=0.5;T.commit();},tip:t('o_xt_tt_half')});o.push({k:'50%',l:t('x_xt_pct'),info:1});}
+ if(busy&&T.ph===1&&T.info&&!T.info.lone&&T.info.closed) o.push({k:'−',l:t('x_xt_in'),info:1});
+ if(busy) o.push({k:'Retroceso',l:t('o_xt_back'),fn:K('Backspace'),tip:t('o_xt_tt_back')});}
+OPT_X.xtaper=[['Esc','o_cancel']];OPT_X.xtwist=[['Esc','o_cancel']];
+/* iconos: la base, el cuerpo que sale de ella y la cara de arriba en azul (más pequeña en la cónica, girada en la del giro), con la flecha roja de «extruir» */
+Object.assign(ICON,{t_xtaper:sv('<path class="i-f" d="M2.5 17.5L10.5 21.5L10.9 11.4L7.6 9.7z"/><path class="i-f" fill-opacity=".55" d="M10.5 21.5L21.5 16.5L16.4 9.4L10.9 11.4z"/><path class="i-bf" d="M7.6 9.7L10.9 11.4L16.4 9.4L13.1 7.9z"/><path d="M2.5 17.5L10.5 21.5L21.5 16.5M2.5 17.5L7.6 9.7M10.5 21.5L10.9 11.4M21.5 16.5L16.4 9.4M7.6 9.7L10.9 11.4L16.4 9.4L13.1 7.9z" fill="none" stroke-linejoin="round"/><path class="i-rs" stroke-width="2" stroke-linecap="butt" d="M12 7.2V4.6"/>'+ah(12,1.3,0,-1,3.6)),
+ t_xtwist:sv('<path class="i-f" d="M4.5 18L12 21L19.5 18C18.2 15 18.2 11.5 19.5 8.5L12 11.5L4.5 8.5C5.8 11.5 5.8 15 4.5 18z"/><path class="i-bf" d="M4.5 8.5L12 11.5L19.5 8.5L12 5.5z"/><path class="i-b" d="M4.5 18C8 17 10.8 14.6 12 11.5M12 21C13.6 16.2 16.4 12 19.5 8.5" fill="none" stroke-width="1.5"/><path d="M4.5 18L12 21L19.5 18C18.2 15 18.2 11.5 19.5 8.5M4.5 18C5.8 15 5.8 11.5 4.5 8.5M4.5 8.5L12 11.5L19.5 8.5L12 5.5z" fill="none" stroke-linejoin="round"/>'+arcA(12,4.2,6.8,2.4,155,390,'i-rs','i-r',1.9,3.3))});
 
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
