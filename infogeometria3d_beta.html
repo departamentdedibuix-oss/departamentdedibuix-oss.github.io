@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.134.3-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.134.4-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.134.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.134.4 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.134.3', APP='infoGEOMETRIA3D';
+const VERSION='0.134.4', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -10868,7 +10868,7 @@ function tlrMsTxt(){const H=TLR.H;return H?`${H.n} × ${H.M+1} · ${H.nt} △ ·
 function tlrWStep(){const m=tlrWMax();return m>40000?100:m>8000?50:m>2000?10:5;}
 function tlrWMax(){const H=TLR.H,d=tlrD();let v=0;try{v=tlrCut(H.T,H.nt,0,0,1,H.zmax+1).V*1e-9*(d.salt?1025:1000);}catch(e){}const m=Math.max(100,v*1.3),p=Math.pow(10,Math.floor(Math.log10(m))-1);return Math.ceil(m/p)*p;}
 /* miniatura de cada forma de partida: su perfil de verdad */
-function tlrThumb(k){const d=tlrPreset(k),C=tlrCurves(d),W=64,Hh=22,sx=(W-6)/d.L,s=Math.min(sx,(Hh-6)/d.D*1.0),k2=Math.min(2.2,(Hh-6)/(d.D*s)),x0=3+(W-6-d.L*s)/2,y0=Hh-3,pt=p=>(x0+p[0]*d.L*s).toFixed(1)+' '+(y0-p[1]*d.D*s*k2).toFixed(1);
+function tlrThumb(k){const d=tlrPreset(k),C=tlrCurves(d),W=64,Hh=22,sx=(W-6)/d.L,s=Math.min(sx,(Hh-6)/d.D*1.0),k2=Math.min(2.2,(Hh-6)/(d.D*s)),x0=3+(W-6-d.L*s)/2,y0=Hh-3,pt=p=>(x0+(1-p[0])*d.L*s).toFixed(1)+' '+(y0-p[1]*d.D*s*k2).toFixed(1);
  const up=C.sh.map(pt),dn=C.kl.map(pt).reverse();return `<svg viewBox="0 0 ${W} ${Hh}" class="tlrth"><path d="M${up.join('L')}L${dn.join('L')}z"/></svg>`;}
 /* ---------- las tres vistas 2D ---------- */
 const TLR_W=252;
@@ -10904,7 +10904,7 @@ function tlrSecMarks(F,X,Y,s,yT){const r=tlrShown(),sn=Math.sin(r.a),cs=Math.cos
  o+=dot(b,TLR_COL.B,'B',-7)+dot(g,TLR_COL.G,'G',7);return o;}
 function tlrView(v){const d=tlrD(),H=TLR.H,BG=TLR.big&&TLR.big[v],W=BG?BG.W:TLR_W;let o='',ex='';
  if(v==='alz'||v==='pla'){const mL=BG?BG.mL:22,mR=10,sx=BG?BG.s:(W-mL-mR)/d.L,len=v==='alz'?d.D:d.B,k=BG?1:(len*sx>150?Math.round(150/(len*sx)*100)/100:tlrEx(len,sx,v==='alz'?92:112)),sy=sx*k,mT=BG?BG.mT:13,hh=len*sy,Hh=BG?Math.round(BG.H):Math.round(hh+mT+30),x0=mL,yb=v==='alz'?mT+hh:mT+hh/2;
-  TLR.vw=TLR.vw||{};TLR.vw[v]={x0,yb,sx,sy,W,H:Hh};const X=x=>x0+x*sx,Y=y=>yb-y*sy,gs=tlrStep(sx);
+  TLR.vw=TLR.vw||{};TLR.vw[v]={x0,yb,sx,sy,W,H:Hh};/* como en el visor (alzado desde +Y): la proa (x = eslora) a la izquierda; en planta, estribor (y > 0) abajo */const X=x=>x0+(d.L-x)*sx,Y=v==='pla'?(y=>yb+y*sy):(y=>yb-y*sy),gs=tlrStep(sx);
   o+=`<rect class="bg" x="0.5" y="0.5" width="${W-1}" height="${Hh-1}" rx="7"/>`;let g='';for(let x=0;x<=d.L+1;x+=gs) g+=`M${X(x).toFixed(1)} ${mT}v${hh.toFixed(1)}`;const gy=tlrStep(sy);
   if(v==='alz') for(let z=0;z<=d.D+1;z+=gy) g+=`M${x0} ${Y(z).toFixed(1)}h${(d.L*sx).toFixed(1)}`;else for(let y=0;y<=d.B/2+1;y+=gy){g+=`M${x0} ${Y(y).toFixed(1)}h${(d.L*sx).toFixed(1)}`;if(y) g+=`M${x0} ${Y(-y).toFixed(1)}h${(d.L*sx).toFixed(1)}`;}
   o+=`<path class="gr" d="${g}"/><rect class="bx" x="${x0}" y="${mT}" width="${(d.L*sx).toFixed(1)}" height="${hh.toFixed(1)}"/>`;
@@ -10922,7 +10922,7 @@ function tlrView(v){const d=tlrD(),H=TLR.H,BG=TLR.big&&TLR.big[v],W=BG?BG.W:TLR_
    o+=tlrDimV(14,mT,(mT+hh).toFixed(1),t('tlr_B')+' '+tlrM(d.B));
    d.plan.forEach((p,i)=>{o+=tlrHandle('pla','p'+i,X(p[0]*d.L),Y(p[1]*d.B/2),i===0?'tlr_h_pst':i===4?'tlr_h_pbw':'tlr_h_plan');});
    ex=k!==1?t('tlr_exy').replace('{k}',tlrN(k,k%1?1:0)):'';}
-  if(v==='pla') o+=`<text class="lb" x="${x0}" y="${Hh-6}">${t('tlr_pp')}</text><text class="lb" x="${W-mR}" y="${Hh-6}" text-anchor="end">${t('tlr_pr')}</text>`;
+  if(v==='pla') o+=`<text class="lb" x="${x0}" y="${Hh-6}">${t('tlr_pr')}</text><text class="lb" x="${(x0+d.L*sx).toFixed(1)}" y="${Hh-6}" text-anchor="end">${t('tlr_pp')}</text>`;
   return `<g data-h="${Hh}" data-ex="${ex}">${o}</g>`;}
  /* cuaderna maestra + caja de cuadernas: las de proa a la derecha, las de popa a la izquierda */
  const LF=TLR.mode==='launch'&&TLR.fl&&!TLR.fl.sink?TLR.fl:null,zTop=LF?Math.max(d.D,Math.min(Math.max(LF.G[2],LF.M[2]),2.6*d.D)+0.1*d.D):d.D;
@@ -10980,7 +10980,7 @@ function tlrDragTo(v,id,nx,ny){const d=tlrD(),k=id[0],i=+id.slice(1);
  else if(v==='pla'){const P=d.plan;if(i===0||i===4){P[i][1]=tlrCl(ny,0,1);if(P[i][1]<0.03) P[i][1]=0;if(i===0&&P[0][1]>0.004) d.keel[0][1]=Math.min(d.keel[0][1],0.9);}else{P[i][0]=tlrCl(nx,Math.max(0.02,P[i-1][0]),Math.min(0.98,P[i+1][0]));P[i][1]=tlrCl(ny,0.05,1);}}
  else{const P=d.sec;if(i===4) P[4][0]=tlrCl(nx,0.3,1);else if(i>0){P[i][0]=tlrCl(nx,0.03,1);P[i][1]=tlrCl(ny,P[i-1][1],Math.min(0.97,P[i+1][1]));}}}
 function tlrPtrN(v,e,svg){const r=svg.getBoundingClientRect(),w=TLR.vw[v],k=r.width/((w&&w.W)||TLR_W),px=(e.clientX-r.left)/k,py=(e.clientY-r.top)/k,d=tlrD();
- if(v==='sec') return [(px-w.xc)/(w.s*d.B/2),(w.yb-py)/(w.s*d.D)];return [(px-w.x0)/(w.sx*d.L),(w.yb-py)/(w.sy*(v==='alz'?d.D:d.B/2))];}
+ if(v==='sec') return [(px-w.xc)/(w.s*d.B/2),(w.yb-py)/(w.s*d.D)];return [1-(px-w.x0)/(w.sx*d.L),(v==='pla'?py-w.yb:w.yb-py)/(w.sy*(v==='alz'?d.D:d.B/2))];}
 function tlrCur(v,id){const d=tlrD(),k=id[0],i=+id.slice(1);if(k==='k') return [d.keel[i][0],i?d.keel[i][1]:d.keel[0][1]*d.sheer[0][1]];if(k==='s') return d.sheer[i].slice();if(k==='p') return d.plan[i].slice();return d.sec[i].slice();}
 setTimeout(()=>{try{const tr0=document.getElementById('tray');if(!tr0||!PROF.on()) return;const vw0=tlrVwEl(),tr={addEventListener:(ty,f,o)=>{tr0.addEventListener(ty,f,o);if(/^pointer/.test(ty)) vw0.addEventListener(ty,f,o);}};
  tr.addEventListener('pointerdown',e=>{const hEl=e.target.closest&&e.target.closest('[data-tlh]');if(!hEl||e.button!==0) return;const [v,id]=hEl.dataset.tlh.split(':'),svg=hEl.closest('svg');e.preventDefault();e.stopPropagation();tlrWake();
@@ -11251,7 +11251,7 @@ function tlrVwEl(){if(TVW.el) return TVW.el;const mid=document.getElementById('m
  el.addEventListener('dblclick',e=>{const h=e.target.closest&&e.target.closest('[data-tvbh]');if(!h) return;const v=h.dataset.tvbh;TVW.max=TVW.max===v?null:v;TVW.cam=null;TVW.key='';tlrBigPatch();});
  /* zoom y desplazamiento como en AutoCAD: rueda = zoom hacia el cursor, rueda pulsada = desplazar, doble clic con la rueda = encuadrar; las tres vistas a la vez (misma escala) */
  const bdy=el.querySelector('.tvbody');bdy.addEventListener('wheel',e=>{e.preventDefault();const L0=TVW.lay;if(!L0) return;const r=bdy.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,f=Math.pow(1.0018,-Math.max(-400,Math.min(400,e.deltaY*(e.deltaMode===1?33:1)))),c=TVW.cam||{s:L0.s,x:L0.x0,y:L0.y0},s1=Math.max(L0.fit*0.2,Math.min(L0.fit*40,c.s*f)),k=s1/c.s;TVW.cam={s:s1,x:cx-(cx-c.x)*k,y:cy-(cy-c.y)*k};TVW.key='';tlrBigPatch();},{passive:false});
- bdy.addEventListener('pointerdown',e=>{if(e.button!==1) return;e.preventDefault();e.stopPropagation();const now=performance.now();if(TVW.mdn&&now-TVW.mdn<400){TVW.mdn=0;TVW.cam=null;TVW.key='';tlrBigPatch();return;}TVW.mdn=now;const L0=TVW.lay;if(!L0) return;const c0=TVW.cam||{s:L0.s,x:L0.x0,y:L0.y0},x0=e.clientX,y0=e.clientY;bdy.setPointerCapture(e.pointerId);bdy.style.cursor='grabbing';
+ bdy.addEventListener('pointerdown',e=>{if(e.button!==1) return;e.preventDefault();e.stopPropagation();const now=performance.now();if(TVW.mdn&&now-TVW.mdn<400){TVW.mdn=0;TVW.cam=null;TVW.key='';tlrBigPatch();return;}TVW.mdn=now;const L0=TVW.lay;if(!L0) return;const c0=TVW.cam||{s:L0.s,x:L0.x0,y:L0.y0},x0=e.clientX,y0=e.clientY;try{bdy.setPointerCapture(e.pointerId);}catch(x){}bdy.style.cursor='grabbing';
   const mv=ev=>{TVW.cam={s:c0.s,x:c0.x+ev.clientX-x0,y:c0.y+ev.clientY-y0};TVW.key='';tlrBigPatch();};const up=()=>{bdy.removeEventListener('pointermove',mv);bdy.removeEventListener('pointerup',up);bdy.style.cursor='';};bdy.addEventListener('pointermove',mv);bdy.addEventListener('pointerup',up);},true);
  bdy.addEventListener('auxclick',e=>{if(e.button===1) e.preventDefault();});
  /* separador: reparte el ancho entre las vistas y la perspectiva */
