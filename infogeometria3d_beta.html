@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.132.3-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.132.4-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.132.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.132.4 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.132.3', APP='infoGEOMETRIA3D';
+const VERSION='0.132.4', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -10232,17 +10232,17 @@ galDef('hamaca','mob',['Hamaca colgante','Hamaca penjant','Hanging chair'],'sill
 /* la lista queda agrupada por familias, en el orden de las pestañas (los 40 de la ampliación se definen al final) */
 GAL.sort((a,b)=>GALF.indexOf(a.fam)-GALF.indexOf(b.fam));
 
-/* ---------- Sonido al cerrar un área (para explicar en clase; solo modo profesor) ---------- */
+/* ---------- Botón Sonido (todo el programa) y tono al cerrar un área (solo modo profesor) ---------- */
 const CLK={t:0,last:0,n:0,d:0,ON:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',OFF:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'};
-Object.assign(L,{tt_clk:['<b>Sonido al cerrar un área</b><br>Suena un tono cuando se cierra un área. Útil para explicar; apágalo para dibujar tranquilo. Solo modo profesor.','<b>So en tancar una àrea</b><br>Sona un to quan es tanca una àrea. Útil per a explicar; apaga’l per a dibuixar tranquil. Només mode professor.','<b>Sound when an area closes</b><br>A tone sounds when an area closes. Handy for teaching; turn it off to draw quietly. Teacher mode only.'],clk_on:['Sonido al cerrar un área: encendido','So en tancar una àrea: encés','Area sound: on'],clk_off:['Sonido al cerrar un área: apagado','So en tancar una àrea: apagat','Area sound: off']});
-function clkBtn(){const b=document.querySelector('#top .btn[data-act="clk"]');/* solo modo profesor: los alumnos no ven el botón y no suena nunca */let pr=false;try{pr=PROF.on();}catch(e){}if(!pr) S.clicks=false;if(b) b.style.display=pr?'':'none';if(b){b.classList.toggle('on',!!S.clicks);b.innerHTML=S.clicks?CLK.ON:CLK.OFF;}}
+Object.assign(L,{tt_clk:['<b>Sonido</b><br>Activa o desactiva todo el sonido del programa. Solo modo profesor.','<b>So</b><br>Activa o desactiva tot el so del programa. Només mode professor.','<b>Sound</b><br>Turns all the program sounds on or off. Teacher mode only.'],clk_on:['Sonido: activado','So: activat','Sound: on'],clk_off:['Sonido: desactivado','So: desactivat','Sound: off']});
+function clkBtn(){const b=document.querySelector('#top .btn[data-act="clk"]');/* solo modo profesor: los alumnos no ven el botón (el sonido sigue en Configuración) */let pr=false;try{pr=PROF.on();}catch(e){}if(b) b.style.display=pr?'':'none';if(b){b.classList.toggle('on',!!S.sound);b.innerHTML=S.sound?CLK.ON:CLK.OFF;}const c=document.getElementById('cSound');if(c) c.checked=!!S.sound;}
 function clkPlay(b){CLK.n++;const o=S.sound;S.sound=true;try{mouseClick(b);}finally{S.sound=o;}}
 function clkDone(){CLK.d++;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended') AC.resume();const t0=AC.currentTime;[[196,0],[294,0.07]].forEach(([f,dl])=>{const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='triangle';o.frequency.setValueAtTime(f,t0+dl);lp.type='lowpass';lp.frequency.value=1200;g.gain.setValueAtTime(0.0001,t0+dl);g.gain.exponentialRampToValueAtTime(0.14,t0+dl+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t0+dl+0.16);o.connect(lp).connect(g).connect(AC.destination);o.start(t0+dl);o.stop(t0+dl+0.18);});}catch(e){}}
-function clkToggle(){S.clicks=!S.clicks;try{saveS();}catch(e){}clkBtn();if(S.clicks) clkDone();try{toast(t(S.clicks?'clk_on':'clk_off'));}catch(e){}}
-setTimeout(()=>{try{clkBtn();const mark=e=>{if(e.isTrusted) CLK.last=performance.now();};addEventListener('pointerdown',mark,true);addEventListener('keydown',mark,true);
+function clkToggle(){S.sound=!S.sound;try{saveS();}catch(e){}clkBtn();if(S.sound) snd();try{toast(t(S.sound?'clk_on':'clk_off'));}catch(e){}}
+setTimeout(()=>{try{clkBtn();const mark=e=>{if(e.isTrusted) CLK.last=performance.now();};addEventListener('pointerdown',mark,true);addEventListener('keydown',mark,true);document.addEventListener('change',e=>{if(e.target&&e.target.id==='cSound') setTimeout(clkBtn,0);},true);
  /* el clic al pulsar se ha quitado: ya suena el sonido propio de cada herramienta */
  /* tono de «hecho»: solo si la orden viene de un gesto reciente de la persona (no en demostraciones ni minijuegos) */
- const ex=App.hist.exec;App.hist.exec=function(ty,p){let f0=-1;try{f0=App.model.f.size;}catch(e){}const r=ex.call(this,ty,p);try{/* el tono de «hecho» solo cuando la orden cierra un área nueva (aparecen caras): una línea suelta solo hace clic */if(S.clicks&&r!==false&&performance.now()-CLK.last<1500&&this.m===App.model&&f0>=0&&App.model.f.size>f0){clearTimeout(CLK.t);CLK.t=setTimeout(clkDone,90);}}catch(e){}return r;};window.__CLK=CLK;}catch(e){console.warn('clk',e);}},0);
+ const ex=App.hist.exec;App.hist.exec=function(ty,p){let f0=-1;try{f0=App.model.f.size;}catch(e){}const r=ex.call(this,ty,p);try{/* el tono de «hecho» solo cuando la orden cierra un área nueva (aparecen caras): una línea suelta solo hace clic */if(S.sound&&PROF.on()&&r!==false&&performance.now()-CLK.last<1500&&this.m===App.model&&f0>=0&&App.model.f.size>f0){clearTimeout(CLK.t);CLK.t=setTimeout(clkDone,90);}}catch(e){}return r;};window.__CLK=CLK;}catch(e){console.warn('clk',e);}},0);
 
 /* ============ v0.129.0 · PRO: EXTRUSIÓN CÓNICA y EXTRUSIÓN CON GIRO ============
    Las dos levantan una cara como la extrusión de siempre y, sin salir de la herramienta, un segundo gesto (o valor) cambia la cara de arriba:
