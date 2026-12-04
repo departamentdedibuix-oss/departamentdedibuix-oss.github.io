@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.126.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.126.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.126.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.126.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2100,7 +2100,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.126.0', APP='infoGEOMETRIA3D';
+const VERSION='0.126.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -9550,26 +9550,42 @@ Object.assign(L,{gal_mine:['Mis componentes','Els meus components','My component
  galf_mesa:['Mesa y estantería','Taula i prestatgeria','Desk and shelf'],galf_tec:['Tecnología','Tecnologia','Technology'],galf_tex:['Textil','Tèxtil','Textiles'],galf_pared:['Pared','Paret','Wall'],galf_ocio:['Deporte y música','Esport i música','Sport and music'],galf_luz:['Iluminación y varios','Il·luminació i diversos','Lighting and more'],galf_mob:['Mobiliario','Mobiliari','Furniture']});
 const GALF=['mesa','tec','tex','pared','ocio','luz','mob'];
 const GAL=[];let GALS={tab:'mine',q:'',fam:''};const GAL_TH=new Map();
-/* ayudas para definir un objeto: medidas en mm, origen en el centro de la base */
-function galKit(){const parts=[],P=(t,p,o)=>{parts.push({t,p,pf:o.pf,w:o.w,n2:o.n2,cl:o.cl,bands:o.bands,x:o.x||0,y:o.y||0,z:o.z||0,zc:o.zc?1:0,R:o.R,col:o.col,n:o.n});return parts.length-1;},rad=a=>a*Math.PI/180;
- const K={parts,RX:a=>PHROT.x(a),RY:a=>PHROT.y(a),RZ:a=>PHROT.z(a),
-  box:(a,b,h,x,y,z,col,o)=>P('box',{a,b,h,rr:(o&&o.rr)||0,rs:(o&&o.rs)||(o&&o.rr?4:1)},{x,y,z,col,...(o||{})}),
-  cyl:(R,h,x,y,z,col,o)=>P('cyl',{R,h,n:(o&&o.n)||28,e:0,bf:0,a0:0,a1:360,sm:1},{x,y,z,col,...(o||{})}),
-  sph:(R,x,y,z,col,o)=>P('sph',{R,ty:0,seg:(o&&o.seg)||24,lat0:-90,lat1:90,a0:0,a1:360,e:0,sm:1},{x,y,z,col,...(o||{})}),
-  cone:(R1,R2,h,x,y,z,col,o)=>P('cone',{R1,R2,h,n:(o&&o.n)||28,e:0,a0:0,a1:360,sm:1},{x,y,z,col,...(o||{})}),
-  rev:(pf,x,y,z,col,o)=>P('_rev',null,{pf,x,y,z,col,n2:(o&&o.n2)||28,...(o||{})}),
-  /* toro: anillo de radio R y grosor r */
-  ring:(R,r,x,y,z,col,o)=>{const pf=[];for(let i=0;i<10;i++){const a=i/10*2*Math.PI;pf.push([R+r*Math.cos(a),r*Math.sin(a)]);}return P('_rev',null,{pf,cl:1,x,y,z,col,n2:(o&&o.n2)||28,...(o||{})});},
-  /* barra redonda entre dos puntos del plano XZ (y fija) */
-  rod:(A,B,R,y,col,o)=>{const dx=B[0]-A[0],dz=B[1]-A[1],Lg=Math.hypot(dx,dz);return P('cyl',{R,h:Lg,n:(o&&o.n)||16,e:0,bf:0,a0:0,a1:360,sm:1},{x:(A[0]+B[0])/2,y,z:(A[1]+B[1])/2,zc:1,R:PHROT.y(Math.atan2(dx,dz)*180/Math.PI),col,...(o||{})});},
-  /* perfil de cápsula (cilindro con remates redondos) para rev */
-  caps:(R,h,top=1,bot=0)=>{const pf=[[0,0]];if(bot){for(let i=1;i<=5;i++){const a=rad(-90+i*18);pf.push([R*Math.cos(a),R+R*Math.sin(a)]);}}else pf.push([R,0]);if(top){for(let i=0;i<=5;i++){const a=rad(i*18);pf.push([R*Math.cos(a),h-R+R*Math.sin(a)]);}}else{pf.push([R,h]);pf.push([0,h]);}return pf;}};
- return K;}
+/* ---------- taller de mallas low poly: cada pieza es una malla propia, con el color pintado cara a cara ---------- */
+const GM={
+ col(P,c){for(const p of P) p.c=c;return P;},
+ xf(P,M){return P.map(pl=>{const r=pl.map(p=>{const v=MX.ap(M,new V3(p[0],p[1],p[2]));return [v.x,v.y,v.z];});r.c=pl.c;return r;});},
+ at(P,x,y,z,R){return GM.xf(P,R?MX.mul(MX.T(x,y,z),R):MX.T(x,y,z));},
+ paint(P,fn){for(const pl of P){let x=0,y=0,z=0;for(const p of pl){x+=p[0];y+=p[1];z+=p[2];}const c=fn(x/pl.length,y/pl.length,z/pl.length,pl);if(c) pl.c=c;}return P;},
+ /* torno: perfil [[r,z,color?]…] alrededor de Z; el color de cada tramo es el de su punto final */
+ lathe(pf,n,col,closed){const P=[],m=closed?pf.length:pf.length-1;for(let i=0;i<m;i++){const a=pf[i],b=pf[(i+1)%pf.length],c=b[2]||col;for(let k=0;k<n;k++){const t0=k/n*2*Math.PI,t1=(k+1)/n*2*Math.PI,q=[],ad=(r,z,t)=>q.push([r*Math.cos(t),r*Math.sin(t),z]);
+   if(a[0]>1e-6){ad(a[0],a[1],t0);ad(a[0],a[1],t1);}else ad(0,a[1],0);if(b[0]>1e-6){ad(b[0],b[1],t1);ad(b[0],b[1],t0);}else ad(0,b[1],0);if(q.length>=3){q.c=c;P.push(q);}}}return P;},
+ /* tubo a lo largo de un camino 3D; r fijo o uno por punto; extremos planos */
+ tube(path,r,n,col){const V=path.map(p=>new V3(p[0],p[1],p[2])),N=V.length,R=i=>Array.isArray(r)?r[i]:r,rings=[];let nv=null;
+  for(let i=0;i<N;i++){const tg=(i===0?V[1].clone().sub(V[0]):i===N-1?V[N-1].clone().sub(V[N-2]):V[i+1].clone().sub(V[i-1])).normalize();if(!nv){nv=Math.abs(tg.z)<0.9?new V3(0,0,1):new V3(1,0,0);}nv=nv.clone().sub(tg.clone().multiplyScalar(nv.dot(tg))).normalize();const bn=tg.clone().cross(nv).normalize(),ring=[];for(let k=0;k<n;k++){const a=k/n*2*Math.PI,ca=Math.cos(a)*R(i),sa=Math.sin(a)*R(i);ring.push([V[i].x+nv.x*ca+bn.x*sa,V[i].y+nv.y*ca+bn.y*sa,V[i].z+nv.z*ca+bn.z*sa]);}rings.push(ring);}
+  const P=[];for(let i=0;i<N-1;i++) for(let k=0;k<n;k++){const q=[rings[i][k],rings[i][(k+1)%n],rings[i+1][(k+1)%n],rings[i+1][k]];q.c=col;P.push(q);}
+  if(R(0)>1e-6){const q=rings[0].slice().reverse();q.c=col;P.push(q);}if(R(N-1)>1e-6){const q=rings[N-1].slice();q.c=col;P.push(q);}return P;},
+ /* elipsoide de pocas caras */
+ ell(rx,ry,rz,seg,rings,col){const P=[],pt=(i,k)=>{const la=-Math.PI/2+i/rings*Math.PI,lo=k/seg*2*Math.PI;return [rx*Math.cos(la)*Math.cos(lo),ry*Math.cos(la)*Math.sin(lo),rz*Math.sin(la)];};
+  for(let i=0;i<rings;i++) for(let k=0;k<seg;k++){const q=i===0?[pt(0,0),pt(1,k+1),pt(1,k)]:i===rings-1?[pt(i,k),pt(i,k+1),pt(rings,0)]:[pt(i,k),pt(i,k+1),pt(i+1,k+1),pt(i+1,k)];q.c=col;q.ik=[i,k];P.push(q);}return P;},
+ /* tronco de pirámide de base rectangular (caja si a2=a y b2=b), base centrada en z=0 */
+ box(a,b,h,col,a2,b2){const A=a/2,Bq=b/2,A2=(a2==null?a:a2)/2,B2=(b2==null?b:b2)/2,v=[[-A,-Bq,0],[A,-Bq,0],[A,Bq,0],[-A,Bq,0],[-A2,-B2,h],[A2,-B2,h],[A2,B2,h],[-A2,B2,h]],F=[[3,2,1,0],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];return F.map(f=>{const q=f.map(i=>v[i].slice());q.c=col;return q;});},
+ /* polígono plano (en XY, antihorario) levantado h, con la cara de arriba escalada k */
+ ext(poly,h,col,k=1){const n=poly.length,bot=poly.map(p=>[p[0],p[1],0]),top=poly.map(p=>[p[0]*k,p[1]*k,h]),P=[];const b=bot.slice().reverse();b.c=col;P.push(b);const tp=top.slice();tp.c=col;P.push(tp);for(let i=0;i<n;i++){const q=[bot[i],bot[(i+1)%n],top[(i+1)%n],top[i]];q.c=col;P.push(q);}return P;},
+ arc(cx,cz,R,a0,a1,n,y=0){const o=[];for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*Math.PI/180;o.push([cx+R*Math.cos(a),y,cz+R*Math.sin(a)]);}return o;}};
+function galKit(){const parts=[];return {parts,RX:a=>PHROT.x(a),RY:a=>PHROT.y(a),RZ:a=>PHROT.z(a),
+ /* una pieza = una malla (varias listas de caras juntas) */
+ mesh(n,...Ls){const P=[],C=[];for(const L2 of Ls) for(const pl of L2){P.push(pl.map(p=>[Math.round(p[0]*100)/100,Math.round(p[1]*100)/100,Math.round(p[2]*100)/100]));C.push(pl.c||'#c9c2b6');}parts.push({t:'_mesh',P,C,n});}};}
 function galDef(id,fam,names,keys,fn){GAL.push({id,fam,n:names,k:keys,fn});}
 const galName=g=>g.n[LI[lang]]||g.n[0];
 function galParts(g){const K=galKit();g.fn(K);return K.parts;}
 /* piezas -> modelos con su matriz (lo usan la orden de insertar y la miniatura) */
-function galBuild(parts){return parts.map(q=>{const raw=q.t[0]==='_',mm=raw?phRawModel(q):l3Model(q.t,q.p);if(q.col) for(const f of mm.f.values()) f.mat={c:q.col};if(q.bands) for(const f of mm.f.values()){let z=0,n=0;for(const id of f.loops[0]){z+=mm.pos(id).z;n++;}z/=n;const b=q.bands.find(b=>z>=b[0]&&z<=b[1]);if(b) f.mat={c:b[2]};}
+function galMesh(q){let P=q.P;const ck=pl=>{let x=0,y=0,z=0;for(const p of pl){x+=p[0];y+=p[1];z+=p[2];}return Math.round(x/pl.length*5)+','+Math.round(y/pl.length*5)+','+Math.round(z/pl.length*5);},CM=new Map();P.forEach((pl,i)=>CM.set(ck(pl),q.C[i]));
+ let x0=1e18,x1=-1e18,y0=1e18,y1=-1e18,z0=1e18,z1=-1e18;for(const pl of P) for(const p of pl){if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1];if(p[2]<z0)z0=p[2];if(p[2]>z1)z1=p[2];}const c=[(x0+x1)/2,(y0+y1)/2,(z0+z1)/2];
+ P=P.map(pl=>pl.map(p=>[p[0]-c[0],p[1]-c[1],p[2]-c[2]]));if(l3Vol(P)<0) P=P.map(f=>f.slice().reverse());const mm=new Model();mm._preF=new Set();mm._addPolys(P);try{mm.orientClosed();}catch(e){}
+ for(const f of mm.f.values()){let x=0,y=0,z=0;const L0=f.loops[0];for(const id of L0){const p=mm.pos(id);x+=p.x;y+=p.y;z+=p.z;}const k=Math.round((x/L0.length+c[0])*5)+','+Math.round((y/L0.length+c[1])*5)+','+Math.round((z/L0.length+c[2])*5);let col=CM.get(k);if(col==null){let bd=1e18;const cx=x/L0.length+c[0],cy=y/L0.length+c[1],cz=z/L0.length+c[2];q.P.forEach((pl,i)=>{let X=0,Y=0,Z=0;for(const p of pl){X+=p[0];Y+=p[1];Z+=p[2];}const d=(X/pl.length-cx)**2+(Y/pl.length-cy)**2+(Z/pl.length-cz)**2;if(d<bd){bd=d;col=q.C[i];}});}f.mat={c:col};}
+ for(const e of mm.e.values()) if(e.faces.size===2){const [f,g]=[...e.faces].map(x=>mm.f.get(x));if(f&&g&&f.normal&&g.normal&&f.normal.dot(g.normal)>0.72) e.soft=true;}
+ return {q,raw:true,mm,M:MX.T(c[0],c[1],c[2])};}
+function galBuild(parts){return parts.map(q=>{if(q.t==='_mesh') return galMesh(q);const raw=q.t[0]==='_',mm=raw?phRawModel(q):l3Model(q.t,q.p);if(q.col) for(const f of mm.f.values()) f.mat={c:q.col};if(q.bands) for(const f of mm.f.values()){let z=0,n=0;for(const id of f.loops[0]){z+=mm.pos(id).z;n++;}z/=n;const b=q.bands.find(b=>z>=b[0]&&z<=b[1]);if(b) f.mat={c:b[2]};}
   const R=q.R||MX.I(),mn=[1e18,1e18,1e18],mx=[-1e18,-1e18,-1e18];for(const v of mm.v.values()){const a=MX.ap(R,new V3(v.x,v.y,v.z)),w=[a.x,a.y,a.z];for(let k=0;k<3;k++){if(w[k]<mn[k]) mn[k]=w[k];if(w[k]>mx[k]) mx[k]=w[k];}}
   const M=R.slice();M[12]=q.x-(mn[0]+mx[0])/2;M[13]=q.y-(mn[1]+mx[1])/2;M[14]=q.zc?q.z-(mn[2]+mx[2])/2:q.z-mn[2];return {q,raw,mm,M};});}
 setTimeout(()=>{CMDS.galins={key:'cmd_gal',apply:(m,p)=>{const ids=[];for(const b of galBuild(p.parts)){const d0=b.raw?null:l3Def(b.q.t),did=m.nid++,def={id:did,name:b.q.n||(d0?d0.n[LI[lang]]||d0.n[0]:p.name),kind:'group',model:b.mm};if(!b.raw) def.lab={t:b.q.t,p:{...b.q.p},sig:l3Sig(b.mm)};m.defs.set(did,def);const M=b.M.slice();M[12]+=p.at[0];M[13]+=p.at[1];M[14]+=p.at[2]||0;const iid=m.nid++;m.ins.set(iid,{id:iid,def:did,m:M});ids.push(iid);}
@@ -9590,27 +9606,65 @@ setTimeout(()=>{try{const st=document.createElement('style');st.textContent='.ga
  document.addEventListener('input',e=>{if(e.target&&e.target.id==='galq'){GALS.q=e.target.value;e.target.setAttribute('value',GALS.q);const bd=document.getElementById('galbody');if(bd) bd.innerHTML=galBody();}});
  document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='galq') e.stopPropagation();},true);}catch(e){console.warn(e);}},0);
 
-/* ---------- objetos: Mesa y estantería ---------- */
-galDef('globo','mesa',['Bola del mundo','Bola del món','Globe'],'globo terraqueo mapa mundo tierra',K=>{K.cyl(70,10,0,0,0,'#5b4636');K.cyl(52,8,0,0,10,'#7a5d47');K.cyl(7,34,0,0,18,'#c9a24a',{n:12});K.sph(88,0,0,150,'#2f7fd6',{zc:1});
- K.sph(40,-38,-52,178,'#8fbf6a',{zc:1,seg:12});K.sph(30,42,-60,128,'#8fbf6a',{zc:1,seg:12});K.sph(34,58,30,190,'#8fbf6a',{zc:1,seg:12});K.sph(26,-62,36,120,'#8fbf6a',{zc:1,seg:12});K.sph(22,0,0,232,'#f4f1e8',{zc:1,seg:12});
- K.ring(100,5,0,0,150,'#c9a24a',{zc:1,R:MX.mul(K.RY(23),K.RX(90))});K.sph(8,0,0,252,'#c9a24a',{zc:1,seg:10});});
-galDef('libros','mesa',['Libros de pie','Llibres drets','Standing books'],'libro lote lectura estanteria',K=>{let x=-78;[[30,225,'#d8443a'],[24,205,'#f2c230'],[36,240,'#2f6fd6'],[22,195,'#f4f1e8'],[32,218,'#3f9d8f']].forEach(([w,h,c])=>{K.box(w,160,h,x+w/2,0,0,c);K.box(w-6,4,h-8,x+w/2,-79,4,'#f7f3e6');K.box(w+0.5,161,10,x+w/2,0,h*0.72,'#2a2f36');x+=w+2;});
- K.box(26,160,210,x+34,0,0,'#8d5bd6',{R:K.RY(-14)});});
-galDef('pila','mesa',['Libros apilados','Llibres apilats','Stacked books'],'libro pila lote monton',K=>{let z=0;[[230,165,34,'#2f6fd6',4],[210,150,28,'#d8443a',-9],[190,140,24,'#f2c230',7]].forEach(([a,b,h,c,rz])=>{const R=K.RZ(rz);K.box(a,b,4,0,0,z,c,{R});K.box(a-8,b-6,h-8,4,0,z+4,'#f7f3e6',{R});K.box(a,b,4,0,0,z+h-4,c,{R});const s=MX.ap(R,new V3(-a/2+2,0,0));K.box(4,b,h,s.x,s.y,z,c,{R});z+=h;});});
-galDef('flexo','mesa',['Flexo','Flexo','Desk lamp'],'lampara luz escritorio estudio',K=>{const c='#8fa9d8',m='#5b6470';K.cyl(78,12,0,0,0,c);K.cyl(30,10,0,0,12,m);K.rod([0,22],[-70,230],7,0,m);K.sph(13,-70,0,230,c,{zc:1,seg:12});K.rod([-70,230],[60,400],7,0,m);K.sph(13,60,0,400,c,{zc:1,seg:12});
- K.cone(26,74,110,112,0,365,c,{zc:1,R:K.RY(125)});K.sph(26,104,0,371,'#fff3c4',{zc:1,seg:12});});
-galDef('mesilla','mesa',['Lámpara de mesilla','Llum de tauleta','Bedside lamp'],'lampara luz noche pantalla',K=>{K.rev([[0,0],[62,0],[66,8],[40,22],[22,60],[30,110],[26,150],[10,168],[0,170]],0,0,0,'#9fb4dd');K.cyl(5,60,0,0,168,'#5b6470',{n:10});K.cone(118,74,150,0,0,205,'#e9eefb');K.cyl(73,3,0,0,355,'#cfd9f3');});
-galDef('despertador','mesa',['Despertador','Despertador','Alarm clock'],'reloj alarma hora',K=>{const c='#d8443a',R=K.RX(90);K.cyl(70,50,0,0,22,c,{R});K.cyl(60,4,0,-27,32,'#f7f3e6',{R});K.cyl(6,5,0,-30,86,'#14171b',{R,n:10});K.box(5,3,40,0,-31,92,'#14171b');K.box(30,3,5,13,-31,90,'#14171b');
- for(const s of [1,-1]){K.sph(22,s*42,0,150,'#c9a24a',{zc:1,seg:14});K.cyl(5,24,s*40,0,0,'#5b6470',{n:8,R:K.RY(s*18)});}K.cyl(4,22,0,0,160,'#5b6470',{n:8});K.sph(9,0,0,186,'#5b6470',{zc:1,seg:10});});
-galDef('lapices','mesa',['Portalápices','Portallapis','Pencil cup'],'lapiz boli bote lapicero colores',K=>{K.rev([[0,0],[44,0],[46,104],[40,104],[39,7],[0,7]],0,0,0,'#5b8fd6');[[-16,-8,'#f2c230',-9,6],[14,-12,'#d8443a',8,-5],[4,14,'#3f9d8f',3,10],[-10,12,'#8d5bd6',-6,-9]].forEach(([x,y,c,ry,rx])=>{const R=MX.mul(K.RY(ry),K.RX(rx));K.cyl(6,150,x,y,20,c,{n:6,R});const tp=MX.ap(R,new V3(0,0,1));K.cone(6,0.6,18,x+tp.x*84,y+tp.y*84,20+84+75,'#e8c9a0',{n:6,R,zc:1});});});
-galDef('maceta','mesa',['Maceta con planta','Test amb planta','Potted plant'],'planta flor tiesto verde hojas',K=>{K.rev([[0,0],[58,0],[78,105],[86,105],[86,125],[70,125],[66,112],[0,112]],0,0,0,'#c9683f');K.cyl(68,4,0,0,110,'#4a3526');
- [[0,0,205,62,'#5fae5f'],[-48,10,175,44,'#4f9d58'],[46,-14,180,46,'#6bbb62'],[10,44,170,40,'#4f9d58'],[-14,-44,172,40,'#6bbb62'],[6,-4,262,40,'#79c46c']].forEach(([x,y,z,r,c])=>K.sph(r,x,y,z,c,{zc:1,seg:14}));});
-galDef('cactus','mesa',['Cactus','Cactus','Cactus'],'planta maceta desierto',K=>{K.rev([[0,0],[50,0],[64,80],[70,80],[70,96],[56,96],[53,86],[0,86]],0,0,0,'#e9e2d0');K.cyl(54,4,0,0,84,'#b9a37c');K.rev(K.caps(40,190),0,0,86,'#4f9d58',{n2:14});
- K.rev(K.caps(20,80,1,1),-52,0,150,'#5fae5f',{n2:12,R:K.RY(-62)});K.rev(K.caps(20,84,1,0),-76,0,160,'#5fae5f',{n2:12});K.rev(K.caps(18,70,1,1),48,0,190,'#5fae5f',{n2:12,R:K.RY(62)});K.rev(K.caps(18,66,1,0),70,0,198,'#5fae5f',{n2:12});K.sph(14,0,0,282,'#ff7fb0',{zc:1,seg:10});});
-galDef('jarron','mesa',['Jarrón','Gerro','Vase'],'florero vasija ceramica',K=>{K.rev([[0,0],[46,0],[50,10],[84,90],[92,150],[78,215],[44,262],[38,300],[52,330],[44,330],[32,300],[0,296]],0,0,0,'#3f9d8f',{bands:[[150,200,'#f4f1e8'],[200,214,'#f2c230']]});});
-galDef('taza','mesa',['Taza','Tassa','Mug'],'cafe te desayuno vaso',K=>{K.rev([[0,0],[40,0],[43,6],[44,92],[39,92],[38,10],[0,10]],0,0,0,'#f4f1e8',{bands:[[30,62,'#d8443a']]});K.cyl(37,3,0,0,78,'#6b4a2e');K.ring(24,6,50,0,48,'#f4f1e8',{zc:1,R:K.RX(90),n2:16});});
-galDef('trofeo','mesa',['Trofeo','Trofeu','Trophy'],'copa premio campeon deporte',K=>{const g='#e0b23a';K.box(120,120,26,0,0,0,'#39424e');K.box(94,94,16,0,0,26,'#4b5562');K.box(60,4,10,0,-48,30,g);K.rev([[0,0],[40,0],[34,10],[12,22],[9,70],[16,86],[0,88]],0,0,42,g);K.rev([[0,0],[18,0],[52,46],[66,118],[70,150],[62,150],[58,120],[46,56],[0,22]],0,0,128,g);
- for(const s of [1,-1]) K.ring(26,5,s*78,0,225,g,{zc:1,R:K.RX(90),n2:16});});
+/* ---------- objetos: Mesa y estantería (mallas low poly) ---------- */
+const GALWM=['...........######.............####..','.###########.####.....####.#########','#############.##.....###############','.#.#########........#.##############','....########........################','....#######.........##.############.','.....#####.........######.########..','......###..........#######.##.##....','.......###.........#######..#.#.....','........####........#####......##...','........#####........####......###..','........####.........###.......####.','........###..........##........####.','........##......................#...','........#..........................#','....................................','..####################.#############','####################################'];
+const GC={wood:'#8a5a3c',woodD:'#5f3d28',brass:'#d2a53c',steel:'#6c7783',dark:'#39424e',cream:'#f3ead8',paper:'#f7f3e6',terra:'#c9683f',terraD:'#a9512e',soil:'#4a3526',g1:'#4f9d58',g2:'#6bbb62',g3:'#3f8a4c',red:'#d8443a',blue:'#2f6fd6',yel:'#f2c230',teal:'#3f9d8f',vio:'#8d5bd6'};
+galDef('globo','mesa',['Bola del mundo','Bola del món','Globe'],'globo terraqueo mapa mundo tierra planeta',K=>{const R=92,zc=178,tilt=K.RY(23);
+ const sp=GM.paint(GM.ell(R,R,R,36,18,'#2a74c9'),(x,y,z,pl)=>{const row=17-pl.ik[0],c=GALWM[row][(pl.ik[1]+18)%36];if(row>=16||(row<=1&&c==='#')) return '#eef3f7';if(c!=='#') return row%2?'#2a74c9':'#2f7dd3';return Math.abs(row-8.5)<3?'#59a84f':row<5?'#86b85a':'#74b356';});
+ K.mesh('Esfera',GM.at(sp,0,0,zc,tilt));
+ const arc=GM.arc(0,0,R+12,-96,96,16),ar=GM.at(GM.tube(arc,4.5,10,GC.brass),0,0,zc,tilt),pin=GM.at(GM.tube([[0,0,-R-14],[0,0,R+14]],3.2,10,GC.brass),0,0,zc,tilt);let low=[0,0,1e9];for(const pl of ar) for(const p of pl) if(p[2]<low[2]) low=p;
+ K.mesh('Arco',ar,pin,GM.at(GM.ell(8,8,8,8,4,GC.brass),...MX.ap(MX.mul(MX.T(0,0,zc),tilt),new V3(0,0,R+14)).toArray()),GM.tube([[low[0],0,58],[low[0],0,low[2]+3]],6,10,GC.brass));
+ K.mesh('Peana',GM.at(GM.lathe([[0,0],[78,0,GC.woodD],[80,7,GC.woodD],[70,15,GC.wood],[44,20,GC.wood],[24,32,GC.woodD],[15,58,GC.wood],[0,60,GC.wood]],24,GC.wood),low[0],0,0));});
+galDef('flexo','mesa',['Flexo','Flexo','Desk lamp'],'lampara luz escritorio estudio',K=>{const c='#5f86c9',cD='#48699f',st=GC.steel,A=[0,56],B=[-70,300],C=[115,455];
+ K.mesh('Base',GM.lathe([[0,0],[86,0,cD],[90,6,cD],[86,15,c],[34,20,c],[34,32,cD],[0,32,c]],28,c),GM.at(GM.box(34,40,34,cD),0,0,30));
+ const bar=(P,Q,y)=>GM.tube([[P[0],y,P[1]],[Q[0],y,Q[1]]],4.2,10,st),jn=(P,r)=>GM.tube([[P[0],-21,P[1]],[P[0],21,P[1]]],r,12,cD);
+ K.mesh('Brazo inferior',bar(A,B,13),bar(A,B,-13),jn(A,11));K.mesh('Brazo superior',bar(B,C,13),bar(B,C,-13),jn(B,12),jn(C,11));
+ const sh=GM.lathe([[0,0,cD],[12,0,cD],[14,10,cD],[24,14,c],[36,40,c],[84,128,c],[80,131,cD],[32,44,'#fff6d8'],[18,18,'#fff6d8'],[0,18,'#fff6d8']],24,c),bulb=GM.at(GM.ell(17,17,24,10,6,'#ffe9a8'),0,0,62),sock=GM.at(GM.lathe([[0,0],[11,0],[11,24],[0,24]],10,GC.dark),0,0,18);
+ K.mesh('Pantalla',GM.at([...sh,...sock],C[0]+4,0,C[1]+6,K.RY(140)));K.mesh('Bombilla',GM.at(bulb,C[0]+4,0,C[1]+6,K.RY(140)));});
+galDef('mesilla','mesa',['Lámpara de mesilla','Llum de tauleta','Bedside lamp'],'lampara luz noche pantalla',K=>{const c='#7fa2d6',cD='#5c80b8';
+ K.mesh('Pie',GM.lathe([[0,0],[58,0,cD],[62,6,cD],[60,12,c],[34,20,c],[30,34,cD],[52,70,c],[60,104,c],[50,140,c],[26,166,cD],[20,172,GC.brass],[20,182,GC.brass],[8,186,GC.brass],[8,236,GC.brass],[0,236,GC.brass]],20,c));
+ K.mesh('Bombilla',GM.at(GM.ell(20,20,27,10,6,'#ffe9a8'),0,0,262));
+ K.mesh('Pantalla',GM.lathe([[78,214,'#e9eefb'],[124,214,'#e9eefb'],[84,352,'#f4f7ff'],[80,352,'#cfd9f3'],[119,217,'#fff6d8'],[80,217,'#fff6d8']],24,'#e9eefb',true),GM.tube([[-80,0,300],[80,0,300]],2,6,GC.brass),GM.tube([[0,-80,300],[0,80,300]],2,6,GC.brass),GM.at(GM.lathe([[0,0],[7,0],[9,8],[0,16]],8,GC.brass),0,0,352),GM.tube([[0,0,236],[0,0,356]],2.4,6,GC.brass));});
+function galBook(w,d,h,col,o={}){const P=[...GM.at(GM.box(4,d,h,col),-w/2+2,0,0),...GM.at(GM.box(4,d,h,col),w/2-2,0,0),...GM.at(GM.box(w,4,h,col),0,-d/2+2,0),...GM.at(GM.box(w-8,d-9,h-12,GC.paper),0,2.5,6)];
+ if(o.band) P.push(...GM.at(GM.box(w+1.2,1.6,o.bh||16,o.band),0,-d/2-0.2,h*(o.bz||0.7)));if(o.band2) P.push(...GM.at(GM.box(w+1.2,1.6,6,o.band2),0,-d/2-0.2,h*0.2));if(o.rib) P.push(...GM.at(GM.box(5,1,h*0.28,o.rib),w*0.12,d*0.1,-h*0.12+6));return P;}
+galDef('libros','mesa',['Libros de pie','Llibres drets','Standing books'],'libro lote lectura estanteria sujetalibros',K=>{let x=-92;[[34,158,232,GC.red,{band:GC.yel,band2:GC.yel}],[26,150,206,GC.yel,{band:GC.dark}],[40,164,246,GC.blue,{band:GC.cream,bh:26,band2:GC.cream}],[24,146,196,GC.cream,{band:GC.red}],[32,156,222,GC.teal,{band:GC.yel,band2:GC.dark}]].forEach(([w,d,h,c,o],i)=>{K.mesh('Libro '+(i+1),GM.at(galBook(w,d,h,c,o),x+w/2,(164-d)/2,0));x+=w+1.5;});
+ K.mesh('Libro 6',GM.at(galBook(28,152,214,GC.vio,{band:GC.cream}),x+42,6,0,K.RY(-15)));
+ K.mesh('Sujetalibros',GM.at(GM.box(3,120,150,GC.steel),-95.5,0,0),GM.at(GM.box(70,120,3,GC.steel),-62,0,0));});
+galDef('pila','mesa',['Libros apilados','Llibres apilats','Stacked books'],'libro pila lote monton',K=>{let z=0;[[36,170,236,GC.blue,{band:GC.cream,band2:GC.cream},5],[30,158,214,GC.red,{band:GC.yel,rib:GC.yel},-10],[24,146,190,GC.yel,{band:GC.dark},8]].forEach(([w,d,h,c,o,rz],i)=>{K.mesh('Libro '+(i+1),GM.xf(galBook(w,d,h,c,o),MX.mul(MX.T(0,0,z+w/2),MX.mul(K.RZ(rz),MX.mul(K.RY(90),MX.T(0,0,-h/2))))));z+=w;});});
+galDef('despertador','mesa',['Despertador','Despertador','Alarm clock'],'reloj alarma hora campanas',K=>{const c=GC.red,cD='#b23328',ch='#c9ced6',F=K.RX(90),zc=96,fr=P=>GM.xf(P,MX.mul(MX.T(0,0,zc),F));
+ K.mesh('Caja',fr(GM.lathe([[0,-30,cD],[60,-30,cD],[70,-22,c],[70,22,c],[66,30,ch],[58,30,ch],[56,25,GC.cream],[0,25,GC.cream]],24,c)));
+ const mk=[];for(let i=0;i<12;i++){const a=i*30*Math.PI/180,r=45;mk.push(...GM.xf(GM.box(i%3?3:5,i%3?8:13,1.6,GC.dark),MX.mul(MX.T(r*Math.sin(a),r*Math.cos(a),25),MX.mul(PHROT.z(-i*30),MX.T(0,-(i%3?4:6.5),0)))));}
+ K.mesh('Esfera del reloj',fr([...mk,...GM.xf(GM.box(5,34,2,GC.dark),MX.mul(MX.T(0,0,26.6),MX.mul(PHROT.z(-60),MX.T(0,14,0)))),...GM.xf(GM.box(3.4,44,2,GC.dark),MX.mul(MX.T(0,0,28),MX.mul(PHROT.z(50),MX.T(0,19,0)))),...GM.at(GM.lathe([[0,0],[5,0],[5,5],[0,5]],10,c),0,0,26)]));
+ for(const s of [1,-1]){const R=K.RY(s*28),O=MX.ap(R,new V3(0,0,74));K.mesh('Campana',GM.at(GM.lathe([[0,26],[10,25],[22,18],[28,6],[30,0],[26,0],[22,8],[0,14]],14,GC.brass),O.x,0,zc+O.z-4,R),GM.tube([[O.x*0.62,0,zc+O.z*0.86],[O.x*0.95,0,zc+O.z+2]],3,6,GC.steel));
+  K.mesh('Pata',GM.tube([[s*34,0,zc-58],[s*52,6,0]],[5,3.4],10,GC.steel),GM.at(GM.ell(6,6,5,8,4,GC.dark),s*52,6,4));}
+ K.mesh('Asa',GM.tube(GM.arc(0,zc+78,30,20,160,8),3.2,6,GC.steel),GM.tube([[0,0,zc+70],[0,0,zc+96]],3,6,GC.steel),GM.at(GM.ell(9,9,7,8,4,GC.steel),0,0,zc+98));});
+function galPencil(col,L){return GM.lathe([[0,0,'#f28aa0'],[5.2,0,'#f28aa0'],[5.2,11,'#f28aa0'],[5.8,11,'#c9ced6'],[5.8,21,'#c9ced6'],[5.2,21,col],[5.2,L,col],[1.6,L+17,'#e8c9a0'],[0,L+22,'#39424e']],6,col);}
+galDef('lapices','mesa',['Portalápices','Portallapis','Pencil cup'],'lapiz boli bote lapicero colores regla',K=>{const c=GC.teal,cD='#2f7d72';
+ K.mesh('Bote',GM.lathe([[0,0,cD],[46,0,cD],[48,6,c],[48,30,c],[48,42,GC.cream],[48,96,c],[50,100,cD],[50,106,cD],[44,106,cD],[43,8,'#2a2f36'],[0,8,'#2a2f36']],6,c));
+ [[GC.yel,150,-14,-10,-11,7],[GC.red,138,15,-12,9,-6],[GC.blue,160,6,16,4,12],[GC.vio,128,-12,14,-8,-11]].forEach(([col,L,x,y,ry,rx],i)=>K.mesh('Lápiz '+(i+1),GM.at(galPencil(col,L),x,y,12,MX.mul(K.RY(ry),K.RX(rx)))));
+ K.mesh('Regla',GM.at(GM.box(26,3,196,GC.yel),20,6,12,MX.mul(K.RZ(35),K.RY(10))));});
+function galPot(R,h,col,colD){return GM.lathe([[0,0,colD],[R*0.66,0,colD],[R*0.9,h*0.82,col],[R,h*0.82,colD],[R,h,colD],[R*0.86,h,colD],[R*0.82,h*0.9,GC.soil],[0,h*0.9,GC.soil]],12,col);}
+galDef('maceta','mesa',['Maceta con planta','Test amb planta','Potted plant'],'planta flor tiesto verde hojas',K=>{K.mesh('Maceta',galPot(84,128,GC.terra,GC.terraD),GM.lathe([[0,-10],[74,-10,GC.terraD],[84,2,GC.terra],[76,2,GC.terra],[66,-4,GC.terraD],[0,-4,GC.terraD]],12,GC.terra));
+ [[0,150,10,GC.g1],[52,190,34,GC.g2],[104,160,42,GC.g3],[156,215,26,GC.g1],[208,170,44,GC.g2],[260,200,30,GC.g3],[312,150,46,GC.g1],[30,250,12,GC.g2]].forEach(([az,len,out,col],i)=>{const a=az*Math.PI/180,cx=Math.cos(a),sy=Math.sin(a),z0=112,tip=[cx*out*1.6,sy*out*1.6,z0+len];
+  K.mesh('Hoja '+(i+1),GM.tube([[cx*8,sy*8,z0],[cx*out*0.7,sy*out*0.7,z0+len*0.55],tip],[3.4,2.8,2],5,GC.g3),GM.xf(GM.ell(30,52,7,6,4,col),MX.mul(MX.T(tip[0],tip[1],tip[2]),MX.mul(K.RZ(az-90),MX.mul(K.RX(-42-out*0.5),MX.T(0,46,0))))));});});
+galDef('cactus','mesa',['Cactus','Cactus','Cactus'],'planta maceta desierto saguaro',K=>{const g=GC.g1,gl=GC.g2;K.mesh('Maceta',galPot(66,92,'#e9e2d0','#cfc5ad'),GM.lathe([[0,-9],[58,-9,'#cfc5ad'],[68,2,'#e9e2d0'],[60,2,'#e9e2d0'],[52,-3,'#cfc5ad'],[0,-3,'#cfc5ad']],12,'#e9e2d0'));
+ K.mesh('Tronco',GM.lathe([[0,80],[36,80,g],[42,120,g],[42,250,g],[36,282,gl],[22,300,gl],[0,306,gl]],8,g));
+ K.mesh('Brazo izquierdo',GM.tube([[-30,0,168],[-66,0,168],[-86,0,180],[-92,0,204],[-92,0,250],[-92,0,262]],[19,19,19,19,18,9],8,g));
+ K.mesh('Brazo derecho',GM.tube([[30,0,208],[60,0,208],[76,0,218],[80,0,238],[80,0,276],[80,0,286]],[16,16,16,16,15,7],8,gl));
+ K.mesh('Flor',GM.at(GM.lathe([[0,0],[8,0,'#ff7fb0'],[18,10,'#ff7fb0'],[12,14,'#ff9cc2'],[0,10,GC.yel]],6,'#ff7fb0'),0,0,304));});
+galDef('jarron','mesa',['Jarrón con flores','Gerro amb flors','Vase with flowers'],'florero vasija ceramica tulipan flores',K=>{const a=GC.teal,b=GC.cream,d='#2f7d72';
+ K.mesh('Jarrón',GM.lathe([[0,0,d],[44,0,d],[50,8,a],[78,70,a],[90,128,a],[90,150,b],[84,186,b],[78,200,GC.yel],[58,236,a],[38,268,a],[34,292,a],[46,318,d],[40,318,d],[30,292,'#24413c'],[30,200,'#24413c'],[0,200,'#24413c']],16,a));
+ [[GC.red,-28,-10,470],[GC.yel,24,-22,520],[ '#ff7fb0',8,30,440]].forEach(([col,x,y,h],i)=>{K.mesh('Flor '+(i+1),GM.tube([[x*0.2,y*0.2,210],[x*0.7,y*0.7,h*0.7],[x,y,h]],3,5,GC.g3),GM.at(GM.lathe([[0,0],[13,4,col],[20,24,col],[15,46,col],[6,40,col],[0,22,GC.yel]],6,col),x,y,h-4),
+  GM.xf(GM.ell(12,44,4,5,4,GC.g2),MX.mul(MX.T(x*0.55,y*0.55,h*0.62),MX.mul(K.RZ(i*120+40),K.RX(-58)))));});});
+galDef('taza','mesa',['Taza con plato','Tassa amb plat','Cup and saucer'],'cafe te desayuno vaso cuchara',K=>{const w=GC.cream,c=GC.red;
+ K.mesh('Plato',GM.lathe([[0,0],[40,0,'#e4dac6'],[76,10,w],[80,10,w],[80,14,w],[44,6,w],[0,6,w]],20,w));
+ K.mesh('Taza',GM.at(GM.lathe([[0,0,w],[30,0,w],[36,6,w],[44,34,c],[46,58,c],[46,84,w],[42,84,w],[41,70,'#5a3a22'],[0,70,'#5a3a22']],20,w),0,0,6),GM.tube([[40,0,74],[62,0,76],[74,0,60],[72,0,40],[58,0,26],[40,0,24]],5.5,10,w));
+ K.mesh('Cucharilla',GM.xf([...GM.tube([[0,0,0],[0,70,6]],[2.4,2],6,'#c9ced6'),...GM.at(GM.ell(9,14,3,8,4,'#c9ced6'),0,-12,0)],MX.mul(MX.T(-58,-4,14),K.RZ(-28))));});
+galDef('trofeo','mesa',['Trofeo','Trofeu','Trophy'],'copa premio campeon deporte',K=>{const g='#e0b23a',gD='#b98a22',w=GC.woodD;
+ K.mesh('Peana',GM.box(130,130,22,w,118,118),GM.at(GM.box(104,104,34,GC.wood,96,96),0,0,22),GM.at(GM.box(66,2,18,g),0,-51,30));
+ K.mesh('Copa',GM.at(GM.lathe([[0,0,gD],[42,0,gD],[36,10,g],[14,20,g],[9,58,g],[14,64,gD],[14,72,gD],[8,78,g],[22,92,g],[58,150,g],[70,214,g],[74,222,gD],[68,222,gD],[62,212,gD],[52,152,gD],[0,104,gD]],20,g),0,0,56));
+ for(const s of [1,-1]) K.mesh('Asa',GM.tube([[s*58,0,238],[s*86,0,250],[s*104,0,236],[s*104,0,212],[s*88,0,190],[s*52,0,176]],5.5,10,g));
+ K.mesh('Estrella',GM.xf(GM.ext([0,1,2,3,4,5,6,7,8,9].map(i=>{const a=(90+i*36)*Math.PI/180,r=i%2?9:22;return [r*Math.cos(a),r*Math.sin(a)];}),4,gD),MX.mul(MX.T(0,-66,246),K.RX(90))));});
 
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
