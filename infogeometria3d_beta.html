@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.127.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.128.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.127.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.128.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -642,6 +642,7 @@ body.light #infogeo .ver3{fill:#2563a8}
   <button class="btn" data-act="keys" data-rec="keys" data-tip="tt_keys"><span data-ico="keys"></span></button>
   <div class="sep"></div>
   <button class="btn" data-act="menu:lang" data-rec="language" data-tip="tt_lang"><span data-ico="bubble"></span></button>
+  <button class="btn" data-act="clk" data-tip="tt_clk"></button>
   <button class="btn" data-act="theme" data-rec="theme" data-tip="tt_theme"><span data-ico="sun"></span></button>
   <button class="btn" data-act="cfg" data-rec="settings" data-tip="tt_cfg"><span data-ico="gear"></span></button>
   <button class="btn" data-act="fs" data-rec="fullscreen" data-tip="tt_fs"><span data-ico="fullscreen"></span></button>
@@ -2100,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.127.1', APP='infoGEOMETRIA3D';
+const VERSION='0.128.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -7157,7 +7158,7 @@ const ACT={
  box:addTestBox,clear:()=>{if(!App.model.empty) App.hist.exec('clear');},
  rec:()=>{if(BETA) return;Rec.on?Rec.stop():Rec.start();},
  recs:openRecs,cfg:openCfg,save:()=>saveModel(),open:()=>$('#fileModel').click(),theme:()=>{setTheme(S.theme==='light'?'zbrush':'light');},
- fs:()=>fsToggle(),
+ fs:()=>fsToggle(),clk:()=>clkToggle(),
 };
 document.addEventListener('click',e=>{
  const b=e.target.closest('#top .btn,#home');if(!b||b.disabled||b.closest('.tb')) return;
@@ -9727,7 +9728,7 @@ galDef('marco','mesa',['Marco de fotos','Marc de fotos','Photo frame'],'foto ret
  /* pie: del suelo al dorso del marco, donde entra 2 mm */
  K.mesh('Pie',GM.xf(GM.box(50,5,122,GC.woodD),MX.mul(MX.T(0,64,0.9),K.RX(19.6))));});
 galDef('hucha','mesa',['Hucha','Guardiola','Piggy bank'],'cerdito ahorro dinero monedas',K=>{const c='#ff9cc2',d='#f07fae';K.mesh('Cuerpo',GM.at(GM.ell(100,76,70,18,12,c),0,0,80));K.mesh('Morro',GM.at(GM.lathe([[0,0,c],[32,0,c],[30,30,c],[27,38,d],[0,38,d]],14,c),80,0,80,K.RY(90)),GM.at(GM.ell(4,5,6,8,4,'#b9517f'),117,-10,83),GM.at(GM.ell(4,5,6,8,4,'#b9517f'),117,10,83),GM.at(GM.ell(7,7,7,10,6,GC.dark),70,-36,108),GM.at(GM.ell(7,7,7,10,6,GC.dark),70,36,108));
- for(const [x,y] of [[50,38],[50,-38],[-52,38],[-52,-38]]) K.mesh('Pata',GM.at(GM.cyl(21,40,12,d,19),x,y,0));for(const s of [1,-1]) K.mesh('Oreja',GM.xf(GM.ext([[-20,0],[20,0],[0,36]],8,d),MX.mul(MX.T(50,s*36,116),MX.mul(K.RZ(s*25),K.RX(-70*s+90)))));
+ for(const [x,y] of [[50,38],[50,-38],[-52,38],[-52,-38]]) K.mesh('Pata',GM.at(GM.lathe([[0,0],[21,0],[20,34],[13,62],[0,62]],12,d),x*0.92,y*0.9,0));for(const s of [1,-1]) K.mesh('Oreja',GM.xf(GM.ext([[-20,0],[20,0],[0,36]],8,d),MX.mul(MX.T(50,s*36,116),MX.mul(K.RZ(s*25),K.RX(-70*s+90)))));
  K.mesh('Ranura y rabo',GM.at(GM.box(46,7,3,'#7a3355'),-6,0,148.5),GM.tube([[-92,0,90],[-107,0,98],[-114,7,107],[-109,12,115],[-102,6,120],[-105,-3,125],[-111,-5,131]],[5,4.8,4.4,4,3.6,3.2,2.4],10,d));});
 galDef('altavoz','mesa',['Altavoz','Altaveu','Speaker'],'musica sonido bluetooth',K=>{const c='#39424e',r='#6c7783',k='#14171b',F=K.RX(90);K.mesh('Caja',GM.rbox(170,130,250,14,c,1,4));
  /* los conos arrancan 2 mm dentro de la caja y todas sus caras quedan por delante del frente (y=−65) */
@@ -9886,6 +9887,18 @@ galDef('ventana','mob',['Ventana','Finestra','Window'],'cristal marco luz pared'
  for(const s of [1,-1]){const D=s>0?46:50,yc=s>0?-5:-6,pen=s>0?1.5:2.5,xo=s*(A+1.5-b/2),xi=s*(b/2-1),xm=s*(A+0.5)/2,lw=A+2.5-2*b+6,hs=H-2*t+2*pen;
   K.mesh('Hoja',GM.at(GM.box(b,D,hs,w),xo,yc,z0+t-pen),GM.at(GM.box(b,D,hs,w),xi,yc,z0+t-pen),GM.at(GM.box(lw,D-3,b,w),xm,yc,z0+t-0.5),GM.at(GM.box(lw,D-3,b,w),xm,yc,z0+H-t-b+0.5),GM.at(GM.box(lw-2,8,H-2*t-2*b+7,g),xm,yc,z0+t+b-3.5));}
  K.mesh('Manilla',GM.at(GM.cyl(16,12,12,'#aab2bd'),-25,-29.5,zc,K.RX(90)),GM.tube([[-25,-38,zc],[-25,-58,zc],[-25,-60,zc-130]],[8,8,7],10,'#aab2bd'));});
+
+/* ---------- Sonido de clic al dibujar (para explicar en clase) ---------- */
+const CLK={t:0,last:0,n:0,d:0,ON:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',OFF:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'};
+Object.assign(L,{tt_clk:['<b>Sonido de clic</b><br>Se oye cada clic en el área gráfica y un tono al terminar cada operación. Útil para explicar; apágalo para dibujar tranquilo.','<b>So de clic</b><br>Se sent cada clic a l’àrea gràfica i un to en acabar cada operació. Útil per a explicar; apaga’l per a dibuixar tranquil.','<b>Click sound</b><br>Every click in the viewport is heard, plus a tone when an operation ends. Handy for teaching; turn it off to draw quietly.'],clk_on:['Sonido de clic: encendido','So de clic: encés','Click sound: on'],clk_off:['Sonido de clic: apagado','So de clic: apagat','Click sound: off']});
+function clkBtn(){const b=document.querySelector('#top .btn[data-act="clk"]');if(b){b.classList.toggle('on',!!S.clicks);b.innerHTML=S.clicks?CLK.ON:CLK.OFF;}}
+function clkPlay(b){CLK.n++;const o=S.sound;S.sound=true;try{mouseClick(b);}finally{S.sound=o;}}
+function clkDone(){CLK.d++;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended') AC.resume();const t0=AC.currentTime;[[196,0],[294,0.07]].forEach(([f,dl])=>{const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='triangle';o.frequency.setValueAtTime(f,t0+dl);lp.type='lowpass';lp.frequency.value=1200;g.gain.setValueAtTime(0.0001,t0+dl);g.gain.exponentialRampToValueAtTime(0.14,t0+dl+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t0+dl+0.16);o.connect(lp).connect(g).connect(AC.destination);o.start(t0+dl);o.stop(t0+dl+0.18);});}catch(e){}}
+function clkToggle(){S.clicks=!S.clicks;try{saveS();}catch(e){}clkBtn();if(S.clicks) clkPlay('left');try{toast(t(S.clicks?'clk_on':'clk_off'));}catch(e){}}
+setTimeout(()=>{try{clkBtn();const mark=e=>{if(e.isTrusted) CLK.last=performance.now();};addEventListener('pointerdown',mark,true);addEventListener('keydown',mark,true);
+ cv.addEventListener('pointerdown',e=>{if(!S.clicks||!e.isTrusted) return;if(e.button===0) clkPlay('left');else if(e.button===2) clkPlay('right');},true);
+ /* tono de «hecho»: solo si la orden viene de un gesto reciente de la persona (no en demostraciones ni minijuegos) */
+ const ex=App.hist.exec;App.hist.exec=function(ty,p){const r=ex.call(this,ty,p);try{if(S.clicks&&r!==false&&performance.now()-CLK.last<1500&&this.m===App.model){clearTimeout(CLK.t);CLK.t=setTimeout(clkDone,90);}}catch(e){}return r;};window.__CLK=CLK;}catch(e){console.warn('clk',e);}},0);
 
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
