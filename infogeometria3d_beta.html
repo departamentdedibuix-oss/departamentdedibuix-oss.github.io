@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.155.8-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.155.9-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.155.8 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.155.9 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.155.8', APP='infoGEOMETRIA3D';
+const VERSION='0.155.9', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -5979,8 +5979,13 @@ function refAlive(p){const m=App.model;if(m.vh.has(m._hk(p.x,p.y,p.z))) return t
  for(const e of m.e.values()){const a=m.v.get(e.a),b=m.v.get(e.b);if(a&&b&&mid(a,b)) return true;}return infSegs().some(sg=>mid(sg.a,sg.b));}
 const Inf={anchor:null,plane:null,lock:null,planeLock:null,refEdge:null,ownEdge:null,chain:[],cur:null,refs:(S.refs||[]).map(a=>new V3(a[0],a[1],a[2])),
  reset(){this.anchor=null;this.plane=null;this.lock=null;this.cur=null;}};
-function scr(p){const v=p.clone().project(Nav.camera);if(!Nav.ortho&&(v.z>1||v.z<-1)) return null;
- return {x:(v.x+1)/2*cv.clientWidth,y:(1-v.y)/2*cv.clientHeight};}
+const IWPJ={k:'',A:null,n:0,segs:null};
+function iwProj(){const c=Nav.camera;c.updateMatrixWorld();const k=c.matrixWorld.elements.join(',')+'|'+c.projectionMatrix.elements.join(',')+'|'+cv.clientWidth+'x'+cv.clientHeight+'|'+IW.segs.length;if(IWPJ.k===k&&IWPJ.segs===IW.segs) return IWPJ;
+ const n=IW.segs.length,A=new Float32Array(n*4),v=new V3();for(let q=0;q<n;q++){const sg=IW.segs[q];let ok=true;for(let j=0;j<2;j++){v.copy(j?sg.b:sg.a).project(c);if(!Nav.ortho&&(v.z>1||v.z<-1)) ok=false;A[q*4+j*2]=(v.x+1)/2*cv.clientWidth;A[q*4+j*2+1]=(1-v.y)/2*cv.clientHeight;}if(!ok) A[q*4]=NaN;}
+ IWPJ.k=k;IWPJ.A=A;IWPJ.n=n;IWPJ.segs=IW.segs;return IWPJ;}
+const SCRT=new V3();let SCRW=0,SCRH=0,SCRC=false,SCRO=false;
+function scr(p){if(!SCRC){SCRC=true;SCRW=cv.clientWidth;SCRH=cv.clientHeight;SCRO=!!Nav.ortho;queueMicrotask(()=>{SCRC=false;});}const v=SCRT.set(p.x,p.y,p.z).project(Nav.camera);if(!SCRO&&(v.z>1||v.z<-1)) return null;
+ return {x:(v.x+1)/2*SCRW,y:(1-v.y)/2*SCRH};}
 function closestOnLine(A,dir,O,D){const w0=A.clone().sub(O),a=dir.dot(dir),b=dir.dot(D),c=D.dot(D),d=dir.dot(w0),e=D.dot(w0),den=a*c-b*b;
  if(Math.abs(den)<1e-12) return A.clone();return A.clone().addScaledVector(dir,(b*e-c*d)/den);}
 function segDist2D(x,y,a,b){const dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy;let t=L?((x-a.x)*dx+(y-a.y)*dy)/L:0;t=clamp(t,0,1);return Math.hypot(a.x+t*dx-x,a.y+t*dy-y);}
@@ -7415,7 +7420,7 @@ function pickEntity(cx,cy){const r=cv.getBoundingClientRect(),mx=cx-r.left,my=cy
  const inv=S.faceStyle!=='wire'&&!S.xray;for(const e of m.e.values()){if(inv&&((e.hid&&!S.showHidden)||(isSoft(m,e)&&(!S.showHidden||e.diag)))) continue;const A3=m.pos(e.a),B3=m.pos(e.b),a=scr(A3),b=scr(B3);if(!a||!b) continue;const d=segDist2D(mx,my,a,b);if(d<bd){if(inv){const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0.02,0.98):.5;if(occluded(A3.clone().lerp(B3,tt))) continue;}bd=d;best={t:'e',id:e.id};}}
  /* una arista suelta (p. ej. una diagonal dibujada sobre la tapa de un grupo) tiene preferencia: el grupo solo se coge si su arista está claramente más cerca */
  const lo=best&&best.t==='e'?3:0;
- for(const sg of IW.segs){const a=scr(sg.a),b=scr(sg.b);if(!a||!b) continue;const d=segDist2D(mx,my,a,b);if(d<bd-lo){if(inv){const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0.02,0.98):.5;if(occluded(sg.a.clone().lerp(sg.b,tt))) continue;}bd=d;best={t:'i',id:sg.i};}}
+ const PJ=iwProj();for(let q=0;q<PJ.n;q++){const o=q*4;if(PJ.A[o]!==PJ.A[o]) continue;if(Math.min(PJ.A[o],PJ.A[o+2])>mx+bd||Math.max(PJ.A[o],PJ.A[o+2])<mx-bd||Math.min(PJ.A[o+1],PJ.A[o+3])>my+bd||Math.max(PJ.A[o+1],PJ.A[o+3])<my-bd) continue;const sg=IW.segs[q],a={x:PJ.A[o],y:PJ.A[o+1]},b={x:PJ.A[o+2],y:PJ.A[o+3]};const d=segDist2D(mx,my,a,b);if(d<bd-lo){if(inv){const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0.02,0.98):.5;if(occluded(sg.a.clone().lerp(sg.b,tt))) continue;}bd=d;best={t:'i',id:sg.i};}}
  ray.setFromCamera(ndcOf(cx,cy),Nav.camera);const h=pickHits(ray);
  if(h.length){const tg=MV.triFace[h[0].faceIndex];if(best&&best.t==='i') return best;if(typeof tg==='string'){if(!best||h[0].distance<1e18) return best&&best.t==='e'?best:{t:'i',id:+tg.slice(1),face:true};}else if(!best) return {t:'f',id:tg};}
  return best;}
@@ -13440,7 +13445,7 @@ try{OPT_X.gizmo3=OPT_X.gizmo3||[];if(!OPT_X.gizmo3.some(x=>x[1]==='gz_click')) O
 G3.xm=false;
 {const a=gzCtl;gzCtl=function(g,on){const lo=gzLoose();if(lo){const T=Tools.list.gizmo3;if(T) T.copy=false;}a(g,lo?!!G3.xm:on);try{gzTwArm(g);}catch(e){console.warn(e);}};}
 /* en geometría suelta: el conmutador de copia se apaga al aplicar un cambio */
-{const a=gzCommit;gzCommit=function(M,rot,mirror){const g=G3.twg;G3.twg=null;if(g&&g.tw&&rot){try{liveEnd();}catch(x){}gzTwCommit(g);return;}if(gzLoose()) Tools.list.gizmo3.copy=false;a(M,rot,mirror);/* el modo extrusión vale para una extrusión: al soltar se apaga (así cada Ctrl extruye una vez y nunca hay que pulsarlo dos veces) */if(G3.xm){G3.xm=false;try{updOpts();}catch(e){}}};}
+{const a=gzCommit;gzCommit=function(M,rot,mirror){const g=G3.twg;G3.twg=null;if(g&&g.tw&&rot){try{liveEnd();}catch(x){}gzTwCommit(g);return;}if(gzLoose()) Tools.list.gizmo3.copy=false;a(M,rot,mirror);};}
 /* ---------- extrusión con giro: la última extrusión del gizmo se recuerda; girar su cara de arriba la rehace girada ---------- */
 function gzFC(m,f){const L0=f.loops[0].map(v=>m.pos(v));const c=new V3();for(const p of L0) c.add(p);return c.multiplyScalar(1/L0.length);}
 function gzFSz(m,f){const L0=f.loops[0].map(v=>m.pos(v));let r=0;const c=gzFC(m,f);for(const p of L0) r=Math.max(r,p.distanceTo(c));return r;}
@@ -13473,6 +13478,9 @@ try{XT.STEP=15;XT.TAU=0.16;}catch(e){}
 
 /* el modo extrusión vale para una extrusión: al soltar la extrusión se apaga (cada Ctrl = una extrusión) */
 {const a=gzExtCommit;gzExtCommit=function(M){const r=a.apply(this,arguments);if(G3.xm){G3.xm=false;try{updOpts();}catch(e){}}return r;};}
+
+/* Ctrl en mitad de un arrastre del gizmo: el arrastre que está en marcha pasa a ser extrusión (o deja de serlo) en ese mismo momento */
+{const a=ctrlTap;ctrlTap=function(){const r=a.apply(this,arguments);try{if(App.tool==='gizmo3'&&G3.drag&&gzLoose()){gzCtl(G3.drag,!!G3.xm);D();}}catch(e){console.warn(e);}return r;};}
 
 /* ===== v0.153 · planos de simetría fijos =====
    Con la herramienta Simetría y nada seleccionado, el clic en un sitio vacío empieza un plano de simetría (2 clics: plano vertical por esa traza;
