@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.149.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.150.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.149.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.150.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.149.0', APP='infoGEOMETRIA3D';
+const VERSION='0.150.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -12628,7 +12628,7 @@ function cgWet(){const O=TLR.o,H=TLR.H,d=tlrD();if(!O||!H||!TLR.fl||TLR.fl.sink)
 function cgHTML(){const d=tlrD();if(d.kind==='sub') return '';const v=CG.w;return `<div class="tsub">${t('tlr_cg')}</div><div class="tsl" data-tip-text="${t('tlr_cg_w_tt')}"><span>${t('tlr_cg_w')}</span><input type="range" data-cgw min="10" max="${Math.max(100,Math.round(tlrWMax()/10/10)*10)}" step="10" value="${v}"><b data-cgwv>${tlrN(v,0)} kg</b></div><div class="trow"><button class="tbtn" data-cgb="add" data-tip-text="${t('tlr_cg_add_tt')}">${TLR_IC.make||''}${t('tlr_cg_add')}</button><button class="tbtn" data-cgb="clr" data-tip-text="${t('tlr_cg_clr')}">${t('tlr_cg_clr')}</button></div><div data-cginfo>${cgInfo()}</div>`;}
 document.addEventListener('input',e=>{const s=e.target.closest&&e.target.closest('#tray [data-cgw]');if(!s) return;CG.w=+s.value;const b=document.querySelector('#tray [data-cgwv]');if(b) b.textContent=tlrN(CG.w,0)+' kg';},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-cgb]');if(!b) return;e.stopImmediatePropagation();try{snd();}catch(x){}const L=cgList(),d=tlrD();
- if(b.dataset.cgb==='add'){/* en la cubierta libre: en el centro si es un casco sin nada encima; si no, a popa */const n=L.length,sz=cgSize(CG.w),x0=d.kind==='casco'||d.kind==='cat'?d.L*0.5:d.L*0.16+sz*0.7,c=cgClamp({x:x0+Math.floor(n/2)*sz*1.2,y:(n%2?1:-1)*sz*0.62,w:CG.w});L.push(c);}else{L.length=0;TLR.cgE=null;}
+ if(b.dataset.cgb==='add'){/* en la cubierta libre: en el centro si es un casco sin nada encima; si no, a popa */const n=L.length,sz=cgSize(CG.w),x0=d.kind==='casco'||d.kind==='cat'?d.L*0.5:d.kind==='nao'?d.L*0.42:d.L*0.16+sz*0.7,c=cgClamp({x:x0+Math.floor(n/2)*sz*1.2,y:(n%2?1:-1)*sz*0.62,w:CG.w});L.push(c);}else{L.length=0;TLR.cgE=null;}
  CG.key='';try{tlrSave();}catch(x){}tlrFloat(false);cgApply();if(!L.length){TLR.pose={a:TLR.fl&&!TLR.fl.sink?(TLR.fl.aeq||0)*Math.PI/180:0,dz:0};tlrPose();}try{tlrPatch('res');}catch(x){}const el=document.querySelector('#tray [data-cginfo]');if(el) el.innerHTML=cgInfo();D();},true);
 /* al botar con carga, la postura final incluye la carga */
 {const a=tlrTick;tlrTick=function(){a();if(!TLR.anim&&cgOn()&&cgList().length&&TLR.fl&&!TLR.fl.sink){const E=cgEq();if(E){TLR.cgE=E;TLR.pose={a:E.a*Math.PI/180,dz:0};tlrPose();}}};}
@@ -12950,6 +12950,376 @@ function aerLegend(){let el=document.getElementById('aerleg');const k=aerKind();
 (function(){const st=document.createElement('style');st.textContent=`#tray .aerv{margin:6px 0 8px}#tray .aerv .tlrvh{display:flex;align-items:baseline;gap:6px;margin-bottom:3px}#tray .aerv .tlrvh small{color:var(--mut);font-size:10.5px}#tray svg.aersvg{display:block;width:100%;height:auto}#tray .aerok{color:var(--acc);font-weight:700;font-size:12px;margin:4px 0}
 #aerleg{position:absolute;left:58px;top:58px;z-index:5;padding:8px 10px;border-radius:9px;background:rgba(24,26,30,.86);border:1px solid rgba(255,255,255,.12);color:#e8eaee;font:600 12px system-ui,sans-serif;display:flex;flex-direction:column;gap:5px}#aerleg b{color:#ff9127;font-size:11px;text-transform:uppercase;letter-spacing:.06em}#aerleg .ln{display:inline-block;width:36px;height:5px;border-radius:3px;margin-right:7px;vertical-align:middle}`;document.head.appendChild(st);})();
 try{window.__AER={AER,aerD,aerResults,aerBuild};}catch(e){}
+
+/* ===== Ingeniería naval · DIEZ BARCOS: portacontenedores, ferry, yate y transatlántico (tipo Titanic) en lugar del catamarán;
+   superestructuras con más detalle (puente con alerones, cristaleras, mástil con radar, chimeneas, botes…) y castillos de la nao
+   que nacen del propio casco (la borda sube) en vez de cajas añadidas. Todo en el material del programa, con sus aristas. ===== */
+Object.assign(L,{cc_cont:['Portacontenedores','Portacontenidors','Container ship'],cc_ferry:['Ferry','Ferri','Ferry'],cc_yate:['Yate','Iot','Yacht'],cc_titanic:['Transatlántico','Transatlàntic','Ocean liner'],
+ tlr_ct:['Contenedores en cubierta','Contenidors en coberta','Containers on deck'],tlr_ct_t:['Pisos de contenedores','Pisos de contenidors','Container tiers'],
+ tlr_ct_tt:['Cuántos contenedores se apilan sobre la cubierta. Cada piso sube el centro de gravedad: con demasiados, el barco pierde estabilidad','Quants contenidors s’apilen sobre la coberta. Cada pis puja el centre de gravetat: amb massa, el vaixell perd estabilitat','How many containers are stacked on deck. Each tier raises the centre of gravity: with too many the ship loses stability'],
+ tlr_ct_w:['Peso medio de cada uno','Pes mitjà de cadascun','Average weight of each'],tlr_ct_n:['Contenedores','Contenidors','Containers'],tlr_ct_tot:['Carga en cubierta','Càrrega en coberta','Deck cargo'],
+ tlr_ct_note:['Contenedores de 20 pies (6,1 × 2,44 × 2,59 m). La carga de las bodegas va en el peso total.','Contenidors de 20 peus (6,1 × 2,44 × 2,59 m). La càrrega de les bodegues va en el pes total.','20-foot containers (6.1 × 2.44 × 2.59 m). The cargo in the holds is in the total weight.'],
+ tlr_ferry_note:['Ferry de pasaje y vehículos: entran por la rampa de popa a la cubierta de coches; encima, los salones y camarotes y, delante, el puente con sus alerones.','Ferri de passatge i vehicles: entren per la rampa de popa a la coberta de cotxes; damunt, els salons i cabines i, davant, el pont amb els alerons.','Passenger and vehicle ferry: cars drive in over the stern ramp; above them the lounges and cabins and, forward, the bridge with its wings.'],
+ tlr_yate_note:['Yate a motor: casco en V que corta las olas, superestructura baja y estilizada, cubierta superior (flybridge) y plataforma de baño a popa.','Iot a motor: buc en V que talla les ones, superestructura baixa i estilitzada, coberta superior (flybridge) i plataforma de bany a popa.','Motor yacht: V hull that cuts the waves, low sleek superstructure, upper deck (flybridge) and swim platform aft.'],
+ tlr_tit_note:['Transatlántico de principios del siglo XX, como el Titanic (1912): 269 m de eslora, cuatro chimeneas (la cuarta, de adorno), dos palos y los botes salvavidas en la cubierta superior.','Transatlàntic de principis del segle XX, com el Titanic (1912): 269 m d’eslora, quatre xemeneies (la quarta, d’adorn), dos pals i els bots salvavides en la coberta superior.','Early 20th-century ocean liner like the Titanic (1912): 269 m long, four funnels (the fourth a dummy), two masts and the lifeboats on the top deck.']});
+const N3K=['casco','velero','sub','remol','pesq','nao','cont','ferry','yate','titanic'];
+Object.assign(TLR_PRE,{
+ cont:{L:140000,B:22000,D:11000,n:21,hard:false,vbow:0.2,W:12500000,kg:3900,
+  keel:[[0,0.42],[0.07,0.12],[0.2,0],[0.9,0],[0.99,0.14]],sheer:[[0,1],[0.6,1],[1,1.08]],
+  plan:[[0,0.74],[0.16,0.98],[0.5,1],[0.82,0.94],[1,0]],sec:[[0,0],[0.85,0.02],[0.98,0.14],[1,0.4],[1,1]]},
+ ferry:{L:80000,B:18000,D:7000,n:19,hard:false,vbow:0.25,W:3900000,kg:5600,
+  keel:[[0,0.4],[0.08,0.1],[0.22,0],[0.88,0],[0.99,0.32]],sheer:[[0,1],[0.55,1],[1,1.1]],
+  plan:[[0,0.86],[0.2,1],[0.6,1],[0.86,0.72],[1,0]],sec:[[0,0],[0.7,0.03],[0.96,0.2],[1,0.5],[1,1]]},
+ yate:{L:30000,B:7000,D:3500,n:15,hard:false,vbow:0.35,W:150000,kg:2300,
+  keel:[[0,0.3],[0.3,0.04],[0.55,0],[0.85,0.18],[0.99,0.78]],sheer:[[0,0.92],[0.5,0.95],[1,1.12]],
+  plan:[[0,0.84],[0.3,1],[0.6,0.97],[0.86,0.66],[1,0]],sec:[[0,0],[0.35,0.12],[0.82,0.38],[1,0.68],[1,1]]},
+ titanic:{L:269000,B:28200,D:19700,n:25,hard:false,vbow:0.02,W:52000000,kg:11500,
+  keel:[[0,0.45],[0.05,0.12],[0.15,0],[0.95,0],[0.995,0.02]],sheer:[[0,1.02],[0.5,1],[1,1.06]],
+  plan:[[0,0.42],[0.12,0.86],[0.32,1],[0.7,0.98],[1,0]],sec:[[0,0],[0.62,0.02],[0.9,0.14],[1,0.42],[1,1]]}});
+Object.assign(TLR_SUP,{cont:1,ferry:1,yate:1,titanic:1});
+const N3R={cont:{L:[40000,300000,1000],B:[8000,50000,500],D:[4000,30000,250]},ferry:{L:[20000,150000,500],B:[6000,32000,250],D:[2500,15000,100]},
+ yate:{L:[8000,60000,250],B:[2500,12000,50],D:[1200,6000,50]},titanic:{L:[100000,300000,1000],B:[10000,40000,250],D:[8000,30000,250]}};
+/* el catamarán sale: diez barcos */
+try{const E=CAR.ing.esp.find(x=>x[0]==='nav');E[1]=['casco','velero','sub','remol','pesq','nao','cont','ferry','yate','titanic'];for(const k of ['cont','ferry','yate','titanic']) CAR_LIVE[k]=1;delete CAR_LIVE.cat;}catch(e){}
+Object.assign(CAR_IC,{
+ cont:'<path d="M2 15h20l-1.600 3.400c-.4.800-1.100 1.200-2 1.200H5.600c-.9 0-1.600-.4-2-1.200z"/><path d="M3.500 15v-4.500h2.500V15M8 15v-3h3v3M11 15v-3h3v3M14 15v-3h3v3M8 12V9h3v3M11 12V9h3v3M14 12V9h3v3M17 15v-3h3v3"/>',
+ ferry:'<path d="M2 15h20l-1.800 3.500c-.4.700-1 1.100-1.800 1.100H5.400c-.8 0-1.400-.4-1.800-1.100z"/><path d="M4 15v-2.500h15.500l1 2.500M5.500 12.500V10h11.500l1.500 2.500M8 10V7.500h6V10M9.500 7.500V5.500h1.500v2M6 13.700h12"/>',
+ yate:'<path d="M2 15.500h20l-2.500 2.800c-.5.500-1.100.800-1.800.800H5.500c-.8 0-1.400-.3-1.800-.9z"/><path d="M5 15.500l1.200-3h9.500l3.300 3M8.500 12.500l1-2.300h5l2 2.300M11 10.200l.6-2"/>',
+ titanic:'<path d="M1.500 15h21l-1.500 3.300c-.3.600-.9 1-1.600 1H4.600c-.7 0-1.300-.4-1.600-1z"/><path d="M4 15v-2h15v2M5.500 13v-1.500h12V13M7 11.500V7.500h1.600v4M10 11.500V7.500h1.600v4M13 11.500V7.500h1.600v4M16 11.500V7.500h1.600v4M3 15V5M21 15V5"/>'});
+tlrShopNow=function(){try{const v=S.tlrShop;return N3K.includes(v)?v:'casco';}catch(e){return 'casco';}};
+{const a=tlrKindFix;tlrKindFix=function(d){if(!d) return d;const k=tlrShopNow();if(['cont','ferry','yate','titanic'].includes(k)){d.kind=k;d.cat=0;if(k==='cont'&&!(d.ct>=0)) d.ct=4;if(k==='cont'&&!(d.ctw>0)) d.ctw=14000;return d;}const r=a(d);if(r&&r.kind==='cat'){r.kind='casco';r.cat=0;}return r;};}
+{const a=tlrShopPreset;tlrShopPreset=function(v){if(['cont','ferry','yate','titanic'].includes(v)){const d=tlrPreset(v);d.kind=v;d.salt=true;if(v==='cont'){d.ct=4;d.ctw=14000;}return d;}return a(v);};}
+{const a=tlrTopH;tlrTopH=function(d){return d.kind==='cont'?d.D*1.7:d.kind==='ferry'?d.D*2.3:d.kind==='yate'?d.D*1.4:d.kind==='titanic'?d.D*2.6:a(d);};}
+/* deslizadores de medidas a la escala de cada barco; formas de partida ocultas como en los demás barcos con superestructura */
+{const a=tlrInner;tlrInner=function(){let h=a();try{const d=tlrD();if(carEsp('ing')!=='nav') return h;const R=N3R[d.kind];
+ if(R&&TLR.mode!=='launch'){for(const k of ['L','B','D']){const [mn,mx,st]=R[k];h=h.replace(new RegExp(`data-tlr="${k}" min="\\d+" max="\\d+" step="\\d+"`),`data-tlr="${k}" min="${mn}" max="${mx}" step="${st}"`);}
+  const pk=h.indexOf(`<div class="tsub">${t('tlr_pre')}</div>`);if(pk>=0){const e=h.indexOf('</div>',h.indexOf('class="tlrpre"',pk));if(e>0) h=h.slice(0,pk)+h.slice(e+6);}
+  const note={ferry:'tlr_ferry_note',yate:'tlr_yate_note',titanic:'tlr_tit_note',cont:'tlr_ct_note'}[d.kind];if(note){const s=`<p class="labdni">${t('tlr_sup_note')}</p>`;h=h.replace(s,`<p class="labdni">${t(note)}</p>`+s);}}
+ if(d.kind==='cont'){const k=h.indexOf(`<div class="tsub">${t(TLR.mode==='launch'?'tlr_res':'tlr_opts')}</div>`);const add=ctHTML();if(k>=0) h=h.slice(0,k)+add+h.slice(k);}}catch(e){console.warn(e);}return h;};}
+/* ---------- portacontenedores: los contenedores de cubierta cuentan en el peso y en el centro de gravedad ---------- */
+const CT={key:'',list:[]};
+function ctLayout(H,d){const key=[H.L,H.B,H.D,H.n,d.ct,JSON.stringify(d.plan),JSON.stringify(d.sheer)].join('|');if(CT.key===key) return CT.list;const L0=d.L,cl=6058,cw=2438,ch=2591,gx=500,gy=60,list=[];
+ const xa=L0*0.2,xb=L0*0.86;for(let x=xb-cl/2;x-cl/2>=xa;x-=cl+gx){const hb=Math.min(tlrDeckY(H,x-cl/2),tlrDeckY(H,x+cl/2))*0.96,nr=Math.floor((2*hb+gy)/(cw+gy));if(nr<1) continue;const z0=tlrDeckMax(H,x-cl/2,x+cl/2)+450;
+  for(let r=0;r<nr;r++){const y=-(nr*(cw+gy)-gy)/2+cw/2+r*(cw+gy);for(let k=0;k<(d.ct||0);k++) list.push([x,y,z0+ch/2+k*(ch+20)]);}}
+ CT.key=key;CT.list=list;return list;}
+function ctW(d){if(d.kind!=='cont') return 0;const H=TLR.H||tlrBuild(d);return ctLayout(H,d).length*(d.ctw||14000);}
+{const a=tlrWt;tlrWt=function(d){return a(d)+(d&&d.kind==='cont'?ctW(d):0);};}
+{const a=tlrKg;tlrKg=function(d,H){const k0=a(d,H);if(!d||d.kind!=='cont') return k0;H=H||TLR.H||tlrBuild(d);const L2=ctLayout(H,d);if(!L2.length) return k0;const w=d.ctw||14000,W0=a.length?0:0;void W0;
+ let zs=0;for(const c of L2) zs+=c[2]-H.zmin;const Wc=L2.length*w,Wb=tlrWt(d)-Wc;return (Wb*k0+w*zs)/(Wb+Wc);};}
+function ctHTML(){const d=tlrD();if(d.kind!=='cont') return '';const H=TLR.H||tlrBuild(d),n=ctLayout(H,d).length,v=d.ct||0;
+ return `<div class="tsub">${t('tlr_ct')}</div><div class="tsl" data-tip-text="${t('tlr_ct_tt')}"><span>${t('tlr_ct_t')}</span><input type="range" data-ctp="ct" min="0" max="10" step="1" value="${v}"><b data-ctv="ct">${v}</b></div>`
+ +`<div class="tsl"><span>${t('tlr_ct_w')}</span><input type="range" data-ctp="ctw" min="2000" max="30000" step="500" value="${d.ctw||14000}"><b data-ctv="ctw">${tlrN((d.ctw||14000)/1000,1)} t</b></div>`
+ +`<div class="kv tlrkv" data-ctinfo><span>${t('tlr_ct_n')}</span><b>${n}</b><span>${t('tlr_ct_tot')}</span><b>${tlrN(n*(d.ctw||14000)/1000,0)} t</b></div>`;}
+document.addEventListener('input',e=>{const s=e.target.closest&&e.target.closest('#tray [data-ctp]');if(!s) return;const d=tlrD(),k=s.dataset.ctp;d[k]=+s.value;const b=document.querySelector(`#tray [data-ctv="${k}"]`);if(b) b.textContent=k==='ct'?String(d.ct):tlrN(d.ctw/1000,1)+' t';
+ CT.key='';try{tlrUpdate();}catch(x){}try{if(TLR.mode==='launch') tlrPatch('res');}catch(x){}const H=TLR.H,inf=document.querySelector('#tray [data-ctinfo]');if(inf&&H){const n=ctLayout(H,d).length;inf.innerHTML=`<span>${t('tlr_ct_n')}</span><b>${n}</b><span>${t('tlr_ct_tot')}</span><b>${tlrN(n*d.ctw/1000,0)} t</b>`;}},true);
+document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('#tray [data-ctp]');if(!s) return;try{tlrSave();}catch(x){}},true);
+/* la carga suelta (cajas) no va en los buques grandes: ya llevan la suya */
+{const a=cgOn;cgOn=function(){const d=tlrD();return a()&&!['cont','ferry','titanic'].includes(d.kind);};}
+{const a=cgHTML;cgHTML=function(){const d=tlrD();if(['cont','ferry','titanic'].includes(d.kind)) return '';return a();};}
+/* ---------- piezas ---------- */
+const N3={L:[]};
+function n3sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
+/* ancho del costado del casco a la altura z (de las secciones del casco) */
+function n3HullY(H,x,z){const X=H.X,M1=H.M+1;let i=0;while(i<H.n-2&&X[i+1]<x) i++;const w=X[i+1]-X[i],s=w<1e-9?0:Math.min(1,Math.max(0,(x-X[i])/w));
+ const at=ii=>{if(z<=H.zk[ii]) return 0;for(let j=0;j<H.M;j++){const za=H.R[(ii*M1+j)*2+1],zb=H.R[(ii*M1+j+1)*2+1];if(z>=za-1e-6&&z<=zb+1e-6){const ya=H.R[(ii*M1+j)*2],yb=H.R[(ii*M1+j+1)*2];return ya+(yb-ya)*(zb-za>1e-9?(z-za)/(zb-za):0);}}return H.R[(ii*M1+H.M)*2];};return (1-s)*at(i)+s*at(i+1);}
+/* borde de la cubierta y pendiente del costado justo ahí (para seguirlo hacia arriba) */
+function n3Top(H,x){const X=H.X,M1=H.M+1,M=H.M;let i=0;while(i<H.n-2&&X[i+1]<x) i++;const w=X[i+1]-X[i],s=w<1e-9?0:Math.min(1,Math.max(0,(x-X[i])/w)),P=(ii,j,k)=>H.R[(ii*M1+j)*2+k],I=(j,k)=>(1-s)*P(i,j,k)+s*P(i+1,j,k);
+ const y=I(M,0),z=I(M,1),y1=I(M-1,0),z1=I(M-1,1),dz=z-z1;let k=dz>1?(y-y1)/dz:0;k=Math.max(-0.3,Math.min(0.12,k));return {y,z,k};}
+/* obra muerta: el costado del casco sigue hacia arriba hasta top(x) con su misma inclinación (y un poco hacia dentro): borda, castillos… */
+function n3Upper(g,m,H,o){const L0=H.L,D0=H.D,th=o.th||Math.max(40,D0*0.025),tum=o.tum==null?0.06:o.tum,R=8,xs=[];
+ for(let i=0;i<=o.N;i++) xs.push(L0*0.997*i/o.N);for(const x of o.extra||[]) xs.push(x);xs.sort((a,b)=>a-b);
+ const yAt=(x,z)=>{const S=n3Top(H,x),dz=Math.max(0,z-S.z);return Math.max(0,S.y+S.k*dz-tum*dz*dz/D0);};
+ const P=[],I=[],add=(x,y,z)=>{P.push(x,y,z);return P.length/3-1;},rows=[];
+ for(const x of xs){const S=n3Top(H,x),zt=Math.max(S.z+10,o.top(x)),ro={o:[],i:[],x};for(let k=0;k<=R;k++){const z=S.z-6+(zt-S.z+6)*k/R,y=yAt(x,z);ro.o.push([y,z]);ro.i.push([Math.max(0,y-th),z]);}rows.push(ro);}
+ for(const s of [1,-1]){const io=rows.map(r=>r.o.map(([y,z])=>add(r.x,s*y,z))),ii=rows.map(r=>r.i.map(([y,z],k)=>add(r.x,s*y,k===0?z:z)));
+  for(let a=0;a<rows.length-1;a++) for(let k=0;k<R;k++){I.push(io[a][k],io[a+1][k],io[a+1][k+1],io[a][k],io[a+1][k+1],io[a][k+1]);I.push(ii[a][k],ii[a][k+1],ii[a+1][k+1],ii[a][k],ii[a+1][k+1],ii[a+1][k]);}
+  for(let a=0;a<rows.length-1;a++) I.push(io[a][R],ii[a][R],ii[a+1][R],io[a][R],ii[a+1][R],io[a+1][R]);}
+ /* espejo de popa */const r0=rows[0];if(r0.o[0][0]>th){const L1=r0.o.map(([y,z])=>add(0,y,z)),R1=r0.o.map(([y,z])=>add(0,-y,z));for(let k=0;k<R;k++) I.push(L1[k],R1[k],R1[k+1],L1[k],R1[k+1],L1[k+1]);}
+ const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(P,3));ge.setIndex(I);ge.computeVertexNormals();const me=new THREE.Mesh(ge,m);me.userData.noEdge=1;g.add(me);
+ /* aristas de la regala (arriba, por fuera y por dentro) */for(const s of [1,-1]){const ln=[];for(let a=0;a<rows.length-1;a++){const p=rows[a],q=rows[a+1];ln.push(p.x,s*p.o[R][0],p.o[R][1],q.x,s*q.o[R][0],q.o[R][1],p.x,s*p.i[R][0],p.i[R][1],q.x,s*q.i[R][0],q.i[R][1]);}N3.L.push(...ln);}
+ if(r0.o[0][0]>th){const ln=N3.L;const tz=r0.o[R][1],ty=r0.o[R][0];ln.push(0,ty,tz,0,-ty,tz);}
+ return {yAt:(x,z)=>yAt(x,z),th};}
+/* cubierta plana (de un castillo o un puente) entre x0 y x1 a la altura z, ajustada al costado */
+function n3Deck(g,m,U,x0,x1,z,N){N=N||20;const P=[],I=[];for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N,y=Math.max(0,U.yAt(x,z)-U.th);P.push(x,y,z,x,-y,z);if(i){const a=(i-1)*2;I.push(a,a+1,a+3,a,a+3,a+2);}}
+ const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(P,3));ge.setIndex(I);ge.computeVertexNormals();const me=new THREE.Mesh(ge,m);g.add(me);return me;}
+/* mamparo de frente de un castillo, en x, de z0 a z1 */
+function n3Bulk(g,m,U,x,z0,z1){const R=6,P=[],I=[];for(let k=0;k<=R;k++){const z=z0+(z1-z0)*k/R,y=Math.max(0,U.yAt(x,z)-U.th);P.push(x,y,z,x,-y,z);if(k){const a=(k-1)*2;I.push(a,a+1,a+3,a,a+3,a+2);}}
+ const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(P,3));ge.setIndex(I);ge.computeVertexNormals();const me=new THREE.Mesh(ge,m);g.add(me);return me;}
+/* barandilla: pasamanos, listón medio y candeleros (líneas finas) */
+function n3Rail(pts,h,step){const ln=N3.L;let acc=0;for(let i=0;i<pts.length;i++){const p=pts[i];if(i){const q=pts[i-1];ln.push(q[0],q[1],q[2]+h,p[0],p[1],p[2]+h,q[0],q[1],q[2]+h*0.5,p[0],p[1],p[2]+h*0.5);acc+=Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);}
+  if(i===0||i===pts.length-1||acc>=step){ln.push(p[0],p[1],p[2],p[0],p[1],p[2]+h);acc=0;}}}
+/* muchas cajas pequeñas (ojos de buey, ventanas, contenedores) en una sola malla */
+function n3Boxes(g,m,list){if(!list.length) return null;const P=[],N=[],F=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+ for(const [cx,cy,cz,sx,sy,sz] of list){const hx=sx/2,hy=sy/2,hz=sz/2;for(const n of F){const a=n[0]?[[0,1,0],[0,0,1]]:n[1]?[[0,0,1],[1,0,0]]:[[1,0,0],[0,1,0]],u=a[0],v=a[1],c=[cx+n[0]*hx,cy+n[1]*hy,cz+n[2]*hz],du=[u[0]*hx,u[1]*hy,u[2]*hz],dv=[v[0]*hx,v[1]*hy,v[2]*hz];
+   const q=(su,sv)=>[c[0]+su*du[0]+sv*dv[0],c[1]+su*du[1]+sv*dv[1],c[2]+su*du[2]+sv*dv[2]];const A=q(-1,-1),B=q(1,-1),C=q(1,1),D2=q(-1,1);for(const p of [A,B,C,A,C,D2]){P.push(...p);N.push(...n);}}}
+ const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(P,3));ge.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));const me=new THREE.Mesh(ge,m);g.add(me);return me;}
+/* caseta: planta del contorno de cubierta encogida, con esquinas redondeadas */
+function n3House(g,m,H,x0,x1,k,z0,z1,bev){return tlrPrismXY(g,m,tlrDeckPoly(H,x0,x1,k),z0,z1,bev||0);}
+/* chimenea elíptica, inclinada hacia popa (cizalla), con su collarín arriba */
+function n3Funnel(g,m,x,y,z0,h,rx,ry,rake,band){const mk=(r1,h1,zb)=>{const ge=new THREE.CylinderGeometry(1,1,h1,32);ge.rotateX(Math.PI/2);ge.scale(r1*rx,r1*ry,1);ge.translate(0,0,zb+h1/2);const tn=Math.tan(rake||0);ge.applyMatrix4(new THREE.Matrix4().set(1,0,-tn,0,0,1,0,0,0,0,1,0,0,0,0,1));ge.translate(x,y,z0);const me=new THREE.Mesh(ge,m);g.add(me);return me;};
+ mk(1,h,0);if(band!==false){mk(1.04,h*0.035,h*(band||0.82));mk(1.04,h*0.025,h*0.985);}}
+function n3Cyl(g,m,r1,r2,h,x,y,z,ax,seg){return tlrCyl(g,m,r1,r2,h,x,y,z,ax,seg||16);}
+/* palo inclinado (de la base a la punta) */
+function n3Pole(g,m,a,b,r){const A=new V3(...a),B=new V3(...b),len=A.distanceTo(B),ge=new THREE.CylinderGeometry(r*0.75,r,len,10);const me=new THREE.Mesh(ge,m);me.position.copy(A).add(B).multiplyScalar(0.5);me.quaternion.setFromUnitVectors(new V3(0,1,0),B.clone().sub(A).normalize());g.add(me);return me;}
+/* puente de gobierno: frente inclinado hacia fuera, cristalera corrida, visera, alerones y barandilla */
+function n3Bridge(g,m,o){const {x0,x1,hw,z0,h}=o,rk=o.rake==null?h*0.22:o.rake,xf=z=>x1+rk*(z-z0)/h;
+ tlrPlateXZ(g,m,[[x0,z0],[x1,z0],[x1+rk,z0+h],[x0,z0+h]],2*hw);
+ const za=z0+h*0.4,zb=z0+h*0.84,gl=Math.max(10,h*0.012);tlrPlateXZ(g,m,[[x0-gl,za],[xf(za)+gl,za],[xf(zb)+gl,zb],[x0-gl,zb]],2*hw+2*gl);
+ const nm=o.mull||Math.max(3,Math.round(2*hw/(h*0.45)));for(let j=1;j<nm;j++){const y=-hw+2*hw*j/nm;tlrPlateXZ(g,m,[[xf(za)+gl*0.5,za],[xf(za)+gl*2.2,za],[xf(zb)+gl*2.2,zb],[xf(zb)+gl*0.5,zb]],Math.max(gl*1.4,hw*0.02),y);}
+ for(let j=1;j<Math.max(2,Math.round((x1-x0)/(h*0.6)));j++){const x=x0+(x1-x0)*j/Math.max(2,Math.round((x1-x0)/(h*0.6)));for(const s of [1,-1]) tlrBox(g,m,x-gl*0.7,x+gl*0.7,gl*2,za,zb,s*(hw+gl));}
+ const ov=h*0.14,zr=z0+h;tlrPlateXZ(g,m,[[x0-ov*0.2,zr],[x1+rk+ov,zr],[x1+rk+ov*0.8,zr+h*0.06],[x0-ov*0.2,zr+h*0.06]],2*hw+ov*0.6);
+ if(o.wing>hw){const wx0=x1-(x1-x0)*0.42,wx1=x1+rk*0.35,th=h*0.05;for(const s of [1,-1]){tlrBox(g,m,wx0,wx1,o.wing-hw+gl,z0-th,z0,s*(hw+o.wing)/2);tlrBox(g,m,wx0,wx1,gl*2.5,z0,z0+h*0.36,s*o.wing);tlrBox(g,m,wx1-gl*2.5,wx1,o.wing-hw,z0,z0+h*0.36,s*(hw+o.wing)/2);
+   /* consola en el extremo del alerón */tlrBox(g,m,wx1-h*0.3,wx1-h*0.08,h*0.22,z0,z0+h*0.42,s*(o.wing-h*0.2));
+   /* ménsula bajo el alerón */tlrPlateXZ(g,m,[[wx0+(wx1-wx0)*0.3,z0-th],[wx1-(wx1-wx0)*0.1,z0-th],[wx0+(wx1-wx0)*0.45,z0-h*0.5]],gl*2,s*(hw+(o.wing-hw)*0.75));}}
+ if(o.roofRail!==false){const zz=zr+h*0.06,x2=x1+rk+ov*0.8;n3Rail([[x0,hw+ov*0.3,zz],[x2,hw+ov*0.3,zz],[x2,-hw-ov*0.3,zz],[x0,-hw-ov*0.3,zz],[x0,hw+ov*0.3,zz]],h*0.3,h*0.45);}
+ return {zr:zr+h*0.06,xf:x1+rk,xm:(x0+x1)/2};}
+/* mástil con verga, radar, luces y antenas */
+function n3Mast(g,m,x,z0,h,o){o=o||{};const r=Math.max(15,h*0.025);n3Pole(g,m,[x,0,z0],[x-(o.rake||0)*h,0,z0+h],r);const xt=x-(o.rake||0)*h;
+ tlrBox(g,m,xt-r,xt+r,h*(o.yard||0.55),z0+h*0.72-r,z0+h*0.72+r);for(const s of [1,-1]) n3Cyl(g,m,r*1.4,r*1.4,r*2.4,xt,s*h*(o.yard||0.55)*0.5,z0+h*0.72+r*2,'z',8);
+ if(o.radar!==false){const zr=z0+h*(o.rz||0.5),pw=h*0.28;tlrBox(g,m,x-pw*0.4,x+pw*0.4,pw*0.8,zr-r*1.2,zr,0);n3Cyl(g,m,r*1.2,r*1.6,h*0.06,x,0,zr+h*0.03,'z',12);tlrBox(g,m,x-h*0.03,x+h*0.03,h*(o.rl||0.42),zr+h*0.06,zr+h*0.09,0);}
+ n3Cyl(g,m,r*1.5,r*1.5,r*3,xt,0,z0+h+r*1.5,'z',10);for(const s of [1,-1]) n3Pole(g,m,[xt,s*h*0.12,z0+h*0.8],[xt,s*h*0.14,z0+h*1.12],r*0.35);}
+/* balsa salvavidas en su contenedor (cilindro tumbado) y aro salvavidas */
+function n3Raft(g,m,x,y,z,r){n3Cyl(g,m,r,r,r*2.6,x,y,z+r,'x',16);tlrBox(g,m,x-r*1.2,x+r*1.2,r*1.6,z,z+r*0.3,y);}
+function n3Ring(g,m,x,y,z,r,s){const ge=new THREE.TorusGeometry(r,r*0.22,8,20);ge.rotateX(Math.PI/2);const me=new THREE.Mesh(ge,m);me.position.set(x,y+s*r*0.25,z);g.add(me);me.userData.noEdge=1;}
+/* bote salvavidas: abierto (media cáscara) o cerrado (cápsula), en sus pescantes */
+function n3Lifeboat(g,m,x,y,z,len,closed,s){const w=len*0.3,ge=closed?new THREE.SphereGeometry(1,20,10):new THREE.SphereGeometry(1,20,8,0,Math.PI*2,Math.PI/2,Math.PI/2);ge.scale(len/2,w/2,closed?w*0.42:w*0.55);const me=new THREE.Mesh(ge,m);me.position.set(x,y,z);me.userData.noEdge=1;g.add(me);
+ if(closed){tlrBox(g,m,x-len*0.18,x+len*0.08,w*0.55,z+w*0.25,z+w*0.52,y);}else tlrBox(g,m,x-len*0.45,x+len*0.45,w*0.9,z-6,z+6,y);
+ /* pescantes: dos brazos curvos */for(const dx of [-len*0.36,len*0.36]){const ln=N3.L,yb=y-s*w*0.65,zb=z-w*0.6;let px=yb,pz=zb;for(let i=1;i<=6;i++){const a=i/6*Math.PI*0.6,yy=yb+s*Math.sin(a)*w*0.75,zz=zb+(1-Math.cos(a))*w*0.2+i/6*w*1.0;ln.push(x+dx,px,pz,x+dx,yy,zz);px=yy;pz=zz;}ln.push(x+dx,px,pz,x+dx,y,z+w*0.3);}}
+/* hilera de ventanas o portillos sobre un costado plano (y fijo) */
+function n3Windows(list,x0,x1,y,z,w,h,step,s){const n=Math.max(1,Math.floor((x1-x0)/step));for(let i=0;i<n;i++){const x=x0+(i+0.5)*(x1-x0)/n;list.push([x,s*y,z,w,Math.max(8,h*0.08),h]);}}
+/* portillos sobre el casco (siguen su forma) */
+function n3HullPorts(list,H,x0,x1,z,size,step){const n=Math.max(1,Math.floor((x1-x0)/step));for(let i=0;i<n;i++){const x=x0+(i+0.5)*(x1-x0)/n,y=n3HullY(H,x,z);if(y<size) continue;for(const s of [1,-1]) list.push([x,s*(y+size*0.05),z,size,size*0.2,size]);}}
+/* aristas (como en el modelo) en todo lo de la superestructura */
+function n3Edges(g){const th=tlrTheme(),mat=new THREE.LineBasicMaterial({color:new THREE.Color(th.rib),transparent:true,opacity:0.9}),ms=[];g.traverse(o=>{if(o.isMesh&&!o.userData.noEdge&&!o.userData.edged&&!(o.material&&o.material.type==='MeshBasicMaterial')) ms.push(o);});
+ for(const o of ms){const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,38),mat);e.renderOrder=3;o.userData.edged=1;o.add(e);}
+ if(N3.L.length){const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(N3.L,3));const ls=new THREE.LineSegments(ge,mat);ls.renderOrder=3;g.add(ls);}N3.L=[];}
+/* ---------- quillote, hélices, timones (lo de debajo del agua) ---------- */
+function n3Skeg(g,m,H,xp,Rp,x1){const zmin=H.zmin,xa=xp+Rp*0.6,pts=[[x1,zmin],[xp-Rp*1.6,zmin],[xp-Rp*1.6,zmin+Rp*0.1],[xa,zmin+Rp*0.1]];for(let k=0;k<=8;k++){const x=xa+(x1-xa)*k/8;pts.push([x,tlrZk(H,x)+30]);}tlrPlateXZ(g,m,pts,Math.max(30,H.B*0.03));}
+function n3Rudder(g,m,x,z0,z1,c,y){tlrPlateXZ(g,m,[[x,z1],[x-c,z1],[x-c,z0],[x-c*0.15,z0]],Math.max(24,c*0.12),y||0);}
+/* ======================== cada barco ======================== */
+function n3Tug(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>tlrDeckY(H,x),zmin=H.zmin;
+ tlrBulwark(g,m,H,D0*0.13,0,L0*0.985);
+ /* defensa de goma alrededor del casco */{const pts=[];for(let i=1;i<H.n;i++){const x=H.X[i];pts.push(new THREE.Vector3(x,yx(x)+D0*0.03,zx(x)-D0*0.06));}const bw=[...pts].reverse().map(p=>new THREE.Vector3(p.x,-p.y,p.z));const ax=H.X[0],aft=[new THREE.Vector3(ax-D0*0.03,0,zx(ax)-D0*0.06)];const cur=new THREE.CatmullRomCurve3([...pts,...bw,...aft],true,'centripetal');const tb=new THREE.Mesh(new THREE.TubeGeometry(cur,220,D0*0.05,10,true),m);tb.userData.noEdge=1;g.add(tb);}
+ /* proa de empuje: defensas verticales en la roda */for(let i=0;i<3;i++){const x=L0*(0.965-i*0.012);n3Cyl(g,m,D0*0.045,D0*0.045,D0*0.32,x,0,zx(x)-D0*0.08,'z',12).userData.noEdge=1;}
+ /* caseta principal con portillos y puertas */const x0=L0*0.36,x1=L0*0.72,zb=tlrDeckMin(H,x0,x1)-10,zt=tlrDeckMax(H,x0,x1)+D0*0.5;n3House(g,m,H,x0,x1,0.74,zb,zt,D0*0.02);
+ const win=[];for(const s of [1,-1]){for(let i=0;i<4;i++){const x=x0+(x1-x0)*(0.18+i*0.18),y=yx(x)*0.74;win.push([x,s*(y+4),zt-D0*0.2,D0*0.09,D0*0.03,D0*0.09]);}const xd=x0+(x1-x0)*0.08,yd=yx(xd)*0.74;win.push([xd,s*(yd+4),zt-D0*0.27,D0*0.17,D0*0.03,D0*0.34]);}
+ /* puente */const w0=L0*0.55,w1=L0*0.7,hw=Math.min(yx(w0),yx(w1))*0.62,bh=D0*0.36,B=n3Bridge(g,m,{x0:w0,x1:w1,hw,z0:zt,h:bh,rake:bh*0.25,wing:Math.min(yx(w1),yx(w0))*0.98,mull:5});
+ /* mástil con radar sobre el puente */n3Mast(g,m,w0+(w1-w0)*0.3,B.zr,D0*0.62,{rz:0.32,rl:0.5});
+ /* dos chimeneas gemelas, ovaladas */for(const s of [1,-1]) n3Funnel(g,m,L0*0.46,s*B0*0.15,zt,D0*0.55,B0*0.05,B0*0.035,0.14,0.8);tlrBox(g,m,L0*0.43,L0*0.5,B0*0.26,zt,zt+D0*0.14,0);
+ /* balsas y aros */n3Raft(g,m,L0*0.4,B0*0.2,zt,D0*0.08);n3Raft(g,m,L0*0.4,-B0*0.2,zt,D0*0.08);for(const s of [1,-1]) n3Ring(g,m,w0+(w1-w0)*0.5,s*(hw+D0*0.03),zt+bh*0.25,D0*0.07,s);
+ n3Rail([[x0+(x1-x0)*0.02,yx(x0)*0.7,zt],[w0,yx(w0)*0.7,zt]],D0*0.14,D0*0.22);n3Rail([[x0+(x1-x0)*0.02,-yx(x0)*0.7,zt],[w0,-yx(w0)*0.7,zt]],D0*0.14,D0*0.22);n3Rail([[x0+(x1-x0)*0.02,yx(x0)*0.7,zt],[x0+(x1-x0)*0.02,-yx(x0)*0.7,zt]],D0*0.14,D0*0.22);
+ /* cubierta de popa: maquinilla de remolque, gancho, bitas y rodillo de popa */const xw=L0*0.31,zw=zx(xw);tlrBox(g,m,xw-D0*0.14,xw+D0*0.14,B0*0.5,zw,zw+D0*0.07,0);n3Cyl(g,m,D0*0.13,D0*0.13,B0*0.4,xw,0,zw+D0*0.2,'y',20);for(const s of [1,-1]) n3Cyl(g,m,D0*0.2,D0*0.2,D0*0.03,xw,s*B0*0.21,zw+D0*0.2,'y',24);
+ const za=zx(L0*0.2);n3Cyl(g,m,D0*0.035,D0*0.035,D0*0.16,L0*0.14,B0*0.2,za+D0*0.08,'z');n3Cyl(g,m,D0*0.035,D0*0.035,D0*0.16,L0*0.14,-B0*0.2,za+D0*0.08,'z');tlrBox(g,m,L0*0.15,L0*0.17,B0*0.08,zx(L0*0.16),zx(L0*0.16)+D0*0.2,0);
+ n3Cyl(g,m,D0*0.07,D0*0.07,yx(L0*0.02)*1.5,L0*0.018,0,zx(L0*0.02)+D0*0.12,'y',16);
+ /* proa: molinete del ancla y bitas */const xa=L0*0.86,zaa=zx(xa);tlrBox(g,m,xa-D0*0.1,xa+D0*0.1,B0*0.3,zaa,zaa+D0*0.05,0);for(const s of [1,-1]) n3Cyl(g,m,D0*0.06,D0*0.06,B0*0.07,xa,s*B0*0.1,zaa+D0*0.1,'y',14);for(const s of [1,-1]) n3Cyl(g,m,D0*0.03,D0*0.03,D0*0.12,L0*0.8,s*yx(L0*0.8)*0.75,zx(L0*0.8)+D0*0.06,'z',10);
+ n3Boxes(g,m,win);
+ /* quillote, tobera Kort, hélice y timón */const xp=L0*0.085,zkp=tlrZk(H,xp),rn=Math.max(D0*0.06,Math.min(D0*0.24,(zkp-zmin)/2.5)),zp=zmin+rn*1.12;n3Skeg(g,m,H,xp,rn,L0*0.36);
+ {const pr=[],Nn=20,ln=rn*1.1,tk=rn*0.14;for(let i=0;i<=Nn;i++){const a=Math.PI*2*i/Nn;pr.push(new THREE.Vector2(rn*1.02+tk/2+tk/2*Math.sin(a)*(0.6+0.4*Math.cos(a)),ln/2*Math.cos(a)));}const ge=new THREE.LatheGeometry(pr,32);ge.rotateZ(Math.PI/2);const nz=new THREE.Mesh(ge,m);nz.position.set(xp,0,zp);nz.userData.noEdge=1;g.add(nz);}
+ tlrProp(g,m,xp,zp,rn*0.98,4,0.15);tlrPlateXZ(g,m,[[xp-rn*0.75,zp+rn*1.35],[xp-rn*1.9,zp+rn*1.35],[xp-rn*1.9,zp-rn*1.05],[xp-rn*0.75,zp-rn*1.05]],Math.max(24,B0*0.02));}
+function n3Trawler(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>tlrDeckY(H,x),zmin=H.zmin;
+ tlrBulwark(g,m,H,D0*0.16,0,L0*0.985);
+ /* castillo de proa (cubierta de abrigo) */{const U=n3Upper(g,m,H,{N:60,top:x=>zx(x)+D0*0.16+D0*0.34*n3sm((x-L0*0.8)/(L0*0.05)),tum:0.02,extra:[L0*0.85]});n3Deck(g,m,U,L0*0.85,L0*0.99,tlrDeckMax(H,L0*0.85,L0)+D0*0.34,12);n3Bulk(g,m,U,L0*0.85,zx(L0*0.85)-10,tlrDeckMax(H,L0*0.85,L0)+D0*0.34);}
+ /* caseta y puente */const x0=L0*0.54,x1=L0*0.82,zt=tlrDeckMax(H,x0,x1)+D0*0.46;n3House(g,m,H,x0,x1,0.82,tlrDeckMin(H,x0,x1)-10,zt,D0*0.02);
+ const win=[];for(const s of [1,-1]) for(let i=0;i<5;i++){const x=x0+(x1-x0)*(0.12+i*0.17),y=yx(x)*0.82;win.push([x,s*(y+4),zt-D0*0.2,D0*0.09,D0*0.03,D0*0.09]);}
+ const w0=L0*0.62,w1=L0*0.79,hw=Math.min(yx(w0),yx(w1))*0.68,bh=D0*0.4,B=n3Bridge(g,m,{x0:w0,x1:w1,hw,z0:zt,h:bh,rake:bh*0.2,wing:Math.min(yx(w0),yx(w1))*0.95,mull:5});
+ /* palo en A delante del puente, con radar arriba */const mx=L0*0.6;for(const s of [1,-1]) n3Pole(g,m,[mx,s*hw*0.8,B.zr],[mx-D0*0.05,0,B.zr+D0*0.95],D0*0.03);n3Mast(g,m,mx-D0*0.05,B.zr+D0*0.6,D0*0.55,{rz:0.1,rl:0.6});
+ /* escape del motor */n3Funnel(g,m,L0*0.52,B0*0.17,zt-D0*0.1,D0*0.85,B0*0.035,B0*0.035,0.06,0.88);
+ /* balsas, aros */n3Raft(g,m,L0*0.57,B0*0.24,zt,D0*0.08);n3Raft(g,m,L0*0.57,-B0*0.24,zt,D0*0.08);for(const s of [1,-1]) n3Ring(g,m,x0+(x1-x0)*0.15,s*(yx(x0)*0.82+D0*0.03),zt-D0*0.15,D0*0.08,s);
+ /* grúa (pluma) desde el palo hacia popa */n3Pole(g,m,[mx-D0*0.1,0,zt+D0*0.2],[L0*0.32,0,zt+D0*0.5],D0*0.03);N3.L.push(mx-D0*0.05,0,B.zr+D0*0.95,L0*0.32,0,zt+D0*0.5,L0*0.32,0,zt+D0*0.5,L0*0.32,0,zx(L0*0.32)+D0*0.3);
+ /* escotilla de la bodega */const xh=L0*0.42,zh=zx(xh);tlrBox(g,m,xh-D0*0.3,xh+D0*0.3,B0*0.34,zh,zh+D0*0.12,0);tlrBox(g,m,xh-D0*0.26,xh+D0*0.26,B0*0.3,zh+D0*0.12,zh+D0*0.15,0);
+ /* tambor de la red y pórtico de popa con las puertas de arrastre */const xd=L0*0.22,zd2=zx(xd);n3Cyl(g,m,D0*0.16,D0*0.16,B0*0.5,xd,0,zd2+D0*0.24,'y',20);for(const s of [1,-1]) n3Cyl(g,m,D0*0.24,D0*0.24,B0*0.02,xd,s*B0*0.26,zd2+D0*0.24,'y',20);
+ const xg=L0*0.045,zg=zx(xg),hg=D0*1.05;for(const s of [1,-1]){const lg=tlrBox(g,m,xg-D0*0.05,xg+D0*0.05,D0*0.1,zg,zg+hg,s*yx(xg)*0.82);lg.rotation.x=s*0.08;}tlrBox(g,m,xg-D0*0.06,xg+D0*0.06,yx(xg)*1.75,zg+hg-D0*0.1,zg+hg,0);
+ for(const s of [1,-1]){const yy=s*(yx(L0*0.1)+D0*0.06);tlrBox(g,m,L0*0.08,L0*0.13,D0*0.05,zx(L0*0.1)-D0*0.35,zx(L0*0.1)+D0*0.05,yy);}
+ n3Boxes(g,m,win);
+ const xp=L0*0.06,zkp=tlrZk(H,xp),Rp=Math.max(D0*0.08,Math.min(D0*0.25,(zkp-zmin)/2.4)),zp=zmin+Rp*1.08;n3Skeg(g,m,H,xp,Rp,L0*0.3);tlrProp(g,m,xp,zp,Rp,4,0.2);tlrPlateXZ(g,m,[[xp-Rp*0.4,zp+Rp*1.3],[xp-Rp*1.5,zp+Rp*1.3],[xp-Rp*1.5,zp-Rp*0.95],[xp-Rp*0.4,zp-Rp*0.95]],Math.max(24,B0*0.02));}
+/* NAO y CARABELA: la borda sube y forma los castillos (el costado sigue el del casco) */
+function n3Nao(g,m,H,d){const car=d.nv==='car',L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>tlrDeckY(H,x),zmin=H.zmin,b=D0*0.14,r=L0*0.045;
+ const xa=L0*(car?0.24:0.3),zA=tlrDeckMax(H,0,xa)+D0*0.3,xt=L0*0.13,zB=zA+D0*0.22,xf=L0*0.8,zF=tlrDeckMax(H,xf,L0)+D0*0.26;
+ const top=x=>{let tz=zx(x)+b;const wA=x<=xa?1:1-n3sm((x-xa)/r);tz+=Math.max(0,zA+D0*0.13-tz)*wA;if(!car){const wB=x<=xt?1:1-n3sm((x-xt)/(r*0.8));tz+=Math.max(0,zB+D0*0.11-tz)*wB;const wF=x>=xf?1:n3sm((x-(xf-r))/r);tz+=Math.max(0,zF+D0*0.12-tz)*wF;}return tz;};
+ const U=n3Upper(g,m,H,{N:150,top,tum:0.09,extra:car?[xa]:[xa,xt,xf]});
+ /* cubiertas y mamparos de los castillos, con su puerta y su balaustrada */const door=[];
+ n3Deck(g,m,U,0,xa,zA,22);n3Bulk(g,m,U,xa,zx(xa)-10,zA);door.push([xa+8,0,zx(xa)+D0*0.13,16,D0*0.22,D0*0.26]);for(const s of [1,-1]) door.push([xa+8,s*yx(xa)*0.5,zx(xa)+D0*0.17,16,D0*0.1,D0*0.1]);
+ {const yy=U.yAt(xa,zA)-U.th,pts=[];for(let i=0;i<=8;i++) pts.push([xa,-yy+2*yy*i/8,zA]);n3Rail(pts,D0*0.12,D0*0.04);}
+ if(!car){n3Deck(g,m,U,0,xt,zB,12);n3Bulk(g,m,U,xt,zA,zB);door.push([xt+8,0,zA+D0*0.11,16,D0*0.18,D0*0.2]);{const yy=U.yAt(xt,zB)-U.th,pts=[];for(let i=0;i<=6;i++) pts.push([xt,-yy+2*yy*i/6,zB]);n3Rail(pts,D0*0.1,D0*0.04);}
+  n3Deck(g,m,U,xf,L0*0.993,zF,14);n3Bulk(g,m,U,xf,zx(xf)-10,zF);door.push([xf-8,0,zx(xf)+D0*0.12,16,D0*0.2,D0*0.22]);{const yy=U.yAt(xf,zF)-U.th,pts=[];for(let i=0;i<=8;i++) pts.push([xf,-yy+2*yy*i/8,zF]);n3Rail(pts,D0*0.11,D0*0.04);}}
+ /* ventanas de la popa (en el espejo) */const zs=car?zA:zB;for(let i=-1;i<=1;i++) door.push([-6,i*B0*0.12,zs-D0*0.12,16,B0*0.07,D0*0.1]);
+ n3Boxes(g,m,door);
+ /* cintas (refuerzos longitudinales) por fuera del casco */for(const off of [0.2,0.42]){for(const s of [1,-1]){const pts=[];for(let i=1;i<=60;i++){const x=L0*0.985*i/60,z=zx(x)-off*D0,y=n3HullY(H,x,z);if(y<D0*0.05) continue;pts.push(new THREE.Vector3(x,s*(y+D0*0.012),z));}if(pts.length>3){const tb=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),120,D0*0.022,6,false),m);tb.userData.noEdge=1;g.add(tb);}}}
+ /* timón de codaste */tlrPlateXZ(g,m,[[0,zx(0)],[-L0*0.035,zx(0)],[-L0*0.045,zmin],[0,tlrZk(H,0)]],Math.max(40,B0*0.025));
+ /* palos, vergas y velas (como antes) */const sm=new THREE.MeshBasicMaterial({map:tlrSailTex(!car),side:THREE.DoubleSide,transparent:true,opacity:0.95}),mast=m;
+ const mastAt=(x,h)=>{tlrCyl(g,mast,L0*0.0045,L0*0.0065,h,x,0,zx(x)+h/2-D0*0.3,'z',10);return zx(x)-D0*0.3+h;};
+ const sq=(x,zTop,w,h,bw)=>{tlrCyl(g,mast,L0*0.0035,L0*0.0035,w*1.06,x+L0*0.006,0,zTop,'y',8);const ge=new THREE.PlaneGeometry(1,1,10,6),P=ge.attributes.position;for(let k=0;k<P.count;k++){const u=P.getX(k)+0.5,v=0.5-P.getY(k),ww=w*(1+0.12*v);P.setXYZ(k,x+L0*0.012+bw*Math.sin(Math.PI*u)*Math.sin(Math.PI*Math.min(1,v*1.1)),(u-0.5)*ww,zTop-v*h);}ge.computeVertexNormals();g.add(new THREE.Mesh(ge,sm));};
+ const lat=(x,zb,len,hy)=>{const xa2=x+len*0.42,za=zb+hy*0.15,xb=x-len*0.58,zb2=zb+hy;const yd=tlrCyl(g,mast,L0*0.003,L0*0.003,Math.hypot(xa2-xb,za-zb2),(xa2+xb)/2,0,(za+zb2)/2,'x',8);yd.rotation.y=Math.atan2(zb2-za,xa2-xb);
+  const A=[xa2,0,za],Bp=[xb,0,zb2],C=[x-len*0.38,0,zb-hy*0.08],ge=new THREE.BufferGeometry(),pos=[],uv=[],N=8;
+  for(let i=0;i<N;i++) for(let j=0;j<N-i;j++){const pt=(a,b2)=>{const c2=1-a-b2,p=[A[0]*c2+Bp[0]*a+C[0]*b2,0,A[2]*c2+Bp[2]*a+C[2]*b2];p[1]=len*0.06*27*a*b2*c2;return p;};for(const [a,b2] of [[i/N,j/N],[(i+1)/N,j/N],[i/N,(j+1)/N]]){pos.push(...pt(a,b2));uv.push(a+b2*0.5,1-b2);}
+   if(j<N-i-1) for(const [a,b2] of [[(i+1)/N,j/N],[(i+1)/N,(j+1)/N],[i/N,(j+1)/N]]){pos.push(...pt(a,b2));uv.push(a+b2*0.5,1-b2);}}
+  ge.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));ge.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));ge.computeVertexNormals();g.add(new THREE.Mesh(ge,sm));};
+ if(!car){const xm=L0*0.53,hm=L0*0.92,tm=mastAt(xm,hm);sq(xm,tm-hm*0.3,L0*0.5,hm*0.36,L0*0.035);sq(xm,tm-hm*0.03,L0*0.27,hm*0.2,L0*0.018);
+  /* cofa del palo mayor */n3Cyl(g,m,L0*0.022,L0*0.016,L0*0.03,xm,0,tm-hm*0.12,'z',16);
+  const xf2=L0*0.83,hf=L0*0.62,tf=mastAt(xf2,hf);sq(xf2,tf-hf*0.08,L0*0.33,hf*0.42,L0*0.03);
+  const xz=L0*0.17,hz=L0*0.52;mastAt(xz,hz);lat(xz,zx(xz)+hz*0.25,L0*0.34,hz*0.6);
+  {const bp=tlrCyl(g,mast,L0*0.005,L0*0.006,L0*0.26,L0*1.04,0,zx(L0)+D0*0.05+L0*0.045+D0*0.26,'x',8);bp.rotation.y=-0.32;}}
+ else{const xm=L0*0.6,hm=L0*0.78;mastAt(xm,hm);lat(xm,zx(xm)+hm*0.12,L0*0.62,hm*0.82);const xf2=L0*0.86,hf=L0*0.6;mastAt(xf2,hf);lat(xf2,zx(xf2)+hf*0.14,L0*0.42,hf*0.78);const xz=L0*0.25,hz=L0*0.5;mastAt(xz,hz);lat(xz,zx(xz)+hz*0.18,L0*0.34,hz*0.72);}
+ /* jarcia: obenques hasta la regala y estays */{const ls=[],addL=(a,b2)=>ls.push(...a,...b2);for(const [x,h] of car?[[0.6,0.78],[0.86,0.6],[0.25,0.5]]:[[0.53,0.92],[0.83,0.62],[0.17,0.52]]){const xx=L0*x,tp=zx(xx)-D0*0.3+L0*h*0.86;for(const s of [1,-1]) for(const dx of [-0.05,0,0.05]){const xb=xx+dx*L0,zt2=top(xb);addL([xx,0,tp],[xb,s*(U.yAt(xb,zt2)+D0*0.02),zt2-D0*0.04]);}}
+  if(!car){addL([L0*0.53,0,zx(L0*0.53)-D0*0.3+L0*0.92*0.86],[L0*0.83,0,zx(L0*0.83)-D0*0.3+L0*0.62*0.6]);addL([L0*0.83,0,zx(L0*0.83)-D0*0.3+L0*0.62*0.9],[L0*1.12,0,zx(L0)+D0*0.31+L0*0.085]);}
+  const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(ls,3));g.add(new THREE.LineSegments(ge,new THREE.LineBasicMaterial({color:new THREE.Color(tlrTheme().rib)})));}}
+/* PORTACONTENEDORES: castillo de proa con rompeolas, contenedores apilados, habilitación a popa con el puente de banda a banda */
+function n3Cont(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>tlrDeckY(H,x),zmin=H.zmin;
+ const xf=L0*0.9,U=n3Upper(g,m,H,{N:80,top:x=>zx(x)+D0*0.1+D0*0.22*n3sm((x-xf+L0*0.02)/(L0*0.02)),tum:0,extra:[xf]});const zF=tlrDeckMax(H,xf,L0)+D0*0.22;n3Deck(g,m,U,xf,L0*0.993,zF,10);n3Bulk(g,m,U,xf,zx(xf)-10,zF);
+ /* rompeolas en V delante de los contenedores */{const yy=yx(L0*0.88)*0.95,xb=L0*0.875;tlrPlateXZ(g,m,[[xb,zx(xb)],[xb+D0*0.05,zx(xb)],[xb+D0*0.05,zx(xb)+D0*0.45],[xb,zx(xb)+D0*0.4]],2*yy);}
+ /* tapas de escotilla */const hat=[];for(let x=L0*0.2;x<L0*0.86;x+=6558){const hb=Math.min(yx(x),yx(x+6058))*0.94;hat.push([x+3029,0,tlrDeckMax(H,x,x+6058)+220,6058,2*hb,440]);}n3Boxes(g,m,hat);
+ /* contenedores */const C=ctLayout(H,d),cl=[];for(const c of C) cl.push([c[0],c[1],c[2],6058,2438,2591]);n3Boxes(g,m,cl);
+ /* trincas: barras verticales entre bahías (líneas) */for(const c of C){if(Math.abs(c[1])>yx(c[0])*0.9) continue;}
+ /* habilitación a popa: torre de 6 cubiertas, puente de banda a banda y chimenea detrás */const x0=L0*0.1,x1=L0*0.175,hw=Math.min(yx(x0),yx(x1))*0.55,z0=tlrDeckMax(H,x0,x1),dk=2800,nd=6;
+ tlrBox(g,m,x0,x1,2*hw,z0-10,z0+dk*nd,0);const win=[];for(let k=0;k<nd;k++){const zz=z0+dk*(k+0.55);for(const s of [1,-1]) n3Windows(win,x0+1000,x1-1000,hw+20,zz,1200,1100,2400,s);for(let j=0;j<6;j++) win.push([x1+20,-hw+2*hw*(j+0.5)/6,zz,40,1300,1100]);}
+ for(let k=1;k<nd;k++) tlrBox(g,m,x0-300,x1+300,2*hw+600,z0+dk*k-90,z0+dk*k+90,0);
+ const B=n3Bridge(g,m,{x0:x0-1500,x1:x1+800,hw:hw*1.05,z0:z0+dk*nd,h:3400,rake:900,wing:yx(x1)*1.0,mull:9});n3Mast(g,m,x0+(x1-x0)*0.4,B.zr,7000,{rz:0.35,rl:0.55});
+ n3Funnel(g,m,L0*0.075,0,z0,dk*nd+5000,B0*0.09,B0*0.12,0.03,0.9);
+ for(const s of [1,-1]) n3Lifeboat(g,m,(x0+x1)/2,s*(hw+2200),z0+dk*2.3,8000,true,s);
+ n3Boxes(g,m,win);
+ /* proa de bulbo, hélice grande y timón */{const ge=new THREE.SphereGeometry(1,20,12);ge.scale(L0*0.035,B0*0.09,D0*0.13);const bb=new THREE.Mesh(ge,m);bb.position.set(L0*0.985,0,zmin+D0*0.3);bb.userData.noEdge=1;g.add(bb);}
+ const xp=L0*0.03,Rp=Math.min(D0*0.32,(tlrZk(H,xp)-zmin)/2.2+D0*0.15);n3Skeg(g,m,H,xp,Rp*0.5,L0*0.12);tlrProp(g,m,xp,zmin+Rp*1.05,Rp,6,0.35);n3Rudder(g,m,xp-Rp*0.4,zmin+Rp*0.2,zx(0)-D0*0.2,Rp*1.1);}
+/* FERRY: tres cubiertas de salones con cristaleras, puente a proa, chimeneas a popa, botes salvavidas y rampa de popa */
+function n3Ferry(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>tlrDeckY(H,x),zmin=H.zmin,dk=Math.max(2200,D0*0.38);
+ tlrBulwark(g,m,H,D0*0.12,L0*0.75,L0*0.985);
+ const lv=[[L0*0.1,L0*0.86,0.97],[L0*0.13,L0*0.84,0.88],[L0*0.18,L0*0.8,0.82]],win=[];let zt=tlrDeckMax(H,L0*0.1,L0*0.86);
+ for(let k=0;k<lv.length;k++){const [a,b,kk]=lv[k],z0=zt;zt=z0+dk;n3House(g,m,H,a,b,kk,z0-10,zt,dk*0.06);for(const s of [1,-1]){const step=dk*0.55;for(let x=a+dk*0.6;x<b-dk*0.6;x+=step){const y=yx(x)*kk;win.push([x,s*(y+8),z0+dk*0.55,step*0.78,20,dk*0.5]);}}
+  /* paseo con barandilla en el borde de cada cubierta */if(k<lv.length-1){const [a2,b2,k2]=lv[k+1];for(const s of [1,-1]){const pts=[];for(let i=0;i<=12;i++){const x=a+(b-a)*i/12;pts.push([x,s*yx(x)*kk*0.99,zt]);}n3Rail(pts,dk*0.4,dk*0.6);}void a2;void b2;void k2;}}
+ /* puente a proa, a lo ancho, con alerones */const bx1=L0*0.8,bx0=L0*0.7,hw=Math.min(yx(bx0),yx(bx1))*0.78,B=n3Bridge(g,m,{x0:bx0,x1:bx1,hw,z0:zt,h:dk*1.1,rake:dk*0.28,wing:Math.min(yx(bx0),yx(bx1))*1.0,mull:9});
+ n3Mast(g,m,L0*0.72,B.zr,dk*2.4,{rz:0.3,rl:0.45});
+ /* chimeneas gemelas a popa */for(const s of [1,-1]) n3Funnel(g,m,L0*0.27,s*B0*0.2,zt,dk*1.9,B0*0.06,B0*0.05,0.2,0.75);tlrBox(g,m,L0*0.22,L0*0.33,B0*0.5,zt,zt+dk*0.5,0);
+ /* botes salvavidas en sus pescantes, a lo largo de la segunda cubierta */const zb=tlrDeckMax(H,L0*0.1,L0*0.86)+dk*1.55;for(const s of [1,-1]) for(const x of [L0*0.38,L0*0.48,L0*0.58]) n3Lifeboat(g,m,x,s*(yx(x)*0.88+B0*0.06),zb,dk*3.2,true,s);
+ /* rampa de popa (levantada) y visera de proa marcada */const zr=zx(L0*0.02);tlrPlateXZ(g,m,[[-D0*0.02,zr-D0*0.35],[D0*0.02,zr-D0*0.35],[D0*0.02,zr+dk*0.9],[-D0*0.02,zr+dk*0.9]],B0*0.6);for(const s of [1,-1]) N3.L.push(-D0*0.03,s*B0*0.3,zr-D0*0.35,-D0*0.03,s*B0*0.3,zr+dk*0.9);
+ {const pts=[];for(let i=0;i<=10;i++){const x=L0*(0.9+0.095*i/10),z=zx(x)-D0*0.25;pts.push([x,n3HullY(H,x,z)+20,z]);}for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i];N3.L.push(...p,...q,p[0],-p[1],p[2],q[0],-q[1],q[2]);}}
+ /* portillos de la cubierta de coches */const pt=[];n3HullPorts(pt,H,L0*0.1,L0*0.85,zx(L0*0.5)-D0*0.32,D0*0.07,D0*0.45);n3Boxes(g,m,pt);
+ n3Boxes(g,m,win);
+ /* dos hélices con sus ejes y dos timones */for(const s of [1,-1]){const y=s*B0*0.2,Rp=Math.min(D0*0.22,(tlrZk(H,L0*0.06)-zmin)*0.9+D0*0.1),zp=Math.max(zmin+Rp*0.9,tlrZk(H,L0*0.05)-Rp*1.1);n3Pole(g,m,[L0*0.05,y,zp],[L0*0.17,y*0.7,tlrZk(H,L0*0.17)+50],Rp*0.12);const pg=new THREE.Group();tlrProp(pg,m,L0*0.05,0,Rp,4,0.25);pg.position.y=y;pg.position.z=zp;pg.children.forEach(c=>c.position.z-=0);g.add(pg);n3Rudder(g,m,L0*0.04-Rp*0.6,zp-Rp*0.8,tlrZk(H,L0*0.03)+40,Rp*1.0,y);}}
+/* YATE: superestructura baja y en cuña, cristaleras oscuras, flybridge con arco de radar, plataforma de baño */
+function n3Yacht(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>tlrDeckY(H,x),zmin=H.zmin,dk=Math.max(1800,D0*0.62);
+ /* candeleros en proa */for(const s of [1,-1]){const pts=[];for(let i=0;i<=10;i++){const x=L0*(0.62+0.36*i/10);pts.push([x,s*yx(x)*0.97,zx(x)]);}n3Rail(pts,D0*0.2,D0*0.35);}
+ /* superestructura estilizada: perfil lateral con el parabrisas muy inclinado y el techo que cae hacia proa (dos niveles) */
+ const x0=L0*0.15,x1=L0*0.7,z0=tlrDeckMin(H,x0,x1)-10,zd=tlrDeckMax(H,x0,x1),hw=Math.min(yx(x0),yx(L0*0.55))*0.84,h1=dk*1.0;
+ const P1=[[x0,z0],[x1,z0],[x1,zd+h1*0.12],[x1-L0*0.16,zd+h1],[x0+L0*0.02,zd+h1*1.04],[x0,zd+h1*0.98]];tlrPlateXZ(g,m,P1,2*hw);
+ /* cristalera: franja que sigue el perfil y el parabrisas */const ga=zd+h1*0.42,gb=zd+h1*0.84,fx=z=>x1-(L0*0.16)*(z-(zd+h1*0.12))/(h1*0.88),gl=Math.max(15,dk*0.012);
+ tlrPlateXZ(g,m,[[x0+dk*0.3,ga],[fx(ga)+gl,ga],[fx(gb)+gl,gb],[x0+dk*0.3,gb]],2*hw+2*gl);for(let j=1;j<4;j++){const y=-hw+2*hw*j/4;tlrPlateXZ(g,m,[[fx(ga)+gl*0.4,ga],[fx(ga)+gl*2,ga],[fx(gb)+gl*2,gb],[fx(gb)+gl*0.4,gb]],gl*1.5,y);}
+ for(let j=1;j<6;j++){const x=x0+dk*0.3+(fx(gb)-x0-dk*0.3)*j/6;for(const s of [1,-1]) tlrBox(g,m,x-gl,x+gl,gl*2,ga,gb,s*(hw+gl));}
+ /* segundo nivel (flybridge cubierto) más corto y más estrecho, con su propio parabrisas */const zt=zd+h1*1.04,x2=x0+L0*0.06,x3=x1-L0*0.2,hw2=hw*0.88,h2=dk*0.72;
+ const P2=[[x2,zt-10],[x3,zt-10],[x3-L0*0.08,zt+h2],[x2+L0*0.03,zt+h2*1.03],[x2,zt+h2*0.95]];tlrPlateXZ(g,m,P2,2*hw2);
+ {const ga2=zt+h2*0.38,gb2=zt+h2*0.8,fx2=z=>x3-(L0*0.08)*(z-zt)/h2;tlrPlateXZ(g,m,[[x2+dk*0.25,ga2],[fx2(ga2)+gl,ga2],[fx2(gb2)+gl,gb2],[x2+dk*0.25,gb2]],2*hw2+2*gl);}
+ /* techo rígido en voladizo hacia popa, con sus pilares, y arco del radar */const zr=zt+h2*1.03;tlrPlateXZ(g,m,[[x2-L0*0.07,zr],[x3-L0*0.07,zr],[x3-L0*0.075,zr+dk*0.06],[x2-L0*0.07,zr+dk*0.06]],2*hw2*0.98);for(const s of [1,-1]) n3Pole(g,m,[x2-L0*0.062,s*hw2*0.9,zd+h1*1.04],[x2-L0*0.06,s*hw2*0.9,zr],dk*0.03);
+ {const xa=x2+L0*0.02,ar=[[xa,zr],[xa+dk*0.3,zr],[xa-dk*0.25,zr+dk*0.75],[xa-dk*0.5,zr+dk*0.75]];for(const s of [1,-1]) tlrPlateXZ(g,m,ar,dk*0.1,s*hw2*0.8);tlrBox(g,m,xa-dk*0.52,xa-dk*0.22,2*hw2*0.8+dk*0.1,zr+dk*0.72,zr+dk*0.8,0);
+  tlrBox(g,m,xa-dk*0.42,xa-dk*0.32,dk*0.4,zr+dk*0.8,zr+dk*0.88,0);tlrBox(g,m,xa-dk*0.45,xa-dk*0.29,dk*1.1,zr+dk*0.89,zr+dk*0.93,0);n3Pole(g,m,[xa-dk*0.45,hw2*0.5,zr+dk*0.8],[xa-dk*0.55,hw2*0.5,zr+dk*1.5],dk*0.015);}
+ /* cubierta de proa: escotilla y solárium */{const xs=L0*0.78,zs=zx(xs);tlrBox(g,m,xs-dk*0.5,xs+dk*0.5,yx(xs)*1.1,zs,zs+dk*0.12,0);}
+ n3Rail([[x0,hw,zd],[x0-L0*0.0,-hw,zd]],D0*0.2,D0*0.3);
+ /* bañera de popa y plataforma de baño */const zp0=zx(0);tlrBox(g,m,-D0*0.35,0,2*yx(0)*0.95,zmin+(zp0-zmin)*0.28,zmin+(zp0-zmin)*0.34,0);for(const s of [-1,1]){const pts=[];for(let i=0;i<=6;i++){const x=L0*0.16*i/6;pts.push([x,s*yx(x)*0.96,zx(x)]);}n3Rail(pts,D0*0.2,D0*0.3);}
+ /* ojos de buey en el casco */const pt=[];n3HullPorts(pt,H,L0*0.3,L0*0.78,zx(L0*0.5)-D0*0.32,D0*0.07,D0*0.4);n3Boxes(g,m,pt);
+ /* dos hélices con ejes y timones */for(const s of [1,-1]){const y=s*B0*0.18,Rp=D0*0.17,zp=zmin-Rp*0.3+(tlrZk(H,L0*0.08)-zmin)*0.2;n3Pole(g,m,[L0*0.06,y,zp],[L0*0.25,y,tlrZk(H,L0*0.25)+30],Rp*0.1);const pg=new THREE.Group();tlrProp(pg,m,L0*0.06,0,Rp,4,0.3);pg.position.set(0,y,zp);g.add(pg);n3Rudder(g,m,L0*0.045,zp-Rp*0.7,tlrZk(H,L0*0.04)+30,Rp*1.2,y);}}
+/* TRANSATLÁNTICO tipo Titanic: casco con toldilla y castillo, pozos a proa y popa, superestructura de dos cubiertas, cuatro chimeneas inclinadas, dos palos y botes */
+function n3Liner(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>tlrDeckY(H,x),zmin=H.zmin,dk=2900;
+ /* el casco sube una cubierta más salvo en los dos pozos (proa 0,80–0,87 y popa 0,12–0,18) */const wells=[[L0*0.12,L0*0.18],[L0*0.8,L0*0.87]],r=L0*0.006;
+ const top=x=>{let tz=zx(x)+dk+1100;for(const [a,b] of wells){const w=n3sm((x-a)/r)*(1-n3sm((x-b+r)/r));tz-=dk*w;}return tz;};
+ const U=n3Upper(g,m,H,{N:240,top,tum:0,extra:[...wells.flat()]});const zS=tlrDeckMax(H,0,L0)+dk;
+ /* cubierta de la toldilla, de la central y del castillo; mamparos de los pozos */n3Deck(g,m,U,0,wells[0][0],zS,10);n3Deck(g,m,U,wells[0][1],wells[1][0],zS,40);n3Deck(g,m,U,wells[1][1],L0*0.996,zS,12);
+ for(const [a,b] of wells){n3Bulk(g,m,U,a,zx(a)-10,zS);n3Bulk(g,m,U,b,zx(b)-10,zS);}
+ /* superestructura blanca: cubiertas A y de botes, con el puente delante */const s0=L0*0.27,s1=L0*0.77,hw=yx(L0*0.5)*0.9,zA=zS+dk,zB2=zA+dk;
+ tlrBox(g,m,s0,s1,2*hw,zS-10,zA,0);tlrBox(g,m,s0+L0*0.02,s1-L0*0.01,2*hw*0.88,zA,zB2,0);tlrBox(g,m,s0-L0*0.01,s1+L0*0.005,2*hw+400,zA-120,zA+120,0);
+ /* puente y cuartos de oficiales a proa */const bx0=s1-L0*0.05,bx1=s1,B=n3Bridge(g,m,{x0:bx0,x1:bx1,hw:hw*0.55,z0:zB2,h:dk*0.95,rake:0,wing:hw*1.02,mull:9,roofRail:false});void B;
+ /* filas de ventanas y portillos */const win=[];for(const s of [1,-1]){n3Windows(win,s0+L0*0.01,s1-L0*0.01,hw+10,zS+dk*0.55,1400,1200,2600,s);n3Windows(win,s0+L0*0.03,s1-L0*0.02,hw*0.88+10,zA+dk*0.55,1400,1100,3000,s);}
+ const pt=[];for(const k of [0.5,1.5,2.5]) n3HullPorts(pt,H,L0*0.03,L0*0.95,zS-dk*k,450,2600);for(const s of [1,-1]) n3Windows(win,wells[0][1]+3000,wells[1][0]-3000,0,0,0,0,1e9,s);
+ /* portillos en la obra muerta (la cubierta que sube) */for(const s of [1,-1]){const n=90;for(let i=0;i<n;i++){const x=L0*(0.02+0.95*i/n);if(wells.some(([a,b])=>x>a-1500&&x<b+1500)) continue;const z=zS-dk*0.45+dk*0.9,y=U.yAt(x,z);if(y<500) continue;pt.push([x,s*(y+15),z-dk*0.5+dk*0.45,450,90,450]);}}
+ n3Boxes(g,m,pt);n3Boxes(g,m,win);
+ /* barandilla de la cubierta de botes */for(const s of [1,-1]){const pts=[];for(let i=0;i<=20;i++){const x=s0+L0*0.02+(s1-s0-L0*0.03)*i/20;pts.push([x,s*hw*0.88,zB2]);}n3Rail(pts,1100,1800);}
+ /* cuatro chimeneas elípticas, inclinadas hacia popa */const fx=[0.695,0.575,0.455,0.335];for(const f of fx) n3Funnel(g,m,L0*f,0,zB2-10,19000,3650,2950,0.065,0.86);
+ /* ventiladores (tomas de aire) junto a las chimeneas */for(const f of fx) for(const s of [1,-1]){const x=L0*f+5000,y=s*hw*0.55;n3Cyl(g,m,450,450,2600,x,y,zB2+1300,'z',12);const cw=n3Cyl(g,m,700,700,900,x+350,y,zB2+2900,'x',14);cw.userData.noEdge=1;}
+ /* botes salvavidas: grupos a proa y a popa de la cubierta de botes */const zbo=zB2+1500;for(const s of [1,-1]){for(let i=0;i<4;i++) n3Lifeboat(g,m,L0*(0.735-i*0.034),s*(hw*0.88+1700),zbo,9000,false,s);for(let i=0;i<4;i++) n3Lifeboat(g,m,L0*(0.395-i*0.034),s*(hw*0.88+1700),zbo,9000,false,s);}
+ /* palos inclinados hacia popa, con cofa en el de proa; antenas entre los dos */const mf=L0*0.835,mm=L0*0.155,hm=62000,rk=0.07;n3Pole(g,m,[mf,0,zx(mf)],[mf-hm*rk,0,zx(mf)+hm],420);n3Pole(g,m,[mm,0,zx(mm)],[mm-hm*0.9*rk,0,zx(mm)+hm*0.9],420);
+ n3Cyl(g,m,1100,900,1800,mf-hm*0.42*rk,0,zx(mf)+hm*0.42,'z',14);N3.L.push(mf-hm*rk,0,zx(mf)+hm*0.97,mm-hm*0.9*rk,0,zx(mm)+hm*0.88);for(const s of [1,-1]){N3.L.push(mf-hm*rk,0,zx(mf)+hm,mf+L0*0.02,s*yx(mf)*0.9,zS);N3.L.push(mm-hm*0.9*rk,0,zx(mm)+hm*0.9,mm-L0*0.03,s*yx(mm)*0.9,zS);}
+ N3.L.push(mf-hm*rk,0,zx(mf)+hm*0.98,L0*0.995,0,zS+1000);
+ /* grúas de carga en los pozos */for(const [a,b] of wells){const xc=(a+b)/2;for(const s of [1,-1]){n3Cyl(g,m,250,250,4000,xc,s*yx(xc)*0.4,zx(xc)+2000,'z',10);n3Pole(g,m,[xc,s*yx(xc)*0.4,zx(xc)+1000],[xc+(a<L0*0.5?-1:1)*5000,s*yx(xc)*0.4,zx(xc)+6000],180);}}
+ /* tres hélices y el timón */const Rp=3500,zp=zmin+4200;for(const [y,R1,xp] of [[0,Rp*0.85,L0*0.012],[B0*0.27,Rp,L0*0.05],[-B0*0.27,Rp,L0*0.05]]){const pg=new THREE.Group();tlrProp(pg,m,xp,0,R1,y?3:4,0.2);pg.position.set(0,y,zp);g.add(pg);if(y) n3Pole(g,m,[xp,y,zp],[L0*0.16,y*0.75,tlrZk(H,L0*0.16)+200],R1*0.1);}
+ n3Rudder(g,m,-L0*0.002,zmin+600,zx(0)-D0*0.35,9000);}
+/* sustituye la superestructura de los barcos: los nuevos y los mejorados */
+{const a=tlrSup3;tlrSup3=function(){const O=TLR.o,H=TLR.H,d=tlrD();if(!O||!H) return;const F={remol:n3Tug,pesq:n3Trawler,nao:n3Nao,cont:n3Cont,ferry:n3Ferry,yate:n3Yacht,titanic:n3Liner}[d.kind];if(!F) return a();
+ const g=new THREE.Group(),m=tlrMat(tlrTheme().hull);N3.L=[];try{F(g,m,H,d);}catch(e){console.warn(e);}n3Edges(g);
+ for(const o of g.children) if(o.renderOrder===0) o.renderOrder=2;const w=O.skin.material.uniforms.uW.value;g.traverse(o=>{if(o.material&&o.material.uniforms&&o.material.uniforms.uW) o.material.uniforms.uW.value=w;});O.rig=g;O.gh.add(g);D();};}
+try{if(PROF.on()) window.__N3={ctLayout,n3HullY,n3Top,CT};}catch(e){}
+
+/* ===== Laboratorio diédrico · LÁMINA: las tres vistas en una hoja blanca A4 o A3 con marco y cajetín, a escala normalizada,
+   con contorno grueso, aristas vistas finas y ocultas en discontinua muy fina; rotulación técnica inclinada. Sale en PDF vectorial. ===== */
+Object.assign(L,{lam_t:['Lámina','Làmina','Drawing sheet'],lam_fmt:['Formato','Format','Size'],lam_title:['Título','Títol','Title'],lam_name:['Nombre','Nom','Name'],lam_course:['Curso','Curs','Class'],
+ lam_hid:['Aristas ocultas','Arestes ocultes','Hidden edges'],lam_lt:['Línea de tierra','Línia de terra','Ground line'],lam_names:['Nombre de las vistas','Nom de les vistes','View names'],
+ lam_pdf:['Descargar la lámina (PDF)','Descarregar la làmina (PDF)','Download the sheet (PDF)'],lam_pdf_tt:['<b>Lámina en PDF</b><br>Las vistas tal como las proyecta el triedro, en una hoja blanca con marco y cajetín, a la mayor escala normalizada que cabe. Imprime al 100 % para que la escala sea real.','<b>Làmina en PDF</b><br>Les vistes tal com les projecta el tríedre, en un full blanc amb marc i caixetí, a la major escala normalitzada que hi cap. Imprimeix al 100 % perquè l’escala siga real.','<b>Sheet as PDF</b><br>The views as the trihedron projects them, on a white sheet with frame and title block, at the largest standard scale that fits. Print at 100 % so the scale is true.'],
+ lam_none:['Saca el triedro y pon una pieza delante para hacer la lámina.','Trau el tríedre i posa una peça davant per a fer la làmina.','Place the trihedron and a part in front of it to make the sheet.'],
+ lam_sc:['Escala','Escala','Scale'],lam_date:['Fecha','Data','Date'],lam_sys:['Sistema','Sistema','System'],lam_eu:['Europeo','Europeu','First angle'],lam_am:['Americano','Americà','Third angle'],
+ lam_alz:['ALZADO','ALÇAT','FRONT VIEW'],lam_pla:['PLANTA','PLANTA','TOP VIEW'],lam_per:['PERFIL','PERFIL','SIDE VIEW'],lam_def:['Vistas diédricas','Vistes dièdriques','Orthographic views'],
+ lam_prev:['Vista previa: así sale la hoja (blanca, para imprimir)','Vista prèvia: així ix el full (blanc, per a imprimir)','Preview: this is the sheet (white, for printing)']});
+function lamS(){S.lam=S.lam&&typeof S.lam==='object'?S.lam:{};const o=S.lam;if(!o.fmt) o.fmt='A4';if(o.hid==null) o.hid=true;if(o.lt==null) o.lt=true;if(o.vn==null) o.vn=true;return o;}
+const LAM_FMT={A4:[297,210],A3:[420,297]};
+const LAM_SC=[10,5,2,1,0.5,0.2,0.1,0.05,0.02,0.01,0.005,0.002,0.001];
+function lamScTxt(s){return s>=1?`${s}:1`:`1:${Math.round(1/s)}`;}
+/* las vistas en el plano del dibujo, tal como quedan al abatir del todo (mismo orden que en el triedro) */
+function lamData(){let Lb=null;try{Lb=labRoot().lab;}catch(e){}if(!Lb||!Lb.on||!Lb.O) return null;const F=labFrame(Lb);let V=null;try{V=labViews(F,Lb);}catch(e){console.warn(e);return null;}const Hh=F.H;
+ const mp={pv:(u,v)=>[u,v],ph:F.am?(u,v)=>[u,2*Hh-v]:(u,v)=>[u,-v],pp:F.am?(u,v)=>[u-Hh,v]:(u,v)=>[-u,v]},out={am:F.am,H:Hh,L:F.L,views:{}};let n=0;
+ for(const k of ['pv','ph','pp']){const W=V[k],m=mp[k],tr=a=>a.map(s=>{const p=m(s[0],s[1]),q=m(s[2],s[3]);return [p[0],p[1],q[0],q[1]];});out.views[k]={cont:tr(W.cont||[]),vis:tr(W.vis||[]),hid:tr(W.hid||[])};n+=(W.cont||[]).length+(W.vis||[]).length;}
+ return n?out:null;}
+/* la hoja: líneas y textos en milímetros (origen arriba a la izquierda) */
+function lamSheet(){const o=lamS(),D=lamData(),[W,Hs]=LAM_FMT[o.fmt]||LAM_FMT.A4,ln=[],tx=[],M=10,line=(x1,y1,x2,y2,w,dash)=>ln.push({x1,y1,x2,y2,w,dash:dash||null}),text=(x,y,s,str,an,b)=>tx.push({x,y,s,str:String(str),an:an||'start',b:!!b});
+ /* marco y señales de centrado */line(M,M,W-M,M,0.7);line(W-M,M,W-M,Hs-M,0.7);line(W-M,Hs-M,M,Hs-M,0.7);line(M,Hs-M,M,M,0.7);for(const [a,b,c,d] of [[W/2,0,W/2,M],[W/2,Hs-M,W/2,Hs],[0,Hs/2,M,Hs/2],[W-M,Hs/2,W,Hs/2]]) line(a,b,c,d,0.5);
+ /* cajetín (abajo a la derecha) */const cw=o.fmt==='A3'?150:130,ch=30,cx=W-M-cw,cy=Hs-M-ch,r1=12,r2=9;line(cx,cy,W-M,cy,0.5);line(cx,cy,cx,Hs-M,0.5);line(cx,cy+r1,W-M,cy+r1,0.25);line(cx,cy+r1+r2,W-M,cy+r1+r2,0.25);
+ const c2=cx+cw*0.62;line(c2,cy+r1,c2,cy+r1+r2,0.25);const q=[cx+cw*0.22,cx+cw*0.44,cx+cw*0.62];for(const x of q) line(x,cy+r1+r2,x,Hs-M,0.25);
+ const lb=(x,y,k)=>text(x+1.2,y+2.4,1.8,t(k).toUpperCase());const today=new Date().toLocaleDateString(lang==='en'?'en-GB':'es-ES');
+ lb(cx,cy,'lam_title');text(cx+2.5,cy+9.4,4.2,(o.title||App.fileName||t('lam_def')).slice(0,42),'start',true);
+ lb(cx,cy+r1,'lam_name');text(cx+2,cy+r1+7.2,3.2,(o.name||'').slice(0,40));lb(c2,cy+r1,'lam_course');text(c2+2,cy+r1+7.2,3.2,(o.course||'').slice(0,18));
+ const r3=cy+r1+r2;lb(cx,r3,'lam_sc');lb(q[0],r3,'lam_date');text(q[0]+2,r3+7,3,today);lb(q[1],r3,'lam_sys');text(q[2]+(W-M-q[2])/2,r3+6.6,3,'infoGEOMETRIA 3D','middle',true);
+ if(!D){text(W/2,Hs/2,5,t('lam_none'),'middle');return {W,H:Hs,ln,tx,sc:null};}
+ /* símbolo del sistema: tronco de cono y sus dos circunferencias (europeo: las circunferencias a la derecha; americano, a la izquierda) */{const sy=r3+5.6,sx=q[1]+6.2,am=D.am,tz=[[-1.6,-1],[1.6,-1.9],[1.6,1.9],[-1.6,1]],cxs=am?sx-3.6:sx+3.6,txs=am?sx+3.4:sx-3.4;
+  for(let i=0;i<4;i++){const a=tz[i],b=tz[(i+1)%4];line(txs+a[0],sy+a[1],txs+b[0],sy+b[1],0.25);}line(txs-2.4,sy,txs+2.4,sy,0.13,[1.2,0.4,0.2,0.4]);
+  for(const rr of [1,1.9]){const N=28;for(let i=0;i<N;i++){const a=i/N*Math.PI*2,b=(i+1)/N*Math.PI*2;line(cxs+Math.cos(a)*rr,sy+Math.sin(a)*rr,cxs+Math.cos(b)*rr,sy+Math.sin(b)*rr,0.25);}}line(cxs-2.6,sy,cxs+2.6,sy,0.13,[1.2,0.4,0.2,0.4]);line(cxs,sy-2.6,cxs,sy+2.6,0.13,[1.2,0.4,0.2,0.4]);
+  text(q[1]+12.6,r3+6.6,2.3,t(D.am?'lam_am':'lam_eu'));}
+ /* caja de las vistas */let x0=1e18,y0=1e18,x1=-1e18,y1=-1e18;for(const k in D.views) for(const kk of ['cont','vis','hid']) for(const s of D.views[k][kk]){x0=Math.min(x0,s[0],s[2]);x1=Math.max(x1,s[0],s[2]);y0=Math.min(y0,s[1],s[3]);y1=Math.max(y1,s[1],s[3]);}
+ const pad=Math.max(x1-x0,y1-y0)*0.06;if(o.lt){x0=Math.min(x0,0);x1+=pad;}x0-=pad;
+ const ax0=M+8,ay0=M+8,ax1=W-M-8,ay1=cy-6,aw=ax1-ax0,ah=ay1-ay0,need=Math.max((x1-x0)/aw,(y1-y0)/ah);let sc=LAM_SC[LAM_SC.length-1];for(const s of LAM_SC){if(s<=1/need){sc=s;break;}}
+ text(cx+(q[0]-cx)/2,r3+7.2,3.6,lamScTxt(sc),'middle',true);
+ const ox=ax0+(aw-(x1-x0)*sc)/2-x0*sc,oy=ay0+(ah-(y1-y0)*sc)/2+y1*sc,X=x=>ox+x*sc,Y=y=>oy-y*sc;
+ /* línea de tierra con sus dos trazos y la traza del plano de perfil (o, en el americano, las dos líneas de pliegue) */if(o.lt){if(!D.am){const la=X(x0),lbx=X(x1);line(la,Y(0),lbx,Y(0),0.25);for(const xx of [la+3,lbx-3]) line(xx-2.5,Y(0)+1.2,xx+2.5,Y(0)+1.2,0.5);line(X(0),Y(y1)-2,X(0),Y(y0)+2,0.18);}
+  else{line(X(x0),Y(D.H),X(x1),Y(D.H),0.18);line(X(0),Y(y1)-2,X(0),Y(y0)+2,0.18);}}
+ const dash=[1.6,0.8];for(const k in D.views){const V=D.views[k];if(o.hid) for(const s of V.hid) line(X(s[0]),Y(s[1]),X(s[2]),Y(s[3]),0.18,dash);for(const s of V.vis) line(X(s[0]),Y(s[1]),X(s[2]),Y(s[3]),0.3);for(const s of V.cont) line(X(s[0]),Y(s[1]),X(s[2]),Y(s[3]),0.6);}
+ /* nombre de cada vista, debajo de ella */if(o.vn){const nm={pv:'lam_alz',ph:'lam_pla',pp:'lam_per'};for(const k in D.views){let a=1e18,b=-1e18,c=-1e18;for(const kk of ['cont','vis']) for(const s of D.views[k][kk]){a=Math.min(a,s[0],s[2]);b=Math.max(b,s[0],s[2]);c=Math.min(c===-1e18?1e18:c,s[1],s[3]);}if(a>b) continue;text((X(a)+X(b))/2,Y(c)+5.5,2.5,t(nm[k]),'middle');}}
+ return {W,H:Hs,ln,tx,sc};}
+function lamSVG(Sh,cls){const f=v=>+v.toFixed(2);let g='';for(const l of Sh.ln) g+=`<line x1="${f(l.x1)}" y1="${f(l.y1)}" x2="${f(l.x2)}" y2="${f(l.y2)}" stroke-width="${l.w}"${l.dash?` stroke-dasharray="${l.dash.join(' ')}"`:''}/>`;
+ let tt='';for(const x of Sh.tx) tt+=`<text x="${f(x.x)}" y="${f(x.y)}" font-size="${x.s}" text-anchor="${x.an}"${x.b?' font-weight="700"':''}>${x.str.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>`;
+ return `<svg class="${cls||''}" viewBox="0 0 ${Sh.W} ${Sh.H}" xmlns="http://www.w3.org/2000/svg"><rect width="${Sh.W}" height="${Sh.H}" fill="#fff"/><g stroke="#000" stroke-linecap="round" fill="none">${g}</g><g fill="#000" font-family="ISOCPEUR,'Isocp','Arial Narrow',Arial,sans-serif" font-style="italic">${tt}</g></svg>`;}
+/* PDF vectorial: Helvetica inclinada como letra técnica (parecida a la ISOCPEUR) */
+function lamPDF(Sh){const pt=72/25.4,f=v=>(v*pt).toFixed(2),Wp=Sh.W*pt,Hp=Sh.H*pt,P=(x,y)=>`${f(x)} ${(Hp-y*pt).toFixed(2)}`;
+ const enc=s=>{let r='';for(const ch of String(s).normalize('NFC')){const c=ch.charCodeAt(0);if(c===40||c===41||c===92) r+='\\'+ch;else if(c>=32&&c<127) r+=ch;else if(c>=160&&c<256) r+='\\'+c.toString(8).padStart(3,'0');else r+='?';}return r;};
+ let c='1 J 1 j 0 0 0 RG 0 0 0 rg\n';const groups=new Map();for(const l of Sh.ln){const k=l.w+'|'+(l.dash?l.dash.join(','):'');if(!groups.has(k)) groups.set(k,[]);groups.get(k).push(l);}
+ for(const [k,arr] of groups){const [w,ds]=k.split('|');c+=`${(+w*pt).toFixed(2)} w [${ds?ds.split(',').map(v=>(+v*pt).toFixed(2)).join(' '):''}] 0 d\n`;for(const l of arr) c+=`${P(l.x1,l.y1)} m ${P(l.x2,l.y2)} l S\n`;}
+ c+='[] 0 d\n';for(const x of Sh.tx){const fs=x.s/0.72,wEst=x.str.length*fs*0.5*(x.b?1.06:1),dx=x.an==='middle'?-wEst/2:x.an==='end'?-wEst:0;c+=`BT /${x.b?'F2':'F1'} ${(fs*pt*0.72).toFixed(2)} Tf ${(x.x*pt+dx*pt*0.72).toFixed(2)} ${(Hp-x.y*pt).toFixed(2)} Td (${enc(x.str)}) Tj ET\n`;}
+ const E=new TextEncoder(),parts=[],offs=[];let len=0;const add=s=>{const u=E.encode(s);parts.push(u);len+=u.length;},obj=(n,b)=>{offs[n]=len;add(n+' 0 obj\n'+b+'\nendobj\n');};
+ add('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+ obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${Wp.toFixed(2)} ${Hp.toFixed(2)}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`);
+ obj(4,`<< /Length ${E.encode(c).length} >>\nstream\n${c}endstream`);obj(5,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>');obj(6,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>');
+ const xo=len;let x='xref\n0 7\n0000000000 65535 f \n';for(let i=1;i<7;i++) x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';add(x+`trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF\n`);return new Blob(parts,{type:'application/pdf'});}
+/* en el panel del laboratorio diédrico */
+function lamHTML(){const o=lamS(),esc=v=>String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+ const ck=(k,lb)=>`<label class="tchk"><input type="checkbox" data-lamc="${k}" ${o[k]?'checked':''}>${t(lb)}</label>`;
+ return `<div class="tsub" style="margin-top:10px">${t('lam_t')}</div><div class="trow">${['A4','A3'].map(f=>`<button class="tbtn${o.fmt===f?' on':''}" style="flex:1" data-lam="fmt:${f}">${f}</button>`).join('')}</div>
+ <div class="lamf"><label><span>${t('lam_title')}</span><input type="text" data-lamf="title" maxlength="42" value="${esc(o.title)}" placeholder="${esc(App.fileName||t('lam_def'))}"></label><label><span>${t('lam_name')}</span><input type="text" data-lamf="name" maxlength="40" value="${esc(o.name)}"></label><label><span>${t('lam_course')}</span><input type="text" data-lamf="course" maxlength="18" value="${esc(o.course)}"></label></div>
+ ${ck('hid','lam_hid')}${ck('lt','lam_lt')}${ck('vn','lam_names')}
+ <div class="lamprev" data-tip-text="${t('lam_prev')}">${lamSVG(lamSheet(),'lamsvg')}</div>
+ <div class="trow"><button class="tbtn tlrgo" data-lam="pdf" data-tip-text="${t('lam_pdf_tt')}">${typeof ICON!=='undefined'&&ICON.exp?ICON.exp:''}${t('lam_pdf')}</button></div>`;}
+function lamPrev(){const el=document.querySelector('#tray .lamprev');if(el) try{el.innerHTML=lamSVG(lamSheet(),'lamsvg');}catch(e){console.warn(e);}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-lam]');if(!b) return;e.preventDefault();e.stopPropagation();try{snd();}catch(x){}b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');const [a,v]=b.dataset.lam.split(':'),o=lamS();
+ if(a==='fmt'){o.fmt=v;for(const x of document.querySelectorAll('#tray [data-lam^="fmt:"]')) x.classList.toggle('on',x===b);lamPrev();try{saveS();}catch(x){}}
+ else if(a==='pdf'){const Sh=lamSheet();if(!Sh.sc){toast(t('lam_none'));return;}const nm=((o.title||App.fileName||'lamina').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 _-]+/g,'').trim().replace(/\s+/g,'_')||'lamina')+'_'+o.fmt+'.pdf';try{offerDownload(nm,lamPDF(Sh));}catch(x){console.warn(x);toast(t('toast_dlno'));}}},true);
+document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('#tray [data-lamf]');if(!el) return;lamS()[el.dataset.lamf]=el.value;clearTimeout(lamPrev.t);lamPrev.t=setTimeout(()=>{lamPrev();try{saveS();}catch(x){}},250);},true);
+document.addEventListener('change',e=>{const el=e.target.closest&&e.target.closest('#tray [data-lamc]');if(!el) return;e.stopPropagation();lamS()[el.dataset.lamc]=el.checked;lamPrev();try{saveS();}catch(x){}},true);
+/* que escribir en los campos no active atajos del programa */
+document.addEventListener('keydown',e=>{const el=e.target;if(el&&el.matches&&el.matches('#tray [data-lamf]')) e.stopPropagation();},true);
+(function(){const st=document.createElement('style');st.textContent=`#tray .lamf{display:flex;flex-direction:column;gap:5px;margin:6px 0}#tray .lamf label{display:flex;align-items:center;gap:6px;font-size:12px}#tray .lamf span{flex:none;min-width:52px;color:var(--mut)}
+#tray .lamf input{flex:1;min-width:0;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:#fff;color:#111;font:inherit;font-size:12px}
+#tray .lamprev{margin:8px 0;border-radius:6px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.35)}#tray svg.lamsvg{display:block;width:100%;height:auto}`;document.head.appendChild(st);})();
+try{if(PROF.on()) window.__LAM={lamSheet,lamData,lamPDF};}catch(e){}
 
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
@@ -13902,7 +14272,7 @@ const PANEL={
    <div class="tsl"><span>${t('lab_wd')}</span><input type="range" data-lab="wd" min="0.1" max="4" step="0.05" value="${Math.min(labV(L,'wd'),labV(L,'wc'))}"><b data-labv="wd">${Math.min(labV(L,'wd'),labV(L,'wc'))} px</b></div>
    <div class="tsl"><span>${t('lab_wh')}</span><input type="range" data-lab="wh" min="0.1" max="4" step="0.05" value="${Math.min(labV(L,'wh'),labV(L,'wd'),labV(L,'wc'))}"><b data-labv="wh">${Math.min(labV(L,'wh'),labV(L,'wd'),labV(L,'wc'))} px</b></div>
    <div class="tsl"><span>${t('lab_wr')}</span><input type="range" data-lab="wr" min="0.1" max="2" step="0.05" value="${Math.min(labV(L,'wr'),labV(L,'wh'),labV(L,'wd'),labV(L,'wc'))}"><b data-labv="wr">${Math.min(labV(L,'wr'),labV(L,'wh'),labV(L,'wd'),labV(L,'wc'))} px</b></div>
-   <p class="muted tnote">${t('lab_note')}</p>`:(placing?'':`<p class="muted tnote">${t('lab_note1')}</p>`));})()}`)+oblHTML())}`;},
+   ${lamHTML()}<p class="muted tnote">${t('lab_note')}</p>`:(placing?'':`<p class="muted tnote">${t('lab_note1')}</p>`));})()}`)+oblHTML())}`;},
  scenes(){return `<div class="trow"><button class="tbtn" disabled>${ICON.newf}${t('p_addscene')}</button></div>${soonBox()}`;},
  rec(){return `<div class="trow"><button class="tbtn rec${Rec.on?' on':''}" data-tact="rec">${ICON.rec}${Rec.on?t('rec_stop'):t('p_recstart')}</button></div>
   <div class="trow"><button class="tbtn" data-tact="recs">${ICON.list}${t('recs')}</button><button class="tbtn" data-tact="recimp">${ICON.import}${t('m_import')}</button></div>
