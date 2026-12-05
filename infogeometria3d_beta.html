@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.155.5-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.155.6-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.155.5 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.155.6 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.155.5', APP='infoGEOMETRIA3D';
+const VERSION='0.155.6', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4606,7 +4606,7 @@ const finOf=mat=>mat&&mat.fin?mat.fin:gFin();
 function finProps(fin,xr,op){if(!fin) return {};const env=(sz,soft)=>{try{return envCube(sz,soft);}catch(x){return null;}};
  switch(fin){
   case 'sat': return {envMap:env(16,true),reflectivity:0,combine:THREE.MixOperation,userData:{metB:[1.5,0.8,1]}};
-  case 'lac': return {envMap:env(64,false),reflectivity:0,combine:THREE.MixOperation,userData:{metB:[1.2,0.84,1,0.18,0.9]}};
+  case 'lac': return {envMap:env(16,true),reflectivity:0,combine:THREE.MixOperation,userData:{metB:[0.55,0.84,1,0.18,0.9]}};
   case 'bri': return {envMap:env(64,false),reflectivity:0,combine:THREE.MixOperation,userData:{metB:[2.6,0.84,1]}};
   case 'met': return {envMap:env(32,true),reflectivity:.9,combine:THREE.MultiplyOperation};
   case 'mbr': return {envMap:env(32,true),reflectivity:.9,combine:THREE.MultiplyOperation,userData:{metB:[1.25,0.55]}};
@@ -14705,7 +14705,7 @@ PANEL.mat=function(){return matHTML0()+`<div class="tsub">${t('l_bump_mat')}</di
  ${Sel.f.size?`<div class="trow"><button class="tbtn" data-mat="pick">${ICON.select}${t('m_pick')}</button></div>`:''}
  <div class="cfh">${t('m_colors')}</div><div class="mgrid c">${MATPAL.map(c=>`<i data-mat="c:${c}" class="${cm&&!cm.t&&cm.c===c?'on':''}" style="background:${c}" data-tip-text="${c.toUpperCase()}"></i>`).join('')}<label class="mpick" data-tip-text="${t('m_custom')}"><input type="color" data-mk="col" value="${cm&&!cm.t&&cm.c?cm.c:'#4da3d9'}"><span>+</span></label></div>`;
  /* acabado: cómo devuelve la luz (mate, satinado, brillante, metálico, translúcido, espejo); se suma al color o a la textura */
- {const cf=gFin(),FN=['neu','arc','gri','arm','cer','mate','sat','bri','lac','met','mbr','mpu','msa','esp','tra'],ball={neu:'radial-gradient(circle at 34% 30%,#ffffff 0,#ececed 22%,#c9cacd 58%,#97999e 100%)',lac:'radial-gradient(circle at 33% 27%,#ffffff 0,#ffffff 6%,#9fd3ff 11%,#2f8fd8 38%,#1d5f9e 72%,#3f86c4 92%,#16497a 100%)',mbr:'radial-gradient(circle at 35% 30%,#ffffff 0,#ffffff 10%,#e6ebf0 20%,#7d8793 54%,#dde3ea 80%,#5b6470 100%)',mpu:'radial-gradient(circle at 34% 28%,#ffffff 0,#ffffff 14%,#f0f4f8 22%,#6c7682 50%,#f2f5f8 76%,#4a525c 100%)',msa:'radial-gradient(circle at 36% 32%,#ffffff 0,#eef1f4 18%,#9aa3ad 56%,#d3d9df 80%,#6a727c 100%)',mate:'radial-gradient(circle at 35% 30%,#f2f2f2,#a9adb3 70%)',arc:'radial-gradient(circle at 34% 30%,#fbf7f2 0,#ece3dc 22%,#cdbfb5 58%,#a8968b 100%)',gri:'radial-gradient(circle at 42% 14%,#d6d6d8 0,#a4a4a6 16%,#7c7c7e 55%,#3e3e40 100%)',arm:'radial-gradient(circle at 42% 14%,#e2bc9c 0,#c08a66 18%,#946446 58%,#4e3222 100%)',cer:'radial-gradient(circle at 42% 14%,#f6b8a4 0,#d8745c 18%,#a84a3a 58%,#5a2018 100%)',sat:'radial-gradient(circle at 35% 30%,#ffffff 0,#e8e9eb 18%,#a3a8ae 72%)',bri:'radial-gradient(circle at 33% 28%,#ffffff 0,#ffffff 9%,#dfe2e6 16%,#8f969e 74%)',met:'radial-gradient(circle at 35% 30%,#ffffff 0,#cfd6de 14%,#6c7682 52%,#c3ccd6 78%,#545d68 100%)',tra:'radial-gradient(circle at 35% 30%,rgba(255,255,255,.95) 0,rgba(190,215,240,.5) 30%,rgba(120,160,200,.35) 75%)',esp:'radial-gradient(circle at 35% 30%,#ffffff 0,#d8ecff 20%,#7fa6cf 48%,#e9eef3 52%,#9aa3ad 80%)'};
+ {const cf=gFin(),FN=['neu','arc','gri','arm','cer','mate','sat','bri','lac','met','mbr','mpu','msa','esp','tra'],ball={neu:'radial-gradient(circle at 34% 30%,#ffffff 0,#ececed 22%,#c9cacd 58%,#97999e 100%)',lac:'radial-gradient(circle at 33% 27%,#ffffff 0,#ffffff 6%,#eef1f4 11%,#b7bec7 40%,#6f7884 74%,#9aa3ae 92%,#4d555f 100%)',mbr:'radial-gradient(circle at 35% 30%,#ffffff 0,#ffffff 10%,#e6ebf0 20%,#7d8793 54%,#dde3ea 80%,#5b6470 100%)',mpu:'radial-gradient(circle at 34% 28%,#ffffff 0,#ffffff 14%,#f0f4f8 22%,#6c7682 50%,#f2f5f8 76%,#4a525c 100%)',msa:'radial-gradient(circle at 36% 32%,#ffffff 0,#eef1f4 18%,#9aa3ad 56%,#d3d9df 80%,#6a727c 100%)',mate:'radial-gradient(circle at 35% 30%,#f2f2f2,#a9adb3 70%)',arc:'radial-gradient(circle at 34% 30%,#fbf7f2 0,#ece3dc 22%,#cdbfb5 58%,#a8968b 100%)',gri:'radial-gradient(circle at 42% 14%,#d6d6d8 0,#a4a4a6 16%,#7c7c7e 55%,#3e3e40 100%)',arm:'radial-gradient(circle at 42% 14%,#e2bc9c 0,#c08a66 18%,#946446 58%,#4e3222 100%)',cer:'radial-gradient(circle at 42% 14%,#f6b8a4 0,#d8745c 18%,#a84a3a 58%,#5a2018 100%)',sat:'radial-gradient(circle at 35% 30%,#ffffff 0,#e8e9eb 18%,#a3a8ae 72%)',bri:'radial-gradient(circle at 33% 28%,#ffffff 0,#ffffff 9%,#dfe2e6 16%,#8f969e 74%)',met:'radial-gradient(circle at 35% 30%,#ffffff 0,#cfd6de 14%,#6c7682 52%,#c3ccd6 78%,#545d68 100%)',tra:'radial-gradient(circle at 35% 30%,rgba(255,255,255,.95) 0,rgba(190,215,240,.5) 30%,rgba(120,160,200,.35) 75%)',esp:'radial-gradient(circle at 35% 30%,#ffffff 0,#d8ecff 20%,#7fa6cf 48%,#e9eef3 52%,#9aa3ad 80%)'};
   h+=`<div class="cfh">${t('m_fin')}</div><div class="mgrid fin">${FN.map(f=>`<i data-mat="fin:${f}" class="${cf===f?'on':''}" style="background:${ball[f]};border-radius:50%" data-tip-text="<b>${t('fin_'+f)}</b><br>${t('tt_fin_'+f)}<br><i>${t('tt_fin_g')}</i>"></i>`).join('')}</div>`;
   /* translúcido: cuánto deja ver (transparencia) */
   if(cf==='tra'){const tr=Math.round((1-gOp())*100);h+=`<div class="mrow" data-tip-text="${t('tt_m_tr')}"><label>${t('m_tr')}</label><input type="range" data-mk="tr" min="5" max="95" step="5" value="${tr}"><output>${tr} %</output></div>`;}
