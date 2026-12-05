@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.157.6-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.157.7-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.157.6 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.157.7 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.157.6', APP='infoGEOMETRIA3D';
+const VERSION='0.157.7', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4598,7 +4598,7 @@ const clayCap=()=>capTex('arc'),isCap=f=>!!CAPS[f];
 /* topología de los matcaps cálidos (arcilla marrón y cera roja): un tono más oscuro del mismo material (armónico), salvo que el usuario haya elegido su color de topología */
 const topoOfF=(f,st)=>{if(!f||(st!=='shaded'&&st!=='textured')||S.xray) return '';const c=S.custom&&S.custom[S.theme];if(c&&c.topo!==undefined) return '';const k=finOf(f.mat);return CAPS[k]?CAPS[k].topo:'';};
 const ehPush=(f,st,a,b,ty)=>{const k=topoOfF(f,st)+'|'+(ty||'s'),M=MV.ehc||(MV.ehc=new Map());if(!M.has(k)) M.set(k,[]);M.get(k).push(a.x,a.y,a.z,b.x,b.y,b.z);};
-const topoOpAll=v=>{for(const m of [MV.hidMat,...Object.values(MV.hidMatC||{})]) if(m) m.opacity=v;};
+const topoOpAll=v=>{for(const m of [MV.hidMat,...Object.values(MV.hidMatC||{})]) if(m){if(m.userData.tMul) topoMul(m,m.userData.tMul,v);else m.opacity=v;}};
 const clayOK=()=>!!THREE.MeshMatcapMaterial;
 /* acabado efectivo de una cara: el suyo; en el modo ZBrush, las caras sin acabado propio son de arcilla */
 /* acabado general (como el material de ZBrush): afecta en vivo a todas las piezas que no tienen uno propio; se guarda para cada modo de color (en ZBrush, arcilla) */
@@ -4716,14 +4716,14 @@ function rebuildModel(){window.__aoDirty=true;try{glowUpd();}catch(e){}window.__
   /* triangulación real: cada cara se dibuja con triángulos (una caja = 12); aquí se ven tal cual llegan a la tarjeta gráfica */
   if(S.triView){try{const P=pa.array,K=new Set(),tp=[],q=i=>Math.round(P[i]*100)+','+Math.round(P[i+1]*100)+','+Math.round(P[i+2]*100);
    for(let i=0;i+8<P.length;i+=9) for(const [a,b] of [[0,3],[3,6],[6,0]]){const ka=q(i+a),kb=q(i+b),k=ka<kb?ka+'|'+kb:kb+'|'+ka;if(K.has(k)) continue;K.add(k);tp.push(P[i+a],P[i+a+1],P[i+a+2],P[i+b],P[i+b+1],P[i+b+2]);}
-   if(tp.length){if(!MV.triMat) MV.triMat=lmat({color:0xff6a3d,linewidth:1,transparent:true,opacity:.85,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});/* en el color y la opacidad de la topología: liso, sin llamar la atención */try{MV.triMat.color.set(themeVal('topo')||'#9aa3ae');MV.triMat.opacity=clamp((S.topoOp??DEF.topoOp)/100,0.05,1);}catch(x){MV.triMat.color.set('#9aa3ae');}
+   if(tp.length){if(!MV.triMat) MV.triMat=lmat({color:0xff6a3d,linewidth:1,transparent:true,opacity:.85,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});/* en el color y la opacidad de la topología: liso, sin llamar la atención */try{MV.triMat.color.set(themeVal('topo')||'#9aa3ae');MV.triMat.opacity=clamp((S.topoOp??DEF.topoOp)/100,0.05,1);try{topoMul(MV.triMat,themeVal('topo')||'#9aa3ae',MV.triMat.opacity);}catch(x){}}catch(x){MV.triMat.color.set('#9aa3ae');}
     const gt=new LineSegmentsGeometry();gt.setPositions(tp);const lt=new LineSegments2(gt,MV.triMat);lt.userData.keepMat=true;lt.renderOrder=4;MV.group.add(lt);}
    MV.triN_=P.length/9;}catch(e){console.warn(e);}}
  }
  if(MV.ehc&&MV.ehc.size){const mk=()=>lmat({color:0x9aa4b0,linewidth:1,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1.5});
   /* la topología va un punto por detrás de las aristas vivas: donde se cruzan, manda el contorno negro; con matcap, en un tono oscuro del material */
   for(const [kk,P] of MV.ehc){if(!P.length) continue;const [k,ty]=kk.split('|');let mt;/* topología: línea continua fina, como siempre */const DSH=!!S.topoDash,du=(typeof eu==='number'&&eu>0?eu:20),ds=DSH?(ty==='h'?[du*1.4,du*1.4]:[du*0.7,du*0.7]):(ty==='h'?[60,30]:[14,14]);const key2=(k||'_')+'|'+ty+(DSH?'|d'+Math.round(du*10):'');MV.hidMatC=MV.hidMatC||{};if(!MV.hidMatC[key2]){MV.hidMatC[key2]=mk();MV.hidMatC[key2].dashed=DSH;MV.hidMatC[key2].dashSize=ds[0];MV.hidMatC[key2].gapSize=ds[1];MV.hidMatC[key2].needsUpdate=true;}mt=MV.hidMatC[key2];/* geometría oculta (O): discontinua, en el color de las aristas */if(DSH) mt.color.set(themeVal('edge')||'#1c2536');else if(!k){MV.hidMat=mt;mt.color.set(themeVal('topo'));}else mt.color.set(k);
-   mt.resolution.copy(MV.edgeMat.resolution);mt.opacity=DSH?0.55:clamp((S.topoOp??DEF.topoOp)/100,0.05,1);const gh=new LineSegmentsGeometry();gh.setPositions(P);const lh=new LineSegments2(gh,mt);try{lh.computeLineDistances();}catch(x){}lh.renderOrder=-2;lh.userData.keepMat=true;MV.group.add(lh);}}MV.ehc=null;
+   mt.resolution.copy(MV.edgeMat.resolution);mt.opacity=DSH?0.55:clamp((S.topoOp??DEF.topoOp)/100,0.05,1);if(!DSH) try{topoMul(mt,k||themeVal('topo')||'#9aa3ae',mt.opacity);}catch(x){}const gh=new LineSegmentsGeometry();gh.setPositions(P);const lh=new LineSegments2(gh,mt);try{lh.computeLineDistances();}catch(x){}lh.renderOrder=-2;lh.userData.keepMat=true;MV.group.add(lh);}}MV.ehc=null;
  for(const B of EST.values()){if(!B.p.length) continue;const g=new LineSegmentsGeometry();g.setPositions(B.p);const w=B.st.w!=null?+B.st.w:S.edge;const l=new LineSegments2(g,lmat({color:new THREE.Color(B.st.c||(themeVal('edge')||'#1c2536')),linewidth:Math.max(0.5,w),transparent:w<0.5,opacity:w<0.5?w/0.5:1}));l.renderOrder=2;MV.group.add(l);}
  if(__J[15].length){const g=new LineSegmentsGeometry();g.setPositions(__J[15]);MV.group.add(new LineSegments2(g,MV.edgeMat));
   if(S.backEdges&&st!=='wire'&&!S.xray){try{const du=(typeof eu==='number'&&eu>0?eu:20);MV.backMat.dashSize=du*1.25;MV.backMat.gapSize=du*0.95;}catch(x){}const g2=new LineSegmentsGeometry();g2.setPositions(__J[15]);const l=new LineSegments2(g2,MV.backMat);l.computeLineDistances();l.renderOrder=-1;MV.group.add(l);}}
@@ -14110,6 +14110,15 @@ try{CMDS.flipdiag={key:'cmd_flipd',apply:(m,p)=>{let n=0;const out=[];for(const 
 
 
 Object.assign(L,{l_reset:['Restaurar posición inicial','Restaurar posició inicial','Restore initial position'],l_reset_tt:['<b>Restaurar posición inicial</b><br>Vuelve a poner el sol como al abrir el programa: azimut 315° y altitud 40° (luz desde atrás a la izquierda, la sombra cae hacia delante)','<b>Restaurar posició inicial</b><br>Torna a posar el sol com en obrir el programa: azimut 315° i altitud 40°','<b>Restore initial position</b><br>Puts the sun back as when the program opens: azimuth 315° and altitude 40°']});
+
+
+/* líneas de topología y de triángulos: en sombreado, oscurecen el tono de la cara de debajo (su color, a su opacidad), así se leen igual en una cara clara, media u oscura.
+   En rayos X y alambre (detrás está el fondo, no una cara) siguen con su color normal */
+function topoMul(mt,col,op){if(!mt) return;mt.userData.tMul=col;const xr=!!S.xray||(S.faceStyle||'shaded')==='wire';
+ if(xr){if(mt.blending!==THREE.NormalBlending){mt.blending=THREE.NormalBlending;mt.needsUpdate=true;}mt.color.set(col);mt.opacity=op;return;}
+ const c=new THREE.Color(col),h=c.getHexString(),q=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255),o=Math.max(0.05,Math.min(1,+op||0.5)),m=q.map(v=>Math.max(0,Math.min(1,1-o*(1-v*0.72))));
+ mt.color.set('#'+m.map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join(''));mt.opacity=1;mt.transparent=true;
+ if(mt.blending!==THREE.CustomBlending||mt.blendSrc!==THREE.ZeroFactor){mt.blending=THREE.CustomBlending;mt.blendEquation=THREE.AddEquation;mt.blendSrc=THREE.ZeroFactor;mt.blendDst=THREE.SrcColorFactor;mt.needsUpdate=true;}}
 
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
