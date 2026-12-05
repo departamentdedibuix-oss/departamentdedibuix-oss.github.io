@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.138.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.139.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.138.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.139.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.138.1', APP='infoGEOMETRIA3D';
+const VERSION='0.139.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -10805,7 +10805,7 @@ function tlrGeom(H){const O=TLR.o,n=H.n,M=H.M,M1=M+1,R=H.R,X=H.X,NV=n*M1,lo=new 
   if(H.hb[i]===0){const sx=lo[o]+hi[o],sy=lo[o+1]+hi[o+1],sz=lo[o+2]+hi[o+2],l=Math.hypot(sx,sy,sz)||1;let x=sx/l,y=sy/l,z=sz/l;if(x*x-y*y+z*z>C35){const l2=Math.hypot(x,z)||1;x/=l2;z/=l2;y=0;}lo[o]=hi[o]=x;lo[o+1]=hi[o+1]=y;lo[o+2]=hi[o+2]=z;continue;}
   const sx=lo[o]+hi[o],sy=lo[o+1]+hi[o+1],sz=lo[o+2]+hi[o+2];nrm(lo,o);nrm(hi,o);
   if(!(H.hard&&j%4===0)||lo[o]*hi[o]+lo[o+1]*hi[o+1]+lo[o+2]*hi[o+2]>C35){const l=Math.hypot(sx,sy,sz)||1;lo[o]=hi[o]=sx/l;lo[o+1]=hi[o+1]=sy/l;lo[o+2]=hi[o+2]=sz/l;}}
- const key=n+'|'+M,nsk=H.sk+((H.nt1||H.nt)-H.dk);let gs=O.skin.geometry,gd=O.deck.geometry;
+ const nsk=H.sk+((H.nt1||H.nt)-H.dk),key=n+'|'+M+'|'+nsk+'|'+(H.dk-H.sk);let gs=O.skin.geometry,gd=O.deck.geometry;
  if(O.key!==key){O.key=key;gs.dispose();gd.dispose();gs=O.skin.geometry=new THREE.BufferGeometry();gd=O.deck.geometry=new THREE.BufferGeometry();
   gs.setAttribute('position',new THREE.BufferAttribute(new Float32Array(nsk*9),3));gs.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nsk*9),3));
   gd.setAttribute('position',new THREE.BufferAttribute(new Float32Array((H.dk-H.sk)*9),3));gd.setAttribute('normal',new THREE.BufferAttribute(new Float32Array((H.dk-H.sk)*9),3));}
@@ -10820,7 +10820,7 @@ function tlrGeom(H){const O=TLR.o,n=H.n,M=H.M,M1=M+1,R=H.R,X=H.X,NV=n*M1,lo=new 
  /* líneas: cuadernas (con su bao), regala, quilla y codillos */
  const rb=[],ed=[],d=tlrD(),seg=(A,i,j,i2,j2,s)=>A.push(X[i],s*R[(i*M1+j)*2],R[(i*M1+j)*2+1],X[i2],s*R[(i2*M1+j2)*2],R[(i2*M1+j2)*2+1]);
  if(d.ribs!==false) for(let i=0;i<n;i++){for(let j=0;j<M;j++){seg(rb,i,j,i,j+1,1);if(H.hb[i]>0) seg(rb,i,j,i,j+1,-1);}if(H.hb[i]>0) rb.push(X[i],R[(i*M1+M)*2],H.zd[i],X[i],-R[(i*M1+M)*2],H.zd[i]);}
- for(let i=0;i<n-1;i++){seg(ed,i,M,i+1,M,1);seg(ed,i,M,i+1,M,-1);seg(ed,i,0,i+1,0,1);if(H.hard) for(let j=4;j<M;j+=4){const o=(i*M1+j)*3;if(lo[o]*hi[o]+lo[o+1]*hi[o+1]+lo[o+2]*hi[o+2]<=C35){seg(ed,i,j,i+1,j,1);seg(ed,i,j,i+1,j,-1);}}}
+ for(let i=0;i<n-1;i++){if(!H.sub){seg(ed,i,M,i+1,M,1);seg(ed,i,M,i+1,M,-1);seg(ed,i,0,i+1,0,1);}if(H.hard) for(let j=4;j<M;j+=4){const o=(i*M1+j)*3;if(lo[o]*hi[o]+lo[o+1]*hi[o+1]+lo[o+2]*hi[o+2]<=C35){seg(ed,i,j,i+1,j,1);seg(ed,i,j,i+1,j,-1);}}}
  for(const i of [0,n-1]) if(H.hb[i]>0||H.zd[i]-H.zk[i]>1){for(let j=0;j<M;j++){seg(ed,i,j,i,j+1,1);if(H.hb[i]>0) seg(ed,i,j,i,j+1,-1);}if(H.hb[i]>0) ed.push(X[i],R[(i*M1+M)*2],H.zd[i],X[i],-R[(i*M1+M)*2],H.zd[i]);}
  /* topología: todas las aristas de la malla que no son cuaderna ni canto vivo (las líneas de agua a lo largo de la eslora y, con las cuadernas ocultas, también las secciones) */const tp=[];for(let i=0;i<n-1;i++) for(let j=1;j<M;j++){if(H.hard&&j%4===0){const o=(i*M1+j)*3;if(lo[o]*hi[o]+lo[o+1]*hi[o+1]+lo[o+2]*hi[o+2]<=C35) continue;}seg(tp,i,j,i+1,j,1);seg(tp,i,j,i+1,j,-1);}
  if(d.ribs===false) for(let i=1;i<n-1;i++) for(let j=0;j<M;j++){seg(tp,i,j,i,j+1,1);seg(tp,i,j,i,j+1,-1);}
@@ -10998,9 +10998,9 @@ Object.assign(L,{tlr_rig:['Aparejo y apéndices','Aparell i apèndixs','Rig and 
  tlr_w_ko:['El viento lo tumba: el par escorante supera al adrizante máximo. Reduce vela o pon más lastre.','El vent el tomba: el parell escorant supera l’adreçant màxim. Redueix vela o posa més llast.','The wind knocks it down: the heeling moment beats the maximum righting one. Reduce sail or add ballast.'],
  tlr_kn:['nudos','nusos','knots'],tlr_rig_note:['El volumen de la orza y del timón es pequeño y no se cuenta en la flotación; su peso va en el lastre.','El volum de l’orsa i del timó és xicotet i no es compta en la flotació; el seu pes va en el llast.','The volume of the keel and rudder is small and not counted for buoyancy; their weight is in the ballast.']});
 function tlrRigDef(d){const r=v=>Math.round(v/50)*50;return {mh:r(d.L*1.22),E:r(d.L*0.38),mx:0.6,kd:r(Math.max(d.D*0.9,d.L*0.14)),kb:Math.round(d.W*0.5/10)*10,rd:r(Math.max(d.D*0.7,d.L*0.1))};}
-function tlrShopNow(){try{const v=S.tlrShop;return ['casco','velero','sub'].includes(v)?v:'casco';}catch(e){return 'casco';}}
-function tlrKindFix(d){if(!d) return d;const k=tlrShopNow();if(k==='velero'){d.kind='velero';if(!d.rig||!(d.rig.mh>0)) d.rig=tlrRigDef(d);}else if(k==='casco'){d.kind='casco';}else if(k==='sub'){d.kind='sub';if(d.tk==null) d.tk=0;d.cat=0;}return d;}
-function tlrShopPreset(v){if(v==='velero'){const d=tlrPreset('velero');d.kind='velero';d.W=2600;d.kg=820;d.rig=tlrRigDef(d);d.rig.kb=1400;return d;}if(v==='sub'&&typeof tlrSubPreset==='function') return tlrSubPreset();const d=tlrPreset('bote');d.kind='casco';return d;}
+function tlrShopNow(){try{const v=S.tlrShop;return ['casco','cat','velero','sub','remol','pesq','nao'].includes(v)?v:'casco';}catch(e){return 'casco';}}
+function tlrKindFix(d){if(!d) return d;const k=tlrShopNow();if(k==='velero'){d.kind='velero';if(!d.rig||!(d.rig.mh>0)) d.rig=tlrRigDef(d);}else if(k==='casco'){d.kind='casco';d.cat=0;}else if(k==='cat'){d.kind='cat';if(!(d.cat>0)) d.cat=Math.round(d.B*3/50)*50;}else if(k==='remol'||k==='pesq'||k==='nao'){d.kind=k;d.cat=0;if(k==='nao'&&d.nv!=='car') d.nv='nao';}else if(k==='sub'){d.kind='sub';if(d.tk==null) d.tk=0;d.cat=0;d.D=d.B;if(!(d.sbw>0)) d.sbw=0.16;if(!(d.stl>0)) d.stl=0.36;}return d;}
+function tlrShopPreset(v){if(v==='velero'){const d=tlrPreset('velero');d.kind='velero';d.W=2600;d.kg=820;d.rig=tlrRigDef(d);d.rig.kb=1400;return d;}if(v==='sub'&&typeof tlrSubPreset==='function') return tlrSubPreset();if(['cat','remol','pesq','nao'].includes(v)){const d=tlrPreset(v);d.kind=v;if(v==='nao') d.nv='nao';return d;}const d=tlrPreset('bote');d.kind='casco';return d;}
 function tlrShopSet(v){const cur=tlrShopNow();if(v===cur) return;try{S.tlrK=S.tlrK||{};S.tlrK[cur]=tlrClone(tlrD());}catch(e){}S.tlrShop=v;let nd=S.tlrK&&S.tlrK[v];if(!tlrValid(nd)) nd=tlrShopPreset(v);TLR.d=tlrKindFix(tlrClone(nd));
  TLR.mode='design';TLR.anim=null;TLR.fl=null;TLR.H=null;TLR.hi=-1;TLR.wind=0;TLR.heel=0;try{tlrSeaReset();}catch(e){}try{TVW.key='';TVW.cam=null;}catch(e){}tlrUpdate();tlrRender();tlrSvgFix();tlrFit();tlrSave();D();}
 /* peso y centro de gravedad con el lastre (el bulbo, al fondo de la orza) */
@@ -11041,7 +11041,7 @@ function tlrRigView(){const d=tlrD(),H=TLR.H,W=TLR_W,r=d.rig;if(!r) return '<g d
  o+=tlrDimV(W-6,f(Y(zd)),f(Y(zd+r.mh)),tlrM(r.mh));return `<g data-h="${Hh}">${o}</g>`;}
 /* en el 3D: mástil, botavara, velas, orza con bulbo y timón (en el grupo del casco: escoran con él) */
 function tlrRig3(){const O=TLR.o,H=TLR.H,d=tlrD();if(!O||!H) return;if(O.rig){O.gh.remove(O.rig);O.rig.traverse(o=>{try{o.geometry&&o.geometry.dispose();o.material&&o.material.dispose&&o.material.dispose();}catch(e){}});O.rig=null;}
- if(d.kind==='sub'){tlrSub3();return;}if(d.kind!=='velero'||!d.rig) return;const r=d.rig,P=tlrRigX(d),g=new THREE.Group(),zd=tlrDeckZ(H,P.xm),rm=Math.max(22,d.L*0.0045),th=tlrTheme();
+ try{tlrPaint();}catch(e){console.warn(e);}if(d.kind==='sub'){tlrSub3();return;}if(TLR_SUP[d.kind]){tlrSup3();return;}if(d.kind!=='velero'||!d.rig) return;const r=d.rig,P=tlrRigX(d),g=new THREE.Group(),zd=tlrDeckZ(H,P.xm),rm=Math.max(22,d.L*0.0045),th=tlrTheme();
  const dark=tlrMat('#3a3f47'),lead=tlrMat('#4c525b'),hullc=tlrMat(th.hull),sail=new THREE.MeshBasicMaterial({color:0xf6f3ec,transparent:true,opacity:0.86,side:THREE.DoubleSide});
  const mast=new THREE.Mesh(new THREE.CylinderGeometry(rm*0.8,rm,r.mh,14),dark);mast.rotation.x=Math.PI/2;mast.position.set(P.xm,0,zd+r.mh/2);g.add(mast);
  const zb0=zd+0.08*r.mh,boom=new THREE.Mesh(new THREE.CylinderGeometry(rm*0.7,rm*0.7,r.E,10),dark);boom.rotation.z=Math.PI/2;boom.position.set(P.xm-r.E/2,0,zb0);g.add(boom);
@@ -11068,7 +11068,7 @@ Object.assign(L,{tlr_cat:['Cascos','Cascos','Hulls'],tlr_cat1:['Uno','Un','One']
  tlr_tk_xn:['Pesa casi lo mismo que el agua que desaloja: se queda a la profundidad que quiera (flotabilidad neutra).','Pesa quasi el mateix que l’aigua que desallotja: es queda a la profunditat que vulga (flotabilitat neutra).','It weighs almost the same as the water it displaces: it stays at any depth (neutral buoyancy).'],
  tlr_tk_xb:['Pesa más que el agua que desaloja: baja hasta el fondo. Vacía un poco los tanques.','Pesa més que l’aigua que desallotja: baixa fins al fons. Buida una mica els tancs.','It weighs more than the water it displaces: it sinks to the bottom. Empty the tanks a little.'],
  tlr_tk_xs:['Sumergido no hay flotación ni metacentro: se mantiene derecho si G queda por debajo de B (el centro del volumen).','Submergit no hi ha flotació ni metacentre: es manté dret si G queda per davall de B (el centre del volum).','Submerged there is no waterplane nor metacentre: it stays upright if G is below B (the centre of volume).']});
-TLR_PRE.sub={L:12000,B:2000,D:2000,n:21,hard:false,vbow:0,W:20000,kg:840,
+TLR_PRE.sub={L:14000,B:1800,D:1800,n:23,hard:false,vbow:0,W:20000,kg:840,
  keel:[[0,1],[0.2,0.12],[0.5,0],[0.84,0.1],[1,0.5]],sheer:[[0,0.5],[0.5,1],[1,0.5]],
  plan:[[0,0.02],[0.2,0.78],[0.5,1],[0.84,0.82],[1,0]],sec:[[0,0],[0.7,0.15],[1,0.5],[0.7,0.85],[0.02,1]]};
 function tlrSubPreset(){const d=tlrPreset('sub');d.kind='sub';d.tk=0;d.cat=0;try{const H=tlrBuild(d),Vt=tlrCut(H.T,H.nt,0,0,1,H.zmax+1).V*1e-9*1000;d.W=Math.round(Vt*0.93/10)*10;}catch(e){}d.kg=Math.round(d.D*0.42);return d;}
@@ -11080,14 +11080,9 @@ function tlrCat3(){const O=TLR.o,H=TLR.H;if(!O||!H) return;const c=H.cat||0;
  for(const k of ['ribs','topo','edges','hi']){const l=O[k];if(!l||l.userData.twc===c) continue;l.position.y=c;for(const ch of [...l.children]) l.remove(ch);if(c){const t2=l.clone(false);t2.position.set(0,-2*c,0);l.add(t2);}l.userData.twc=c;}
  if(O.brg){O.gh.remove(O.brg);O.brg.geometry.dispose();O.brg=null;}
  if(c){const d=tlrD(),x0=d.L*0.2,x1=d.L*0.82,zt=Math.min(tlrDeckZ(H,x0),tlrDeckZ(H,x1),tlrDeckZ(H,d.L*0.5)),th=Math.max(40,d.D*0.08),w=2*c;const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,w,th),O.deck.material);m.position.set((x0+x1)/2,0,zt-th/2);m.renderOrder=3;O.gh.add(m);O.brg=m;}}
-function tlrCatHTML(d){const on=d.cat>0;let h=`<div class="labopt" data-tip="tlr_cat_tt"><span>${t('tlr_cat')}</span><div class="trow"><button class="tbtn tlrb${on?'':' on'}" data-tlb="cat:0">${t('tlr_cat1')}</button><button class="tbtn tlrb${on?' on':''}" data-tlb="cat:1">${t('tlr_cat2')}</button></div></div>`;
- if(on){const mn=Math.round(d.B*1.1/50)*50,mx=Math.round(d.B*4/50)*50;h+=`<div class="tsl" data-tip="tlr_sep_tt"><span>${t('tlr_sep')}</span><input type="range" data-tlr="sep" min="${mn}" max="${mx}" step="50" value="${Math.max(mn,d.cat)}"><b data-tlv="sep">${tlrM(Math.max(mn,d.cat))}</b></div><p class="labdni">${t('tlr_cat_note')}</p>`;}return h;}
+function tlrCatHTML(d){const mn=Math.round(d.B*1.1/50)*50,mx=Math.round(d.B*5/50)*50,v=Math.min(mx,Math.max(mn,d.cat||mn));return `<p class="labdni">${t('tlr_cat_shop')}</p><div class="tsl" data-tip="tlr_sep_tt"><span>${t('tlr_sep')}</span><input type="range" data-tlr="sep" min="${mn}" max="${mx}" step="50" value="${v}"><b data-tlv="sep">${tlrM(v)}</b></div><p class="labdni">${t('tlr_cat_note')}</p>`;}
 /* submarino en el 3D: torreta y timones de cola en cruz */
-function tlrSub3(){const O=TLR.o,H=TLR.H,d=tlrD();if(!O||!H) return;const g=new THREE.Group(),dark=tlrMat('#3c424b');
- const xt=d.L*0.6,lt=d.L*0.12,wt=Math.max(80,d.B*0.12),ht=d.D*0.36,zt=tlrDeckZ(H,xt);const tw=new THREE.Mesh(new THREE.BoxGeometry(lt,wt,ht),dark);tw.position.set(xt,0,zt+ht/2-d.D*0.04);g.add(tw);
- const pl=new THREE.Mesh(new THREE.BoxGeometry(lt*0.45,d.B*0.55,wt*0.25),dark);pl.position.set(xt+lt*0.1,0,zt+ht*0.62);g.add(pl);
- const xf=d.L*0.05,zc=(H.zk[0]+H.zd[0])/2||d.D/2,fl=d.L*0.07;const fv=new THREE.Mesh(new THREE.BoxGeometry(fl,wt*0.3,d.D*0.95),dark);fv.position.set(xf,0,zc);g.add(fv);const fh=new THREE.Mesh(new THREE.BoxGeometry(fl,d.B*0.95,wt*0.3),dark);fh.position.set(xf,0,zc);g.add(fh);
- dark.uniforms.uW.value=O.skin.material.uniforms.uW.value;O.rig=g;O.gh.add(g);D();}
+/* el submarino en 3D: en boats.js */
 function tlrTankHTML(){const d=tlrD();return `<div class="tsub">${t('tlr_tk')}</div><div class="tsl" data-tip="tlr_tk_tt"><span>${t('tlr_tk_f')}</span><input type="range" data-tlr="tk" min="0" max="100" step="1" value="${d.tk||0}"><b data-tlv="tk">${d.tk||0} %</b></div><div data-tlsub>${tlrSubInfo()}</div>`;}
 function tlrSubState(F){const d=tlrD(),r=tlrWt(d)/Math.max(1,F.Dmax);return !F.sink?'':r<=1.02?'tlr_st_subn':'tlr_st_subb';}
 function tlrSubInfo(){const d=tlrD(),F=TLR.fl,H=TLR.H;if(!F||!H) return '';const kg=v=>tlrN(v,0)+' kg',row=(k,v,cl)=>`<span>${t(k)}</span><b${cl?' class="'+cl+'"':''}>${v}</b>`,Dm=tlrVt(H)*1e-9*(d.salt?1025:1000);
@@ -11116,15 +11111,15 @@ function tlrSeaMask(H,d){const cA=H.cat||0,x0=-0.1*d.L,x1=1.1*d.L,yh=(d.B/2+cA)*
  const tx=new THREE.CanvasTexture(cv);tx.needsUpdate=true;return {tx,box:new THREE.Vector4(x0,-yh,x1,yh)};}
 function tlrSeaMesh(){const O=TLR.o,H=TLR.H,d=tlrD();if(!O||!H) return null;if(O.wave&&O.wave.userData.H===H) return O.wave;if(O.wave){O.gw.remove(O.wave);O.wave.geometry.dispose();O.wave.material.dispose();O.wave=null;}
  const cA=H.cat||0,Wx=d.L*2.6,Wy=Math.max((d.B+2*cA)*3,d.L*1.4),mk=tlrSeaMask(H,d);
- const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{uT:{value:0},uA:{value:0},uK:{value:0},uOm:{value:0},uDir:{value:new THREE.Vector2(1,0)},uPos:{value:new THREE.Vector3()},uM:{value:mk.tx},uMB:{value:mk.box},uC:{value:new THREE.Color(TLR_COL.wat)},uOp:{value:0.42},uV:{value:0},uLam:{value:1},uBow:{value:d.L},uSt:{value:0},uLen:{value:d.L},uYc:{value:0}},
-  vertexShader:`uniform float uT,uA,uK,uOm;uniform vec2 uDir;uniform vec3 uPos;varying vec2 vL;varying float vH;void main(){vec3 p=position;vec2 L=p.xy+uPos.xy;float h=uA*sin(uK*dot(L,uDir)+uOm*uT);p.z+=h;vL=L;vH=h;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}`,
-  fragmentShader:`uniform sampler2D uM;uniform vec4 uMB;uniform vec3 uC;uniform float uOp,uA,uV,uLam,uBow,uSt,uLen,uT,uYc;varying vec2 vL;varying float vH;
+ const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{...tlrMaskU(),uT:{value:0},uA:{value:0},uK:{value:0},uOm:{value:0},uDir:{value:new THREE.Vector2(1,0)},uPos:{value:new THREE.Vector3()},uM:{value:mk.tx},uMB:{value:mk.box},uC:{value:new THREE.Color(TLR_COL.wat)},uOp:{value:0.42},uV:{value:0},uLam:{value:1},uBow:{value:d.L},uSt:{value:0},uLen:{value:d.L},uYc:{value:0}},
+  vertexShader:`uniform float uT,uA,uK,uOm;uniform vec2 uDir;uniform vec3 uPos;varying vec2 vL;varying float vH;varying vec3 vW;void main(){vec3 p=position;vec2 L=p.xy+uPos.xy;float h=uA*sin(uK*dot(L,uDir)+uOm*uT);p.z+=h;vL=L;vH=h;vW=(modelMatrix*vec4(p,1.0)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}`,
+  fragmentShader:TLR_MASK_GLSL+`varying vec3 vW;uniform sampler2D uM;uniform vec4 uMB;uniform vec3 uC;uniform float uOp,uA,uV,uLam,uBow,uSt,uLen,uT,uYc;varying vec2 vL;varying float vH;
   float wk(float x0){float s=x0-vL.x;if(s<=0.) return 0.;float r=abs(vL.y-uYc),e=.3535*s;float w=smoothstep(e*1.1,e*.85,r);float tr=pow(max(0.,cos(6.2832*s/uLam)),6.)*w*(1.-.7*r/(e+1.));float dv=exp(-pow((r-e)/(.06*s+uLen*.03),2.))*(.55+.45*cos(6.2832*(s*1.35+r*.8)/uLam));return (tr*.7+dv)*exp(-s/(uLen*5.));}
-  void main(){vec2 uv=(vL-uMB.xy)/(uMB.zw-uMB.xy);if(uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.&&texture2D(uM,uv).r>.5) discard;vec3 c=uC;float a=uOp;
+  void main(){if(tlrIn(vW)) discard;vec3 c=uC;float a=uOp;
    if(uA>0.){float k=vH/uA;c=mix(c*.72,mix(c,vec3(1.),.4),k*.5+.5);a=uOp+.1*k;}
    if(uV>0.){float f=min(1.,wk(uBow)+.55*wk(uSt));float rp=.5+.5*sin((vL.x+uT*uV)*.0031+sin(vL.y*.0023)*2.);c*=.93+.1*rp;c=mix(c,vec3(.95,.98,1.),f*.8);a=max(a,.35+f*.5);}
    gl_FragColor=vec4(c,a);}`});
- const m=new THREE.Mesh(new THREE.PlaneGeometry(Wx,Wy,220,130),mat);m.renderOrder=8;m.frustumCulled=false;m.userData.H=H;O.gw.add(m);O.wave=m;return m;}
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(Wx,Wy,220,130),mat);m.renderOrder=8;m.frustumCulled=false;m.userData.H=H;tlrMaskSet(mat.uniforms);m.onBeforeRender=()=>{try{tlrMaskFrame(mat.uniforms);}catch(e){}};O.gw.add(m);O.wave=m;return m;}
 function tlrSeaStart(){const on=tlrSeaOn();if(on&&!TLR.seaRaf){TLR.seaT0=performance.now();TLR.seaBase=null;const tick=()=>{if(!tlrSeaOn()||!TLR.on){TLR.seaRaf=0;tlrSeaStop();return;}try{tlrSeaFrame();}catch(e){console.warn(e);TLR.seaRaf=0;return;}TLR.seaRaf=requestAnimationFrame(tick);};TLR.seaRaf=requestAnimationFrame(tick);}
  else if(!on) tlrSeaStop();try{const e=document.querySelector('#tray [data-tlsea]');if(e) e.innerHTML=tlrSeaInfo();}catch(e){}}
 function tlrSeaStop(){if(TLR.seaRaf){cancelAnimationFrame(TLR.seaRaf);TLR.seaRaf=0;}const O=TLR.o;if(O&&O.wave){O.wave.visible=false;}TLR.seaBase=null;if(O&&TLR.mode==='launch'&&TLR.fl){try{tlrPose();}catch(e){}}D();}
@@ -11153,6 +11148,180 @@ function tlrSeaHTML(){const S2=TLR.sea,F=TLR.fl;if(!F||F.sink) return '';const b
  return `<div class="tsub">${t('tlr_sea')}</div><div class="tsl" data-tip="tlr_swh_tt"><span>${t('tlr_swh')}</span><input type="range" data-tlr="swh" min="0" max="25" step="1" value="${Math.round(S2.H*10)}"><b data-tlv="swh">${tlrN(S2.H,1)} m</b></div><div class="trow">${b('p','tlr_sdp')}${b('c','tlr_sdc')}</div>`
   +`<div class="tsl" data-tip="tlr_spd_tt"><span>${t('tlr_spd')}</span><input type="range" data-tlr="spd" min="0" max="30" step="0.5" value="${S2.V}"><b data-tlv="spd">${tlrN(S2.V,1)} ${t('tlr_kn')}</b></div><div data-tlsea>${tlrSeaInfo()}</div>`;}
 if(PROF.on()) try{window.__SEA={tlrSeaFrame,tlrSeaInfo,tlrSeaStart,tlrLwl};}catch(e){}
+/* ===== Ingeniería naval · TIPOS DE BARCO: submarino de revolución, remolcador, pesquero, nao y carabela; pintura del casco; el agua no entra en el casco (máscara de volumen) ===== */
+Object.assign(L,{
+ tlr_dia:['Diámetro','Diàmetre','Diameter'],tlr_dia_tt:['Diámetro del casco resistente (el cilindro central)','Diàmetre del buc resistent (el cilindre central)','Diameter of the pressure hull (the central cylinder)'],
+ tlr_sbw:['Proa','Proa','Bow'],tlr_sbw_tt:['Largo de la proa redondeada (semielipse), en % de la eslora','Llarg de la proa arredonida (semiel·lipse), en % de l’eslora','Length of the rounded bow (half ellipse), as % of the length'],
+ tlr_stl:['Cola','Cua','Tail'],tlr_stl_tt:['Largo de la cola que se afila hasta la hélice, en % de la eslora','Llarg de la cua que s’afila fins a l’hèlix, en % de l’eslora','Length of the tail that tapers to the propeller, as % of the length'],
+ tlr_sub_note:['Cuerpo de revolución: proa semielíptica, cilindro central y cola afilada. La vela, los timones y la hélice no se cuentan en la flotación.','Cos de revolució: proa semiel·líptica, cilindre central i cua afilada. La vela, els timons i l’hèlix no es compten en la flotació.','Body of revolution: half-ellipse bow, central cylinder and tapered tail. The sail, planes and propeller are not counted for buoyancy.'],
+ tlr_sup_note:['La superestructura (puente, chimenea, castillos, palos) es de adorno: su peso va en el peso total y sube el centro de gravedad (KG).','La superestructura (pont, xemeneia, castells, pals) és d’adorn: el seu pes va en el pes total i puja el centre de gravetat (KG).','The superstructure (bridge, funnel, castles, masts) is decorative: its weight is in the total weight and raises the centre of gravity (KG).'],
+ tlr_nv:['Aparejo','Aparell','Rig'],tlr_nv_nao:['Nao · Santa María','Nau · Santa María','Carrack · Santa María'],tlr_nv_car:['Carabela · Niña','Caravel·la · Niña','Caravel · Niña'],
+ tlr_nv_nao_tt:['Nao como la Santa María de Colón o la Victoria de Elcano: castillos de proa y popa, velas cuadras y mesana latina','Nau com la Santa María de Colom o la Victoria d’Elcano: castells de proa i popa, veles quadres i mitjana llatina','Carrack like Columbus’ Santa María or Elcano’s Victoria: fore and aft castles, square sails and a lateen mizzen'],
+ tlr_nv_car_tt:['Carabela latina como la Niña: más ligera, sin castillo de proa y con tres velas latinas (triangulares)','Caravel·la llatina com la Niña: més lleugera, sense castell de proa i amb tres veles llatines (triangulars)','Lateen caravel like the Niña: lighter, no forecastle and three lateen (triangular) sails'],
+ tlr_cat_shop:['Dos cascos iguales unidos por un puente: mucha estabilidad (la manga total es enorme) con cascos finos que cortan bien el agua.','Dos bucs iguals units per un pont: molta estabilitat (la mànega total és enorme) amb bucs fins que tallen bé l’aigua.','Two equal hulls joined by a bridge deck: great stability (huge overall beam) with slim hulls that cut the water well.']});
+/* ---------- formas de partida de los tipos nuevos ---------- */
+Object.assign(TLR_PRE,{
+ cat:{L:9000,B:1300,D:1100,n:15,hard:false,vbow:0.5,W:1500,kg:700,cat:4200,
+  keel:[[0,0.25],[0.2,0.02],[0.55,0],[0.88,0.05],[0.985,0.5]],sheer:[[0,0.92],[0.5,0.88],[1,1]],
+  plan:[[0,0.62],[0.25,0.95],[0.5,1],[0.8,0.66],[1,0]],sec:[[0,0],[0.3,0.06],[0.82,0.36],[0.98,0.72],[1,1]]},
+ remol:{L:16000,B:5800,D:3000,n:17,hard:false,vbow:0.25,W:60000,kg:1750,
+  keel:[[0,0.82],[0.12,0.5],[0.32,0.02],[0.82,0],[0.975,0.4]],sheer:[[0,0.68],[0.42,0.7],[1,1]],
+  plan:[[0,0.74],[0.15,0.94],[0.45,1],[0.8,0.8],[1,0]],sec:[[0,0],[0.5,0.04],[0.9,0.24],[1,0.6],[1,1]]},
+ pesq:{L:18000,B:5400,D:3000,n:17,hard:false,vbow:0.35,W:62000,kg:1800,
+  keel:[[0,0.7],[0.12,0.3],[0.35,0],[0.85,0.02],[0.98,0.5]],sheer:[[0,0.72],[0.5,0.74],[1,1]],
+  plan:[[0,0.68],[0.18,0.92],[0.5,1],[0.82,0.72],[1,0]],sec:[[0,0],[0.42,0.05],[0.86,0.27],[0.99,0.62],[1,1]]},
+ nao:{L:17000,B:5800,D:3000,n:17,hard:false,vbow:0.12,W:70000,kg:1500,
+  keel:[[0,0.3],[0.15,0.03],[0.5,0],[0.86,0.06],[0.985,0.55]],sheer:[[0,1],[0.5,0.62],[1,0.95]],
+  plan:[[0,0.58],[0.22,0.92],[0.5,1],[0.82,0.74],[1,0]],sec:[[0,0],[0.5,0.07],[0.93,0.36],[1,0.74],[0.95,1]]}});
+Object.assign(TLR_PRE.sub,{L:14000,B:1800,D:1800,n:23,sbw:0.16,stl:0.36});
+const TLR_SUP={remol:1,pesq:1,nao:1};
+/* ---------- submarino: perfil de revolución (radio relativo 0…1, de popa u = 0 a proa u = 1) ---------- */
+function tlrSubR(d,u){const sb=tlrCl(d.sbw||0.16,0.06,0.4),st=tlrCl(d.stl||0.36,0.12,0.6);
+ if(u>=1-sb){const t=(u-(1-sb))/sb;return Math.sqrt(Math.max(0,1-t*t));}
+ if(u<=st){const s=u/st;return 1-Math.pow(1-s,1.75);}return 1;}
+const tlrCurves0=tlrCurves;
+tlrCurves=function(d){if(d.kind!=='sub') return tlrCurves0(d);const N=120,pl=[],sh=[],kl=[];for(let i=0;i<=N;i++){const u=(1-Math.cos(Math.PI*i/N))/2,r=tlrSubR(d,u);pl.push([u,r]);sh.push([u,0.5+0.5*r]);kl.push([u,0.5-0.5*r]);}return {sh,kl,pl,kp:kl};};
+function tlrBuildSub(d){const n=tlrCl(Math.round(d.n)||23,7,41),M=16,M1=M+1,Ln=d.L,Rr=d.B/2,Dp=d.B,zc=Dp/2,C=tlrCurves(d);
+ const X=new Float64Array(n),zk=new Float64Array(n),zd=new Float64Array(n),hb=new Float64Array(n),R=new Float64Array(n*M1*2),sc=[];
+ for(let j=0;j<=M;j++){const a=-Math.PI/2+Math.PI*j/M;sc.push([j===0||j===M?0:Math.cos(a),(1+Math.sin(a))/2]);}
+ for(let i=0;i<n;i++){const u=(1-Math.cos(Math.PI*i/(n-1)))/2,r=i===0||i===n-1?0:Math.max(2,Rr*tlrSubR(d,u));X[i]=u*Ln;zk[i]=zc-r;zd[i]=zc+r;hb[i]=r;
+  for(let j=0;j<=M;j++){const a=-Math.PI/2+Math.PI*j/M;R[(i*M1+j)*2]=j===0||j===M?0:r*Math.cos(a);R[(i*M1+j)*2+1]=zc+r*Math.sin(a);}}
+ const T=new Float64Array((n-1)*M*4*9);let q=0;const tri=(...a)=>{for(const v of a) T[q++]=v;};const ry=(i,j)=>R[(i*M1+j)*2],rz=(i,j)=>R[(i*M1+j)*2+1];
+ for(let i=0;i<n-1;i++) for(let j=0;j<M;j++){const x0=X[i],x1=X[i+1],ay=ry(i,j),az=rz(i,j),by=ry(i+1,j),bz=rz(i+1,j),cy=ry(i+1,j+1),cz=rz(i+1,j+1),dy=ry(i,j+1),dz=rz(i,j+1);
+  tri(x0,ay,az,x0,dy,dz,x1,cy,cz);tri(x0,ay,az,x1,cy,cz,x1,by,bz);tri(x0,-ay,az,x1,-by,bz,x1,-cy,cz);tri(x0,-ay,az,x1,-cy,cz,x0,-dy,dz);}
+ const nt=q/9;return {n,M,X,zk,zd,hb,R,T,T1:T,nt,nt1:nt,cat:0,sk:nt,dk:nt,sc,C,zmin:0,zmax:Dp,ymax:Rr,L:Ln,B:d.B,D:Dp,hard:false,sub:true};}
+const tlrBuild0=tlrBuild;
+tlrBuild=function(d){if(d.kind==='casco'||!d.kind) d.cat=0;if(d.kind==='sub'){d.D=d.B;return tlrBuildSub(d);}return tlrBuild0(d);};
+/* ---------- ayudas ---------- */
+function tlrDeckY(H,x){const X=H.X,M1=H.M+1;let i=0;while(i<H.n-2&&X[i+1]<x) i++;const w=X[i+1]-X[i],s=w<1e-9?0:Math.min(1,Math.max(0,(x-X[i])/w));return (1-s)*H.R[(i*M1+H.M)*2]+s*H.R[((i+1)*M1+H.M)*2];}
+function tlrZk(H,x){return tlrBotZ(H,x);}
+function tlrTopH(d){return d.kind==='remol'?d.D*1.5:d.kind==='pesq'?d.D*1.9:d.kind==='nao'?d.L*0.95:d.kind==='sub'?d.D*0.7:0;}
+function tlrPaintZ(H,d){if(H.pz!=null) return H.pz;try{const F=tlrHydro(H.T,H.nt,tlrWt(d),d.salt?1025:1000,d.kg);H.pz=F.sink?H.zmax:F.h;}catch(e){H.pz=H.zmin+0.5*(H.zmax-H.zmin);}return H.pz;}
+/* material con color por vértice (la pintura del casco), con las mismas luces que tlrMat */
+function tlrMatV(){return new THREE.ShaderMaterial({uniforms:{uC:{value:new THREE.Color('#ffffff')},uW:{value:1e9},uOp:{value:1}},side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:2,
+ vertexShader:'attribute vec3 aCol;varying vec3 vN;varying float vZ;varying vec3 vC;void main(){vC=aCol;vN=normalize(normalMatrix*normal);vec4 w=modelMatrix*vec4(position,1.0);vZ=w.z;gl_Position=projectionMatrix*viewMatrix*w;}',
+ fragmentShader:'uniform vec3 uC;uniform float uW;uniform float uOp;varying vec3 vN;varying float vZ;varying vec3 vC;void main(){vec3 n=normalize(vN);if(!gl_FrontFacing) n=-n;float d=max(dot(n,normalize(vec3(-0.55,0.50,0.67))),0.0),f=max(dot(n,normalize(vec3(0.6,-0.2,0.5))),0.0),k=0.27+0.60*d+0.12*f+0.07*n.y;if(!gl_FrontFacing) k*=0.72;vec3 c=uC*vC*k;if(vZ<uW&&gl_FrontFacing) c=mix(c,vec3(0.10,0.36,0.58),0.42);gl_FragColor=vec4(c,uOp);\n'+(THREE.ShaderChunk.colorspace_fragment?'#include <colorspace_fragment>':'')+'\n}'});}
+const TLR_PAINT={
+ remol:(z,zw,zd,D)=>z<zw?'#a8261d':z>zd-0.2*D&&z<zd-0.12*D?'#2b5fb4':'#1b1d21',
+ pesq:(z,zw,zd,D)=>z<zw?'#9e2f27':z<zw+0.06*D?'#eef0f2':z>zd-0.07*D?'#eef0f2':'#1f4277',
+ nao:(z,zw,zd,D)=>z<zw?'#d6ccb2':(Math.abs(z-(zd-0.2*D))<0.025*D||Math.abs(z-(zd-0.42*D))<0.025*D)?'#3b2516':'#6e472a'};
+function tlrPaint(){const O=TLR.o,H=TLR.H,d=tlrD();if(!O||!H||!O.skin) return;if(!O.skinM0) O.skinM0=O.skin.material;const th=tlrTheme(),f=TLR_PAINT[d.kind];
+ if(!f){if(O.skin.material!==O.skinM0){const w=O.skin.material.uniforms.uW.value;O.skin.material=O.skinM0;O.skin.material.uniforms.uW.value=w;}O.skin.material.uniforms.uC.value.set(d.kind==='sub'?'#30363e':th.hull);return;}
+ if(!O.skinMV) O.skinMV=tlrMatV();if(O.skin.material!==O.skinMV){const w=O.skin.material.uniforms.uW.value;O.skin.material=O.skinMV;O.skin.material.uniforms.uW.value=w;}
+ const g=O.skin.geometry,P=g.attributes.position;if(!P) return;const n=P.count;let A=g.attributes.aCol;if(!A||A.count!==n){A=new THREE.BufferAttribute(new Float32Array(n*3),3);g.setAttribute('aCol',A);}
+ const zw=tlrPaintZ(H,d),c=new THREE.Color(),cache={};for(let k=0;k<n;k++){const x=P.array[k*3],z=P.array[k*3+2],hx=f(z,zw,tlrDeckZ(H,x),d.D);if(!cache[hx]){c.set(hx);cache[hx]=[c.r,c.g,c.b];}const v=cache[hx];A.array[k*3]=v[0];A.array[k*3+1]=v[1];A.array[k*3+2]=v[2];}A.needsUpdate=true;
+ if(O.skin.userData.tw) O.skin.userData.tw.material=O.skin.material;}
+const tlrPaint0=tlrPaint;tlrPaint=function(){tlrPaint0();const O=TLR.o;if(O&&O.skin&&O.skin.userData.tw) O.skin.userData.tw.material=O.skin.material;};
+/* ---------- piezas ---------- */
+function tlrBox(g,m,x0,x1,w,z0,z1,y){const b=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x1-x0),w,Math.abs(z1-z0)),m);b.position.set((x0+x1)/2,y||0,(z0+z1)/2);g.add(b);return b;}
+function tlrCyl(g,m,r1,r2,h,x,y,z,ax,seg){const c=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg||16),m);if(ax==='z') c.rotation.x=Math.PI/2;else if(ax==='x') c.rotation.z=Math.PI/2;c.position.set(x,y,z);g.add(c);return c;}
+/* perfil en el plano XZ (puntos [x,z]) extruido en Y con grosor w */
+function tlrPlateXZ(g,m,pts,w,y){const sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++) sh.lineTo(pts[i][0],pts[i][1]);sh.closePath();const ge=new THREE.ExtrudeGeometry(sh,{depth:w,bevelEnabled:false});ge.rotateX(Math.PI/2);ge.translate(0,(y||0)+w/2,0);const me=new THREE.Mesh(ge,m);g.add(me);return me;}
+/* planta (puntos [x,y]) extruida en Z de z0 a z1 */
+function tlrPrismXY(g,m,pts,z0,z1,bev){const sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++) sh.lineTo(pts[i][0],pts[i][1]);sh.closePath();const b=bev||0,ge=new THREE.ExtrudeGeometry(sh,{depth:Math.max(1,z1-z0-2*b),bevelEnabled:b>0,bevelThickness:b,bevelSize:b*0.8,bevelSegments:3,curveSegments:4});ge.translate(0,0,z0+b);const me=new THREE.Mesh(ge,m);g.add(me);return me;}
+/* contorno de la cubierta entre x0 y x1 (encogido k) */
+function tlrDeckPoly(H,x0,x1,k){const up=[],N=14;for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N;up.push([x,Math.max(1,tlrDeckY(H,x)*k)]);}return [...up,...up.slice().reverse().map(p=>[p[0],-p[1]])];}
+function tlrDeckMax(H,x0,x1){let m=-1e18;for(let i=0;i<=10;i++) m=Math.max(m,tlrDeckZ(H,x0+(x1-x0)*i/10));return m;}
+function tlrDeckMin(H,x0,x1){let m=1e18;for(let i=0;i<=10;i++) m=Math.min(m,tlrDeckZ(H,x0+(x1-x0)*i/10));return m;}
+/* amurada: una banda vertical por encima de la regala, por los dos costados y el espejo */
+function tlrBulwark(g,m,H,h,x0,x1){const M1=H.M+1,P=[],I=[];const add=(x,y,z)=>{P.push(x,y,z);return P.length/3-1;};
+ const xs=[];for(let i=0;i<H.n;i++) if(H.X[i]>=x0-1&&H.X[i]<=x1+1) xs.push(H.X[i]);
+ for(const s of [1,-1]){let pa=-1,pb=-1;for(const x of xs){const y=s*tlrDeckY(H,x),z=tlrDeckZ(H,x),a=add(x,y,z-2),b=add(x,y,z+h);if(pa>=0) I.push(pa,a,b,pa,b,pb);pa=a;pb=b;}}
+ if(x0<=1&&H.hb[0]>0){const y=tlrDeckY(H,0),z=tlrDeckZ(H,0),a=add(0,-y,z-2),b=add(0,y,z-2),c=add(0,y,z+h),e=add(0,-y,z+h);I.push(a,b,c,a,c,e);}
+ const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(P,3));ge.setIndex(I);ge.computeVertexNormals();const me=new THREE.Mesh(ge,m);g.add(me);return me;}
+/* hélice: cubo y palas inclinadas, girando alrededor del eje X */
+function tlrProp(g,m,x,z,Rp,nb,skew,cw){const CW=cw||0.42;const hub=Rp*0.24;tlrCyl(g,m,hub*0.6,hub,Rp*0.5,x,0,z,'x',14);
+ for(let k=0;k<nb;k++){const sh=new THREE.Shape(),N=10,pts=[];for(let i=0;i<=N;i++){const t=i/N,r=hub*0.8+(Rp-hub*0.8)*t,c=Rp*CW*(0.55+0.75*t)*Math.sqrt(Math.max(0.02,1-Math.pow(t,2.2))),sk=(skew||0)*Rp*t*t;pts.push([sk+c/2,r]);}
+  const lo=[];for(let i=N;i>=0;i--){const t=i/N,r=hub*0.8+(Rp-hub*0.8)*t,c=Rp*CW*(0.55+0.75*t)*Math.sqrt(Math.max(0.02,1-Math.pow(t,2.2))),sk=(skew||0)*Rp*t*t;lo.push([sk-c/2,r]);}
+  const all=[...pts,...lo];sh.moveTo(all[0][0],all[0][1]);for(let i=1;i<all.length;i++) sh.lineTo(all[i][0],all[i][1]);sh.closePath();
+  const ge=new THREE.ExtrudeGeometry(sh,{depth:Rp*0.035,bevelEnabled:false});ge.translate(0,0,-Rp*0.0175);
+  /* forma: X = cuerda (→ Y del barco), Y = radio (→ Z), Z = espesor (→ X); luego paso de 32° y reparto alrededor del eje */
+  ge.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,1),new THREE.Vector3(1,0,0)));ge.rotateZ(0.56);ge.rotateX(2*Math.PI*k/nb);ge.translate(x,0,z);g.add(new THREE.Mesh(ge,m));}}
+/* aleta con perfil: planta trapecial en XY (cuerda en X, envergadura en Y desde el eje), extruida con grosor th y cantos redondeados */
+function tlrFin(g,m,xc,cr,ct,sp,th){const pl=[[xc+cr/2,0],[xc-cr/2+ct,sp],[xc-cr/2,sp],[xc-cr/2,-sp],[xc-cr/2+ct,-sp]];return tlrPrismXY(g,m,pl,-th/2,th/2,th*0.3);}
+/* ---------- SUBMARINO ---------- */
+function tlrSub3(){const O=TLR.o,H=TLR.H,d=tlrD();if(!O||!H) return;const g=new THREE.Group(),dark=tlrMat('#2b3037'),dk2=tlrMat('#1f2328'),L0=d.L,Rr=d.B/2,zc=d.B/2;
+ /* vela (torreta) hidrodinámica: perfil simétrico NACA en planta, extruido hacia arriba */
+ const ls=L0*0.11,ws=Math.max(60,Rr*0.38),hs=Rr*1.05,xs=L0*0.63,tc=ws/ls,N=28,up=[];for(let i=0;i<=N;i++){const t=Math.pow(i/N,1.6),y=5*tc*ls*(0.2969*Math.sqrt(t)-0.126*t-0.3516*t*t+0.2843*t*t*t-0.1036*t*t*t*t);up.push([xs+ls/2-t*ls,Math.max(0.5,y)]);}
+ const sail=[...up,...up.slice(1,-1).reverse().map(p=>[p[0],-p[1]])];const z0=zc+Rr*0.8;tlrPrismXY(g,dark,sail,z0,zc+Rr+hs,ws*0.18);
+ /* timones de la vela */const fx=xs+ls*0.18;{const m=tlrFin(g,dark,fx,ls*0.34,ls*0.22,Rr*0.82,ws*0.2);m.position.z=zc+Rr+hs*0.66;}
+ /* timones de cola en cruz (+) */const xt=L0*0.07,cr=L0*0.062,sp=Rr*0.98,th=Math.max(12,Rr*0.055);{const m=tlrFin(g,dark,xt,cr,cr*0.5,sp,th);m.position.z=zc;}{const m=tlrFin(g,dark,xt,cr,cr*0.5,sp,th);m.rotation.x=Math.PI/2;m.position.set(0,0,zc);}
+ /* hélice de siete palas con «skew» */tlrProp(g,dk2,-L0*0.018,zc,Rr*0.62,7,0.45,0.24);
+ tlrCyl(g,dk2,Rr*0.09,Rr*0.09,L0*0.05,-L0*0.008,0,zc,'x',12);const cone=tlrCyl(g,dk2,0,Rr*0.15*0.95,L0*0.03,-L0*0.04,0,zc,'x',16);cone.rotation.z=Math.PI/2;
+ for(const o of g.children) o.renderOrder=2;const w=O.skin.material.uniforms.uW.value;g.traverse(o=>{if(o.material&&o.material.uniforms&&o.material.uniforms.uW) o.material.uniforms.uW.value=w;});O.rig=g;O.gh.add(g);D();}
+/* ---------- REMOLCADOR, PESQUERO, NAO Y CARABELA ---------- */
+function tlrSup3(){const O=TLR.o,H=TLR.H,d=tlrD();if(!O||!H) return;const g=new THREE.Group(),L0=d.L,B0=d.B,D0=d.D,K=d.kind;
+ const M=c=>tlrMat(c),cream=M('#ece5d2'),blk=M('#1d2025'),red=M('#b3261e'),win=M('#1a2633');
+ const zx=x=>tlrDeckZ(H,x),yx=x=>tlrDeckY(H,x),zmin=H.zmin;
+ if(K==='remol'){
+  tlrBulwark(g,blk,H,D0*0.13,0,L0*0.985);
+  /* defensa de goma alrededor del casco, bajo la regala */{const pts=[];for(let i=1;i<H.n;i++){const x=H.X[i];pts.push(new THREE.Vector3(x,yx(x)+D0*0.03,zx(x)-D0*0.06));}const bw=[...pts].reverse().map(p=>new THREE.Vector3(p.x,-p.y,p.z));const ax=H.X[0],aft=[new THREE.Vector3(ax-D0*0.03,0,zx(ax)-D0*0.06)];
+   const cur=new THREE.CatmullRomCurve3([...pts,...bw,...aft],true,'centripetal');g.add(new THREE.Mesh(new THREE.TubeGeometry(cur,220,D0*0.05,10,true),M('#141518')));}
+  const x0=L0*0.38,x1=L0*0.74,zt=tlrDeckMax(H,x0,x1)+D0*0.34;tlrPrismXY(g,cream,tlrDeckPoly(H,x0,x1,0.72),tlrDeckMin(H,x0,x1)-10,zt,D0*0.02);{const xa=L0*0.42,xb=L0*0.7,yw=Math.min(yx(xa),yx(xb))*0.72+6;tlrBox(g,win,xa,xb,2*yw,zt-D0*0.17,zt-D0*0.1);}
+  const w0=L0*0.57,w1=L0*0.73,wy=Math.min(yx(w0),yx(w1))*0.62,zw=zt+D0*0.3;tlrBox(g,cream,w0,w1,2*wy,zt,zw);tlrBox(g,win,w0-8,w1+8,2*wy+16,zt+(zw-zt)*0.45,zt+(zw-zt)*0.82);tlrBox(g,cream,w0-D0*0.04,w1+D0*0.05,2*wy+D0*0.08,zw,zw+D0*0.035);
+  tlrCyl(g,blk,D0*0.012,D0*0.015,D0*0.6,L0*0.66,0,zw+D0*0.3,'z',8);tlrBox(g,blk,L0*0.655,L0*0.665,wy*1.3,zw+D0*0.45,zw+D0*0.47);
+  /* chimenea ovalada, roja con la boca negra */{const fx=L0*0.49,fh=D0*0.6,f=tlrCyl(g,red,B0*0.085,B0*0.095,fh,fx,0,zt+fh/2,'z',20);f.scale.set(1.6,1,1);const t2=tlrCyl(g,blk,B0*0.088,B0*0.088,fh*0.18,fx,0,zt+fh*0.92,'z',20);t2.scale.set(1.6,1,1);}
+  /* gancho de remolque y bitas en la cubierta de popa */const za=zx(L0*0.2);tlrCyl(g,blk,D0*0.035,D0*0.035,D0*0.16,L0*0.14,B0*0.2,za+D0*0.08,'z');tlrCyl(g,blk,D0*0.035,D0*0.035,D0*0.16,L0*0.14,-B0*0.2,za+D0*0.08,'z');tlrBox(g,blk,L0*0.3,L0*0.33,B0*0.08,zx(L0*0.31),zx(L0*0.31)+D0*0.28);
+  /* quillote, tobera Kort con su hélice y timón */const xp=L0*0.085,zkp=tlrZk(H,xp),rn=Math.max(D0*0.06,Math.min(D0*0.24,(zkp-zmin)/2.5)),zp=zmin+rn*1.12;
+  {const xa=xp+rn*0.6,pts=[[L0*0.36,zmin],[xp-rn*1.9,zmin],[xp-rn*1.9,zmin+rn*0.12],[xa,zmin+rn*0.12]];for(let k=0;k<=8;k++){const x=xa+(L0*0.36-xa)*k/8;pts.push([x,tlrZk(H,x)+30]);}tlrPlateXZ(g,blk,pts,Math.max(30,B0*0.035));}
+  {const pr=[],Nn=20,ln=rn*1.1,tk=rn*0.14;for(let i=0;i<=Nn;i++){const a=Math.PI*2*i/Nn;pr.push(new THREE.Vector2(rn*1.02+tk/2+tk/2*Math.sin(a)*(0.6+0.4*Math.cos(a)),ln/2*Math.cos(a)));}
+   const ge=new THREE.LatheGeometry(pr,32);ge.rotateZ(Math.PI/2);const nz=new THREE.Mesh(ge,blk);nz.position.set(xp,0,zp);g.add(nz);}
+  tlrProp(g,M('#b38a43'),xp,zp,rn*0.98,4,0.15);tlrPlateXZ(g,blk,[[xp-rn*0.75,zp+rn*1.35],[xp-rn*1.9,zp+rn*1.35],[xp-rn*1.9,zp-rn*1.05],[xp-rn*0.75,zp-rn*1.05]],Math.max(24,B0*0.02));}
+ if(K==='pesq'){const navy=M('#1f4277'),wh=M('#eef0f2'),org=M('#d9661d'),net=M('#43515f');
+  tlrBulwark(g,navy,H,D0*0.16,0,L0*0.985);
+  const x0=L0*0.52,x1=L0*0.8,zt=tlrDeckMax(H,x0,x1)+D0*0.36;tlrPrismXY(g,wh,tlrDeckPoly(H,x0,x1,0.82),tlrDeckMin(H,x0,x1)-10,zt,D0*0.02);
+  const w0=L0*0.6,w1=L0*0.77,wy=Math.min(yx(w0),yx(w1))*0.7,zw=zt+D0*0.34;tlrBox(g,wh,w0,w1,2*wy,zt,zw);tlrBox(g,win,w0-8,w1+8,2*wy+16,zt+(zw-zt)*0.45,zt+(zw-zt)*0.84);tlrBox(g,wh,w0-D0*0.05,w1+D0*0.06,2*wy+D0*0.1,zw,zw+D0*0.035);
+  /* palo con cruceta y su pluma */const mx=L0*0.66;tlrCyl(g,wh,D0*0.02,D0*0.025,D0*1.0,mx,0,zw+D0*0.5,'z',10);tlrBox(g,wh,mx-D0*0.015,mx+D0*0.015,wy*1.6,zw+D0*0.78,zw+D0*0.81);
+  tlrCyl(g,M('#2a2d33'),B0*0.035,B0*0.04,D0*0.7,L0*0.5,B0*0.18,zt+D0*0.25,'z',12);
+  /* tambor de la red y pórtico de popa */const xd=L0*0.22,zd2=zx(xd);tlrCyl(g,net,D0*0.16,D0*0.16,B0*0.5,xd,0,zd2+D0*0.24,'y',20);for(const s of [1,-1]) tlrCyl(g,org,D0*0.24,D0*0.24,B0*0.02,xd,s*B0*0.26,zd2+D0*0.24,'y',20);
+  const xg=L0*0.045,zg=zx(xg),hg=D0*1.05;for(const s of [1,-1]){const lg=tlrBox(g,org,xg-D0*0.05,xg+D0*0.05,D0*0.1,zg,zg+hg,s*yx(xg)*0.82);lg.rotation.x=s*0.08;}tlrBox(g,org,xg-D0*0.06,xg+D0*0.06,yx(xg)*1.75,zg+hg-D0*0.1,zg+hg);
+  const xp=L0*0.06,zkp=tlrZk(H,xp),Rp=Math.max(D0*0.08,Math.min(D0*0.25,(zkp-zmin)/2.4)),zp=zmin+Rp*1.08;{const xa=xp+Rp*0.5,pts=[[L0*0.3,zmin],[xp-Rp*1.5,zmin],[xp-Rp*1.5,zmin+Rp*0.1],[xa,zmin+Rp*0.1]];for(let k=0;k<=8;k++){const x=xa+(L0*0.3-xa)*k/8;pts.push([x,tlrZk(H,x)+30]);}tlrPlateXZ(g,navy,pts,Math.max(30,B0*0.03));}
+  tlrProp(g,M('#b38a43'),xp,zp,Rp,4,0.2);tlrPlateXZ(g,navy,[[xp-Rp*0.4,zp+Rp*1.3],[xp-Rp*1.5,zp+Rp*1.3],[xp-Rp*1.5,zp-Rp*0.95],[xp-Rp*0.4,zp-Rp*0.95]],Math.max(24,B0*0.02));}
+ if(K==='nao'){const car=d.nv==='car',wood=M('#6e472a'),wd2=M('#3b2516'),deck2=M('#a27c52'),mast=M('#5a3a22');
+  tlrBulwark(g,wood,H,D0*0.14,0,L0*0.985);
+  /* castillos: de popa (alcázar y toldilla) y de proa (solo la nao) */const ac=car?0.24:0.3,za0=tlrDeckMin(H,0,L0*ac);let zA=tlrDeckMax(H,0,L0*ac)+D0*0.3;tlrPrismXY(g,wood,tlrDeckPoly(H,0,L0*ac,0.97),za0-10,zA);
+  {const rail=tlrPrismXY(g,wd2,tlrDeckPoly(H,0,L0*ac,0.99),zA,zA+D0*0.06);void rail;}
+  if(!car){const zB=zA+D0*0.22;tlrPrismXY(g,wood,tlrDeckPoly(H,0,L0*0.13,0.9),zA,zB);tlrPrismXY(g,wd2,tlrDeckPoly(H,0,L0*0.13,0.92),zB,zB+D0*0.05);
+   const f0=L0*0.8,zf=tlrDeckMax(H,f0,L0)+D0*0.26;tlrPrismXY(g,wood,tlrDeckPoly(H,f0,L0*0.995,0.97),tlrDeckMin(H,f0,L0)-10,zf);tlrPrismXY(g,wd2,tlrDeckPoly(H,f0,L0*0.995,0.99),zf,zf+D0*0.05);}
+  /* timón de codaste */tlrPlateXZ(g,wood,[[0,zx(0)],[-L0*0.035,zx(0)],[-L0*0.045,zmin],[0,tlrZk(H,0)]],Math.max(40,B0*0.025));
+  /* palos, vergas y velas */const sm=new THREE.MeshBasicMaterial({map:tlrSailTex(!car),side:THREE.DoubleSide,transparent:true,opacity:0.95}),zw=tlrDeckMin(H,0.3*L0,0.7*L0);
+  const mastAt=(x,h)=>{tlrCyl(g,mast,L0*0.0045,L0*0.0065,h,x,0,zx(x)+h/2-D0*0.3,'z',10);return zx(x)-D0*0.3+h;};
+  const sq=(x,zTop,w,h,bw)=>{tlrCyl(g,mast,L0*0.0035,L0*0.0035,w*1.06,x+L0*0.006,0,zTop,'y',8);const ge=new THREE.PlaneGeometry(1,1,10,6),P=ge.attributes.position;for(let k=0;k<P.count;k++){const u=P.getX(k)+0.5,v=0.5-P.getY(k),ww=w*(1+0.12*v);P.setXYZ(k,x+L0*0.012+bw*Math.sin(Math.PI*u)*Math.sin(Math.PI*Math.min(1,v*1.1)),(u-0.5)*ww,zTop-v*h);}ge.computeVertexNormals();g.add(new THREE.Mesh(ge,sm));};
+  const lat=(x,zb,len,hy)=>{/* vela latina: verga inclinada y vela triangular */const xa=x+len*0.42,za=zb+hy*0.15,xb=x-len*0.58,zb2=zb+hy;const yd=tlrCyl(g,mast,L0*0.003,L0*0.003,Math.hypot(xa-xb,za-zb2),(xa+xb)/2,0,(za+zb2)/2,'x',8);yd.rotation.y=Math.atan2(zb2-za,xa-xb);
+   const A=[xa,0,za],Bp=[xb,0,zb2],C=[x-len*0.38,0,zb-hy*0.08],ge=new THREE.BufferGeometry(),pos=[],uv=[],N=8;const lerp=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t);
+   for(let i=0;i<N;i++) for(let j=0;j<N-i;j++){const pt=(a,b)=>{const c2=1-a-b,p=[A[0]*c2+Bp[0]*a+C[0]*b,0,A[2]*c2+Bp[2]*a+C[2]*b];p[1]=len*0.06*27*a*b*c2;return p;};const Q=[[i/N,j/N],[(i+1)/N,j/N],[i/N,(j+1)/N]];for(const [a,b] of Q){const p=pt(a,b);pos.push(...p);uv.push(a+b*0.5,1-b);}
+    if(j<N-i-1){const Q2=[[(i+1)/N,j/N],[(i+1)/N,(j+1)/N],[i/N,(j+1)/N]];for(const [a,b] of Q2){const p=pt(a,b);pos.push(...p);uv.push(a+b*0.5,1-b);}}}
+   void lerp;ge.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));ge.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));ge.computeVertexNormals();g.add(new THREE.Mesh(ge,sm));};
+  if(!car){const xm=L0*0.53,hm=L0*0.92,tm=mastAt(xm,hm);sq(xm,tm-hm*0.3,L0*0.5,hm*0.36,L0*0.035);sq(xm,tm-hm*0.03,L0*0.27,hm*0.2,L0*0.018);
+   const xf=L0*0.83,hf=L0*0.62,tf=mastAt(xf,hf);sq(xf,tf-hf*0.08,L0*0.33,hf*0.42,L0*0.03);
+   const xz=L0*0.17,hz=L0*0.52;mastAt(xz,hz);lat(xz,zx(xz)+hz*0.25,L0*0.34,hz*0.6);
+   /* bauprés */{const bp=tlrCyl(g,mast,L0*0.005,L0*0.006,L0*0.26,L0*1.04,0,zx(L0)+D0*0.05+L0*0.045,'x',8);bp.rotation.y=-0.32;}}
+  else{const xm=L0*0.6,hm=L0*0.78;mastAt(xm,hm);lat(xm,zx(xm)+hm*0.12,L0*0.62,hm*0.82);const xf=L0*0.86,hf=L0*0.6;mastAt(xf,hf);lat(xf,zx(xf)+hf*0.14,L0*0.42,hf*0.78);const xz=L0*0.25,hz=L0*0.5;mastAt(xz,hz);lat(xz,zx(xz)+hz*0.18,L0*0.34,hz*0.72);}
+  /* jarcia: obenques y estays */{const ls=[];const addL=(a,b)=>ls.push(...a,...b);for(const [x,h] of car?[[0.6,0.78],[0.86,0.6],[0.25,0.5]]:[[0.53,0.92],[0.83,0.62],[0.17,0.52]]){const xx=L0*x,top=zx(xx)-D0*0.3+L0*h*0.86;for(const s of [1,-1]) for(const dx of [-0.05,0,0.05]){const xb=xx+dx*L0;addL([xx,0,top],[xb,s*yx(xb),zx(xb)+D0*0.12]);}}
+   if(!car){addL([L0*0.53,0,zx(L0*0.53)-D0*0.3+L0*0.92*0.86],[L0*0.83,0,zx(L0*0.83)-D0*0.3+L0*0.62*0.6]);addL([L0*0.83,0,zx(L0*0.83)-D0*0.3+L0*0.62*0.9],[L0*1.12,0,zx(L0)+D0*0.05+L0*0.085]);}
+   const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(ls,3));g.add(new THREE.LineSegments(ge,new THREE.LineBasicMaterial({color:0x2a1d12})));}
+  void deck2;void zw;}
+ for(const o of g.children) if(o.renderOrder===0) o.renderOrder=2;const w=O.skin.material.uniforms.uW.value;g.traverse(o=>{if(o.material&&o.material.uniforms&&o.material.uniforms.uW) o.material.uniforms.uW.value=w;});O.rig=g;O.gh.add(g);D();}
+/* lona con la cruz roja (la de las velas de las naves de la época) */
+function tlrSailTex(cross){const k=cross?'x':'c';tlrSailTex.c=tlrSailTex.c||{};if(tlrSailTex.c[k]) return tlrSailTex.c[k];const cv=document.createElement('canvas');cv.width=cv.height=128;const c=cv.getContext('2d');c.fillStyle='#efe6cf';c.fillRect(0,0,128,128);c.strokeStyle='rgba(120,100,70,.25)';c.lineWidth=1;for(let x=8;x<128;x+=16){c.beginPath();c.moveTo(x,0);c.lineTo(x,128);c.stroke();}
+ c.fillStyle='#b3261e';c.fillRect(54,22,20,86);c.fillRect(26,48,76,20);const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace||tx.colorSpace;tlrSailTex.c[k]=tx;return tx;}
+/* ---------- el agua no se dibuja dentro del casco: máscara de volumen en coordenadas del casco (se mueve con él) ---------- */
+function tlrHullTex(H){if(H.hTex) return H.hTex;const NX=256,NZ=64,cv=document.createElement('canvas');cv.width=NX;cv.height=NZ;const c=cv.getContext('2d'),im=c.createImageData(NX,NZ),M1=H.M+1,z0=H.zmin,z1=H.zmax+1,ym=Math.max(1,H.ymax);
+ const hbAt=(i,z)=>{if(z<H.zk[i]-1e-6||z>H.zd[i]+1e-6) return 0;for(let j=0;j<H.M;j++){const za=H.R[(i*M1+j)*2+1],zb=H.R[(i*M1+j+1)*2+1];if(z>=za-1e-6&&z<=zb+1e-6){const ya=H.R[(i*M1+j)*2],yb=H.R[(i*M1+j+1)*2],s=zb-za>1e-9?(z-za)/(zb-za):0;return ya+(yb-ya)*s;}}return H.R[(i*M1+H.M)*2];};
+ for(let px=0;px<NX;px++){const x=(px+0.5)/NX*H.L;let i=0;while(i<H.n-2&&H.X[i+1]<x) i++;const w=H.X[i+1]-H.X[i],s=w>1e-9?Math.min(1,Math.max(0,(x-H.X[i])/w)):0;
+  for(let pz=0;pz<NZ;pz++){const z=z0+(pz+0.5)/NZ*(z1-z0),a=hbAt(i,z),b=hbAt(i+1,z),v=(1-s)*a+s*b;const o=((NZ-1-pz)*NX+px)*4;im.data[o]=Math.round(Math.min(1,Math.max(0,v)/ym)*255);im.data[o+1]=0;im.data[o+2]=0;im.data[o+3]=255;}}
+ c.putImageData(im,0,0);const tx=new THREE.CanvasTexture(cv);tx.minFilter=tx.magFilter=THREE.LinearFilter;tx.generateMipmaps=false;tx.wrapS=tx.wrapT=THREE.ClampToEdgeWrapping;tx.flipY=true;H.hTex=tx;return tx;}
+function tlrMaskU(){return {uHM:{value:new THREE.Matrix4()},uHT:{value:null},uHB:{value:new THREE.Vector4(1,1,0,1)},uCat:{value:0}};}
+const TLR_MASK_GLSL='uniform mat4 uHM;uniform sampler2D uHT;uniform vec4 uHB;uniform float uCat;bool tlrIn(vec3 wp){vec3 q=(uHM*vec4(wp,1.0)).xyz;float yy=abs(q.y);if(uCat>0.0) yy=abs(yy-uCat);vec2 tc=vec2(q.x/uHB.x,(q.z-uHB.z)/(uHB.w-uHB.z));if(tc.x<=0.0||tc.x>=1.0||tc.y<=0.0||tc.y>=1.0) return false;return yy<texture2D(uHT,tc).r*uHB.y;}';
+function tlrMaskSet(u){const O=TLR.o,H=TLR.H;if(!O||!H) return;u.uHT.value=tlrHullTex(H);u.uHB.value.set(H.L,Math.max(1,H.ymax),H.zmin,H.zmax+1);u.uCat.value=H.cat||0;}
+function tlrMaskFrame(u){const O=TLR.o;if(!O||!O.gh) return;O.gh.updateMatrixWorld(true);u.uHM.value.copy(O.gh.matrixWorld).invert();}
+function tlrWaterMat(){const u=Object.assign(tlrMaskU(),{uC:{value:new THREE.Color(TLR_COL.wat)},uOp:{value:0.34}});const m=new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,side:THREE.DoubleSide,
+ vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+ fragmentShader:TLR_MASK_GLSL+'uniform vec3 uC;uniform float uOp;varying vec3 vW;void main(){if(tlrIn(vW)) discard;gl_FragColor=vec4(uC,uOp);\n'+(THREE.ShaderChunk.colorspace_fragment?'#include <colorspace_fragment>':'')+'\n}'});m.userData.mk=1;return m;}
+tlrWaterGeo=function(O,H){if(!O.water.material.userData.mk){O.water.material.dispose();O.water.material=tlrWaterMat();O.water.onBeforeRender=()=>{try{tlrMaskFrame(O.water.material.uniforms);}catch(e){}};}
+ tlrMaskSet(O.water.material.uniforms);const hx=H.L*1.05,hy=Math.max(H.B*1.7+(H.cat||0),H.L*0.575),key=[H.L,H.B,H.cat||0].join('|');TLR.wHoles=0;if(O.water.userData.wk===key) return;O.water.userData.wk=key;
+ const g=new THREE.PlaneGeometry(2*hx,2*hy);g.translate(H.L/2,0,0);const old=O.water.geometry;O.water.geometry=g;if(old) old.dispose();};
+if(PROF.on()) try{window.__BOATS={tlrBuildSub,tlrSubR,tlrHullTex,tlrSup3,tlrPaint};}catch(e){}
 
 /* coloca el casco, el agua y las marcas según la postura (ángulo de escora y altura extra de la animación) */
 function tlrPose(){const O=TLR.o;if(!O||!TLR.H) return;const H=TLR.H,F=TLR.fl,L2=TLR.mode==='launch'&&F;
@@ -11189,7 +11358,7 @@ function tlrLegend(){let el=document.getElementById('tlrleg');if(!TLR.on){if(el)
  const key=h+'|'+lang;if(el._k!==key){el._k=key;el.innerHTML=h;}}
 function tlrStatus(F){if(F.sink&&tlrD().kind==='sub') return t(tlrSubState(F));if(F.sink) return t('tlr_st_sink');if(F.GM<0) return t(F.aeq>=60?'tlr_st_tip':'tlr_st_loll');return t('tlr_st_ok');}
 /* ---------- cámara ---------- */
-function tlrFit(){try{const d=tlrD(),at=tlrAt(),c=new V3(at[0]+d.L/2,at[1],at[2]+(d.kind==='velero'&&d.rig?(d.D+d.rig.mh-d.rig.kd)/2:d.D*0.45)),r=Math.hypot(d.L,d.B+(d.kind!=='sub'&&d.cat>0?d.cat:0),d.D+(d.kind==='velero'&&d.rig?d.rig.mh+d.rig.kd:0))/2*(TLR.mode==='launch'?1.12:1),th=Nav.tanH(),a=(Nav.aspect>0&&isFinite(Nav.aspect))?Nav.aspect:1.6,F=fitFree(),fw=Math.max(0.3,(F.x1-F.x0)/2),fh=Math.max(0.3,(F.y1-F.y0)/2),cx=(F.x0+F.x1)/2,cy=(F.y0+F.y1)/2;
+function tlrFit(){try{const d=tlrD(),at=tlrAt(),c=new V3(at[0]+d.L/2,at[1],at[2]+(d.kind==='velero'&&d.rig?(d.D+d.rig.mh-d.rig.kd)/2:d.D*0.45)),r=Math.hypot(d.L,d.B+(d.kind!=='sub'&&d.cat>0?d.cat:0),d.D+(d.kind==='velero'&&d.rig?d.rig.mh+d.rig.kd:tlrTopH(d)))/2*(TLR.mode==='launch'?1.12:1),th=Nav.tanH(),a=(Nav.aspect>0&&isFinite(Nav.aspect))?Nav.aspect:1.6,F=fitFree(),fw=Math.max(0.3,(F.x1-F.x0)/2),fh=Math.max(0.3,(F.y1-F.y0)/2),cx=(F.x0+F.x1)/2,cy=(F.y0+F.y1)/2;
   const dist=r/Math.min(th*fh,th*a*fw)*1.02+r*0.2,vh=2*r/Math.min(fh,a*fw)*1.02,Rv=new V3(1,0,0).applyQuaternion(Nav.q),Uv=new V3(0,1,0).applyQuaternion(Nav.q),hy=Nav.ortho?vh/2:dist*th,hx=hy*a;
   Tween.start({t:c.clone().addScaledVector(Rv,-cx*hx).addScaledVector(Uv,-cy*hy),q:Nav.q.clone(),d:dist,vh},480);D();}catch(e){console.warn(e);}}
 /* ---------- alta y baja de la vista previa ---------- */
@@ -11227,12 +11396,12 @@ function tlrInner(){const d=tlrD();if(!TLR.H) TLR.H=tlrBuild(d);const L2=TLR.mod
  h+=`<div class="tlrtabs"><button class="${L2?'':'on'}" data-tlb="mode:design" data-tip="tlr_m_design_tt">${t('tlr_m_design')}</button><button class="${L2?'on':''}" data-tlb="mode:launch" data-tip="tlr_m_launch_tt">${t('tlr_m_launch')}</button></div>`;
  if(!TLR.on&&TLR.hid) h+=`<div class="tlrhid"><span>${t('tlr_hid')}</span><button class="tbtn" data-tlb="show" data-tip="tlr_show_tt">${TLR_IC.eye}${t('tlr_show')}</button></div>`;
  if(!L2){
-  if(d.kind!=='sub') h+=`<div class="tsub">${t('tlr_pre')}</div><div class="tlrpre">${TLR_PK.map(k=>`<button class="tlrpb${d.pre===k?' on':''}" data-tlb="pre:${k}" data-tip="tlr_p_${k}_tt">${tlrThumb(k)}<span>${t('tlr_p_'+k)}</span></button>`).join('')}</div>`;
-  h+=`<div class="tsub">${t('tlr_dims')}</div>`+sl('L',2000,20000,100,d.L,tlrM(d.L))+sl('B',600,6000,50,d.B,tlrM(d.B))+sl('D',300,3000,50,d.D,tlrM(d.D))+sl('n',5,25,1,d.n,d.n);if(d.kind==='casco'||!d.kind) h+=tlrCatHTML(d);
+  if(!['sub','remol','pesq','nao'].includes(d.kind)) h+=`<div class="tsub">${t('tlr_pre')}</div><div class="tlrpre">${TLR_PK.map(k=>`<button class="tlrpb${d.pre===k?' on':''}" data-tlb="pre:${k}" data-tip="tlr_p_${k}_tt">${tlrThumb(k)}<span>${t('tlr_p_'+k)}</span></button>`).join('')}</div>`;
+  h+=`<div class="tsub">${t('tlr_dims')}</div>`+(d.kind==='sub'?sl('L',4000,20000,100,d.L,tlrM(d.L))+sl('dia',600,3000,50,d.B,tlrM(d.B))+sl('sbw',6,40,1,Math.round((d.sbw||0.16)*100),Math.round((d.sbw||0.16)*100)+' %')+sl('stl',12,60,1,Math.round((d.stl||0.36)*100),Math.round((d.stl||0.36)*100)+' %')+sl('n',7,31,1,d.n,d.n)+`<p class="labdni">${t('tlr_sub_note')}</p>`:sl('L',2000,20000,100,d.L,tlrM(d.L))+sl('B',600,6000,50,d.B,tlrM(d.B))+sl('D',300,3000,50,d.D,tlrM(d.D))+sl('n',5,25,1,d.n,d.n));if(d.kind==='cat') h+=tlrCatHTML(d);if(d.kind==='nao') h+=`<div class="labopt"><span>${t('tlr_nv')}</span><div class="trow"><button class="tbtn tlrb${d.nv==='car'?'':' on'}" data-tlb="nv:nao" data-tip="tlr_nv_nao_tt">${t('tlr_nv_nao')}</button><button class="tbtn tlrb${d.nv==='car'?' on':''}" data-tlb="nv:car" data-tip="tlr_nv_car_tt">${t('tlr_nv_car')}</button></div></div>`;if(TLR_SUP[d.kind]) h+=`<p class="labdni">${t('tlr_sup_note')}</p>`;
   if(tlrBigOn()) h+=`<div class="tlrbignote"><span>${t('tvw_note')}</span><button class="tbtn" data-tlb="big:0" data-tip-text="${t('tvw_panel')}">${t('tvw_panel')}</button></div>`;else{h+=`<div class="trow"><button class="tbtn" data-tlb="big:1" data-tip="tvw_big_tt">${t('tvw_big')}</button></div>`;for(const v of ['alz','pla','sec']) h+=tlrVBox(v);}if(d.kind==='velero') h+=tlrRigHTML(d);
   h+=`<div class="tsub">${t('tlr_opts')}</div><label class="tchk" data-tip="tlr_ribs_tt"><input type="checkbox" data-tlr="ribs" ${d.ribs!==false?'checked':''}>${t('tlr_ribs')}</label>`;{const O=tlrPFopt();h+=`<div class="tsub">${t('tlr_pf')}</div><div class="tlrchk2"><label class="tchk" data-tip="tlr_pfw_tt"><input type="checkbox" data-tlr="pfw" ${O.wl?'checked':''}><i style="background:${TLR_PFC.w}"></i>${t('tlr_pfw')}</label><label class="tchk" data-tip="tlr_pfb_tt"><input type="checkbox" data-tlr="pfb" ${O.bu?'checked':''}><i style="background:${TLR_PFC.b}"></i>${t('tlr_pfb')}</label></div><p class="labdni">${t('tlr_pf_note')}</p>`;}
-  h+=`<div class="labopt"><span>${t('tlr_bilge')}</span><div class="trow"><button class="tbtn tlrb${d.hard?'':' on'}" data-tlb="hard:0" data-tip="tlr_soft_tt">${t('tlr_soft')}</button><button class="tbtn tlrb${d.hard?' on':''}" data-tlb="hard:1" data-tip="tlr_hard_tt">${t('tlr_hard')}</button></div></div>`;
-  h+=sl('vbow',0,100,1,Math.round(d.vbow*100),Math.round(d.vbow*100)+' %');
+  if(d.kind!=='sub') h+=`<div class="labopt"><span>${t('tlr_bilge')}</span><div class="trow"><button class="tbtn tlrb${d.hard?'':' on'}" data-tlb="hard:0" data-tip="tlr_soft_tt">${t('tlr_soft')}</button><button class="tbtn tlrb${d.hard?' on':''}" data-tlb="hard:1" data-tip="tlr_hard_tt">${t('tlr_hard')}</button></div></div>`;
+  if(d.kind!=='sub') h+=sl('vbow',0,100,1,Math.round(d.vbow*100),Math.round(d.vbow*100)+' %');
   h+=`<div class="trow"><button class="tbtn" data-tlb="reset" data-tip="tlr_reset_tt">${TLR_IC.reset}${t('tlr_reset')}</button><button class="tbtn tlrsm" data-tlb="fit" data-tip="tlr_fit_tt">${TLR_IC.fit}</button></div>`;
   h+=tlrMqHTML();
  }else{
@@ -11296,12 +11465,12 @@ function tlrView(v){if(v==='rig') return tlrRigView();const d=tlrD(),cA=TLR.H&&T
    o+=`<path class="cv" d="M${up.join('L')}"/><path class="cv k" d="M${dn.join('L')}"/>`;
    if(TLR.hi>=0&&TLR.hi<H.n) o+=`<path class="hi" d="M${X(H.X[TLR.hi]).toFixed(1)} ${Y(H.zk[TLR.hi]).toFixed(1)}V${Y(H.zd[TLR.hi]).toFixed(1)}"/>`;
    o+=tlrDimH(x0,(x0+d.L*sx).toFixed(1),Hh-6,t('tlr_L')+' '+tlrM(d.L))+tlrDimV(14,mT,(mT+hh).toFixed(1),(hh>62?t('tlr_D')+' ':'')+tlrM(d.D));
-   const zs0=d.sheer[0][1];d.keel.forEach((p,i)=>{o+=tlrHandle('alz','k'+i,X(p[0]*d.L),Y((i?p[1]:p[1]*zs0)*d.D),i?'tlr_h_keel':'tlr_h_kst');});d.sheer.forEach((p,i)=>{o+=tlrHandle('alz','s'+i,X(p[0]*d.L),Y(p[1]*d.D),'tlr_h_sheer');});
+   const zs0=d.sheer[0][1];if(d.kind!=='sub') d.keel.forEach((p,i)=>{o+=tlrHandle('alz','k'+i,X(p[0]*d.L),Y((i?p[1]:p[1]*zs0)*d.D),i?'tlr_h_keel':'tlr_h_kst');});if(d.kind!=='sub') d.sheer.forEach((p,i)=>{o+=tlrHandle('alz','s'+i,X(p[0]*d.L),Y(p[1]*d.D),'tlr_h_sheer');});
    ex=k!==1?t('tlr_exz').replace('{k}',tlrN(k,k%1?1:0)):'';}
   else{const up=P(C.pl,y=>y*d.B/2),dn=P(C.pl,y=>-y*d.B/2);let st='';for(let i=0;i<H.n;i++) st+=`M${X(H.X[i]).toFixed(1)} ${Y(H.hb[i]).toFixed(1)}V${Y(-H.hb[i]).toFixed(1)}`;
    let hs=`<path class="fl" d="M${up.join('L')}L${dn.slice().reverse().join('L')}z"/><path class="st" d="${st}"/>`,hc=`<path class="cv m" d="M${dn.join('L')}"/><path class="cv" d="M${up.join('L')}"/>`;
    if(TLR.hi>=0&&TLR.hi<H.n) hc+=`<path class="hi" d="M${X(H.X[TLR.hi]).toFixed(1)} ${Y(H.hb[TLR.hi]).toFixed(1)}V${Y(-H.hb[TLR.hi]).toFixed(1)}"/>`;
-   let hd='';d.plan.forEach((p,i)=>{hd+=tlrHandle('pla','p'+i,X(p[0]*d.L),Y(p[1]*d.B/2),i===0?'tlr_h_pst':i===4?'tlr_h_pbw':'tlr_h_plan');});const ce=`<path class="ce" d="M${x0-5} ${yb}h${(d.L*sx+10).toFixed(1)}"/>`;
+   let hd='';if(d.kind!=='sub') d.plan.forEach((p,i)=>{hd+=tlrHandle('pla','p'+i,X(p[0]*d.L),Y(p[1]*d.B/2),i===0?'tlr_h_pst':i===4?'tlr_h_pbw':'tlr_h_plan');});const ce=`<path class="ce" d="M${x0-5} ${yb}h${(d.L*sx+10).toFixed(1)}"/>`;
    if(cA){const by=cA*sy,x1=X(d.L*0.82),x2=X(d.L*0.2);o+=`<rect class="brg" x="${Math.min(x1,x2).toFixed(1)}" y="${(yb-by).toFixed(1)}" width="${Math.abs(x2-x1).toFixed(1)}" height="${(2*by).toFixed(1)}"/>`;
     o+=`<g transform="translate(0 ${(-by).toFixed(1)})">${hs}${ce}${hc}</g><g transform="translate(0 ${by.toFixed(1)})">${hs}${ce}${hc}</g>`+tlrPF('pla',X,Y)+`<g transform="translate(0 ${by.toFixed(1)})">${hd}</g>`;}
    else o+=hs+tlrPF('pla',X,Y)+ce+hc+hd;
@@ -11318,7 +11487,7 @@ function tlrView(v){if(v==='rig') return tlrRigView();const d=tlrD(),cA=TLR.H&&T
  let im=0;for(let i=1;i<H.n;i++) if(H.hb[i]>H.hb[im]+1e-6) im=i;const M1=H.M+1;
  const hullS=(off,withH)=>{const Xo=y=>X(y+off);let rb='',hi='';for(let i=0;i<H.n;i++){const sd=i>=im?1:-1;let p='';for(let j=0;j<=H.M;j++) p+=(j?'L':'M')+Xo(sd*H.R[(i*M1+j)*2]).toFixed(1)+' '+Y(H.R[(i*M1+j)*2+1]).toFixed(1);if(i===TLR.hi) hi+=`<path class="hi" d="${p}"/>`;else rb+=p;}
   const sc=H.sc,mp=sd=>sc.map(p=>Xo(sd*p[0]*d.B/2).toFixed(1)+' '+Y(p[1]*d.D).toFixed(1));let r=hi+`<path class="st b" d="${rb}"/><path class="ce" d="M${Xo(0).toFixed(1)} ${(yT-5).toFixed(1)}v${(hh+10).toFixed(1)}"/><path class="cv m" d="M${mp(-1).join('L')}"/><path class="cv k" d="M${mp(1).join('L')}"/>`;
-  if(withH) d.sec.forEach((p,i)=>{r+=tlrHandle('sec','c'+i,Xo(p[0]*d.B/2),Y(p[1]*d.D),i===4?'tlr_h_top':'tlr_h_sec',i===0);});return r;};
+  if(withH&&d.kind!=='sub') d.sec.forEach((p,i)=>{r+=tlrHandle('sec','c'+i,Xo(p[0]*d.B/2),Y(p[1]*d.D),i===4?'tlr_h_top':'tlr_h_sec',i===0);});return r;};
  if(LF) o+=tlrSecWater(LF,X,Y,s,W,yb);
  o+=tlrPF('sec',X,Y);
  if(cA){const x1=X(-cA),x2=X(cA),zb2=tlrDeckZ(H,d.L*0.5),th2=Math.max(2,d.D*0.08*s);o+=`<rect class="brg" x="${x1.toFixed(1)}" y="${Y(zb2).toFixed(1)}" width="${(x2-x1).toFixed(1)}" height="${th2.toFixed(1)}"/>`+hullS(-cA,false)+hullS(cA,true);}else o+=hullS(0,true);
@@ -11358,7 +11527,7 @@ function tlrChart(){const F=TLR.fl,H=TLR.H;if(!F||F.sink||!H) return '';if(!F.ta
 function tlrPatch(part){try{tlrBigPatch(part);}catch(e){console.warn(e);}const r=document.querySelector('#tray .tlrroot');if(!r) return;const d=tlrD();
  for(const s of r.querySelectorAll('svg[data-tlsvg]')){if((part==='res'||part==='heel')&&s.dataset.tlsvg==='pla') continue;s.innerHTML=tlrView(s.dataset.tlsvg);const g=s.firstElementChild,x=s.closest('.tlrv')&&s.closest('.tlrv').querySelector('.tlrex');if(g&&x&&x.textContent!==(g.dataset.ex||'')) x.textContent=g.dataset.ex||'';}
  tlrSvgFix(r);const set=(k,v)=>{const e=r.querySelector('[data-tlv="'+k+'"]');if(e&&e.textContent!==v) e.textContent=v;};
- set('L',tlrM(d.L));set('B',tlrM(d.B));set('D',tlrM(d.D));set('n',String(d.n));set('vbow',Math.round(d.vbow*100)+' %');set('KG',tlrM(d.kg));
+ set('L',tlrM(d.L));set('B',tlrM(d.B));set('dia',tlrM(d.B));set('sbw',Math.round((d.sbw||0.16)*100)+' %');set('stl',Math.round((d.stl||0.36)*100)+' %');set('D',tlrM(d.D));set('n',String(d.n));set('vbow',Math.round(d.vbow*100)+' %');set('KG',tlrM(d.kg));
  if(part==='heel'){set('heel',(TLR.heel||0)+'°');const e=r.querySelector('[data-tlgz]');if(e) e.innerHTML=tlrGzTxt();const c=r.querySelector('[data-tlch]');if(c) c.innerHTML=tlrChart();}
  else if(part!=='hi'){const e=r.querySelector('[data-tlres]');if(e&&!(document.activeElement&&e.contains(document.activeElement)&&part!=='res')) e.innerHTML=tlrRes();else if(e){const g=e.querySelector('[data-tlgz]');if(g) g.innerHTML=tlrGzTxt();}}
  {const mp=r.querySelector('[data-mqprev]');if(mp&&part!=='hi'&&part!=='heel'){try{const pv=tlrMqPrev(),d2=tlrD();mp.innerHTML=pv.svg;const mi=r.querySelector('[data-mqinfo]');if(mi) mi.textContent=(pv.Lyt.big?'⚠ '+t('tlr_mq_big')+' · ':'')+t('tlr_mq_info').replace('{l}',tlrN(d2.L/pv.den/10,1)+' cm').replace('{n}',pv.Lyt.st).replace('{p}',pv.Lyt.pages.length);}catch(e){}}}
@@ -11393,15 +11562,15 @@ setTimeout(()=>{try{const tr0=document.getElementById('tray');if(!tr0||!PROF.on(
   if(k==='pfw'||k==='pfb'){const O=tlrPFopt();if(k==='pfw') O.wl=el.checked;else O.bu=el.checked;S.tlrPF=O;try{saveS();}catch(x){}tlrPF3();tlrPatch('pf');try{tlrBigPatch();}catch(x){}tlrLegend();return;}
   if(k==='ribs') d.ribs=el.checked;else if(k==='vbow') d.vbow=+el.value/100;else if(k==='n') d.n=tlrCl(Math.round(+el.value),5,25);
   else if(k==='W'||k==='Wn'){const v=+el.value;if(!(v>0)&&k==='Wn') return;d.W=Math.max(1,v);const o=r&&r.querySelector(k==='W'?'[data-tlr="Wn"]':'[data-tlr="W"]');if(o) o.value=Math.round(d.W);}
-  else if(k==='KG') d.kg=+el.value;else if(k==='L'||k==='B'||k==='D') d[k]=+el.value;
+  else if(k==='KG') d.kg=+el.value;else if(k==='L'||k==='B'||k==='D') d[k]=+el.value;else if(k==='dia'){d.B=d.D=+el.value;}else if(k==='sbw') d.sbw=+el.value/100;else if(k==='stl') d.stl=+el.value/100;
   tlrUpdate();});
  tr.addEventListener('change',e=>{const el=e.target.closest&&e.target.closest('[data-tlr]');if(!el) return;tlrSave();if(el.dataset.tlr==='heel') return;if(TLR.mode==='launch'&&(el.dataset.tlr==='W'||el.dataset.tlr==='Wn'||el.dataset.tlr==='KG'||el.dataset.tlr==='tk')) tlrPatch('res');});
  tr.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tlb]');if(!b) return;const [a,v]=b.dataset.tlb.split(':'),d=tlrD();snd();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
-  if(a==='sea'){TLR.sea.dir=v==='c'?'c':'p';for(const x of document.querySelectorAll('#tray [data-tlb^="sea:"]')) x.classList.toggle('on',x.dataset.tlb==='sea:'+TLR.sea.dir);TLR.seaBase=null;tlrSeaStart();return;}if(a==='cat'){d.cat=v==='1'?(d.cat>0?d.cat:Math.round(d.B*2.2/50)*50):0;TLR.H=null;tlrUpdate();tlrRender();tlrSvgFix();try{TVW.key='';TVW.cam=null;tlrBigPatch();}catch(x){}tlrFit();tlrSave();return;}if(a==='mq'){tlrMqAct(v,b.dataset.tlb.split(':')[2]);return;}if(a==='esc'){tlrEsc();return;}if(a==='show'){tlrWake();tlrRender();return;}if(a==='shop') return;
+  if(a==='nv'){d.nv=v==='car'?'car':'nao';for(const x of document.querySelectorAll('#tray [data-tlb^="nv:"]')) x.classList.toggle('on',x.dataset.tlb==='nv:'+d.nv);try{tlrRig3();}catch(x){}tlrFit();tlrSave();D();return;}if(a==='sea'){TLR.sea.dir=v==='c'?'c':'p';for(const x of document.querySelectorAll('#tray [data-tlb^="sea:"]')) x.classList.toggle('on',x.dataset.tlb==='sea:'+TLR.sea.dir);TLR.seaBase=null;tlrSeaStart();return;}if(a==='cat'){d.cat=v==='1'?(d.cat>0?d.cat:Math.round(d.B*2.2/50)*50):0;TLR.H=null;tlrUpdate();tlrRender();tlrSvgFix();try{TVW.key='';TVW.cam=null;tlrBigPatch();}catch(x){}tlrFit();tlrSave();return;}if(a==='mq'){tlrMqAct(v,b.dataset.tlb.split(':')[2]);return;}if(a==='esc'){tlrEsc();return;}if(a==='show'){tlrWake();tlrRender();return;}if(a==='shop') return;
   if(a==='big'){S.tlrBig=v==='1';try{saveS();}catch(x){}TVW.key='';tlrBigSync();tlrRender();tlrSvgFix();return;}if(a==='make'){tlrMake();return;}
   tlrWake();
   if(a==='pre'){const keep={salt:d.salt,ribs:d.ribs,kind:d.kind};TLR.d=Object.assign(tlrPreset(v),keep);tlrKindFix(TLR.d);if(TLR.d.kind==='velero') TLR.d.rig=tlrRigDef(TLR.d);TLR.H=null;tlrUpdate();tlrRender();tlrFit();tlrSave();}
-  else if(a==='reset'){const keep={salt:d.salt,ribs:d.ribs,kind:d.kind};TLR.d=d.kind==='sub'?tlrSubPreset():d.kind==='velero'&&d.pre==='velero'?tlrShopPreset('velero'):Object.assign(tlrPreset(d.pre),keep);tlrKindFix(TLR.d);if(TLR.d.kind==='velero'&&!(TLR.d.rig&&TLR.d.rig.mh)) TLR.d.rig=tlrRigDef(TLR.d);tlrUpdate();tlrRender();tlrSave();}
+  else if(a==='reset'){const keep={salt:d.salt,ribs:d.ribs,kind:d.kind};TLR.d=['sub','remol','pesq','nao','cat'].includes(d.kind)?tlrShopPreset(d.kind):d.kind==='velero'&&d.pre==='velero'?tlrShopPreset('velero'):Object.assign(tlrPreset(d.pre),keep);tlrKindFix(TLR.d);if(TLR.d.kind==='velero'&&!(TLR.d.rig&&TLR.d.rig.mh)) TLR.d.rig=tlrRigDef(TLR.d);tlrUpdate();tlrRender();tlrSave();}
   else if(a==='hard'){d.hard=v==='1';tlrUpdate();tlrRender();tlrSave();}
   else if(a==='salt'){d.salt=v==='1';tlrUpdate();tlrRender();tlrSave();}
   else if(a==='fit') tlrFit();
@@ -11492,11 +11661,11 @@ Object.assign(L,{
  cc_habit:['Habitación','Habitació','Room'],
  /* Ingeniería */
  ce_nav:['Naval','Naval','Naval'],ce_nav_d:['Cascos por cuadernas: alzado, planta y cuaderna maestra; después, a flotar.','Bucs per quadernes: alçat, planta i quaderna mestra; després, a surar.','Hulls by frames: profile, plan and midship section; then, float it.'],
- ce_aer:['Aeronáutica','Aeronàutica','Aeronautics'],ce_aer_d:['Fuselajes, alas con perfil aerodinámico y hélices; prueba en el túnel de viento.','Fuselatges, ales amb perfil aerodinàmic i hèlixs; prova al túnel de vent.','Fuselages, wings with aerofoil sections and propellers; wind-tunnel test.'],
+ ce_aer:['Aeroespacial','Aeroespacial','Aerospace'],ce_aer_d:['Aviones y vehículos espaciales: fuselajes, alas con perfil aerodinámico, hélices, cohetes, satélites y módulos lunares.','Avions i vehicles espacials: fuselatges, ales amb perfil aerodinàmic, hèlixs, coets, satèl·lits i mòduls lunars.','Aircraft and spacecraft: fuselages, wings with aerofoil sections, propellers, rockets, satellites and lunar modules.'],
  ce_aut:['Automoción','Automoció','Automotive'],ce_aut_d:['Carrocerías por secciones y llantas.','Carrosseries per seccions i llandes.','Car bodies by sections, and wheel rims.'],
  ce_mec:['Mecánica','Mecànica','Mechanical'],ce_mec_d:['Engranajes, muelles y roscas: la hélice que sube en espiral.','Engranatges, molls i rosques: l’hèlix que puja en espiral.','Gears, springs and threads: the helix that climbs in a spiral.'],
  ce_civ:['Civil','Civil','Civil'],ce_civ_d:['Puentes de arco, colgantes y de vigas; prueba de cargas con la física.','Ponts d’arc, penjants i de bigues; prova de càrregues amb la física.','Arch, suspension and beam bridges; load test with physics.'],
- cc_casco:['Casco','Buc','Hull'],cc_velero:['Velero','Veler','Sailboat'],cc_sub:['Submarino','Submarí','Submarine'],
+ cc_casco:['Casco','Buc','Hull'],cc_cat:['Catamarán','Catamarà','Catamaran'],cc_remol:['Remolcador','Remolcador','Tugboat'],cc_pesq:['Pesquero','Pesquer','Fishing boat'],cc_nao:['Nao','Nau','Carrack'],cc_cohete:['Cohete','Coet','Rocket'],cc_satel:['Satélite','Satèl·lit','Satellite'],cc_lem:['Módulo lunar','Mòdul lunar','Lunar module'],cc_velero:['Velero','Veler','Sailboat'],cc_sub:['Submarino','Submarí','Submarine'],
  cc_fus:['Fuselaje','Fuselatge','Fuselage'],cc_ala:['Ala','Ala','Wing'],cc_helice:['Hélice','Hèlix','Propeller'],
  cc_carro:['Carrocería','Carrosseria','Body'],cc_llanta:['Llanta','Llanda','Rim'],
  cc_engr:['Engranaje','Engranatge','Gear'],cc_muelle:['Muelle','Moll','Spring'],cc_rosca:['Tornillo','Cargol','Bolt'],
@@ -11568,6 +11737,13 @@ const CAR_IC={
  habit:'<path d="M3.500 20.500V5.500l7-2v17M10.500 3.500l10 2v15M3.500 20.500h17"/><rect x="13" y="9" width="4.500" height="4.500"/>',
  casco:'<path d="M2.500 9.500h19c-.6 4.600-3 7.500-6.600 7.500H8.300C5.200 17 3.200 14 2.500 9.500z"/><path d="M8.500 9.500V17M12.500 9.500V17M16.500 9.500v6.600"/>',
  velero:'<path d="M3 15.500h18c-1 3-3 4.500-6 4.500H8c-2.500 0-4-1.500-5-4.500z"/><path d="M12 15.500v-12l6.500 10H12M11 5.500l-5 8h5"/>',
+ cat:'<path d="M2.500 15h8c-.5 2-2 3.200-4 3.200S3 17 2.500 15zM13.500 15h8c-.5 2-2 3.200-4 3.200S14 17 13.500 15z"/><path d="M3.500 15v-2.500h17V15M8 12.500V9h6.500v3.500"/>',
+ remol:'<path d="M2.500 14.500h19l-1.600 3.600c-.4.900-1.200 1.400-2.200 1.400H6.300c-1 0-1.800-.5-2.200-1.400z"/><path d="M11.500 14.500V11h6v3.500M13 11V8h3v3M8 14.500v-5h2.200v5"/>',
+ pesq:'<path d="M2.500 14.500h19l-1.600 3.600c-.4.900-1.200 1.400-2.200 1.400H6.300c-1 0-1.800-.5-2.200-1.400z"/><path d="M13.500 14.500v-4h4.500v4M15.700 10.500V4.500M4 14.500V8h2.500v6.500M4 8h2.500M15.700 6l-6 5"/>',
+ nao:'<path d="M2.500 13.500h19l-2 4.600c-.4.800-1 1.300-2 1.300h-11c-1 0-1.600-.5-2-1.300z"/><path d="M2.500 13.500V11h3.500v2.500M18 13.500v-2h3.500v2M12 13.500V3M8.300 5h7.400l-.4 5.500H8.700z"/>',
+ cohete:'<path d="M12 2.500c2.500 2 3.500 5 3.500 8.500v6h-7v-6c0-3.500 1-6.500 3.500-8.500z"/><path d="M8.500 13l-3 3v3l3-1.500M15.500 13l3 3v3l-3-1.500M10.500 17.500l-.5 3h4l-.5-3"/><circle cx="12" cy="9" r="1.500"/>',
+ satel:'<rect x="9.500" y="9.500" width="5" height="5"/><path d="M2.500 9h5v6h-5zM16.500 9h5v6h-5zM7.500 12h2M14.500 12h2M12 9.500V6.500M9.800 4.500c1.300 1.500 3.100 1.500 4.400 0"/>',
+ lem:'<path d="M8 5.500h8l2 3.500-2 3.500H8L6 9z"/><path d="M7.500 12.500h9V15h-9zM8 15l-3 4.500M16 15l3 4.500M3.500 19.500h3M17.500 19.500h3M12 5.500V3"/>',
  sub:'<path d="M3 13.500c0-2.500 2.500-4 9-4s9 1.500 9 4-2.500 4-9 4-9-1.500-9-4z"/><path d="M10 9.500V6.500h3.500v3"/>',
  fus:'<path d="M2.500 12c2-3 5-4 9.500-4s8 1.600 9.500 4c-1.500 2.400-5 4-9.500 4s-7.500-1-9.500-4z"/><path d="M8 8.600v6.800M13 8v8"/>',
  ala:'<path d="M2.500 14c3.500-5 9-6.500 13-6.500 3.500 0 6 2 6 4.200 0 1.600-1.500 2.300-3.500 2.300z"/>',
@@ -11585,10 +11761,10 @@ const CAR={
  arte:{k:'p_arte',esp:[['esc',['peine','vacio','estela']],['per',['pers','criat','robot']],['rel',['bajor','medal','sello']],['eso',['planos','falla','teatro']]]},
  dis:{k:'p_dis',esp:[['mob',['silla','sofa','mesa','estan']],['ilu',['lpie','flexo','colg']],['pro',['botella','jarron','taza','auric']],['pac',['caja','desarr']],['joy',['anillo','colgj']]]},
  arq:{k:'p_arq',esp:[['mod',['casa','pabel']],['cla',['colum','templo','arco','boveda']],['ele',['escal','carac','cubie']],['int',['habit']]]},
- ing:{k:'p_tlr',esp:[['nav',['casco','velero','sub']],['aer',['fus','ala','helice']],['aut',['carro','llanta']],['mec',['engr','muelle','rosca']],['civ',['parco','pcolg','pviga']]]}
+ ing:{k:'p_tlr',esp:[['nav',['casco','cat','velero','sub','remol','pesq','nao']],['aer',['fus','ala','helice','cohete','satel','lem']],['aut',['carro','llanta']],['mec',['engr','muelle','rosca']],['civ',['parco','pcolg','pviga']]]}
 };
 /* lo que ya funciona */
-const CAR_LIVE={casco:1,velero:1,sub:1};
+const CAR_LIVE={casco:1,cat:1,velero:1,sub:1,remol:1,pesq:1,nao:1};
 function carEsp(id){const c=CAR[id];S.carEsp=S.carEsp||{};const e=S.carEsp[id];return c.esp.some(x=>x[0]===e)?e:c.esp[0][0];}
 function carIc(k){const p=CAR_IC[k];return p&&p.startsWith('<svg')?p:`<svg viewBox="0 0 24 24">${p||''}</svg>`;}
 /* fila de especialidades + tarjetas de la especialidad elegida */
