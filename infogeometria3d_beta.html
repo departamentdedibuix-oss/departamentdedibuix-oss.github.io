@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.147.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.147.2-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.147.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.147.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.147.1', APP='infoGEOMETRIA3D';
+const VERSION='0.147.2', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -5212,13 +5212,13 @@ function owSVG(m,e){const P=owProj(e),S2=OW.S,Hs=OW_HOUSE,isC=e.t==='cab',L1=1.4
  /* rejillas: cada plano coordenado con sus líneas paralelas a sus dos ejes (así la rejilla también está en perspectiva) */
  let gr='';const st=0.2,N=7;for(const [a,b] of [[0,2],[1,2],[0,1]]){for(let i=0;i<=N;i++){const u=i*st,L=N*st,p1=[0,0,0],p2=[0,0,0],p3=[0,0,0],p4=[0,0,0];p1[a]=u;p2[a]=u;p2[b]=L;p3[b]=u;p4[b]=u;p4[a]=L;const A=X(p1),B=X(p2),C=X(p3),D2=X(p4);gr+=`M${f(A[0])} ${f(A[1])}L${f(B[0])} ${f(B[1])}M${f(C[0])} ${f(C[1])}L${f(D2[0])} ${f(D2[1])}`;}}
  g+=`<path d="${gr}" fill="none" style="stroke:var(--txt)" stroke-width=".6" opacity=".16"/>`;
- /* los ejes no se acortan con la reducción: misma longitud siempre (las letras no se mueven) */const AE=v=>{const q=P(v),l=Math.hypot(q[0],q[1])||1;return [O[0]+q[0]/l*S2*L1,O[1]-q[1]/l*S2*L1];};
+ /* los ejes no se acortan con la reducción: misma longitud siempre (las letras no se mueven) */const AE=v=>{if(e.t==='axo') return X(v.map(c=>c*L1));/* en la axonometría, cada eje con su longitud real proyectada: al girar la planta, las puntas de X e Y recorren una elipse */const q=P(v),l=Math.hypot(q[0],q[1])||1;return [O[0]+q[0]/l*S2*L1,O[1]-q[1]/l*S2*L1];};
  const axes=(dash)=>{let h='';for(const [v,col] of [[[1,0,0],CON_COL.x],[[0,0,1],CON_COL.z],[[0,1,0],CON_COL.y]]){const E=AE(v);h+=`<line x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(E[0])}" y2="${f(E[1])}" stroke="${col}" stroke-width="${dash?1.1:2}" stroke-linecap="round"${dash?' stroke-dasharray="4 3"':''}/>`;}return h;};
  /* ángulo recto en el plano que se ve en verdadera magnitud: XZ en caballera, XY en militar (arco y punto) */
  if(e.t!=='axo'){const ua=P(isC?[0,0,1]:[1,0,0]),ub=P(isC?[1,0,0]:[0,1,0]),n=v=>{const l=Math.hypot(v[0],v[1])||1;return [v[0]/l,-v[1]/l];},A=n(ua),B=n(ub),r=13,a0=Math.atan2(A[1],A[0]),a1=Math.atan2(B[1],B[0]);let da=a1-a0;while(da>Math.PI) da-=2*Math.PI;while(da<-Math.PI) da+=2*Math.PI;
   const p0=[O[0]+A[0]*r,O[1]+A[1]*r],p1=[O[0]+B[0]*r,O[1]+B[1]*r],mid=a0+da/2;g+=`<path d="M${f(p0[0])} ${f(p0[1])}A${r} ${r} 0 0 ${da>0?1:0} ${f(p1[0])} ${f(p1[1])}" fill="none" style="stroke:var(--txt)" stroke-width="1.1"/><circle cx="${f(O[0]+Math.cos(mid)*r*0.5)}" cy="${f(O[1]+Math.sin(mid)*r*0.5)}" r="1.05" style="fill:var(--txt)"/>`;}
  /* los ejes van siempre por detrás de la casita; el botón muestra u oculta en discontinua el tramo que ella tapa */const front=owAxF();g+=axes(false); /* escalas: una marca cada 0,2 en cada eje; en el eje reducido salen más juntas */
- {let tk='';for(const v of [[1,0,0],[0,1,0],[0,0,1]]){const q=P(v),ln=Math.hypot(q[0],q[1]);if(ln<0.05) continue;const ux=q[0]/ln,uy=-q[1]/ln,nx=-uy,ny=ux;for(let i=1;i*0.2*ln<=L1-0.05;i++){const T=X(v.map(c=>c*i*0.2)),hl=i%5===0?4.5:2.6;tk+=`M${f(T[0]-nx*hl)} ${f(T[1]-ny*hl)}L${f(T[0]+nx*hl)} ${f(T[1]+ny*hl)}`;}}g+=`<path d="${tk}" fill="none" style="stroke:var(--txt)" stroke-width="1" opacity=".75"/>`;}
+ {let tk='';for(const v of [[1,0,0],[0,1,0],[0,0,1]]){const q=P(v),ln=Math.hypot(q[0],q[1]);if(ln<0.05) continue;const ux=q[0]/ln,uy=-q[1]/ln,nx=-uy,ny=ux;for(let i=1;(e.t==='axo'?i*0.2:i*0.2*ln)<=L1-0.05;i++){const T=X(v.map(c=>c*i*0.2)),hl=i%5===0?4.5:2.6;tk+=`M${f(T[0]-nx*hl)} ${f(T[1]-ny*hl)}L${f(T[0]+nx*hl)} ${f(T[1]+ny*hl)}`;}}g+=`<path d="${tk}" fill="none" style="stroke:var(--txt)" stroke-width="1" opacity=".75"/>`;}
 
  if(e.t==='axo') g+=axoBack(m,e,P,X,AE,O,f);
  const VIS=new Set();if(owHouseOn()) for(const F of Hs.F){const q=F.v.map(i=>X(Hs.V[i]));let Ar=0;for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length];Ar+=a[0]*b[1]-b[0]*a[1];}if(Ar<=1e-6) continue;VIS.add(F.n);
@@ -5398,7 +5398,7 @@ const oblLabelA=oblLabel;oblLabel=function(){const m=OBL.m;if(!AXO_M.includes(m)
 /* de cada eje horizontal se toma el tramo que baja (o que sube, si se mira desde abajo): al girar la planta puede ser el negativo */
 function axoSides(P,ph){const dn=v=>{const q=P(v);return (q[1]>0)===((ph==null?1:ph)>=0)?v.map(c=>-c):v;},vx=dn([1,0,0]),vy=dn([0,1,0]),xl=P(vx)[0]<P(vy)[0];return {L:xl?vx:vy,R:xl?vy:vx};}
 /* lo propio de la axonometría en el gráfico: triángulo de trazas, ángulos con la horizontal y los dos tiradores */
-var AXO_PL=[];function axoBack(m,e,P,X,AE,O,f){let g='';AXO_PL=[];const S2=OW.S,ev=[Math.cos(e.ph)*Math.cos(e.th),Math.cos(e.ph)*Math.sin(e.th),Math.sin(e.ph)],sd=axoSides(P,e.ph),up=e.ph>=0?1:-1;
+var AXO_PL=[];function axoBack(m,e,P,X,AE,O,f){let g='';AXO_PL=[];if(OW.anim){let d='';for(let i=0;i<=72;i++){const a=i/72*Math.PI*2,q=X([Math.cos(a)*1.42,Math.sin(a)*1.42,0]);d+=(i?'L':'M')+f(q[0])+' '+f(q[1]);}g+=`<path d="${d}" fill="none" style="stroke:var(--txt)" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>`;}const S2=OW.S,ev=[Math.cos(e.ph)*Math.cos(e.th),Math.cos(e.ph)*Math.sin(e.th),Math.sin(e.ph)],sd=axoSides(P,e.ph),up=e.ph>=0?1:-1;
  if(owTriOn()){/* el cuadro e·p = d corta a los ejes en d/e_k; se escala para que quepa */const ck=[0,1,2].map(i=>Math.sqrt(Math.max(0,1-ev[i]*ev[i]))),pl=[0,1,2].map(i=>ck[i]/Math.max(1e-3,Math.abs(ev[i]))),mx=Math.max(...pl),mn=Math.min(...pl),d=Math.min(1.36/mn,3.2/mx);/* el vértice más cercano, cerca de la punta de su eje; los otros pueden salirse del marco */
   const T=[0,1,2].map(i=>{const v=[0,0,0];v[i]=d/(Math.abs(ev[i])<1e-3?1e-3*Math.sign(ev[i]||1):ev[i]);return X(v);});
   g+=`<clipPath id="owclip"><rect x="1" y="1" width="${OW.W-2}" height="${OW.H-2}" rx="8"/></clipPath><g clip-path="url(#owclip)"><title>${t('ow_tri')}</title><polygon points="${T.map(p=>f(p[0])+','+f(p[1])).join(' ')}" style="fill:color-mix(in srgb,var(--acc) 9%,transparent);stroke:var(--acc)" stroke-width="1.3" stroke-linejoin="round"/>`;
@@ -5505,7 +5505,7 @@ function conData(){const C=Nav.pos(),T=Nav.target,A=conAngles(),hf=Math.atan(Mat
  return `<div class="kv axokv" data-tip-text="${t('con_dat_tt')}"><span class="kvs">${t('con_dat')}</span><b></b><span>${t('con_dd')}</span><b>${tlrM0(Nav.dist)}</b><span>${t('con_hh')}</span><b>${tlrM0(C.z)}</b><span>${t('con_aa')}</span><b>${axoA(hf)}</b><span>${t('con_gg')}</span><b>${axoA(r)}</b>${Math.abs(A.pitch)>0.5?`<span>${t('con_ii')}</span><b>${axoA(-A.pitch)}</b>`:''}</div>`;}
 
 /* ================= Vistas: al abrir una perspectiva se activa su modo; su gráfico no desaparece ================= */
-Object.assign(L,{axo_l:['Girar la planta a la izquierda (90°)','Girar la planta a l’esquerra (90°)','Turn the plan left (90°)'],axo_r:['Girar la planta a la derecha (90°)','Girar la planta a la dreta (90°)','Turn the plan right (90°)'],axo_u:['Mirar desde arriba','Mirar des de dalt','Look from above'],axo_d:['Mirar desde abajo','Mirar des de baix','Look from below']});
+Object.assign(L,{axo_l:['Girar la planta a la izquierda (90°)','Girar la planta a l’esquerra (90°)','Turn the plan left (90°)'],axo_r:['Girar la planta a la derecha (90°)','Girar la planta a la dreta (90°)','Turn the plan right (90°)'],axo_u:['Mirar desde arriba','Mirar des de dalt','Look from above'],axo_d:['Mirar desde abajo','Mirar des de baix','Look from below'],axo_v:['Conmutador: mirar <b>desde arriba</b> o <b>desde abajo</b> (la flecha encendida es donde estás)','Commutador: mirar <b>des de dalt</b> o <b>des de baix</b> (la fletxa encesa és on estàs)','Toggle: look <b>from above</b> or <b>from below</b> (the lit arrow is where you are)']});
 {const a=oblOn;oblOn=function(m){if(AXO_M.includes(m)) S.axoLast=m;else if(['cab','mil','egi'].includes(m)) S.oblLast=m;return a(m);};}
 {const a=oblAct;oblAct=function(x){const p=String(x).split(':');if(p.length===1&&OBL.m===p[0]){oblOn(p[0]);return;}return a(x);};}
 {const a=conAct;conAct=function(x){const p=String(x).split(':');if(p.length===1&&['fr','ob','ae'].includes(p[0])) S.conLast=p[0];return a(x);};}
@@ -5517,10 +5517,10 @@ for(const ty of ['pointerdown','change']) window.addEventListener(ty,ev=>{const 
  if((id==='obl'&&(!OBL.m||AXO_M.includes(OBL.m)))||(id==='axo'&&!AXO_M.includes(OBL.m))||(id==='con'&&!(CON.on&&CON.m))){if(id==='obl'||id==='axo'){conOff();oblOn(id==='obl'?(['cab','mil','egi'].includes(S.oblLast)?S.oblLast:'cab'):(AXO_M.includes(S.axoLast)?S.axoLast:'iso'));}else{const m=['fr','ob','ae'].includes(S.conLast)?S.conLast:'fr';CON.m=null;conAct(m);}}},true);
 /* cruceta: ← → giran la planta 90° (como un mapa isométrico que cambia de orientación) y ↑ ↓ ponen el punto de vista arriba o abajo; el giro se ve suave en el gráfico y en el visor */
 function axoPad(m){const c=axoCfg(m),A=(d,k,dis)=>`<button class="owbt owar" data-axrot="${d}" data-tip-text="${t(k)}"${dis?' disabled':''}><svg viewBox="0 0 24 24"><path d="${{l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',u:'M5 15l7-7 7 7',d:'M5 9l7 7 7-7'}[d]}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
- return `<div class="owpad">${A('l','axo_l')}${A('u','axo_u',!c.lo)}${A('d','axo_d',c.lo)}${A('r','axo_r')}</div>`;}
+ const V=`<button class="owbt owar" data-axrot="v" data-tip-text="${t('axo_v')}"><svg viewBox="0 0 24 24"><path d="M7 9.5l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="${c.lo?.3:1}"/><path d="M7 14.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="${c.lo?1:.3}"/></svg></button>`;return `<div class="owpad">${A('l','axo_l')}${V}${A('r','axo_r')}</div>`;}
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('#tray [data-axrot]');if(!b) return;ev.stopImmediatePropagation();ev.preventDefault();if(b.disabled) return;try{snd();}catch(x){}
  const svg=b.closest('.owbox')&&b.closest('.owbox').querySelector('svg.ow'),m=svg&&svg.dataset.ow;if(!AXO_M.includes(m)) return;const c=axoCfg(m),e0=oblEff(m),d=b.dataset.axrot;
- if(d==='l') c.q=((+c.q||0)+3)%4;else if(d==='r') c.q=((+c.q||0)+1)%4;else if(d==='u') c.lo=false;else c.lo=true;const e1=oblEff(m);try{saveS();}catch(x){}
+ if(d==='l') c.q=((+c.q||0)+3)%4;else if(d==='r') c.q=((+c.q||0)+1)%4;else if(d==='v') c.lo=!c.lo;else if(d==='u') c.lo=false;else c.lo=true;const e1=oblEff(m);try{saveS();}catch(x){}
  /* el visor gira con su transición; el gráfico, a la vez */if(OBL.m!==m){conOff();oblOn(m);}else{const q=oblQ(m);OBL.q=q;OBL.arr=false;const fs=fitState(q.clone());fs.vh*=2.2;fs.d*=2.2;Tween.start(fs);try{projBadge(true);}catch(x){}}
  let dth=e1.th-e0.th;while(dth>Math.PI) dth-=2*Math.PI;while(dth<-Math.PI) dth+=2*Math.PI;const t0=performance.now(),T=420,ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;OW.anim=true;
  const step=now=>{const k=Math.min(1,(now-t0)/T),u=ease(k),e=Object.assign({},e1,{th:e0.th+dth*u,ph:e0.ph+(e1.ph-e0.ph)*u});if(svg.isConnected) owRedraw(svg,m,e);if(k<1) requestAnimationFrame(step);else{OW.anim=false;try{trayLater();}catch(x){}D();}};requestAnimationFrame(step);},true);
