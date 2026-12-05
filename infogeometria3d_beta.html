@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.152.5-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.152.6-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.152.5 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.152.6 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.152.5', APP='infoGEOMETRIA3D';
+const VERSION='0.152.6', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -5648,7 +5648,7 @@ let RSZ=null;function resize(){const w=view.clientWidth,h=view.clientHeight;if(w
 new ResizeObserver(resize).observe(view);
 /* medidas de rendimiento para el diagnóstico (media móvil de los últimos fotogramas) */
 const PF={fr:0,frMax:0,rb:0,sh:0,shN:0,shT:performance.now(),n:0};
-function render(){const _t0=performance.now();render._i(); const dt=performance.now()-_t0;PF.fr=PF.fr*.9+dt*.1;PF.frMax=Math.max(PF.frMax*.995,dt);}
+function render(){const _t0=performance.now();PF.cnt=(PF.cnt||0)+1;render._i(); const dt=performance.now()-_t0;PF.fr=PF.fr*.9+dt*.1;PF.frMax=Math.max(PF.frMax*.995,dt);}
 /* resolución de dibujo: en reposo, con el suavizado elegido; mientras se orbita, desplaza o amplía, sin sobremuestreo (se nota poco y va mucho más rápido). El modo ligero la baja aún más */
 let EXPORT_PR=0;
 function prWant(){if(EXPORT_PR) return EXPORT_PR;const b=devicePixelRatio||1;/* pantalla de alta densidad: ya es nítida sin sobremuestreo; la resolución no cambia nunca al navegar (cambiarla rehace el lienzo y da tirones) *//* con oclusión ambiental tampoco se sobremuestrea una pantalla de alta densidad: el suavizado ya lo hace el MSAA de su composición, y a ×2,5 la tarjeta pintaba más de seis veces los píxeles */if(b>=1.5) return S.lite?Math.min(b,1.25):Math.min(b,2);if(S.ao&&!S.lite) return Math.min(b*(AAF[S.aa]||1.5),2);/* con oclusión ambiental la resolución no cambia (su composición va a tamaño fijo) */const nav=(drag&&drag.mode)||Tween.a||performance.now()-(PF.navT||0)<600;if(S.lite) return nav?1:Math.min(b,1.25);return nav?Math.min(b,2):Math.min(b*(AAF[S.aa]||1.5),3);}
@@ -5657,7 +5657,7 @@ render._i=function(){
  {const w=prWant();if(Math.abs(renderer.getPixelRatio()-w)>1e-3){renderer.setPixelRatio(w);renderer.setSize(view.clientWidth,view.clientHeight,false);}}
  updateSky();renderer.setClearColor((THEMES[S.theme]||THEMES.dark).hor);gridGroup.visible=S.grid;try{const mc=themeVal('mat');GMAT.visible=!!(S.grid&&mc);if(mc){const U=GMAT.material.uniforms;U.uNear.value.set(themeVal('glow')||mc);U.uFar.value.set(mc);U.uOut.value.set(themeVal('gnd'));}}catch(e){}try{updMant();}catch(e){}axesGroup.visible=S.axes;
  renderer.setScissorTest(false);renderer.setViewport(0,0,cv.clientWidth,cv.clientHeight);
- SELV.group.visible=!App.preview;/* la rejilla va un pelo por debajo del suelo (por encima si miras desde abajo): lo dibujado en el suelo la tapa */try{gridGroup.position.z=0;GMAT.position.z=0;}catch(e){}gridLOD();try{focoFrame();glowHandles();}catch(e){}try{l3HFrame();}catch(e){}try{tlrFrame();}catch(e){}try{tlrBigSync();}catch(e){}try{gz3Frame();}catch(e){}try{v104Frame();}catch(e){}try{conFrame();}catch(e){}try{phFrame();}catch(e){}AXU.res.value.set(Math.max(1,cv.clientWidth),Math.max(1,cv.clientHeight));if(Nav.ortho) GFADE.value.set(1e9,2e9);else{const vd=viewDepth();GFADE.value.set(vd*2.2,vd*6);}{const q=performance.now();updSil();PF.tS=performance.now()-q;}try{fitShadow();}catch(e){}try{eshCheck();}catch(e){}/* el mapa de sombras solo se rehace si cambia algo que la proyecta (modelo, luz, encuadre de la sombra), no en cada fotograma al orbitar */try{if(renderer.shadowMap){renderer.shadowMap.autoUpdate=false;const sg=window.__mv+'|'+LSH.k+'|'+SUN.castShadow+'|'+SUN.position.x.toFixed(1)+','+SUN.position.y.toFixed(1)+','+SUN.position.z.toFixed(1)+'|'+(App.preview?1:0)+'|'+S.penumbra+'|'+(window.__phT||'')+'|'+((typeof LIVE!=='undefined'&&LIVE.key)||'');if(sg!==PF.sg){/* durante una vista previa en vivo (arrastrando) la sombra se rehace como mucho unas 7 veces por segundo: el resto del tiempo es lo que hacía ir a golpes */const lv=!!(App.preview&&App.preview._live),now=performance.now();if(!lv||now-(PF.shT||0)>140){PF.sg=sg;PF.shT=now;renderer.shadowMap.needsUpdate=true;PF.shN++;}else if(!PF.shTo){PF.shTo=setTimeout(()=>{PF.shTo=0;try{D();}catch(x){}},150);}}}}catch(e){}{const q=performance.now();if(!(S.ao&&!S.lite&&S.faceStyle!=='wire'&&!S.xray&&!REAL.fail&&REAL.render())) renderer.render(scene,Nav.camera);PF.tG=performance.now()-q;}
+ SELV.group.visible=!App.preview;/* la rejilla va un pelo por debajo del suelo (por encima si miras desde abajo): lo dibujado en el suelo la tapa */try{gridGroup.position.z=0;GMAT.position.z=0;}catch(e){}gridLOD();try{focoFrame();glowHandles();}catch(e){}try{l3HFrame();}catch(e){}try{tlrFrame();}catch(e){}try{tlrBigSync();}catch(e){}try{gz3Frame();}catch(e){}try{v104Frame();}catch(e){}try{conFrame();}catch(e){}try{phFrame();}catch(e){}AXU.res.value.set(Math.max(1,cv.clientWidth),Math.max(1,cv.clientHeight));if(Nav.ortho) GFADE.value.set(1e9,2e9);else{const vd=viewDepth();GFADE.value.set(vd*2.2,vd*6);}{const q=performance.now();updSil();PF.tS=performance.now()-q;}try{fitShadow();}catch(e){}try{eshCheck();}catch(e){}/* el mapa de sombras solo se rehace si cambia algo que la proyecta (modelo, luz, encuadre de la sombra), no en cada fotograma al orbitar */try{if(renderer.shadowMap){renderer.shadowMap.autoUpdate=false;const sg=window.__mv+'|'+LSH.k+'|'+SUN.castShadow+'|'+SUN.position.x.toFixed(1)+','+SUN.position.y.toFixed(1)+','+SUN.position.z.toFixed(1)+'|'+(App.preview?1:0)+'|'+S.penumbra+'|'+(window.__phT||'')+'|'+((typeof LIVE!=='undefined'&&LIVE.key)||'');if(sg!==PF.sg){PF.sg=sg;renderer.shadowMap.needsUpdate=true;PF.shN++;}}}catch(e){}{const q=performance.now();if(!(S.ao&&!S.lite&&S.faceStyle!=='wire'&&!S.xray&&!REAL.fail&&REAL.render())) renderer.render(scene,Nav.camera);PF.tG=performance.now()-q;}
  if(false){GZ.cam.position.copy(new V3(0,0,10).applyQuaternion(Nav.q));GZ.cam.quaternion.copy(Nav.q);
   renderer.autoClear=false;renderer.clearDepth();renderer.setScissorTest(true);
   renderer.setScissor(GZ.margin,GZ.margin,GZ.size,GZ.size);renderer.setViewport(GZ.margin,GZ.margin,GZ.size,GZ.size);
@@ -6320,7 +6320,7 @@ function liveXf(M,copy,snap){LIVE.used=true;if(!M.every(x=>isFinite(x))) return;
 function liveDeforms(sel){if(sel.lab) return true;if(!(sel.e&&sel.e.length)&&!(sel.f&&sel.f.length)) return false;const m=App.model;if(App.tool==='move'&&sel.f&&sel.f.length){try{if(m.bridgePlan(sel.f).length) return true;}catch(x){}}const E=new Set(sel.e||[]);for(const id of sel.f||[]) for(const e of m.f.get(id)?.edges||[]) E.add(e);
  const V=new Set();for(const id of E){const e=m.e.get(id);if(e){V.add(e.a);V.add(e.b);}}for(const v of V) for(const id of m.v.get(v)?.edges||[]) if(!E.has(id)) return true;return false;}
 function pvGate(){const now=performance.now();if(now-(PVG.t||0)<33){if(!PVG.to) PVG.to=setTimeout(()=>{PVG.to=0;try{D();}catch(x){}},34);return true;}PVG.t=now;return false;}const PVG={t:0,to:0};
-function liveJSON(){const H=App.hist,k=H.u.length+'|'+H.r.length;if(LIVE.jm!==App.model||LIVE.jk!==k||LIVE.jl!==H.u[H.u.length-1]){LIVE.jm=App.model;LIVE.jk=k;LIVE.jl=H.u[H.u.length-1];LIVE.js=App.model.toJSON();}return LIVE.js;}
+function liveJSON(){const H=App.hist,k=H.u.length+'|'+H.r.length;if(LIVE.jm!==App.model||LIVE.jk!==k||LIVE.jl!==H.u[H.u.length-1]){LIVE.jm=App.model;LIVE.jk=k;LIVE.jl=H.u[H.u.length-1];const J=App.model.toJSON();delete J.defs;LIVE.js=J;}return LIVE.js;}
 function liveDo(M,copy,snap){if(pvGate()){LIVE.key=null;return;}
  const pm=new Model();pm.fromJSON(liveJSON());pm.defs=App.model.defs;pm._noGC=true;pm._live=true;try{CMDS.xform.apply(pm,{...(snap||selSnap()),ms:[MX.r(M)],copy:!!copy,...(!snap&&App.tool==='move'?{bridge:true}:{})});}catch(e){console.warn(e);}App.preview=pm;rebuildModel();}
 function liveEnd(){LIVE.segs=null;LIVE.raw=null;LIVE.dk=null;LIVE.labSel=null;LIVE.M=null;if(LABFAST.on){LABFAST.on=false;if(!(LIVE.key||LIVEG.children.length)) rebuildModel();}if(LIVE.key||LIVEG.children.length){LIVE.key=null;liveClear();if(App.preview&&App.preview._live){App.preview=null;rebuildModel();}}}
