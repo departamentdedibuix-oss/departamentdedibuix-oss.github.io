@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.147.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.147.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.147.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.147.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.147.0', APP='infoGEOMETRIA3D';
+const VERSION='0.147.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -5065,7 +5065,7 @@ Object.assign(L,{
 /* ---------- oblicuas: caballera, militar y egipcia, con desplegables ---------- */
 OBL_IC.cab='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"><rect x="8.5" y="8.5" width="13" height="13" rx=".4"/><path d="M21.5 8.5l-6-6h-13v13l6 6M8.5 8.5l-6-6"/></svg>';OBL_IC.mil='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"><path d="M4.5 5.9L14 .4l5.5 9.5v8.3L10 23.7l-5.5-9.5z"/><path d="M4.5 5.9l5.5 9.5 9.5-5.5M10 15.4v8.3"/></svg>';OBL_IC.egi='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"><rect x="6" y="2.5" width="12" height="10" rx=".4"/><path d="M6 12.5v9h12v-9"/></svg>';
 const oblCfg0=oblCfg;
-oblCfg=function(m){if(!S.oblDefV){S.oblCab={phi:45,a:45,side:'r',k:0.667};S.oblMil={a:30,k:0.75};S.oblEgi={base:'alz',dir:90,k:1,mode:'ap',side:'r'};S.oblDefV=1;}S.oblEgi=Object.assign({mode:'ap',side:'r',k:1},S.oblEgi||{});const c=S.oblEgi;if(c.base==null){if(c.mode==='af'){c.base='alz';c.dir=c.side==='l'?180:0;}else if(c.mode==='pf'){c.base='pla';c.dir=c.side==='l'?270:90;}else{c.base='pla';c.dir=0;}}c.dir=((Math.round((+c.dir||0)/90)*90)%360+360)%360;if(m==='egi') return c;return oblCfg0(m);};
+oblCfg=function(m){if(!S.oblDefV){S.oblCab={phi:45,a:45,side:'r',k:0.5};S.oblMil={a:30,k:0.5};S.oblEgi={base:'alz',dir:90,k:0.5,mode:'ap',side:'r'};S.oblDefV=2;}if((S.oblDefV|0)<2){S.oblCab=Object.assign(S.oblCab||{},{k:0.5});S.oblMil=Object.assign(S.oblMil||{},{k:0.5});S.oblEgi=Object.assign(S.oblEgi||{},{k:0.5});S.oblDefV=2;}S.oblEgi=Object.assign({mode:'ap',side:'r',k:1},S.oblEgi||{});const c=S.oblEgi;if(c.base==null){if(c.mode==='af'){c.base='alz';c.dir=c.side==='l'?180:0;}else if(c.mode==='pf'){c.base='pla';c.dir=c.side==='l'?270:90;}else{c.base='pla';c.dir=0;}}c.dir=((Math.round((+c.dir||0)/90)*90)%360+360)%360;if(m==='egi') return c;return oblCfg0(m);};
 const EGI_N={alz:{0:'egi_a0',90:'egi_a90',180:'egi_a180',270:'egi_a270'},pla:{0:'egi_p0',90:'egi_p90',180:'egi_p180',270:'egi_p270'}};
 function cabPhi(c){if(c.phi==null) c.phi=c.side==='l'?180-(c.a||45):(c.a==null?45:c.a);c.phi=((Math.round(+c.phi)%360)+360)%360;return c.phi;}
 function oblEff(m,c){c=c||oblCfg(m);if(m==='egi'){if(c.base==='alz') return {t:'cab',phi:c.dir,k:c.k};return {t:'mil',a:c.dir,k:c.k};}if(m==='cab') return {t:'cab',phi:cabPhi(c),k:c.k};return {t:'mil',a:((+c.a%360)+360)%360,k:c.k};}
@@ -5078,7 +5078,7 @@ oblLabel=function(){const c=oblCfg(OBL.m);if(OBL.m==='egi') return t('pb_egi')+'
 function milAc(a){a=((+a%360)+360)%360;let x=a%180;if(x>90) x=180-x;return [x,90-x];}
 function milTxt(a){a=((+a%360)+360)%360;const [x,y]=milAc(a);return 'X '+x+'° · Y '+y+'°'+(a>90?' ('+t('mil_rot_s')+' '+a+'°)':'');}
 function selRow(lab,tt,arr,cur,key){return `<div class="trow oblsel" style="align-items:center" data-tip-text="${tt}"><span>${lab}</span><select class="tsel" data-sel="${key}">${arr.map(([v,l])=>`<option value="${v}"${Math.abs(+v-+cur)<3e-3||String(v)===String(cur)?' selected':''}>${l}</option>`).join('')}</select></div>`;}
-function oblBody(){const m=AXO_M.includes(OBL.m)?null:OBL.m;let h=`<div class="trow">`+['cab','mil','egi'].map(k=>`<button class="tbtn sq conb${m===k?' on':''}" data-tact="obl:${k}" data-tip-text="${t('tt_'+k)}">${OBL_IC[k]}<span>${t('p_'+k)}</span></button>`).join('')+'</div>';
+function oblBody(){const act=AXO_M.includes(OBL.m)?null:OBL.m,m=act||(['cab','mil','egi'].includes(S.oblLast)?S.oblLast:'cab');let h=`<div class="trow">`+['cab','mil','egi'].map(k=>`<button class="tbtn sq conb${act===k?' on':!act&&m===k?' last':''}" data-tact="obl:${k}" data-tip-text="${t('tt_'+k)}">${OBL_IC[k]}<span>${t('p_'+k)}</span></button>`).join('')+'</div>';
  if(m){const c=oblCfg(m);
   h+=owHTML(m);if(m==='egi'){h+=`<div class="trow">${['alz','pla'].map(b=>`<button class="tbtn${c.base===b?' on':''}" style="flex:1;padding:4px 2px;font-size:12px" data-tact="egib:${b}" data-tip-text="${t('egi_base_tt')}">${t('egi_b_'+b)}</button>`).join('')}</div>`+selRow(t('egi_mode'),t('egi_mode_tt'),['alz','pla'].flatMap(b=>[0,90,180,270].map(d=>[b+':'+d,t(EGI_N[b][d])])),c.base+':'+c.dir,'egi:combo');}
   if(m==='cab') h+=selRow(t('cab_phi'),t('tt_cab_phi'),Array.from({length:24},(x,i)=>i*15).map(a=>[a,a+'°'+(a%90===0?' · '+t('p_egi').toLowerCase():'')]),cabPhi(c),'obl:phi');
@@ -5089,8 +5089,8 @@ function oblBody(){const m=AXO_M.includes(OBL.m)?null:OBL.m;let h=`<div class="t
 var CON={m:null,q:null,on:false,key:'',cv:null};
 function conCfg(){S.conC=Object.assign({hz:'n',rot:30,tilt:35,fug:true,fov:75,met:true},S.conC||{});return S.conC;}
 function conQ(m){const c=conCfg(),th=rad(m==='fr'?0:c.rot),be=rad(m==='ae'?c.tilt:0);return quatLook(new V3(Math.sin(th)*Math.cos(be),Math.cos(th)*Math.cos(be),Math.sin(be)),new V3(0,0,1));}
-function conHTML(){const c=conCfg(),m=CON.m;let h=`<div class="trow">`+['fr','ob','ae'].map(k=>`<button class="tbtn sq conb${m===k?' on':''}" data-tact="con:${k}" data-tip-text="${t('tt_con_'+k)}">${CON_IC[k]}<span>${t('con_'+k).replace(' · ','<br>')}</span></button>`).join('')+'</div>';
- if(CON.on&&m) h+=owConHTML();
+function conHTML(){const c=conCfg(),act=CON.on?CON.m:null,m=act||(['fr','ob','ae'].includes(S.conLast)?S.conLast:'fr');let h=`<div class="trow">`+['fr','ob','ae'].map(k=>`<button class="tbtn sq conb${act===k?' on':!act&&m===k?' last':''}" data-tact="con:${k}" data-tip-text="${t('tt_con_'+k)}">${CON_IC[k]}<span>${t('con_'+k).replace(' · ','<br>')}</span></button>`).join('')+'</div>';
+ h+=owConHTML();
  if(m!=='ae') h+=selRow(t('con_hz'),t('con_hz_tt'),[['b',t('con_hz_b')],['n',t('con_hz_n')],['g',t('con_hz_g')]],c.hz,'con:hz');
  if(m==='ob'||m==='ae') h+=selRow(t('con_rot'),t('con_rot_tt'),conOpt([15,30,45,60,75].map(a=>[a,a+'° / '+(90-a)+'°']),c.rot,v=>axoA(v)),c.rot,'con:rot');
  h+=selRow(t('con_fov'),t('con_fov_tt'),conOpt([[30,'30° · '+t('con_tele')],[50,'50°'],[75,'75°'],[90,'90° · '+t('con_wide')]],c.fov,v=>axoA(v)),c.fov,'con:fov');
@@ -5245,7 +5245,7 @@ function owSVG(m,e){const P=owProj(e),S2=OW.S,Hs=OW_HOUSE,isC=e.t==='cab',L1=1.4
   /* la etiqueta de la reducción, a un lado del eje, por el lado contrario a la casita */const ad=isC?[Math.cos(rad(e.phi)),Math.sin(rad(e.phi))]:[0,-1];let nx=-ad[1],ny=ad[0];const Cc=X([0.5,0.4,0.4]);if((kh[0]+nx*16-Cc[0])*nx+(kh[1]+ny*16-Cc[1])*ny<0){nx=-nx;ny=-ny;}
   g+=owPill(kh[0]+nx*15,kh[1]+ny*15+4,'red. '+oblKL(e.k),'#ff9127',nx>0.35?'start':nx<-0.35?'end':'middle');}
  return {svg:g,O,P,X};}
-function owHTML(m){const e=oblEff(m),r=owSVG(m,e),fr=owAxF();return `<div class="owbox"><svg class="ow" data-ow="${m}" viewBox="0 0 ${OW.W} ${OW.H}">${r.svg}</svg><div class="owtools"><button class="owbt${fr?' on':''}" data-owax="1" data-tip-text="${t('ow_ax')}"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M5 19h14M5 19V5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5"/></svg></button>${m!=='egi'?`<button class="owbt${owArcOn()?' on':''}" data-owarc="1" data-tip-text="${t('ow_arc')}"><svg viewBox="0 0 24 24"><path d="M4 19h16M4 19L16 7M11 19a7 7 0 0 0-2.1-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}${AXO_M.includes(m)?`<button class="owbt${owTriOn()?' on':''}" data-owtri="1" data-tip-text="${t('ow_tri')}"><svg viewBox="0 0 24 24"><path d="M12 3.5L21 19.5H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 3.5V12l-9 7.5M12 12l9 7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2"/></svg></button>`:''}<button class="owbt${owHouseOn()?' on':''}" data-owhouse="1" data-tip-text="${t('ow_house')}"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10zM10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="owbt" data-owrst="${m}" data-tip-text="${t('ow_reset')}">↺</button></div></div>`;}
+function owHTML(m){const e=oblEff(m),r=owSVG(m,e),fr=owAxF();return `<div class="owbox"><svg class="ow" data-ow="${m}" viewBox="0 0 ${OW.W} ${OW.H}">${r.svg}</svg><div class="owtools">${AXO_M.includes(m)?axoPad(m):''}<button class="owbt${fr?' on':''}" data-owax="1" data-tip-text="${t('ow_ax')}"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M5 19h14M5 19V5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5"/></svg></button>${m!=='egi'?`<button class="owbt${owArcOn()?' on':''}" data-owarc="1" data-tip-text="${t('ow_arc')}"><svg viewBox="0 0 24 24"><path d="M4 19h16M4 19L16 7M11 19a7 7 0 0 0-2.1-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}${AXO_M.includes(m)?`<button class="owbt${owTriOn()?' on':''}" data-owtri="1" data-tip-text="${t('ow_tri')}"><svg viewBox="0 0 24 24"><path d="M12 3.5L21 19.5H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 3.5V12l-9 7.5M12 12l9 7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2"/></svg></button>`:''}<button class="owbt${owHouseOn()?' on':''}" data-owhouse="1" data-tip-text="${t('ow_house')}"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10zM10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="owbt" data-owrst="${m}" data-tip-text="${t('ow_reset')}">↺</button></div></div>`;}
 function owRedraw(svg,m,e){const r=owSVG(m,e);svg.innerHTML=r.svg;}
 /* del arrastre a valores: cada tirador cambia una sola cosa */
 function owFromDrag(m,h,px,py,e0){const e=Object.assign({},e0),r=owSVG(m,e0),O=r.O,vx=(px-O[0])/OW.S,vy=(py-O[1])/OW.S;/* vy hacia abajo, como en pantalla */
@@ -5287,14 +5287,14 @@ document.addEventListener('pointerup',ev=>{const D2=OW.drag;if(!D2) return;OW.dr
  if(D2.e){owSet(D2.m,D2.e);owApply();}},true);
 document.addEventListener('click',ev=>{for(const [at,key,def] of [['data-owcir','owCir',false],['data-owtal','owTal',false]]){const bb=ev.target.closest&&ev.target.closest('#tray ['+at+']');if(bb){try{snd();}catch(x){}S[key]=!(S[key]===true);try{saveS();}catch(x){}try{trayLater();}catch(x){}return;}}const b4=ev.target.closest&&ev.target.closest('#tray [data-owarc]');if(b4){try{snd();}catch(x){}S.owArc=!owArcOn();try{saveS();}catch(x){}try{trayLater();}catch(x){}return;}const b3=ev.target.closest&&ev.target.closest('#tray [data-owhouse]');if(b3){try{snd();}catch(x){}S.owHouse=!owHouseOn();try{saveS();}catch(x){}try{trayLater();}catch(x){}return;}const b2=ev.target.closest&&ev.target.closest('#tray [data-owax]');if(b2){try{snd();}catch(x){}S.owAxF=!owAxF();try{saveS();}catch(x){}try{trayLater();}catch(x){}return;}const b=ev.target.closest&&ev.target.closest('#tray [data-owrst]');if(!b) return;const m=b.dataset.owrst;try{snd();}catch(x){}
  if(m==='con'){Object.assign(conCfg(),{hz:'n',rot:30,tilt:35,fov:75});const mm=CON.m||'ob';CON.m=null;conAct(mm);try{saveS();}catch(x){}return;}
- const c=oblCfg(m);if(m==='cab') Object.assign(c,{phi:45,a:45,side:'r',k:0.667});else if(m==='mil') Object.assign(c,{a:30,k:0.75});else Object.assign(c,{base:'alz',dir:90,k:1});owApply();});
+ const c=oblCfg(m);if(m==='cab') Object.assign(c,{phi:45,a:45,side:'r',k:0.5});else if(m==='mil') Object.assign(c,{a:30,k:0.5});else Object.assign(c,{base:'alz',dir:90,k:0.5});owApply();});
 if(!document.getElementById('owCss')){const st=document.createElement('style');st.id='owCss';st.textContent=`#tray .owbox{position:relative;margin:8px 0 6px}#tray svg.ow{display:block;width:100%;height:auto;touch-action:none;user-select:none;font-family:system-ui,'Segoe UI',Roboto,sans-serif;text-rendering:geometricPrecision}#tray svg.ow text{stroke:none!important;paint-order:normal!important}#tray svg.ow .owh{cursor:grab}#tray svg.ow .owh:hover{stroke:#ff9127}#tray .owtools{display:flex;justify-content:flex-end;gap:4px;margin-top:5px}#tray .owbt{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font-size:15px;cursor:pointer;padding:0}#tray .owbt svg{width:16px;height:16px}#tray .owbt.on{border-color:var(--acc);color:var(--acc)}`;document.head.appendChild(st);}
 
 /* ---------- panel de Vistas por secciones plegables (nivel 1 independiente; nivel 2 en acordeón) ---------- */
 Object.assign(L,{p_die:['Sistema diédrico','Sistema dièdric','Dihedral system'],die_sub:['Laboratorio diédrico · triedro de Monge','Laboratori dièdric · tríedre de Monge','Dihedral lab · Monge trihedron'],die_on:['triedro','tríedre','trihedron'],
  tt_vsec:['Pulsa para <b>desplegar</b> o <b>plegar</b> esta sección','Prem per a <b>desplegar</b> o <b>plegar</b> aquesta secció','Click to <b>expand</b> or <b>collapse</b> this section'],
  tt_vsub:['Pulsa para <b>desplegar</b> esta sección; la que estuviera abierta se pliega sola (solo una a la vez)','Prem per a <b>desplegar</b> aquesta secció; la que estiguera oberta es plega sola (només una alhora)','Click to <b>expand</b> this section; the open one folds by itself (one at a time)']});
-function vsecS(){if(!S.vtop||typeof S.vtop!=='object') S.vtop={vis:true,sis:true};if(typeof S.vsub!=='string') S.vsub=OBL.m?(AXO_M.includes(OBL.m)?'axo':'obl'):(CON.on&&CON.m?'con':'');return S;}
+var VSEC_INI=false;function vsecS(){if(!S.vtop||typeof S.vtop!=='object') S.vtop={vis:true,sis:true};if(!VSEC_INI){VSEC_INI=true;S.vtop.vis=true;S.vtop.sis=true;if(typeof S.vsub!=='string'||!S.vsub) S.vsub=OBL.m?(AXO_M.includes(OBL.m)?'axo':'obl'):(CON.on&&CON.m?'con':'die');}if(typeof S.vsub!=='string') S.vsub=OBL.m?(AXO_M.includes(OBL.m)?'axo':'obl'):(CON.on&&CON.m?'con':'');return S;}
 const VTRI='<svg class="vtri" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 .7L9.6 5 2.2 9.3z"/></svg>';
 window.vsec=function(id,lv,title,sum,on,body){vsecS();const open=lv===1?S.vtop[id]!==false:S.vsub===id;
  return `<div class="vsec vl${lv}${open?' open':''}" data-vsec="${id}"><button type="button" class="vhd" data-vsec-t="${id}" data-tip-text="${t(lv===1?'tt_vsec':'tt_vsub')}">${VTRI}<span class="vtt">${title}</span>${sum?`<small class="vsum">${sum}</small>`:''}${on?'<b class="vdot"></b>':''}</button><div class="vbd"><div class="vin">${body}</div></div></div>`;};
@@ -5304,8 +5304,8 @@ window.sisSum=function(labOn){return OBL.m?t('p_'+OBL.m):(CON.on&&CON.m?t('con_'
 /* plegar / desplegar sin redibujar el panel (así el triángulo gira con su animación) */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vsec-t]');if(!b) return;e.preventDefault();e.stopPropagation();vsecS();
  const sec=b.parentElement,id=b.dataset.vsecT;
- if(sec.classList.contains('vl1')){const o=!sec.classList.contains('open');S.vtop[id]=o;sec.classList.toggle('open',o);}
- else{const o=!sec.classList.contains('open');S.vsub=o?id:'';for(const x of sec.parentElement.querySelectorAll(':scope>.vsec.vl2')) x.classList.toggle('open',o&&x===sec);}
+ if(sec.classList.contains('vl1')){const o=!sec.classList.contains('open');S.vtop[id]=o;sec.classList.toggle('open',o);if(o&&id==='sis'&&!S.vsub){S.vsub='die';const d=sec.querySelector('.vsec.vl2[data-vsec="die"]');if(d) d.classList.add('open');}}
+ else{const o=!sec.classList.contains('open');S.vsub=o?id:'';for(const x of sec.parentElement.querySelectorAll(':scope>.vsec.vl2')) x.classList.toggle('open',o&&x===sec);if(o) setTimeout(()=>vsecAct(id),0);}
  try{saveS();}catch(_){}try{snd();}catch(_){}},true);
 /* al activar una perspectiva con su botón, su sección se despliega sola */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tact]');if(!b) return;const a=b.dataset.tact;let id='';
@@ -5381,7 +5381,7 @@ Object.assign(L,{p_axo:['Axonometría ortogonal','Axonometria ortogonal','Orthog
  ow_tt_ax:['Arrastra para cambiar el ángulo de este eje con la horizontal','Arrossega per a canviar l’angle d’aquest eix amb l’horitzontal','Drag to change this axis’s angle with the horizontal']});
 function owTriOn(){try{return S.owTri!==false;}catch(e){return true;}}
 const AXO_DIM=[{L:7.18,R:41.41,pr:'LV',n:'7° / 42° · DIN 5'},{L:41.41,R:7.18,pr:'RV',n:'42° / 7° · DIN 5'},{L:15,R:15,pr:'LR',n:'15° / 15°'},{L:10,R:10,pr:'LR',n:'10° / 10°'},{L:20,R:20,pr:'LR',n:'20° / 20°'},{L:25,R:25,pr:'LR',n:'25° / 25°'}];
-function axoCfg(m){const D={iso:{q:0,lo:false},dim:{L:7.18,R:41.41,pr:'LV',q:0,lo:false},tri:{L:15,R:30,q:0,lo:false}};S.axo=S.axo&&typeof S.axo==='object'?S.axo:{};for(const k of AXO_M) S.axo[k]=Object.assign({},D[k],S.axo[k]||{});return S.axo[m];}
+function axoCfg(m){const D={iso:{q:0,lo:false},dim:{L:7.18,R:41.41,pr:'LV',q:0,lo:false},tri:{L:15,R:30,q:0,lo:false}};S.axo=S.axo&&typeof S.axo==='object'?S.axo:{};for(const k of AXO_M){const o=S.axo[k]&&typeof S.axo[k]==='object'?S.axo[k]:(S.axo[k]={});for(const j in D[k]) if(o[j]===undefined) o[j]=D[k][j];}return S.axo[m];}
 /* ángulos (grados) → azimut y altura del punto de vista (radianes), sin el giro de la planta */
 function axoTP(Lg,Rg){const tl=Math.tan(rad(Math.max(0.05,Lg))),tr=Math.tan(rad(Math.max(0.05,Rg)));return {th:Math.atan(Math.sqrt(tr/tl)),ph:Math.asin(Math.min(0.99999,Math.sqrt(tl*tr)))};}
 /* coeficientes del eje izquierdo, del derecho y del vertical */
@@ -5398,7 +5398,7 @@ const oblLabelA=oblLabel;oblLabel=function(){const m=OBL.m;if(!AXO_M.includes(m)
 /* de cada eje horizontal se toma el tramo que baja (o que sube, si se mira desde abajo): al girar la planta puede ser el negativo */
 function axoSides(P,ph){const dn=v=>{const q=P(v);return (q[1]>0)===((ph==null?1:ph)>=0)?v.map(c=>-c):v;},vx=dn([1,0,0]),vy=dn([0,1,0]),xl=P(vx)[0]<P(vy)[0];return {L:xl?vx:vy,R:xl?vy:vx};}
 /* lo propio de la axonometría en el gráfico: triángulo de trazas, ángulos con la horizontal y los dos tiradores */
-function axoBack(m,e,P,X,AE,O,f){let g='';const S2=OW.S,ev=[Math.cos(e.ph)*Math.cos(e.th),Math.cos(e.ph)*Math.sin(e.th),Math.sin(e.ph)],sd=axoSides(P,e.ph),up=e.ph>=0?1:-1;
+var AXO_PL=[];function axoBack(m,e,P,X,AE,O,f){let g='';AXO_PL=[];const S2=OW.S,ev=[Math.cos(e.ph)*Math.cos(e.th),Math.cos(e.ph)*Math.sin(e.th),Math.sin(e.ph)],sd=axoSides(P,e.ph),up=e.ph>=0?1:-1;
  if(owTriOn()){/* el cuadro e·p = d corta a los ejes en d/e_k; se escala para que quepa */const ck=[0,1,2].map(i=>Math.sqrt(Math.max(0,1-ev[i]*ev[i]))),pl=[0,1,2].map(i=>ck[i]/Math.max(1e-3,Math.abs(ev[i]))),mx=Math.max(...pl),mn=Math.min(...pl),d=Math.min(1.36/mn,3.2/mx);/* el vértice más cercano, cerca de la punta de su eje; los otros pueden salirse del marco */
   const T=[0,1,2].map(i=>{const v=[0,0,0];v[i]=d/(Math.abs(ev[i])<1e-3?1e-3*Math.sign(ev[i]||1):ev[i]);return X(v);});
   g+=`<clipPath id="owclip"><rect x="1" y="1" width="${OW.W-2}" height="${OW.H-2}" rx="8"/></clipPath><g clip-path="url(#owclip)"><title>${t('ow_tri')}</title><polygon points="${T.map(p=>f(p[0])+','+f(p[1])).join(' ')}" style="fill:color-mix(in srgb,var(--acc) 9%,transparent);stroke:var(--acc)" stroke-width="1.3" stroke-linejoin="round"/>`;
@@ -5410,9 +5410,9 @@ function axoBack(m,e,P,X,AE,O,f){let g='';const S2=OW.S,ev=[Math.cos(e.ph)*Math.
  /* horizontal por el origen y el ángulo de cada eje horizontal con ella */
  if(owArcOn()){g+=`<line x1="${f(O[0]-S2*1.55)}" y1="${f(O[1])}" x2="${f(O[0]+S2*1.55)}" y2="${f(O[1])}" style="stroke:var(--txt)" stroke-width=".8" stroke-dasharray="3 3" opacity=".45"/>`;
   for(const [v,val,r,sgn] of [[sd.L,e.L,54,-1],[sd.R,e.R,54,1]]){const E=AE(v),dx=E[0]-O[0],dy=E[1]-O[1],l=Math.hypot(dx,dy)||1,a1=Math.atan2(dy/l,dx/l),a0=sgn>0?0:Math.PI;let da=a1-a0;while(da>Math.PI) da-=2*Math.PI;while(da<-Math.PI) da+=2*Math.PI;if(Math.abs(da)<0.02) continue;const col=v[0]?CON_COL.x:CON_COL.y;
-   g+=`<path d="M${f(O[0]+Math.cos(a0)*r)} ${f(O[1]+Math.sin(a0)*r)}A${r} ${r} 0 0 ${da>0?1:0} ${f(O[0]+Math.cos(a1)*r)} ${f(O[1]+Math.sin(a1)*r)}" fill="none" stroke="${col}" stroke-width="1.2"/>`;g+=owPill(O[0]+sgn*(r+6),O[1]-9*up,axoA(val),col,sgn>0?'start':'end');}}
+   g+=`<path d="M${f(O[0]+Math.cos(a0)*r)} ${f(O[1]+Math.sin(a0)*r)}A${r} ${r} 0 0 ${da>0?1:0} ${f(O[0]+Math.cos(a1)*r)} ${f(O[1]+Math.sin(a1)*r)}" fill="none" stroke="${col}" stroke-width="1.2"/>`;AXO_PL.push(owPill(O[0]+sgn*(r+6),O[1]-9*up,axoA(val),col,sgn>0?'start':'end'));}}
  return g;}
-function axoOver(m,e,g,P,X,AE,O,f){const sd=axoSides(P,e.ph);
+function axoOver(m,e,g,P,X,AE,O,f){const sd=axoSides(P,e.ph);/* las etiquetas de los ángulos, por delante de la casita */g+=AXO_PL.join('');AXO_PL=[];
  /* si el tramo es el negativo del eje, se dibuja en discontinua para que el tirador tenga su línea */
  for(const v of [sd.L,sd.R]) if(v[0]<0||v[1]<0){const E=AE(v);g+=`<line x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(E[0])}" y2="${f(E[1])}" stroke="${v[0]?CON_COL.x:CON_COL.y}" stroke-width="1.3" stroke-dasharray="4 3"/><text x="${f(E[0]+(E[0]-O[0])*0.1)}" y="${f(E[1]+(E[1]-O[1])*0.1+14)}" fill="${v[0]?CON_COL.x:CON_COL.y}" font-size="10.5" text-anchor="middle" style="stroke:none">−${v[0]?'X':'Y'}</text>`;}
  /* tiradores en la punta de los dos ejes horizontales (en la isométrica no hay: es fija) */
@@ -5433,7 +5433,7 @@ function axoIcon(m){const A={iso:[30,30],dim:[7.18,41.41],tri:[15,30]}[m],tp=axo
 function axoInfo(m){const e=oblEff(m),P=owProj(e),c=[[1,0,0],[0,1,0],[0,0,1]].map(v=>{const q=P(v);return Math.hypot(q[0],q[1]);}),mx=Math.max(...c),n=v=>v.toFixed(3).replace('.',',').replace(/0+$/,'').replace(/,$/,''),r=v=>{const x=v/mx;for(const [a,b] of [[1,'1'],[0.5,'½'],[0.75,'¾'],[2/3,'⅔'],[1/3,'⅓']]) if(Math.abs(x-a)<0.015) return b;return x.toFixed(2).replace('.',',');};
  const ang=(a,b)=>{const qa=P(a),qb=P(b);let d=Math.abs(Math.atan2(qb[1],qb[0])-Math.atan2(qa[1],qa[0]))*180/Math.PI;if(d>180) d=360-d;return axoA(d);};
  return `<div class="kv axokv" data-tip-text="${t('axo_k_tt')}"><span class="kvs">${t('axo_k')}</span><b></b><span><i style="color:${CON_COL.x}">X</i> · <i style="color:${CON_COL.y}">Y</i> · <i style="color:${CON_COL.z}">Z</i></span><b>${n(c[0])} · ${n(c[1])} · ${n(c[2])}</b><span>${t('axo_prop')}</span><b>${r(c[0])} : ${r(c[1])} : ${r(c[2])}</b><span class="kvs">${t('axo_ang')}</span><b></b><span>XY · YZ · ZX</span><b>${ang([1,0,0],[0,1,0])} · ${ang([0,1,0],[0,0,1])} · ${ang([0,0,1],[1,0,0])}</b></div>`;}
-function axoBody(){const m=AXO_M.includes(OBL.m)?OBL.m:null;let h=`<div class="trow">`+AXO_M.map(k=>`<button class="tbtn sq conb${m===k?' on':''}" data-tact="obl:${k}" data-tip-text="${t('tt_ax_'+k)}">${axoIcon(k)}<span>${t('ax_'+k)}</span></button>`).join('')+'</div>';
+function axoBody(){const act=AXO_M.includes(OBL.m)?OBL.m:null,m=act||(AXO_M.includes(S.axoLast)?S.axoLast:'iso');let h=`<div class="trow">`+AXO_M.map(k=>`<button class="tbtn sq conb${act===k?' on':!act&&m===k?' last':''}" data-tact="obl:${k}" data-tip-text="${t('tt_ax_'+k)}">${axoIcon(k)}<span>${t('ax_'+k)}</span></button>`).join('')+'</div>';
  if(!m) return h;const c=axoCfg(m);h+=owHTML(m);
  if(m==='dim'){const i=AXO_DIM.findIndex(p=>Math.abs(p.L-c.L)<0.06&&Math.abs(p.R-c.R)<0.06),o=AXO_DIM.map((p,j)=>[j,p.n]);if(i<0) o.push([-1,axoA(c.L)+' / '+axoA(c.R)+' · '+t('axo_cus')]);h+=selRow(t('axo_pre'),t('axo_pre_tt'),o,i,'axo:pre');}
  if(m==='tri'){const A=(v,oth)=>{const o=[];for(let a=5;a<=85-oth;a+=5) o.push([a,a+'°']);if(!o.some(x=>Math.abs(x[0]-v)<1e-3)) o.push([v,axoA(v)]);return o.sort((p,q)=>p[0]-q[0]);};h+=selRow(t('axo_aI'),t('axo_a_tt'),A(c.L,c.R),c.L,'axo:L')+selRow(t('axo_aD'),t('axo_a_tt'),A(c.R,c.L),c.R,'axo:R');}
@@ -5503,6 +5503,30 @@ function conDrag(H,x,y){const W=view.clientWidth,Hh=view.clientHeight;
 function conOpt(o,v,lab){if(!o.some(x=>Math.abs(+x[0]-+v)<0.05)) o=o.concat([[v,lab(+v)]]).sort((a,b)=>+a[0]-+b[0]);return o;}
 function conData(){const C=Nav.pos(),T=Nav.target,A=conAngles(),hf=Math.atan(Math.tan(rad(Nav.persp.fov)/2)*Nav.persp.aspect)*2*180/Math.PI;let r=((A.rot%360)+360)%360;if(r>180) r-=360;
  return `<div class="kv axokv" data-tip-text="${t('con_dat_tt')}"><span class="kvs">${t('con_dat')}</span><b></b><span>${t('con_dd')}</span><b>${tlrM0(Nav.dist)}</b><span>${t('con_hh')}</span><b>${tlrM0(C.z)}</b><span>${t('con_aa')}</span><b>${axoA(hf)}</b><span>${t('con_gg')}</span><b>${axoA(r)}</b>${Math.abs(A.pitch)>0.5?`<span>${t('con_ii')}</span><b>${axoA(-A.pitch)}</b>`:''}</div>`;}
+
+/* ================= Vistas: al abrir una perspectiva se activa su modo; su gráfico no desaparece ================= */
+Object.assign(L,{axo_l:['Girar la planta a la izquierda (90°)','Girar la planta a l’esquerra (90°)','Turn the plan left (90°)'],axo_r:['Girar la planta a la derecha (90°)','Girar la planta a la dreta (90°)','Turn the plan right (90°)'],axo_u:['Mirar desde arriba','Mirar des de dalt','Look from above'],axo_d:['Mirar desde abajo','Mirar des de baix','Look from below']});
+{const a=oblOn;oblOn=function(m){if(AXO_M.includes(m)) S.axoLast=m;else if(['cab','mil','egi'].includes(m)) S.oblLast=m;return a(m);};}
+{const a=oblAct;oblAct=function(x){const p=String(x).split(':');if(p.length===1&&OBL.m===p[0]){oblOn(p[0]);return;}return a(x);};}
+{const a=conAct;conAct=function(x){const p=String(x).split(':');if(p.length===1&&['fr','ob','ae'].includes(p[0])) S.conLast=p[0];return a(x);};}
+function vsecAct(id){try{if(id==='obl'&&(!OBL.m||AXO_M.includes(OBL.m))){conOff();oblOn(['cab','mil','egi'].includes(S.oblLast)?S.oblLast:'cab');}
+ else if(id==='axo'&&!AXO_M.includes(OBL.m)){conOff();oblOn(AXO_M.includes(S.axoLast)?S.axoLast:'iso');}
+ else if(id==='con'&&!(CON.on&&CON.m)) conAct(['fr','ob','ae'].includes(S.conLast)?S.conLast:'fr');}catch(e){console.warn(e);}try{trayLater();setTimeout(trayLater,450);}catch(e){}}
+/* si se ha salido (por ejemplo, al orbitar), tocar el gráfico o un desplegable vuelve a activar el último modo antes de nada */
+for(const ty of ['pointerdown','change']) window.addEventListener(ty,ev=>{const tg=ev.target;if(!tg||!tg.closest) return;const sec=tg.closest('#tray .vsec.vl2[data-vsec]');if(!sec||tg.closest('.vhd')||tg.closest('[data-tact^="obl:"],[data-tact^="con:"],[data-owrst],[data-owax],[data-owarc],[data-owhouse],[data-owtri]')) return;const id=sec.dataset.vsec;
+ if((id==='obl'&&(!OBL.m||AXO_M.includes(OBL.m)))||(id==='axo'&&!AXO_M.includes(OBL.m))||(id==='con'&&!(CON.on&&CON.m))){if(id==='obl'||id==='axo'){conOff();oblOn(id==='obl'?(['cab','mil','egi'].includes(S.oblLast)?S.oblLast:'cab'):(AXO_M.includes(S.axoLast)?S.axoLast:'iso'));}else{const m=['fr','ob','ae'].includes(S.conLast)?S.conLast:'fr';CON.m=null;conAct(m);}}},true);
+/* cruceta: ← → giran la planta 90° (como un mapa isométrico que cambia de orientación) y ↑ ↓ ponen el punto de vista arriba o abajo; el giro se ve suave en el gráfico y en el visor */
+function axoPad(m){const c=axoCfg(m),A=(d,k,dis)=>`<button class="owbt owar" data-axrot="${d}" data-tip-text="${t(k)}"${dis?' disabled':''}><svg viewBox="0 0 24 24"><path d="${{l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',u:'M5 15l7-7 7 7',d:'M5 9l7 7 7-7'}[d]}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+ return `<div class="owpad">${A('l','axo_l')}${A('u','axo_u',!c.lo)}${A('d','axo_d',c.lo)}${A('r','axo_r')}</div>`;}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('#tray [data-axrot]');if(!b) return;ev.stopImmediatePropagation();ev.preventDefault();if(b.disabled) return;try{snd();}catch(x){}
+ const svg=b.closest('.owbox')&&b.closest('.owbox').querySelector('svg.ow'),m=svg&&svg.dataset.ow;if(!AXO_M.includes(m)) return;const c=axoCfg(m),e0=oblEff(m),d=b.dataset.axrot;
+ if(d==='l') c.q=((+c.q||0)+3)%4;else if(d==='r') c.q=((+c.q||0)+1)%4;else if(d==='u') c.lo=false;else c.lo=true;const e1=oblEff(m);try{saveS();}catch(x){}
+ /* el visor gira con su transición; el gráfico, a la vez */if(OBL.m!==m){conOff();oblOn(m);}else{const q=oblQ(m);OBL.q=q;OBL.arr=false;const fs=fitState(q.clone());fs.vh*=2.2;fs.d*=2.2;Tween.start(fs);try{projBadge(true);}catch(x){}}
+ let dth=e1.th-e0.th;while(dth>Math.PI) dth-=2*Math.PI;while(dth<-Math.PI) dth+=2*Math.PI;const t0=performance.now(),T=420,ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;OW.anim=true;
+ const step=now=>{const k=Math.min(1,(now-t0)/T),u=ease(k),e=Object.assign({},e1,{th:e0.th+dth*u,ph:e0.ph+(e1.ph-e0.ph)*u});if(svg.isConnected) owRedraw(svg,m,e);if(k<1) requestAnimationFrame(step);else{OW.anim=false;try{trayLater();}catch(x){}D();}};requestAnimationFrame(step);},true);
+/* mientras gira el gráfico no se redibuja el panel (se cortaría la animación) */
+{const a=refreshTray;refreshTray=function(all){if(OW.anim&&!all) return;return a(all);};}
+(function(){const st=document.createElement('style');st.textContent=`#tray .tbtn.last{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 7%,transparent)}#tray .owpad{display:flex;gap:3px;margin-right:auto}#tray .owbt.owar svg{width:15px;height:15px}#tray .owbt:disabled{opacity:.35;cursor:default}`;document.head.appendChild(st);})();
 
 
 
