@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.145.5-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.145.6-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.145.5 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.145.6 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.145.5', APP='infoGEOMETRIA3D';
+const VERSION='0.145.6', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4347,8 +4347,10 @@ function revSil(R,eye,fw){/* puntos de tangencia sobre la base vistos desde el o
  return out;}
 /* grosor del contorno (perfil): nunca menor que el de las aristas interiores (dintorno) */
 function edgeC(){const c=S.edgeC!=null?+S.edgeC:DEF.edgeC;return Math.max(c,S.edge);}
+/* dirección de la vista para el contorno: en las oblicuas, la de los rayos de proyección (cizallados), no la de la cámara */
+function silFwd(){const f=Nav.fwd();try{if(typeof oblActive==='function'&&oblActive()){const sh=oblSh(),v=Nav.back().addScaledVector(Nav.right(),-sh[0]).addScaledVector(Nav.up(),-sh[1]).normalize();return v.negate();}}catch(e){}return f;}
 function updSil(){if(!SIL.mat){SIL.mat=lmat({color:0xf2f5fa,linewidth:edgeC(),polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-5});}SIL.mat.color.set(MV.edgeMat.color);SIL.mat.linewidth=edgeC();/* grosor 0 = sin aristas ni contorno */SIL.mat.visible=edgeC()>0;MV.edgeMat.visible=S.edge>0;if(!SIL.l){SIL.l=new LineSegments2(new LineSegmentsGeometry(),SIL.mat);SIL.l.frustumCulled=false;SIL.l.renderOrder=3;scene.add(SIL.l);}
- const L=MV.soft||[];if(!L.length&&!(MV.hard||[]).length){SIL.l.visible=false;if(SIL.s) SIL.s.visible=false;if(SIL.b) SIL.b.visible=false;return;}const eye=Nav.pos(),fw=Nav.fwd(),out=[];
+ const L=MV.soft||[];if(!L.length&&!(MV.hard||[]).length){SIL.l.visible=false;if(SIL.s) SIL.s.visible=false;if(SIL.b) SIL.b.visible=false;return;}const eye=Nav.pos(),fw=silFwd(),out=[];
  if(!SIL.s){SIL.s=new LineSegments2(new LineSegmentsGeometry(),SELV.mat);SIL.s.frustumCulled=false;SIL.s.renderOrder=6;scene.add(SIL.s);}const os=[];
  /* contorno: las aristas reales de la malla que quedan de canto (una cara mira a la cámara y la otra no). Coincide siempre con el borde del relleno, de cerca y de lejos */
  const RV=[],rsel=new Set();
@@ -5060,7 +5062,7 @@ Object.assign(L,{
  con_lt:['LT · línea de tierra (marcas cada 1 m)','LT · línia de terra (marques cada 1 m)','GL · ground line (a mark every 1 m)'],con_cd:['círculo de distancia','cercle de distància','distance circle'],
  con_pl:['Planta del sistema','Planta del sistema','Plan of the system'],con_cuadro:['cuadro','quadre','picture plane'],con_obj:['objeto','objecte','object']});
 /* ---------- oblicuas: caballera, militar y egipcia, con desplegables ---------- */
-OBL_IC.cab='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"><rect x="8.5" y="8.5" width="13" height="13" rx=".4"/><path d="M21.5 8.5l-6-6h-13v13l6 6M8.5 8.5l-6-6"/></svg>';OBL_IC.mil='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"><path d="M5.2 6.4L13.8 1.4l5 8.7v7.5l-8.6 5-5-8.7z"/><path d="M5.2 6.4l5 8.7 8.6-5M10.2 15.1v7.5"/></svg>';OBL_IC.egi='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"><rect x="6" y="2.5" width="12" height="10" rx=".4"/><path d="M6 12.5v9h12v-9"/></svg>';
+OBL_IC.cab='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"><rect x="8.5" y="8.5" width="13" height="13" rx=".4"/><path d="M21.5 8.5l-6-6h-13v13l6 6M8.5 8.5l-6-6"/></svg>';OBL_IC.mil='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"><path d="M4.5 5.9L14 .4l5.5 9.5v8.3L10 23.7l-5.5-9.5z"/><path d="M4.5 5.9l5.5 9.5 9.5-5.5M10 15.4v8.3"/></svg>';OBL_IC.egi='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"><rect x="6" y="2.5" width="12" height="10" rx=".4"/><path d="M6 12.5v9h12v-9"/></svg>';
 const oblCfg0=oblCfg;
 oblCfg=function(m){if(!S.oblDefV){S.oblCab={phi:45,a:45,side:'r',k:0.667};S.oblMil={a:30,k:0.75};S.oblEgi={base:'alz',dir:90,k:1,mode:'ap',side:'r'};S.oblDefV=1;}S.oblEgi=Object.assign({mode:'ap',side:'r',k:1},S.oblEgi||{});const c=S.oblEgi;if(c.base==null){if(c.mode==='af'){c.base='alz';c.dir=c.side==='l'?180:0;}else if(c.mode==='pf'){c.base='pla';c.dir=c.side==='l'?270:90;}else{c.base='pla';c.dir=0;}}c.dir=((Math.round((+c.dir||0)/90)*90)%360+360)%360;if(m==='egi') return c;return oblCfg0(m);};
 const EGI_N={alz:{0:'egi_a0',90:'egi_a90',180:'egi_a180',270:'egi_a270'},pla:{0:'egi_p0',90:'egi_p90',180:'egi_p180',270:'egi_p270'}};
@@ -13141,8 +13143,7 @@ const PANEL={
  views(){const V=[['iso','vIso','1'],['front','vFront','2'],['top','vTop','3'],['left','vLeft','4'],['right','vRight','5'],['back','vBack','6'],['bottom','vBottom','7']];
   /* primero la proyección (es la que manda) y después las vistas */
   return `<div class="tsub">${t('projection')}</div>
-  <div class="trow"><button class="tbtn${Nav.ortho?'':' on'}" data-tact="proj:0" data-tip-text="${t('tt_conic')}">${ICON.vConic}${t('p_conic')}</button></div>
-  <div class="trow"><button class="tbtn${Nav.ortho&&!OBL.m?' on':''}" data-tact="proj:1" data-tip-text="${t('tt_cyl')}">${ICON.ortho}${t('p_cyl')}</button></div>
+  <div class="trow"><button class="tbtn sq conb${Nav.ortho?'':' on'}" data-tact="proj:0" data-tip-text="${t('tt_conic')}">${ICON.vConic}<span>${t('p_conic')}</span></button><button class="tbtn sq conb${Nav.ortho&&!OBL.m?' on':''}" data-tact="proj:1" data-tip-text="${t('tt_cyl')}">${ICON.ortho}<span>${t('p_cyl')}</span></button></div>
   ${oblHTML()}
   <div class="tsub" style="margin-top:10px">${t('views')}</div>
   <div class="tgrid g3">${V.map(([v,i,k])=>`<button class="tbtn sq${App.view===v?' on':''}"${v==='iso'?' style="grid-column:1/-1"':''} data-tact="view:${v}" data-tip-text="<b>${t('v_'+v)}</b> <kbd>${k}</kbd>">${ICON[i]}<span>${t('v_'+v)}</span></button>`).join('')}</div>
