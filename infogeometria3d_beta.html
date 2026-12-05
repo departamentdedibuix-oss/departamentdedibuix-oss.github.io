@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.140.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.140.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.140.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.140.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.140.0', APP='infoGEOMETRIA3D';
+const VERSION='0.140.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4174,7 +4174,7 @@ function glowUpd(){try{const cx=+S.glowX||0,cy=+S.glowY||0,r=Math.max(200,S.glow
  const gM=segs(pM,lmat({color:0x7aa9dd,linewidth:1.2,transparent:true,opacity:.55,depthWrite:false}));gM.renderOrder=-2;
  /* la rejilla se desvanece con la distancia: a lo lejos sus líneas se juntan en perspectiva contra los ejes y los engordan, y además terminaba de golpe a 10 m */
  for(const mt of [gm.material,gM.material]) mt.onBeforeCompile=sd=>{const fs=sd.fragmentShader,k=fs.lastIndexOf('}');if(k<0) return;sd.uniforms.uFade=GFADE;sd.fragmentShader='uniform vec2 uFade;\n'+fs.slice(0,k)+' gl_FragColor.a*=1.0-smoothstep(uFade.x,uFade.y,1.0/gl_FragCoord.w);}';};
- /* como fondo (igual que la alfombrilla): sin «transparent» para que se pinte antes que las piezas, sin profundidad, y la mezcla con lo de detrás se hace a mano; las piezas, sus caras apoyadas y las sombras quedan siempre encima */for(const mt of [gm.material,gM.material]){mt.transparent=false;mt.depthTest=false;mt.depthWrite=false;mt.blending=THREE.CustomBlending;mt.blendSrc=THREE.SrcAlphaFactor;mt.blendDst=THREE.OneMinusSrcAlphaFactor;mt.blendEquation=THREE.AddEquation;}
+ /* como fondo (igual que la alfombrilla): sin «transparent» para que se pinte antes que las piezas, sin profundidad, y la mezcla con lo de detrás se hace a mano; las piezas, sus caras apoyadas y las sombras quedan siempre encima */for(const mt of [gm.material,gM.material]){mt.transparent=false;mt.depthTest=false;mt.depthWrite=false;mt.blending=THREE.CustomBlending;mt.blendSrc=THREE.SrcAlphaFactor;mt.blendDst=THREE.OneMinusSrcAlphaFactor;mt.blendEquation=THREE.AddEquation;mt.blendSrcAlpha=THREE.ZeroFactor;mt.blendDstAlpha=THREE.OneFactor;mt.blendEquationAlpha=THREE.AddEquation;}
  gridGroup.add(gm,gM);GRID.m=gm.material;GRID.M=gM.material;GRID.gm=gm;GRID.gM=gM;
  /* donde hay mantilla (stencil 2) la rejilla no se dibuja */try{for(const mt of [gm.material,gM.material]){mt.stencilWrite=true;mt.stencilRef=2;mt.stencilFunc=THREE.NotEqualStencilFunc;mt.stencilZPass=THREE.KeepStencilOp;mt.stencilFail=THREE.KeepStencilOp;mt.stencilZFail=THREE.KeepStencilOp;}}catch(e){}})();
 /* ===== MANTILLA (solo efecto visual, sin medidas): un plano sin grosor de 9 × 6 m (la proporción de una mantilla A1 de 900 × 600), centrado en el origen,
