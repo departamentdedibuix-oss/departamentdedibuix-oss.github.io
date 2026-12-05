@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.152.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.152.2-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.152.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.152.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.152.1', APP='infoGEOMETRIA3D';
+const VERSION='0.152.2', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -7761,7 +7761,7 @@ function ctrlTap(){if(!Tools.cur||App.mode!=='edit'||!$('#modal').classList.cont
  if(Tools.cur&&(App.tool==='extrude'||App.tool==='spush')){const T=Tools.cur;T.nf=!T.nf;T.liveD=null;if(T.f!=null) T.live();toast(t(T.nf?'toast_nf_on':'toast_nf_off'));R('lock',{tool:App.tool,key:'Control',nf:T.nf});D();return;}
  if(Tools.cur&&App.tool==='arc'){const T=Tools.cur;if(T.B) return;T.noTan=!T.noTan;toast(t(T.noTan?'toast_tan_off':'toast_tan_on'));R('lock',{tool:App.tool,key:'Control',noTan:T.noTan});D();return;}
  if(Tools.cur&&App.tool==='scale'){Tools.cur.ctr=!Tools.cur.ctr;toast(t(Tools.cur.ctr?'i_sc_ctr':'i_sc_opp'));R('lock',{tool:'scale',key:'Control',ctr:Tools.cur.ctr});D();return;}
- if(Tools.cur&&App.tool==='gizmo3'&&gzLoose()){Tools.cur.copy=!Tools.cur.copy;toast(t(Tools.cur.copy?'gz_ext_on1':'gz_ext_off1'));D();return;}
+ if(Tools.cur&&App.tool==='gizmo3'&&gzLoose()){G3.xm=!G3.xm;Tools.cur.copy=false;toast(t(G3.xm?'gz_ext_on1':'gz_ext_off1'));try{updOpts();}catch(x){}D();return;}
  if(Tools.cur&&Tools.cur.copyable){Tools.cur.copy=!Tools.cur.copy;toast(t(Tools.cur.copy?'toast_copy_on':'toast_copy_off'));R('lock',{tool:App.tool,key:'Control',copy:Tools.cur.copy});D();return;}
 }
 document.addEventListener('keyup',e=>{if((e.key==='Control'||e.key==='Meta')&&CTRLTAP.solo){CTRLTAP.solo=false;ctrlTap();}});
@@ -8113,7 +8113,7 @@ function toolOpts(){const T=Tools.cur,tl=App.tool,o=[];if(App.mode!=='edit') ret
  else if(tl==='srect') tog('Ctrl',t('i_center'),T.center,'ctrl',t('o_tt_center'));
  else if(tl==='arc') tog('Ctrl',t('o_notan'),T.noTan,'ctrl',t('o_tt_notan'));
  else if(tl==='scale') tog('Ctrl',t('i_sc_ctr'),T.ctr,'ctrl',t('o_tt_scctr'));
- else if(tl==='gizmo3'&&typeof gzLoose==='function'&&gzLoose()) tog('Ctrl',t('gz_o_ext'),T.copy,'ctrl',t('gz_o_ext_tt'));
+ else if(tl==='gizmo3'&&typeof gzLoose==='function'&&gzLoose()) tog('Ctrl',t('gz_o_ext'),!!G3.xm,'ctrl',t('gz_o_ext_tt'));
  else if(T.copyable) tog('Ctrl',t('o_copy'),T.copy,'ctrl',t('o_tt_copy'));
  /* específicas */
  if(tl==='paint'){tog('Ctrl',t('o_conn'),T.conn,()=>{T.conn=!T.conn;},t('o_tt_conn'));tog('Alt',t('o_pick'),T.pick,()=>{T.pick=!T.pick;},t('o_tt_pick'));info(t('o_drag'),t('o_texmove'));}
@@ -9456,7 +9456,7 @@ function gz3Frame(){const on=App.tool==='gizmo3'&&App.mode==='edit'&&Sel.size()>
  try{gmDraw(g,w,cx,cy,ox,oy);}catch(x){}if(g&&g.txt&&g.moved&&S.gzNum!==false){V.style.display='';V.textContent=g.txt+(g.ext?'  · '+t('gz_ext_lbl'):Tools.list.gizmo3.copy&&!g.solo&&!gzLoose()?'  +'+t('i_copy'):'');V.style.left=f1(cx)+'px';V.style.top=f1(cy)+'px';}else V.style.display='none';
  if(G3.arr){const A=G3.arr;show(B,false);V.classList.add('big');V.style.display='';V.textContent=A.ty==='rect'?A.n+' × '+A.n2:A.ty==='pol'?'×'+A.n+'  ·  360°':'×'+A.n;V.style.left=f1(cx)+'px';V.style.top=f1(cy)+'px';}else V.classList.remove('big');
  {const ex=gzExtOn(),exf=ex&&!!gzExtF();el.classList.toggle('ext',ex&&exf);el.classList.toggle('extno',ex&&!exf);if(ex&&!g&&!G3.arr){V.style.display='';V.classList.add('ext');V.textContent=t(exf?'gz_ext_lbl':'gz_ext_nof');V.style.left=f1(cx)+'px';V.style.top=f1(cy+PX*0.62)+'px';}else V.classList.remove('ext');}
- {const cp=el.querySelector('svg.cp'),onc=!!Tools.list.gizmo3.copy&&!(g&&g.solo)&&!G3.solo;if(onc){cp.style.display='';cp.style.left=f1(cx)+'px';cp.style.top=f1(cy)+'px';}else if(cp.style.display!=='none') cp.style.display='none';}}
+ {const cp=el.querySelector('svg.cp'),onc=(gzLoose()?!!G3.xm:!!Tools.list.gizmo3.copy)&&!(g&&g.solo)&&!G3.solo;if(onc){cp.style.display='';cp.style.left=f1(cx)+'px';cp.style.top=f1(cy)+'px';}else if(cp.style.display!=='none') cp.style.display='none';}}
 Tools.list.gizmo3={vcbKey:'measures',noVcb:1,copyable:1,copy:false,
  start(){/* ejes de la escena por defecto; se recuerda lo último que eligió el usuario */try{const w=S.gzWorld!==false;if(G3.world!==w){G3.world=w;G3.key='';}}catch(e){}if(G3.drag){try{G3.el.classList.remove('drag');}catch(e){}G3.drag=null;try{liveEnd();}catch(e){}}this.copy=false;this.ext=false;Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return !!G3.drag;},
  /* clic fuera del gizmo: coge la pieza que hay debajo (lo suelto, entero: todo lo que está unido) */
@@ -13385,9 +13385,10 @@ Object.assign(L,{gz_ext_on1:['Modo extrusión: activado (otra pulsación de Ctrl
  gz_click:['Clic y suelta sin mover: la operación sigue al ratón hasta el segundo clic (Esc la cancela)','Clic i solta sense moure: l’operació segueix el ratolí fins al segon clic (Esc la cancel·la)','Click and release without moving: the operation follows the mouse until the second click (Esc cancels)']});
 try{OPT_X.gizmo3=OPT_X.gizmo3||[];if(!OPT_X.gizmo3.some(x=>x[1]==='gz_click')) OPT_X.gizmo3.push([t('o_click1')||'Clic','gz_click']);}catch(e){}
 /* el modo lo lleva el conmutador (Tools.list.gizmo3.copy), no el Ctrl sostenido */
-{const a=gzCtl;gzCtl=function(g,on){const T=Tools.list.gizmo3;a(g,!!(T&&T.copy));try{gzTwArm(g);}catch(e){console.warn(e);}};}
+G3.xm=false;
+{const a=gzCtl;gzCtl=function(g,on){const lo=gzLoose();if(lo){const T=Tools.list.gizmo3;if(T) T.copy=false;}a(g,lo?!!G3.xm:on);try{gzTwArm(g);}catch(e){console.warn(e);}};}
 /* en geometría suelta el modo extrusión no se apaga al aplicar un cambio */
-{const a=gzCommit;gzCommit=function(M,rot,mirror){const g=G3.twg;G3.twg=null;if(g&&g.tw&&rot){try{liveEnd();}catch(x){}gzTwCommit(g);return;}const T=Tools.list.gizmo3,keep=gzLoose()&&!!T.copy;a(M,rot,mirror);if(keep) T.copy=true;};}
+{const a=gzCommit;gzCommit=function(M,rot,mirror){const g=G3.twg;G3.twg=null;if(g&&g.tw&&rot){try{liveEnd();}catch(x){}gzTwCommit(g);return;}if(gzLoose()) Tools.list.gizmo3.copy=false;a(M,rot,mirror);};}
 /* ---------- extrusión con giro: la última extrusión del gizmo se recuerda; girar su cara de arriba la rehace girada ---------- */
 function gzFC(m,f){const L0=f.loops[0].map(v=>m.pos(v));const c=new V3();for(const p of L0) c.add(p);return c.multiplyScalar(1/L0.length);}
 function gzFSz(m,f){const L0=f.loops[0].map(v=>m.pos(v));let r=0;const c=gzFC(m,f);for(const p of L0) r=Math.max(r,p.distanceTo(c));return r;}
@@ -13395,7 +13396,7 @@ function gzTop(L){const m=App.model,tgt=L.C.clone().addScaledVector(L.n,L.d);let
 {const a=gzExtCommit;gzExtCommit=function(M){const F=gzExtF();let rec=null;if(F&&F.ids.length===1){const d=Math.round((M[12]*F.n.x+M[13]*F.n.y+M[14]*F.n.z)*1000)/1000,f=App.model.f.get(F.ids[0]);if(Math.abs(d)>=0.5&&f) rec={fid:F.ids[0],d,n:F.n.clone(),C:gzFC(App.model,f),r:gzFSz(App.model,f) ,a:0,e0:App.hist.u[App.hist.u.length-1]||null};}
  a(M);G3.lx=null;const last=App.hist.u[App.hist.u.length-1];if(rec&&last&&last!==rec.e0&&last.type==='pushpull'){rec.snap=last.before;rec.ent=last;const top=gzTop(rec);if(top!=null){rec.top=top;G3.lx=rec;Sel.apply({e:[],f:[top],i:[]},'replace');try{rebuildSel();}catch(e){}G3.key='';D();}}};}
 function gzTwOk(){const L=G3.lx;return !!(L&&App.hist.u[App.hist.u.length-1]===L.ent&&Sel.f.size===1&&Sel.f.has(L.top)&&!Sel.i.size&&App.model.f.has(L.top));}
-function gzTwArm(g){g.tw=false;G3.twg=null;const T=Tools.list.gizmo3;if(g.ty!=='r'||!T||!T.copy||!gzLoose()||g.solo||!gzTwOk()) return;const dt=g.ax0[g.k].dot(G3.lx.n);if(Math.abs(dt)<0.95) return;g.tw=true;g.twS=Math.sign(dt);G3.twg=g;}
+function gzTwArm(g){g.tw=false;G3.twg=null;/* no depende del Ctrl: basta con que la cara venga de extruirse con el gizmo */if(g.ty!=='r'||!gzLoose()||g.solo||!gzTwOk()) return;const dt=g.ax0[g.k].dot(G3.lx.n);if(Math.abs(dt)<0.95) return;g.tw=true;g.twS=Math.sign(dt);G3.twg=g;}
 function gzTwAng(g){const L=G3.lx;let deg=(g.ang||0)*180/Math.PI*g.twS;return Math.max(-360,Math.min(360,Math.round((L.a+deg)*10)/10));}
 function gzTwPrev(g){const L=G3.lx;if(!L) return NONE;LIVE.used=true;const tot=gzTwAng(g);g.twA=tot;g.Md=g.M;g.txt=tot.toFixed(1).replace('.',',')+'°'+(Math.abs(tot)>=10?' · '+xtSteps(tot)+' '+t('gz_tw_st'):'');
  const k='tw:'+tot;if(g.ek!==k){g.ek=k;try{const pm=new Model();pm.fromJSON(L.snap);pm.defs=App.model.defs;pm._noGC=true;pm._live=true;if(Math.abs(tot)<0.05) CMDS.pushpull.apply(pm,{f:L.fid,d:L.d,nf:1});else CMDS.xtwist.apply(pm,{f:L.fid,d:L.d,k:1,a:tot});App.preview=pm;LIVE.key=k;rebuildModel();}catch(x){console.warn(x);}}
@@ -13406,7 +13407,7 @@ function gzTwCommit(g){const L=G3.lx,tot=g.twA;if(!L||!isFinite(tot)||Math.abs(t
 /* ---------- clic para empezar, clic para acabar (el arrastre sigue igual) ---------- */
 const GZS={eat:0};
 /* al pasar de geometría suelta a grupos (o al revés) el conmutador se apaga: «extruir» no debe convertirse en «copiar» sin querer */
-(function gzW(){requestAnimationFrame(gzW);try{if(App.tool!=='gizmo3'){GZS.lo=null;return;}const lo=Sel.size()?gzLoose():GZS.lo;if(GZS.lo!=null&&lo!==GZS.lo&&Tools.list.gizmo3.copy){Tools.list.gizmo3.copy=false;try{updOpts();}catch(e){}}GZS.lo=lo;}catch(e){}})();
+(function gzW(){requestAnimationFrame(gzW);try{if(App.tool!=='gizmo3'){GZS.lo=null;if(G3.xm) G3.xm=false;return;}const lo=Sel.size()?gzLoose():GZS.lo;if(GZS.lo!=null&&lo!==GZS.lo){let ch=false;if(Tools.list.gizmo3.copy){Tools.list.gizmo3.copy=false;ch=true;}if(G3.xm){G3.xm=false;ch=true;}if(ch) try{updOpts();}catch(e){}}if(lo&&Tools.list.gizmo3.copy) Tools.list.gizmo3.copy=false;GZS.lo=lo;}catch(e){}})();
 addEventListener('pointerup',e=>{const g=G3.drag;if(!g||g.sticky||g.moved||e.button!==0||g.solo||App.tool!=='gizmo3') return;if(e.pointerId!=null&&e.pointerId!==g.id) return;g.sticky=true;e.stopImmediatePropagation();D();},true);
 addEventListener('pointermove',e=>{const g=G3.drag;if(!g||!g.sticky||e.__gz||!G3.el) return;const ev=new PointerEvent('pointermove',{clientX:e.clientX,clientY:e.clientY,pointerId:g.id,shiftKey:e.shiftKey,ctrlKey:e.ctrlKey,altKey:e.altKey,bubbles:true,cancelable:true});ev.__gz=1;G3.el.dispatchEvent(ev);},true);
 function gzStickyEnd(type,e){const g=G3.drag;if(!g||!g.sticky||!G3.el) return;g.sticky=false;const ev=new PointerEvent(type,{clientX:e?e.clientX:g.x,clientY:e?e.clientY:g.y,pointerId:g.id,bubbles:true,cancelable:true});ev.__gz=1;G3.el.dispatchEvent(ev);if(G3.drag===g){G3.drag=null;try{liveEnd();}catch(x){}}GZS.eat=performance.now();D();}
