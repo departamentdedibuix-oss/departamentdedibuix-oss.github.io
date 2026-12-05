@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.138.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.138.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.138.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.138.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.138.0', APP='infoGEOMETRIA3D';
+const VERSION='0.138.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4647,7 +4647,7 @@ function rebuildModel(){window.__aoDirty=true;try{glowUpd();}catch(e){}window.__
    for(const t of T0){const T=t.map(p=>MX.ap(M,p)),V=t.map(p=>MX.nrm(M,smoothN(dm,f,p)));if(new V3().subVectors(T[1],T[0]).cross(new V3().subVectors(T[2],T[0])).dot(n)<0){[T[1],T[2]]=[T[2],T[1]];[V[1],V[2]]=[V[2],V[1]];}TT.push(T);VN.push(V);}
    addF(TT,n,'i'+top,VN,f.mat,TDi.get(f.id)||null);}
   for(const e of dm.e.values()){const a=MX.ap(M,dm.v.get(e.a)),b=MX.ap(M,dm.v.get(e.b));IW.seg(top,a,b,isSoft(dm,e)&&e.faces.size===2?[...e.faces].map(fid=>{const F=dm.f.get(fid);return F?MX.nrm(M,F.normal):null;}):null);
-   if(!showSoft&&isSoft(dm,e)){/* topología (tecla T): también la malla de los grupos */if(S.showHidden) ehPush(dm.f.get([...e.faces][0]),st,a,b,'s');if(e.faces.size===2){const [f1,f2]=[...e.faces].map(id=>dm.f.get(id));MV.soft.push({a,b,n1:MX.nrm(M,f1.normal),n2:MX.nrm(M,f2.normal)});}}else if(e.st&&!e.hid) stE(a,b,e.st);else{ep.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!e.hid&&(e.faces.size===1||e.faces.size===2)){const fs=[...e.faces].map(id=>dm.f.get(id)).filter(Boolean);if(fs.length&&!fs.some(F=>F.hid)) MV.hard.push({a,b,n1:MX.nrm(M,fs[0].normal),n2:fs[1]?MX.nrm(M,fs[1].normal):null,ins:top});}}}
+   if(!showSoft&&isSoft(dm,e)){/* topología (tecla T): también la malla de los grupos (sin las diagonales ocultas) */if(S.showHidden&&!e.diag) ehPush(dm.f.get([...e.faces][0]),st,a,b,'s');if(e.faces.size===2){const [f1,f2]=[...e.faces].map(id=>dm.f.get(id));MV.soft.push({a,b,n1:MX.nrm(M,f1.normal),n2:MX.nrm(M,f2.normal)});}}else if(e.st&&!e.hid) stE(a,b,e.st);else{ep.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!e.hid&&(e.faces.size===1||e.faces.size===2)){const fs=[...e.faces].map(id=>dm.f.get(id)).filter(Boolean);if(fs.length&&!fs.some(F=>F.hid)) MV.hard.push({a,b,n1:MX.nrm(M,fs[0].normal),n2:fs[1]?MX.nrm(M,fs[1].normal):null,ins:top});}}}
   for(const v of dm.v.values()) IW.vert(top,MX.ap(M,v));});
  if(pos.length){
   const pa=new THREE.Float32BufferAttribute(pos,3);
@@ -10759,9 +10759,11 @@ function tlrModel(d){const H=tlrBuild(d),P=tlrPolys(H),V0=tlrCut(H.T,H.nt,0,0,1,
  for(const f of mm.f.values()){const k=K.get(f.id);f.mat=k==='deck'?{...wood}:{...skin};}
  for(const e of mm.e.values()){if(e.faces.size!==2) continue;const [f,g]=[...e.faces].map(x=>mm.f.get(x));if(!f||!g) continue;const kf=K.get(f.id),kg=K.get(g.id);
   if(kf!=='skin'||kg!=='skin'){if(kf===kg&&f.normal.dot(g.normal)>0.99999) e.soft=true;continue;}
+  const A=mm.v.get(e.a),B=mm.v.get(e.b),cy=H.cat?((A.y+B.y)>0?H.cat:-H.cat):0,A2={x:A.x,y:A.y-cy,z:A.z},B2={x:B.x,y:B.y-cy,z:B.z},isFr=Math.abs(A.x-B.x)<0.06&&H.X.some(x=>Math.abs(x-A.x)<0.06),row=isFr?-1:tlrOnRow(H,A2,B2);
+  /* la diagonal de cada cuadrilátero del forro (no es cuaderna ni línea longitudinal): suave y oculta siempre, también con Topología */if(!isFr&&row<0){e.soft=true;e.diag=true;continue;}
   if(f.normal.dot(g.normal)>0.819){e.soft=true;continue;}
   /* forro con ángulo vivo: solo se quedan vivas la quilla, la roda y el codaste (en crujía) y, con pantoque vivo, los codillos; lo demás (cuadernas y diagonales) es suave */
-  const a=mm.v.get(e.a),b=mm.v.get(e.b);if(Math.abs(a.y)<0.06&&Math.abs(b.y)<0.06) continue;const j=tlrOnRow(H,a,b);if(!(H.hard&&j>0&&j%4===0)) e.soft=true;}
+  if(Math.abs(A2.y)<0.06&&Math.abs(B2.y)<0.06) continue;const j=row;if(!(H.hard&&j>0&&j%4===0)) e.soft=true;}
  return {mm,H,tri};}
 function tlrDeckZ(H,x){const X=H.X;let i=0;while(i<H.n-2&&X[i+1]<x) i++;const w=X[i+1]-X[i];return w<1e-9?H.zd[i]:H.zd[i]+(H.zd[i+1]-H.zd[i])*(x-X[i])/w;}
 /* ¿la arista une dos cuadernas vecinas por la misma fila de la sección (y no es una diagonal)? */
@@ -10962,7 +10964,7 @@ function tlrMqPDF(){const o=tlrMqOpt(),den=o.sc||tlrMqAuto(),th=o.th,Lyt=tlrMqLa
  streams.forEach((c,i)=>{const pid=5+i*2,cid=6+i*2;obj(pid,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(MQ_PW)} ${f(MQ_PH)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cid} 0 R >>`);obj(cid,`<< /Length ${E.encode(c).length} >>\nstream\n${c}endstream`);});
  const xo=len,N=5+np*2;let x='xref\n0 '+N+'\n0000000000 65535 f \n';for(let i=1;i<N;i++) x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';add(x+`trailer\n<< /Size ${N} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF\n`);
  const blob=new Blob(parts,{type:'application/pdf'});return {blob,den,pages:np};}
-function tlrMqDownload(){try{const r=tlrMqPDF(),d=tlrD(),url=URL.createObjectURL(r.blob),a=document.createElement('a');a.href=url;a.download=`plantillas_${t('tlr_p_'+d.pre).toLowerCase().replace(/[^a-z0-9]+/g,'_')}_1-${r.den}.pdf`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);try{toast(t('tlr_mq_info').replace('{l}',tlrN(d.L/r.den/10,1)+' cm').replace('{n}',tlrMqLayout(r.den,tlrMqOpt().th).st).replace('{p}',r.pages));}catch(e){}}catch(e){console.warn(e);try{toast(String(e.message||e));}catch(x){}}}
+function tlrMqDownload(){try{const r=tlrMqPDF(),d=tlrD(),nm=`plantillas_${String(t('tlr_p_'+d.pre)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_')}_1-${r.den}.pdf`;if(typeof offerDownload==='function') offerDownload(nm,r.blob);else{const url=URL.createObjectURL(r.blob),a=document.createElement('a');a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);}try{toast(t('tlr_mq_info').replace('{l}',tlrN(d.L/r.den/10,1)+' cm').replace('{n}',tlrMqLayout(r.den,tlrMqOpt().th).st).replace('{p}',r.pages));}catch(e){}}catch(e){console.warn(e);try{toast(String(e.message||e));}catch(x){}}}
 /* vista previa de la hoja 1 en el panel */
 function tlrMqPrev(){const o=tlrMqOpt(),den=o.sc||tlrMqAuto(),Lyt=tlrMqLayout(den,o.th),W=TLR_W,s=(W-2)/MQ_PW,Hh=Math.round(MQ_PH*s)+2,f=v=>v.toFixed(1);
  let g=`<rect class="bg" x="0.5" y="0.5" width="${W-1}" height="${Hh-1}" rx="4"/>`;const Y=y=>1+(MQ_PH-y)*s,X=x=>1+x*s;
