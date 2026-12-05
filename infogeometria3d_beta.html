@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.153.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.153.2-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.153.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.153.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.153.1', APP='infoGEOMETRIA3D';
+const VERSION='0.153.2', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -6023,7 +6023,7 @@ function infer(cx,cy){
    let on=pip(Q,L);if(!on) for(let i=0;i<L.length&&!on;i++){const a2=L[i],b2=L[(i+1)%L.length];if(segDist2D(Q[0],Q[1],{x:a2[0],y:a2[1]},{x:b2[0],y:b2[1]})<0.5) on=true;}if(!on) continue;
    const hz=new V3().crossVectors(n,AXES.z).normalize(),up=new V3().crossVectors(hz,n).normalize();if(!dirs.some(x=>Math.abs(x[0].dot(up))>0.9999)) dirs.push([up,'slope',null,1]);}
   const sA=scr(A),axL={};for(const k of 'xyz'){const s2=sA&&scr(A.clone().addScaledVector(AXES[k],1000));axL[k]=s2?Math.hypot(s2.x-sA.x,s2.y-sA.y):0;}const axM=Math.max(axL.x,axL.y,axL.z)||1;
-  Inf._tdirs=dirs;for(const [dir,k,seg,own] of dirs){if(PL&&Math.abs(dir.dot(PL.n))>1e-3) continue;if('xyz'.includes(k)&&axL[k]<axM*0.35) continue;let d=lineDist2D(A,dir,mx,my);if(d==null) continue;/* si dos ejes se ven casi en la misma dirección, gana el que se ve más largo (el otro va de cara a la cámara) */if('xyz'.includes(k)) d+=(1-axL[k]/axM)*8;const ax3='xyz'.includes(k),lim=ax3?(XS?(Inf.cur&&Inf.cur.kind===k?44:32):(Inf.cur&&Inf.cur.kind===k?14:11)):(XS?4:(own?10:6));if(d>=lim) continue;if(XS){if(ax3) d-=12;}else if(own) d-=4;else if(!ax3) d+=2;if(d<dd){dd=d;dirB={dir:dir.clone(),k,seg};}}}
+  Inf._tdirs=dirs;for(const [dir,k,seg,own] of dirs){if(PL&&Math.abs(dir.dot(PL.n))>1e-3) continue;if('xyz'.includes(k)&&axL[k]<axM*0.08) continue;let d=lineDist2D(A,dir,mx,my);if(d==null) continue;/* si dos ejes se ven casi en la misma dirección, gana el que se ve más largo (el otro va de cara a la cámara) */if('xyz'.includes(k)) d+=(1-axL[k]/axM)*3;const ax3='xyz'.includes(k),lim=ax3?(XS?(Inf.cur&&Inf.cur.kind===k?44:32):(Inf.cur&&Inf.cur.kind===k?14:11)):(XS?4:(own?10:6));if(d>=lim) continue;if(XS){if(ax3) d-=12;}else if(own) d-=4;else if(!ax3) d+=2;if(d<dd){dd=d;dirB={dir:dir.clone(),k,seg};}}}
  // 4. en arista
  let eB=null,ed=7;const EC=[];
  for(const e of m.e.values()){if(XS&&(XS.v.has(e.a)||XS.v.has(e.b))) continue;if(INV(e)) continue;const a=m.pos(e.a),b=m.pos(e.b),sa=scr(a),sb=scr(b);if(!sa||!sb) continue;const d=segDist2D(mx,my,sa,sb);if(d<7) EC.push([d,a,b]);}
@@ -13442,25 +13442,37 @@ Object.assign(L,{cmd_mpl:['Plano de simetría','Pla de simetria','Mirror plane']
  mpl_del:['Plano de simetría borrado','Pla de simetria esborrat','Mirror plane deleted'],
  x_mpl_new:['en un sitio vacío, sin nada cogido: fija un plano de simetría (2 clics: el ancho · 3.er clic: la altura o la inclinación)','en un lloc buit, sense res agafat: fixa un pla de simetria (2 clics: vertical · 3 clics: inclinat)','on an empty spot with nothing picked: places a fixed mirror plane (2 clicks: vertical · 3 clicks: tilted)'],
  x_mpl_sh:['empieza un plano de simetría aunque haya un objeto debajo','comença un pla de simetria encara que hi haja un objecte davall','starts a mirror plane even over an object'],
- x_mpl_use:['en un plano fijo, con una pieza cogida: copia reflejada','en un pla fix, amb una peça agafada: còpia reflectida','on a fixed plane, with a piece picked: mirrored copy'],
+ x_mpl_use:['en un plano fijo, con una pieza cogida (también con la flecha o el Gizmo 3D): copia reflejada','en un pla fix, amb una peça agafada: còpia reflectida','on a fixed plane, with a piece picked: mirrored copy'],
  x_mpl_mv:['en un plano fijo: refleja sin copia','en un pla fix: reflecteix sense còpia','on a fixed plane: mirror without copy'],
  x_mpl_del:['con un plano de simetría seleccionado: lo borra','amb un pla de simetria seleccionat: l\'esborra','with a mirror plane selected: deletes it']});
-try{for(const i of [0,1,2]) L.tt_mirror[i]+=[' <b>Plano fijo</b>: sin nada seleccionado, haz clic en un sitio vacío y da la traza; el plano se queda en la escena. Después, coge una pieza y haz clic en el plano: sale su copia reflejada (<kbd>Ctrl</kbd>: sin copia). Para borrarlo, clic en él y <kbd>Supr</kbd>.',' <b>Pla fix</b>: sense res seleccionat, fes clic en un lloc buit i dona la traça; el pla es queda a l\'escena. Després, agafa una peça i fes clic en el pla: ix la còpia reflectida (<kbd>Ctrl</kbd>: sense còpia). Per a esborrar-lo, clic i <kbd>Supr</kbd>.',' <b>Fixed plane</b>: with nothing selected, click an empty spot and give the trace; the plane stays in the scene. Then pick a piece and click the plane: its mirrored copy appears (<kbd>Ctrl</kbd>: no copy). To delete it, click it and press <kbd>Delete</kbd>.'][i];}catch(e){}
+try{for(const i of [0,1,2]) L.tt_mirror[i]+=[' <b>Plano fijo</b>: sin nada seleccionado, haz clic en un sitio vacío y da la traza; el plano se queda en la escena. Después, coge una pieza y haz clic en el plano: sale su copia reflejada (<kbd>Ctrl</kbd>: sin copia). Para borrarlo, clic en él y <kbd>Supr</kbd>. La copia queda enlazada: si mueves una de las dos, la otra se coloca en su simétrico.',' <b>Pla fix</b>: sense res seleccionat, fes clic en un lloc buit i dona la traça; el pla es queda a l\'escena. Després, agafa una peça i fes clic en el pla: ix la còpia reflectida (<kbd>Ctrl</kbd>: sense còpia). Per a esborrar-lo, clic i <kbd>Supr</kbd>. La còpia queda enllaçada: si en mous una, l\'altra es col·loca en el seu simètric.',' <b>Fixed plane</b>: with nothing selected, click an empty spot and give the trace; the plane stays in the scene. Then pick a piece and click the plane: its mirrored copy appears (<kbd>Ctrl</kbd>: no copy). To delete it, click it and press <kbd>Delete</kbd>. The copy stays linked: move one and the other takes its mirrored place.'][i];}catch(e){}
 try{OPT_X.mirror=[['Clic','x_mpl_new'],['Mayús+clic','x_mpl_sh'],['Intro','x_vert'],['Clic','x_mpl_use'],['Ctrl+clic','x_mpl_mv'],['Supr','x_mpl_del'],['Esc','o_cancel']];}catch(e){}
 const MP={sel:null,hov:null,g:null,key:'',mat:null};
 /* los planos viven en el modelo de arriba; dentro de un grupo en edición no se usan */
 function mpRoot(){return App.ctx?null:App.model;}
 (function(){const P=Model.prototype,_t=P.toJSON,_f=P.fromJSON,_c=P.clear;
- P.clear=function(){_c.call(this);this.mp=[];};
- P.toJSON=function(){const o=_t.call(this);if(this.mp&&this.mp.length) o.mp=JSON.parse(JSON.stringify(this.mp));return o;};
- P.fromJSON=function(d){_f.call(this,d);this.mp=d&&Array.isArray(d.mp)?JSON.parse(JSON.stringify(d.mp)):[];};})();
-CMDS.mpl={key:'cmd_mpl',apply:(m,p)=>{m.mp=m.mp||[];if(p.add) m.mp.push(JSON.parse(JSON.stringify(p.add)));if(p.del!=null) m.mp=m.mp.filter(q=>q.id!==p.del);}};
+ P.clear=function(){_c.call(this);this.mp=[];this.mpk=[];};
+ P.toJSON=function(){const o=_t.call(this);if(this.mp&&this.mp.length) o.mp=JSON.parse(JSON.stringify(this.mp));if(this.mpk&&this.mpk.length) o.mpk=JSON.parse(JSON.stringify(this.mpk));return o;};
+ P.fromJSON=function(d){_f.call(this,d);this.mp=d&&Array.isArray(d.mp)?JSON.parse(JSON.stringify(d.mp)):[];this.mpk=d&&Array.isArray(d.mpk)?JSON.parse(JSON.stringify(d.mpk)):[];};})();
+CMDS.mpl={key:'cmd_mpl',apply:(m,p)=>{m.mp=m.mp||[];if(p.add) m.mp.push(JSON.parse(JSON.stringify(p.add)));if(p.del!=null){m.mp=m.mp.filter(q=>q.id!==p.del);m.mpk=(m.mpk||[]).filter(k=>k.pl!==p.del);}}};
 /* geometría del plano: base en la traza, alargada un poco por los lados, y sube (o se inclina) hasta su altura */
 function mpGeo(q){const a=new V3(...q.a),b=new V3(...q.b),n=new V3(...q.n).normalize(),u=b.clone().sub(a);const L0=u.length()||1;u.normalize();let v=new V3().crossVectors(n,u).normalize();if(v.z<-1e-6||(Math.abs(v.z)<1e-6&&v.y<0)) v.negate();
  const u0=0,u1=L0,h=q.h||L0,at=(x,y)=>a.clone().addScaledVector(u,x).addScaledVector(v,y);return {a,b,n,u,v,u0,u1,h,at,L:L0};}
 function mpHit(cx,cy){const m=mpRoot();if(!m||!m.mp||!m.mp.length) return null;const r=cv.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((cx-r.left)/cv.clientWidth*2-1,-((cy-r.top)/cv.clientHeight)*2+1),Nav.camera);let best=null,bt=1e18;
- for(const q of m.mp){const G=mpGeo(q),P=new V3();if(!ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(G.n,G.a),P)) continue;const d=P.clone().sub(G.a),x=d.dot(G.u),y=d.dot(G.v);if(x<G.u0-G.L*0.03||x>G.u1+G.L*0.03||y<-G.L*0.03||y>G.h+G.L*0.03) continue;const tt=P.distanceTo(ray.ray.origin);if(tt<bt){bt=tt;best=q;}}return best;}
+ for(const q of m.mp){const G=mpGeo(q),P=new V3();if(!ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(G.n,G.a),P)) continue;const d=P.clone().sub(G.a),x=d.dot(G.u),y=d.dot(G.v);if(x<G.u0-G.L*0.03||x>G.u1+G.L*0.03||y<-G.L*0.03||y>G.h+G.L*0.03) continue;const tt=P.distanceTo(ray.ray.origin);if(tt<bt){bt=tt;best=q;}}if(best) MP.hd=bt;return best;}
+/* distancia a la primera cara del modelo bajo el cursor (para saber si el plano está delante o detrás de una pieza) */
+function mpMeshD(cx,cy){try{const r=cv.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((cx-r.left)/cv.clientWidth*2-1,-((cy-r.top)/cv.clientHeight)*2+1),Nav.camera);const h=pickHits(ray);return h.length?h[0].distance:Infinity;}catch(e){return Infinity;}}
 function mpH(pl,P){const L0=pl.a.distanceTo(pl.b);if(!P) return L0;const u=pl.b.clone().sub(pl.a).normalize();let v=new V3().crossVectors(pl.n,u).normalize();if(v.z<-1e-6||(Math.abs(v.z)<1e-6&&v.y<0)) v.negate();const h=Math.abs(P.clone().sub(pl.a).dot(v));return h<L0*0.05?L0:h;}
+/* simetría viva: cada copia reflejada en un plano queda enlazada con su original; si se mueve una, la otra se coloca en su simétrico.
+   Se resuelve dentro de la propia orden de mover (deshacer y rehacer la respetan) */
+function mpMof(q){const n=new V3(...q.n).normalize(),{x,y,z}=n,H=[1-2*x*x,-2*x*y,-2*x*z,0,-2*x*y,1-2*y*y,-2*y*z,0,-2*x*z,-2*y*z,1-2*z*z,0,0,0,0,1];return MX.about(H,new V3(...q.a));}
+const mpEq=(a,b)=>{for(let i=0;i<16;i++) if(Math.abs(a[i]-b[i])>1e-6*(1+Math.abs(a[i]))) return false;return true;};
+function mpLinkSync(m){if(!m||!m.mpk||!m.mpk.length) return;const keep=[];for(const k of m.mpk){const S0=m.ins.get(k.s),D0=m.ins.get(k.d),q=(m.mp||[]).find(x=>x.id===k.pl);if(!S0||!D0||!q) continue;const M=mpMof(q);
+  if(!mpEq(S0.m,k.ms)) D0.m=MX.mul(M,S0.m);else if(!mpEq(D0.m,k.md)) S0.m=MX.mul(M,D0.m);k.ms=S0.m.slice();k.md=D0.m.slice();keep.push(k);}m.mpk=keep;}
+{const _xa=CMDS.xform.apply;CMDS.xform.apply=(m,p)=>{const before=p&&p.mpl!=null?new Set(m.ins.keys()):null;const r=_xa(m,p);
+ try{if(before){const q=(m.mp||[]).find(x=>x.id===p.mpl);if(q){const M=mpMof(q);m.mpk=m.mpk||[];for(const [id,I] of m.ins){if(before.has(id)) continue;const src=(p.i||[]).map(i=>m.ins.get(i)).find(S0=>S0&&S0.def===I.def&&mpEq(MX.mul(M,S0.m),I.m));if(src) m.mpk.push({s:src.id,d:id,pl:q.id,ms:src.m.slice(),md:I.m.slice()});}}}
+  mpLinkSync(m);}catch(e){console.warn(e);}return r;};}
+function mpMirror(q,cp){LABFAST.on=false;LIVE.labSel=null;liveClear();if(App.preview&&App.preview._live){App.preview=null;LIVE.key=null;MV.hold=null;}const ok=App.hist.exec('xform',{...selSnap(),ms:[MX.r(mpMof(q))],copy:!!cp,mpl:cp?q.id:null})!==false;try{snd();}catch(e){}rebuildSel();return ok;}
 function mpAdd(pl,P){const m=App.model;let id=1;for(const q of m.mp||[]) id=Math.max(id,q.id+1);const L0=pl.a.distanceTo(pl.b),r=v=>[+v.x.toFixed(3),+v.y.toFixed(3),+v.z.toFixed(3)];
  const ok=App.hist.exec('mpl',{add:{id,a:r(pl.a),b:r(pl.b),n:r(pl.n),h:Math.max(1,Math.round(mpH(pl,P)))}})!==false;if(ok){try{snd();toast(t('mpl_made'));}catch(e){}}return ok;}
 /* dibujo: paño translúcido, contorno fino y la traza a trazos; seleccionado en el color de acento, sobrevolado más intenso */
@@ -13486,7 +13498,7 @@ setTimeout(()=>{try{const a=render._i;render._i=function(){try{mpSync();}catch(e
    if(pts.length===2){const P3=this.tilt(inf),pl=this.plane(P3);if(pl&&mpAdd(pl,P3)){this.mk=false;this.pts=[];Inf.anchor=null;Inf.lock=null;setHint();D();}return 'plane';}
    pts.push(p.clone());Inf.anchor=pts.length===1?p.clone():null;Inf.lock=null;setHint();D();return 'pick';}
   if(!pts.length&&e&&e.clientX!=null){
-   if(Sel.size()){const q=mpHit(e.clientX,e.clientY);if(q){const pl={n:new V3(...q.n).normalize(),p:new V3(...q.a)};commitXform([this.Mof(pl)],!(e.ctrlKey||e.metaKey));MP.hov=null;try{toast(t(e.ctrlKey||e.metaKey?'i_mpl_mv':'i_mpl_cp'));}catch(x){}setHint();D();return null;}return o.down.apply(this,arguments);}
+   if(Sel.size()){const q=mpHit(e.clientX,e.clientY);if(q){mpMirror(q,!(e.ctrlKey||e.metaKey));MP.hov=null;try{toast(t(e.ctrlKey||e.metaKey?'i_mpl_mv':'i_mpl_cp'));}catch(x){}setHint();D();return null;}return o.down.apply(this,arguments);}
    /* nada cogido: un objeto debajo se coge (como siempre); un plano fijo se selecciona; en un sitio vacío empieza un plano nuevo */
    let h=null;if(!e.shiftKey){try{h=pickEntity(e.clientX,e.clientY);}catch(x){}}
    if(h) {MP.sel=null;return o.down.apply(this,arguments);}
@@ -13502,7 +13514,15 @@ setTimeout(()=>{try{const a=render._i;render._i=function(){try{mpSync();}catch(e
   return o.preview.apply(this,arguments);};
  T.hint=function(){const n=(this.pts||[]).length;if(this.mk) return n<=1?'h_mpl2':'h_mpl3';if(!App.ctx&&!Sel.size()&&!this.wait) return 'h_mpl0';if(!App.ctx&&Sel.size()&&!n&&!this.wait&&(App.model.mp||[]).length) return 'h_mpl_use';return o.hint.apply(this,arguments);};})();
 /* seleccionar un plano con la flecha (clic en el plano donde no hay pieza) y borrarlo con Supr; Esc lo suelta */
-cv.addEventListener('pointerdown',e=>{if(e.button!==0||App.ctx) return;if(App.tool!=='select'){if(App.tool!=='mirror'&&MP.sel!=null){MP.sel=null;D();}return;}let h=null;try{h=pickEntity(e.clientX,e.clientY);}catch(x){}const q=h?null:mpHit(e.clientX,e.clientY);const nv=q?q.id:null;if(nv!==MP.sel){MP.sel=nv;if(nv!=null){try{toast(t('mpl_sel'));}catch(x){}}D();}},true);
+/* con la flecha (o el Gizmo 3D): pieza cogida + clic en un plano = copia reflejada al momento (Ctrl+clic: sin copia); sin nada cogido, el clic selecciona el plano (Supr lo borra) */
+const MPT=['select','gizmo3'];let mpEat=false;
+addEventListener('pointerdown',e=>{if(e.target!==cv||e.button!==0||App.ctx||!MPT.includes(App.tool)){if(e.target===cv&&MP.sel!=null&&App.tool!=='mirror'){MP.sel=null;D();}return;}if(typeof G3!=='undefined'&&G3.drag) return;
+ let q=mpHit(e.clientX,e.clientY);if(q&&MP.hd>mpMeshD(e.clientX,e.clientY)) q=null;/* una pieza delante del plano: manda la pieza */if(!q){if(MP.sel!=null){MP.sel=null;D();}return;}
+ e.preventDefault();e.stopImmediatePropagation();mpEat=true;
+ if(Sel.size()&&!Sel.lab){const cp=!(e.ctrlKey||e.metaKey);mpMirror(q,cp);MP.sel=null;MP.hov=null;try{toast(t(cp?'i_mpl_cp':'i_mpl_mv'));}catch(x){}setHint();D();return;}
+ MP.sel=q.id;try{toast(t('mpl_sel'));}catch(x){}D();},true);
+for(const ty of ['pointerup','click']) addEventListener(ty,e=>{if(mpEat&&e.target===cv){e.preventDefault();e.stopImmediatePropagation();if(ty==='click') mpEat=false;else setTimeout(()=>{mpEat=false;},60);}},true);
+addEventListener('pointermove',e=>{if(e.target!==cv||App.ctx||!MPT.includes(App.tool)||e.buttons) return;let hv=null;if(Sel.size()&&!Sel.lab){const q=mpHit(e.clientX,e.clientY);hv=q&&MP.hd<=mpMeshD(e.clientX,e.clientY)?q.id:null;}if(hv!==MP.hov){MP.hov=hv;D();}},true);
 addEventListener('keydown',e=>{if(MP.sel==null||e.target.matches?.('input,select,textarea')) return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();e.stopImmediatePropagation();const id=MP.sel;MP.sel=null;if(!App.ctx&&(App.model.mp||[]).some(q=>q.id===id)){App.hist.exec('mpl',{del:id});try{snd('lo');toast(t('mpl_del'));}catch(x){}}D();}else if(e.key==='Escape'){MP.sel=null;D();}},{capture:true});
 window.__MP=MP;
 
