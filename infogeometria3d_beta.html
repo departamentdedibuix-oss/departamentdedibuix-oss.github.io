@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.135.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.136.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.135.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.136.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.135.0', APP='infoGEOMETRIA3D';
+const VERSION='0.136.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -10825,7 +10825,7 @@ function tlrHi(){const H=TLR.H;if(!TLR.o||!H) return;const i=TLR.hi,a=[];if(i>=0
  tlrSetLine('hi',a,TLR.lm.hi,null,false,7);D();}
 /* ---------- recálculo: casco + previa + (si está botado) flotación ---------- */
 function tlrUpdate(part){const t0=performance.now(),d=tlrD();TLR.H=tlrBuild(d);
- if(TLR.on){tlrScene();const at=tlrAt();TLR.g.position.set(at[0],at[1],at[2]);tlrGeom(TLR.H);if(TLR.mode==='launch') tlrFloat(false);else tlrPose();}
+ if(TLR.on){tlrScene();const at=tlrAt();TLR.g.position.set(at[0],at[1],at[2]);tlrGeom(TLR.H);try{tlrPF3();}catch(e){console.warn(e);}if(TLR.mode==='launch') tlrFloat(false);else tlrPose();}
  TLR.ms=performance.now()-t0;tlrPatch(part);D();}
 function tlrFloat(anim){const d=tlrD(),H=TLR.H,rho=d.salt?1025:1000,F=tlrHydro(H.T,H.nt,d.W,rho,d.kg);TLR.fl=F;F.tab=null;F.aeq=0;F.lift=0;
  if(!F.sink){F.fb=1e18;for(let i=0;i<H.n;i++) F.fb=Math.min(F.fb,H.zd[i]-F.h);
@@ -10852,6 +10852,38 @@ function tlrWaterGeo(O,H,wl,W){const k0=x=>Math.round(x*2),P=[],key=[],adj=new M
  const hx=H.L*1.05,hy=Math.max(H.B*1.7,H.L*0.575),cx=H.L/2,sh=new THREE.Shape();sh.moveTo(cx-hx,-hy);sh.lineTo(cx+hx,-hy);sh.lineTo(cx+hx,hy);sh.lineTo(cx-hx,hy);sh.closePath();
  for(const lp of loops){const pa=new THREE.Path();pa.moveTo(lp[0][0],lp[0][1]);for(let i=1;i<lp.length;i++) pa.lineTo(lp[i][0],lp[i][1]);pa.closePath();sh.holes.push(pa);}
  const g=new THREE.ShapeGeometry(sh);const old=O.water.geometry;O.water.geometry=g;if(old) old.dispose();TLR.wHoles=loops.length;}
+
+Object.assign(L,{tlr_pfw:['Líneas de agua','Línies d’aigua','Waterlines'],tlr_pfw_tt:['<b>Líneas de agua</b><br>Cortes horizontales del casco a alturas iguales. En la planta se ven en verdadera forma (curvas); en el alzado y la cuaderna, como rectas horizontales','<b>Línies d’aigua</b><br>Talls horitzontals del buc a altures iguals. A la planta es veuen en vertadera forma (corbes); a l’alçat i la quaderna, com a rectes horitzontals','<b>Waterlines</b><br>Horizontal cuts of the hull at equal heights. True shape (curves) in the plan; horizontal straight lines in the elevation and the section'],
+ tlr_pfb:['Longitudinales','Longitudinals','Buttock lines'],tlr_pfb_tt:['<b>Longitudinales</b><br>Cortes verticales a lo largo del casco, paralelos a crujía. En el alzado se ven en verdadera forma (curvas); en la planta y la cuaderna, como rectas','<b>Longitudinals</b><br>Talls verticals al llarg del buc, paral·lels a la crugia. A l’alçat es veuen en vertadera forma (corbes); a la planta i la quaderna, com a rectes','<b>Buttock lines</b><br>Vertical cuts along the hull, parallel to the centreline. True shape (curves) in the elevation; straight lines in the plan and the section'],
+ tlr_pf:['Plano de formas','Pla de formes','Lines plan'],tlr_pf_note:['Cada familia de cortes se ve curva en una vista y recta en las otras dos. La caja de cuadernas es la vista de la cuaderna maestra.','Cada família de talls es veu corba en una vista i recta en les altres dues. La caixa de quadernes és la vista de la quaderna mestra.','Each family of cuts is curved in one view and straight in the other two. The body plan is the midship-section view.'],
+ tlr_lg_pfw:['Líneas de agua','Línies d’aigua','Waterlines'],tlr_lg_pfb:['Longitudinales','Longitudinals','Buttock lines'],
+ tlr_gzmax:['GZ máximo','GZ màxim','Max GZ'],tlr_avs:['Estabilidad hasta','Estabilitat fins a','Stable up to'],tlr_avs_x:['más de 90°','més de 90°','over 90°'],tlr_tgm:['tangente en el origen: a 57,3° (1 radián) marca GM','tangent a l’origen: a 57,3° (1 radiant) marca GM','tangent at the origin: at 57.3° (1 radian) it reads GM']});
+const TLR_PFC={w:'#3d9be9',b:'#c07be8'};
+function tlrPFopt(){try{const o=S.tlrPF||{};return {wl:o.wl!==false,bu:o.bu!==false};}catch(e){return {wl:true,bu:true};}}
+/* corte de la malla por el plano «eje = c» (z: líneas de agua; y: longitudinales): segmentos en coordenadas del casco */
+function tlrSlice(H,k,c){const T=H.T,out=[];for(let q=0;q<H.nt;q++){if(q>=H.sk&&q<H.dk) continue;/* sin la cubierta: las líneas terminan en la regala */const o=q*9,E=[T[o+k]-c,T[o+3+k]-c,T[o+6+k]-c],P=[];for(let a=0;a<3;a++){const b=(a+1)%3;if((E[a]<0)!==(E[b]<0)){const s=E[a]/(E[a]-E[b]);P.push([T[o+a*3]+(T[o+b*3]-T[o+a*3])*s,T[o+a*3+1]+(T[o+b*3+1]-T[o+a*3+1])*s,T[o+a*3+2]+(T[o+b*3+2]-T[o+a*3+2])*s]);}}if(P.length===2) out.push(P[0],P[1]);}return out;}
+/* 4 líneas de agua (a quintos del puntal) y 3 longitudinales (a cuartos de la manga mayor) */
+function tlrPFdata(H){if(H.pf) return H.pf;const wl=[],bu=[],z0=Math.max(0,H.zmin),ym=H.ymax||H.B/2;
+ for(let k=1;k<=4;k++){const c=z0+(H.D-z0)*k/5;wl.push({c,s:tlrSlice(H,2,c)});}for(let k=1;k<=3;k++){const c=ym*k/4;bu.push({c,s:tlrSlice(H,1,c)});}return H.pf={wl,bu};}
+function tlrPF(v,X,Y){if(TLR.mode==='launch') return '';const O=tlrPFopt();if(!O.wl&&!O.bu) return '';const H=TLR.H,d=tlrD(),P=tlrPFdata(H),f=n=>n.toFixed(1);let o='';
+ const sg=(S2,i0,i1)=>{let p='';for(let i=0;i+1<S2.length;i+=2) p+=`M${f(X(S2[i][i0]))} ${f(Y(S2[i][i1]))}L${f(X(S2[i+1][i0]))} ${f(Y(S2[i+1][i1]))}`;return p;};
+ if(O.wl){let c='',r='';for(const L of P.wl){if(v==='pla') c+=sg(L.s,0,1);else if(v==='alz') r+=`M${f(X(0))} ${f(Y(L.c))}L${f(X(d.L))} ${f(Y(L.c))}`;else r+=`M${f(X(-d.B/2))} ${f(Y(L.c))}L${f(X(d.B/2))} ${f(Y(L.c))}`;}
+  if(c) o+=`<path class="pfw" d="${c}"/>`;if(r) o+=`<path class="pfw tr" d="${r}"/>`;}
+ if(O.bu){let c='',r='';for(const L of P.bu){if(v==='alz') c+=sg(L.s,0,2);else if(v==='pla'){for(const y of [L.c,-L.c]) r+=`M${f(X(0))} ${f(Y(y))}L${f(X(d.L))} ${f(Y(y))}`;}else{for(const y of [L.c,-L.c]) r+=`M${f(X(y))} ${f(Y(0))}L${f(X(y))} ${f(Y(d.D))}`;}}
+  if(c) o+=`<path class="pfb" d="${c}"/>`;if(r) o+=`<path class="pfb tr" d="${r}"/>`;}
+ /* leyenda sobreimpresa (código de colores) */
+ if(v!=='sec'){let tx='';if(O.wl) tx+=`<tspan style="fill:${TLR_PFC.w}">━</tspan> ${t('tlr_lg_pfw')}`;if(O.bu) tx+=`${O.wl?'   ':''}<tspan style="fill:${TLR_PFC.b}">━</tspan> ${t('tlr_lg_pfb')}`;o+=`<text class="pflg" x="${(v==='pla'?X(d.L):X(d.L))+1}" y="9" xml:space="preserve">${tx}</text>`;}return o;}
+/* en el 3D, sobre el casco (solo al diseñar) */
+function tlrPF3(){const O0=TLR.o,H=TLR.H;if(!O0||!H||!TLR.lm) return;const O=tlrPFopt(),on=TLR.mode!=='launch',key=[on,O.wl,O.bu].join()+'|'+(H.pfk=H.pfk||Math.random());if(O0.pfKey===key) return;O0.pfKey=key;
+ const P=tlrPFdata(H),aw=[],ab=[];if(on&&O.wl) for(const L of P.wl) for(const p of L.s) aw.push(p[0],p[1],p[2]);
+ if(on&&O.bu) for(const L of P.bu){for(const p of L.s) ab.push(p[0],p[1],p[2]);for(const p of L.s) ab.push(p[0],-p[1],p[2]);}
+ if(!TLR.lm.pfw){TLR.lm.pfw=lmat({color:TLR_PFC.w,linewidth:1.6,polygonOffset:true,polygonOffsetFactor:-2.5,polygonOffsetUnits:-4});TLR.lm.pfb=lmat({color:TLR_PFC.b,linewidth:1.6,polygonOffset:true,polygonOffsetFactor:-2.5,polygonOffsetUnits:-4});}
+ tlrSetLine('pfw',aw,TLR.lm.pfw,null,false,6);tlrSetLine('pfb',ab,TLR.lm.pfb,null,false,6);D();}
+{const st=document.createElement('style');st.textContent=`.tlrsvg .pfw{stroke:${TLR_PFC.w};stroke-width:1.15;fill:none}.tlrsvg .pfb{stroke:${TLR_PFC.b};stroke-width:1.15;fill:none}.tlrsvg .pfw.tr,.tlrsvg .pfb.tr{stroke-width:.8;stroke-dasharray:6 2.5;opacity:.9}.tlrsvg text.pflg{font-size:7.5px;fill:var(--txt)}
+ .tlrchk2{display:flex;gap:10px;flex-wrap:wrap}.tlrchk2 .tchk i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+ .tlrsvg .tgm{stroke:${TLR_COL.M};stroke-width:1;stroke-dasharray:4 2.5;fill:none}.tlrsvg .gmx{fill:${TLR_COL.gz}}.tlrsvg .avs{fill:${TLR_COL.G}}.tlrsvg text.gmt{fill:${TLR_COL.M};font-weight:700;font-size:8px}`;document.head.appendChild(st);}
+/* curva de estabilidad: lo que se lee en ella */
+function tlrGzInfo(F){if(!F||!F.tab) return null;const T=F.tab;let im=0;for(let i=1;i<T.length&&i*3<=90;i++) if(T[i].GZ>T[im].GZ) im=i;let av=null;for(let i=Math.max(1,im);i<T.length;i++){if(T[i-1].GZ>0&&T[i].GZ<=0){const s=T[i-1].GZ/(T[i-1].GZ-T[i].GZ);av=(i-1+s)*3;break;}}return {amax:im*3,gzmax:T[im].GZ,avs:av};}
 
 /* coloca el casco, el agua y las marcas según la postura (ángulo de escora y altura extra de la animación) */
 function tlrPose(){const O=TLR.o;if(!O||!TLR.H) return;const H=TLR.H,F=TLR.fl,L2=TLR.mode==='launch'&&F;
@@ -10881,7 +10913,7 @@ function tlrLegend(){let el=document.getElementById('tlrleg');if(!TLR.on){if(el)
  const th=tlrTheme(),F=TLR.fl,L2=TLR.mode==='launch'&&F,ln=(c,w)=>`<i class="ln" style="background:${c};height:${w}px"></i>`,dot=(c,ch)=>`<i class="dt" style="background:${c}">${ch}</i>`,it=(sw,k)=>`<span>${sw}${t(k)}</span>`;
  let h=`<b>${t('tlr_lg_t')}</b>`;const d=tlrD();
  const chip=(c,w)=>`<i class="sq" style="background:linear-gradient(90deg,transparent 6px,${c} 6px,${c} ${6+w}px,transparent ${6+w}px,transparent 13px,${c} 13px,${c} ${13+w}px,transparent ${13+w}px),${th.hull}"></i>`;
- if(d.ribs!==false) h+=it(chip(th.rib,1.5),'tlr_lg_rib');if(TLR.hi>=0) h+=it(chip(th.hi,2.5),'tlr_lg_hi');h+=it(`<i class="sq" style="background:${th.deck}"></i>`,'tlr_lg_deck');
+ if(d.ribs!==false) h+=it(chip(th.rib,1.5),'tlr_lg_rib');if(!L2){const O=tlrPFopt();if(O.wl) h+=it(ln(TLR_PFC.w,2),'tlr_lg_pfw');if(O.bu) h+=it(ln(TLR_PFC.b,2),'tlr_lg_pfb');}if(TLR.hi>=0) h+=it(chip(th.hi,2.5),'tlr_lg_hi');h+=it(`<i class="sq" style="background:${th.deck}"></i>`,'tlr_lg_deck');
  if(L2){h+=it(`<i class="sq" style="background:${TLR_COL.wat};opacity:.6"></i>`,'tlr_lg_wat');if(!F.sink) h+=it(ln(TLR_COL.wl,3),'tlr_lg_wl');h+=it(dot(TLR_COL.G,'G'),'tlr_lg_G');
   if(!F.sink){h+=it(dot(TLR_COL.B,'B'),'tlr_lg_B');if(Math.abs(TLR.pose.a||0)<1e-4) h+=it(dot(TLR_COL.M,'M'),'tlr_lg_M');else h+=it(ln(TLR_COL.gz,4),'tlr_lg_gz');}
   h+=`<em class="${F.sink?'bad':F.GM<0?'bad':'ok'}">${tlrStatus(F)}</em>`;}
@@ -10929,7 +10961,7 @@ function tlrInner(){const d=tlrD();if(!TLR.H) TLR.H=tlrBuild(d);const L2=TLR.mod
   h+=`<div class="tsub">${t('tlr_pre')}</div><div class="tlrpre">${TLR_PK.map(k=>`<button class="tlrpb${d.pre===k?' on':''}" data-tlb="pre:${k}" data-tip="tlr_p_${k}_tt">${tlrThumb(k)}<span>${t('tlr_p_'+k)}</span></button>`).join('')}</div>`;
   h+=`<div class="tsub">${t('tlr_dims')}</div>`+sl('L',2000,20000,100,d.L,tlrM(d.L))+sl('B',600,6000,50,d.B,tlrM(d.B))+sl('D',300,3000,50,d.D,tlrM(d.D))+sl('n',5,25,1,d.n,d.n);
   if(tlrBigOn()) h+=`<div class="tlrbignote"><span>${t('tvw_note')}</span><button class="tbtn" data-tlb="big:0" data-tip-text="${t('tvw_panel')}">${t('tvw_panel')}</button></div>`;else{h+=`<div class="trow"><button class="tbtn" data-tlb="big:1" data-tip="tvw_big_tt">${t('tvw_big')}</button></div>`;for(const v of ['alz','pla','sec']) h+=tlrVBox(v);}
-  h+=`<div class="tsub">${t('tlr_opts')}</div><label class="tchk" data-tip="tlr_ribs_tt"><input type="checkbox" data-tlr="ribs" ${d.ribs!==false?'checked':''}>${t('tlr_ribs')}</label>`;
+  h+=`<div class="tsub">${t('tlr_opts')}</div><label class="tchk" data-tip="tlr_ribs_tt"><input type="checkbox" data-tlr="ribs" ${d.ribs!==false?'checked':''}>${t('tlr_ribs')}</label>`;{const O=tlrPFopt();h+=`<div class="tsub">${t('tlr_pf')}</div><div class="tlrchk2"><label class="tchk" data-tip="tlr_pfw_tt"><input type="checkbox" data-tlr="pfw" ${O.wl?'checked':''}><i style="background:${TLR_PFC.w}"></i>${t('tlr_pfw')}</label><label class="tchk" data-tip="tlr_pfb_tt"><input type="checkbox" data-tlr="pfb" ${O.bu?'checked':''}><i style="background:${TLR_PFC.b}"></i>${t('tlr_pfb')}</label></div><p class="labdni">${t('tlr_pf_note')}</p>`;}
   h+=`<div class="labopt"><span>${t('tlr_bilge')}</span><div class="trow"><button class="tbtn tlrb${d.hard?'':' on'}" data-tlb="hard:0" data-tip="tlr_soft_tt">${t('tlr_soft')}</button><button class="tbtn tlrb${d.hard?' on':''}" data-tlb="hard:1" data-tip="tlr_hard_tt">${t('tlr_hard')}</button></div></div>`;
   h+=sl('vbow',0,100,1,Math.round(d.vbow*100),Math.round(d.vbow*100)+' %');
   h+=`<div class="trow"><button class="tbtn" data-tlb="reset" data-tip="tlr_reset_tt">${TLR_IC.reset}${t('tlr_reset')}</button><button class="tbtn tlrsm" data-tlb="fit" data-tip="tlr_fit_tt">${TLR_IC.fit}</button></div>`;
@@ -10989,14 +11021,14 @@ function tlrView(v){const d=tlrD(),H=TLR.H,BG=TLR.big&&TLR.big[v],W=BG?BG.W:TLR_
   if(v==='alz') for(let z=0;z<=d.D+1;z+=gy) g+=`M${x0} ${Y(z).toFixed(1)}h${(d.L*sx).toFixed(1)}`;else for(let y=0;y<=d.B/2+1;y+=gy){g+=`M${x0} ${Y(y).toFixed(1)}h${(d.L*sx).toFixed(1)}`;if(y) g+=`M${x0} ${Y(-y).toFixed(1)}h${(d.L*sx).toFixed(1)}`;}
   o+=`<path class="gr" d="${g}"/><rect class="bx" x="${x0}" y="${mT}" width="${(d.L*sx).toFixed(1)}" height="${hh.toFixed(1)}"/>`;
   const C=H.C,P=(S2,f)=>S2.map(p=>X(p[0]*d.L).toFixed(1)+' '+Y(f(p[1])).toFixed(1));
-  if(v==='alz'){const up=P(C.sh,z=>z*d.D),dn=P(C.kl,z=>z*d.D);o+=`<path class="fl" d="M${up.join('L')}L${dn.slice().reverse().join('L')}z"/>`;let st='';for(let i=0;i<H.n;i++) st+=`M${X(H.X[i]).toFixed(1)} ${Y(H.zk[i]).toFixed(1)}V${Y(H.zd[i]).toFixed(1)}`;o+=`<path class="st" d="${st}"/>`;
+  if(v==='alz'){const up=P(C.sh,z=>z*d.D),dn=P(C.kl,z=>z*d.D);o+=`<path class="fl" d="M${up.join('L')}L${dn.slice().reverse().join('L')}z"/>`;let st='';for(let i=0;i<H.n;i++) st+=`M${X(H.X[i]).toFixed(1)} ${Y(H.zk[i]).toFixed(1)}V${Y(H.zd[i]).toFixed(1)}`;o+=`<path class="st" d="${st}"/>`;o+=tlrPF('alz',X,Y);
    if(TLR.mode==='launch'&&TLR.fl&&!TLR.fl.sink){const r=tlrShown();if(Math.cos(r.a)>0.25) o+=`<path class="wl" d="M${x0-4} ${Y(r.h/Math.cos(r.a)).toFixed(1)}h${(d.L*sx+8).toFixed(1)}"/>`;}
    o+=`<path class="cv" d="M${up.join('L')}"/><path class="cv k" d="M${dn.join('L')}"/>`;
    if(TLR.hi>=0&&TLR.hi<H.n) o+=`<path class="hi" d="M${X(H.X[TLR.hi]).toFixed(1)} ${Y(H.zk[TLR.hi]).toFixed(1)}V${Y(H.zd[TLR.hi]).toFixed(1)}"/>`;
    o+=tlrDimH(x0,(x0+d.L*sx).toFixed(1),Hh-6,t('tlr_L')+' '+tlrM(d.L))+tlrDimV(14,mT,(mT+hh).toFixed(1),(hh>62?t('tlr_D')+' ':'')+tlrM(d.D));
    const zs0=d.sheer[0][1];d.keel.forEach((p,i)=>{o+=tlrHandle('alz','k'+i,X(p[0]*d.L),Y((i?p[1]:p[1]*zs0)*d.D),i?'tlr_h_keel':'tlr_h_kst');});d.sheer.forEach((p,i)=>{o+=tlrHandle('alz','s'+i,X(p[0]*d.L),Y(p[1]*d.D),'tlr_h_sheer');});
    ex=k!==1?t('tlr_exz').replace('{k}',tlrN(k,k%1?1:0)):'';}
-  else{const up=P(C.pl,y=>y*d.B/2),dn=P(C.pl,y=>-y*d.B/2);o+=`<path class="fl" d="M${up.join('L')}L${dn.slice().reverse().join('L')}z"/>`;let st='';for(let i=0;i<H.n;i++) st+=`M${X(H.X[i]).toFixed(1)} ${Y(H.hb[i]).toFixed(1)}V${Y(-H.hb[i]).toFixed(1)}`;o+=`<path class="st" d="${st}"/>`;
+  else{const up=P(C.pl,y=>y*d.B/2),dn=P(C.pl,y=>-y*d.B/2);o+=`<path class="fl" d="M${up.join('L')}L${dn.slice().reverse().join('L')}z"/>`;let st='';for(let i=0;i<H.n;i++) st+=`M${X(H.X[i]).toFixed(1)} ${Y(H.hb[i]).toFixed(1)}V${Y(-H.hb[i]).toFixed(1)}`;o+=`<path class="st" d="${st}"/>`;o+=tlrPF('pla',X,Y);
    o+=`<path class="ce" d="M${x0-5} ${yb}h${(d.L*sx+10).toFixed(1)}"/><path class="cv m" d="M${dn.join('L')}"/><path class="cv" d="M${up.join('L')}"/>`;
    if(TLR.hi>=0&&TLR.hi<H.n) o+=`<path class="hi" d="M${X(H.X[TLR.hi]).toFixed(1)} ${Y(H.hb[TLR.hi]).toFixed(1)}V${Y(-H.hb[TLR.hi]).toFixed(1)}"/>`;
    o+=tlrDimV(14,mT,(mT+hh).toFixed(1),t('tlr_B')+' '+tlrM(d.B));
@@ -11013,7 +11045,7 @@ function tlrView(v){const d=tlrD(),H=TLR.H,BG=TLR.big&&TLR.big[v],W=BG?BG.W:TLR_
  let im=0;for(let i=1;i<H.n;i++) if(H.hb[i]>H.hb[im]+1e-6) im=i;const M1=H.M+1;let rb='';
  for(let i=0;i<H.n;i++){const sd=i>=im?1:-1;let p='';for(let j=0;j<=H.M;j++) p+=(j?'L':'M')+X(sd*H.R[(i*M1+j)*2]).toFixed(1)+' '+Y(H.R[(i*M1+j)*2+1]).toFixed(1);if(i===TLR.hi) o+=`<path class="hi" d="${p}"/>`;else rb+=p;}
  if(LF) o+=tlrSecWater(LF,X,Y,s,W,yb);
- o+=`<path class="st b" d="${rb}"/><path class="ce" d="M${xc} ${(yT-5).toFixed(1)}v${(hh+10).toFixed(1)}"/>`;
+ o+=tlrPF('sec',X,Y);o+=`<path class="st b" d="${rb}"/><path class="ce" d="M${xc} ${(yT-5).toFixed(1)}v${(hh+10).toFixed(1)}"/>`;
  const sc=H.sc,mp=sd=>sc.map(p=>X(sd*p[0]*d.B/2).toFixed(1)+' '+Y(p[1]*d.D).toFixed(1));o+=`<path class="cv m" d="M${mp(-1).join('L')}"/><path class="cv k" d="M${mp(1).join('L')}"/>`;
  o+=tlrDimH(X(-d.B/2).toFixed(1),X(d.B/2).toFixed(1),Hh-6,t('tlr_B')+' '+tlrM(d.B))+tlrDimV(X(-d.B/2)-9,yT,yb,t('tlr_D')+' '+tlrM(d.D));
  if(!LF) o+=`<text class="lb" x="${X(-d.B/2)+3}" y="${yT+9}">${t('tlr_pp')}</text><text class="lb" x="${X(d.B/2)-3}" y="${yT+9}" text-anchor="end">${t('tlr_pr')}</text>`;
@@ -11035,6 +11067,7 @@ function tlrRes(){const F=TLR.fl,d=tlrD();if(!F) return '';const kg=v=>tlrN(v,v>
  h+=`<div class="tsl" data-tip="tlr_heel_tt"><span>${t('tlr_heel')}</span><input type="range" data-tlr="heel" min="0" max="40" step="1" value="${a}"><b data-tlv="heel">${a}°</b></div>`;
  h+=`<div class="labms tlrgz" data-tlgz>${tlrGzTxt()}</div>`;
  h+=`<div class="tlrv" data-tip="tlr_curve_tt"><div class="tlrvh"><small>${t('tlr_curve')}</small></div><svg class="tlrsvg tlrch" data-tlch viewBox="0 0 ${TLR_W} 96" xmlns="http://www.w3.org/2000/svg">${tlrChart()}</svg></div>`;
+ {if(!F.tab){try{F.tab=tlrTable(TLR.H.T,TLR.H.nt,F.V,F.G[2]);}catch(e){}}const I=tlrGzInfo(F);if(I) h+=`<div class="labms tlrgz"><span><i class="dt" style="background:${TLR_COL.gz};width:9px;height:9px;min-width:9px"></i>${t('tlr_gzmax')}</span><b>${tlrN(I.gzmax/1000,3)} m · ${I.amax}°</b><span><i class="dt" style="background:${TLR_COL.G};width:9px;height:9px;min-width:9px"></i>${t('tlr_avs')}</span><b>${I.avs==null?t('tlr_avs_x'):tlrN(I.avs,0)+'°'}</b></div><p class="labdni"><i style="display:inline-block;width:14px;border-top:1.5px dashed ${TLR_COL.M};vertical-align:middle;margin-right:5px"></i>${t('tlr_tgm')}</p>`;}
  h+=`<p class="labdni">${t('tlr_arch')} ${t('tlr_note')}</p>`;return h;}
 function tlrGzTxt(){const F=TLR.fl,a=TLR.heel||0;if(!F||F.sink) return '';if(!(a>0)||TLR.gzNow==null) return `<span>${t('tlr_gz')}</span><b>—</b>`;const gz=TLR.gzNow,mo=gz/1000*F.W;
  return `<span>${t('tlr_gz')}</span><b class="${gz>=0?'ok':'bad'}">${(gz>=0?'+':'−')+tlrN(Math.abs(gz)/1000,3)} m · ${t(Math.abs(gz)<0.5?'tlr_gz_0':gz>0?'tlr_gz_r':'tlr_gz_t')}</b><span>${t('tlr_mom')}</span><b>${tlrN(mo,0)} kg·m</b>`;}
@@ -11042,6 +11075,8 @@ function tlrChart(){const F=TLR.fl,H=TLR.H;if(!F||F.sink||!H) return '';if(!F.ta
  let o=`<rect class="bg" x="0.5" y="0.5" width="${W-1}" height="95" rx="7"/>`,g='';for(let a=0;a<=90;a+=15) g+=`M${X(a).toFixed(1)} ${y0}V${y1}`;o+=`<path class="gr" d="${g}"/><path class="zr" d="M${x0} ${Y(0).toFixed(1)}H${x1}"/>`;
  const pts=T.map((r,i)=>X(i*3).toFixed(1)+' '+Y(r.GZ).toFixed(1));o+=`<path class="ar" d="M${x0} ${Y(0).toFixed(1)}L${pts.join('L')}L${x1} ${Y(0).toFixed(1)}z"/><path class="gzc" d="M${pts.join('L')}"/>`;
  for(let a=0;a<=90;a+=30) o+=`<text class="lb" x="${X(a).toFixed(1)}" y="92" text-anchor="middle">${a}°</text>`;o+=`<text class="lb" x="${x0-3}" y="${(Y(mx)+3).toFixed(1)}" text-anchor="end">${tlrN(mx/1000,2)}</text>`;if(mn<-1) o+=`<text class="lb" x="${x0-3}" y="${(Y(mn)+3).toFixed(1)}" text-anchor="end">${tlrN(mn/1000,2)}</text>`;o+=`<text class="lb" x="${x0-3}" y="${(Y(0)+3).toFixed(1)}" text-anchor="end">${mn<-1&&Math.abs(Y(0)-Y(mn))<9||Math.abs(Y(0)-Y(mx))<9?'':'0'}</text>`;
+ {const I=tlrGzInfo(F);if(I){if(F.GM>0){const r1=57.2958,cap=mx*1.15,aE=F.GM>cap?r1*cap/F.GM:r1,vE=F.GM>cap?cap:F.GM;o+=`<path class="tgm" d="M${x0} ${Y(0).toFixed(1)}L${X(aE).toFixed(1)} ${Y(vE).toFixed(1)}"/>`;if(F.GM<=cap) o+=`<path class="tgm" d="M${X(r1).toFixed(1)} ${Y(0).toFixed(1)}V${Y(F.GM).toFixed(1)}"/><text class="gmt" x="${(X(r1)+3).toFixed(1)}" y="${(Y(F.GM/2)+3).toFixed(1)}">GM</text>`;}
+  if(I.gzmax>0) o+=`<circle class="gmx" cx="${X(I.amax).toFixed(1)}" cy="${Y(I.gzmax).toFixed(1)}" r="3"/>`;if(I.avs!=null&&I.avs<=90) o+=`<circle class="avs" cx="${X(I.avs).toFixed(1)}" cy="${Y(0).toFixed(1)}" r="3"/>`;}}
  const a=TLR.pose&&!TLR.anim?(TLR.pose.a||0)*180/Math.PI:0;if(a>0.01&&a<=90){const r=tlrHeel(H.T,H.nt,F.V,a*Math.PI/180,F.G[2]);o+=`<path class="hi" d="M${X(a).toFixed(1)} ${y0}V${y1}"/><circle class="pt" cx="${X(a).toFixed(1)}" cy="${Y(r.GZ).toFixed(1)}" r="3.5"/>`;}
  return o;}
 /* refresco parcial del panel (sin rehacerlo: no se pierde el tirador o la barra que se está moviendo) */
@@ -11074,6 +11109,7 @@ setTimeout(()=>{try{const tr0=document.getElementById('tray');if(!tr0||!PROF.on(
  tr.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('[data-tlr]');if(!el) return;const k=el.dataset.tlr,d=tlrD(),r=el.closest('.tlrroot');
   if(k==='heel'){const F=TLR.fl;TLR.heel=+el.value;if(F&&!F.sink){TLR.anim=null;TLR.pose={a:TLR.heel>0?TLR.heel*Math.PI/180:F.aeq*Math.PI/180,dz:0};tlrWake();tlrPose();tlrPatch('heel');D();}return;}
   tlrWake();
+  if(k==='pfw'||k==='pfb'){const O=tlrPFopt();if(k==='pfw') O.wl=el.checked;else O.bu=el.checked;S.tlrPF=O;try{saveS();}catch(x){}tlrPF3();tlrPatch('pf');try{tlrBigPatch();}catch(x){}tlrLegend();return;}
   if(k==='ribs') d.ribs=el.checked;else if(k==='vbow') d.vbow=+el.value/100;else if(k==='n') d.n=tlrCl(Math.round(+el.value),5,25);
   else if(k==='W'||k==='Wn'){const v=+el.value;if(!(v>0)&&k==='Wn') return;d.W=Math.max(1,v);const o=r&&r.querySelector(k==='W'?'[data-tlr="Wn"]':'[data-tlr="W"]');if(o) o.value=Math.round(d.W);}
   else if(k==='KG') d.kg=+el.value;else if(k==='L'||k==='B'||k==='D') d[k]=+el.value;
