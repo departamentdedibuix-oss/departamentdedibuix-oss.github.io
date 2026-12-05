@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.155.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.155.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.155.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.155.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.155.0', APP='infoGEOMETRIA3D';
+const VERSION='0.155.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8007,7 +8007,7 @@ const TB_DEF=[
  /* — izquierda, fijas: herramientas básicas a dos columnas — */
  {id:'select',key:'sec_select',side:'l',items:[{tool:'select',i:'select',k:'t_select',tt:'tt_select',kbd:'Espacio'},{tool:'eraser',i:'eraser',k:'t_eraser',tt:'tt_eraser',kbd:'E'}]},
  {id:'grp',key:'sec_group',side:'l',items:[{id:'group',i:'group',k:'ctx_group',tt:'tt_group',f:()=>gToggle()},{tool:'gizmo3',i:'t_gizmo3',k:'t_gizmo3',tt:'tt_gizmo3',kbd:'W'}]},
- {id:'draw',key:'sec_draw',side:'l',items:[...['line','free','rect','polygon','circle','arc'].map(tl=>({tool:tl,i:'t_'+tl,k:'t_'+tl,tt:'tt_'+tl})),{tool:'offset',i:'offset',k:'t_offset',tt:'tt_offset'},{tool:'spline',i:'spline',k:'t_spline',tt:'tt_spline'}]},
+ {id:'draw',key:'sec_draw',side:'l',items:[...['line','free','rect','polygon','circle','arc'].map(tl=>({tool:tl,i:'t_'+tl,k:'t_'+tl,tt:'tt_'+tl})),{tool:'offset',i:'offset',k:'t_offset',tt:'tt_offset'},{tool:'spline',i:'spline',k:'t_spline',tt:'tt_spline'},{tool:'fillet',i:'t_fillet',k:'t_fillet',tt:'tt_fillet'},{tool:'chamfer',i:'t_chamfer',k:'t_chamfer',tt:'tt_chamfer'}]},
  {id:'build',key:'sec_build',side:'l',items:['extrude','revolve'].map(tl=>({tool:tl,i:tl,k:'t_'+tl,tt:'tt_'+tl}))},
  {id:'model',key:'sec_modify',side:'l',items:['move','rotate','scale','mirror'].map(tl=>({tool:tl,i:tl==='mirror'?'t_mirror':tl,k:'t_'+tl,tt:'tt_'+tl}))},
  {id:'align',key:'sec_align',side:'l',items:[{tool:'align',i:'t_align',k:'t_align',tt:'tt_align'},{id:'floor',i:'t_floor',k:'t_floor',tt:'tt_floor',f:()=>alignFloor()}]},
@@ -8019,7 +8019,7 @@ const TB_DEF=[
  /* — izquierda, desplegables con el botón PRO — */
  /* — PRO: por lo que hace cada herramienta. Todas con su botón; solo los sólidos rápidos van juntos en uno — */
  {id:'psurf',key:'sec_surf',side:'p',items:[{tool:'loft',i:'t_loft',k:'t_loft',tt:'tt_loft'},{tool:'skin',i:'t_skin',k:'t_skin',tt:'tt_skin'},{tool:'struct',i:'t_struct',k:'t_struct',tt:'tt_struct'},{tool:'terrain',i:'terrain',k:'t_terrain',tt:'tt_terrain'}]},
- {id:'pedge',key:'sec_edges',side:'p',items:[{tool:'fillet',i:'t_fillet',k:'t_fillet',tt:'tt_fillet'},{tool:'chamfer',i:'t_chamfer',k:'t_chamfer',tt:'tt_chamfer'},{tool:'soften',i:'t_soften',k:'t_soften',tt:'tt_soften'},{tool:'subdiv',i:'subdiv',k:'t_subdiv',tt:'tt_subdiv'}]},
+ {id:'pedge',key:'sec_edges',side:'p',items:[{tool:'soften',i:'t_soften',k:'t_soften',tt:'tt_soften'},{tool:'subdiv',i:'subdiv',k:'t_subdiv',tt:'tt_subdiv'}]},
  {id:'pdef',key:'sec_deform',side:'p',items:[{tool:'ffd',i:'ffd',k:'t_ffd',tt:'tt_ffd',wide:1},{tool:'bend',i:'t_bend',k:'t_bend',tt:'tt_bend'},{tool:'twist',i:'t_twist',k:'t_twist',tt:'tt_twist'},{tool:'taper',i:'t_taper',k:'t_taper',tt:'tt_taper'},{tool:'shear',i:'t_shear',k:'t_shear',tt:'tt_shear'}]},
  {id:'ponsurf',key:'sec_onsurf',side:'p',items:[{id:'onsurf',i:'sline',k:'sec_onsurf',tt:'tt_onsurf',dd:1,solo:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="onsurf"]');if(b) surfPop(b);}}]},
  {id:'bool',key:'sec_solids',side:'p',items:[{id:'solids',i:'pBox',k:'sec_prim',tt:'tt_solids',dd:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="solids"]');if(b) solidsPop(b);}},{tool:'bool',i:'t_bool',k:'t_bool',tt:'tt_bool'},{tool:'shell',i:'bShell',k:'b_shell',tt:'tt_shell'},{tool:'thick',i:'thick',k:'t_thick',tt:'tt_thick'}]},
@@ -8039,7 +8039,7 @@ function centerIcons(){for(const s of $$('#ltb .btn svg,#top .btn svg')){if(s.da
     for(const [x,y] of [[r.x,r.y],[r.x+r.width,r.y],[r.x,r.y+r.height],[r.x+r.width,r.y+r.height]]){const p=new DOMPoint(x,y).matrixTransform(m);x0=Math.min(x0,p.x-sw);y0=Math.min(y0,p.y-sw);x1=Math.max(x1,p.x+sw);y1=Math.max(y1,p.y+sw);}}}catch(e){continue;}
   if(x1<x0||y1<y0) continue;const bb={x:x0,y:y0,width:x1-x0,height:y1-y0};
   const dx=bb.x+bb.width/2-12,dy=bb.y+bb.height/2-12;s.dataset.c=1;if(Math.abs(dx)<0.15&&Math.abs(dy)<0.15) continue;s.setAttribute('viewBox',`${f1(dx)} ${f1(dy)} 24 24`);}}
-const PRO_TOOLS=['loft','skin','fillet','chamfer','bend','twist','taper','shear','shell'];
+const PRO_TOOLS=['loft','skin','bend','twist','taper','shear','shell'];
 function setPro(on){S.proOpen=!!on;saveS();const p=$('#ltbpro'),b=$('#proBtn');if(p) p.classList.toggle('open',!!on);$('#ltb')?.classList.toggle('pro',!!on);if(b) b.classList.toggle('on',!!on);requestAnimationFrame(centerIcons);setTimeout(()=>{try{if(REFW.el&&!REFW.el.classList.contains('hidden')) refImgFit();}catch(e){}},260);
  if(!on&&PRO_TOOLS.includes(App.tool)) setTool('select');R('ui',on?'pro_on':'pro_off');}
 const TB_DEFAULT=()=>({hidden:[]});
