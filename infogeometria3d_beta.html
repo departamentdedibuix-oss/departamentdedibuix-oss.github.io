@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.139.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.140.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.139.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.140.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.139.0', APP='infoGEOMETRIA3D';
+const VERSION='0.140.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4955,7 +4955,7 @@ function startView(anim=true){if(Nav.ortho){try{setProj(false,false);}catch(e){c
  if(anim) Tween.start(fs);else{Nav.q.copy(fs.q);Nav.target.copy(fs.t);Nav.dist=fs.d;Nav.vh=fs.vh;Nav.update();}App.view='conic';try{updateViewUI();}catch(e){}}
 /* cartel arriba a la izquierda del dibujo: qué proyección se ve y con qué campo visual */
 function viewNameNow(){if(!Nav.ortho) return '';const b=Nav.back();for(const k of ['front','back','top','bottom','left','right','iso']){const d=new V3(...VIEWS[k][0]).normalize();if(b.dot(d)>0.99999) return t('v_'+k);}return '';}
-function projBadge(hot){const b=document.getElementById('projbadge');if(!b) return;/* arriba, siempre la proyección y el campo visual; debajo, en otro cartel, la vista en la que estás (alzado, planta, perfil…) */const vn=oblActive()?'':viewNameNow(),vb=document.getElementById('viewbadge');if(vb){if(vb._t!==vn){vb._t=vn;if(vn) vb.textContent=vn;}vb.classList.toggle('hide',!vn);}const txt=oblActive()?oblLabel():Nav.ortho?t('pb_par')+' · '+t('pb_fov')+' 0°':t('pb_con')+' · '+t('pb_fov')+' '+Math.round(Nav.persp.fov)+'°';if(b._t!==txt){b._t=txt;b.textContent=txt;}
+function projBadge(hot){const b=document.getElementById('projbadge');if(!b) return;/* arriba, siempre la proyección y el campo visual; debajo, en otro cartel, la vista en la que estás (alzado, planta, perfil…) */const vn=oblActive()?'':viewNameNow(),vb=document.getElementById('viewbadge');if(vb){if(vb._t!==vn){vb._t=vn;if(vn) vb.textContent=vn;}vb.classList.toggle('hide',!vn);}const txt=oblActive()?oblLabel():Nav.ortho?t('pb_par')+' · '+t('pb_fov')+' 0°':(typeof CON!=='undefined'&&CON.m?t('con_'+CON.m)+' · ':'')+t('pb_con')+' · '+t('pb_fov')+' '+Math.round(Nav.persp.fov)+'°';if(b._t!==txt){b._t=txt;b.textContent=txt;}
  if(hot){b.classList.add('hot');clearTimeout(projBadge.tm);projBadge.tm=setTimeout(()=>b.classList.remove('hot'),900);}}
 /* campo visual con la lupa y Ctrl (o Mayús): arriba, más abierto (perspectiva forzada, hasta 120°); abajo, más cerrado, y por debajo de 5° pasa a proyección paralela. La pieza conserva su tamaño en pantalla */
 /* el valor se acumula entre movimientos: se baja hasta 0° (paralela) y se vuelve a subir con el mismo gesto, sin saltos */
@@ -5011,6 +5011,108 @@ function oblHTML(){const m=OBL.m;let h=`<div class="tsub" style="margin-top:10px
 /* los rayos del ratón siguen la dirección oblicua (para coger y dibujar sobre lo que se ve) */
 {const R0=THREE.Raycaster.prototype.setFromCamera;THREE.Raycaster.prototype.setFromCamera=function(c,cam){if(cam&&cam.isOrthographicCamera&&cam.userData&&cam.userData.obl){const o=new THREE.Vector3(c.x,c.y,-1).unproject(cam),f=new THREE.Vector3(c.x,c.y,1).unproject(cam);this.ray.origin.copy(o);this.ray.direction.copy(f.sub(o).normalize());this.camera=cam;return;}return R0.call(this,c,cam);};}
 if(PROF.on()) try{window.__OBL={OBL,oblAct,oblActive,oblSh,oblQ,Nav};}catch(e){}
+/* ===== PERSPECTIVAS: desplegables de caballera y militar, perspectiva egipcia y bloque de perspectiva cónica (frontal 1 PF, oblicua 2 PF, aérea 3 PF) con las fugas a la vista ===== */
+Object.assign(L,{
+ p_egi:['Egipcia','Egípcia','Egyptian'],pb_egi:['Perspectiva egipcia','Perspectiva egípcia','Egyptian projection'],
+ tt_egi:['<b>Perspectiva egipcia</b> (o de Hejduk)<br>La planta se ve en verdadera magnitud y sin girar, y las alturas se dibujan en la misma dirección que la profundidad: el alzado queda «pegado» a la planta, como en las pinturas de las tumbas egipcias o en el videojuego Adventure de Atari. Orbitar vuelve a la vista normal.','<b>Perspectiva egípcia</b> (o d’Hejduk)<br>La planta es veu en vertadera magnitud i sense girar, i les altures es dibuixen en la mateixa direcció que la profunditat: l’alçat queda «apegat» a la planta, com en les pintures de les tombes egípcies o en el videojoc Adventure d’Atari. Orbitar torna a la vista normal.','<b>Egyptian projection</b> (or Hejduk’s)<br>The plan is shown true to size and not rotated, and heights are drawn in the same direction as depth: the elevation sits «glued» to the plan, as in Egyptian tomb paintings or Atari’s Adventure video game. Orbiting goes back to the normal view.'],
+ tt_obl_k_egi:['Coeficiente de reducción de las alturas (eje Z): 1 = sin reducir','Coeficient de reducció de les altures (eix Z): 1 = sense reduir','Reduction factor of the heights (Z axis): 1 = not reduced'],
+ obl_ang_mil:['Ejes X / Y','Eixos X / Y','X / Y axes'],
+ p_con:['Perspectiva cónica','Perspectiva cònica','Linear perspective'],
+ con_fr:['Frontal · 1 PF','Frontal · 1 PF','One-point · 1 VP'],con_ob:['Oblicua · 2 PF','Obliqua · 2 PF','Two-point · 2 VP'],con_ae:['Aérea · 3 PF','Aèria · 3 PF','Three-point · 3 VP'],
+ tt_con_fr:['<b>Cónica frontal</b><br>Miras de frente a una cara y con la vista horizontal: las aristas de profundidad (eje Y) fugan a un solo punto, en la línea de horizonte; las horizontales y las verticales de frente siguen paralelas.','<b>Cònica frontal</b><br>Mires de front a una cara i amb la vista horitzontal: les arestes de profunditat (eix Y) fuguen a un sol punt, a la línia d’horitzó; les horitzontals i les verticals de front continuen paral·leles.','<b>One-point perspective</b><br>You face one side with a level view: depth edges (Y axis) run to a single vanishing point on the horizon line; front horizontals and verticals stay parallel.'],
+ tt_con_ob:['<b>Cónica oblicua</b><br>Vista horizontal pero girada respecto a las caras: las aristas X e Y fugan a dos puntos de la línea de horizonte; las verticales siguen verticales.','<b>Cònica obliqua</b><br>Vista horitzontal però girada respecte a les cares: les arestes X i Y fuguen a dos punts de la línia d’horitzó; les verticals continuen verticals.','<b>Two-point perspective</b><br>A level view turned to the faces: X and Y edges run to two points on the horizon line; verticals stay vertical.'],
+ tt_con_ae:['<b>Cónica aérea</b><br>La vista se inclina (desde arriba o desde abajo): aparece un tercer punto de fuga para las verticales, por debajo (picado) o por encima (contrapicado) del horizonte.','<b>Cònica aèria</b><br>La vista s’inclina (des de dalt o des de baix): apareix un tercer punt de fuga per a les verticals, per davall (picat) o per damunt (contrapicat) de l’horitzó.','<b>Three-point perspective</b><br>The view tilts (from above or below): a third vanishing point appears for the verticals, below (high angle) or above (low angle) the horizon.'],
+ con_hz:['Horizonte','Horitzó','Horizon'],con_hz_tt:['Altura de los ojos (la línea de horizonte) respecto al objeto: de pájaro, por encima; normal, a media altura; de gusano, a ras de suelo','Altura dels ulls (la línia d’horitzó) respecte a l’objecte','Eye height (the horizon line) relative to the object'],
+ con_hz_b:['De pájaro','D’ocell','Bird’s eye'],con_hz_n:['Normal','Normal','Normal'],con_hz_g:['De gusano','De cuc','Worm’s eye'],con_fov:['Campo visual','Camp visual','Field of view'],con_fov_tt:['Ángulo que abarca la cámara. Con más campo visual los puntos de fuga se acercan y caben en la pantalla (gran angular); con poco, se van lejos (teleobjetivo)','Angle que abasta la càmera. Amb més camp visual els punts de fuga s’acosten i caben a la pantalla (gran angular); amb poc, se’n van lluny (teleobjectiu)','Angle the camera takes in. A wider field brings the vanishing points closer, onto the screen (wide angle); a narrow one sends them far away (telephoto)'],con_tele:['tele','tele','tele'],con_wide:['gran angular','gran angular','wide angle'],
+ con_rot:['Giro','Gir','Turn'],con_rot_tt:['Ángulo de la cara de delante (eje X) con el cuadro; el eje Y forma el complementario','Angle de la cara de davant (eix X) amb el quadre; l’eix Y forma el complementari','Angle of the front face (X axis) to the picture plane; the Y axis takes the complement'],
+ con_tilt:['Inclinación','Inclinació','Tilt'],con_tilt_tt:['Picado: miras desde arriba (el tercer punto de fuga queda abajo). Contrapicado: desde abajo (queda arriba)','Picat: mires des de dalt (el tercer punt de fuga queda baix). Contrapicat: des de baix (queda dalt)','High angle: you look from above (third vanishing point below). Low angle: from below (it goes above)'],
+ con_pic:['Picado','Picat','High angle'],con_cpic:['Contrapicado','Contrapicat','Low angle'],
+ con_fug:['Ver las fugas','Veure les fugues','Show vanishing lines'],con_fug_tt:['Dibuja la línea de horizonte, los puntos de fuga y las aristas paralelas a X, Y y Z prolongadas hasta su punto de fuga (de lo seleccionado o, si no hay nada, de todo). Sigue al orbitar','Dibuixa la línia d’horitzó, els punts de fuga i les arestes paral·leles a X, Y i Z prolongades fins al seu punt de fuga (del que està seleccionat o, si no hi ha res, de tot). Segueix en orbitar','Draws the horizon line, the vanishing points and the edges parallel to X, Y and Z extended to their vanishing point (of the selection or, if nothing is selected, of everything). Keeps working when you orbit'],
+ con_note:['Orbita con la rueda pulsada: verás cómo se mueven los puntos de fuga y cuándo aparecen o desaparecen.','Orbita amb la roda premuda: veuràs com es mouen els punts de fuga i quan apareixen o desapareixen.','Orbit with the wheel pressed: you will see the vanishing points move, appear and disappear.'],
+ con_lg:['Fugas','Fugues','Vanishing'],con_lh:['LH · línea de horizonte','LH · línia d’horitzó','HL · horizon line'],con_par:['paralelas: no fugan','paral·leles: no fuguen','parallel: no vanishing point'],con_to:['fugan a','fuguen a','run to'],con_off:['fuera de la pantalla','fora de la pantalla','off screen'],
+ con_npf:['{n} PF','{n} PF','{n} VP']});
+/* ---------- oblicuas: caballera, militar y egipcia, con desplegables ---------- */
+OBL_IC.egi='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"><rect x="4" y="3.500" width="16" height="10" rx=".4"/><path d="M4 13.500v7h16v-7M9 13.500v7M15 13.500v7"/></svg>';
+const oblCfg0=oblCfg;
+oblCfg=function(m){S.oblEgi=Object.assign({a:0,k:1},S.oblEgi||{});if(m==='egi') return S.oblEgi;return oblCfg0(m);};
+oblQ=function(m){const c=oblCfg(m);if(m==='mil'||m==='egi'){const a=rad(m==='egi'?0:c.a);return quatLook(new V3(0,0,1),new V3(-Math.sin(a),-Math.cos(a),0));}return quatLook(new V3(...VIEWS.front[0]),new V3(...VIEWS.front[1]));};
+oblSh=function(){const c=oblCfg(OBL.m),a=rad(c.a);if(OBL.m==='mil'||OBL.m==='egi') return [0,c.k];return [c.k*Math.cos(a)*(c.side==='l'?-1:1),-c.k*Math.sin(a)];};
+oblKL=function(k){const F=[[1,'1'],[0.75,'3/4'],[0.667,'2/3'],[0.5,'1/2'],[0.333,'1/3']];for(const [v,l] of F) if(Math.abs(k-v)<3e-3) return l;return String(k);};
+oblLabel=function(){const c=oblCfg(OBL.m);if(OBL.m==='egi') return t('pb_egi')+' · '+t('pb_red')+' '+oblKL(c.k);return t('pb_'+OBL.m)+' · '+(OBL.m==='mil'?c.a+'° / '+(90-c.a)+'°':c.a+'° '+(c.side==='l'?'←':'→'))+' · '+t('pb_red')+' '+oblKL(c.k);};
+function selRow(lab,tt,arr,cur,key){return `<div class="trow oblsel" style="align-items:center" data-tip-text="${tt}"><span>${lab}</span><select class="tsel" data-sel="${key}">${arr.map(([v,l])=>`<option value="${v}"${Math.abs(+v-+cur)<3e-3||String(v)===String(cur)?' selected':''}>${l}</option>`).join('')}</select></div>`;}
+oblHTML=function(){const m=OBL.m;let h=`<div class="tsub" style="margin-top:10px">${t('p_obl')}</div><div class="trow">`+['cab','mil','egi'].map(k=>`<button class="tbtn${m===k?' on':''}" data-tact="obl:${k}" data-tip-text="${t('tt_'+k)}">${OBL_IC[k]}${t('p_'+k)}</button>`).join('')+'</div>';
+ if(m){const c=oblCfg(m);
+  if(m==='cab') h+=selRow(t('obl_ang'),t('tt_obl_ang_cab'),[15,30,45,60,75].map(a=>[a,a+'°']),c.a,'obl:a');
+  if(m==='mil') h+=selRow(t('obl_ang_mil'),t('tt_obl_ang_mil'),[15,30,45,60,75].map(a=>[a,a+'° / '+(90-a)+'°']),c.a,'obl:a');
+  if(m==='cab') h+=`<div class="trow" style="align-items:center"><span style="flex:none;font-size:12px;min-width:84px" data-tip-text="${t('tt_obl_side')}">${t('obl_side')}</span>${[['l',t('obl_l')],['r',t('obl_r')]].map(([v,l])=>`<button class="tbtn${c.side===v?' on':''}" style="flex:1;padding:3px 2px" data-tact="obl:s:${v}" data-tip-text="${t('tt_obl_side')}">${l}</button>`).join('')}</div>`;
+  const K=m==='cab'?[[1,'1'],[0.75,'3/4'],[0.667,'2/3'],[0.5,'1/2'],[0.333,'1/3']]:[[1,'1'],[0.75,'3/4'],[0.667,'2/3'],[0.5,'1/2']];h+=selRow(t('obl_k'),t('tt_obl_k_'+m),K,c.k,'obl:k');}
+ return h+conHTML();};
+/* ---------- perspectiva cónica ---------- */
+var CON={m:null,q:null,on:false,key:'',cv:null};
+function conCfg(){S.conC=Object.assign({hz:'n',rot:30,tilt:35,fug:true,fov:75},S.conC||{});return S.conC;}
+function conQ(m){const c=conCfg(),th=rad(m==='fr'?0:c.rot),be=rad(m==='ae'?c.tilt:0);return quatLook(new V3(Math.sin(th)*Math.cos(be),Math.cos(th)*Math.cos(be),Math.sin(be)),new V3(0,0,1));}
+function conHTML(){const c=conCfg(),m=CON.m;let h=`<div class="tsub" style="margin-top:10px">${t('p_con')}</div><div class="trow">`+['fr','ob','ae'].map(k=>`<button class="tbtn sq conb${m===k?' on':''}" data-tact="con:${k}" data-tip-text="${t('tt_con_'+k)}">${CON_IC[k]}<span>${t('con_'+k).replace(' · ','<br>')}</span></button>`).join('')+'</div>';
+ if(m!=='ae') h+=selRow(t('con_hz'),t('con_hz_tt'),[['b',t('con_hz_b')],['n',t('con_hz_n')],['g',t('con_hz_g')]],c.hz,'con:hz');
+ if(m==='ob'||m==='ae') h+=selRow(t('con_rot'),t('con_rot_tt'),[15,30,45,60,75].map(a=>[a,a+'° / '+(90-a)+'°']),c.rot,'con:rot');
+ h+=selRow(t('con_fov'),t('con_fov_tt'),[[30,'30° · '+t('con_tele')],[50,'50°'],[75,'75°'],[90,'90° · '+t('con_wide')]],c.fov,'con:fov');
+ if(m==='ae') h+=selRow(t('con_tilt'),t('con_tilt_tt'),[[25,t('con_pic')+' 25°'],[35,t('con_pic')+' 35°'],[50,t('con_pic')+' 50°'],[65,t('con_pic')+' 65°'],[-25,t('con_cpic')+' 25°'],[-40,t('con_cpic')+' 40°']],c.tilt,'con:tilt');
+ h+=`<label class="tchk" data-tip-text="${t('con_fug_tt')}"><input type="checkbox" data-sel="con:fug" ${c.fug?'checked':''}>${t('con_fug')}</label>`;if(CON.on) h+=`<p class="muted tnote">${t('con_note')}</p>`;return h;}
+const CON_IC={fr:'<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"><rect x="3" y="7" width="9" height="9"/><path d="M3 7l4.500 4.500M12 7l-1.500 1.500M12 16l-1.500-1.500M3 16l4.500-4.500" stroke-dasharray="1.6 1.6"/><path d="M1.500 11.500h21"/><circle cx="21" cy="11.500" r="1" fill="currentColor"/></svg>',
+ ob:'<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"><path d="M1.500 10h21"/><path d="M11 6v10M11 6l-5 2.500v6L11 16l6-2V8z"/><circle cx="2" cy="10" r="1" fill="currentColor"/><circle cx="22" cy="10" r="1" fill="currentColor"/></svg>',
+ ae:'<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"><path d="M1.500 5h21"/><path d="M5 9l6-2.500 7 2.500-7 3zM5 9l4.500 8M11 12l1 9M18 9l-4.500 8"/><circle cx="12" cy="22" r="1" fill="currentColor"/></svg>'};
+/* encuadre: la vista que sale de «Encuadrar» con esta orientación y, en frontal y oblicua, los ojos a la altura elegida (la cámara sigue horizontal) */
+function conState(m){const c=conCfg(),q=conQ(m),fs=fitState(q.clone());fs.d*=1.7;if(m==='ae'||c.hz==='n') return fs;
+ let b;try{b=App.model.empty?new THREE.Box3(new V3(-2000,-2000,0),new V3(2000,2000,1500)):App.model.bounds();}catch(e){return fs;}const z0=b.min.z,z1=b.max.z,Hh=Math.max(100,z1-z0),th=Nav.tanH();
+ const ez=c.hz==='b'?z1+Hh*0.9:z0+Hh*0.06,ext=c.hz==='b'?ez-z0:z1-ez,depth=b.getSize(new V3()).length()/2;fs.t=fs.t.clone();fs.t.z=ez;fs.d=Math.max(fs.d,ext/(0.5*th)+depth);return fs;}
+function conFov(){const c=conCfg();if(CON.fov0==null) CON.fov0=Nav.persp.fov;Nav.persp.fov=c.fov;try{S.fov=c.fov;}catch(e){}}
+function conAct(x){const p=x.split(':');if(p.length===1){const m=p[0];if(OBL.m) oblOff();if(Nav.ortho){try{setProj(false,false);}catch(e){}}conFov();CON.m=m;CON.on=true;CON.q=conQ(m);const fs=conState(m);Tween.start(fs);App.view='con';CON.key='';try{updateViewUI();trayLater();}catch(e){}try{projBadge(true);}catch(e){}D();return;}}
+function conSel(k,v){const c=conCfg();if(k==='fug'){c.fug=!!v;CON.key='';}else if(k==='hz') c.hz=v;else c[k]=+v;try{saveS();}catch(e){}
+ if(k==='fov'&&CON.on) conFov();if(k!=='fug'&&CON.m){CON.q=conQ(CON.m);Tween.start(conState(CON.m));try{projBadge(true);}catch(e){}}D();}
+function conOff(){const was=CON.on;CON.m=null;CON.on=false;CON.key='';conClear();if(was&&CON.fov0!=null){Nav.persp.fov=CON.fov0;try{S.fov=CON.fov0;}catch(e){}CON.fov0=null;try{Nav.update();}catch(e){}}}
+function conClear(){const cv=CON.cv;if(cv&&cv._drawn){cv.getContext('2d').clearRect(0,0,cv.width,cv.height);cv._drawn=false;}}
+/* los desplegables (oblicuas y cónica) */
+document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('[data-sel]');if(!s||!s.closest('#tray')) return;const [g,k]=s.dataset.sel.split(':'),v=s.type==='checkbox'?s.checked:s.value;try{snd();}catch(x){}
+ if(g==='obl'){oblAct(k+':'+v);try{trayLater();}catch(x){}}else if(g==='con'){conSel(k,v);try{trayLater();}catch(x){}}});
+/* ---------- dibujo de las fugas sobre el visor ---------- */
+const CON_COL={x:'#e5484d',y:'#3fb950',z:'#3b82f6'};
+function conCanvas(){if(CON.cv&&CON.cv.isConnected) return CON.cv;const cv=document.createElement('canvas');cv.id='confug';cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3';view.appendChild(cv);CON.cv=cv;return cv;}
+function conEdges(){const H=(MV.hard||[]),out={x:[],y:[],z:[]};let src=H;
+ try{if(Sel.e.size||Sel.f.size||Sel.i.size){const m=App.model,f=H.filter(h=>(h.id!=null&&(Sel.e.has(h.id)||(()=>{const e=m.e.get(h.id);return !!(e&&e.faces&&[...e.faces].some(id=>Sel.f.has(id)));})()))||(h.ins!=null&&Sel.i.has(h.ins)));if(f.length) src=f;}}catch(e){}
+ for(const h of src){const dx=h.b.x-h.a.x,dy=h.b.y-h.a.y,dz=h.b.z-h.a.z,l=Math.hypot(dx,dy,dz);if(l<1e-6) continue;const ax=Math.abs(dx)/l>0.9995?'x':Math.abs(dy)/l>0.9995?'y':Math.abs(dz)/l>0.9995?'z':null;if(ax&&out[ax].length<400) out[ax].push(h);}return out;}
+function conFrame(){const c=conCfg();if(!CON.on||Nav.ortho||!c.fug||oblActive()){conClear();if(CON.m&&(Nav.ortho||oblActive())){CON.m=null;CON.on=false;try{trayLater();}catch(e){}}return;}
+ if(CON.m&&!Tween.a&&Nav.q.angleTo(CON.q)>3e-3){CON.m=null;try{trayLater();projBadge();}catch(e){}}
+ const cam=Nav.persp,W=view.clientWidth,Hh=view.clientHeight;if(W<10||Hh<10) return;const key=[Nav.q.x,Nav.q.y,Nav.q.z,Nav.q.w,Nav.target.x,Nav.target.y,Nav.target.z,Nav.dist,cam.fov,W,Hh,window.__mv,Sel.e.size,Sel.f.size,Sel.i.size,lang,CON.m].map(v=>typeof v==='number'?v.toFixed(3):v).join('|');if(key===CON.key) return;CON.key=key;
+ const cv=conCanvas(),dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(Hh*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);}
+ const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,Hh);cv._drawn=true;cam.updateMatrixWorld();
+ const PV=new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse),v4=new THREE.Vector4();
+ const prj=(x,y,z,w)=>{v4.set(x,y,z,w).applyMatrix4(PV);return v4;},toS=(v)=>[(v.x/v.w+1)/2*W,(1-v.y/v.w)/2*Hh];
+ const vp=d=>{const v=prj(d[0],d[1],d[2],0),r=Math.hypot(v.x,v.y);if(Math.abs(v.w)<1e-9*Math.max(1,r)||r/Math.abs(v.w)>80) return null;return toS(v);};
+ const VP={x:vp([1,0,0]),y:vp([0,1,0]),z:vp([0,0,1])},E=conEdges();
+ /* línea de horizonte: por los puntos de fuga de dos direcciones horizontales */
+ const f=Nav.fwd(),fh=new V3(f.x,f.y,0);let LH=null;if(fh.length()>1e-3){fh.normalize();const h2=fh.clone().applyAxisAngle(new V3(0,0,1),0.9),A=vp([fh.x,fh.y,0]),B=vp([h2.x,h2.y,0]);if(A&&B) LH=[A,B];}
+ if(LH){const [A,B]=LH,dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,K=W+Hh;g.save();g.strokeStyle='rgba(226,230,236,.85)';g.lineWidth=1.2;g.beginPath();g.moveTo(A[0]-ux*K*2,A[1]-uy*K*2);g.lineTo(A[0]+ux*K*2,A[1]+uy*K*2);g.stroke();
+  const tx=W-150,ty=A[1]+(tx-A[0])*uy/(Math.abs(ux)>1e-6?ux:1e-6);if(ty>12&&ty<Hh-12){g.fillStyle='rgba(226,230,236,.95)';g.font='600 12px system-ui,sans-serif';g.fillText('LH',tx,ty-6);}g.restore();}
+ /* prolongaciones de las aristas hasta su punto de fuga */
+ for(const ax of ['x','y','z']){const P=VP[ax];if(!P) continue;g.save();g.strokeStyle=CON_COL[ax];g.globalAlpha=0.85;g.lineWidth=1.3;g.setLineDash([6,5]);g.beginPath();
+  for(const h of E[ax]){const a=prj(h.a.x,h.a.y,h.a.z,1),aw=a.w,as=aw>0?toS(a):null,b=prj(h.b.x,h.b.y,h.b.z,1),bs=b.w>0?toS(b):null;if(!as||!bs||aw<=0) continue;const da=Math.hypot(as[0]-P[0],as[1]-P[1]),db=Math.hypot(bs[0]-P[0],bs[1]-P[1]),s=da<db?as:bs;g.moveTo(s[0],s[1]);g.lineTo(P[0],P[1]);}
+  g.stroke();g.restore();}
+ /* puntos de fuga (o una flecha en el borde si caen fuera) */
+ const inS=p=>p[0]>=8&&p[0]<=W-8&&p[1]>=8&&p[1]<=Hh-8,lab=ax=>'PF '+ax.toUpperCase();
+ for(const ax of ['x','y','z']){const P=VP[ax];if(!P) continue;g.save();g.font='700 12px system-ui,sans-serif';
+  if(inS(P)){g.fillStyle=CON_COL[ax];g.strokeStyle='#111';g.lineWidth=1.5;g.beginPath();g.arc(P[0],P[1],5.5,0,Math.PI*2);g.fill();g.stroke();g.lineWidth=3;g.strokeStyle='rgba(20,22,26,.85)';g.strokeText(lab(ax),P[0]+9,P[1]-8);g.fillText(lab(ax),P[0]+9,P[1]-8);}
+  else{const cx=W/2,cy=Hh/2,dx=P[0]-cx,dy=P[1]-cy,s=Math.min(Math.abs((W/2-22)/(dx||1e-9)),Math.abs((Hh/2-22)/(dy||1e-9))),x=cx+dx*s,y=cy+dy*s,an=Math.atan2(dy,dx);g.translate(x,y);g.rotate(an);g.fillStyle=CON_COL[ax];g.beginPath();g.moveTo(12,0);g.lineTo(-4,-7);g.lineTo(-4,7);g.closePath();g.fill();g.rotate(-an);
+   g.lineWidth=3;g.strokeStyle='rgba(20,22,26,.85)';const tw=g.measureText(lab(ax)+' →').width,ox=Math.cos(an)>0?-tw-14:14,oy=Math.sin(an)>0?-12:20;g.strokeText(lab(ax),ox,oy);g.fillText(lab(ax),ox,oy);}
+  g.restore();}
+ /* leyenda sobreimpresa */
+ const n=['x','y','z'].filter(a=>VP[a]).length,rows=[[null,t('con_lg')+' · '+t('con_npf').replace('{n}',n)+(CON.m?' · '+t('con_'+CON.m).split(' · ')[0]:'')]];
+ for(const ax of ['x','y','z']) rows.push([ax,ax.toUpperCase()+': '+(VP[ax]?t('con_to')+' '+lab(ax)+(inS(VP[ax])?'':' ('+t('con_off')+')'):t('con_par'))]);if(LH) rows.push(['lh',t('con_lh')]);
+ g.save();g.font='600 12px system-ui,sans-serif';const bw=Math.max(...rows.map(r=>g.measureText(r[1]).width))+40,bh=rows.length*19+12,bx=58,by=Hh-bh-64;g.fillStyle='rgba(24,26,30,.86)';g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=1;g.beginPath();g.roundRect?g.roundRect(bx,by,bw,bh,8):g.rect(bx,by,bw,bh);g.fill();g.stroke();
+ rows.forEach((r,i)=>{const y=by+18+i*19;if(r[0]===null){g.fillStyle='#ff9127';g.font='700 11px system-ui,sans-serif';g.fillText(r[1].toUpperCase(),bx+10,y);g.font='600 12px system-ui,sans-serif';return;}
+  if(r[0]==='lh'){g.strokeStyle='rgba(226,230,236,.9)';g.setLineDash([]);}else{g.strokeStyle=CON_COL[r[0]];g.setLineDash([5,4]);}g.lineWidth=2;g.beginPath();g.moveTo(bx+10,y-4);g.lineTo(bx+26,y-4);g.stroke();g.setLineDash([]);g.fillStyle='#e8eaee';g.fillText(r[1],bx+32,y);});g.restore();}
+if(PROF.on()) try{window.__CON={CON,conAct,conSel,conFrame,conQ,conOff};}catch(e){}
+if(!document.getElementById('conCss')){const st=document.createElement('style');st.id='conCss';st.textContent=`#tray .oblsel{align-items:center}#tray .oblsel>span{flex:none;font-size:12px;min-width:84px}#tray .tsel{flex:1;min-width:0;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt);padding:0 8px;font:inherit;font-size:13px;cursor:pointer;outline:none}#tray .tsel:focus{border-color:var(--acc)}
+#tray .conb{flex:1;min-width:0;flex-direction:column;gap:3px;padding:6px 2px;font-size:11.5px;line-height:1.15}#tray .conb span{white-space:normal;text-align:center;max-width:100%}`;document.head.appendChild(st);}
+
 
 
 /* ============ GIZMO (Z azul arriba, X rojo, Y verde) ============ */
@@ -5056,7 +5158,7 @@ render._i=function(){
  {const w=prWant();if(Math.abs(renderer.getPixelRatio()-w)>1e-3){renderer.setPixelRatio(w);renderer.setSize(view.clientWidth,view.clientHeight,false);}}
  updateSky();renderer.setClearColor((THEMES[S.theme]||THEMES.dark).hor);gridGroup.visible=S.grid;try{const mc=themeVal('mat');GMAT.visible=!!(S.grid&&mc);if(mc){const U=GMAT.material.uniforms;U.uNear.value.set(themeVal('glow')||mc);U.uFar.value.set(mc);U.uOut.value.set(themeVal('gnd'));}}catch(e){}try{updMant();}catch(e){}axesGroup.visible=S.axes;
  renderer.setScissorTest(false);renderer.setViewport(0,0,cv.clientWidth,cv.clientHeight);
- SELV.group.visible=!App.preview;/* la rejilla va un pelo por debajo del suelo (por encima si miras desde abajo): lo dibujado en el suelo la tapa */try{gridGroup.position.z=0;GMAT.position.z=0;}catch(e){}gridLOD();try{focoFrame();glowHandles();}catch(e){}try{l3HFrame();}catch(e){}try{tlrFrame();}catch(e){}try{tlrBigSync();}catch(e){}try{gz3Frame();}catch(e){}try{v104Frame();}catch(e){}try{phFrame();}catch(e){}AXU.res.value.set(Math.max(1,cv.clientWidth),Math.max(1,cv.clientHeight));if(Nav.ortho) GFADE.value.set(1e9,2e9);else{const vd=viewDepth();GFADE.value.set(vd*2.2,vd*6);}{const q=performance.now();updSil();PF.tS=performance.now()-q;}try{fitShadow();}catch(e){}try{eshCheck();}catch(e){}/* el mapa de sombras solo se rehace si cambia algo que la proyecta (modelo, luz, encuadre de la sombra), no en cada fotograma al orbitar */try{if(renderer.shadowMap){renderer.shadowMap.autoUpdate=false;const sg=window.__mv+'|'+LSH.k+'|'+SUN.castShadow+'|'+SUN.position.x.toFixed(1)+','+SUN.position.y.toFixed(1)+','+SUN.position.z.toFixed(1)+'|'+(App.preview?1:0)+'|'+S.penumbra+'|'+(window.__phT||'')+'|'+((typeof LIVE!=='undefined'&&LIVE.key)||'');if(sg!==PF.sg){PF.sg=sg;renderer.shadowMap.needsUpdate=true;PF.shN++;}}}catch(e){}{const q=performance.now();if(!(S.ao&&!S.lite&&S.faceStyle!=='wire'&&!S.xray&&!REAL.fail&&REAL.render())) renderer.render(scene,Nav.camera);PF.tG=performance.now()-q;}
+ SELV.group.visible=!App.preview;/* la rejilla va un pelo por debajo del suelo (por encima si miras desde abajo): lo dibujado en el suelo la tapa */try{gridGroup.position.z=0;GMAT.position.z=0;}catch(e){}gridLOD();try{focoFrame();glowHandles();}catch(e){}try{l3HFrame();}catch(e){}try{tlrFrame();}catch(e){}try{tlrBigSync();}catch(e){}try{gz3Frame();}catch(e){}try{v104Frame();}catch(e){}try{conFrame();}catch(e){}try{phFrame();}catch(e){}AXU.res.value.set(Math.max(1,cv.clientWidth),Math.max(1,cv.clientHeight));if(Nav.ortho) GFADE.value.set(1e9,2e9);else{const vd=viewDepth();GFADE.value.set(vd*2.2,vd*6);}{const q=performance.now();updSil();PF.tS=performance.now()-q;}try{fitShadow();}catch(e){}try{eshCheck();}catch(e){}/* el mapa de sombras solo se rehace si cambia algo que la proyecta (modelo, luz, encuadre de la sombra), no en cada fotograma al orbitar */try{if(renderer.shadowMap){renderer.shadowMap.autoUpdate=false;const sg=window.__mv+'|'+LSH.k+'|'+SUN.castShadow+'|'+SUN.position.x.toFixed(1)+','+SUN.position.y.toFixed(1)+','+SUN.position.z.toFixed(1)+'|'+(App.preview?1:0)+'|'+S.penumbra+'|'+(window.__phT||'')+'|'+((typeof LIVE!=='undefined'&&LIVE.key)||'');if(sg!==PF.sg){PF.sg=sg;renderer.shadowMap.needsUpdate=true;PF.shN++;}}}catch(e){}{const q=performance.now();if(!(S.ao&&!S.lite&&S.faceStyle!=='wire'&&!S.xray&&!REAL.fail&&REAL.render())) renderer.render(scene,Nav.camera);PF.tG=performance.now()-q;}
  if(false){GZ.cam.position.copy(new V3(0,0,10).applyQuaternion(Nav.q));GZ.cam.quaternion.copy(Nav.q);
   renderer.autoClear=false;renderer.clearDepth();renderer.setScissorTest(true);
   renderer.setScissor(GZ.margin,GZ.margin,GZ.size,GZ.size);renderer.setViewport(GZ.margin,GZ.margin,GZ.size,GZ.size);
@@ -14766,7 +14868,7 @@ $('#tray').addEventListener('click',e=>{const T=trayState();
  else if(v==='rec') ACT.rec();else if(v==='recs') openRecs();else if(v==='recimp') $('#fileRec').click();
  else if(v.startsWith('style:')) setStyle(v.slice(6));
  else if(v==='geomap'){geoMap();}else if(v==='northset'||v==='north0'||v.startsWith('lq:')||v.startsWith('glow:')||v.startsWith('lsrc:')||v.startsWith('foco:')||v.startsWith('lfold:')||v.startsWith('lmode:')||v.startsWith('mood:')||v.startsWith('sky:')||v.startsWith('gnd:')||v.startsWith('mant:')||v.startsWith('lite:')) lightAct(v);
- else if(v.startsWith('tg:')) toggleOpt(v.slice(3));else if(v.startsWith('view:')) viewBtn(v.slice(5));else if(v.startsWith('obl:')) oblAct(v.slice(4));else if(v.startsWith('proj:')) setProj(v.slice(5)==='1');
+ else if(v.startsWith('tg:')) toggleOpt(v.slice(3));else if(v.startsWith('view:')){conOff();viewBtn(v.slice(5));}else if(v.startsWith('obl:')){conOff();oblAct(v.slice(4));}else if(v.startsWith('proj:')){conOff();setProj(v.slice(5)==='1');}else if(v.startsWith('con:')) conAct(v.slice(4));
  trayLater();setTimeout(trayLater,450);});
 $('#tray').addEventListener('input',e=>{const k=e.target.dataset?.sun;if(!k) return;S[k]=+e.target.value;/* mover el Color no cambia de momento del día: el cielo se queda como está y solo cambia la luz */lightLater();lightSync();R('opt',{k,v:S[k]});});
 $('#tray').addEventListener('change',e=>{const v=e.target.dataset?.tact;if(v&&v.startsWith('tog:')){snd();toggleOpt(v.slice(4));trayLater();}else if(v&&v.startsWith('lab:')){snd();labAct(v.slice(4));}});
