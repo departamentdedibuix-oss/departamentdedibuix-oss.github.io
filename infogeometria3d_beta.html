@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.155.6-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.155.7-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.155.6 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.155.7 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.155.6', APP='infoGEOMETRIA3D';
+const VERSION='0.155.7', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4586,7 +4586,7 @@ function envMet(k){const Q=MET_ENV[k];if(!Q||!THREE.CubeTexture) return null;con
  const sky=r=>{const z=r.z;let c;if(z>=0){const t=Math.pow(z,.6);c=[214+(176-214)*t,226+(204-226)*t,238+(240-238)*t];}else{const t=Math.min(1,-z*3);c=[200+(132-200)*t,198+(130-198)*t,192+(126-192)*t];}const sd=Math.max(0,r.dot(LD0)),sp=Math.pow(sd,Q.p1)*Q.a1+Math.pow(sd,Q.p2)*Q.a2;return c.map(v=>{const b=135,w=v>b?b+(v-b)*Q.g+(255-b)*Q.k*Math.max(0,r.z):v;return Math.min(255,w+sp);});};
  const dirOf=(f,u,v)=>[[1,-v,-u],[-1,-v,u],[u,1,v],[u,-1,-v],[u,-v,1],[-u,-v,-1]][f],imgs=[];for(let f=0;f<6;f++){const c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d'),im=g.createImageData(sz,sz);for(let y=0;y<sz;y++) for(let x=0;x<sz;x++){const u=2*(x+.5)/sz-1,v=2*(y+.5)/sz-1,d=dirOf(f,u,v),L=Math.hypot(...d),r=new V3(-d[0]/L,-d[2]/L,d[1]/L),cc=sky(r),i=(y*sz+x)*4;im.data[i]=cc[0];im.data[i+1]=cc[1];im.data[i+2]=cc[2];im.data[i+3]=255;}g.putImageData(im,0,0);imgs.push(c);}
  const T=new THREE.CubeTexture(imgs);if(THREE.SRGBColorSpace) T.colorSpace=THREE.SRGBColorSpace;T.needsUpdate=true;ENVM[ck]=T;return T;}
-const CAPSUN={on:{value:0},L:{value:new THREE.Vector3(0,0,1)}};function capP(k){const lv=k==='arc'?volLv():0;let P=CAPS[k]||CAPS.arc;if(k==='neu'&&S.theme==='light') P={...P,lit:[255,255,255],mid:[228,229,231],dk:[172,174,179]};if(lv){const Q=VOLS[lv];P={...P,mid:P.mid.map(v=>v*Q.cm),dk:P.dk.map(v=>v*Q.cd),fk:P.fk+Q.cf,g:P.g+Q.cg};}return P;}
+const CAPSUN={on:{value:0},L:{value:new THREE.Vector3(0,0,1)}};function capP(k){const lv=k==='arc'?volLv():0;let P=CAPS[k]||CAPS.arc;if(k==='neu'&&S.theme==='light') P={...P,lit:[255,255,255],mid:[228,229,231],dk:[172,174,179],k1:P.k1*2,k2:P.k2*1.8};if(lv){const Q=VOLS[lv];P={...P,mid:P.mid.map(v=>v*Q.cm),dk:P.dk.map(v=>v*Q.cd),fk:P.fk+Q.cf,g:P.g+Q.cg};}return P;}
 function capTex(k){const lv=k==='arc'?volLv():0,ck=k+'|'+lv+(k==='neu'?'|'+S.theme:'');if(CAPT[ck]) return CAPT[ck];const P=capP(k);const sz=256,c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d'),im=g.createImageData(sz,sz);
  const L=new V3(...P.L).normalize(),H=(P.S?new V3(...P.S):L.clone().add(new V3(0,0,1))).normalize();
  for(let y=0;y<sz;y++) for(let x=0;x<sz;x++){let u=2*(x+.5)/sz-1,v=1-2*(y+.5)/sz;const r=Math.hypot(u,v);if(r>0.999){u/=r/0.999;v/=r/0.999;}const nz=Math.sqrt(Math.max(0,1-u*u-v*v)),N=new V3(u,v,nz);
@@ -4606,7 +4606,7 @@ const finOf=mat=>mat&&mat.fin?mat.fin:gFin();
 function finProps(fin,xr,op){if(!fin) return {};const env=(sz,soft)=>{try{return envCube(sz,soft);}catch(x){return null;}};
  switch(fin){
   case 'sat': return {envMap:env(16,true),reflectivity:0,combine:THREE.MixOperation,userData:{metB:[1.5,0.8,1]}};
-  case 'lac': return {envMap:env(16,true),reflectivity:0,combine:THREE.MixOperation,userData:{metB:[0.55,0.84,1,0.18,0.9]}};
+  case 'lac': return {envMap:env(64,false),reflectivity:0,combine:THREE.MixOperation,userData:{metB:[1.2,0.84,1,0.18,0.9]}};
   case 'bri': return {envMap:env(64,false),reflectivity:0,combine:THREE.MixOperation,userData:{metB:[2.6,0.84,1]}};
   case 'met': return {envMap:env(32,true),reflectivity:.9,combine:THREE.MultiplyOperation};
   case 'mbr': return {envMap:env(32,true),reflectivity:.9,combine:THREE.MultiplyOperation,userData:{metB:[1.25,0.55]}};
@@ -4673,22 +4673,22 @@ function rebuildModel(){window.__aoDirty=true;try{glowUpd();}catch(e){}window.__
    if(!showSoft&&isSoft(dm,e)){/* topología (tecla T): también la malla de los grupos (sin las diagonales ocultas) */if(S.showHidden&&!e.diag) ehPush(dm.f.get([...e.faces][0]),st,a,b,'s');if(e.faces.size===2){const [f1,f2]=[...e.faces].map(id=>dm.f.get(id));MV.soft.push({a,b,n1:MX.nrm(M,f1.normal),n2:MX.nrm(M,f2.normal)});}}else if(e.st&&!e.hid) stE(a,b,e.st);else{ep.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!e.hid&&(e.faces.size===1||e.faces.size===2)){const fs=[...e.faces].map(id=>dm.f.get(id)).filter(Boolean);if(fs.length&&!fs.some(F=>F.hid)) MV.hard.push({a,b,n1:MX.nrm(M,fs[0].normal),n2:fs[1]?MX.nrm(M,fs[1].normal):null,ins:top});}}}
   for(const v of dm.v.values()) IW.vert(top,MX.ap(M,v));},__J=[];
  {const RC=RCACHE,gsig=[st,showSoft,lit?1:0,LD.x.toFixed(5),LD.y.toFixed(5),LD.z.toFixed(5),cK2,JSON.stringify(VP),JSON.stringify(TN),STUO?1:0,CSUN?1:0,FF.getHex(),FB.getHex(),FH.getHex(),FM.getHex(),(()=>{try{return shadowOp();}catch(e){return '';}})(),clayOK()?1:0,gOp(),gFin(),(()=>{try{return JSON.stringify(S);}catch(e){return Math.random();}})()].join('|');
-  if(RC.sig!==gsig||App.preview){RC.map=new Map();RC.sz=0;RC.sig=gsig;}RC.hit=0;RC.miss=0;const FPM=new Map(),HITS=[];
+  if(RC.sig!==gsig){RC.map=new Map();RC.sz=0;RC.sig=gsig;}RC.hit=0;RC.miss=0;RC.tFp=0;RC.t0=performance.now();const FPM=new Map(),HITS=[];
   const AR=()=>[pos,cf,cb,cva,kfa,kfb,nrm,uv,cpos,spos,snrm,slk,sscl,ssdk,ssfk,ep,MV.triFace,MV.triN,MV.smt,MV.soft,MV.hard,IW.segs,IW.verts],NF=16;
   const sideSig=()=>{let n=0;for(const B of EST.values()) n+=B.p.length;if(MV.ehc) for(const v of MV.ehc.values()) n+=v.length;return n;};
   const node=(mod,M,top)=>{for(const i of mod.ins.values()){if(i.hid||(window.__vh&&window.__vh.has(i.id)&&mod===m)) continue;const d=m.defs.get(i.def);if(!d) continue;const Mi=MX.mul(M,i.m),t=top??i.id,dm=d.model;
-   let fp=FPM.get(dm);if(fp==null){fp=rcFp(dm);FPM.set(dm,fp);}const key=fp+'|'+Mi.map(v=>Math.round(v*1e4)).join(',');const C=RC.map.get(key);
+   let fp=FPM.get(dm);if(fp==null){const _t=performance.now();fp=rcFp(dm);RC.tFp+=performance.now()-_t;FPM.set(dm,fp);}const key=fp+'|'+Mi.map(v=>Math.round(v*1e4)).join(',');const C=RC.map.get(key);
    if(C){RC.hit++;RC.map.delete(key);RC.map.set(key,C);HITS.push([C,t]);}
    else{RC.miss++;const A0=AR().map(x=>x.length),t0=tmat.length,s0=sideSig(),g0=IW.g(t),gs0=g0.segs.length,gv0=g0.verts.length;__cb(dm,Mi,t,i);
     if(sideSig()===s0){const A=AR(),a2=A.map((x,k)=>k<NF?Float32Array.from(x.slice(A0[k])):x.slice(A0[k])),tt=[];for(let q=t0;q<tmat.length;q++){const E=TLST[tmat[q]];tt.push(E?{tex:E.tex,fin:E.fin,op:E.op}:null);}
      let n=0;for(let k=0;k<NF;k++) n+=a2[k].length;const g=IW.g(t);if(n<RC.cap){RC.map.set(key,{a:a2,t:tt,top:t,n,iw:{segs:g.segs.slice(gs0),verts:g.verts.slice(gv0)}});RC.sz+=n;while(RC.sz>RC.cap&&RC.map.size){const k0=RC.map.keys().next().value;RC.sz-=RC.map.get(k0).n;RC.map.delete(k0);}}}}
    node(dm,Mi,t);}};
-  node(m,MX.I(),null);
+  RC.tWalk=performance.now()-RC.t0;node(m,MX.I(),null);RC.tNode=performance.now()-RC.t0;
   /* lo reutilizado va al final, en el mismo orden en todas las listas (así el clic sigue acertando la cara) y se copia en bloque */
   for(const [C,t] of HITS){const same=C.top===t,tg='i'+t;for(let q=0;q<C.a[16].length;q++) MV.triFace.push(same?C.a[16][q]:tg);for(const x of C.a[17]) MV.triN.push(x);for(const x of C.a[18]) MV.smt.push(same?x:{...x,tag:tg});for(const x of C.a[19]) MV.soft.push(x);for(const x of C.a[20]) MV.hard.push(same||x.ins==null?x:{...x,ins:t});
    for(const x of C.a[21]) IW.segs.push(same?x:{...x,i:t});for(const x of C.a[22]) IW.verts.push(same?x:{...x,i:t});const g=IW.g(t);for(const x of C.iw.segs) g.segs.push(x);for(const x of C.iw.verts) g.verts.push(x);
    for(const E of C.t){if(E===null){tmat.push(0);continue;}const kk=(E.tex||'')+'|'+E.fin+(E.op!=null?':'+E.op:'');if(!TIDX.has(kk)){TIDX.set(kk,TLST.length);TLST.push(E);}tmat.push(TIDX.get(kk));}}
-  const base=[pos,cf,cb,cva,kfa,kfb,nrm,uv,cpos,spos,snrm,slk,sscl,ssdk,ssfk,ep];for(let k=0;k<NF;k++){if(!HITS.length){__J[k]=base[k];continue;}let n=base[k].length;for(const [C] of HITS) n+=C.a[k].length;const F=new Float32Array(n);F.set(base[k],0);let o=base[k].length;for(const [C] of HITS){F.set(C.a[k],o);o+=C.a[k].length;}__J[k]=F;}}
+  const base=[pos,cf,cb,cva,kfa,kfb,nrm,uv,cpos,spos,snrm,slk,sscl,ssdk,ssfk,ep];for(let k=0;k<NF;k++){if(!HITS.length){__J[k]=base[k];continue;}let n=base[k].length;for(const [C] of HITS) n+=C.a[k].length;const F=new Float32Array(n);F.set(base[k],0);let o=base[k].length;for(const [C] of HITS){F.set(C.a[k],o);o+=C.a[k].length;}__J[k]=F;}RC.tAll=performance.now()-RC.t0;}
  if(__J[0].length){
   const pa=new THREE.Float32BufferAttribute(__J[0],3);
   const g1=new THREE.BufferGeometry();g1.setAttribute('position',pa);g1.setAttribute('color',new THREE.Float32BufferAttribute(__J[1],3));g1.computeBoundingSphere();
@@ -13427,7 +13427,7 @@ try{if(PROF.on()) window.__LAM={lamSheet,lamData,lamPDF};}catch(e){}
 
 /* ===== Gizmo 3D · Ctrl de una pulsación (modo extrusión en geometría suelta), extrusión con giro al girar la cara recién extruida
    (facetado automático: un tramo cada 10°, hasta ±360°) y clic para empezar / clic para acabar en flechas, planos, aros y escalas ===== */
-Object.assign(L,{gz_ext_on1:['Modo extrusión: activado (otra pulsación de Ctrl lo quita)','Mode extrusió: activat (una altra pulsació de Ctrl el lleva)','Extrude mode: on (press Ctrl again to turn it off)'],
+Object.assign(L,{gz_ext_on1:['Modo extrusión: activado para la próxima extrusión (Ctrl otra vez lo quita)','Mode extrusió: activat per a la pròxima extrusió (Ctrl una altra vegada el lleva)','Extrude mode: on for the next extrusion (Ctrl again turns it off)'],
  gz_ext_off1:['Modo extrusión: desactivado','Mode extrusió: desactivat','Extrude mode: off'],gz_tw_lbl:['Extrusión con giro','Extrusió amb gir','Twist extrude'],gz_tw_st:['tramos','trams','segments'],
  gz_o_ext:['Modo extrusión','Mode extrusió','Extrude mode'],
  gz_o_ext_tt:['<b>Ctrl</b> (una pulsación, no hace falta mantenerlo) en geometría suelta: la flecha azul extruye la cara cogida dejando su cara de partida. Después, <b>escalar</b> la cara la estrecha (tronco) y <b>girarla</b> con su aro hace la extrusión con giro, facetada sola. Otra pulsación de Ctrl lo quita','<b>Ctrl</b> (una pulsació, no cal mantindre’l) en geometria solta: la fletxa blava extrudeix la cara agafada deixant la seua cara de partida. Després, <b>escalar</b> la cara l’estreny (tronc) i <b>girar-la</b> amb el seu anell fa l’extrusió amb gir, facetada sola. Una altra pulsació de Ctrl el lleva','<b>Ctrl</b> (one press, no need to hold) on loose geometry: the blue arrow extrudes the picked face, keeping its starting face. Then <b>scaling</b> the face tapers it and <b>rotating</b> it with its ring makes a twist extrusion, faceted automatically. Press Ctrl again to turn it off'],
@@ -13437,8 +13437,8 @@ try{OPT_X.gizmo3=OPT_X.gizmo3||[];if(!OPT_X.gizmo3.some(x=>x[1]==='gz_click')) O
 /* el modo lo lleva el conmutador (Tools.list.gizmo3.copy), no el Ctrl sostenido */
 G3.xm=false;
 {const a=gzCtl;gzCtl=function(g,on){const lo=gzLoose();if(lo){const T=Tools.list.gizmo3;if(T) T.copy=false;}a(g,lo?!!G3.xm:on);try{gzTwArm(g);}catch(e){console.warn(e);}};}
-/* en geometría suelta el modo extrusión no se apaga al aplicar un cambio */
-{const a=gzCommit;gzCommit=function(M,rot,mirror){const g=G3.twg;G3.twg=null;if(g&&g.tw&&rot){try{liveEnd();}catch(x){}gzTwCommit(g);return;}if(gzLoose()) Tools.list.gizmo3.copy=false;a(M,rot,mirror);};}
+/* en geometría suelta: el conmutador de copia se apaga al aplicar un cambio */
+{const a=gzCommit;gzCommit=function(M,rot,mirror){const g=G3.twg;G3.twg=null;if(g&&g.tw&&rot){try{liveEnd();}catch(x){}gzTwCommit(g);return;}if(gzLoose()) Tools.list.gizmo3.copy=false;a(M,rot,mirror);/* el modo extrusión vale para una extrusión: al soltar se apaga (así cada Ctrl extruye una vez y nunca hay que pulsarlo dos veces) */if(G3.xm){G3.xm=false;try{updOpts();}catch(e){}}};}
 /* ---------- extrusión con giro: la última extrusión del gizmo se recuerda; girar su cara de arriba la rehace girada ---------- */
 function gzFC(m,f){const L0=f.loops[0].map(v=>m.pos(v));const c=new V3();for(const p of L0) c.add(p);return c.multiplyScalar(1/L0.length);}
 function gzFSz(m,f){const L0=f.loops[0].map(v=>m.pos(v));let r=0;const c=gzFC(m,f);for(const p of L0) r=Math.max(r,p.distanceTo(c));return r;}
@@ -13469,10 +13469,14 @@ try{if(PROF.on()) window.__G5={gzTwOk,GZS,lx:()=>G3.lx,gzTwArm,gzTwPrev,gzSticky
 /* menos caras en la extrusión con giro: un tramo cada 15° y cada trozo del lado alabeado hasta unos 9° (antes 10° y 6°); el sombreado suave tapa el resto */
 try{XT.STEP=15;XT.TAU=0.16;}catch(e){}
 
+/* el modo extrusión vale para una extrusión: al soltar la extrusión se apaga (cada Ctrl = una extrusión) */
+{const a=gzExtCommit;gzExtCommit=function(M){const r=a.apply(this,arguments);if(G3.xm){G3.xm=false;try{updOpts();}catch(e){}}return r;};}
+
 /* ===== v0.153 · planos de simetría fijos =====
    Con la herramienta Simetría y nada seleccionado, el clic en un sitio vacío empieza un plano de simetría (2 clics: plano vertical por esa traza;
    3.er clic: inclinado; Intro con 2 puntos: vertical). El plano se queda en la escena (se guarda en el archivo) hasta que se selecciona y se borra con Supr.
    Con una pieza cogida, un clic en el plano hace su copia reflejada al otro lado (Ctrl+clic: la refleja sin copia). */
+Object.assign(L,{mpl_dup:['Ese reflejo caería encima de una pieza que ya está (ya es simétrica o ya tiene su copia): no se duplica','Eixe reflex cauria damunt d’una peça que ja hi és (ja és simètrica o ja té la seua còpia): no es duplica','That reflection would land on a part already there (already symmetric or already copied): not duplicated']});
 Object.assign(L,{cmd_mpl:['Plano de simetría','Pla de simetria','Mirror plane'],
  h_mpl0:['Simetría: clic en un objeto para cogerlo · clic en un sitio vacío (o Mayús+clic) para fijar un plano de simetría','Simetria: clic en un objecte per a agafar-lo · clic en un lloc buit (o Maj+clic) per a fixar un pla de simetria','Mirror: click an object to pick it · click an empty spot (or Shift+click) to place a fixed mirror plane'],
  h_mpl2:['Plano de simetría: clic en el 2.º punto de la traza','Pla de simetria: clic en el 2n punt de la traça','Mirror plane: click the 2nd point of the trace'],
@@ -13514,7 +13518,14 @@ function mpLinkSync(m){if(!m||!m.mpk||!m.mpk.length) return;const keep=[];for(co
 {const _xa=CMDS.xform.apply;CMDS.xform.apply=(m,p)=>{const before=p&&p.mpl!=null?new Set(m.ins.keys()):null;const r=_xa(m,p);
  try{if(before){const q=(m.mp||[]).find(x=>x.id===p.mpl);if(q){const M=mpMof(q);m.mpk=m.mpk||[];for(const [id,I] of m.ins){if(before.has(id)) continue;const src=(p.i||[]).map(i=>m.ins.get(i)).find(S0=>S0&&S0.def===I.def&&mpEq(MX.mul(M,S0.m),I.m));if(src) m.mpk.push({s:src.id,d:id,pl:q.id,ms:src.m.slice(),md:I.m.slice()});}}}
   mpLinkSync(m);}catch(e){console.warn(e);}return r;};}
-function mpMirror(q,cp){LABFAST.on=false;LIVE.labSel=null;liveClear();if(App.preview&&App.preview._live){App.preview=null;LIVE.key=null;MV.hold=null;}const ok=App.hist.exec('xform',{...selSnap(),ms:[MX.r(mpMof(q))],copy:!!cp,mpl:cp?q.id:null})!==false;try{snd();}catch(e){}rebuildSel();return ok;}
+/* ¿el reflejo caería encima de algo que ya está? (una copia simétrica que ya existe, o una pieza que ya es simétrica respecto a ese plano): entonces no se crea, porque serían dos mallas una encima de otra */
+function mpDup(id,Mo){const m=App.model,I=m.ins.get(id);if(!I) return false;const Md=MX.mul(Mo,I.m),near=(A,B)=>A.every((v,k)=>Math.abs(v-B[k])<1e-3*(k>=12?1000:1));
+ for(const J of m.ins.values()) if(J.id!==id&&J.def===I.def&&near(J.m,Md)) return true;
+ let P=[];try{P=m.instPts(id);}catch(e){return false;}if(!P.length) return false;const st=Math.max(1,Math.floor(P.length/400)),key=p=>Math.round(p.x*2)+','+Math.round(p.y*2)+','+Math.round(p.z*2),H=new Set();for(const p of P){for(const dx of [-1,0,1]) H.add((Math.round(p.x*2)+dx)+','+Math.round(p.y*2)+','+Math.round(p.z*2));H.add(key(p));}
+ const Mi=MX.mul(Mo,MX.inv(MX.I()));for(let k=0;k<P.length;k+=st){const r=MX.ap(Mo,P[k]);let hit=false;for(const dx of [-1,0,1]) for(const dy of [-1,0,1]) for(const dz of [-1,0,1]) if(H.has((Math.round(r.x*2)+dx)+','+(Math.round(r.y*2)+dy)+','+(Math.round(r.z*2)+dz))) hit=true;if(!hit) return false;}return true;}
+function mpMirror(q,cp){LABFAST.on=false;LIVE.labSel=null;liveClear();if(App.preview&&App.preview._live){App.preview=null;LIVE.key=null;MV.hold=null;}
+ let snap=selSnap();if(cp&&snap.i&&snap.i.length){const Mo=mpMof(q),keep=snap.i.filter(id=>!mpDup(id,Mo));if(keep.length<snap.i.length){try{toast(t('mpl_dup'));}catch(e){}if(!keep.length&&!(snap.f&&snap.f.length)&&!(snap.e&&snap.e.length)) return false;snap={...snap,i:keep};}}
+ const ok=App.hist.exec('xform',{...snap,ms:[MX.r(mpMof(q))],copy:!!cp,mpl:cp?q.id:null})!==false;try{snd();}catch(e){}rebuildSel();return ok;}
 function mpAdd(pl,P){const m=App.model;let id=1;for(const q of m.mp||[]) id=Math.max(id,q.id+1);const L0=pl.a.distanceTo(pl.b),r=v=>[+v.x.toFixed(3),+v.y.toFixed(3),+v.z.toFixed(3)];
  const ok=App.hist.exec('mpl',{add:{id,a:r(pl.a),b:r(pl.b),n:r(pl.n),h:Math.max(1,Math.round(mpH(pl,P)))}})!==false;if(ok){try{snd();toast(t('mpl_made'));}catch(e){}}return ok;}
 /* dibujo: paño translúcido, contorno fino y la traza a trazos; seleccionado en el color de acento, sobrevolado más intenso */
