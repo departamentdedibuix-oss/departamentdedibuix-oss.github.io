@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.152.3-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.152.4-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.152.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.152.4 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.152.3', APP='infoGEOMETRIA3D';
+const VERSION='0.152.4', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -7526,6 +7526,8 @@ cv.addEventListener('pointerdown',e=>{
  if(e.button===2){startDrag('pan',e,'right');return;}
  if(e.button!==0) return;
  if(App.tool==='eraser'){eraseMods=(e.ctrlKey||e.metaKey?1:0)|(e.shiftKey?2:0);eraseStroke=new Set();Sel.clear();markErase(e);return;}
+ /* Gizmo 3D: clic en el vacío = ventana de selección, como con Seleccionar (al coger algo aparece el gizmo) */
+ if(App.tool==='gizmo3'&&Tools.cur&&!G3.drag&&e.pointerType!=='touch'&&!e.altKey){let h=null;try{h=pickEntity(e.clientX,e.clientY);}catch(x){}if(!h){box={x0:e.clientX,y0:e.clientY,x1:e.clientX,y1:e.clientY,on:false};return;}}
  if(Tools.cur){if(e.pointerType==='touch'&&App.tool!=='free'){tap={id:e.pointerId,x:e.clientX,y:e.clientY};return;}toolDown(e);return;}
  if(toolMode[App.tool]){startDrag(toolMode[App.tool],e,'tool');return;}
  if(App.tool==='select') box={x0:e.clientX,y0:e.clientY,x1:e.clientX,y1:e.clientY,on:false};
@@ -13416,6 +13418,8 @@ for(const ty of ['mousedown','mouseup','click','dblclick','contextmenu']) addEve
 addEventListener('pointerup',e=>{if(performance.now()-GZS.eat<350&&!e.__gz){e.stopImmediatePropagation();}},true);
 addEventListener('keydown',e=>{const g=G3.drag;if(e.key==='Escape'&&g&&g.sticky){e.preventDefault();e.stopImmediatePropagation();gzStickyEnd('pointercancel');}},true);
 try{if(PROF.on()) window.__G5={gzTwOk,GZS,lx:()=>G3.lx,gzTwArm,gzTwPrev,gzStickyEnd,ext:M=>gzExtCommit(M),com:(M,r)=>gzCommit(M,r)};}catch(e){}
+/* menos caras en la extrusión con giro: un tramo cada 15° y cada trozo del lado alabeado hasta unos 9° (antes 10° y 6°); el sombreado suave tapa el resto */
+try{XT.STEP=15;XT.TAU=0.16;}catch(e){}
 
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
