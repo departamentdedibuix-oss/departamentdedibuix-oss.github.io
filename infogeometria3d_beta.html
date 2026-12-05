@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.154.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.154.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.154.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.154.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.154.0', APP='infoGEOMETRIA3D';
+const VERSION='0.154.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -10350,7 +10350,7 @@ function galThumb(g,S0){const S=S0||144,ck=g.id+(S0?'@'+S0:'');if(GAL_TH.has(ck)
   c2.putImageData(im,0,0);const cv=document.createElement('canvas');cv.width=cv.height=S;const c=cv.getContext('2d');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(cv2,0,0,S,S);url=cv.toDataURL('image/png');}catch(e){console.warn('galThumb',g.id,e);}GAL_TH.set(ck,url);return url;}
 function galWrap(mine){const tabs=`<div class="galtabs"><button class="${GALS.tab==='mine'?'on':''}" data-gal="tab:mine">${t('gal_mine')}</button><button class="${GALS.tab==='gal'?'on':''}" data-gal="tab:gal">${t('gal_tab')} <i>${GAL.length}</i></button></div>`;if(GALS.tab==='mine') return tabs+mine;return tabs+`<input id="galq" class="galq" type="search" placeholder="${t('gal_search')}" value="${GALS.q.replace(/"/g,'&quot;')}" autocomplete="off"><div id="galbody">${galBody()}</div>`;}
 function galBody(){const fams=GALF.filter(f=>GAL.some(g=>g.fam===f)),q=GALS.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),nz=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),L2=GAL.filter(g=>(!GALS.fam||g.fam===GALS.fam)&&(!q||nz(g.n.join(' ')+' '+g.k+' '+t('galf_'+g.fam)).includes(q)));
- return `<div class="galfam"><button class="${GALS.fam?'':'on'}" data-gal="fam:">${t('gal_all')}</button>${fams.map(f=>`<button class="${GALS.fam===f?'on':''}" data-gal="fam:${f}">${t('galf_'+f)}</button>`).join('')}</div>`+(L2.length?`<div class="galgrid">${L2.map(g=>`<button class="galc" data-gal="ins:${g.id}" data-tip-text="${t('gal_tip').replace('{n}',galName(g)).replace(/"/g,'&quot;')}"><img src="${galThumb(g)}" alt="" draggable="false"><span>${galName(g)}</span></button>`).join('')}</div><p class="muted tnote">${t('gal_count').replace('{n}',L2.length)}</p>`:`<p class="tnone">${t('gal_none')}</p>`);}
+ return `<div class="galfam"><button class="${GALS.fam?'':'on'}" data-gal="fam:">${t('gal_all')}</button>${fams.map(f=>`<button class="${GALS.fam===f?'on':''}" data-gal="fam:${f}">${t('galf_'+f)}</button>`).join('')}</div>`+(L2.length?`<div class="galgrid">${L2.map(g=>`<button class="galc" data-gal="ins:${g.id}" data-tip-text="${t('gal_tip').replace('{n}',galName(g)).replace(/"/g,'&quot;')}"><img src="${GAL_TH.get(g.id)||'data:image/gif;base64,R0lGODlhAQABAAAAACw='}" data-gth="${GAL_TH.has(g.id)?'':g.id}" alt="" draggable="false"><span>${galName(g)}</span></button>`).join('')}</div><p class="muted tnote">${t('gal_count').replace('{n}',L2.length)}</p>`:`<p class="tnone">${t('gal_none')}</p>`);}
 setTimeout(()=>{try{const st=document.createElement('style');st.textContent='.galtabs{display:flex;gap:4px;margin:0 0 8px;padding:3px;border-radius:9px;background:var(--b2,rgba(127,127,127,.14))}.galtabs button{flex:1 1 0;border:0;border-radius:7px;padding:6px 4px;font:600 11.5px inherit;font-family:inherit;color:inherit;background:transparent;cursor:pointer;opacity:.72}.galtabs button.on{background:var(--acc,#ff9127);color:#14171b;opacity:1}.galtabs button i{font-style:normal;font-size:10px;opacity:.75;margin-left:2px}.galq{width:100%;box-sizing:border-box;margin:0 0 8px;padding:7px 9px;border-radius:8px;border:1px solid rgba(127,127,127,.4);background:rgba(127,127,127,.1);color:inherit;font:12px inherit;font-family:inherit;outline:none}.galq:focus{border-color:var(--acc,#ff9127)}.galfam{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 9px}.galfam button{border:1px solid rgba(127,127,127,.38);border-radius:999px;padding:3px 9px;font:10.5px inherit;font-family:inherit;color:inherit;background:transparent;cursor:pointer}.galfam button.on{border-color:var(--acc,#ff9127);color:var(--acc,#ff9127);font-weight:700}.galgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.galc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 3px 5px;border:1px solid rgba(127,127,127,.3);border-radius:10px;background:rgba(127,127,127,.08);color:inherit;cursor:pointer;font-family:inherit;transition:transform .12s,border-color .12s,background .12s}.galc:hover{border-color:var(--acc,#ff9127);background:rgba(127,127,127,.16);transform:translateY(-1px)}.galc:active{transform:scale(.95)}.galc img{width:100%;aspect-ratio:1;object-fit:contain;display:block;pointer-events:none}.galc span{font-size:10px;line-height:1.15;text-align:center;min-height:23px;display:flex;align-items:center}';document.head.appendChild(st);
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gal]');if(!b) return;const [a,v]=b.dataset.gal.split(':');if(a==='tab'){GALS.tab=v;try{snd();}catch(x){}refreshTray(true);}else if(a==='fam'){GALS.fam=v||'';try{snd();}catch(x){}const bd=document.getElementById('galbody');if(bd) bd.innerHTML=galBody();}else if(a==='ins') galInsert(v);});
  document.addEventListener('input',e=>{if(e.target&&e.target.id==='galq'){GALS.q=e.target.value;e.target.setAttribute('value',GALS.q);const bd=document.getElementById('galbody');if(bd) bd.innerHTML=galBody();}});
@@ -13584,9 +13584,9 @@ const gbLk=id=>{try{if(S.galLock&&Object.prototype.hasOwnProperty.call(S.galLock
 const gbProf=()=>{try{return PROF.on();}catch(e){return false;}};
 const gbVis=id=>gbProf()||!gbLk(id);
 const gbOpen=id=>{try{const o=S.galOpen||{};return o[id]!==false;}catch(e){return true;}};
-const GB_BASE=(()=>{try{const o=localStorage.getItem('infogeo3d_gbbase');if(o) return o;}catch(e){}try{if(/github\.io$/.test(location.hostname)) return '/galeria3d/';}catch(e){}return 'https://cdn.jsdelivr.net/gh/departamentdedibuix-oss/departamentdedibuix-oss.github.io@main/galeria3d/';})();
+const GB_BASE=(()=>{try{const o=localStorage.getItem('infogeo3d_gbbase');if(o) return o;}catch(e){}return 'galeria3d/';})();/* la galería va junto al programa (en GitHub y en el artefacto), con ruta relativa */
 const ROBG={idx:null,st:'',cache:new Map(),busy:false};
-function robLoad(){if(ROBG.idx||ROBG.st==='load') return;ROBG.st='load';fetch(GB_BASE+'robots/index.json',{cache:'no-cache'}).then(r=>{if(!r.ok) throw 0;return r.json();}).then(j=>{ROBG.idx=j.robots||j;ROBG.st='';galRefresh();}).catch(()=>{ROBG.st='err';galRefresh();});}
+function robLoad(){if(ROBG.idx||ROBG.st==='load'||ROBG.st==='err') return;/* si falla, no se reintenta solo (antes se reintentaba sin parar y colgaba el programa): se reintenta al volver a abrir el bloque */ROBG.st='load';fetch(GB_BASE+'robots/index.json',{cache:'no-cache'}).then(r=>{if(!r.ok) throw 0;return r.json();}).then(j=>{ROBG.idx=j.robots||j;ROBG.st='';galRefresh();}).catch(()=>{ROBG.st='err';galRefresh();});}
 function galRefresh(){try{const bd=document.getElementById('galblocks');if(bd) bd.innerHTML=gbBlocks();else refreshTray(true);}catch(e){}}
 function gbHead(id,name,n){const op=gbOpen(id),lk=gbLk(id);return `<div class="gbh"><button class="gbt" data-gal="blk:${id}" data-tip-text="${t('gb_tg')}"><i class="gbar${op?' op':''}"></i><b>${name}</b><em>${n}</em></button>${gbProf()?`<button class="gblk${lk?' on':''}" data-gal="lk:${id}" data-tip-text="${t(lk?'gb_lk_on':'gb_lk_off').replace(/"/g,'&quot;')}">${lk?'<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>':'<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 7.6-1.7"/></svg>'}</button>`:''}</div>`;}
 function gbRobBody(){if(!ROBG.idx){robLoad();return `<p class="muted tnote">${t(ROBG.st==='err'?'gb_err':'gb_loading')}</p>`;}
@@ -13609,11 +13609,14 @@ async function robInsert(rid){if(App.ctx||ROBG.busy) return;const r=(ROBG.idx||[
   const at=[Math.round(Nav.target.x/10)*10,Math.round(Nav.target.y/10)*10,0];if(App.hist.exec('galrob',{rid,at,name:r.name})===false) throw 0;rebuildModel();Sel.e.clear();Sel.f.clear();Sel.i.clear();if(App.model._lastI!=null) Sel.i.add(App.model._lastI);try{rebuildSel();}catch(e){}snd();toast(t('gal_put').replace('{n}',r.name));D();}
  catch(e){console.warn(e);try{toast(t('gb_rob_fail'));}catch(x){}}finally{ROBG.busy=false;}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gal]');if(!b) return;const [a,v]=b.dataset.gal.split(':');
- if(a==='blk'){e.stopImmediatePropagation();S.galOpen=Object.assign({},S.galOpen||{},{[v]:!gbOpen(v)});try{saveS();snd();}catch(x){}galRefresh();}
+ if(a==='blk'){e.stopImmediatePropagation();if(v==='rob'&&ROBG.st==='err') ROBG.st='';S.galOpen=Object.assign({},S.galOpen||{},{[v]:!gbOpen(v)});try{saveS();snd();}catch(x){}galRefresh();}
  else if(a==='lk'){e.stopImmediatePropagation();if(!gbProf()) return;S.galLock=Object.assign({},S.galLock||{},{[v]:!gbLk(v)});try{saveS();snd();}catch(x){}galRefresh();}
  else if(a==='rob'){e.stopImmediatePropagation();robInsert(v);}
  else if(a==='fam'){/* el filtro de familias ahora vive dentro del bloque Interiorismo */}},true);
 window.__GB={ROBG,base:GB_BASE,robInsert,gbLk};
+/* miniaturas de Interiorismo: se dibujan poco a poco (unas cuantas por fotograma) en vez de todas de golpe al abrir la galería, que bloqueaba el programa unos segundos */
+(function gthLoop(){try{const t0=performance.now();let im;while(performance.now()-t0<10&&(im=document.querySelector('img[data-gth]:not([data-gth=""])'))){const g=GAL.find(x=>x.id===im.dataset.gth);im.dataset.gth='';if(g){try{im.src=galThumb(g);}catch(e){}}}}catch(e){}setTimeout(gthLoop,im0()?16:250);})();
+function im0(){return !!document.querySelector('img[data-gth]:not([data-gth=""])');}
 
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
