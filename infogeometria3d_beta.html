@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.136.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.137.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.136.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.137.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.136.0', APP='infoGEOMETRIA3D';
+const VERSION='0.137.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4910,6 +4910,7 @@ function fitFree(){const out={x0:-1,x1:1,y0:-1,y1:1};try{const r=cv.getBoundingC
  const pro=document.querySelector('#ltbpro.open');if(pro){const p=pro.getBoundingClientRect();if(p.right>L&&p.right<Rr-100) L=Math.max(L,p.right);}
  /* la bandeja de la derecha (iconos y panel abierto) tapa el visor por ese lado */const tr=document.querySelector('#tray');if(tr&&tr.offsetParent){const p=tr.getBoundingClientRect();if(p.left<Rr&&p.left>L+100&&p.right>=Rr-2) Rr=p.left;}
  const card=document.querySelector('.stcard');if(card&&card.offsetParent){const c=card.getBoundingClientRect();if(c.height>0&&c.height<r.height*0.4&&c.top>r.top+r.height*0.5) B=Math.min(B,c.top);}
+ /* la ventana flotante de las vistas: se encuadra en el hueco mayor (a su derecha o encima) */{const fw=document.querySelector('#tlrvw[data-dock=float]:not(.fmax)');if(fw&&fw.offsetParent&&getComputedStyle(fw).display!=='none'){const q=fw.getBoundingClientRect();if(q.right>L&&q.left<Rr&&q.bottom>T&&q.top<B){const aR=(Rr-Math.max(L,q.right))*(B-T),aT=(Rr-L)*(Math.min(B,q.top)-T),aB=(Rr-L)*(B-Math.max(T,q.bottom));const m=Math.max(aR,aT,aB);if(m>0){if(m===aR) L=Math.max(L,q.right);else if(m===aT) B=Math.min(B,q.top);else T=Math.max(T,q.bottom);}}}}
  out.x0=(L-r.left)/r.width*2-1;out.x1=(Rr-r.left)/r.width*2-1;out.y1=1-(T-r.top)/r.height*2;out.y0=1-(B-r.top)/r.height*2;}catch(e){}return out;}
 /* puntos de lo dibujado (los vértices; si son muchísimos, una muestra; si no hay, la caja) */
 function fitPts(){const m=App.model,P=[];try{if(!m.empty){for(const v of m.v.values()) P.push(new V3(v.x,v.y,v.z));for(const id of m.ins.keys()) for(const p of m.instPts(id)) P.push(p);}}catch(e){}
@@ -10639,7 +10640,7 @@ const TLR={on:false,hid:false,mode:'design',d:null,H:null,hi:-1,ms:0,g:null,drag
 const tlrClone=x=>JSON.parse(JSON.stringify(x));
 function tlrPreset(id){const p=TLR_PRE[id]||TLR_PRE.bote;return {pre:TLR_PRE[id]?id:'bote',...tlrClone(p),salt:false,ribs:true};}
 function tlrValid(d){try{return !!(d&&TLR_PRE[d.pre]&&d.L>0&&d.B>0&&d.D>0&&d.keel.length===5&&d.sheer.length===3&&d.plan.length===5&&d.sec.length===5&&[...d.keel,...d.sheer,...d.plan,...d.sec].every(p=>p.length===2&&isFinite(p[0])&&isFinite(p[1])));}catch(e){return false;}}
-function tlrD(){if(!TLR.d){let s=null;try{s=S.tlr;}catch(e){}TLR.d=tlrValid(s)?tlrClone(s):tlrPreset('bote');}return TLR.d;}
+function tlrD(){if(!TLR.d){let s=null;try{s=S.tlr;}catch(e){}TLR.d=tlrKindFix(tlrValid(s)?tlrClone(s):tlrShopPreset(tlrShopNow()));}return TLR.d;}
 const tlrN=(v,dec=2)=>(+v).toLocaleString(lang==='en'?'en-GB':'es-ES',{minimumFractionDigits:dec,maximumFractionDigits:dec});
 const tlrM=(mm,dec=2)=>tlrN(mm/1000,dec)+' m';
 /* ---------- curvas ---------- */
@@ -10825,9 +10826,9 @@ function tlrHi(){const H=TLR.H;if(!TLR.o||!H) return;const i=TLR.hi,a=[];if(i>=0
  tlrSetLine('hi',a,TLR.lm.hi,null,false,7);D();}
 /* ---------- recálculo: casco + previa + (si está botado) flotación ---------- */
 function tlrUpdate(part){const t0=performance.now(),d=tlrD();TLR.H=tlrBuild(d);
- if(TLR.on){tlrScene();const at=tlrAt();TLR.g.position.set(at[0],at[1],at[2]);tlrGeom(TLR.H);try{tlrPF3();}catch(e){console.warn(e);}if(TLR.mode==='launch') tlrFloat(false);else tlrPose();}
+ if(TLR.on){tlrScene();const at=tlrAt();TLR.g.position.set(at[0],at[1],at[2]);tlrGeom(TLR.H);try{tlrPF3();}catch(e){console.warn(e);}try{tlrRig3();}catch(e){console.warn(e);}if(TLR.mode==='launch') tlrFloat(false);else tlrPose();}
  TLR.ms=performance.now()-t0;tlrPatch(part);D();}
-function tlrFloat(anim){const d=tlrD(),H=TLR.H,rho=d.salt?1025:1000,F=tlrHydro(H.T,H.nt,d.W,rho,d.kg);TLR.fl=F;F.tab=null;F.aeq=0;F.lift=0;
+function tlrFloat(anim){const d=tlrD(),H=TLR.H,rho=d.salt?1025:1000,F=tlrHydro(H.T,H.nt,tlrWt(d),rho,tlrKg(d,H));TLR.fl=F;F.tab=null;F.aeq=0;F.lift=0;
  if(!F.sink){F.fb=1e18;for(let i=0;i<H.n;i++) F.fb=Math.min(F.fb,H.zd[i]-F.h);
   if(F.GM<0){F.tab=tlrTable(H.T,H.nt,F.V,F.G[2]);F.aeq=tlrEq(F.tab);
    /* si al volcar algo quedara por debajo del suelo, se sube el agua lo justo */let low=0;const T=H.T;for(let g=0;g<=Math.ceil(F.aeq/3)&&g<F.tab.length;g++){const r=F.tab[g],sn=Math.sin(r.a),cs=Math.cos(r.a),dz=F.h-r.h;for(let k=0;k<H.nt*3;k++){const z=T[k*3+1]*sn+T[k*3+2]*cs+dz;if(z<low) low=z;}}F.lift=low<0?Math.ceil(-low+30):0;}}
@@ -10885,16 +10886,180 @@ function tlrPF3(){const O0=TLR.o,H=TLR.H;if(!O0||!H||!TLR.lm) return;const O=tlr
 /* curva de estabilidad: lo que se lee en ella */
 function tlrGzInfo(F){if(!F||!F.tab) return null;const T=F.tab;let im=0;for(let i=1;i<T.length&&i*3<=90;i++) if(T[i].GZ>T[im].GZ) im=i;let av=null;for(let i=Math.max(1,im);i<T.length;i++){if(T[i-1].GZ>0&&T[i].GZ<=0){const s=T[i-1].GZ/(T[i-1].GZ-T[i].GZ);av=(i-1+s)*3;break;}}return {amax:im*3,gzmax:T[im].GZ,avs:av};}
 
+/* ===== Ingeniería naval · maqueta de cuadernas: plantillas en PDF para recortar (crujía con ranuras, cuadernas con ranuras, cubierta y espejos) ===== */
+Object.assign(L,{tlr_mq:['Maqueta de cuadernas','Maqueta de quadernes','Frame model'],
+ tlr_mq_d:['Plantillas para recortar en cartón o contrachapado: las cuadernas encajan en la crujía con ranuras a media altura (mismo número) y la cubierta se pega encima.','Plantilles per a retallar en cartó o contraxapat: les quadernes encaixen en la crugia amb ranures a mitja altura (mateix número) i la coberta s’apega damunt.','Templates to cut from card or plywood: the frames slot into the spine at half height (same number) and the deck is glued on top.'],
+ tlr_mq_sc:['Escala','Escala','Scale'],tlr_mq_th:['Grosor','Gruix','Thickness'],tlr_mq_auto:['Auto','Auto','Auto'],
+ tlr_mq_sc_tt:['Escala de la maqueta. «Auto» elige la mayor que cabe en un A4 apaisado','Escala de la maqueta. «Auto» tria la més gran que cap en un A4 apaïsat','Model scale. «Auto» picks the largest that fits on a landscape A4'],
+ tlr_mq_th_tt:['Grosor del material (cartón pluma, cartón gris, contrachapado): es el ancho de las ranuras','Gruix del material (cartó ploma, cartó gris, contraxapat): és l’amplària de les ranures','Material thickness (foam board, grey board, plywood): it is the width of the slots'],
+ tlr_mq_info:['Maqueta de {l} de eslora · {n} cuadernas · {p} hojas A4','Maqueta de {l} d’eslora · {n} quadernes · {p} fulls A4','Model {l} long · {n} frames · {p} A4 sheets'],
+ tlr_mq_big:['A esta escala la crujía no cabe en un A4: elige una escala menor','A aquesta escala la crugia no cap en un A4: tria una escala menor','At this scale the spine does not fit on an A4: choose a smaller scale'],
+ tlr_mq_pdf:['Plantillas en PDF','Plantilles en PDF','PDF templates'],tlr_mq_pdf_tt:['<b>Descarga las plantillas</b><br>Imprime al 100 % (sin «ajustar a la página») y comprueba con la barra de 50 mm de cada hoja','<b>Descarrega les plantilles</b><br>Imprimeix al 100 % (sense «ajustar a la pàgina») i comprova-ho amb la barra de 50 mm de cada full','<b>Download the templates</b><br>Print at 100 % (no «fit to page») and check with the 50 mm bar on each sheet'],
+ tlr_mq_prev:['Hoja 1 (vista previa)','Full 1 (vista prèvia)','Sheet 1 (preview)'],
+ mq_spine:['CRUJÍA (QUILLA)','CRUGIA (QUILLA)','SPINE (KEEL)'],mq_deck:['CUBIERTA','COBERTA','DECK'],mq_tr0:['ESPEJO DE POPA','MIRALL DE POPA','TRANSOM'],mq_tr1:['ESPEJO DE PROA','MIRALL DE PROA','BOW TRANSOM'],
+ mq_c:['C','Q','F'],mq_proa:['PROA','PROA','BOW'],mq_popa:['POPA','POPA','STERN'],mq_title:['Plantillas del casco','Plantilles del buc','Hull templates'],
+ mq_scale:['Escala','Escala','Scale'],mq_mat:['Material','Material','Material'],mq_sheet:['Hoja','Full','Sheet'],mq_of:['de','de','of'],
+ mq_check:['50 mm: comprueba que se imprime al 100 %','50 mm: comprova que s’imprimeix al 100 %','50 mm: check it prints at 100 %'],
+ mq_howto:['Montaje: encaja cada cuaderna en la ranura de la crujía con su número (proa a la izquierda), pega la cubierta encima y los espejos en los extremos. Corta por la línea continua; la discontinua es guía.','Muntatge: encaixa cada quaderna en la ranura de la crugia amb el seu número (proa a l’esquerra), apega la coberta damunt i els miralls als extrems. Talla per la línia contínua; la discontínua és guia.','Assembly: slot each frame into the spine slot with its number (bow on the left), glue the deck on top and the transoms at the ends. Cut along the solid line; the dashed one is a guide.']});
+const TLR_MQ_SC=[5,10,15,20,25,30,40,50,75,100,150,200];
+function tlrMqOpt(){try{const o=S.tlrMq||{};return {sc:o.sc||0,th:o.th||3};}catch(e){return {sc:0,th:3};}}
+function tlrMqAuto(){const d=tlrD();for(const s of TLR_MQ_SC) if(d.L/s<=262&&d.B/s<=170&&d.D/s<=150) return s;return 200;}
+/* piezas en milímetros de papel (y hacia arriba); la proa a la izquierda, como en las vistas */
+function tlrMqPieces(den,th){const H=TLR.H,d=tlrD(),k=1/den,M=H.M,M1=M+1,R=H.R,n=H.n,Lk=d.L*k,P=[];
+ const xs=i=>(d.L-H.X[i])*k;/* proa (x = eslora) a la izquierda */
+ const ok=i=>H.hb[i]*k*2>=Math.max(8,th*3)&&(H.zd[i]-H.zk[i])*k>=Math.max(6,th*2);
+ const st=[];for(let i=1;i<n-1;i++) if(ok(i)) st.push(i);
+ /* crujía: entre la quilla y la regala, con una ranura desde arriba hasta media altura en cada cuaderna */
+ {const top=[],bot=[];for(let i=n-1;i>=0;i--){top.push([xs(i),H.zd[i]*k]);bot.push([xs(i),H.zk[i]*k]);}
+  const zt=x=>{for(let a=0;a<top.length-1;a++){const p=top[a],q=top[a+1];if(x>=p[0]-1e-9&&x<=q[0]+1e-9){const s=q[0]-p[0]<1e-9?0:(x-p[0])/(q[0]-p[0]);return p[1]+(q[1]-p[1])*s;}}return top[top.length-1][1];};
+  const slots=st.map(i=>({x:xs(i),zm:(H.zk[i]+H.zd[i])/2*k})),items=[];
+  for(const p of top) if(!slots.some(q=>Math.abs(q.x-p[0])<th/2+1e-6)) items.push({x:p[0],pts:[p]});
+  for(const q of slots){const x0=q.x-th/2,x1=q.x+th/2;items.push({x:q.x,pts:[[x0,zt(x0)],[x0,q.zm],[x1,q.zm],[x1,zt(x1)]]});}
+  items.sort((a,b)=>a.x-b.x);const out=[];for(const it of items) out.push(...it.pts);for(let a=bot.length-1;a>=0;a--) out.push(bot[a]);
+  const marks=slots.slice().sort((a,b)=>a.x-b.x).map((q,j)=>({x:q.x,y:zt(q.x)+2.5,txt:String(j+1)}));
+  P.push({id:'spine',name:t('mq_spine'),poly:out,marks,ends:[[0,t('mq_proa')],[Lk,t('mq_popa')]]});}
+ /* cuadernas: sección completa (los dos costados y la cubierta), con una ranura desde abajo hasta media altura */
+ st.forEach((i,q)=>{const S2=[];for(let j=0;j<=M;j++) S2.push([R[(i*M1+j)*2]*k,R[(i*M1+j)*2+1]*k]);const zm=(H.zk[i]+H.zd[i])/2*k,h2=th/2;
+  let zb=S2[0][1];for(let j=1;j<S2.length;j++){if(S2[j][0]>=h2){const a=S2[j-1],b=S2[j],s=b[0]-a[0]<1e-9?1:(h2-a[0])/(b[0]-a[0]);zb=a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,s));break;}}
+  const sb=S2.filter(p=>p[0]>h2+1e-6),poly=[[h2,zb],...sb,...sb.slice().reverse().map(p=>[-p[0],p[1]]),[-h2,zb],[-h2,Math.min(zm,zb+0.6*(S2[M][1]-zb))],[h2,Math.min(zm,zb+0.6*(S2[M][1]-zb))]];
+  P.push({id:'c'+i,name:t('mq_c')+(st.length-q),poly,label:String(st.length-q),cl:[0,zm+(S2[M][1]-zm)*0.45]});});
+ /* espejos (si la popa o la proa son anchas) */
+ for(const [i,key] of [[0,'mq_tr0'],[n-1,'mq_tr1']]){if(!(H.hb[i]*k*2>=6)) continue;const S2=[];for(let j=0;j<=M;j++) S2.push([R[(i*M1+j)*2]*k,R[(i*M1+j)*2+1]*k]);const poly=[...S2,...S2.slice().reverse().map(p=>[-p[0],p[1]])];P.push({id:key,name:t(key),poly,cl:[0,(S2[0][1]+S2[M][1])/2]});}
+ /* cubierta: el contorno de la regala en planta, con guías en cada cuaderna */
+ {const up=[];for(let i=n-1;i>=0;i--) up.push([xs(i),R[(i*M1+M)*2]*k]);const poly=[...up,...up.slice().reverse().map(p=>[p[0],-p[1]])];const guides=st.map(i=>{const y=R[(i*M1+M)*2]*k;return [[xs(i),-y],[xs(i),y]];});guides.push([[0,0],[Lk,0]]);P.push({id:'deck',name:t('mq_deck'),poly,guides});}
+ for(const p of P){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of p.poly){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1]);}p.bb=[x0,y0,x1,y1];}
+ return {P,st:st.length,Lk};}
+/* reparto en hojas A4 apaisadas (297 × 210 mm): estantes de izquierda a derecha */
+const MQ_PW=297,MQ_PH=210,MQ_M=10,MQ_HD=22;
+function tlrMqLayout(den,th){const {P,st,Lk}=tlrMqPieces(den,th),pages=[[]],gap=7,lab=6,W=MQ_PW-2*MQ_M,Hh=MQ_PH-2*MQ_M-MQ_HD;let x=0,y=0,sh=0,big=false;
+ const rk=p=>p.id==='spine'?0:p.id==='deck'?1:p.label?2:3,ord=P.slice().sort((a,b)=>rk(a)-rk(b)||((+a.label||0)-(+b.label||0)));
+ for(const p of ord){const w=p.bb[2]-p.bb[0],h=p.bb[3]-p.bb[1]+lab;if(w>W||h>Hh) big=true;
+  if(x>0&&x+w>W){x=0;y+=sh+gap;sh=0;}if(y>0&&y+h>Hh){pages.push([]);x=0;y=0;sh=0;}
+  pages[pages.length-1].push({p,ox:MQ_M+x-p.bb[0],oy:MQ_PH-MQ_M-MQ_HD-y-lab-(p.bb[3]-p.bb[1])-p.bb[1]+0});x+=w+gap;sh=Math.max(sh,h);}
+ return {pages,st,Lk,big};}
+/* PDF vectorial sencillo (Helvetica, WinAnsi) */
+function tlrMqPDF(){const o=tlrMqOpt(),den=o.sc||tlrMqAuto(),th=o.th,Lyt=tlrMqLayout(den,th),pt=72/25.4,f=v=>(v*pt).toFixed(2);
+ const enc=s=>{let r='';for(const ch of String(s).normalize('NFC')){let c=ch.charCodeAt(0);if(ch==='·') c=183;if(c>255) c=63;if(c===40||c===41||c===92) r+='\\'+ch;else if(c<32||c>126) r+='\\'+c.toString(8).padStart(3,'0');else r+=ch;}return r;};
+ const txt=(x,y,s,size,bold,center)=>{const w=s.length*size*0.5/pt;return `BT /${bold?'F2':'F1'} ${size} Tf ${f(center?x-w/2:x)} ${f(y)} Td (${enc(s)}) Tj ET\n`;};
+ const streams=Lyt.pages.map((pg,pi)=>{let c='0 0 0 RG 0 0 0 rg 1 J 1 j\n';
+  c+=txt(MQ_M,MQ_PH-MQ_M-4,'infoGEOMETRIA 3D · '+t('mq_title'),11,true)+txt(MQ_M,MQ_PH-MQ_M-9.5,`${t('mq_scale')} 1:${den} · ${t('mq_mat')} ${th} mm · ${t('mq_sheet')} ${pi+1} ${t('mq_of')} ${Lyt.pages.length}`,8.5,false);
+  /* barra de 50 mm para comprobar la impresión */
+  {const bx=MQ_PW-MQ_M-50,by=MQ_PH-MQ_M-6;c+=`0.6 w ${f(bx)} ${f(by)} m ${f(bx+50)} ${f(by)} l S\n`;for(let i=0;i<=5;i++) c+=`${f(bx+i*10)} ${f(by)} m ${f(bx+i*10)} ${f(by+(i%5?1.2:2.2))} l S\n`;c+=txt(bx,by-4,t('mq_check'),6.5,false);}
+  if(pi===0){const words=t('mq_howto').split(' ');let line='',yy=MQ_PH-MQ_M-14.5;for(const w of words){if((line+' '+w).length>150){c+=txt(MQ_M,yy,line.trim(),7,false);yy-=3.2;line='';}line+=' '+w;}c+=txt(MQ_M,yy,line.trim(),7,false);}
+  for(const {p,ox,oy} of pg){const X=x=>x+ox,Y=y=>y+oy;c+='0.45 w 0 0 0 RG\n';c+=p.poly.map((q,i)=>`${f(X(q[0]))} ${f(Y(q[1]))} ${i?'l':'m'}`).join(' ')+' h S\n';
+   if(p.guides){c+='[1.5 1.5] 0 d 0.3 w 0.35 0.35 0.35 RG\n';for(const g of p.guides) c+=`${f(X(g[0][0]))} ${f(Y(g[0][1]))} m ${f(X(g[1][0]))} ${f(Y(g[1][1]))} l S\n`;c+='[] 0 d 0 0 0 RG\n';}
+   if(p.marks) for(const m of p.marks) c+=txt(X(m.x),Y(m.y),m.txt,6.5,true,true);
+   if(p.ends){c+=txt(X(p.ends[0][0]),Y(p.bb[1])-4,p.ends[0][1],6,false);c+=txt(X(p.ends[1][0])-12,Y(p.bb[1])-4,p.ends[1][1],6,false);}
+   if(p.label) c+=txt(X(p.cl[0]),Y(p.cl[1])-1.5,p.label,Math.max(6,Math.min(11,(p.bb[2]-p.bb[0])*0.35)),true,true);
+   if(p.id==='spine') c+=txt(X((p.bb[0]+p.bb[2])/2),Y(p.bb[1])-4,p.name,6.5,true,true);else c+=txt(X(p.bb[0]),Y(p.bb[3])+2,p.name,6.5,false);}
+  return c;});
+ const E=new TextEncoder(),parts=[],offs=[];let len=0;const add=s=>{const u=E.encode(s);parts.push(u);len+=u.length;};const obj=(n,b)=>{offs[n]=len;add(n+' 0 obj\n'+b+'\nendobj\n');};
+ const np=streams.length,pageIds=streams.map((_,i)=>5+i*2);add('%PDF-1.4\n');
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,`<< /Type /Pages /Kids [${pageIds.map(i=>i+' 0 R').join(' ')}] /Count ${np} >>`);
+ obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');obj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ streams.forEach((c,i)=>{const pid=5+i*2,cid=6+i*2;obj(pid,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(MQ_PW)} ${f(MQ_PH)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cid} 0 R >>`);obj(cid,`<< /Length ${E.encode(c).length} >>\nstream\n${c}endstream`);});
+ const xo=len,N=5+np*2;let x='xref\n0 '+N+'\n0000000000 65535 f \n';for(let i=1;i<N;i++) x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';add(x+`trailer\n<< /Size ${N} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF\n`);
+ const blob=new Blob(parts,{type:'application/pdf'});return {blob,den,pages:np};}
+function tlrMqDownload(){try{const r=tlrMqPDF(),d=tlrD(),url=URL.createObjectURL(r.blob),a=document.createElement('a');a.href=url;a.download=`plantillas_${t('tlr_p_'+d.pre).toLowerCase().replace(/[^a-z0-9]+/g,'_')}_1-${r.den}.pdf`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);try{toast(t('tlr_mq_info').replace('{l}',tlrN(d.L/r.den/10,1)+' cm').replace('{n}',tlrMqLayout(r.den,tlrMqOpt().th).st).replace('{p}',r.pages));}catch(e){}}catch(e){console.warn(e);try{toast(String(e.message||e));}catch(x){}}}
+/* vista previa de la hoja 1 en el panel */
+function tlrMqPrev(){const o=tlrMqOpt(),den=o.sc||tlrMqAuto(),Lyt=tlrMqLayout(den,o.th),W=TLR_W,s=(W-2)/MQ_PW,Hh=Math.round(MQ_PH*s)+2,f=v=>v.toFixed(1);
+ let g=`<rect class="bg" x="0.5" y="0.5" width="${W-1}" height="${Hh-1}" rx="4"/>`;const Y=y=>1+(MQ_PH-y)*s,X=x=>1+x*s;
+ g+=`<text class="lb" x="${X(MQ_M)}" y="${Y(MQ_PH-MQ_M-4)+2}">${t('mq_title')} · 1:${den}</text><path class="st" d="M${f(X(MQ_PW-MQ_M-50))} ${f(Y(MQ_PH-MQ_M-6))}h${f(50*s)}"/>`;
+ for(const {p,ox,oy} of Lyt.pages[0]||[]){g+=`<path class="cv" style="stroke-width:1" d="M${p.poly.map(q=>f(X(q[0]+ox))+' '+f(Y(q[1]+oy))).join('L')}z"/>`;if(p.label) g+=`<text class="lb" style="font-size:7px;fill:var(--txt)" x="${f(X(p.cl[0]+ox))}" y="${f(Y(p.cl[1]+oy)+2.5)}" text-anchor="middle">${p.label}</text>`;}
+ return {svg:`<svg class="tlrsvg" viewBox="0 0 ${W} ${Hh}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`,Lyt,den};}
+function tlrMqHTML(){const o=tlrMqOpt(),d=tlrD(),au=tlrMqAuto(),pv=tlrMqPrev(),den=pv.den;
+ const b=(a,v,lab,on)=>`<button class="tbtn tlrb${on?' on':''}" data-tlb="mq:${a}:${v}">${lab}</button>`;
+ let h=`<div class="tsub">${t('tlr_mq')}</div><p class="labdni">${t('tlr_mq_d')}</p>`;
+ h+=`<div class="labopt" data-tip="tlr_mq_sc_tt"><span>${t('tlr_mq_sc')}</span><div class="trow">${b('sc',0,t('tlr_mq_auto')+' 1:'+au,!o.sc)}${[10,20,50].map(v=>b('sc',v,'1:'+v,o.sc===v)).join('')}</div></div>`;
+ h+=`<div class="labopt" data-tip="tlr_mq_th_tt"><span>${t('tlr_mq_th')}</span><div class="trow">${[2,3,4,5].map(v=>b('th',v,v+' mm',o.th===v)).join('')}</div></div>`;
+ h+=`<p class="labdni" data-mqinfo>${(pv.Lyt.big?'⚠ '+t('tlr_mq_big')+' · ':'')+t('tlr_mq_info').replace('{l}',tlrN(d.L/den/10,1)+' cm').replace('{n}',pv.Lyt.st).replace('{p}',pv.Lyt.pages.length)}</p>`;
+ h+=`<div class="tlrv"><div class="tlrvh"><small>${t('tlr_mq_prev')}</small></div><div data-mqprev>${pv.svg}</div></div>`;
+ h+=`<div class="trow"><button class="tbtn" data-tlb="mq:pdf:1" data-tip="tlr_mq_pdf_tt">${TLR_IC.make||''}${t('tlr_mq_pdf')}</button></div>`;return h;}
+function tlrMqAct(a,v){const o=tlrMqOpt();if(a==='pdf'){tlrMqDownload();return;}if(a==='sc') o.sc=+v;else if(a==='th') o.th=+v;S.tlrMq=o;try{saveS();}catch(e){}tlrRender();tlrSvgFix();}
+if(PROF.on()) try{window.__MQ={tlrMqPDF,tlrMqLayout,tlrMqAuto};}catch(e){}
+
+/* ===== Ingeniería naval · VELERO: el casco con orza y lastre, timón, mástil, botavara y velas; al botar, el viento escora y el lastre endereza ===== */
+Object.assign(L,{tlr_rig:['Aparejo y apéndices','Aparell i apèndixs','Rig and appendages'],tlr_v_rig:['Velero','Veler','Sailboat'],tlr_v_rig_s:['a escala real, sin exagerar','a escala real, sense exagerar','true scale, no exaggeration'],
+ tlr_rg_mh:['Mástil','Pal','Mast'],tlr_rg_mh_tt:['Altura del mástil sobre la cubierta','Altura del pal sobre la coberta','Mast height above the deck'],
+ tlr_rg_E:['Botavara','Botavara','Boom'],tlr_rg_E_tt:['Largo de la botavara: el pie de la vela mayor','Llarg de la botavara: el peu de la vela major','Boom length: the foot of the mainsail'],
+ tlr_rg_mx:['Posición del mástil','Posició del pal','Mast position'],tlr_rg_mx_tt:['Dónde va el mástil, medido desde la popa (en % de la eslora)','On va el pal, mesurat des de la popa (en % de l’eslora)','Where the mast stands, measured from the stern (% of length)'],
+ tlr_rg_kd:['Orza (calado)','Orsa (calat)','Fin keel (depth)'],tlr_rg_kd_tt:['Lo que baja la orza por debajo del casco: cuanto más honda, más abajo va el lastre','El que baixa l’orsa per davall del buc: com més fonda, més avall va el llast','How far the fin goes below the hull: the deeper, the lower the ballast'],
+ tlr_rg_kb:['Lastre','Llast','Ballast'],tlr_rg_kb_tt:['Peso de plomo en el bulbo de la orza: baja el centro de gravedad G y endereza el barco','Pes de plom al bulb de l’orsa: baixa el centre de gravetat G i adreça el vaixell','Lead in the keel bulb: it lowers the centre of gravity G and rights the boat'],
+ tlr_rg_rd:['Timón','Timó','Rudder'],tlr_rg_rd_tt:['Altura de la pala del timón','Altura de la pala del timó','Rudder blade depth'],
+ tlr_wind:['Viento','Vent','Wind'],tlr_wind_tt:['Viento de costado (en nudos). Empuja las velas e inclina el barco hasta que el par del lastre lo iguala','Vent de costat (en nusos). Empeny les veles i inclina el vaixell fins que el parell del llast l’iguala','Beam wind (knots). It pushes the sails and heels the boat until the ballast moment matches it'],
+ tlr_w_A:['Área vélica','Àrea vèlica','Sail area'],tlr_w_Mh:['Par escorante (de pie)','Parell escorant (dret)','Heeling moment (upright)'],tlr_w_eq:['Escora de equilibrio','Escora d’equilibri','Equilibrium heel'],tlr_w_ball:['Lastre','Llast','Ballast'],tlr_w_tot:['Peso con lastre','Pes amb llast','Weight with ballast'],
+ tlr_w_x0:['Sin viento, el barco está derecho. Sube el viento: el empuje en las velas, por encima del agua, y la resistencia de la orza, por debajo, forman un par que lo inclina; el lastre, muy abajo, forma el par contrario.','Sense vent, el vaixell està dret. Puja el vent: l’empenta a les veles, per damunt de l’aigua, i la resistència de l’orsa, per davall, formen un parell que l’inclina; el llast, molt avall, forma el parell contrari.','With no wind the boat is upright. Raise the wind: the push on the sails, above the water, and the resistance of the keel, below, make a moment that heels it; the ballast, very low, makes the opposite moment.'],
+ tlr_w_ok:['A {a}° el par adrizante (peso × GZ) iguala al escorante: ahí se queda.','A {a}° el parell adreçant (pes × GZ) iguala l’escorant: s’hi queda.','At {a}° the righting moment (weight × GZ) matches the heeling one: it stays there.'],
+ tlr_w_hi:['A {a}° navega muy tumbado: habría que rizar (reducir vela) o poner más lastre.','A {a}° navega molt tombat: caldria prendre rissos (reduir vela) o posar més llast.','At {a}° it is heeling a lot: reef (reduce sail) or add ballast.'],
+ tlr_w_ko:['El viento lo tumba: el par escorante supera al adrizante máximo. Reduce vela o pon más lastre.','El vent el tomba: el parell escorant supera l’adreçant màxim. Redueix vela o posa més llast.','The wind knocks it down: the heeling moment beats the maximum righting one. Reduce sail or add ballast.'],
+ tlr_kn:['nudos','nusos','knots'],tlr_rig_note:['El volumen de la orza y del timón es pequeño y no se cuenta en la flotación; su peso va en el lastre.','El volum de l’orsa i del timó és xicotet i no es compta en la flotació; el seu pes va en el llast.','The volume of the keel and rudder is small and not counted for buoyancy; their weight is in the ballast.']});
+function tlrRigDef(d){const r=v=>Math.round(v/50)*50;return {mh:r(d.L*1.22),E:r(d.L*0.38),mx:0.6,kd:r(Math.max(d.D*0.9,d.L*0.14)),kb:Math.round(d.W*0.5/10)*10,rd:r(Math.max(d.D*0.7,d.L*0.1))};}
+function tlrShopNow(){try{const v=S.tlrShop;return ['casco','velero','sub'].includes(v)?v:'casco';}catch(e){return 'casco';}}
+function tlrKindFix(d){if(!d) return d;const k=tlrShopNow();if(k==='velero'){d.kind='velero';if(!d.rig||!(d.rig.mh>0)) d.rig=tlrRigDef(d);}else if(k==='casco'){d.kind='casco';}return d;}
+function tlrShopPreset(v){if(v==='velero'){const d=tlrPreset('velero');d.kind='velero';d.W=2600;d.kg=820;d.rig=tlrRigDef(d);d.rig.kb=1400;return d;}if(v==='sub'&&typeof tlrSubPreset==='function') return tlrSubPreset();const d=tlrPreset('bote');d.kind='casco';return d;}
+function tlrShopSet(v){const cur=tlrShopNow();if(v===cur) return;try{S.tlrK=S.tlrK||{};S.tlrK[cur]=tlrClone(tlrD());}catch(e){}S.tlrShop=v;let nd=S.tlrK&&S.tlrK[v];if(!tlrValid(nd)) nd=tlrShopPreset(v);TLR.d=tlrKindFix(tlrClone(nd));
+ TLR.mode='design';TLR.anim=null;TLR.fl=null;TLR.H=null;TLR.hi=-1;TLR.wind=0;TLR.heel=0;try{TVW.key='';TVW.cam=null;}catch(e){}tlrUpdate();tlrRender();tlrSvgFix();tlrFit();tlrSave();D();}
+/* peso y centro de gravedad con el lastre (el bulbo, al fondo de la orza) */
+function tlrBotZ(H,x){const X=H.X;let i=0;while(i<H.n-2&&X[i+1]<x) i++;const w=X[i+1]-X[i];return w<1e-9?H.zk[i]:H.zk[i]+(H.zk[i+1]-H.zk[i])*(x-X[i])/w;}
+function tlrRigX(d){const r=d.rig;return {xm:r.mx*d.L,xk:Math.max(d.L*0.25,r.mx*d.L-d.L*0.06),xr:d.L*0.05,kc:Math.max(300,d.L*0.12)};}
+function tlrWt(d){return d.W+(d.kind==='velero'&&d.rig?d.rig.kb:0);}
+function tlrKg(d,H){if(d.kind!=='velero'||!d.rig||!(d.rig.kb>0)) return d.kg;H=H||TLR.H;const P=tlrRigX(d),zb=tlrBotZ(H,P.xk)-d.rig.kd*0.97-H.zmin;return (d.W*d.kg+d.rig.kb*zb)/(d.W+d.rig.kb);}
+/* área vélica, centro vélico y par escorante de pie (kg·m) para un viento de v nudos */
+function tlrSail(d,H){const r=d.rig,P=tlrRigX(d),zd=tlrDeckZ(H,P.xm),zb0=zd+0.08*r.mh,Pl=r.mh*0.98-0.08*r.mh,Am=0.5*Pl*r.E,I=0.85*r.mh,J=Math.max(0,d.L*0.985-P.xm),Aj=0.5*I*J*0.9,A=Am+Aj,zce=(Am*(zb0+Pl/3)+Aj*(zd+I/3))/Math.max(1,A);return {A,zce,Am,Aj,P,zd};}
+function tlrHeelMom(d,H,F,kn){if(!(kn>0)) return 0;const S2=tlrSail(d,H),v=kn*0.5144,q=0.5*1.225*v*v,Fs=q*S2.A*1e-6*1.1,zlow=tlrBotZ(H,S2.P.xk)-d.rig.kd,clr=F.h-0.45*(F.h-zlow),arm=(S2.zce-clr)/1000;return Fs*arm/9.81;}
+function tlrWindEq(){const d=tlrD(),H=TLR.H,F=TLR.fl;if(!F||F.sink) return null;if(!F.tab) F.tab=tlrTable(H.T,H.nt,F.V,F.G[2]);const Mh=tlrHeelMom(d,H,F,TLR.wind||0),W=tlrWt(d);if(!(Mh>0)) return {Mh:0,a:F.aeq||0,ko:false};
+ const T=F.tab;let prev=null;for(let k=0;k<T.length&&k*3<=90;k++){const a=k*3*Math.PI/180,f=W*T[k].GZ/1000-Mh*Math.cos(a)**2;if(f>=0&&k>0){const s=prev/(prev-f);return {Mh,a:(k-1+s)*3,ko:false};}prev=f;}return {Mh,a:90,ko:true};}
+function tlrWindApply(){const F=TLR.fl;if(!F||F.sink) return;const E=tlrWindEq();if(!E) return;TLR.anim=null;TLR.pose={a:E.a*Math.PI/180,dz:0};TLR.heel=Math.min(40,Math.round(TLR.wind>0?E.a:0));tlrPose();tlrPatch('heel');const w=document.querySelector('#tray [data-tlwind]');if(w) w.innerHTML=tlrWindInfo();D();}
+function tlrWindInfo(){const d=tlrD(),H=TLR.H,F=TLR.fl;if(!F||F.sink) return '';const S2=tlrSail(d,H),E=tlrWindEq()||{Mh:0,a:0},row=(k,v,cl)=>`<span>${t(k)}</span><b${cl?' class="'+cl+'"':''}>${v}</b>`;
+ let h=`<div class="labms">${row('tlr_w_A',tlrN(S2.A*1e-6,1)+' m²')}${row('tlr_w_ball',tlrN(d.rig.kb,0)+' kg')}${row('tlr_w_tot',tlrN(tlrWt(d),0)+' kg')}`;
+ if(TLR.wind>0) h+=row('tlr_w_Mh',tlrN(E.Mh,0)+' kg·m')+row('tlr_w_eq',E.ko?'> 90°':tlrN(E.a,0)+'°',E.ko||E.a>45?'bad':'ok');h+='</div>';
+ h+=`<p class="labdni">${!(TLR.wind>0)?t('tlr_w_x0'):E.ko?t('tlr_w_ko'):(E.a>45?t('tlr_w_hi'):t('tlr_w_ok')).replace('{a}',tlrN(E.a,0))}</p>`;return h;}
+function tlrWindHTML(){const v=TLR.wind||0;return `<div class="tsub">${t('tlr_wind')}</div>${tlrVBox('rig')}<div class="tsl" data-tip="tlr_wind_tt"><span>${t('tlr_wind')}</span><input type="range" data-tlr="wind" min="0" max="30" step="1" value="${v}"><b data-tlv="wind">${v} ${t('tlr_kn')}</b></div><div data-tlwind>${tlrWindInfo()}</div>`;}
+function tlrRigHTML(d){const r=d.rig;if(!r) return '';const sl=(k,mn,mx,st,val,txt)=>`<div class="tsl" data-tip="tlr_rg_${k}_tt"><span>${t('tlr_rg_'+k)}</span><input type="range" data-tlr="r_${k}" min="${mn}" max="${mx}" step="${st}" value="${val}"><b data-tlv="r_${k}">${txt}</b></div>`;
+ return `<div class="tsub">${t('tlr_rig')}</div>`+sl('mh',Math.round(d.L*0.5/100)*100,Math.round(d.L*2/100)*100,100,r.mh,tlrM(r.mh))+sl('E',Math.round(d.L*0.15/50)*50,Math.round(d.L*0.6/50)*50,50,r.E,tlrM(r.E))+sl('mx',35,80,1,Math.round(r.mx*100),Math.round(r.mx*100)+' %')
+  +sl('kd',0,Math.round(d.L*0.35/50)*50,50,r.kd,tlrM(r.kd))+sl('kb',0,Math.round(d.W*1.5/10)*10,10,r.kb,tlrN(r.kb,0)+' kg')+sl('rd',Math.round(d.D*0.3/50)*50,Math.round(d.L*0.2/50)*50,50,r.rd,tlrM(r.rd))+tlrVBox('rig')+`<p class="labdni">${t('tlr_rig_note')}</p>`;}
+function tlrRigTxt(k,v){return k==='mx'?Math.round(v*100)+' %':k==='kb'?tlrN(v,0)+' kg':tlrM(v);}
+/* la vista del velero: perfil a escala real (proa a la izquierda), con la flotación al botar */
+function tlrRigView(){const d=tlrD(),H=TLR.H,W=TLR_W,r=d.rig;if(!r) return '<g data-h="40"></g>';const P=tlrRigX(d),zT=tlrDeckZ(H,P.xm)+r.mh,zlowK=tlrBotZ(H,P.xk)-r.kd,zlowR=tlrBotZ(H,P.xr)-r.rd,zB=Math.min(H.zmin,zlowK,zlowR)-60,m=14,s=Math.min((W-2*m)/d.L,300/(zT-zB)),Hh=Math.round((zT-zB)*s+2*m+6),X=x=>m+(d.L-x)*s,Y=z=>m+(zT-z)*s,f=v=>v.toFixed(1);
+ TLR.vw=TLR.vw||{};TLR.vw.rig={x0:m,yb:Y(0),sx:s,sy:s,W,H:Hh};let o=`<rect class="bg" x="0.5" y="0.5" width="${W-1}" height="${Hh-1}" rx="7"/>`;const C=H.C;
+ const up=C.sh.map(p=>f(X(p[0]*d.L))+' '+f(Y(p[1]*d.D))),dn=C.kl.map(p=>f(X(p[0]*d.L))+' '+f(Y(p[1]*d.D)));
+ const LF=TLR.mode==='launch'&&TLR.fl&&!TLR.fl.sink?TLR.fl:null;if(LF){const zw=LF.h;o+=`<rect x="1" y="${f(Y(zw))}" width="${W-2}" height="${f(Hh-1-Y(zw))}" style="fill:${TLR_COL.wat};opacity:.22"/><path class="wl" d="M2 ${f(Y(zw))}H${W-2}"/>`;}
+ const zd=tlrDeckZ(H,P.xm),zb0=zd+0.08*r.mh,xm=X(P.xm),xb=X(P.xm-r.E),xbow=X(d.L*0.985),zbow=tlrDeckZ(H,d.L*0.985);
+ o+=`<path d="M${f(xm)} ${f(Y(zb0))}L${f(xm)} ${f(Y(zd+r.mh*0.98))}L${f(xb)} ${f(Y(zb0))}z" style="fill:#f4f1ea;opacity:.75;stroke:var(--mut);stroke-width:.8"/>`;
+ o+=`<path d="M${f(xm-2)} ${f(Y(zd+0.06*r.mh))}L${f(xm)} ${f(Y(zd+0.85*r.mh))}L${f(xbow)} ${f(Y(zbow))}z" style="fill:#f4f1ea;opacity:.55;stroke:var(--mut);stroke-width:.8"/>`;
+ o+=`<path d="M${f(xm)} ${f(Y(zd))}V${f(Y(zd+r.mh))}M${f(xm)} ${f(Y(zb0))}H${f(xb)}" style="stroke:var(--txt);stroke-width:1.8;fill:none;stroke-linecap:round"/>`;
+ /* orza, bulbo y timón */
+ const zk0=tlrBotZ(H,P.xk),kc=P.kc;o+=`<path class="fl" style="stroke:var(--txt);stroke-width:1" d="M${f(X(P.xk+kc*0.55))} ${f(Y(zk0+30))}L${f(X(P.xk+kc*0.25))} ${f(Y(zk0-r.kd))}L${f(X(P.xk-kc*0.3))} ${f(Y(zk0-r.kd))}L${f(X(P.xk-kc*0.45))} ${f(Y(zk0+30))}z"/>`;
+ if(r.kb>0&&r.kd>0){const bl=kc*0.95,bh=Math.max(60,Math.min(r.kd*0.35,Math.sqrt(r.kb/11340*1e9/(4/3*Math.PI*bl/2))*2));o+=`<ellipse cx="${f(X(P.xk-kc*0.03))}" cy="${f(Y(zk0-r.kd))}" rx="${f(bl/2*s)}" ry="${f(bh/2*s)}" style="fill:#5b616b;stroke:var(--txt);stroke-width:.8"/>`;}
+ const zr0=tlrBotZ(H,P.xr),rc=Math.max(200,d.L*0.06);o+=`<path class="fl" style="stroke:var(--txt);stroke-width:1" d="M${f(X(P.xr+rc*0.5))} ${f(Y(zr0+30))}L${f(X(P.xr+rc*0.4))} ${f(Y(zr0-r.rd))}L${f(X(P.xr-rc*0.5))} ${f(Y(zr0-r.rd))}L${f(X(P.xr-rc*0.5))} ${f(Y(zr0+30))}z"/>`;
+ o+=`<path class="fl" d="M${up.join('L')}L${dn.slice().reverse().join('L')}z"/><path class="cv" d="M${up.join('L')}"/><path class="cv k" d="M${dn.join('L')}"/>`;
+ if(LF){const zG=LF.G[2];o+=`<g class="mk"><circle cx="${f(X(LF.G[0]))}" cy="${f(Y(zG))}" r="3.4" fill="${TLR_COL.G}"/><text x="${f(X(LF.G[0])+7)}" y="${f(Y(zG)+3.3)}" style="fill:${TLR_COL.G}">G</text></g>`;}
+ o+=tlrDimV(W-6,f(Y(zd)),f(Y(zd+r.mh)),tlrM(r.mh));return `<g data-h="${Hh}">${o}</g>`;}
+/* en el 3D: mástil, botavara, velas, orza con bulbo y timón (en el grupo del casco: escoran con él) */
+function tlrRig3(){const O=TLR.o,H=TLR.H,d=tlrD();if(!O||!H) return;if(O.rig){O.gh.remove(O.rig);O.rig.traverse(o=>{try{o.geometry&&o.geometry.dispose();o.material&&o.material.dispose&&o.material.dispose();}catch(e){}});O.rig=null;}
+ if(d.kind!=='velero'||!d.rig) return;const r=d.rig,P=tlrRigX(d),g=new THREE.Group(),zd=tlrDeckZ(H,P.xm),rm=Math.max(22,d.L*0.0045),th=tlrTheme();
+ const dark=tlrMat('#3a3f47'),lead=tlrMat('#4c525b'),hullc=tlrMat(th.hull),sail=new THREE.MeshBasicMaterial({color:0xf6f3ec,transparent:true,opacity:0.86,side:THREE.DoubleSide});
+ const mast=new THREE.Mesh(new THREE.CylinderGeometry(rm*0.8,rm,r.mh,14),dark);mast.rotation.x=Math.PI/2;mast.position.set(P.xm,0,zd+r.mh/2);g.add(mast);
+ const zb0=zd+0.08*r.mh,boom=new THREE.Mesh(new THREE.CylinderGeometry(rm*0.7,rm*0.7,r.E,10),dark);boom.rotation.z=Math.PI/2;boom.position.set(P.xm-r.E/2,0,zb0);g.add(boom);
+ const tri=(a,b,c,m)=>{const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute([...a,...b,...c],3));ge.computeVertexNormals();const me=new THREE.Mesh(ge,m);g.add(me);};
+ tri([P.xm-rm,0,zb0],[P.xm-rm,0,zd+r.mh*0.98],[P.xm-r.E,0,zb0],sail);tri([P.xm+rm,0,zd+0.06*r.mh],[P.xm+rm,0,zd+0.85*r.mh],[d.L*0.985,0,tlrDeckZ(H,d.L*0.985)],sail);
+ const plate=(pts,t,m)=>{const sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++) sh.lineTo(pts[i][0],pts[i][1]);sh.closePath();const ge=new THREE.ExtrudeGeometry(sh,{depth:t,bevelEnabled:false});ge.rotateX(Math.PI/2);ge.translate(0,t/2,0);const me=new THREE.Mesh(ge,m);g.add(me);return me;};
+ const zk0=tlrBotZ(H,P.xk),kc=P.kc,tf=Math.max(30,d.B*0.025);if(r.kd>0) plate([[P.xk+kc*0.55,zk0+60],[P.xk+kc*0.25,zk0-r.kd],[P.xk-kc*0.3,zk0-r.kd],[P.xk-kc*0.45,zk0+60]],tf,dark);
+ if(r.kb>0&&r.kd>0){const bl=kc*0.95,a=bl/2,rr=Math.max(tf*1.2,Math.min(r.kd*0.18,Math.sqrt(r.kb/11340*1e9/(4/3*Math.PI*a)))),b=new THREE.Mesh(new THREE.SphereGeometry(1,24,14),lead);b.scale.set(a,rr,rr);b.position.set(P.xk-kc*0.03,0,zk0-r.kd);g.add(b);}
+ const zr0=tlrBotZ(H,P.xr),rc=Math.max(200,d.L*0.06);plate([[P.xr+rc*0.5,zr0+60],[P.xr+rc*0.4,zr0-r.rd],[P.xr-rc*0.5,zr0-r.rd],[P.xr-rc*0.5,zr0+60]],tf*0.8,hullc);
+ for(const m of [dark,lead,hullc]) m.uniforms.uW.value=O.skin.material.uniforms.uW.value;O.rig=g;O.gh.add(g);D();}
+if(PROF.on()) try{window.__VEL={tlrShopSet,tlrWindEq,tlrSail,tlrWt,tlrKg,tlrHeelMom};}catch(e){}
+
 /* coloca el casco, el agua y las marcas según la postura (ángulo de escora y altura extra de la animación) */
 function tlrPose(){const O=TLR.o;if(!O||!TLR.H) return;const H=TLR.H,F=TLR.fl,L2=TLR.mode==='launch'&&F;
- if(!L2){O.gh.position.set(0,0,0);O.gh.rotation.set(0,0,0);O.water.visible=false;for(const k in O.mk) O.mk[k].visible=false;O.skin.material.uniforms.uW.value=-1e9;O.deck.material.uniforms.uW.value=-1e9;for(const k of ['wl','ax','arm','up']) tlrSetLine(k,null);tlrLegend();return;}
+ if(!L2){O.gh.position.set(0,0,0);O.gh.rotation.set(0,0,0);O.water.visible=false;for(const k in O.mk) O.mk[k].visible=false;O.skin.material.uniforms.uW.value=-1e9;O.deck.material.uniforms.uW.value=-1e9;if(O.rig) O.rig.traverse(o=>{if(o.material&&o.material.uniforms&&o.material.uniforms.uW) o.material.uniforms.uW.value=-1e9;});for(const k of ['wl','ax','arm','up']) tlrSetLine(k,null);tlrLegend();return;}
  const a=TLR.pose.a||0,sn=Math.sin(a),cs=Math.cos(a),at=TLR.g.position;let zw,hh,Bp=null,GZ=null;
  if(F.sink){zw=F.zmax+0.3*(F.zmax-F.zmin);hh=zw;}
  else{zw=F.h+F.lift;if(Math.abs(a)<1e-6){hh=F.h;Bp=F.B;}else{const r=tlrHeel(H.T,H.nt,F.V,a,F.G[2],F.tab?tlrTabAt(F.tab,a*180/Math.PI).h:null);hh=r.h;Bp=r.B;GZ=r.GZ;}}
  const zG=F.zmin+F.KG,ys=zG*sn,dz=zw-hh+(TLR.pose.dz||0);O.gh.rotation.set(a,0,0);O.gh.position.set(0,ys,dz);
  const W=(p)=>new V3(p[0],p[1]*cs-p[2]*sn+ys,p[1]*sn+p[2]*cs+dz);/* del casco a la escena (sin el sitio del casco) */
  O.water.visible=true;O.water.scale.set(1,1,1);O.water.position.set(0,0,zw);
- O.skin.material.uniforms.uW.value=at.z+zw;O.deck.material.uniforms.uW.value=at.z+zw;
+ O.skin.material.uniforms.uW.value=at.z+zw;O.deck.material.uniforms.uW.value=at.z+zw;if(O.rig) O.rig.traverse(o=>{if(o.material&&o.material.uniforms&&o.material.uniforms.uW) o.material.uniforms.uW.value=at.z+zw;});
  /* línea de flotación: el contorno del corte de la malla por el plano del agua, en coordenadas del casco */
  {const wl=[];if(!F.sink||(TLR.pose.dz||0)>1){const ny=sn,nz=cs,h=F.sink?zw-(TLR.pose.dz||0):hh-(TLR.pose.dz||0)*1,T=H.T;for(let k=0;k<H.nt;k++){const o=k*9;let c=0;const Q=[];for(let e=0;e<3;e++){const b=(e+1)%3,da=T[o+e*3+1]*ny+T[o+e*3+2]*nz-h,db=T[o+b*3+1]*ny+T[o+b*3+2]*nz-h;if((da<=0)!==(db<=0)){const s=da/(da-db);Q.push(T[o+e*3]+(T[o+b*3]-T[o+e*3])*s,T[o+e*3+1]+(T[o+b*3+1]-T[o+e*3+1])*s,T[o+e*3+2]+(T[o+b*3+2]-T[o+e*3+2])*s);c++;}}if(c===2) wl.push(...Q);}}
   tlrSetLine('wl',wl,TLR.lm.wl,O.gh,false,9);try{tlrWaterGeo(O,H,wl,W);}catch(e){console.warn(e);}}
@@ -10920,7 +11085,7 @@ function tlrLegend(){let el=document.getElementById('tlrleg');if(!TLR.on){if(el)
  const key=h+'|'+lang;if(el._k!==key){el._k=key;el.innerHTML=h;}}
 function tlrStatus(F){if(F.sink) return t('tlr_st_sink');if(F.GM<0) return t(F.aeq>=60?'tlr_st_tip':'tlr_st_loll');return t('tlr_st_ok');}
 /* ---------- cámara ---------- */
-function tlrFit(){try{const d=tlrD(),at=tlrAt(),c=new V3(at[0]+d.L/2,at[1],at[2]+d.D*0.45),r=Math.hypot(d.L,d.B,d.D)/2*(TLR.mode==='launch'?1.12:1),th=Nav.tanH(),a=(Nav.aspect>0&&isFinite(Nav.aspect))?Nav.aspect:1.6,F=fitFree(),fw=Math.max(0.3,(F.x1-F.x0)/2),fh=Math.max(0.3,(F.y1-F.y0)/2),cx=(F.x0+F.x1)/2,cy=(F.y0+F.y1)/2;
+function tlrFit(){try{const d=tlrD(),at=tlrAt(),c=new V3(at[0]+d.L/2,at[1],at[2]+(d.kind==='velero'&&d.rig?(d.D+d.rig.mh-d.rig.kd)/2:d.D*0.45)),r=Math.hypot(d.L,d.B,d.D+(d.kind==='velero'&&d.rig?d.rig.mh+d.rig.kd:0))/2*(TLR.mode==='launch'?1.12:1),th=Nav.tanH(),a=(Nav.aspect>0&&isFinite(Nav.aspect))?Nav.aspect:1.6,F=fitFree(),fw=Math.max(0.3,(F.x1-F.x0)/2),fh=Math.max(0.3,(F.y1-F.y0)/2),cx=(F.x0+F.x1)/2,cy=(F.y0+F.y1)/2;
   const dist=r/Math.min(th*fh,th*a*fw)*1.02+r*0.2,vh=2*r/Math.min(fh,a*fw)*1.02,Rv=new V3(1,0,0).applyQuaternion(Nav.q),Uv=new V3(0,1,0).applyQuaternion(Nav.q),hy=Nav.ortho?vh/2:dist*th,hx=hy*a;
   Tween.start({t:c.clone().addScaledVector(Rv,-cx*hx).addScaledVector(Uv,-cy*hy),q:Nav.q.clone(),d:dist,vh},480);D();}catch(e){console.warn(e);}}
 /* ---------- alta y baja de la vista previa ---------- */
@@ -10960,11 +11125,12 @@ function tlrInner(){const d=tlrD();if(!TLR.H) TLR.H=tlrBuild(d);const L2=TLR.mod
  if(!L2){
   h+=`<div class="tsub">${t('tlr_pre')}</div><div class="tlrpre">${TLR_PK.map(k=>`<button class="tlrpb${d.pre===k?' on':''}" data-tlb="pre:${k}" data-tip="tlr_p_${k}_tt">${tlrThumb(k)}<span>${t('tlr_p_'+k)}</span></button>`).join('')}</div>`;
   h+=`<div class="tsub">${t('tlr_dims')}</div>`+sl('L',2000,20000,100,d.L,tlrM(d.L))+sl('B',600,6000,50,d.B,tlrM(d.B))+sl('D',300,3000,50,d.D,tlrM(d.D))+sl('n',5,25,1,d.n,d.n);
-  if(tlrBigOn()) h+=`<div class="tlrbignote"><span>${t('tvw_note')}</span><button class="tbtn" data-tlb="big:0" data-tip-text="${t('tvw_panel')}">${t('tvw_panel')}</button></div>`;else{h+=`<div class="trow"><button class="tbtn" data-tlb="big:1" data-tip="tvw_big_tt">${t('tvw_big')}</button></div>`;for(const v of ['alz','pla','sec']) h+=tlrVBox(v);}
+  if(tlrBigOn()) h+=`<div class="tlrbignote"><span>${t('tvw_note')}</span><button class="tbtn" data-tlb="big:0" data-tip-text="${t('tvw_panel')}">${t('tvw_panel')}</button></div>`;else{h+=`<div class="trow"><button class="tbtn" data-tlb="big:1" data-tip="tvw_big_tt">${t('tvw_big')}</button></div>`;for(const v of ['alz','pla','sec']) h+=tlrVBox(v);}if(d.kind==='velero') h+=tlrRigHTML(d);
   h+=`<div class="tsub">${t('tlr_opts')}</div><label class="tchk" data-tip="tlr_ribs_tt"><input type="checkbox" data-tlr="ribs" ${d.ribs!==false?'checked':''}>${t('tlr_ribs')}</label>`;{const O=tlrPFopt();h+=`<div class="tsub">${t('tlr_pf')}</div><div class="tlrchk2"><label class="tchk" data-tip="tlr_pfw_tt"><input type="checkbox" data-tlr="pfw" ${O.wl?'checked':''}><i style="background:${TLR_PFC.w}"></i>${t('tlr_pfw')}</label><label class="tchk" data-tip="tlr_pfb_tt"><input type="checkbox" data-tlr="pfb" ${O.bu?'checked':''}><i style="background:${TLR_PFC.b}"></i>${t('tlr_pfb')}</label></div><p class="labdni">${t('tlr_pf_note')}</p>`;}
   h+=`<div class="labopt"><span>${t('tlr_bilge')}</span><div class="trow"><button class="tbtn tlrb${d.hard?'':' on'}" data-tlb="hard:0" data-tip="tlr_soft_tt">${t('tlr_soft')}</button><button class="tbtn tlrb${d.hard?' on':''}" data-tlb="hard:1" data-tip="tlr_hard_tt">${t('tlr_hard')}</button></div></div>`;
   h+=sl('vbow',0,100,1,Math.round(d.vbow*100),Math.round(d.vbow*100)+' %');
   h+=`<div class="trow"><button class="tbtn" data-tlb="reset" data-tip="tlr_reset_tt">${TLR_IC.reset}${t('tlr_reset')}</button><button class="tbtn tlrsm" data-tlb="fit" data-tip="tlr_fit_tt">${TLR_IC.fit}</button></div>`;
+  h+=tlrMqHTML();
  }else{
   h+=`<div class="tsub">${t('tlr_load')}</div><div class="tsl tlrw" data-tip="tlr_W_tt"><span>${t('tlr_W')}</span><input type="range" data-tlr="W" min="0" max="${tlrWMax()}" step="${tlrWStep()}" value="${d.W}"><label class="tlrnum"><input type="number" data-tlr="Wn" min="1" step="${tlrWStep()}" value="${Math.round(d.W)}"><i>kg</i></label></div>`;
   h+=sl('KG',0,Math.round(d.D*2.5/10)*10,10,d.kg,tlrM(d.kg));
@@ -10991,7 +11157,7 @@ function tlrDimH(x0,x1,y,txt){x0=+x0;x1=+x1;y=+y;return `<g class="dim"><path d=
 function tlrDimV(x,y0,y1,txt){x=+x;y0=+y0;y1=+y1;return `<g class="dim"><path d="M${x} ${y0}V${y1}M${x-3} ${y0}h6M${x-3} ${y1}h6"/><text transform="translate(${x-3} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">${txt}</text></g>`;}
 /* ejes de cada vista, en su cabecera (así no tapan el dibujo): X rojo, Y verde, Z azul */
 const TLR_AXC={X:'#d84a4a',Y:'#2f9e5c',Z:'#3d78dc'};
-function tlrAxG(v){const [a,b]=v==='alz'?['X','Z']:v==='pla'?['X','Y']:['Y','Z'];return `<svg class="tlrax" viewBox="0 0 40 18" aria-hidden="true"><path d="M4 14.500h16" stroke="${TLR_AXC[a]}"/><path d="M17 11.800l3.400 2.700-3.400 2.700" stroke="${TLR_AXC[a]}"/><path d="M4 14.500V2.500" stroke="${TLR_AXC[b]}"/><path d="M1.300 5.800L4 2.400l2.700 3.400" stroke="${TLR_AXC[b]}"/><text x="23" y="17.200" fill="${TLR_AXC[a]}">${a}</text><text x="8.500" y="8" fill="${TLR_AXC[b]}">${b}</text></svg>`;}
+function tlrAxG(v){const [a,b]=v==='alz'||v==='rig'?['X','Z']:v==='pla'?['X','Y']:['Y','Z'];return `<svg class="tlrax" viewBox="0 0 40 18" aria-hidden="true"><path d="M4 14.500h16" stroke="${TLR_AXC[a]}"/><path d="M17 11.800l3.400 2.700-3.400 2.700" stroke="${TLR_AXC[a]}"/><path d="M4 14.500V2.500" stroke="${TLR_AXC[b]}"/><path d="M1.300 5.800L4 2.400l2.700 3.400" stroke="${TLR_AXC[b]}"/><text x="23" y="17.200" fill="${TLR_AXC[a]}">${a}</text><text x="8.500" y="8" fill="${TLR_AXC[b]}">${b}</text></svg>`;}
 /* lo que se ve en Botar: escora de la postura (o la final, mientras dura la animación) y su flotación */
 function tlrShown(){const F=TLR.fl,H=TLR.H;const a=TLR.anim?(F.aeq||0)*Math.PI/180:(TLR.pose&&TLR.pose.a)||0;if(Math.abs(a)<1e-6) return {a:0,h:F.h,B:F.B,GZ:0};
  const r=tlrHeel(H.T,H.nt,F.V,a,F.G[2],F.tab?tlrTabAt(F.tab,a*180/Math.PI).h:null);return {a,h:r.h,B:r.B,GZ:r.GZ};}
@@ -11014,7 +11180,7 @@ function tlrSecMarks(F,X,Y,s,yT){const r=tlrShown(),sn=Math.sin(r.a),cs=Math.cos
  else{/* Z: pie de la perpendicular desde G a la vertical del empuje */const hy0=cs,hz0=-sn,k=(r.B[1]-0)*hy0+(r.B[2]-zG)*hz0,z=P(hy0*k,zG+hz0*k);
   o+=`<path class="up" d="M${f(b[0])} ${f(b[1])}L${f(z[0]+ux*24)} ${f(z[1]+uy*24)}"/><path class="gz" d="M${f(g[0])} ${f(g[1])}L${f(z[0])} ${f(z[1])}"/>`+arr(b,ux,uy,22,TLR_COL.B)+arr(g,-ux,-uy,22,TLR_COL.G)+(Math.hypot(z[0]-g[0],z[1]-g[1])>4?dot(z,TLR_COL.gz,'Z',k>0?7:-7,-6):'');}
  o+=dot(b,TLR_COL.B,'B',-7)+dot(g,TLR_COL.G,'G',7);return o;}
-function tlrView(v){const d=tlrD(),H=TLR.H,BG=TLR.big&&TLR.big[v],W=BG?BG.W:TLR_W;let o='',ex='';
+function tlrView(v){if(v==='rig') return tlrRigView();const d=tlrD(),H=TLR.H,BG=TLR.big&&TLR.big[v],W=BG?BG.W:TLR_W;let o='',ex='';
  if(v==='alz'||v==='pla'){const mL=BG?BG.mL:22,mR=10,sx=BG?BG.s:(W-mL-mR)/d.L,len=v==='alz'?d.D:d.B,k=BG?1:(len*sx>150?Math.round(150/(len*sx)*100)/100:tlrEx(len,sx,v==='alz'?92:112)),sy=sx*k,mT=BG?BG.mT:13,hh=len*sy,Hh=BG?Math.round(BG.H):Math.round(hh+mT+30),x0=mL,yb=v==='alz'?mT+hh:mT+hh/2;
   TLR.vw=TLR.vw||{};TLR.vw[v]={x0,yb,sx,sy,W,H:Hh};/* como en el visor (alzado desde +Y): la proa (x = eslora) a la izquierda; en planta, estribor (y > 0) abajo */const X=x=>x0+(d.L-x)*sx,Y=v==='pla'?(y=>yb+y*sy):(y=>yb-y*sy),gs=tlrStep(sx);
   o+=`<rect class="bg" x="0.5" y="0.5" width="${W-1}" height="${Hh-1}" rx="7"/>`;let g='';for(let x=0;x<=d.L+1;x+=gs) g+=`M${X(x).toFixed(1)} ${mT}v${hh.toFixed(1)}`;const gy=tlrStep(sy);
@@ -11062,6 +11228,7 @@ function tlrRes(){const F=TLR.fl,d=tlrD();if(!F) return '';const kg=v=>tlrN(v,v>
  h+=`<div class="labms">${row('tlr_r_T',tlrM(F.T,3))}${row('tlr_r_fb',tlrM(F.fb,3),F.fb<0?'bad':'')}${row('tlr_r_disp',kg(F.V*1e-9*F.rho))}${row('tlr_r_vs',m3(F.V))}${row('tlr_r_vt',m3(F.Vt))}${row('tlr_r_dmax',kg(F.Dmax))}${row('tlr_r_res',tlrN((1-F.V/F.Vt)*100,0)+' %')}${row('tlr_r_aw',tlrN(F.A*1e-6,2)+' m²')}${row('tlr_r_lcb',tlrM(F.B[0],2))}</div>`;
  h+=`<div class="labms tlrgm"><span><i class="dt" style="background:${TLR_COL.B}">B</i>${t('tlr_r_kb')}</span><b>${tlrM(F.KB,3)}</b><span><i class="dt" style="background:${TLR_COL.M}">M</i>${t('tlr_r_bm')}</span><b>${tlrM(F.BM,3)}</b><span><i class="dt" style="background:${TLR_COL.G}">G</i>${t('tlr_r_kg')}</span><b>${tlrM(F.KG,3)}</b><span class="tot">${t('tlr_r_gm')}</span><b class="tot ${F.GM<0?'bad':'ok'}">${sg(F.GM)} m</b></div>`;
  h+=`<p class="tlrx">${t(F.GM>=0?'tlr_x_ok':F.aeq>=170?'tlr_x_tip2':F.aeq>=60?'tlr_x_tip':'tlr_x_loll').replace('{gm}',sg(F.GM)).replace('{a}',tlrN(F.aeq,0))}</p></div>`;
+ if(d.kind==='velero'&&d.rig) h+=tlrWindHTML();
  /* escora */
  const a=TLR.heel||0,gz=a>0?TLR.gzNow:null;
  h+=`<div class="tsl" data-tip="tlr_heel_tt"><span>${t('tlr_heel')}</span><input type="range" data-tlr="heel" min="0" max="40" step="1" value="${a}"><b data-tlv="heel">${a}°</b></div>`;
@@ -11086,6 +11253,7 @@ function tlrPatch(part){try{tlrBigPatch(part);}catch(e){console.warn(e);}const r
  set('L',tlrM(d.L));set('B',tlrM(d.B));set('D',tlrM(d.D));set('n',String(d.n));set('vbow',Math.round(d.vbow*100)+' %');set('KG',tlrM(d.kg));
  if(part==='heel'){set('heel',(TLR.heel||0)+'°');const e=r.querySelector('[data-tlgz]');if(e) e.innerHTML=tlrGzTxt();const c=r.querySelector('[data-tlch]');if(c) c.innerHTML=tlrChart();}
  else if(part!=='hi'){const e=r.querySelector('[data-tlres]');if(e&&!(document.activeElement&&e.contains(document.activeElement)&&part!=='res')) e.innerHTML=tlrRes();else if(e){const g=e.querySelector('[data-tlgz]');if(g) g.innerHTML=tlrGzTxt();}}
+ {const mp=r.querySelector('[data-mqprev]');if(mp&&part!=='hi'&&part!=='heel'){try{const pv=tlrMqPrev(),d2=tlrD();mp.innerHTML=pv.svg;const mi=r.querySelector('[data-mqinfo]');if(mi) mi.textContent=(pv.Lyt.big?'⚠ '+t('tlr_mq_big')+' · ':'')+t('tlr_mq_info').replace('{l}',tlrN(d2.L/pv.den/10,1)+' cm').replace('{n}',pv.Lyt.st).replace('{p}',pv.Lyt.pages.length);}catch(e){}}}
  const ms=r.querySelector('[data-tlms]');if(ms) ms.textContent=tlrMsTxt();}
 function tlrSave(){try{S.tlr=tlrClone(tlrD());saveS();}catch(e){}}
 /* ---------- tiradores ---------- */
@@ -11102,13 +11270,15 @@ setTimeout(()=>{try{const tr0=document.getElementById('tray');if(!tr0||!PROF.on(
   const now=performance.now();if(TLR.lastDn&&TLR.lastDn.k===v+id&&now-TLR.lastDn.t<380){/* doble clic: el punto vuelve a su sitio de la forma de partida */TLR.lastDn=null;const p0=TLR_PRE[tlrD().pre],d=tlrD(),k=id[0],i=+id.slice(1),arr=k==='k'?'keel':k==='s'?'sheer':k==='p'?'plan':'sec';d[arr][i]=p0[arr][i].slice();snd();tlrUpdate();tlrSave();return;}
   TLR.lastDn={k:v+id,t:now};const n0=tlrPtrN(v,e,svg),c0=tlrCur(v,id);TLR.drag={v,id,svg,pid:e.pointerId,ox:c0[0]-n0[0],oy:c0[1]-n0[1],lx:n0[0],ly:n0[1],ax:n0[0],ay:n0[1]};window.__lDrag=true;try{svg.setPointerCapture(e.pointerId);}catch(x){}tlrPatch('hi');},true);
  tr.addEventListener('pointermove',e=>{const G=TLR.drag;if(G){e.preventDefault();const n1=tlrPtrN(G.v,e,G.svg),f=e.shiftKey?0.2:1;G.ax+=(n1[0]-G.lx)*f;G.ay+=(n1[1]-G.ly)*f;G.lx=n1[0];G.ly=n1[1];tlrDragTo(G.v,G.id,G.ax+G.ox,G.ay+G.oy);tlrUpdate();return;}
-  const svg=e.target.closest&&e.target.closest('svg[data-tlsvg]');if(!svg||!TLR.H) return;const v=svg.dataset.tlsvg;if(v==='sec') return;const n1=tlrPtrN(v,e,svg),H=TLR.H;let bi=-1,bd=1e9;for(let i=0;i<H.n;i++){const dd=Math.abs(H.X[i]/H.L-n1[0]);if(dd<bd){bd=dd;bi=i;}}if(n1[0]<-0.03||n1[0]>1.03) bi=-1;if(bi!==TLR.hi){TLR.hi=bi;if(e.target.closest('[data-tlh]')){tlrHi();tlrLegend();return;}tlrPatch('hi');tlrHi();tlrLegend();}});
+  const svg=e.target.closest&&e.target.closest('svg[data-tlsvg]');if(!svg||!TLR.H) return;const v=svg.dataset.tlsvg;if(v==='sec'||v==='rig') return;const n1=tlrPtrN(v,e,svg),H=TLR.H;let bi=-1,bd=1e9;for(let i=0;i<H.n;i++){const dd=Math.abs(H.X[i]/H.L-n1[0]);if(dd<bd){bd=dd;bi=i;}}if(n1[0]<-0.03||n1[0]>1.03) bi=-1;if(bi!==TLR.hi){TLR.hi=bi;if(e.target.closest('[data-tlh]')){tlrHi();tlrLegend();return;}tlrPatch('hi');tlrHi();tlrLegend();}});
  const end=e=>{const G=TLR.drag;if(!G) return;TLR.drag=null;window.__lDrag=false;try{G.svg.releasePointerCapture(G.pid);}catch(x){}tlrUpdate();tlrSave();};
  tr.addEventListener('pointerup',end);tr.addEventListener('pointercancel',end);
  tr.addEventListener('pointerout',e=>{const svg=e.target.closest&&e.target.closest('svg[data-tlsvg]');if(!svg||TLR.drag) return;if(e.relatedTarget&&svg.contains(e.relatedTarget)) return;{const q=svg.getBoundingClientRect();if(e.clientX>q.left+1&&e.clientX<q.right-1&&e.clientY>q.top+1&&e.clientY<q.bottom-1) return;}if(TLR.hi>=0){TLR.hi=-1;tlrPatch('hi');tlrHi();tlrLegend();}});
  tr.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('[data-tlr]');if(!el) return;const k=el.dataset.tlr,d=tlrD(),r=el.closest('.tlrroot');
   if(k==='heel'){const F=TLR.fl;TLR.heel=+el.value;if(F&&!F.sink){TLR.anim=null;TLR.pose={a:TLR.heel>0?TLR.heel*Math.PI/180:F.aeq*Math.PI/180,dz:0};tlrWake();tlrPose();tlrPatch('heel');D();}return;}
   tlrWake();
+  if(k==='wind'){TLR.wind=+el.value;const wb=el.closest('.tsl').querySelector('[data-tlv="wind"]');if(wb) wb.textContent=TLR.wind+' '+t('tlr_kn');tlrWindApply();return;}
+  if(k.startsWith('r_')&&d.rig){const kk=k.slice(2);d.rig[kk]=+el.value/(kk==='mx'?100:1);const rb=el.closest('.tsl').querySelector('[data-tlv="'+k+'"]');if(rb) rb.textContent=tlrRigTxt(kk,d.rig[kk]);tlrUpdate();return;}
   if(k==='pfw'||k==='pfb'){const O=tlrPFopt();if(k==='pfw') O.wl=el.checked;else O.bu=el.checked;S.tlrPF=O;try{saveS();}catch(x){}tlrPF3();tlrPatch('pf');try{tlrBigPatch();}catch(x){}tlrLegend();return;}
   if(k==='ribs') d.ribs=el.checked;else if(k==='vbow') d.vbow=+el.value/100;else if(k==='n') d.n=tlrCl(Math.round(+el.value),5,25);
   else if(k==='W'||k==='Wn'){const v=+el.value;if(!(v>0)&&k==='Wn') return;d.W=Math.max(1,v);const o=r&&r.querySelector(k==='W'?'[data-tlr="Wn"]':'[data-tlr="W"]');if(o) o.value=Math.round(d.W);}
@@ -11116,16 +11286,16 @@ setTimeout(()=>{try{const tr0=document.getElementById('tray');if(!tr0||!PROF.on(
   tlrUpdate();});
  tr.addEventListener('change',e=>{const el=e.target.closest&&e.target.closest('[data-tlr]');if(!el) return;tlrSave();if(el.dataset.tlr==='heel') return;if(TLR.mode==='launch'&&(el.dataset.tlr==='W'||el.dataset.tlr==='Wn'||el.dataset.tlr==='KG')) tlrPatch('res');});
  tr.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tlb]');if(!b) return;const [a,v]=b.dataset.tlb.split(':'),d=tlrD();snd();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
-  if(a==='esc'){tlrEsc();return;}if(a==='show'){tlrWake();tlrRender();return;}if(a==='shop') return;
+  if(a==='mq'){tlrMqAct(v,b.dataset.tlb.split(':')[2]);return;}if(a==='esc'){tlrEsc();return;}if(a==='show'){tlrWake();tlrRender();return;}if(a==='shop') return;
   if(a==='big'){S.tlrBig=v==='1';try{saveS();}catch(x){}TVW.key='';tlrBigSync();tlrRender();tlrSvgFix();return;}if(a==='make'){tlrMake();return;}
   tlrWake();
-  if(a==='pre'){const keep={salt:d.salt,ribs:d.ribs};TLR.d=Object.assign(tlrPreset(v),keep);TLR.H=null;tlrUpdate();tlrRender();tlrFit();tlrSave();}
-  else if(a==='reset'){const keep={salt:d.salt,ribs:d.ribs};TLR.d=Object.assign(tlrPreset(d.pre),keep);tlrUpdate();tlrRender();tlrSave();}
+  if(a==='pre'){const keep={salt:d.salt,ribs:d.ribs,kind:d.kind};TLR.d=Object.assign(tlrPreset(v),keep);tlrKindFix(TLR.d);if(TLR.d.kind==='velero') TLR.d.rig=tlrRigDef(TLR.d);TLR.H=null;tlrUpdate();tlrRender();tlrFit();tlrSave();}
+  else if(a==='reset'){const keep={salt:d.salt,ribs:d.ribs,kind:d.kind};TLR.d=d.kind==='velero'&&d.pre==='velero'?tlrShopPreset('velero'):Object.assign(tlrPreset(d.pre),keep);tlrKindFix(TLR.d);if(TLR.d.kind==='velero'&&!(TLR.d.rig&&TLR.d.rig.mh)) TLR.d.rig=tlrRigDef(TLR.d);tlrUpdate();tlrRender();tlrSave();}
   else if(a==='hard'){d.hard=v==='1';tlrUpdate();tlrRender();tlrSave();}
   else if(a==='salt'){d.salt=v==='1';tlrUpdate();tlrRender();tlrSave();}
   else if(a==='fit') tlrFit();
-  else if(a==='mode'){if(TLR.mode===v) return;TLR.mode=v;TLR.anim=null;TLR.hi=-1;if(v==='launch'){TLR.H=tlrBuild(d);if(TLR.on){tlrGeom(TLR.H);tlrFloat(true);}else TLR.fl=tlrHydro(TLR.H.T,TLR.H.nt,d.W,d.salt?1025:1000,d.kg);}else{TLR.fl=null;tlrPose();}tlrRender();tlrSvgFix();D();}
-  else if(a==='go'){if(TLR.on){tlrFloat(true);tlrRender();}}});
+  else if(a==='mode'){if(TLR.mode===v) return;TLR.mode=v;TLR.anim=null;TLR.hi=-1;if(v==='launch'){TLR.wind=0;TLR.H=tlrBuild(d);if(TLR.on){tlrGeom(TLR.H);tlrFloat(true);}else TLR.fl=tlrHydro(TLR.H.T,TLR.H.nt,tlrWt(d),d.salt?1025:1000,tlrKg(d,TLR.H));}else{TLR.fl=null;tlrPose();}tlrRender();tlrSvgFix();D();}
+  else if(a==='go'){TLR.wind=0;if(TLR.on){tlrFloat(true);tlrRender();}}});
  document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!TLR.on||!tlrVis()) return;const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input[type=number],input[type=text],textarea')) return;tlrEsc();},true);
  setInterval(()=>{try{if(TLR.on||TLR.g||TLR.hid||tlrVis()) tlrSync();}catch(e){}},300);
 }catch(e){console.warn(e);}},0);
@@ -11307,14 +11477,14 @@ const CAR={
  ing:{k:'p_tlr',esp:[['nav',['casco','velero','sub']],['aer',['fus','ala','helice']],['aut',['carro','llanta']],['mec',['engr','muelle','rosca']],['civ',['parco','pcolg','pviga']]]}
 };
 /* lo que ya funciona */
-const CAR_LIVE={casco:1};
+const CAR_LIVE={casco:1,velero:1};
 function carEsp(id){const c=CAR[id];S.carEsp=S.carEsp||{};const e=S.carEsp[id];return c.esp.some(x=>x[0]===e)?e:c.esp[0][0];}
 function carIc(k){const p=CAR_IC[k];return p&&p.startsWith('<svg')?p:`<svg viewBox="0 0 24 24">${p||''}</svg>`;}
 /* fila de especialidades + tarjetas de la especialidad elegida */
 function carTop(id){const c=CAR[id],e=carEsp(id),E=c.esp.find(x=>x[0]===e);
  let h=`<div class="carlab">${t('car_esp')}</div><div class="caresp">${c.esp.map(([k])=>`<button class="carb${k===e?' on':''}" data-car="esp:${id}:${k}" data-tip-text="<b>${t('ce_'+k)}</b><br>${t('ce_'+k+'_d')}">${carIc(k)}<span>${t('ce_'+k)}</span></button>`).join('')}</div>`;
  h+=`<div class="cardesc">${t('ce_'+e+'_d')}</div>`;
- h+=`<div class="carlab">${t('car_what')}</div><div class="carcards">${E[1].map(k=>CAR_LIVE[k]?`<button class="carc on" data-car="card:${id}:${k}" data-tip-text="<b>${t('cc_'+k)}</b>">${carIc(k)}<span>${t('cc_'+k)}</span></button>`:`<button class="carc soon" aria-disabled="true" data-tip-text="<b>${t('cc_'+k)}</b><br>${t('car_soon')}">${carIc(k)}<span>${t('cc_'+k)}</span></button>`).join('')}</div>`;
+ h+=`<div class="carlab">${t('car_what')}</div><div class="carcards">${E[1].map(k=>CAR_LIVE[k]?`<button class="carc live${id==='ing'&&typeof tlrShopNow==='function'&&tlrShopNow()===k?' on':''}" data-car="card:${id}:${k}" data-tip-text="<b>${t('cc_'+k)}</b>">${carIc(k)}<span>${t('cc_'+k)}</span></button>`:`<button class="carc soon" aria-disabled="true" data-tip-text="<b>${t('cc_'+k)}</b><br>${t('car_soon')}">${carIc(k)}<span>${t('cc_'+k)}</span></button>`).join('')}</div>`;
  return h;}
 function carHTML(id){return `<div class="carroot" data-car-root="${id}"><div class="labhead"><b>${t(CAR[id].k)}</b><small>${t('car_sub')}</small></div>${carTop(id)}<div class="carsoon">${carIc(carEsp(id))}<span>${t('car_soon')}</span></div></div>`;}
 function carRender(id){if(id==='ing'){try{tlrRender();tlrSvgFix();}catch(e){}return;}const r=document.querySelector(`#tray [data-car-root="${id}"]`);if(r) r.outerHTML=carHTML(id);}
@@ -11328,6 +11498,7 @@ setTimeout(()=>{try{if(!PROF.on()) return;const T0=(()=>{try{return S.tray&&S.tr
  if(T0&&['arte','dis','arq'].includes(T0)){const T=trayState();T.tab=T0;T.exp=[T0];T.open=true;}buildTray();}catch(e){console.warn(e);}},0);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-car]');if(!b) return;const [a,id,v]=b.dataset.car.split(':');
  try{snd();}catch(x){}b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+ if(a==='card'&&id==='ing'){try{tlrShopSet(v);}catch(x){console.warn(x);}return;}
  if(a==='esp'){S.carEsp=S.carEsp||{};if(S.carEsp[id]===v) return;S.carEsp[id]=v;try{saveS();}catch(x){}carRender(id);D();}});
 if(PROF.on()){const st=document.createElement('style');st.textContent=`
 .carlab{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:8px 0 4px}
@@ -11336,7 +11507,7 @@ if(PROF.on()){const st=document.createElement('style');st.textContent=`
 .carb svg,.carc svg,.carsoon svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .carb span,.carc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .carb:hover,.carc.on:hover{background:var(--panel2)}.carb.on{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
-.carc{height:58px}.carc svg{width:24px;height:24px}.carc.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent)}.carc.soon{opacity:.45;cursor:default;border-style:dashed}
+.carc{height:58px}.carc svg{width:24px;height:24px}.carc.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent)}.carc.soon{opacity:.45;cursor:default;border-style:dashed}.carc.live:not(.on):hover{background:var(--panel2)}
 .cardesc{font-size:12px;line-height:1.4;color:var(--mut);margin:6px 0 0}
 .carsoon{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 10px;border-left:3px solid var(--acc);border-radius:4px;background:color-mix(in srgb,var(--acc) 10%,transparent);font-size:12px}
 #tray .strip{gap:1px}#tray .strip .btn{height:38px}#tray .strip .btn svg{width:26px;height:26px}`;document.head.appendChild(st);}
