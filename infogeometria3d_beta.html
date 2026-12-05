@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.157.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.157.2-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.157.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.157.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.157.1', APP='infoGEOMETRIA3D';
+const VERSION='0.157.2', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4695,7 +4695,7 @@ function rebuildModel(){window.__aoDirty=true;try{glowUpd();}catch(e){}window.__
  if(__J[0].length){
   const pa=new THREE.Float32BufferAttribute(__J[0],3);
   const g1=new THREE.BufferGeometry();g1.setAttribute('position',pa);g1.setAttribute('color',new THREE.Float32BufferAttribute(__J[1],3));g1.computeBoundingSphere();
-  const g2=new THREE.BufferGeometry();g2.setAttribute('position',pa);g2.setAttribute('color',new THREE.Float32BufferAttribute(__J[2],3));g2.computeBoundingSphere();g1.setAttribute('kf',new THREE.Float32BufferAttribute(__J[4],1));g1.setAttribute('cv',new THREE.Float32BufferAttribute(__J[3],1));g2.setAttribute('kf',new THREE.Float32BufferAttribute(__J[5],1));
+  const g2=new THREE.BufferGeometry();g2.setAttribute('position',pa);g2.setAttribute('color',new THREE.Float32BufferAttribute((S.xray&&(S.faceStyle||'shaded')!=='wire')?__J[1]:__J[2],3));g2.computeBoundingSphere();g1.setAttribute('kf',new THREE.Float32BufferAttribute(__J[4],1));g1.setAttribute('cv',new THREE.Float32BufferAttribute(__J[3],1));g2.setAttribute('kf',new THREE.Float32BufferAttribute(__J[5],1));
   const xr=!!S.xray&&st!=='wire',mo={vertexColors:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1,transparent:xr,opacity:xr?.45:1,depthWrite:!xr,/* las caras del modelo marcan sus píxeles: el suelo que recoge sombras no se pinta encima de ellas */stencilWrite:!xr,stencilRef:1,stencilFunc:THREE.AlwaysStencilFunc,stencilZPass:THREE.ReplaceStencilOp};
   const na=new THREE.Float32BufferAttribute(__J[6],3);g1.setAttribute('normal',na);g2.setAttribute('normal',na);
   let fmat=stuPatch(new THREE.MeshBasicMaterial({...mo,side:THREE.FrontSide}));
@@ -4704,7 +4704,7 @@ function rebuildModel(){window.__aoDirty=true;try{glowUpd();}catch(e){}window.__
    let s0=0;for(let i=1;i<=tmat.length;i++) if(i===tmat.length||tmat[i]!==tmat[s0]){g1.addGroup(s0*3,(i-s0)*3,tmat[s0]);s0=i;}fmat=arr;}
   let bmat=stuPatch(new THREE.MeshBasicMaterial({...mo,side:THREE.BackSide}));
   /* translúcido: también la cara de detrás deja ver lo que hay */if(TLST.length>1&&TLST.some(E=>E&&E.fin==='tra')){for(const gr of g1.groups) g2.addGroup(gr.start,gr.count,gr.materialIndex);const TB=new Map(),tb=op=>{if(!TB.has(op)) TB.set(op,new THREE.MeshBasicMaterial({...mo,side:THREE.BackSide,...finProps('tra',xr,op)}));return TB.get(op);};bmat=TLST.map((E,i)=>i&&E.fin==='tra'?tb(E.op):bmat);}
-  const mf=new THREE.Mesh(g1,fmat),mb=new THREE.Mesh(g2,bmat);
+  const mf=new THREE.Mesh(g1,fmat),mb=new THREE.Mesh(g2,bmat);if(xr){try{xrTint(mf.material,false);xrTint(mb.material,true);}catch(x){console.warn(x);}}
   if(lit&&!xr){/* las caras apoyadas en el suelo no proyectan ni reciben sombra (evita el rayado sobre el plano) */
    if(__J[8].length){const gc=new THREE.BufferGeometry();gc.setAttribute('position',new THREE.Float32BufferAttribute(__J[8],3));const cm=new THREE.Mesh(gc,new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:THREE.DoubleSide}));cm.material.shadowSide=THREE.DoubleSide;cm.castShadow=true;cm.renderOrder=-50;MV.group.add(cm);}try{eshBuild();}catch(e){console.warn(e);}
    const gs=new THREE.BufferGeometry();gs.setAttribute('position',new THREE.Float32BufferAttribute(__J[9],3));gs.setAttribute('normal',new THREE.Float32BufferAttribute(__J[10],3));gs.setAttribute('lk',new THREE.Float32BufferAttribute(__J[11],1));gs.setAttribute('scl',new THREE.Float32BufferAttribute(__J[12],3));gs.setAttribute('sdk',new THREE.Float32BufferAttribute(__J[13],3));gs.setAttribute('sfk',new THREE.Float32BufferAttribute(__J[14],2));
@@ -7778,7 +7778,7 @@ addEventListener('keydown',e=>{
  if(ctrl&&(k==='y'||(k==='z'&&e.shiftKey))){e.preventDefault();doRedo();return;}
  if(ctrl) return;
  if(k===' '){e.preventDefault();if(Tools.cur&&Tools.cur.space&&Tools.cur.space(true,e)) return;setTool('select');/* elegir la flecha a propósito anula «repetir la última herramienta» con el botón derecho */App.lastCmd=null;}
- else if(k==='k'){toggleOpt('backEdges');toast(t('s_back')+(S.backEdges?' ✓':' ✕'));}else if(k==='o'){toggleOpt('hidGeo');toast(t('s_hgeo')+(S.showHidden&&S.topoDash?' ✓':' ✕'));}else if(k==='t'){toggleOpt('showHidden');toast(t('v_hidden')+(S.showHidden?' ✓':' ✕'));}else if(k==='y'){/* rayos X con la Y (la X se escribe en las fórmulas de copias, x4, x5…) */toggleOpt('xray');toast(t('s_xray')+(S.xray?' ✓':' ✕'));}else if(k==='v') setTool('revolve');else if(k==='h') setTool('pan');
+ else if(k==='k'){toggleOpt('backEdges');toast(t('s_back')+(S.backEdges?' ✓':' ✕'));}else if(k==='o'){toggleOpt('hidGeo');toast(t('s_hgeo')+(S.showHidden&&S.topoDash?' ✓':' ✕'));}else if(k==='t'){toggleOpt('showHidden');toast(t('v_hidden')+(S.showHidden?' ✓':' ✕'));}else if(k==='y'){/* rayos X con la Y (la X se escribe en las fórmulas de copias, x4, x5…); con Mayús, color o azul */if(e.shiftKey){S.xrayTint=S.xrayTint==='azul'?'color':'azul';saveS();if(!S.xray) toggleOpt('xray');else{rebuildModel();D();}toast(t('s_xray')+' · '+t(S.xrayTint==='azul'?'xr_az':'xr_col'));}else{toggleOpt('xray');toast(t('s_xray')+(S.xray?' ✓':' ✕'));}}else if(k==='v') setTool('revolve');else if(k==='h') setTool('pan');
  else if(k==='l') setTool('line');else if(k==='r') setTool('rect');else if(k==='c') setTool('circle');else if(k==='a') setTool('arc');else if(k==='n') setTool('polygon');else if(k==='e') setTool('eraser');
  else if({m:'move',q:'rotate',s:'scale',p:'extrude',f:'offset',w:'gizmo3'}[k]) setTool({m:'move',q:'rotate',s:'scale',p:'extrude',f:'offset',w:'gizmo3'}[k]);
  else if(k==='g'||k==='u') gToggle();
@@ -13997,12 +13997,12 @@ Object.assign(L,{s_hgeo:['Geometría oculta','Geometria oculta','Hidden geometry
 
 /* triangulación ordenada (lo que llega a la tarjeta gráfica): un cuadrilátero convexo, siempre con la diagonal en el mismo sentido (una malla de cuadros sale en zigzag regular, sin diagonales cruzadas);
    una cara redonda (polígono convexo casi regular de 8 lados o más), en abanico desde su centro, como los radios de una rueda */
-const TRI_R1=new V3(0.211,0.379,0.901).normalize(),TRI_R2=new V3(0.901,0.379,0.211).normalize();
+const TRI_R1=new V3(0.211,0.379,0.901).normalize(),TRI_R2=new V3(0.901,0.379,0.211).normalize();const TRI_Z=new V3(0,0,1),TRI_X=new V3(1,0,0);/* la diagonal «sube hacia la derecha» sobre la superficie: u apunta hacia arriba por la superficie y t va de lado (horizontal); igual en el hemisferio de arriba, en el ecuador y en el de abajo */
 function triNeat(m,f){if(!f||f.loops.length!==1||!f.normal) return null;const L0=f.loops[0],k=L0.length;if(k!==4&&k<8) return null;const n=f.normal,P=new Array(k);
  for(let i=0;i<k;i++){const p=m.v.get(L0[i]);if(!p) return null;P[i]=new V3(p.x,p.y,p.z);}
  let pos=0,neg=0;const e1=new V3(),e2=new V3(),cr=new V3();for(let i=0;i<k;i++){e1.subVectors(P[(i+1)%k],P[i]);e2.subVectors(P[(i+2)%k],P[(i+1)%k]);const d=cr.crossVectors(e1,e2).dot(n);if(d>1e-9) pos++;else if(d<-1e-9) neg++;if(pos&&neg) return null;}
  const ori=t=>{const A=t[0],B=t[1],C=t[2];if(new V3().subVectors(B,A).cross(new V3().subVectors(C,A)).dot(n)<0) return [A,C,B];return t;};
- if(k===4){if(pos<3&&neg<3) return null;const Rf=Math.abs(n.dot(TRI_R1))>0.95?TRI_R2:TRI_R1,sc=(i,j)=>new V3().subVectors(P[j],P[i]).cross(n).dot(Rf);
+ if(k===4){if(pos<3&&neg<3) return null;const tt=new V3().crossVectors(Math.abs(n.z)<0.9995?TRI_Z:TRI_X,n).normalize(),uu=new V3().crossVectors(n,tt),sc=(i,j)=>{const D=new V3().subVectors(P[j],P[i]);return D.dot(tt)*D.dot(uu);};
   return (sc(0,2)>=sc(1,3)?[[0,1,2],[0,2,3]]:[[0,1,3],[1,2,3]]).map(([a,b,c])=>ori([P[a],P[b],P[c]]));}
  const C=new V3();for(const p of P) C.add(p);C.multiplyScalar(1/k);let mn=1e18,mx=0;for(const p of P){const d=p.distanceTo(C);if(d<mn) mn=d;if(d>mx) mx=d;}if(!(mx>0)||mn/mx<0.8) return null;
  const out=[];for(let i=0;i<k;i++) out.push(ori([C.clone(),P[i],P[(i+1)%k]]));return out;}
@@ -14014,6 +14014,21 @@ function ctxHideBtns(c){const ey='<svg viewBox="0 0 24 24" width="16" height="16
 {const st=document.createElement('style');st.textContent='#ctxbadge{flex-wrap:wrap;justify-content:center;max-width:470px}#ctxbadge>svg{width:18px;height:18px;flex:0 0 auto}#ctxbadge .ctxhw{display:flex;justify-content:center;gap:6px;flex-basis:100%;margin-top:5px;padding-top:5px;border-top:1px solid rgba(128,128,128,.35)}#ctxbadge .ctxhb{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:7px;border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer;pointer-events:auto;transition:transform .12s}#ctxbadge .ctxhb:active{transform:scale(.94)}#ctxbadge .ctxhb.on{background:#ff9127;border-color:#ff9127;color:#fff}body.light #ctxbadge .ctxhb.on{background:#2f7fd6;border-color:#2f7fd6}';document.head.appendChild(st);}
 {const A=ctxBadge;ctxBadge=function(){A.apply(this,arguments);try{const b=$('#ctxbadge'),c=App.ctx;if(b&&c&&!b.querySelector('.ctxhw')) b.insertAdjacentHTML('beforeend',ctxHideBtns(c));}catch(e){}};}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-ctxh]');if(!b) return;e.preventDefault();e.stopPropagation();const k=b.dataset.ctxh==='rest'?'ctxHideRest':'ctxHideSim';S[k]=!S[k];try{saveS();snd();}catch(x){}rebuildModel();ctxBadge();D();},true);
+
+
+/* rayos X: las caras guardan su color (algo más vivo, para que no se agrise al verse a través) y la cara de detrás, la misma, más tenue; o todo en azul de plano técnico */
+function xrTint(M,back){const A=Array.isArray(M)?M:[M],az=S.xrayTint==='azul';for(const m of A){if(!m||m.userData.xrT) continue;m.userData.xrT=1;m.opacity=back?(az?0.14:0.2):(az?0.3:0.5);const pb=m.onBeforeCompile,pk=m.customProgramCacheKey?m.customProgramCacheKey.bind(m):null;
+ m.onBeforeCompile=function(sh,r){if(pb) pb.call(this,sh,r);const fs=sh.fragmentShader,k=fs.lastIndexOf('}');sh.fragmentShader=fs.slice(0,k)+(az?' {float Lx=dot(gl_FragColor.rgb,vec3(.299,.587,.114));gl_FragColor.rgb=vec3(0.34,0.6,1.0)*(0.6+0.6*Lx);}':' {float Lx=dot(gl_FragColor.rgb,vec3(.299,.587,.114));gl_FragColor.rgb=clamp(mix(vec3(Lx),gl_FragColor.rgb,1.5)*1.12,0.0,1.0);}')+'\n}';};
+ m.customProgramCacheKey=function(){return (pk?pk():'')+'|xr'+(az?'a':'c');};m.needsUpdate=true;}}
+{const A=rebuildModel;rebuildModel=function(){try{if(MV.edgeMat) MV.edgeMat.color.set(S.xray&&S.xrayTint==='azul'&&(S.faceStyle||'shaded')!=='wire'?'#163a6e':themeVal('edge'));}catch(e){}return A.apply(this,arguments);};}
+
+
+Object.assign(L,{xr_col:['en color','en color','in colour'],xr_az:['en azul','en blau','in blue'],xr_tt:['Superficies transparentes con su color y solo las aristas vivas. <kbd>Mayús</kbd>+<kbd>Y</kbd>: en color o en azul de plano técnico','Superfícies transparents amb el seu color i només les arestes vives. <kbd>Majús</kbd>+<kbd>Y</kbd>: en color o en blau de pla tècnic','See-through surfaces in their colour, hard edges only. <kbd>Shift</kbd>+<kbd>Y</kbd>: colour or technical-drawing blue']});
+/* discontinuas estables: cada tira de segmentos seguidos empieza su trazo en su primer punto. Antes la distancia se sumaba a lo largo de todos los segmentos del dibujo,
+   y al moverse la vista (los contornos de las superficies curvas cambian) toda la discontinua «bailaba» */
+{const P=LineSegments2.prototype;P.computeLineDistances=function(){const g=this.geometry,A=g.attributes.instanceStart,B=g.attributes.instanceEnd;if(!A||!B) return this;const n=A.count,d=new Float32Array(2*n);let px=NaN,py=NaN,pz=NaN,acc=0;
+ for(let i=0;i<n;i++){const sx=A.getX(i),sy=A.getY(i),sz=A.getZ(i),ex=B.getX(i),ey=B.getY(i),ez=B.getZ(i);if(!(Math.abs(sx-px)<1e-4&&Math.abs(sy-py)<1e-4&&Math.abs(sz-pz)<1e-4)) acc=0;d[2*i]=acc;acc+=Math.hypot(ex-sx,ey-sy,ez-sz);d[2*i+1]=acc;px=ex;py=ey;pz=ez;}
+ const IB=new THREE.InstancedInterleavedBuffer(d,2,1);g.setAttribute('instanceDistanceStart',new THREE.InterleavedBufferAttribute(IB,1,0));g.setAttribute('instanceDistanceEnd',new THREE.InterleavedBufferAttribute(IB,1,1));return this;};}
 
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
@@ -14940,7 +14955,7 @@ const PANEL={
   return sec('p_sec_comps','c',C)+sec('p_sec_groups','g',Gs);},
  styles(){const ST=['wire','shaded','textured'];
   return `<div class="tgrid g3">${ST.map(s=>`<button class="tbtn sq${S.faceStyle===s?' on':''}" data-tact="style:${s}" data-tip-text="${t('s_'+s)}">${ICON['s'+s[0].toUpperCase()+s.slice(1)]}<span>${t('s_'+s)}</span></button>`).join('')}</div>
-  <div class="tgrid g4"><button class="tbtn sq${S.xray?' on':''}" data-tact="tg:xray" data-tip-text="<b>${t('s_xray')}</b>">${ICON.sXray}<span>${t('s_xray')}</span></button><button class="tbtn sq${S.backEdges?' on':''}" data-tact="tg:backEdges" data-tip-text="<b>${t('s_back')}</b> <kbd>K</kbd><br>${t('tt_back')}">${ICON.sBack}<span>${t('s_back')}</span></button><button class="tbtn sq${S.showHidden&&S.topoDash?' on':''}" data-tact="tg:hidGeo" data-tip-text="<b>${t('s_hgeo')}</b> <kbd>O</kbd><br>${t('tt_hgeo')}">${ICON.sHGeo}<span>${t('s_hgeo')}</span></button><button class="tbtn sq${S.showHidden&&!S.topoDash?' on':''}" data-tact="tg:showHidden" data-tip-text="<b>${t('v_hidden')}</b> <kbd>T</kbd><br>${t('tt_topo')}">${ICON.sWire||ICON.sBack}<span>${t('v_hidden')}</span></button><button class="tbtn sq${S.triView?' on':''}" data-tact="tg:triView" data-tip-text="<b>${t('s_tri')}</b><br>${t('tt_tri')}">${ICON.sTri}<span>${t('s_tri')}</span></button></div>
+  <div class="tgrid g4"><button class="tbtn sq${S.xray?' on':''}" data-tact="tg:xray" data-tip-text="<b>${t('s_xray')}</b> <kbd>Y</kbd><br>${t('xr_tt')}">${ICON.sXray}<span>${t('s_xray')}</span></button><button class="tbtn sq${S.backEdges?' on':''}" data-tact="tg:backEdges" data-tip-text="<b>${t('s_back')}</b> <kbd>K</kbd><br>${t('tt_back')}">${ICON.sBack}<span>${t('s_back')}</span></button><button class="tbtn sq${S.showHidden&&S.topoDash?' on':''}" data-tact="tg:hidGeo" data-tip-text="<b>${t('s_hgeo')}</b> <kbd>O</kbd><br>${t('tt_hgeo')}">${ICON.sHGeo}<span>${t('s_hgeo')}</span></button><button class="tbtn sq${S.showHidden&&!S.topoDash?' on':''}" data-tact="tg:showHidden" data-tip-text="<b>${t('v_hidden')}</b> <kbd>T</kbd><br>${t('tt_topo')}">${ICON.sWire||ICON.sBack}<span>${t('v_hidden')}</span></button><button class="tbtn sq${S.triView?' on':''}" data-tact="tg:triView" data-tip-text="<b>${t('s_tri')}</b><br>${t('tt_tri')}">${ICON.sTri}<span>${t('s_tri')}</span></button></div>
   <div class="trow"><button class="tbtn" data-tact="cfg">${ICON.gear}${t('p_more')}</button></div>`;},
  shadows(){return lightHTML();},
  env(){return envHTML();},
@@ -16132,7 +16147,7 @@ Object.assign(L,{h_loft1:['Solevado: clic en la primera sección (una cara o su 
  P._triWarped=function(VS){const fs=[...this.f.values()].filter(F=>F.loops[0].every(v=>VS.has(v)));
   for(const F of fs){if(F.loops.length===1&&F.loops[0].length<4) continue;const HL=F.loops.slice(1).map(l=>l.map(v=>this.pos(v))),Lp=F.loops[0].map(v=>this.pos(v)),n=this.normalOf(F.loops[0]);if(n.lengthSq()<1e-12) continue;const d=n.dot(Lp[0]);if(Lp.every(q=>Math.abs(n.dot(q)-d)<0.05)&&HL.every(h=>h.every(q=>Math.abs(n.dot(q)-d)<0.05))) continue;
    const up=Math.abs(n.z)<.9?new V3(0,0,1):new V3(1,0,0),uu=new V3().crossVectors(up,n).normalize(),ww=new V3().crossVectors(n,uu);
-   let tri;const holed=HL.length>0;if(holed){for(const h of HL) for(const q of h) Lp.push(q);}if(!holed&&Lp.length===4){/* cuadrilátero alabeado: la diagonal que deja los dos triángulos menos plegados entre sí */const tn=(a,b,c)=>new V3().subVectors(Lp[b],Lp[a]).cross(new V3().subVectors(Lp[c],Lp[a])),q=(A,B)=>{const la=A.length(),lb=B.length();return la<1e-9||lb<1e-9?-2:A.dot(B)/(la*lb);},d1=q(tn(0,1,2),tn(0,2,3)),d2=q(tn(0,1,3),tn(1,2,3));tri=d1>=d2?[[0,1,2],[0,2,3]]:[[0,1,3],[1,2,3]];if(Math.abs(d1-d2)<0.01){const Rf=Math.abs(n.z)<0.9?new V3(0,0,1):new V3(1,0,0),sc=(i,j)=>new V3().subVectors(Lp[j],Lp[i]).cross(n).dot(Rf);tri=sc(0,2)>=sc(1,3)?[[0,1,2],[0,2,3]]:[[0,1,3],[1,2,3]];}}
+   let tri;const holed=HL.length>0;if(holed){for(const h of HL) for(const q of h) Lp.push(q);}if(!holed&&Lp.length===4){/* cuadrilátero alabeado: la diagonal que deja los dos triángulos menos plegados entre sí */const tn=(a,b,c)=>new V3().subVectors(Lp[b],Lp[a]).cross(new V3().subVectors(Lp[c],Lp[a])),q=(A,B)=>{const la=A.length(),lb=B.length();return la<1e-9||lb<1e-9?-2:A.dot(B)/(la*lb);},d1=q(tn(0,1,2),tn(0,2,3)),d2=q(tn(0,1,3),tn(1,2,3));tri=d1>=d2?[[0,1,2],[0,2,3]]:[[0,1,3],[1,2,3]];if(Math.abs(d1-d2)<0.01){const tt=new V3().crossVectors(Math.abs(n.z)<0.9995?new V3(0,0,1):new V3(1,0,0),n).normalize(),uu=new V3().crossVectors(n,tt),sc=(i,j)=>{const D=new V3().subVectors(Lp[j],Lp[i]);return D.dot(tt)*D.dot(uu);};tri=sc(0,2)>=sc(1,3)?[[0,1,2],[0,2,3]]:[[0,1,3],[1,2,3]];}}
    else{const n0=F.loops[0].length,to2=q=>new THREE.Vector2(q.dot(uu),q.dot(ww));tri=THREE.ShapeUtils.triangulateShape(Lp.slice(0,n0).map(to2),HL.map(h=>h.map(to2)));}
    const ids=[].concat(...F.loops),oldE=new Set(F.edges);this.removeFace(F.id);
    for(const [a,b,c] of tri){const A=Lp[a],B=Lp[b],C=Lp[c];if(new V3().subVectors(B,A).cross(new V3().subVectors(C,A)).length()<1e-6) continue;const flip=(holed||Lp.length!==4)&&new V3().subVectors(B,A).cross(new V3().subVectors(C,A)).dot(n)<0;
