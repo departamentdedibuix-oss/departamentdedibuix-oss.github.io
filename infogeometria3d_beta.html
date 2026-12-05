@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.151.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.151.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.151.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.151.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.151.0', APP='infoGEOMETRIA3D';
+const VERSION='0.151.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -9488,7 +9488,7 @@ function gzExtOn(){return false;}
 function gzCtl(g,on){g.ctlOn=!!on;const T=Tools.list.gizmo3;if(gzLoose()){const F=on&&g.ty==='m'?gzExtF():null,can=!!(F&&Math.abs(g.ax0[g.k].dot(F.n))>0.3);if(can!==!!g.ext){g.ext=can;g.F=F;g.ek='';try{liveEnd();}catch(x){}}}else if(T){const c=!!g.copy0||!!on;if(c!==!!T.copy){T.copy=c;try{liveEnd();}catch(x){}}}}
 /* vista previa de la extrusión: el modelo con la cara ya empujada (lo mismo que se hará al soltar) */
 function gzExtPrev(g){const F=g.F;if(!F||!g.M) return NONE;LIVE.used=true;const d=Math.round((g.M[12]*F.n.x+g.M[13]*F.n.y+g.M[14]*F.n.z)*1000)/1000;g.M=MX.T(F.n.x*d,F.n.y*d,F.n.z*d);g.Md=g.M;g.txt=fmtL(Math.abs(d));
- const k='ext:'+d+':'+F.ids.join(',');if(g.ek!==k){g.ek=k;if(Math.abs(d)<0.5){if(App.preview&&App.preview._live){App.preview=null;LIVE.key=null;rebuildModel();}}else{try{const pm=new Model();pm.fromJSON(App.model.toJSON());pm.defs=App.model.defs;pm._noGC=true;pm._live=true;if(F.ids.length>1) CMDS.pushmulti.apply(pm,{f:F.ids,d});else CMDS.pushpull.apply(pm,{f:F.ids[0],d});App.preview=pm;LIVE.key=k;rebuildModel();}catch(x){console.warn(x);}}}
+ const k='ext:'+d+':'+F.ids.join(',');if(g.ek!==k){g.ek=k;if(Math.abs(d)<0.5){if(App.preview&&App.preview._live){App.preview=null;LIVE.key=null;rebuildModel();}}else{try{const pm=new Model();pm.fromJSON(App.model.toJSON());pm.defs=App.model.defs;pm._noGC=true;pm._live=true;if(F.ids.length>1) CMDS.pushmulti.apply(pm,{f:F.ids,d,nf:1});else CMDS.pushpull.apply(pm,{f:F.ids[0],d,nf:1});App.preview=pm;LIVE.key=k;rebuildModel();}catch(x){console.warn(x);}}}
  return {polys:[],measure:g.txt,label:t('gz_ext_lbl')};}
 addEventListener('keydown',e=>{if((e.key==='Control'||e.key==='Meta')&&G3.drag&&!G3.drag.solo){gzCtl(G3.drag,true);D();}},true);
 addEventListener('keyup',e=>{if((e.key==='Control'||e.key==='Meta')&&G3.drag&&!G3.drag.solo){gzCtl(G3.drag,false);D();}},true);
@@ -9498,7 +9498,7 @@ function gzExtF(){if(!gzLoose()||!Sel.f.size) return null;const m=App.model;let 
 function gzFaceAx(){const F=gzExtF();if(!F) return null;const m=App.model,f=m.f.get(F.ids[0]),P=(f.loops&&f.loops[0]||[]).map(v=>m.pos(v));let u=null,bl=0;for(let i=0;i<P.length;i++){const d=P[(i+1)%P.length].clone().sub(P[i]),l=d.length();if(l>bl){bl=l;u=d;}}
  const n=F.n.clone();if(!u||bl<1e-9){u=Math.abs(n.z)<0.9?new V3(0,0,1).cross(n):new V3(1,0,0);}u.addScaledVector(n,-u.dot(n)).normalize();const v=new V3().crossVectors(n,u).normalize();return [u,v,n];}
 function gzExtCommit(M){const F=gzExtF();if(!F) return;const d=Math.round((M[12]*F.n.x+M[13]*F.n.y+M[14]*F.n.z)*1000)/1000;if(Math.abs(d)<0.5){D();return;}
- if(F.ids.length>1) App.hist.exec('pushmulti',{f:F.ids,d});else App.hist.exec('pushpull',{f:F.ids[0],d});try{snd();}catch(e){}G3.key='';try{rebuildSel();}catch(e){}try{setHint();}catch(e){}D();}
+ if(F.ids.length>1) App.hist.exec('pushmulti',{f:F.ids,d,nf:1});else App.hist.exec('pushpull',{f:F.ids[0],d,nf:1});try{snd();}catch(e){}G3.key='';try{rebuildSel();}catch(e){}try{setHint();}catch(e){}D();}
 {const st=document.createElement('style');st.textContent='#gz3.ext g[data-h]:not([data-h="m2"]){display:none!important}#gz3.extno g[data-h]{display:none!important}#gz3 .v.ext{background:#2f6fd6!important;color:#fff!important}';document.head.appendChild(st);}
 if(PROF.on()) try{window.__G3={G3,gzLoose,gzExtF,gzExtOn,gzCommit,gzExtCommit,gzFaceAx};}catch(e){}
 
