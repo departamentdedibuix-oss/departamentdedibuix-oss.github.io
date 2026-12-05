@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.156.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.156.2-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.156.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.156.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.156.1', APP='infoGEOMETRIA3D';
+const VERSION='0.156.2', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -11031,11 +11031,14 @@ Model.prototype.xtInfo=function(fid){const f=this.f.get(fid);if(!f) return null;
  return {lone,closed};};
 Model.prototype.xtrude=function(p){const fid=p.f,f=this.f.get(fid);if(!f) throw new Error('xtrude');
  const d=+p.d,k=Math.max(0,p.k==null?1:+p.k),deg=+p.a||0,ang=deg*Math.PI/180;if(!isFinite(d)||Math.abs(d)<0.5||!isFinite(k)||!isFinite(ang)) throw new Error('xtrude');
- /* sin estrechar y sin girar es la extrusión de siempre */
- if(Math.abs(k-1)<1e-9&&Math.abs(deg)<1e-9) return CMDS.pushpull.apply(this,{f:fid,d:Math.round(d*1000)/1000});
+ /* desplazada (oblicua: la cara de arriba se corre «s») y curvada (los anillos giran alrededor de un eje «b» de la cara, «ba» grados en total; el eje de la extrusión pasa a ser un arco de la misma longitud) */
+ const SV=p.s?new V3(+p.s[0]||0,+p.s[1]||0,+p.s[2]||0):null,sh=!!(SV&&isFinite(SV.x+SV.y+SV.z)&&SV.length()>1e-3);let BX=p.b?new V3(+p.b[0]||0,+p.b[1]||0,+p.b[2]||0):null;const bth=(+p.ba||0)*Math.PI/180;if(BX){BX.addScaledVector(f.normal,-BX.dot(f.normal));if(BX.length()<1e-6) BX=null;else BX.normalize();}const bend=!!(BX&&isFinite(bth)&&Math.abs(bth)>1e-6),warp=!!ang||(bend&&(sh||Math.abs(k-1)>1e-9));
+ /* sin estrechar, sin girar, sin desplazar y sin curvar es la extrusión de siempre */
+ if(Math.abs(k-1)<1e-9&&Math.abs(deg)<1e-9&&!sh&&!bend) return CMDS.pushpull.apply(this,{f:fid,d:Math.round(d*1000)/1000});
  const info=this.xtInfo(fid),lone=info.lone,D=f.normal.clone().multiplyScalar(d<0?-1:1),H=Math.abs(d),apex=k<1e-9;
- let N=Math.round(+p.n||0);if(!(N>=1)) N=xtSteps(deg);N=Math.abs(deg)<1e-9?1:clamp(N,1,XT.MAXN);
- const C=xtCenter(this,f),tf=(P,t)=>{const w=P.clone().sub(C).multiplyScalar(1+(k-1)*t);if(ang) w.applyAxisAngle(D,ang*t);return C.clone().add(w).addScaledVector(D,H*t);};
+ let N=Math.round(+p.n||0);if(!(N>=1)) N=xtSteps(deg);N=Math.abs(deg)<1e-9?1:clamp(N,1,XT.MAXN);if(bend) N=clamp(Math.max(N,xtSteps(+p.ba)),1,XT.MAXN);
+ const C=xtCenter(this,f),OB=bend?C.clone().addScaledVector(new V3().crossVectors(D,BX),-H/bth):null,tf=(P,t)=>{const w=P.clone().sub(C).multiplyScalar(1+(k-1)*t);if(ang) w.applyAxisAngle(D,ang*t);const q=bend?C.clone().add(w).sub(OB).applyAxisAngle(BX,bth*t).add(OB):C.clone().add(w).addScaledVector(D,H*t);if(sh) q.addScaledVector(SV,t);return q;};
+ if(!lone&&d<0&&(sh||bend)) throw new Error('xtrude');
  if(!lone&&d<0){if(!info.closed) throw new Error('xtrude abierto');return this._xtCut(fid,C,D,H,k,ang,p.pv?Math.min(N,16):N,!!p.pv);}
  const subV=new Set(),visE=new Set([...f.edges].filter(id=>{const e=this.e.get(id);return e&&!isSoft(this,e);}));
  if(ang){const L0=f.loops.map(l=>l.slice()),PL=L0.map(l=>l.map(v=>this.pos(v))),MM=xtPlan(PL,C,D,H,N,ang);
@@ -11056,9 +11059,9 @@ Model.prototype.xtrude=function(p){const fid=p.f,f=this.f.get(fid);if(!f) throw 
  const mk=l=>{const o=clean(l);if(!o) return null;const id=this.face([o]);made.push(id);return id;},dgE=(a,b)=>{const e=eOf(a,b);if(e){e.soft=true;e.hard=false;e.diag=true;}};
  loops.forEach((L0,li)=>{const n=L0.length;
   /* los cuadriláteros alabeados se parten siempre por la misma diagonal (la corta del primer tramo): sin zigzag */
-  let dg=0;if(ang){const A=rings[0][li],B=rings[1][li];dg=this.pos(A[0]).distanceTo(this.pos(B[1%n]))<=this.pos(A[1%n]).distanceTo(this.pos(B[0]))?0:1;}
+  let dg=0;if(warp){const A=rings[0][li],B=rings[1][li];dg=this.pos(A[0]).distanceTo(this.pos(B[1%n]))<=this.pos(A[1%n]).distanceTo(this.pos(B[0]))?0:1;}
   for(let j=0;j<N;j++){const A=rings[j][li],B=rings[j+1][li];for(let i=0;i<n;i++){const i2=(i+1)%n,a=A[i],b=A[i2],a2=B[i],b2=B[i2];
-   if(a2===b2) mk([a,b,a2]);else if(!ang) mk([a,b,b2,a2]);
+   if(a2===b2) mk([a,b,a2]);else if(!warp) mk([a,b,b2,a2]);
    else if(dg===0){mk([a,b,b2]);mk([a,b2,a2]);dgE(a,b2);}else{mk([a,b,a2]);mk([b,b2,a2]);dgE(b,a2);}}}});
  if(!apex){const TL=rings[N].map(clean);if(TL.every(Boolean)){const id=this.face(TL);made.push(id);if(mat) this.f.get(id).mat=mat;if(hid) this.f.get(id).hid=true;}else throw new Error('xtrude degenerada');}
  /* aristas: los anillos intermedios del giro son suaves; arriba, la arista es curva si lo era la de abajo; las generatrices de los vértices de curva (círculos, arcos) son suaves y las de las esquinas se ven */
@@ -11067,7 +11070,7 @@ Model.prototype.xtrude=function(p){const fid=p.f,f=this.f.get(fid);if(!f) throw 
   if(!apex) for(let i=0;i<n;i++) if(cvE[li][i]){const e=eOf(rings[N][li][i],rings[N][li][(i+1)%n]);if(e) e.curve=true;}
   for(let j=0;j<N;j++) for(let i=0;i<n;i++){const a=rings[j][li][i],a2=rings[j+1][li][i];if(a===a2||!(cvV.has(L0[i])||subV.has(L0[i]))) continue;const e=eOf(a,a2);if(!e||e.faces.size!==2) continue;const [fa,fb]=[...e.faces].map(x=>this.f.get(x));if(fa&&fb&&fa.normal.dot(fb.normal)>0.5){e.soft=true;e.hard=false;}}});
  /* sobre un sólido: si una pared nueva sigue en el mismo plano que la cara vecina (un tronco que continúa otro con la misma pendiente), la arista de la base sobra */
- if(!lone&&!ang){const kill=[];for(const eid of baseE){const e=this.e.get(eid);if(!e||e.faces.size!==2||e.hard||e.curve||e.soft) continue;const [fa,fb]=[...e.faces].map(x=>this.f.get(x));if(!fa||!fb||fa.normal.dot(fb.normal)<0.9999999) continue;const pa=this.pos(fa.loops[0][0]);
+ if(!lone&&!ang&&!bend&&!sh){const kill=[];for(const eid of baseE){const e=this.e.get(eid);if(!e||e.faces.size!==2||e.hard||e.curve||e.soft) continue;const [fa,fb]=[...e.faces].map(x=>this.f.get(x));if(!fa||!fb||fa.normal.dot(fb.normal)<0.9999999) continue;const pa=this.pos(fa.loops[0][0]);
    if(fb.loops.flat().every(v=>Math.abs(fa.normal.dot(this.pos(v).sub(pa)))<0.002)&&fa.loops.length===1&&fb.loops.length===1) kill.push(eid);}
   if(kill.length){const vs=new Set(kill.flatMap(id=>{const e=this.e.get(id);return [e.a,e.b];}));this.erase(kill,[]);for(const v of vs) if(this.v.has(v)) this.heal(v);}}
  /* una arista que se veía sigue viéndose: el contorno de la base no se suaviza solo porque la pared nueva arranque con poca inclinación */
@@ -13481,6 +13484,87 @@ try{XT.STEP=15;XT.TAU=0.16;}catch(e){}
 
 /* Ctrl en mitad de un arrastre del gizmo: el arrastre que está en marcha pasa a ser extrusión (o deja de serlo) en ese mismo momento */
 {const a=ctrlTap;ctrlTap=function(){const r=a.apply(this,arguments);try{if(App.tool==='gizmo3'&&G3.drag&&gzLoose()){gzCtl(G3.drag,!!G3.xm);D();}}catch(e){console.warn(e);}return r;};}
+
+/* ===== la última extrusión del gizmo, completa: torsión con la cara en cualquier orientación, curvado (aro de un eje de la cara), ajuste de la altura
+   y del desplazamiento moviendo la cara (sin perder la torsión ni la curva) y extrusión oblicua (Ctrl + plano: la cara nueva va donde va el cursor) ===== */
+Object.assign(L,{cmd_xobl:['Extrusión oblicua','Extrusió obliqua','Oblique extrusion'],cmd_xbend:['Extrusión curvada','Extrusió corbada','Bent extrusion'],
+ gz_bd_lbl:['Extrusión curvada','Extrusió corbada','Bent extrusion'],gz_obl_lbl:['Extrusión oblicua','Extrusió obliqua','Oblique extrusion'],gz_adj_lbl:['Ajustar la extrusión','Ajustar l’extrusió','Adjust the extrusion'],
+ gz_obl_no:['La extrusión oblicua no puede entrar en el sólido: sácala hacia fuera','L’extrusió obliqua no pot entrar en el sòlid: trau-la cap a fora','An oblique extrusion cannot go into the solid: pull it outwards'],
+ x_gz_obl:['(modo extrusión) en un plano del gizmo: extrusión oblicua, la cara nueva sigue al cursor','(mode extrusió) en un pla del gizmo: extrusió obliqua, la cara nova segueix el cursor','(extrude mode) on a gizmo plane: oblique extrusion, the new face follows the cursor'],
+ x_gz_lx:['justo después de extruir con el gizmo: aro azul = torsión facetada · aro rojo o verde = curvar · flechas y planos = ajustar altura y desplazamiento','just després d’extrudir amb el gizmo: anell blau = torsió facetada · anell roig o verd = corbar · fletxes i plans = ajustar altura i desplaçament','right after extruding with the gizmo: blue ring = faceted twist · red or green ring = bend · arrows and planes = adjust height and offset']});
+try{OPT_X.gizmo3=OPT_X.gizmo3||[];const k=OPT_X.gizmo3.findIndex(x=>x[1]==='x_gz_ext');const add=[['Ctrl + plano','x_gz_obl'],['Tras extruir','x_gz_lx']].filter(a=>!OPT_X.gizmo3.some(x=>x[1]===a[1]));OPT_X.gizmo3.splice(k<0?OPT_X.gizmo3.length:k+1,0,...add);}catch(e){}
+try{const ES=[' · <b>Ctrl + plano</b> (modo extrusión): extrusión oblicua · <b>Tras extruir</b>: aro azul = torsión, rojo/verde = curvar, flechas = ajustar',' · <b>Ctrl + pla</b> (mode extrusió): extrusió obliqua · <b>Després d’extrudir</b>: anell blau = torsió, roig/verd = corbar, fletxes = ajustar',' · <b>Ctrl + plane</b> (extrude mode): oblique extrusion · <b>After extruding</b>: blue ring = twist, red/green = bend, arrows = adjust'];for(let i=0;i<3;i++) if(L.tt_gizmo3[i].indexOf(ES[i])<0) L.tt_gizmo3[i]+=ES[i];}catch(e){}
+try{const ES=[' Con un <b>plano</b> del gizmo la extrusión sale <b>oblicua</b> (la cara nueva va donde va el cursor). Tras extruir, los aros <b>rojo o verde</b> la <b>curvan</b> y mover la cara ajusta su altura sin perder el giro ni la curva.',' Amb un <b>pla</b> del gizmo l’extrusió ix <b>obliqua</b> (la cara nova va on va el cursor). Després d’extrudir, els anells <b>roig o verd</b> la <b>corben</b> i moure la cara n’ajusta l’altura sense perdre el gir ni la corba.',' With a gizmo <b>plane</b> the extrusion comes out <b>oblique</b> (the new face goes where the cursor goes). After extruding, the <b>red or green</b> rings <b>bend</b> it and moving the face adjusts its height keeping the twist and the bend.'];for(let i=0;i<3;i++) if(L.gz_o_ext_tt[i].indexOf(ES[i])<0) L.gz_o_ext_tt[i]+=ES[i];}catch(e){}
+try{CMDS.xobl={key:'cmd_xobl',apply:(m,p)=>CMDS.xtwist.apply(m,p)};CMDS.xbend={key:'cmd_xbend',apply:(m,p)=>CMDS.xtwist.apply(m,p)};History.CHECK.add('xobl');History.CHECK.add('xbend');}catch(e){console.warn('gz xobl',e);}
+const gzR3=x=>Math.round(x*1000)/1000;
+/* los parámetros de la extrusión recordada, con cambios; lo que no hace nada se quita (sin nada es la extrusión de siempre) */
+function gzLxP(Lx,o){const P={f:Lx.fid,d:Lx.d,k:1,a:Lx.a||0};if(Lx.s) P.s=Lx.s.slice();if(Lx.ba&&Lx.b){P.b=Lx.b.slice();P.ba=Lx.ba;}if(o) Object.assign(P,o);
+ if(P.s&&Math.hypot(P.s[0],P.s[1],P.s[2])<0.05) delete P.s;if(P.ba==null||Math.abs(P.ba)<0.05||!P.b){delete P.b;delete P.ba;}if(Math.abs(P.a)<0.05) P.a=0;return P;}
+function gzLxCmd(P){return P.ba?'xbend':P.s?'xobl':P.a?'xtwist':'pushpull';}
+function gzLxArgs(P){return gzLxCmd(P)==='pushpull'?{f:P.f,d:P.d,nf:1}:P;}
+function gzLxRun(m,P){return CMDS[gzLxCmd(P)].apply(m,gzLxArgs(P));}
+/* dónde queda la cara de arriba (su centro y su normal) con esos parámetros: lo mismo que hace la extrusión */
+function gzLxTop(Lx,P){const D=Lx.n.clone().multiplyScalar(P.d<0?-1:1),H=Math.abs(P.d),Cx=Lx.Cx||Lx.C,w=Lx.C.clone().sub(Cx);if(P.a) w.applyAxisAngle(D,P.a*Math.PI/180);let c=Cx.clone().add(w),n=D.clone();
+ if(P.ba){const a=new V3(P.b[0],P.b[1],P.b[2]);a.addScaledVector(Lx.n,-a.dot(Lx.n)).normalize();const th=P.ba*Math.PI/180,O=Cx.clone().addScaledVector(new V3().crossVectors(D,a),-H/th);c.sub(O).applyAxisAngle(a,th).add(O);n.applyAxisAngle(a,th);}
+ else c.addScaledVector(D,H);if(P.s) c.add(new V3(P.s[0],P.s[1],P.s[2]));return {c,n};}
+function gzTopP(Lx,P){const m=App.model,T=gzLxTop(Lx,P);let best=null,bd=1e18;for(const f of m.f.values()){if(!f.normal||Math.abs(f.normal.dot(T.n))<0.999) continue;const d=gzFC(m,f).distanceTo(T.c);if(d<bd){bd=d;best=f.id;}}return bd<Math.max(2,Lx.r*0.3)?best:null;}
+/* vista previa: el modelo de antes de extruir con la extrusión rehecha */
+function gzLxShow(P,key){const Lx=G3.lx;try{const pm=new Model();pm.fromJSON(Lx.snap);pm.defs=App.model.defs;pm._noGC=true;pm._live=true;gzLxRun(pm,P);App.preview=pm;LIVE.key=key;rebuildModel();return true;}catch(x){if(App.preview&&App.preview._live){App.preview=null;LIVE.key=null;rebuildModel();}return false;}}
+/* rehacer la extrusión recordada con otros parámetros (deshace la anterior y aplica la nueva: un solo paso en el historial) */
+function gzLxApply(P){const Lx=G3.lx;if(!Lx){D();return false;}App.hist.undo();const ok=App.hist.exec(gzLxCmd(P),gzLxArgs(P))!==false;
+ if(!ok){try{App.hist.redo();}catch(e){}const l=App.hist.u[App.hist.u.length-1];if(l) Lx.ent=l;const t0=gzTopP(Lx,gzLxP(Lx));if(t0!=null){Lx.top=t0;Sel.apply({e:[],f:[t0],i:[]},'replace');try{rebuildSel();}catch(e){}}G3.key='';D();return false;}
+ Lx.d=P.d;Lx.a=P.a||0;Lx.s=P.s?P.s.slice():null;Lx.b=P.b?P.b.slice():null;Lx.ba=P.ba||0;Lx.ent=App.hist.u[App.hist.u.length-1];const top=gzTopP(Lx,P);
+ if(top!=null){Lx.top=top;Sel.apply({e:[],f:[top],i:[]},'replace');try{rebuildSel();}catch(e){}}else G3.lx=null;G3.key='';try{snd();}catch(e){}try{setHint();}catch(e){}D();return true;}
+/* torsión: igual que antes, pero conserva la curva y el desplazamiento */
+gzTwPrev=function(g){const Lx=G3.lx;if(!Lx) return NONE;LIVE.used=true;const tot=gzTwAng(g);g.twA=tot;g.Md=g.M;g.txt=tot.toFixed(1).replace('.',',')+'°'+(Math.abs(tot)>=10?' · '+xtSteps(tot)+' '+t('gz_tw_st'):'');
+ const P=gzLxP(Lx,{a:tot}),k='tw:'+JSON.stringify(P);if(g.ek!==k&&!pvGate()){g.ek=k;gzLxShow(P,k);}return {polys:[],measure:g.txt,label:t('gz_tw_lbl')};};
+gzTwCommit=function(g){const Lx=G3.lx,tot=g.twA;if(!Lx||!isFinite(tot)||Math.abs(tot-(Lx.a||0))<0.05){D();return;}gzLxApply(gzLxP(Lx,{a:tot}));};
+/* curvar: el aro de un eje que está en la cara (rojo o verde) */
+function gzBdAng(g){const Lx=G3.lx,deg=(Lx.ba||0)+g.bdS*(g.ang||0)*180/Math.PI;let r=Math.max(-300,Math.min(300,deg));if(!g.shift){const q=Math.round(r/15)*15;if(Math.abs(r-q)<2) r=q;}return Math.round(r*10)/10;}
+function gzBdP(g){return gzLxP(G3.lx,{b:[gzR3(g.bdA.x),gzR3(g.bdA.y),gzR3(g.bdA.z)],ba:gzBdAng(g)});}
+function gzBdPrev(g){const Lx=G3.lx;if(!Lx) return NONE;LIVE.used=true;g.Md=g.M;const P=gzBdP(g),tot=P.ba||0;g.bdT=tot;g.txt=tot.toFixed(1).replace('.',',')+'°'+(Math.abs(tot)>=1?' · '+xtSteps(tot)+' '+t('gz_tw_st'):'');
+ const k='bd:'+JSON.stringify(P);if(g.ek!==k&&!pvGate()){g.ek=k;gzLxShow(P,k);}return {polys:[],measure:g.txt,label:t('gz_bd_lbl')};}
+/* ajustar moviendo la cara de arriba: sin curva, lo que va a lo largo de la extrusión cambia la altura y lo de lado la desplaza; con curva, se desplaza todo (la cara va donde va el cursor) */
+function gzAdjP(g){const Lx=G3.lx,P0=gzLxP(Lx),M=g.M,v=new V3(M[12],M[13],M[14]),s=Lx.s?new V3(Lx.s[0],Lx.s[1],Lx.s[2]):new V3();let d=Lx.d;
+ if(P0.ba) s.add(v);else{const D=Lx.n.clone().multiplyScalar(Lx.d<0?-1:1),dh=v.dot(D),H=Math.max(0.5,Math.abs(Lx.d)+dh);d=(Lx.d<0?-1:1)*H;s.add(v.addScaledVector(D,-dh));}
+ return gzLxP(Lx,{d:gzR3(d),s:[gzR3(s.x),gzR3(s.y),gzR3(s.z)]});}
+function gzAdjPrev(g){const Lx=G3.lx;if(!Lx) return NONE;LIVE.used=true;g.Md=g.M;const P=gzAdjP(g),k='adj:'+JSON.stringify(P);if(g.ek!==k&&!pvGate()){g.ek=k;gzLxShow(P,k);}return {polys:[],measure:g.txt,label:t('gz_adj_lbl')};}
+/* qué hace cada tirador justo después de extruir: lo decide la cara de arriba tal como está (no los ejes del mundo) */
+gzTwArm=function(g){g.tw=false;g.bd=false;g.adj=false;G3.twg=null;if(g.ext||!gzLoose()||g.solo||!gzTwOk()) return;const Lx=G3.lx,P0=gzLxP(Lx),T=gzLxTop(Lx,P0),Dt=T.n;
+ if(g.ty==='r'){const ax=g.ax0[g.k],dt=ax.dot(Dt);
+  if(Math.abs(dt)>=0.95){g.tw=true;g.twS=Math.sign(dt);G3.twg=g;return;}
+  if(P0.ba){const b=new V3(P0.b[0],P0.b[1],P0.b[2]).normalize(),c=ax.dot(b);if(Math.abs(c)>=0.95){g.bd=true;g.bdS=Math.sign(c);g.bdA=b;G3.twg=g;}return;}
+  const dn=ax.dot(Lx.n);if(Math.abs(dn)>0.3) return;const a=ax.clone().addScaledVector(Lx.n,-dn);if(a.length()<1e-6) return;g.bd=true;g.bdS=1;g.bdA=a.normalize();G3.twg=g;return;}
+ if(g.ty==='m'||g.ty==='p'){g.adj=true;G3.twg=g;}};
+/* el gizmo, pegado a la cara recién extruida cuando no está alineada con los ejes: azul = su normal; con curva, rojo = el eje de la curva */
+{const A=gzAxes;gzAxes=function(){try{if(App.tool==='gizmo3'&&gzTwOk()){const Lx=G3.lx,P0=gzLxP(Lx),T=gzLxTop(Lx,P0),z=T.n.clone().normalize();
+   if(P0.ba){const x=new V3(P0.b[0],P0.b[1],P0.b[2]);x.addScaledVector(z,-x.dot(z)).normalize();return [x,new V3().crossVectors(z,x).normalize(),z];}
+   const W=[AXES.x,AXES.y,AXES.z],al=v=>W.some(w=>Math.abs(v.dot(w))>0.9999),fx=gzFaceAx();if(fx&&!(al(fx[2])&&al(fx[0]))) return fx;}}catch(e){console.warn(e);}return A();};}
+/* extrusión oblicua: modo extrusión + un plano del gizmo que no sea el de la cara */
+{const A=gzCtl;gzCtl=function(g,on){A(g,on);try{if(g&&g.ty==='p'&&gzLoose()){const F=G3.xm?gzExtF():null,can=!!(F&&F.ids.length===1&&Math.abs(g.ax0[g.k].dot(F.n))<0.95);g.obl=can;G3.oblg=can?g:null;
+   if(can!==!!g.ext){g.ext=can;g.F=F;g.ek='';try{liveEnd();}catch(x){}}if(can){g.adj=false;g.bd=false;g.tw=false;if(G3.twg===g) G3.twg=null;}}}catch(e){console.warn(e);}};}
+function gzOblP(g){const F=g.F,M=g.M,v=new V3(M[12],M[13],M[14]),dn=v.dot(F.n),s=v.clone().addScaledVector(F.n,-dn);return gzLxP({fid:F.ids[0],d:gzR3(dn),a:0},{s:[gzR3(s.x),gzR3(s.y),gzR3(s.z)]});}
+function gzOblPrev(g){LIVE.used=true;g.Md=g.M;const P=gzOblP(g),k='obl:'+JSON.stringify(P);
+ if(g.ek!==k&&!pvGate()){g.ek=k;g.oblOk=false;if(Math.abs(P.d)>=0.5){try{const pm=new Model();pm.fromJSON(liveJSON());pm.defs=App.model.defs;pm._noGC=true;pm._live=true;gzLxRun(pm,P);App.preview=pm;LIVE.key=k;g.oblOk=true;rebuildModel();}catch(x){}}
+  if(!g.oblOk&&App.preview&&App.preview._live){App.preview=null;LIVE.key=null;rebuildModel();}}
+ return {polys:[],measure:g.txt,label:t(g.oblOk||Math.abs(P.d)<0.5?'gz_obl_lbl':'gz_obl_no')};}
+{const A=gzExtPrev;gzExtPrev=function(g){if(g&&g.obl) return gzOblPrev(g);return A.apply(this,arguments);};}
+/* al soltar: la extrusión oblicua se hace y se recuerda (después se puede girar, curvar o ajustar) */
+{const A=gzExtCommit;gzExtCommit=function(M){const g=G3.oblg;G3.oblg=null;
+ if(g&&g.obl&&g.F&&g.M===M){const P=gzOblP(g),F=g.F,f=App.model.f.get(F.ids[0]);if(G3.xm){G3.xm=false;try{updOpts();}catch(e){}}if(!f||Math.abs(P.d)<0.5){D();return;}
+  const rec={fid:F.ids[0],d:P.d,n:F.n.clone(),C:gzFC(App.model,f),Cx:xtCenter(App.model,f),r:gzFSz(App.model,f),a:0,s:P.s?P.s.slice():null,b:null,ba:0},e0=App.hist.u[App.hist.u.length-1]||null;
+  const ok=App.hist.exec(gzLxCmd(P),gzLxArgs(P))!==false,last=App.hist.u[App.hist.u.length-1];G3.lx=null;
+  if(!ok||!last||last===e0){try{toast(t('gz_obl_no'));}catch(e){}D();return;}
+  rec.snap=last.before;rec.ent=last;const top=gzTopP(rec,P);if(top!=null){rec.top=top;G3.lx=rec;gzLxLite();Sel.apply({e:[],f:[top],i:[]},'replace');try{rebuildSel();}catch(e){}}G3.key='';try{snd();}catch(e){}D();return;}
+ /* extrusión recta: se recuerda también el centro de gravedad de la cara (el de la torsión y la curva) */
+ const F=gzExtF(),f=F&&F.ids.length===1?App.model.f.get(F.ids[0]):null,Cx=f?xtCenter(App.model,f):null;const r=A.apply(this,arguments);if(G3.lx&&Cx&&!G3.lx.Cx) G3.lx.Cx=Cx;gzLxLite();return r;};}
+/* la foto de antes de extruir, sin las definiciones de los grupos (no hacen falta y pesan): las vistas previas van más rápidas */
+function gzLxLite(){const Lx=G3.lx;if(Lx&&Lx.snap&&Lx.snap.defs){const o=Object.assign({},Lx.snap);delete o.defs;Lx.snap=o;}}
+/* curvar y ajustar: vista previa y al soltar */
+{const T=Tools.list.gizmo3,a=T.preview;T.preview=function(){const g=G3.drag;if(g&&g.M&&!g.solo&&G3.lx&&G3.twg===g){if(g.bd) return gzBdPrev(g);if(g.adj) return gzAdjPrev(g);}return a.call(this);};}
+{const a=gzCommit;gzCommit=function(M,rot,mirror){const g=G3.twg;if(g&&G3.lx&&((g.bd&&rot)||(g.adj&&!rot))){G3.twg=null;try{liveEnd();}catch(x){}
+  const P=g.bd?gzBdP(g):gzAdjP(g),Lx=G3.lx;if(JSON.stringify(P)===JSON.stringify(gzLxP(Lx))){D();return;}gzLxApply(P);return;}return a.apply(this,arguments);};}
+try{if(PROF.on()) Object.assign(window.__G5||{},{gzLxP,gzLxTop,gzTopP,gzAxes:()=>gzAxes(),lxApply:P=>gzLxApply(P)});}catch(e){}
 
 /* ===== v0.153 · planos de simetría fijos =====
    Con la herramienta Simetría y nada seleccionado, el clic en un sitio vacío empieza un plano de simetría (2 clics: plano vertical por esa traza;
