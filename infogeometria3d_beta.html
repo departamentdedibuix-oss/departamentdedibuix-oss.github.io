@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.146.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.147.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.146.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.147.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.146.1', APP='infoGEOMETRIA3D';
+const VERSION='0.147.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -5013,6 +5013,7 @@ function oblHTML(){const m=OBL.m;let h=`<div class="tsub" style="margin-top:10px
 /* los rayos del ratón siguen la dirección oblicua (para coger y dibujar sobre lo que se ve) */
 {const R0=THREE.Raycaster.prototype.setFromCamera;THREE.Raycaster.prototype.setFromCamera=function(c,cam){if(cam&&cam.isOrthographicCamera&&cam.userData&&cam.userData.obl){const o=new THREE.Vector3(c.x,c.y,-1).unproject(cam),f=new THREE.Vector3(c.x,c.y,1).unproject(cam);this.ray.origin.copy(o);this.ray.direction.copy(f.sub(o).normalize());this.camera=cam;return;}return R0.call(this,c,cam);};}
 if(PROF.on()) try{window.__OBL={OBL,oblAct,oblActive,oblSh,oblQ,Nav};}catch(e){}
+var AXO_M=['iso','dim','tri'];
 /* ===== PERSPECTIVAS: desplegables de caballera y militar, perspectiva egipcia y bloque de perspectiva cónica (frontal 1 PF, oblicua 2 PF, aérea 3 PF) con las fugas a la vista ===== */
 Object.assign(L,{
  p_egi:['Egipcia','Egípcia','Egyptian'],pb_egi:['Perspectiva egipcia','Perspectiva egípcia','Egyptian projection'],
@@ -5077,7 +5078,7 @@ oblLabel=function(){const c=oblCfg(OBL.m);if(OBL.m==='egi') return t('pb_egi')+'
 function milAc(a){a=((+a%360)+360)%360;let x=a%180;if(x>90) x=180-x;return [x,90-x];}
 function milTxt(a){a=((+a%360)+360)%360;const [x,y]=milAc(a);return 'X '+x+'° · Y '+y+'°'+(a>90?' ('+t('mil_rot_s')+' '+a+'°)':'');}
 function selRow(lab,tt,arr,cur,key){return `<div class="trow oblsel" style="align-items:center" data-tip-text="${tt}"><span>${lab}</span><select class="tsel" data-sel="${key}">${arr.map(([v,l])=>`<option value="${v}"${Math.abs(+v-+cur)<3e-3||String(v)===String(cur)?' selected':''}>${l}</option>`).join('')}</select></div>`;}
-function oblBody(){const m=OBL.m;let h=`<div class="trow">`+['cab','mil','egi'].map(k=>`<button class="tbtn sq conb${m===k?' on':''}" data-tact="obl:${k}" data-tip-text="${t('tt_'+k)}">${OBL_IC[k]}<span>${t('p_'+k)}</span></button>`).join('')+'</div>';
+function oblBody(){const m=AXO_M.includes(OBL.m)?null:OBL.m;let h=`<div class="trow">`+['cab','mil','egi'].map(k=>`<button class="tbtn sq conb${m===k?' on':''}" data-tact="obl:${k}" data-tip-text="${t('tt_'+k)}">${OBL_IC[k]}<span>${t('p_'+k)}</span></button>`).join('')+'</div>';
  if(m){const c=oblCfg(m);
   h+=owHTML(m);if(m==='egi'){h+=`<div class="trow">${['alz','pla'].map(b=>`<button class="tbtn${c.base===b?' on':''}" style="flex:1;padding:4px 2px;font-size:12px" data-tact="egib:${b}" data-tip-text="${t('egi_base_tt')}">${t('egi_b_'+b)}</button>`).join('')}</div>`+selRow(t('egi_mode'),t('egi_mode_tt'),['alz','pla'].flatMap(b=>[0,90,180,270].map(d=>[b+':'+d,t(EGI_N[b][d])])),c.base+':'+c.dir,'egi:combo');}
   if(m==='cab') h+=selRow(t('cab_phi'),t('tt_cab_phi'),Array.from({length:24},(x,i)=>i*15).map(a=>[a,a+'°'+(a%90===0?' · '+t('p_egi').toLowerCase():'')]),cabPhi(c),'obl:phi');
@@ -5091,10 +5092,10 @@ function conQ(m){const c=conCfg(),th=rad(m==='fr'?0:c.rot),be=rad(m==='ae'?c.til
 function conHTML(){const c=conCfg(),m=CON.m;let h=`<div class="trow">`+['fr','ob','ae'].map(k=>`<button class="tbtn sq conb${m===k?' on':''}" data-tact="con:${k}" data-tip-text="${t('tt_con_'+k)}">${CON_IC[k]}<span>${t('con_'+k).replace(' · ','<br>')}</span></button>`).join('')+'</div>';
  if(CON.on&&m) h+=owConHTML();
  if(m!=='ae') h+=selRow(t('con_hz'),t('con_hz_tt'),[['b',t('con_hz_b')],['n',t('con_hz_n')],['g',t('con_hz_g')]],c.hz,'con:hz');
- if(m==='ob'||m==='ae') h+=selRow(t('con_rot'),t('con_rot_tt'),[15,30,45,60,75].map(a=>[a,a+'° / '+(90-a)+'°']),c.rot,'con:rot');
- h+=selRow(t('con_fov'),t('con_fov_tt'),[[30,'30° · '+t('con_tele')],[50,'50°'],[75,'75°'],[90,'90° · '+t('con_wide')]],c.fov,'con:fov');
- if(m==='ae') h+=selRow(t('con_tilt'),t('con_tilt_tt'),[[25,t('con_pic')+' 25°'],[35,t('con_pic')+' 35°'],[50,t('con_pic')+' 50°'],[65,t('con_pic')+' 65°'],[-25,t('con_cpic')+' 25°'],[-40,t('con_cpic')+' 40°']],c.tilt,'con:tilt');
- h+=`<label class="tchk" data-tip-text="${t('con_fug_tt')}"><input type="checkbox" data-sel="con:fug" ${c.fug?'checked':''}>${t('con_fug')}</label><label class="tchk" data-tip-text="${t('con_met_tt')}"><input type="checkbox" data-sel="con:met" ${c.met?'checked':''}>${t('con_met')}</label>`;if(CON.on) h+=`<p class="muted tnote">${t('con_note')}</p>`;return h;}
+ if(m==='ob'||m==='ae') h+=selRow(t('con_rot'),t('con_rot_tt'),conOpt([15,30,45,60,75].map(a=>[a,a+'° / '+(90-a)+'°']),c.rot,v=>axoA(v)),c.rot,'con:rot');
+ h+=selRow(t('con_fov'),t('con_fov_tt'),conOpt([[30,'30° · '+t('con_tele')],[50,'50°'],[75,'75°'],[90,'90° · '+t('con_wide')]],c.fov,v=>axoA(v)),c.fov,'con:fov');
+ if(m==='ae') h+=selRow(t('con_tilt'),t('con_tilt_tt'),conOpt([[25,t('con_pic')+' 25°'],[35,t('con_pic')+' 35°'],[50,t('con_pic')+' 50°'],[65,t('con_pic')+' 65°'],[-25,t('con_cpic')+' 25°'],[-40,t('con_cpic')+' 40°']],c.tilt,v=>(v<0?t('con_cpic'):t('con_pic'))+' '+axoA(Math.abs(v))),c.tilt,'con:tilt');
+ h+=`<label class="tchk" data-tip-text="${t('con_fug_tt')}"><input type="checkbox" data-sel="con:fug" ${c.fug?'checked':''}>${t('con_fug')}</label><label class="tchk" data-tip-text="${t('con_met_tt')}"><input type="checkbox" data-sel="con:met" ${c.met?'checked':''}>${t('con_met')}</label>`;if(CON.on) h+=conData()+`<p class="muted tnote">${t('con_hand')}</p>`;return h;}
 const CON_IC={fr:'<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"><rect x="3" y="7" width="9" height="9"/><path d="M3 7l4.500 4.500M12 7l-1.500 1.500M12 16l-1.500-1.500M3 16l4.500-4.500" stroke-dasharray="1.6 1.6"/><path d="M1.500 11.500h21"/><circle cx="21" cy="11.500" r="1" fill="currentColor"/></svg>',
  ob:'<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"><path d="M1.500 10h21"/><path d="M11 6v10M11 6l-5 2.500v6L11 16l6-2V8z"/><circle cx="2" cy="10" r="1" fill="currentColor"/><circle cx="22" cy="10" r="1" fill="currentColor"/></svg>',
  ae:'<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"><path d="M1.500 5h21"/><path d="M5 9l6-2.500 7 2.500-7 3zM5 9l4.500 8M11 12l1 9M18 9l-4.500 8"/><circle cx="12" cy="22" r="1" fill="currentColor"/></svg>'};
@@ -5172,14 +5173,14 @@ function conMetric(g,W,Hh,cam,VP,vp,prj,toS,LH){const cx=W/2,cy=Hh/2,dpx=(Hh/2)/
     {const xl=70,yl=A[1]+(xl-A[0])*dy/(Math.abs(dx)>1e-9?dx:1e-9);if(yl>20&&yl<Hh-20) lbl('LT',xl,yl-8,'#ff9127');}out.G=G;out.u=u;}}}
  return out;}
 /* ---------- planta pequeña del sistema: punto de vista, cono visual, cuadro y objeto ---------- */
-function conInset(g,W,Hh,cam,MET){let xr=W;try{const F=fitFree();xr=(F.x1+1)/2*W;}catch(e){}const bw=230,bh=170,bx=xr-bw-16,by=Hh-bh-110;if(bx<260||by<60) return;const Cw=Nav.pos(),f=Nav.fwd(),fh=new V3(f.x,f.y,0);if(fh.length()<1e-3) return;fh.normalize();
+function conInset(g,W,Hh,cam,MET){CON.ins=null;let xr=W;try{const F=fitFree();xr=(F.x1+1)/2*W;}catch(e){}const bw=230,bh=170,bx=xr-bw-16,by=Hh-bh-110;if(bx<260||by<60) return;const Cw=Nav.pos(),f=Nav.fwd(),fh=new V3(f.x,f.y,0);if(fh.length()<1e-3) return;fh.normalize();
  const hf=Math.atan(Math.tan(rad(cam.fov)/2)*cam.aspect),L2=[],pts=[[Cw.x,Cw.y]],H=(MV.hard||[]).slice(0,1500);for(const e of H){L2.push([e.a.x,e.a.y,e.b.x,e.b.y]);pts.push([e.a.x,e.a.y],[e.b.x,e.b.y]);}
  const dist=Nav.dist*Math.max(0.2,fh.dot(f)/1),u=new V3(-fh.y,fh.x,0),Pc=[Cw.x+fh.x*Nav.dist,Cw.y+fh.y*Nav.dist],half=Nav.dist*Math.tan(hf),Q1=[Pc[0]+u.x*half,Pc[1]+u.y*half],Q2=[Pc[0]-u.x*half,Pc[1]-u.y*half];pts.push(Q1,Q2);void dist;
- let x0=1e18,x1=-1e18,y0=1e18,y1=-1e18;for(const p of pts){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}const m=16,sc=Math.min((bw-2*m)/Math.max(1,x1-x0),(bh-2*m-14)/Math.max(1,y1-y0)),ox=bx+m+((bw-2*m)-(x1-x0)*sc)/2,oy=by+m+14+((bh-2*m-14)-(y1-y0)*sc)/2,X=p=>[ox+(p[0]-x0)*sc,oy+(p[1]-y0)*sc];
+ let x0=1e18,x1=-1e18,y0=1e18,y1=-1e18;for(const p of pts){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}let m=16,sc=Math.min((bw-2*m)/Math.max(1,x1-x0),(bh-2*m-14)/Math.max(1,y1-y0)),ox=bx+m+((bw-2*m)-(x1-x0)*sc)/2,oy=by+m+14+((bh-2*m-14)-(y1-y0)*sc)/2,X=p=>[ox+(p[0]-x0)*sc,oy+(p[1]-y0)*sc];if(CON.insFix){({sc,ox,oy,x0,y0}=CON.insFix);}
  g.save();g.fillStyle='rgba(24,26,30,.88)';g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=1;g.beginPath();g.roundRect?g.roundRect(bx,by,bw,bh,8):g.rect(bx,by,bw,bh);g.fill();g.stroke();
  g.fillStyle='#ff9127';g.font='700 11px system-ui,sans-serif';g.fillText(t('con_pl').toUpperCase(),bx+10,by+16);
  g.beginPath();g.rect(bx+1,by+20,bw-2,bh-21);g.clip();
- /* cono visual */const pv=X([Cw.x,Cw.y]),a=X(Q1),b=X(Q2);g.fillStyle='rgba(255,145,39,.08)';g.beginPath();g.moveTo(pv[0],pv[1]);g.lineTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.closePath();g.fill();g.strokeStyle='rgba(255,145,39,.55)';g.setLineDash([4,3]);g.beginPath();g.moveTo(pv[0],pv[1]);g.lineTo(a[0],a[1]);g.moveTo(pv[0],pv[1]);g.lineTo(b[0],b[1]);g.stroke();
+ /* cono visual */const pv=X([Cw.x,Cw.y]),a=X(Q1),b=X(Q2);CON.ins={bx,by,bw,bh,ox,oy,sc,x0,y0,pv,a,b};g.fillStyle='rgba(255,145,39,.08)';g.beginPath();g.moveTo(pv[0],pv[1]);g.lineTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.closePath();g.fill();g.strokeStyle='rgba(255,145,39,.55)';g.setLineDash([4,3]);g.beginPath();g.moveTo(pv[0],pv[1]);g.lineTo(a[0],a[1]);g.moveTo(pv[0],pv[1]);g.lineTo(b[0],b[1]);g.stroke();
  /* eje principal y distancia */const pc=X(Pc);g.setLineDash([2,3]);g.strokeStyle='rgba(226,230,236,.7)';g.beginPath();g.moveTo(pv[0],pv[1]);g.lineTo(pc[0],pc[1]);g.stroke();g.setLineDash([]);
  /* objeto */g.strokeStyle='#c9ced6';g.lineWidth=1;g.beginPath();for(const l of L2){const p=X([l[0],l[1]]),q=X([l[2],l[3]]);g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);}g.stroke();
  /* cuadro */g.strokeStyle='#e8eaee';g.lineWidth=2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
@@ -5214,17 +5215,19 @@ function owSVG(m,e){const P=owProj(e),S2=OW.S,Hs=OW_HOUSE,isC=e.t==='cab',L1=1.4
  /* los ejes no se acortan con la reducción: misma longitud siempre (las letras no se mueven) */const AE=v=>{const q=P(v),l=Math.hypot(q[0],q[1])||1;return [O[0]+q[0]/l*S2*L1,O[1]-q[1]/l*S2*L1];};
  const axes=(dash)=>{let h='';for(const [v,col] of [[[1,0,0],CON_COL.x],[[0,0,1],CON_COL.z],[[0,1,0],CON_COL.y]]){const E=AE(v);h+=`<line x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(E[0])}" y2="${f(E[1])}" stroke="${col}" stroke-width="${dash?1.1:2}" stroke-linecap="round"${dash?' stroke-dasharray="4 3"':''}/>`;}return h;};
  /* ángulo recto en el plano que se ve en verdadera magnitud: XZ en caballera, XY en militar (arco y punto) */
- {const ua=P(isC?[0,0,1]:[1,0,0]),ub=P(isC?[1,0,0]:[0,1,0]),n=v=>{const l=Math.hypot(v[0],v[1])||1;return [v[0]/l,-v[1]/l];},A=n(ua),B=n(ub),r=13,a0=Math.atan2(A[1],A[0]),a1=Math.atan2(B[1],B[0]);let da=a1-a0;while(da>Math.PI) da-=2*Math.PI;while(da<-Math.PI) da+=2*Math.PI;
+ if(e.t!=='axo'){const ua=P(isC?[0,0,1]:[1,0,0]),ub=P(isC?[1,0,0]:[0,1,0]),n=v=>{const l=Math.hypot(v[0],v[1])||1;return [v[0]/l,-v[1]/l];},A=n(ua),B=n(ub),r=13,a0=Math.atan2(A[1],A[0]),a1=Math.atan2(B[1],B[0]);let da=a1-a0;while(da>Math.PI) da-=2*Math.PI;while(da<-Math.PI) da+=2*Math.PI;
   const p0=[O[0]+A[0]*r,O[1]+A[1]*r],p1=[O[0]+B[0]*r,O[1]+B[1]*r],mid=a0+da/2;g+=`<path d="M${f(p0[0])} ${f(p0[1])}A${r} ${r} 0 0 ${da>0?1:0} ${f(p1[0])} ${f(p1[1])}" fill="none" style="stroke:var(--txt)" stroke-width="1.1"/><circle cx="${f(O[0]+Math.cos(mid)*r*0.5)}" cy="${f(O[1]+Math.sin(mid)*r*0.5)}" r="1.05" style="fill:var(--txt)"/>`;}
  /* los ejes van siempre por detrás de la casita; el botón muestra u oculta en discontinua el tramo que ella tapa */const front=owAxF();g+=axes(false); /* escalas: una marca cada 0,2 en cada eje; en el eje reducido salen más juntas */
  {let tk='';for(const v of [[1,0,0],[0,1,0],[0,0,1]]){const q=P(v),ln=Math.hypot(q[0],q[1]);if(ln<0.05) continue;const ux=q[0]/ln,uy=-q[1]/ln,nx=-uy,ny=ux;for(let i=1;i*0.2*ln<=L1-0.05;i++){const T=X(v.map(c=>c*i*0.2)),hl=i%5===0?4.5:2.6;tk+=`M${f(T[0]-nx*hl)} ${f(T[1]-ny*hl)}L${f(T[0]+nx*hl)} ${f(T[1]+ny*hl)}`;}}g+=`<path d="${tk}" fill="none" style="stroke:var(--txt)" stroke-width="1" opacity=".75"/>`;}
 
+ if(e.t==='axo') g+=axoBack(m,e,P,X,AE,O,f);
  const VIS=new Set();if(owHouseOn()) for(const F of Hs.F){const q=F.v.map(i=>X(Hs.V[i]));let Ar=0;for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length];Ar+=a[0]*b[1]-b[0]*a[1];}if(Ar<=1e-6) continue;VIS.add(F.n);
   g+=`<polygon points="${q.map(p=>f(p[0])+','+f(p[1])).join(' ')}" fill="${F.c}" stroke="#222" stroke-width="1" stroke-linejoin="round"/>`;
   if(F.n==='front'){const d2=Hs.d,dr=[[0.4,d2,0],[0.6,d2,0],[0.6,d2,0.38],[0.4,d2,0.38]].map(X);g+=`<polygon points="${dr.map(p=>f(p[0])+','+f(p[1])).join(' ')}" fill="#6d645f" stroke="#222" stroke-width="1"/>`;}}
  if(front&&owHouseOn()) g+=axes(true);
- /* letras de los ejes, fijas junto a su punta (la del eje con tirador, a un lado, para que el tirador no la tape) */const hAx=m==='egi'?'':isC?'Y':'X',Cc0=X([0.5,0.4,0.4]);for(const [v,col,lab] of [[[1,0,0],CON_COL.x,'X'],[[0,0,1],CON_COL.z,'Z'],[[0,1,0],CON_COL.y,'Y']]){const E=AE(v),dx=E[0]-O[0],dy=E[1]-O[1],l=Math.hypot(dx,dy);if(l<6) continue;let lx=E[0]+dx/l*11,ly=E[1]+dy/l*11;if(lab===hAx){let nx=-dy/l,ny=dx/l;if((E[0]+nx*14-Cc0[0])*nx+(E[1]+ny*14-Cc0[1])*ny>0){nx=-nx;ny=-ny;}lx=E[0]+nx*15;ly=E[1]+ny*15;}g+=`<text x="${f(lx)}" y="${f(ly+4)}" fill="${col}" style="stroke:none" font-size="11.5" font-weight="400" text-anchor="middle">${lab}</text>`;}
+ /* letras de los ejes, fijas junto a su punta (la del eje con tirador, a un lado, para que el tirador no la tape) */const hAx=m==='egi'?'':e.t==='axo'?(m==='iso'?'':'XY'):isC?'Y':'X',Cc0=X([0.5,0.4,0.4]);for(const [v,col,lab] of [[[1,0,0],CON_COL.x,'X'],[[0,0,1],CON_COL.z,'Z'],[[0,1,0],CON_COL.y,'Y']]){const E=AE(v),dx=E[0]-O[0],dy=E[1]-O[1],l=Math.hypot(dx,dy);if(l<6) continue;let lx=E[0]+dx/l*11,ly=E[1]+dy/l*11;if(hAx&&hAx.includes(lab)){let nx=-dy/l,ny=dx/l;if((E[0]+nx*14-Cc0[0])*nx+(E[1]+ny*14-Cc0[1])*ny>0){nx=-nx;ny=-ny;}lx=E[0]+nx*15;ly=E[1]+ny*15;}g+=`<text x="${f(lx)}" y="${f(ly+4)}" fill="${col}" style="stroke:none" font-size="11.5" font-weight="400" text-anchor="middle">${lab}</text>`;}
  g+=`<circle cx="${f(O[0])}" cy="${f(O[1])}" r="2.6" style="fill:var(--txt)"/>`;
+ if(e.t==='axo'){g=axoOver(m,e,g,P,X,AE,O,f);return {svg:g,O,P,X};}
  let ang=null,kh=null,angTxt='';
  if(isC){/* el tirador del ángulo, al final del eje Y positivo: el eje no se acorta con la reducción */const ph=rad(e.phi);ang=[O[0]+Math.cos(ph)*S2*L1,O[1]+Math.sin(ph)*S2*L1];angTxt=e.phi+'°';kh=X([0,Hs.d,0]);}
  else{if(m==='mil'){ang=AE([1,0,0]);angTxt=milTxt(e.a);}kh=X([0,0,Hs.h]);}
@@ -5242,7 +5245,7 @@ function owSVG(m,e){const P=owProj(e),S2=OW.S,Hs=OW_HOUSE,isC=e.t==='cab',L1=1.4
   /* la etiqueta de la reducción, a un lado del eje, por el lado contrario a la casita */const ad=isC?[Math.cos(rad(e.phi)),Math.sin(rad(e.phi))]:[0,-1];let nx=-ad[1],ny=ad[0];const Cc=X([0.5,0.4,0.4]);if((kh[0]+nx*16-Cc[0])*nx+(kh[1]+ny*16-Cc[1])*ny<0){nx=-nx;ny=-ny;}
   g+=owPill(kh[0]+nx*15,kh[1]+ny*15+4,'red. '+oblKL(e.k),'#ff9127',nx>0.35?'start':nx<-0.35?'end':'middle');}
  return {svg:g,O,P,X};}
-function owHTML(m){const e=oblEff(m),r=owSVG(m,e),fr=owAxF();return `<div class="owbox"><svg class="ow" data-ow="${m}" viewBox="0 0 ${OW.W} ${OW.H}">${r.svg}</svg><div class="owtools"><button class="owbt${fr?' on':''}" data-owax="1" data-tip-text="${t('ow_ax')}"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M5 19h14M5 19V5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5"/></svg></button>${m!=='egi'?`<button class="owbt${owArcOn()?' on':''}" data-owarc="1" data-tip-text="${t('ow_arc')}"><svg viewBox="0 0 24 24"><path d="M4 19h16M4 19L16 7M11 19a7 7 0 0 0-2.1-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}<button class="owbt${owHouseOn()?' on':''}" data-owhouse="1" data-tip-text="${t('ow_house')}"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10zM10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="owbt" data-owrst="${m}" data-tip-text="${t('ow_reset')}">↺</button></div></div>`;}
+function owHTML(m){const e=oblEff(m),r=owSVG(m,e),fr=owAxF();return `<div class="owbox"><svg class="ow" data-ow="${m}" viewBox="0 0 ${OW.W} ${OW.H}">${r.svg}</svg><div class="owtools"><button class="owbt${fr?' on':''}" data-owax="1" data-tip-text="${t('ow_ax')}"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M5 19h14M5 19V5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5"/></svg></button>${m!=='egi'?`<button class="owbt${owArcOn()?' on':''}" data-owarc="1" data-tip-text="${t('ow_arc')}"><svg viewBox="0 0 24 24"><path d="M4 19h16M4 19L16 7M11 19a7 7 0 0 0-2.1-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}${AXO_M.includes(m)?`<button class="owbt${owTriOn()?' on':''}" data-owtri="1" data-tip-text="${t('ow_tri')}"><svg viewBox="0 0 24 24"><path d="M12 3.5L21 19.5H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 3.5V12l-9 7.5M12 12l9 7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2"/></svg></button>`:''}<button class="owbt${owHouseOn()?' on':''}" data-owhouse="1" data-tip-text="${t('ow_house')}"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10zM10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="owbt" data-owrst="${m}" data-tip-text="${t('ow_reset')}">↺</button></div></div>`;}
 function owRedraw(svg,m,e){const r=owSVG(m,e);svg.innerHTML=r.svg;}
 /* del arrastre a valores: cada tirador cambia una sola cosa */
 function owFromDrag(m,h,px,py,e0){const e=Object.assign({},e0),r=owSVG(m,e0),O=r.O,vx=(px-O[0])/OW.S,vy=(py-O[1])/OW.S;/* vy hacia abajo, como en pantalla */
@@ -5291,12 +5294,12 @@ if(!document.getElementById('owCss')){const st=document.createElement('style');s
 Object.assign(L,{p_die:['Sistema diédrico','Sistema dièdric','Dihedral system'],die_sub:['Laboratorio diédrico · triedro de Monge','Laboratori dièdric · tríedre de Monge','Dihedral lab · Monge trihedron'],die_on:['triedro','tríedre','trihedron'],
  tt_vsec:['Pulsa para <b>desplegar</b> o <b>plegar</b> esta sección','Prem per a <b>desplegar</b> o <b>plegar</b> aquesta secció','Click to <b>expand</b> or <b>collapse</b> this section'],
  tt_vsub:['Pulsa para <b>desplegar</b> esta sección; la que estuviera abierta se pliega sola (solo una a la vez)','Prem per a <b>desplegar</b> aquesta secció; la que estiguera oberta es plega sola (només una alhora)','Click to <b>expand</b> this section; the open one folds by itself (one at a time)']});
-function vsecS(){if(!S.vtop||typeof S.vtop!=='object') S.vtop={vis:true,sis:true};if(typeof S.vsub!=='string') S.vsub=OBL.m?'obl':(CON.on&&CON.m?'con':'');return S;}
+function vsecS(){if(!S.vtop||typeof S.vtop!=='object') S.vtop={vis:true,sis:true};if(typeof S.vsub!=='string') S.vsub=OBL.m?(AXO_M.includes(OBL.m)?'axo':'obl'):(CON.on&&CON.m?'con':'');return S;}
 const VTRI='<svg class="vtri" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 .7L9.6 5 2.2 9.3z"/></svg>';
 window.vsec=function(id,lv,title,sum,on,body){vsecS();const open=lv===1?S.vtop[id]!==false:S.vsub===id;
  return `<div class="vsec vl${lv}${open?' open':''}" data-vsec="${id}"><button type="button" class="vhd" data-vsec-t="${id}" data-tip-text="${t(lv===1?'tt_vsec':'tt_vsub')}">${VTRI}<span class="vtt">${title}</span>${sum?`<small class="vsum">${sum}</small>`:''}${on?'<b class="vdot"></b>':''}</button><div class="vbd"><div class="vin">${body}</div></div></div>`;};
-function oblSum(){return OBL.m?t('p_'+OBL.m):'';}
-oblHTML=function(){return vsec('obl',2,t('p_obl'),oblSum(),!!OBL.m,oblBody())+vsec('con',2,t('p_con'),CON.on&&CON.m?t('con_'+CON.m).split(' · ').pop():'',!!(CON.on&&CON.m),conHTML());};
+function oblSum(){return OBL.m&&!AXO_M.includes(OBL.m)?t('p_'+OBL.m):'';}
+oblHTML=function(){const ax=AXO_M.includes(OBL.m);return vsec('obl',2,t('p_obl'),oblSum(),!!OBL.m&&!ax,oblBody())+vsec('axo',2,t('p_axo'),ax?t('ax_'+OBL.m):'',ax,axoBody())+vsec('con',2,t('p_con'),CON.on&&CON.m?t('con_'+CON.m).split(' · ').pop():'',!!(CON.on&&CON.m),conHTML());};
 window.sisSum=function(labOn){return OBL.m?t('p_'+OBL.m):(CON.on&&CON.m?t('con_'+CON.m).split(' · ').pop():(labOn?t('die_on'):''));};
 /* plegar / desplegar sin redibujar el panel (así el triángulo gira con su animación) */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vsec-t]');if(!b) return;e.preventDefault();e.stopPropagation();vsecS();
@@ -5306,7 +5309,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  try{saveS();}catch(_){}try{snd();}catch(_){}},true);
 /* al activar una perspectiva con su botón, su sección se despliega sola */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tact]');if(!b) return;const a=b.dataset.tact;let id='';
- if(/^obl:(cab|mil|egi)$/.test(a)) id='obl';else if(/^con:(fr|ob|ae)$/.test(a)) id='con';else if(a==='lab:on') id='die';
+ if(/^obl:(cab|mil|egi)$/.test(a)) id='obl';else if(/^obl:(iso|dim|tri)$/.test(a)) id='axo';else if(/^con:(fr|ob|ae)$/.test(a)) id='con';else if(a==='lab:on') id='die';
  if(id){vsecS();S.vsub=id;S.vtop.sis=true;try{saveS();}catch(_){}}},true);
 (function(){const st=document.createElement('style');st.textContent=`
 #tray .vfix{position:sticky;top:0;z-index:6;background:var(--panel);margin:-10px -12px 0;padding:10px 12px 10px;border-bottom:1px solid var(--line);box-shadow:0 6px 8px -8px rgba(0,0,0,.55)}
@@ -5358,6 +5361,148 @@ function grpInfo(ids){const m=App.model,many=ids.length>3;const esc=x=>String(x|
  return head+h;}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gcard-t]');if(!b) return;e.preventDefault();e.stopPropagation();const c=b.parentElement,o=!c.classList.contains('open');GOPEN[b.dataset.gcardT]=o;c.classList.toggle('open',o);try{snd();}catch(_){}},true);
 (function(){const st=document.createElement('style');st.textContent=`#tray .kvs{grid-column:1/-1;margin-top:6px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--mut)}#tray .kvs+b{display:none}#tray .gcard .kv span svg{width:13px;height:13px;vertical-align:-2px;opacity:.7}#tray .gcard .kv{margin-bottom:0}`;document.head.appendChild(st);})();
+
+/* ================= AXONOMETRÍA ORTOGONAL: isométrica, dimétrica y trimétrica =================
+   Proyección cilíndrica ortogonal sobre un plano (el cuadro) oblicuo a los tres ejes. Se fija con los ángulos que forman
+   en el dibujo los dos ejes horizontales con la horizontal: αI (eje de la izquierda) y αD (el de la derecha); Z queda vertical.
+   tg αI · tg αD = sen²φ  y  tg αD / tg αI = tg²θ   (φ: altura del punto de vista sobre el plano XY; θ: su azimut) */
+Object.assign(L,{p_axo:['Axonometría ortogonal','Axonometria ortogonal','Orthographic axonometry'],ax_iso:['Isométrica','Isomètrica','Isometric'],ax_dim:['Dimétrica','Dimètrica','Dimetric'],ax_tri:['Trimétrica','Trimètrica','Trimetric'],
+ pb_iso:['Axonometría isométrica','Axonometria isomètrica','Isometric axonometry'],pb_dim:['Axonometría dimétrica','Axonometria dimètrica','Dimetric axonometry'],pb_tri:['Axonometría trimétrica','Axonometria trimètrica','Trimetric axonometry'],
+ tt_ax_iso:['<b>Isométrica</b><br>El cuadro corta a los tres ejes a la misma distancia: el triángulo de trazas es equilátero, los ejes forman 120° entre sí y los tres se reducen igual (0,816).<br><i>En el dibujo isométrico se toman las medidas sin reducir: es la misma figura, 1,22 veces mayor.</i>','<b>Isomètrica</b><br>El quadre talla els tres eixos a la mateixa distància: el triangle de traces és equilàter, els eixos formen 120° entre si i els tres es redueixen igual (0,816).<br><i>En el dibuix isomètric es prenen les mesures sense reduir: és la mateixa figura, 1,22 vegades major.</i>','<b>Isometric</b><br>The picture plane cuts the three axes at the same distance: the trace triangle is equilateral, the axes are 120° apart and all three shrink the same (0.816).<br><i>An isometric drawing uses true lengths: the same figure, 1.22 times bigger.</i>'],
+ tt_ax_dim:['<b>Dimétrica</b><br>Dos ejes se reducen igual y el tercero distinto: el triángulo de trazas es isósceles. La más usada, la DIN 5: ángulos de 7° y 42°, reducciones 1 : ½ : 1.','<b>Dimètrica</b><br>Dos eixos es redueixen igual i el tercer diferent: el triangle de traces és isòsceles. La més usada, la DIN 5: angles de 7° i 42°, reduccions 1 : ½ : 1.','<b>Dimetric</b><br>Two axes shrink the same and the third differently: the trace triangle is isosceles. The usual one, DIN 5: angles 7° and 42°, ratios 1 : ½ : 1.'],
+ tt_ax_tri:['<b>Trimétrica</b><br>Los tres ejes se reducen distinto: el triángulo de trazas es escaleno. Arrastra los dos tiradores para elegir los ángulos.','<b>Trimètrica</b><br>Els tres eixos es redueixen diferent: el triangle de traces és escalé. Arrossega els dos tiradors per a triar els angles.','<b>Trimetric</b><br>All three axes shrink differently: the trace triangle is scalene. Drag both handles to choose the angles.'],
+ axo_pre:['Tipo','Tipus','Type'],axo_pre_tt:['Dimétricas habituales: la DIN 5 (7° y 42°) y las simétricas, con los dos ejes horizontales iguales','Dimètriques habituals: la DIN 5 (7° i 42°) i les simètriques, amb els dos eixos horitzontals iguals','Usual dimetric views: DIN 5 (7° and 42°) and the symmetric ones, with both horizontal axes equal'],axo_cus:['a medida','a mida','custom'],
+ axo_aI:['Eje izquierdo','Eix esquerre','Left axis'],axo_aD:['Eje derecho','Eix dret','Right axis'],axo_a_tt:['Ángulo del eje con la horizontal. Los dos juntos no pueden pasar de 90°','Angle de l’eix amb l’horitzontal. Els dos junts no poden passar de 90°','Angle of the axis with the horizontal. Together they cannot exceed 90°'],
+ axo_vp:['Punto de vista','Punt de vista','Viewpoint'],axo_vp_tt:['Desde qué lado se mira el triedro: la planta gira de 90° en 90°; desde abajo se ve la pieza por debajo','Des de quin costat es mira el tríedre: la planta gira de 90° en 90°; des de baix es veu la peça per davall','Which side the trihedron is seen from: the plan turns 90° at a time; from below you see the underside'],
+ axo_up:['desde arriba','des de dalt','from above'],axo_lo:['desde abajo','des de baix','from below'],
+ axo_k:['Coeficientes de reducción','Coeficients de reducció','Reduction ratios'],axo_ang:['Ángulos entre ejes','Angles entre eixos','Angles between axes'],axo_prop:['proporción','proporció','ratio'],
+ axo_k_tt:['Cuánto mide en el dibujo 1 m de cada eje (la proyección acorta). Las marcas de los ejes del gráfico, cada 0,2 m, lo muestran','Quant mesura en el dibuix 1 m de cada eix (la projecció acurta). Les marques dels eixos del gràfic, cada 0,2 m, ho mostren','How long 1 m of each axis looks in the drawing (projection shortens it). The ticks on the axes, every 0.2 m, show it'],
+ ow_tri:['Triángulo de trazas: donde el cuadro corta a los tres ejes. Los ejes son sus alturas y el origen, su ortocentro','Triangle de traces: on el quadre talla els tres eixos. Els eixos són les seues altures i l’origen, el seu ortocentre','Trace triangle: where the picture plane cuts the three axes. The axes are its altitudes and the origin is its orthocentre'],
+ ow_tt_ax:['Arrastra para cambiar el ángulo de este eje con la horizontal','Arrossega per a canviar l’angle d’aquest eix amb l’horitzontal','Drag to change this axis’s angle with the horizontal']});
+function owTriOn(){try{return S.owTri!==false;}catch(e){return true;}}
+const AXO_DIM=[{L:7.18,R:41.41,pr:'LV',n:'7° / 42° · DIN 5'},{L:41.41,R:7.18,pr:'RV',n:'42° / 7° · DIN 5'},{L:15,R:15,pr:'LR',n:'15° / 15°'},{L:10,R:10,pr:'LR',n:'10° / 10°'},{L:20,R:20,pr:'LR',n:'20° / 20°'},{L:25,R:25,pr:'LR',n:'25° / 25°'}];
+function axoCfg(m){const D={iso:{q:0,lo:false},dim:{L:7.18,R:41.41,pr:'LV',q:0,lo:false},tri:{L:15,R:30,q:0,lo:false}};S.axo=S.axo&&typeof S.axo==='object'?S.axo:{};for(const k of AXO_M) S.axo[k]=Object.assign({},D[k],S.axo[k]||{});return S.axo[m];}
+/* ángulos (grados) → azimut y altura del punto de vista (radianes), sin el giro de la planta */
+function axoTP(Lg,Rg){const tl=Math.tan(rad(Math.max(0.05,Lg))),tr=Math.tan(rad(Math.max(0.05,Rg)));return {th:Math.atan(Math.sqrt(tr/tl)),ph:Math.asin(Math.min(0.99999,Math.sqrt(tl*tr)))};}
+/* coeficientes del eje izquierdo, del derecho y del vertical */
+function axoK(Lg,Rg){const {th,ph}=axoTP(Lg,Rg),ex=Math.cos(ph)*Math.cos(th),ey=Math.cos(ph)*Math.sin(th),ez=Math.sin(ph);return {L:Math.sqrt(1-ex*ex),R:Math.sqrt(1-ey*ey),V:Math.sqrt(1-ez*ez)};}
+/* dimétrica: dado un ángulo, el otro sale de que dos coeficientes sean iguales */
+function axoSolve(pr,side,val){if(pr==='LR') return val;const f=o=>{const K=side==='L'?axoK(val,o):axoK(o,val);return pr==='LV'?K.L-K.V:K.R-K.V;};let a=0.2,b=Math.max(0.3,89.6-val),fa=f(a),fb=f(b);if(fa*fb>0) return Math.abs(fa)<Math.abs(fb)?a:b;for(let i=0;i<60;i++){const c=(a+b)/2,fc=f(c);if(fa*fc<=0){b=c;fb=fc;}else{a=c;fa=fc;}}return (a+b)/2;}
+const oblCfgA=oblCfg;oblCfg=function(m){return AXO_M.includes(m)?axoCfg(m):oblCfgA(m);};
+const oblEffA=oblEff;oblEff=function(m,c){if(!AXO_M.includes(m)) return oblEffA(m,c);c=c||axoCfg(m);const Lg=m==='iso'?30:c.L,Rg=m==='iso'?30:c.R,tp=axoTP(Lg,Rg);return {t:'axo',m,L:Lg,R:Rg,th:tp.th+(+c.q||0)*Math.PI/2,ph:c.lo?-tp.ph:tp.ph,k:1,pr:c.pr};};
+const oblQeA=oblQe;oblQe=function(e){if(e.t!=='axo') return oblQeA(e);return quatLook(new V3(Math.cos(e.ph)*Math.cos(e.th),Math.cos(e.ph)*Math.sin(e.th),Math.sin(e.ph)),new V3(0,0,1));};
+const oblSheA=oblShe;oblShe=function(e){return e.t==='axo'?[0,0]:oblSheA(e);};
+function axoA(v){const r=Math.round(v*10)/10;return (Math.abs(r-Math.round(r))<0.05?String(Math.round(r)):String(r).replace('.',','))+'°';}
+const oblLabelA=oblLabel;oblLabel=function(){const m=OBL.m;if(!AXO_M.includes(m)) return oblLabelA();const e=oblEff(m);const c=axoCfg(m);return t('pb_'+m)+(m==='iso'?'':' · '+axoA(e.L)+' / '+axoA(e.R))+((+c.q||0)||c.lo?' · '+t(c.lo?'axo_lo':'axo_up')+' '+(+c.q||0)*90+'°':'');};
+/* qué eje queda a la izquierda, a la derecha y en vertical en el dibujo */
+/* de cada eje horizontal se toma el tramo que baja (o que sube, si se mira desde abajo): al girar la planta puede ser el negativo */
+function axoSides(P,ph){const dn=v=>{const q=P(v);return (q[1]>0)===((ph==null?1:ph)>=0)?v.map(c=>-c):v;},vx=dn([1,0,0]),vy=dn([0,1,0]),xl=P(vx)[0]<P(vy)[0];return {L:xl?vx:vy,R:xl?vy:vx};}
+/* lo propio de la axonometría en el gráfico: triángulo de trazas, ángulos con la horizontal y los dos tiradores */
+function axoBack(m,e,P,X,AE,O,f){let g='';const S2=OW.S,ev=[Math.cos(e.ph)*Math.cos(e.th),Math.cos(e.ph)*Math.sin(e.th),Math.sin(e.ph)],sd=axoSides(P,e.ph),up=e.ph>=0?1:-1;
+ if(owTriOn()){/* el cuadro e·p = d corta a los ejes en d/e_k; se escala para que quepa */const ck=[0,1,2].map(i=>Math.sqrt(Math.max(0,1-ev[i]*ev[i]))),pl=[0,1,2].map(i=>ck[i]/Math.max(1e-3,Math.abs(ev[i]))),mx=Math.max(...pl),mn=Math.min(...pl),d=Math.min(1.36/mn,3.2/mx);/* el vértice más cercano, cerca de la punta de su eje; los otros pueden salirse del marco */
+  const T=[0,1,2].map(i=>{const v=[0,0,0];v[i]=d/(Math.abs(ev[i])<1e-3?1e-3*Math.sign(ev[i]||1):ev[i]);return X(v);});
+  g+=`<clipPath id="owclip"><rect x="1" y="1" width="${OW.W-2}" height="${OW.H-2}" rx="8"/></clipPath><g clip-path="url(#owclip)"><title>${t('ow_tri')}</title><polygon points="${T.map(p=>f(p[0])+','+f(p[1])).join(' ')}" style="fill:color-mix(in srgb,var(--acc) 9%,transparent);stroke:var(--acc)" stroke-width="1.3" stroke-linejoin="round"/>`;
+  /* cada eje, prolongado más allá del origen, cae perpendicular al lado opuesto: es una altura (marca de ángulo recto en el pie) */
+  const col=[CON_COL.x,CON_COL.y,CON_COL.z];for(let i=0;i<3;i++){const A=T[(i+1)%3],B=T[(i+2)%3],bx=B[0]-A[0],by=B[1]-A[1],bl=Math.hypot(bx,by)||1,ux=bx/bl,uy=by/bl,tt=(O[0]-A[0])*ux+(O[1]-A[1])*uy,H=[A[0]+ux*tt,A[1]+uy*tt];
+   g+=`<line x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(H[0])}" y2="${f(H[1])}" stroke="${col[i]}" stroke-width="1" stroke-dasharray="3 2.5" opacity=".85"/>`;
+   const nx=O[0]-H[0],ny=O[1]-H[1],nl=Math.hypot(nx,ny)||1,vx=nx/nl*5,vy=ny/nl*5,wx=ux*5,wy=uy*5;g+=`<path d="M${f(H[0]+vx)} ${f(H[1]+vy)}l${f(wx)} ${f(wy)}l${f(-vx)} ${f(-vy)}" fill="none" style="stroke:var(--acc)" stroke-width="1"/>`;}
+  g+='</g>';}
+ /* horizontal por el origen y el ángulo de cada eje horizontal con ella */
+ if(owArcOn()){g+=`<line x1="${f(O[0]-S2*1.55)}" y1="${f(O[1])}" x2="${f(O[0]+S2*1.55)}" y2="${f(O[1])}" style="stroke:var(--txt)" stroke-width=".8" stroke-dasharray="3 3" opacity=".45"/>`;
+  for(const [v,val,r,sgn] of [[sd.L,e.L,54,-1],[sd.R,e.R,54,1]]){const E=AE(v),dx=E[0]-O[0],dy=E[1]-O[1],l=Math.hypot(dx,dy)||1,a1=Math.atan2(dy/l,dx/l),a0=sgn>0?0:Math.PI;let da=a1-a0;while(da>Math.PI) da-=2*Math.PI;while(da<-Math.PI) da+=2*Math.PI;if(Math.abs(da)<0.02) continue;const col=v[0]?CON_COL.x:CON_COL.y;
+   g+=`<path d="M${f(O[0]+Math.cos(a0)*r)} ${f(O[1]+Math.sin(a0)*r)}A${r} ${r} 0 0 ${da>0?1:0} ${f(O[0]+Math.cos(a1)*r)} ${f(O[1]+Math.sin(a1)*r)}" fill="none" stroke="${col}" stroke-width="1.2"/>`;g+=owPill(O[0]+sgn*(r+6),O[1]-9*up,axoA(val),col,sgn>0?'start':'end');}}
+ return g;}
+function axoOver(m,e,g,P,X,AE,O,f){const sd=axoSides(P,e.ph);
+ /* si el tramo es el negativo del eje, se dibuja en discontinua para que el tirador tenga su línea */
+ for(const v of [sd.L,sd.R]) if(v[0]<0||v[1]<0){const E=AE(v);g+=`<line x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(E[0])}" y2="${f(E[1])}" stroke="${v[0]?CON_COL.x:CON_COL.y}" stroke-width="1.3" stroke-dasharray="4 3"/><text x="${f(E[0]+(E[0]-O[0])*0.1)}" y="${f(E[1]+(E[1]-O[1])*0.1+14)}" fill="${v[0]?CON_COL.x:CON_COL.y}" font-size="10.5" text-anchor="middle" style="stroke:none">−${v[0]?'X':'Y'}</text>`;}
+ /* tiradores en la punta de los dos ejes horizontales (en la isométrica no hay: es fija) */
+ if(m!=='iso') for(const [v,h] of [[sd.L,'aI'],[sd.R,'aD']]){const E=AE(v),col=v[0]?CON_COL.x:CON_COL.y;g+=`<circle class="owh" data-owh="${h}" cx="${f(E[0])}" cy="${f(E[1])}" r="8" fill="${col}" stroke="#fff" stroke-width="2"><title>${t('ow_tt_ax')}</title></circle>`;}
+ return g;}
+/* arrastre: el ángulo del eje con la horizontal (por debajo si se mira desde arriba, por encima si desde abajo) */
+const owFromDragA=owFromDrag;owFromDrag=function(m,h,px,py,e0){if(!e0||e0.t!=='axo') return owFromDragA(m,h,px,py,e0);const e=Object.assign({},e0),O=[OW.W/2,OW.H/2+6],vx=px-O[0],vy=(py-O[1])*(e0.ph>=0?1:-1);
+ let a=h==='aI'?Math.atan2(vy,-vx):Math.atan2(vy,vx);a=a*180/Math.PI;a=Math.round(Math.max(1,Math.min(88,a)));const side=h==='aI'?'L':'R',oth=side==='L'?'R':'L';
+ if(m==='tri'){e[side]=Math.min(a,89-e[oth]);}
+ else if(m==='dim'){const pr=e.pr||'LR';if(pr==='LR'){e.L=e.R=Math.min(a,44.5);}else{e[side]=a;e[oth]=axoSolve(pr,side,a);if(e.L+e.R>89.5){e[side]=e0[side];e[oth]=e0[oth];}}}
+ const tp=axoTP(e.L,e.R),c=axoCfg(m);e.th=tp.th+(+c.q||0)*Math.PI/2;e.ph=c.lo?-tp.ph:tp.ph;return e;};
+const owSetA=owSet;owSet=function(m,e){if(e&&e.t==='axo'){const c=axoCfg(m);if(m!=='iso'){c.L=Math.round(e.L*100)/100;c.R=Math.round(e.R*100)/100;}return;}return owSetA(m,e);};
+/* iconos: un cubo proyectado con los ángulos de cada tipo (el de la dimétrica, la DIN 5) */
+function axoIcon(m){const A={iso:[30,30],dim:[7.18,41.41],tri:[15,30]}[m],tp=axoTP(A[0],A[1]),th=tp.th,ph=tp.ph,pr=p=>[-p[0]*Math.sin(th)+p[1]*Math.cos(th),-(-p[0]*Math.sin(ph)*Math.cos(th)-p[1]*Math.sin(ph)*Math.sin(th)+p[2]*Math.cos(ph))];
+ const C=[[1,0,0],[1,1,0],[0,1,0],[0,1,1],[0,0,1],[1,0,1],[1,1,1]].map(pr),xs=C.map(p=>p[0]),ys=C.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=19/Math.max(x1-x0,y1-y0),ox=12-(x0+x1)/2*k,oy=12-(y0+y1)/2*k,Q=p=>(ox+p[0]*k).toFixed(1)+' '+(oy+p[1]*k).toFixed(1);
+ return `<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"><path d="M${C.slice(0,6).map(Q).join('L')}z"/><path d="M${Q(C[6])}L${Q(C[1])}M${Q(C[6])}L${Q(C[3])}M${Q(C[6])}L${Q(C[5])}"/></svg>`;}
+/* coeficientes y ángulos entre ejes, debajo del gráfico */
+function axoInfo(m){const e=oblEff(m),P=owProj(e),c=[[1,0,0],[0,1,0],[0,0,1]].map(v=>{const q=P(v);return Math.hypot(q[0],q[1]);}),mx=Math.max(...c),n=v=>v.toFixed(3).replace('.',',').replace(/0+$/,'').replace(/,$/,''),r=v=>{const x=v/mx;for(const [a,b] of [[1,'1'],[0.5,'½'],[0.75,'¾'],[2/3,'⅔'],[1/3,'⅓']]) if(Math.abs(x-a)<0.015) return b;return x.toFixed(2).replace('.',',');};
+ const ang=(a,b)=>{const qa=P(a),qb=P(b);let d=Math.abs(Math.atan2(qb[1],qb[0])-Math.atan2(qa[1],qa[0]))*180/Math.PI;if(d>180) d=360-d;return axoA(d);};
+ return `<div class="kv axokv" data-tip-text="${t('axo_k_tt')}"><span class="kvs">${t('axo_k')}</span><b></b><span><i style="color:${CON_COL.x}">X</i> · <i style="color:${CON_COL.y}">Y</i> · <i style="color:${CON_COL.z}">Z</i></span><b>${n(c[0])} · ${n(c[1])} · ${n(c[2])}</b><span>${t('axo_prop')}</span><b>${r(c[0])} : ${r(c[1])} : ${r(c[2])}</b><span class="kvs">${t('axo_ang')}</span><b></b><span>XY · YZ · ZX</span><b>${ang([1,0,0],[0,1,0])} · ${ang([0,1,0],[0,0,1])} · ${ang([0,0,1],[1,0,0])}</b></div>`;}
+function axoBody(){const m=AXO_M.includes(OBL.m)?OBL.m:null;let h=`<div class="trow">`+AXO_M.map(k=>`<button class="tbtn sq conb${m===k?' on':''}" data-tact="obl:${k}" data-tip-text="${t('tt_ax_'+k)}">${axoIcon(k)}<span>${t('ax_'+k)}</span></button>`).join('')+'</div>';
+ if(!m) return h;const c=axoCfg(m);h+=owHTML(m);
+ if(m==='dim'){const i=AXO_DIM.findIndex(p=>Math.abs(p.L-c.L)<0.06&&Math.abs(p.R-c.R)<0.06),o=AXO_DIM.map((p,j)=>[j,p.n]);if(i<0) o.push([-1,axoA(c.L)+' / '+axoA(c.R)+' · '+t('axo_cus')]);h+=selRow(t('axo_pre'),t('axo_pre_tt'),o,i,'axo:pre');}
+ if(m==='tri'){const A=(v,oth)=>{const o=[];for(let a=5;a<=85-oth;a+=5) o.push([a,a+'°']);if(!o.some(x=>Math.abs(x[0]-v)<1e-3)) o.push([v,axoA(v)]);return o.sort((p,q)=>p[0]-q[0]);};h+=selRow(t('axo_aI'),t('axo_a_tt'),A(c.L,c.R),c.L,'axo:L')+selRow(t('axo_aD'),t('axo_a_tt'),A(c.R,c.L),c.R,'axo:R');}
+ h+=selRow(t('axo_vp'),t('axo_vp_tt'),[0,1,2,3,4,5,6,7].map(i=>[i,t(i<4?'axo_up':'axo_lo')+' · '+(i%4)*90+'°']),(+c.q||0)+(c.lo?4:0),'axo:vp');
+ return h+axoInfo(m);}
+document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('#tray [data-sel^="axo:"]');if(!s) return;e.stopImmediatePropagation();const k=s.dataset.sel.split(':')[1],v=+s.value,m=OBL.m;if(!AXO_M.includes(m)) return;const c=axoCfg(m);try{snd();}catch(x){}
+ if(k==='pre'){const p=AXO_DIM[v];if(p) Object.assign(c,{L:p.L,R:p.R,pr:p.pr});}else if(k==='L') c.L=Math.min(v,89-c.R);else if(k==='R') c.R=Math.min(v,89-c.L);else if(k==='vp'){c.q=v%4;c.lo=v>=4;}owApply();},true);
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('#tray [data-owtri]');if(b){ev.stopImmediatePropagation();try{snd();}catch(x){}S.owTri=!owTriOn();try{saveS();}catch(x){}try{trayLater();}catch(x){}return;}
+ const r=ev.target.closest&&ev.target.closest('#tray [data-owrst]');if(r&&AXO_M.includes(r.dataset.owrst)){ev.stopImmediatePropagation();try{snd();}catch(x){}const m=r.dataset.owrst;delete S.axo[m];axoCfg(m);owApply();}},true);
+(function(){const st=document.createElement('style');st.textContent=`#tray .axokv{margin:4px 0 2px;font-size:11.5px}#tray .axokv i{font-style:normal;font-weight:700}`;document.head.appendChild(st);})();
+
+/* ================= CÓNICA: puntos de fuga arrastrables, planta del sistema interactiva, iconos y datos ================= */
+Object.assign(L,{con_pf_tt:['Arrastra el punto de fuga por la línea de horizonte: gira el punto de vista alrededor del objeto. Llévalo fuera del papel para que desaparezca, o tráelo con su flecha','Arrossega el punt de fuga per la línia d’horitzó: gira el punt de vista al voltant de l’objecte. Porta’l fora del paper perquè desaparega, o porta’l amb la seua fletxa','Drag the vanishing point along the horizon line: the viewpoint turns around the object. Take it off the sheet to make it disappear, or bring it back with its arrow'],
+ con_pfz_tt:['Arrastra el punto de fuga de las verticales: inclina la mirada (picado o contrapicado)','Arrossega el punt de fuga de les verticals: inclina la mirada (picat o contrapicat)','Drag the vanishing point of the verticals: tilts the view (high or low angle)'],
+ con_pv_tt:['Arrastra el punto de vista en la planta: acércalo o aléjalo del cuadro y gíralo. El cuadro no cambia: al acercarte se abre el ángulo visual y la perspectiva se exagera','Arrossega el punt de vista en la planta: acosta’l o allunya’l del quadre i gira’l. El quadre no canvia: en acostar-te s’obri l’angle visual i la perspectiva s’exagera','Drag the viewpoint on the plan: move it closer to or away from the picture plane and turn it. The picture plane stays: closer means a wider visual angle and a stronger perspective'],
+ con_cono_tt:['Arrastra el borde del cono visual: abre o cierra el ángulo visual (campo visual) sin mover el punto de vista','Arrossega la vora del con visual: obri o tanca l’angle visual (camp visual) sense moure el punt de vista','Drag the edge of the cone of vision: widen or narrow the visual angle without moving the viewpoint'],
+ con_dat:['Datos del sistema','Dades del sistema','System data'],con_dd:['Distancia principal d','Distància principal d','Principal distance d'],con_hh:['Altura del punto de vista','Altura del punt de vista','Viewpoint height'],con_aa:['Ángulo visual (cono)','Angle visual (con)','Visual angle (cone)'],con_gg:['Giro respecto al objeto','Gir respecte a l’objecte','Turn relative to the object'],con_ii:['Inclinación de la mirada','Inclinació de la mirada','Tilt of the view'],
+ con_dat_tt:['d: del punto de vista al cuadro (por el rayo principal). Ángulo visual: la apertura horizontal del cono visual. Giro: el de la planta respecto a los ejes del objeto (0° = frontal)','d: del punt de vista al quadre (pel raig principal). Angle visual: l’obertura horitzontal del con visual. Gir: el de la planta respecte als eixos de l’objecte (0° = frontal)','d: from the viewpoint to the picture plane (along the principal ray). Visual angle: the horizontal opening of the cone of vision. Turn: of the plan relative to the object axes (0° = one-point)'],
+ con_hand:['Puedes arrastrar los puntos de fuga sobre la línea de horizonte y, en la planta del sistema, el punto de vista y el borde del cono visual.','Pots arrossegar els punts de fuga sobre la línia d’horitzó i, en la planta del sistema, el punt de vista i la vora del con visual.','You can drag the vanishing points along the horizon line and, on the plan of the system, the viewpoint and the edge of the cone of vision.']});
+/* iconos: un cubo con sus aristas fugando a 1, 2 o 3 puntos de fuga sobre la línea de horizonte */
+(function(){const L2=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],X=(p1,p2,p3,p4)=>{const d=(p1[0]-p2[0])*(p3[1]-p4[1])-(p1[1]-p2[1])*(p3[0]-p4[0]);if(Math.abs(d)<1e-9) return p2;const t1=((p1[0]-p3[0])*(p3[1]-p4[1])-(p1[1]-p3[1])*(p3[0]-p4[0]))/d;return [p1[0]+t1*(p2[0]-p1[0]),p1[1]+t1*(p2[1]-p1[1])];},
+ F=p=>p[0].toFixed(1)+' '+p[1].toFixed(1),P=(...q)=>'M'+q.map(F).join('L'),svg=(solid,dash,dots,lh)=>`<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"><path d="M1 ${lh}h22" stroke-width="1" opacity=".55"/><path d="${dash}" stroke-width="1" stroke-dasharray="1.4 1.6" opacity=".7"/><path d="${solid}"/>${dots.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.25" fill="currentColor" stroke="none"/>`).join('')}</svg>`;
+ /* frontal: la cara delantera de frente y la profundidad fugando a un punto */
+ {const V=[19.5,5.5],A=[3,9.5],B=[13.5,9.5],C=[13.5,20],D=[3,20],k=0.36,A2=L2(A,V,k),B2=L2(B,V,k),C2=L2(C,V,k);CON_IC.fr=svg(P(A,B,C,D,A)+P(A,A2,B2,C2,C)+P(B,B2),P(A2,V)+P(B2,V)+P(C2,V),[V],5.5);}
+ /* oblicua: la arista vertical más cercana y las dos familias horizontales fugando a dos puntos */
+ {const V1=[1.2,10],V2=[22.8,10],T=[12,4],B=[12,20],k=0.46,TL=L2(T,V1,k),BL=L2(B,V1,k),TR=L2(T,V2,k*0.9),BR=L2(B,V2,k*0.9);CON_IC.ob=svg(P(T,B)+P(TL,T,TR)+P(BL,B,BR)+P(TL,BL)+P(TR,BR),P(TL,V1)+P(BL,V1)+P(TR,V2)+P(BR,V2),[V1,V2],10);}
+ /* aérea: además, las verticales fugan a un tercer punto, abajo */
+ {const V1=[1.2,3],V2=[22.8,3],V3=[12,24],T=[12,11.5],k=0.42,TL=L2(T,V1,k),TR=L2(T,V2,k),K=X(TL,V2,TR,V1),h=0.42,Tb=L2(T,V3,h),TLb=X(TL,V3,Tb,V1),TRb=X(TR,V3,Tb,V2);CON_IC.ae=svg(P(TL,T,TR,K,TL)+P(T,Tb)+P(TL,TLb)+P(TR,TRb)+P(TLb,Tb,TRb),P(TLb,V3)+P(Tb,V3)+P(TRb,V3)+P(TL,V1)+P(TR,V2),[V1,V2,V3],3);}})();
+/* proyección de una dirección con una orientación de cámara cualquiera (para buscar la que deja el punto de fuga donde está el cursor) */
+function conPF(q,d,W,Hh){const v=new V3(...d).applyQuaternion(q.clone().invert());if(v.z>0) v.negate();if(v.z>-1e-6) return null;const dpx=(Hh/2)/Math.tan(rad(Nav.persp.fov)/2);return [W/2+dpx*v.x/-v.z,Hh/2-dpx*v.y/-v.z];}
+/* datos del sistema en grados y metros */
+function conAngles(){const f=Nav.fwd(),pitch=Math.asin(clamp(f.z,-1,1))*180/Math.PI,b=Nav.back();let rot=Math.atan2(b.x,b.y)*180/Math.PI;return {pitch,rot};}
+function conSync(){/* la orientación nueva pasa a ser la del modo: el modo (1, 2 o 3 PF) sale de la orientación */const c=conCfg(),A=conAngles();CON.q=Nav.q.clone();
+ const hor=Math.abs(A.pitch)<0.6;let r=((A.rot%360)+360)%360;if(r>180) r-=360;const fr=hor&&(Math.abs(r)<0.6||Math.abs(Math.abs(r)-90)<0.6||Math.abs(Math.abs(r)-180)<0.6);
+ CON.m=fr?'fr':hor?'ob':'ae';c.rot=Math.round(r*10)/10;if(!hor) c.tilt=Math.round(-A.pitch*10)/10;c.fov=Math.round(Nav.persp.fov*10)/10;CON.key='';try{saveS();}catch(e){}try{projBadge(true);}catch(e){}}
+/* capa de tiradores sobre el visor: puntos de fuga y, en la planta pequeña, el punto de vista y el borde del cono */
+function conHandles(){let lay=document.getElementById('conh');const c=conCfg();if(!CON.on||Nav.ortho||oblActive()||!(c.fug||c.met)){if(lay) lay.style.display='none';return;}
+ if(!lay){lay=document.createElement('div');lay.id='conh';view.appendChild(lay);
+  lay.addEventListener('pointerdown',ev=>{const h=ev.target.closest('[data-ch]');if(!h) return;ev.preventDefault();ev.stopPropagation();CON.hd={k:h.dataset.ch,id:ev.pointerId,q0:Nav.q.clone(),d0:Nav.dist,f0:Nav.persp.fov,t0:Nav.target.clone(),ins:CON.ins?{...CON.ins}:null};if(CON.ins) CON.insFix={...CON.ins};try{h.setPointerCapture(ev.pointerId);}catch(x){}lay.classList.add('drag');try{snd();}catch(x){}});
+  window.addEventListener('pointermove',ev=>{const H=CON.hd;if(!H||ev.pointerId!==H.id) return;ev.preventDefault();const r=view.getBoundingClientRect();conDrag(H,ev.clientX-r.left,ev.clientY-r.top);},true);
+  const up=ev=>{const H=CON.hd;if(!H||(ev.pointerId!=null&&ev.pointerId!==H.id)) return;CON.hd=null;CON.insFix=null;lay.classList.remove('drag');conSync();try{trayLater();}catch(x){}D();};window.addEventListener('pointerup',up,true);window.addEventListener('pointercancel',up,true);}
+ lay.style.display='';const W=view.clientWidth,Hh=view.clientHeight,hs=[];
+ for(const ax of ['x','y','z']){const P=conPF(Nav.q,ax==='x'?[1,0,0]:ax==='y'?[0,1,0]:[0,0,1],W,Hh);if(!P) continue;let x=P[0],y=P[1];const inS=x>=8&&x<=W-8&&y>=8&&y<=Hh-8;if(!inS){const cx=W/2,cy=Hh/2,dx=x-cx,dy=y-cy,s=Math.min(Math.abs((W/2-22)/(dx||1e-9)),Math.abs((Hh/2-22)/(dy||1e-9)));x=cx+dx*s;y=cy+dy*s;}
+  hs.push({ch:ax,cls:inS?'':'off',x,y,c:CON_COL[ax],tip:t(ax==='z'?'con_pfz_tt':'con_pf_tt')});}
+ const I=CON.ins;if(I&&c.met){hs.push({ch:'pv',cls:'pv',x:I.pv[0],y:I.pv[1],tip:t('con_pv_tt')});for(const k of ['a','b']) hs.push({ch:'fov'+k,cls:'cn',x:I[k][0],y:I[k][1],tip:t('con_cono_tt')});}
+ const keep=new Set(hs.map(h=>h.ch));for(const el of [...lay.children]) if(!keep.has(el.dataset.ch)&&!(CON.hd&&CON.hd.k===el.dataset.ch)) el.remove();
+ for(const h of hs){let el=lay.querySelector('[data-ch="'+h.ch+'"]');if(!el){el=document.createElement('i');el.dataset.ch=h.ch;lay.appendChild(el);}el.className=h.cls;el.style.left=h.x.toFixed(1)+'px';el.style.top=h.y.toFixed(1)+'px';if(h.c) el.style.setProperty('--c',h.c);if(el.dataset.tipText!==h.tip) el.dataset.tipText=h.tip;}}
+/* el arrastre de cada tirador */
+function conDrag(H,x,y){const W=view.clientWidth,Hh=view.clientHeight;
+ if(H.k==='x'||H.k==='y'||H.k==='z'){const d=H.k==='x'?[1,0,0]:H.k==='y'?[0,1,0]:[0,0,1],z=H.k==='z',ax=z?Nav.right():new V3(0,0,1),tgt=z?y:x;
+  /* se busca el giro (alrededor de la vertical por el objeto, o de la horizontal si es el de las verticales) que deja el punto de fuga bajo el cursor */
+  const at=a=>{const q=new Q().setFromAxisAngle(ax,a).multiply(Nav.q);const P=conPF(q,d,W,Hh);return P?(z?P[1]:P[0]):null;};let a=0;
+  for(let i=0;i<14;i++){const v=at(a);if(v==null){a*=0.5;continue;}const e=v-tgt;if(Math.abs(e)<0.3) break;const v2=at(a+1e-3);if(v2==null) break;const dv=(v2-v)/1e-3;if(Math.abs(dv)<1e-6) break;let st=-e/dv;st=Math.max(-0.25,Math.min(0.25,st));a+=st;}
+  if(Math.abs(a)>1e-7){/* no pasar de la vertical en el picado */if(z){const p0=Math.asin(clamp(Nav.fwd().z,-1,1));const q=new Q().setFromAxisAngle(ax,a).multiply(Nav.q),p1=Math.asin(clamp(new V3(0,0,-1).applyQuaternion(q).z,-1,1));if(Math.abs(p1)>rad(85)) a=0;}
+   if(a) Nav.rotateAbout(Nav.target.clone(),ax,a);}CON.q=Nav.q.clone();Nav.update();return;}
+ const I=CON.insFix;if(!I) return;const w=[I.x0+(x-I.ox)/I.sc,I.y0+(y-I.oy)/I.sc];
+ if(H.k==='pv'){/* el punto de vista se mueve en planta; el cuadro (por el objeto) no cambia: el ángulo visual se abre o se cierra */const T=H.t0,eyeZ=new V3().copy(T).addScaledVector(new V3(0,0,1).applyQuaternion(H.q0),H.d0).z,hx=w[0]-T.x,hy=w[1]-T.y,hl=Math.max(200,Math.hypot(hx,hy)),dz=eyeZ-T.z,dn=Math.hypot(hl,dz);
+  const back=new V3(hx/Math.hypot(hx,hy||1e-9)*hl,hy/Math.hypot(hx,hy||1e-9)*hl,dz).normalize();Nav.q.copy(quatLook(back,new V3(0,0,1)));Nav.target.copy(T);Nav.dist=dn;
+  const fv=2*Math.atan(Math.tan(rad(H.f0)/2)*H.d0/dn)*180/Math.PI;Nav.persp.fov=clamp(fv,6,140);try{S.fov=Nav.persp.fov;}catch(e){}Nav.persp.updateProjectionMatrix();CON.q=Nav.q.clone();Nav.update();return;}
+ if(H.k==='fova'||H.k==='fovb'){/* el borde del cono: su ángulo con el rayo principal es la mitad del ángulo visual horizontal */const C=Nav.pos(),f=Nav.fwd(),fh=new V3(f.x,f.y,0).normalize(),vx=w[0]-C.x,vy=w[1]-C.y,vl=Math.hypot(vx,vy)||1,ca=clamp((vx*fh.x+vy*fh.y)/vl,-1,1),hf=Math.min(rad(80),Math.max(rad(3),Math.acos(ca)));
+  const fv=2*Math.atan(Math.tan(hf)/Nav.persp.aspect)*180/Math.PI;Nav.persp.fov=clamp(fv,4,140);try{S.fov=Nav.persp.fov;}catch(e){}Nav.persp.updateProjectionMatrix();Nav.update();}}
+{const cf=conFrame;conFrame=function(){cf();try{conHandles();}catch(e){console.warn(e);}};}
+/* la planta pequeña guarda su escala (y la congela mientras se arrastra) para poder coger el punto de vista */
+(function(){const st=document.createElement('style');st.textContent=`#conh{position:absolute;left:0;top:0;width:0;height:0;z-index:4}#conh i{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;cursor:ew-resize;pointer-events:auto;touch-action:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 70%,transparent) inset;transition:box-shadow .12s}#conh i:hover,#conh.drag i{box-shadow:0 0 0 3px var(--c) inset,0 0 0 2px #fff}#conh i[data-ch="z"]{cursor:ns-resize}#conh i.off{width:30px;height:30px;margin:-15px 0 0 -15px}#conh i.pv{--c:#ff9127;cursor:move;width:22px;height:22px;margin:-11px 0 0 -11px}#conh i.cn{--c:#ff9127;cursor:grab;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:4px}@media (pointer:coarse){#conh i{width:38px;height:38px;margin:-19px 0 0 -19px}}`;document.head.appendChild(st);})();
+
+/* en los desplegables, el valor que haya salido al arrastrar aparece como una opción más */
+function conOpt(o,v,lab){if(!o.some(x=>Math.abs(+x[0]-+v)<0.05)) o=o.concat([[v,lab(+v)]]).sort((a,b)=>+a[0]-+b[0]);return o;}
+function conData(){const C=Nav.pos(),T=Nav.target,A=conAngles(),hf=Math.atan(Math.tan(rad(Nav.persp.fov)/2)*Nav.persp.aspect)*2*180/Math.PI;let r=((A.rot%360)+360)%360;if(r>180) r-=360;
+ return `<div class="kv axokv" data-tip-text="${t('con_dat_tt')}"><span class="kvs">${t('con_dat')}</span><b></b><span>${t('con_dd')}</span><b>${tlrM0(Nav.dist)}</b><span>${t('con_hh')}</span><b>${tlrM0(C.z)}</b><span>${t('con_aa')}</span><b>${axoA(hf)}</b><span>${t('con_gg')}</span><b>${axoA(r)}</b>${Math.abs(A.pitch)>0.5?`<span>${t('con_ii')}</span><b>${axoA(-A.pitch)}</b>`:''}</div>`;}
 
 
 
