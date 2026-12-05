@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.150.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.151.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.150.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.151.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.150.0', APP='infoGEOMETRIA3D';
+const VERSION='0.151.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -12915,7 +12915,7 @@ document.addEventListener('input',e=>{const s=e.target.closest&&e.target.closest
  if(s.dataset.aerp){const key=s.dataset.aerp,d=aerD(k),def=AER_SL[k].find(x=>x[0]===key);d[key]=+s.value;const b=document.querySelector(`#tray [data-aerv="${key}"]`);if(b&&def) b.textContent=aerFmt(key,def[4],d[key]);aerChanged(true);}
  else{const key=s.dataset.aert,v=+s.value;if(key==='v') AER.v[k]=v;else AER[key]=v;const b=document.querySelector(`#tray [data-aertv="${key}"]`);if(b) b.textContent=key==='v'?v+' km/h':key==='rpm'?v+' rpm':v+'°';if(AER.tun) AER.tun.F=null;aerPose();const r=document.querySelector('#tray [data-aerres]');if(r) r.innerHTML=aerResHTML();}},true);
 document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('#tray [data-aerc]');if(!c) return;e.stopImmediatePropagation();if(c.dataset.aerc==='lines') AER.lines=c.checked;else aerD()[c.dataset.aerc]=c.checked?1:0;aerChanged();},true);
-function aerChanged(quick){try{saveS();}catch(e){}AER.key='';if(quick){if(!AER.q){AER.q=requestAnimationFrame(()=>{AER.q=0;aerUpdate();aerPatchViews();aerPose();});}}else{aerUpdate();aerPatchViews();aerPose();}}
+function aerChanged(quick){try{saveS();}catch(e){}AER.key='';if(quick){if(!AER.q){AER.q=requestAnimationFrame(()=>{AER.q=0;aerUpdate();aerPatchViews();aerPose();D();});}}else{aerUpdate();aerPatchViews();aerPose();D();}}
 /* postura: el ala gira con el ángulo de ataque; el módulo lunar se inclina con la pendiente (y vuelca si se pasa) */
 function aerPose(){const o=AER.o.mesh;if(!o||!AER.g) return;const k=aerKind(),B=AER.B;for(const c of AER.g.children) if(c!==(AER.tun&&AER.tun.g)) c.rotation.set(0,0,0),c.position.set(0,0,0);
  if(AER.mode!=='tunnel') return;
@@ -12954,7 +12954,9 @@ try{window.__AER={AER,aerD,aerResults,aerBuild};}catch(e){}
 /* ===== Ingeniería naval · DIEZ BARCOS: portacontenedores, ferry, yate y transatlántico (tipo Titanic) en lugar del catamarán;
    superestructuras con más detalle (puente con alerones, cristaleras, mástil con radar, chimeneas, botes…) y castillos de la nao
    que nacen del propio casco (la borda sube) en vez de cajas añadidas. Todo en el material del programa, con sus aristas. ===== */
-Object.assign(L,{cc_cont:['Portacontenedores','Portacontenidors','Container ship'],cc_ferry:['Ferry','Ferri','Ferry'],cc_yate:['Yate','Iot','Yacht'],cc_titanic:['Transatlántico','Transatlàntic','Ocean liner'],
+Object.assign(L,{cc_cont:['Portacontenedores','Portacontenidors','Container ship'],cc_ferry:['Ferry','Ferri','Ferry'],cc_yate:['Yate','Iot','Yacht'],cc_titanic:['Transatlántico','Transatlàntic','Ocean liner'],cc_drakkar:['Drakkar vikingo','Drakkar víking','Viking longship'],cc_mega:['Megayate','Megaiot','Superyacht'],
+ tlr_drk_note:['Barco vikingo: casco simétrico de proa a popa hecho de tracas solapadas (tingladillo), escudos en la borda, remos, una vela cuadra y el codaste y la roda que acaban en voluta.','Vaixell víking: buc simètric de proa a popa fet de traques solapades (tinglat), escuts a la borda, rems, una vela quadra i el codast i la roda acabats en voluta.','Viking ship: hull symmetrical bow to stern built of overlapping strakes (clinker), shields on the rail, oars, a square sail and stem and sternpost ending in scrolls.'],
+ tlr_mega_note:['Megayate de vanguardia: proa recta y afilada, cubiertas escalonadas con curvas y grandes cristaleras, helipuerto a proa y garaje del bote a popa.','Megaiot d’avantguarda: proa recta i esmolada, cobertes escalonades amb corbes i grans vidrieres, heliport a proa i garatge de la barca a popa.','Cutting-edge superyacht: sharp straight bow, stepped curved decks with large glazing, helipad forward and tender garage aft.'],
  tlr_ct:['Contenedores en cubierta','Contenidors en coberta','Containers on deck'],tlr_ct_t:['Pisos de contenedores','Pisos de contenidors','Container tiers'],
  tlr_ct_tt:['Cuántos contenedores se apilan sobre la cubierta. Cada piso sube el centro de gravedad: con demasiados, el barco pierde estabilidad','Quants contenidors s’apilen sobre la coberta. Cada pis puja el centre de gravetat: amb massa, el vaixell perd estabilitat','How many containers are stacked on deck. Each tier raises the centre of gravity: with too many the ship loses stability'],
  tlr_ct_w:['Peso medio de cada uno','Pes mitjà de cadascun','Average weight of each'],tlr_ct_n:['Contenedores','Contenidors','Containers'],tlr_ct_tot:['Carga en cubierta','Càrrega en coberta','Deck cargo'],
@@ -12962,7 +12964,7 @@ Object.assign(L,{cc_cont:['Portacontenedores','Portacontenidors','Container ship
  tlr_ferry_note:['Ferry de pasaje y vehículos: entran por la rampa de popa a la cubierta de coches; encima, los salones y camarotes y, delante, el puente con sus alerones.','Ferri de passatge i vehicles: entren per la rampa de popa a la coberta de cotxes; damunt, els salons i cabines i, davant, el pont amb els alerons.','Passenger and vehicle ferry: cars drive in over the stern ramp; above them the lounges and cabins and, forward, the bridge with its wings.'],
  tlr_yate_note:['Yate a motor: casco en V que corta las olas, superestructura baja y estilizada, cubierta superior (flybridge) y plataforma de baño a popa.','Iot a motor: buc en V que talla les ones, superestructura baixa i estilitzada, coberta superior (flybridge) i plataforma de bany a popa.','Motor yacht: V hull that cuts the waves, low sleek superstructure, upper deck (flybridge) and swim platform aft.'],
  tlr_tit_note:['Transatlántico de principios del siglo XX, como el Titanic (1912): 269 m de eslora, cuatro chimeneas (la cuarta, de adorno), dos palos y los botes salvavidas en la cubierta superior.','Transatlàntic de principis del segle XX, com el Titanic (1912): 269 m d’eslora, quatre xemeneies (la quarta, d’adorn), dos pals i els bots salvavides en la coberta superior.','Early 20th-century ocean liner like the Titanic (1912): 269 m long, four funnels (the fourth a dummy), two masts and the lifeboats on the top deck.']});
-const N3K=['casco','velero','sub','remol','pesq','nao','cont','ferry','yate','titanic'];
+const N3K=['casco','velero','sub','remol','pesq','nao','cont','ferry','yate','titanic','drakkar','mega'];const N3NEW=['cont','ferry','yate','titanic','drakkar','mega'];
 Object.assign(TLR_PRE,{
  cont:{L:140000,B:22000,D:11000,n:21,hard:false,vbow:0.2,W:12500000,kg:3900,
   keel:[[0,0.42],[0.07,0.12],[0.2,0],[0.9,0],[0.99,0.14]],sheer:[[0,1],[0.6,1],[1,1.08]],
@@ -12973,28 +12975,36 @@ Object.assign(TLR_PRE,{
  yate:{L:30000,B:7000,D:3500,n:15,hard:false,vbow:0.35,W:150000,kg:2300,
   keel:[[0,0.3],[0.3,0.04],[0.55,0],[0.85,0.18],[0.99,0.78]],sheer:[[0,0.92],[0.5,0.95],[1,1.12]],
   plan:[[0,0.84],[0.3,1],[0.6,0.97],[0.86,0.66],[1,0]],sec:[[0,0],[0.35,0.12],[0.82,0.38],[1,0.68],[1,1]]},
+ drakkar:{L:23000,B:5200,D:4100,n:21,hard:false,vbow:0.5,W:20000,kg:900,
+  keel:[[0,0.9],[0.1,0.05],[0.5,0],[0.9,0.05],[0.995,0.85]],sheer:[[0,1],[0.5,0.44],[1,1]],
+  plan:[[0,0.04],[0.15,0.62],[0.5,1],[0.85,0.62],[1,0]],sec:[[0,0],[0.32,0.1],[0.75,0.4],[0.97,0.78],[1,1]]},
+ mega:{L:90000,B:14500,D:7500,n:21,hard:false,vbow:0.02,W:2900000,kg:5200,
+  keel:[[0,0.36],[0.15,0.06],[0.45,0],[0.9,0.06],[0.998,0.04]],sheer:[[0,1],[0.55,1],[1,1.04]],
+  plan:[[0,0.8],[0.25,1],[0.62,0.97],[0.88,0.55],[1,0]],sec:[[0,0],[0.45,0.08],[0.88,0.3],[1,0.6],[1,1]]},
  titanic:{L:269000,B:28200,D:19700,n:25,hard:false,vbow:0.02,W:52000000,kg:11500,
   keel:[[0,0.45],[0.05,0.12],[0.15,0],[0.95,0],[0.995,0.02]],sheer:[[0,1.02],[0.5,1],[1,1.06]],
   plan:[[0,0.42],[0.12,0.86],[0.32,1],[0.7,0.98],[1,0]],sec:[[0,0],[0.62,0.02],[0.9,0.14],[1,0.42],[1,1]]}});
-Object.assign(TLR_SUP,{cont:1,ferry:1,yate:1,titanic:1});
+Object.assign(TLR_SUP,{cont:1,ferry:1,yate:1,titanic:1,drakkar:1,mega:1});
 const N3R={cont:{L:[40000,300000,1000],B:[8000,50000,500],D:[4000,30000,250]},ferry:{L:[20000,150000,500],B:[6000,32000,250],D:[2500,15000,100]},
- yate:{L:[8000,60000,250],B:[2500,12000,50],D:[1200,6000,50]},titanic:{L:[100000,300000,1000],B:[10000,40000,250],D:[8000,30000,250]}};
+ yate:{L:[8000,60000,250],B:[2500,12000,50],D:[1200,6000,50]},drakkar:{L:[8000,40000,250],B:[2000,8000,50],D:[1500,8000,50]},mega:{L:[40000,180000,1000],B:[8000,30000,250],D:[4000,15000,100]},titanic:{L:[100000,300000,1000],B:[10000,40000,250],D:[8000,30000,250]}};
 /* el catamarán sale: diez barcos */
-try{const E=CAR.ing.esp.find(x=>x[0]==='nav');E[1]=['casco','velero','sub','remol','pesq','nao','cont','ferry','yate','titanic'];for(const k of ['cont','ferry','yate','titanic']) CAR_LIVE[k]=1;delete CAR_LIVE.cat;}catch(e){}
+try{const E=CAR.ing.esp.find(x=>x[0]==='nav');E[1]=N3K.slice();for(const k of N3NEW) CAR_LIVE[k]=1;delete CAR_LIVE.cat;}catch(e){}
 Object.assign(CAR_IC,{
  cont:'<path d="M2 15h20l-1.600 3.400c-.4.800-1.100 1.200-2 1.200H5.600c-.9 0-1.600-.4-2-1.200z"/><path d="M3.500 15v-4.500h2.500V15M8 15v-3h3v3M11 15v-3h3v3M14 15v-3h3v3M8 12V9h3v3M11 12V9h3v3M14 12V9h3v3M17 15v-3h3v3"/>',
  ferry:'<path d="M2 15h20l-1.800 3.500c-.4.700-1 1.100-1.800 1.100H5.400c-.8 0-1.400-.4-1.800-1.100z"/><path d="M4 15v-2.500h15.500l1 2.500M5.500 12.500V10h11.500l1.500 2.500M8 10V7.500h6V10M9.500 7.500V5.500h1.500v2M6 13.700h12"/>',
  yate:'<path d="M2 15.500h20l-2.500 2.800c-.5.500-1.100.800-1.800.800H5.500c-.8 0-1.400-.3-1.800-.9z"/><path d="M5 15.500l1.200-3h9.500l3.300 3M8.500 12.500l1-2.300h5l2 2.300M11 10.200l.6-2"/>',
+ drakkar:'<path d="M3 13.500c2 3.500 4.500 5 9 5s7-1.500 9-5"/><path d="M3 13.500c-.8-2.200-.3-4.300 1.300-4.600.9-.2 1.500.6 1 1.300M21 13.500c.8-2.200.3-4.300-1.300-4.600-.9-.2-1.500.6-1 1.300M12 15.500V3.500M7.500 5h9l-.6 6.500H8.100z"/><circle cx="8" cy="15.200" r=".9"/><circle cx="12" cy="16" r=".9"/><circle cx="16" cy="15.200" r=".9"/>',
+ mega:'<path d="M1.500 15.500h21.500l-3 3.300c-.4.400-1 .700-1.600.700H5c-.8 0-1.500-.4-1.900-1z"/><path d="M4 15.500l1.500-2.500h12.500l3 2.500M7 13l1.800-2.300h7.700l2 2.300M10 10.700l1.300-1.700h4l1 1.700M13.600 9V6.500"/>',
  titanic:'<path d="M1.500 15h21l-1.500 3.300c-.3.600-.9 1-1.600 1H4.600c-.7 0-1.300-.4-1.600-1z"/><path d="M4 15v-2h15v2M5.500 13v-1.500h12V13M7 11.500V7.500h1.600v4M10 11.500V7.500h1.600v4M13 11.500V7.500h1.600v4M16 11.500V7.500h1.600v4M3 15V5M21 15V5"/>'});
 tlrShopNow=function(){try{const v=S.tlrShop;return N3K.includes(v)?v:'casco';}catch(e){return 'casco';}};
-{const a=tlrKindFix;tlrKindFix=function(d){if(!d) return d;const k=tlrShopNow();if(['cont','ferry','yate','titanic'].includes(k)){d.kind=k;d.cat=0;if(k==='cont'&&!(d.ct>=0)) d.ct=4;if(k==='cont'&&!(d.ctw>0)) d.ctw=14000;return d;}const r=a(d);if(r&&r.kind==='cat'){r.kind='casco';r.cat=0;}return r;};}
-{const a=tlrShopPreset;tlrShopPreset=function(v){if(['cont','ferry','yate','titanic'].includes(v)){const d=tlrPreset(v);d.kind=v;d.salt=true;if(v==='cont'){d.ct=4;d.ctw=14000;}return d;}return a(v);};}
-{const a=tlrTopH;tlrTopH=function(d){return d.kind==='cont'?d.D*1.7:d.kind==='ferry'?d.D*2.3:d.kind==='yate'?d.D*1.4:d.kind==='titanic'?d.D*2.6:a(d);};}
+{const a=tlrKindFix;tlrKindFix=function(d){if(!d) return d;const k=tlrShopNow();if(N3NEW.includes(k)){d.kind=k;d.cat=0;if(k==='cont'&&!(d.ct>=0)) d.ct=4;if(k==='cont'&&!(d.ctw>0)) d.ctw=14000;return d;}const r=a(d);if(r&&r.kind==='cat'){r.kind='casco';r.cat=0;}return r;};}
+{const a=tlrShopPreset;tlrShopPreset=function(v){if(N3NEW.includes(v)){const d=tlrPreset(v);d.kind=v;d.salt=true;if(v==='cont'){d.ct=4;d.ctw=14000;}return d;}return a(v);};}
+{const a=tlrTopH;tlrTopH=function(d){return d.kind==='cont'?d.D*1.7:d.kind==='ferry'?d.D*2.3:d.kind==='yate'?d.D*1.4:d.kind==='titanic'?d.D*2.6:d.kind==='drakkar'?d.L*0.75:d.kind==='mega'?d.D*2.2:a(d);};}
 /* deslizadores de medidas a la escala de cada barco; formas de partida ocultas como en los demás barcos con superestructura */
 {const a=tlrInner;tlrInner=function(){let h=a();try{const d=tlrD();if(carEsp('ing')!=='nav') return h;const R=N3R[d.kind];
  if(R&&TLR.mode!=='launch'){for(const k of ['L','B','D']){const [mn,mx,st]=R[k];h=h.replace(new RegExp(`data-tlr="${k}" min="\\d+" max="\\d+" step="\\d+"`),`data-tlr="${k}" min="${mn}" max="${mx}" step="${st}"`);}
   const pk=h.indexOf(`<div class="tsub">${t('tlr_pre')}</div>`);if(pk>=0){const e=h.indexOf('</div>',h.indexOf('class="tlrpre"',pk));if(e>0) h=h.slice(0,pk)+h.slice(e+6);}
-  const note={ferry:'tlr_ferry_note',yate:'tlr_yate_note',titanic:'tlr_tit_note',cont:'tlr_ct_note'}[d.kind];if(note){const s=`<p class="labdni">${t('tlr_sup_note')}</p>`;h=h.replace(s,`<p class="labdni">${t(note)}</p>`+s);}}
+  const note={ferry:'tlr_ferry_note',yate:'tlr_yate_note',titanic:'tlr_tit_note',cont:'tlr_ct_note',drakkar:'tlr_drk_note',mega:'tlr_mega_note'}[d.kind];if(note){const s=`<p class="labdni">${t('tlr_sup_note')}</p>`;h=h.replace(s,`<p class="labdni">${t(note)}</p>`+s);}}
  if(d.kind==='cont'){const k=h.indexOf(`<div class="tsub">${t(TLR.mode==='launch'?'tlr_res':'tlr_opts')}</div>`);const add=ctHTML();if(k>=0) h=h.slice(0,k)+add+h.slice(k);}}catch(e){console.warn(e);}return h;};}
 /* ---------- portacontenedores: los contenedores de cubierta cuentan en el peso y en el centro de gravedad ---------- */
 const CT={key:'',list:[]};
@@ -13014,8 +13024,8 @@ document.addEventListener('input',e=>{const s=e.target.closest&&e.target.closest
  CT.key='';try{tlrUpdate();}catch(x){}try{if(TLR.mode==='launch') tlrPatch('res');}catch(x){}const H=TLR.H,inf=document.querySelector('#tray [data-ctinfo]');if(inf&&H){const n=ctLayout(H,d).length;inf.innerHTML=`<span>${t('tlr_ct_n')}</span><b>${n}</b><span>${t('tlr_ct_tot')}</span><b>${tlrN(n*d.ctw/1000,0)} t</b>`;}},true);
 document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('#tray [data-ctp]');if(!s) return;try{tlrSave();}catch(x){}},true);
 /* la carga suelta (cajas) no va en los buques grandes: ya llevan la suya */
-{const a=cgOn;cgOn=function(){const d=tlrD();return a()&&!['cont','ferry','titanic'].includes(d.kind);};}
-{const a=cgHTML;cgHTML=function(){const d=tlrD();if(['cont','ferry','titanic'].includes(d.kind)) return '';return a();};}
+{const a=cgOn;cgOn=function(){const d=tlrD();return a()&&!['cont','ferry','titanic','mega'].includes(d.kind);};}
+{const a=cgHTML;cgHTML=function(){const d=tlrD();if(['cont','ferry','titanic','mega'].includes(d.kind)) return '';return a();};}
 /* ---------- piezas ---------- */
 const N3={L:[]};
 function n3sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
@@ -13030,7 +13040,7 @@ function n3Upper(g,m,H,o){const L0=H.L,D0=H.D,th=o.th||Math.max(40,D0*0.025),tum
  for(let i=0;i<=o.N;i++) xs.push(L0*0.997*i/o.N);for(const x of o.extra||[]) xs.push(x);xs.sort((a,b)=>a-b);
  const yAt=(x,z)=>{const S=n3Top(H,x),dz=Math.max(0,z-S.z);return Math.max(0,S.y+S.k*dz-tum*dz*dz/D0);};
  const P=[],I=[],add=(x,y,z)=>{P.push(x,y,z);return P.length/3-1;},rows=[];
- for(const x of xs){const S=n3Top(H,x),zt=Math.max(S.z+10,o.top(x)),ro={o:[],i:[],x};for(let k=0;k<=R;k++){const z=S.z-6+(zt-S.z+6)*k/R,y=yAt(x,z);ro.o.push([y,z]);ro.i.push([Math.max(0,y-th),z]);}rows.push(ro);}
+ for(const x of xs){const S=n3Top(H,x),zt=Math.max(S.z+10,o.top(x)),ro={o:[],i:[],x};for(let k=0;k<=R;k++){const z=S.z+(zt-S.z)*k/R,y=yAt(x,z);ro.o.push([y,z]);ro.i.push([Math.max(0,y-th),z]);}rows.push(ro);}
  for(const s of [1,-1]){const io=rows.map(r=>r.o.map(([y,z])=>add(r.x,s*y,z))),ii=rows.map(r=>r.i.map(([y,z],k)=>add(r.x,s*y,k===0?z:z)));
   for(let a=0;a<rows.length-1;a++) for(let k=0;k<R;k++){I.push(io[a][k],io[a+1][k],io[a+1][k+1],io[a][k],io[a+1][k+1],io[a][k+1]);I.push(ii[a][k],ii[a][k+1],ii[a+1][k+1],ii[a][k],ii[a+1][k+1],ii[a+1][k]);}
   for(let a=0;a<rows.length-1;a++) I.push(io[a][R],ii[a][R],ii[a+1][R],io[a][R],ii[a+1][R],io[a+1][R]);}
@@ -13082,14 +13092,19 @@ function n3Mast(g,m,x,z0,h,o){o=o||{};const r=Math.max(15,h*0.025);n3Pole(g,m,[x
 function n3Raft(g,m,x,y,z,r){n3Cyl(g,m,r,r,r*2.6,x,y,z+r,'x',16);tlrBox(g,m,x-r*1.2,x+r*1.2,r*1.6,z,z+r*0.3,y);}
 function n3Ring(g,m,x,y,z,r,s){const ge=new THREE.TorusGeometry(r,r*0.22,8,20);ge.rotateX(Math.PI/2);const me=new THREE.Mesh(ge,m);me.position.set(x,y+s*r*0.25,z);g.add(me);me.userData.noEdge=1;}
 /* bote salvavidas: abierto (media cáscara) o cerrado (cápsula), en sus pescantes */
-function n3Lifeboat(g,m,x,y,z,len,closed,s){const w=len*0.3,ge=closed?new THREE.SphereGeometry(1,20,10):new THREE.SphereGeometry(1,20,8,0,Math.PI*2,Math.PI/2,Math.PI/2);ge.scale(len/2,w/2,closed?w*0.42:w*0.55);const me=new THREE.Mesh(ge,m);me.position.set(x,y,z);me.userData.noEdge=1;g.add(me);
- if(closed){tlrBox(g,m,x-len*0.18,x+len*0.08,w*0.55,z+w*0.25,z+w*0.52,y);}else tlrBox(g,m,x-len*0.45,x+len*0.45,w*0.9,z-6,z+6,y);
+function n3Lifeboat(g,m,x,y,z,len,closed,s){const w=len*0.3,dp=w*0.42,N=14,M=10,P=[],I=[];for(let i=0;i<=N;i++){const u=i/N,sx=Math.pow(Math.sin(Math.PI*Math.min(0.999,Math.max(0.001,u))),0.55),hw=w/2*sx,hd=dp*Math.pow(sx,0.5);for(let j=0;j<=M;j++){const a=Math.PI*j/M;P.push(x+(u-0.5)*len,y+Math.cos(a)*hw,z-Math.sin(a)*hd);}}
+ for(let i=0;i<N;i++) for(let j=0;j<M;j++){const a=i*(M+1)+j,b=a+M+1;I.push(a,b,b+1,a,b+1,a+1);}const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(P,3));ge.setIndex(I);ge.computeVertexNormals();const me=new THREE.Mesh(ge,m);me.userData.noEdge=1;g.add(me);
+ /* regala, bancadas y, si es de los modernos, una lona baja encima */{const ln=N3.L;for(let i=0;i<N;i++){const a=i*(M+1),b=(i+1)*(M+1);ln.push(P[a*3],P[a*3+1],P[a*3+2],P[b*3],P[b*3+1],P[b*3+2]);ln.push(P[(a+M)*3],P[(a+M)*3+1],P[(a+M)*3+2],P[(b+M)*3],P[(b+M)*3+1],P[(b+M)*3+2]);}
+  for(const u of [0.3,0.5,0.7]) tlrBox(g,m,x+(u-0.5)*len-len*0.015,x+(u-0.5)*len+len*0.015,w*0.9*Math.pow(Math.sin(Math.PI*u),0.55),z-dp*0.25,z-dp*0.18,y);
+  if(closed){const ge2=new THREE.CylinderGeometry(1,1,len*0.62,16,1,false,-Math.PI/2,Math.PI);ge2.rotateZ(Math.PI/2);ge2.scale(1,w*0.42,dp*0.7);const cv=new THREE.Mesh(ge2,m);cv.position.set(x,y,z);cv.userData.noEdge=1;g.add(cv);}}
  /* pescantes: dos brazos curvos */for(const dx of [-len*0.36,len*0.36]){const ln=N3.L,yb=y-s*w*0.65,zb=z-w*0.6;let px=yb,pz=zb;for(let i=1;i<=6;i++){const a=i/6*Math.PI*0.6,yy=yb+s*Math.sin(a)*w*0.75,zz=zb+(1-Math.cos(a))*w*0.2+i/6*w*1.0;ln.push(x+dx,px,pz,x+dx,yy,zz);px=yy;pz=zz;}ln.push(x+dx,px,pz,x+dx,y,z+w*0.3);}}
 /* hilera de ventanas o portillos sobre un costado plano (y fijo) */
 function n3Windows(list,x0,x1,y,z,w,h,step,s){const n=Math.max(1,Math.floor((x1-x0)/step));for(let i=0;i<n;i++){const x=x0+(i+0.5)*(x1-x0)/n;list.push([x,s*y,z,w,Math.max(8,h*0.08),h]);}}
 /* portillos sobre el casco (siguen su forma) */
 function n3HullPorts(list,H,x0,x1,z,size,step){const n=Math.max(1,Math.floor((x1-x0)/step));for(let i=0;i<n;i++){const x=x0+(i+0.5)*(x1-x0)/n,y=n3HullY(H,x,z);if(y<size) continue;for(const s of [1,-1]) list.push([x,s*(y+size*0.05),z,size,size*0.2,size]);}}
 /* aristas (como en el modelo) en todo lo de la superestructura */
+function n3Bulwark(g,m,H,h){return n3Upper(g,m,H,{N:80,top:x=>tlrDeckZ(H,x)+h,tum:0.02});}
+function n3ZkAt(H,x,y){let lo=H.zmin,hi=tlrDeckZ(H,x);for(let k=0;k<20;k++){const z=(lo+hi)/2;if(n3HullY(H,x,z)<Math.abs(y)) lo=z;else hi=z;}return lo;}
 function n3Edges(g){const th=tlrTheme(),mat=new THREE.LineBasicMaterial({color:new THREE.Color(th.rib),transparent:true,opacity:0.9}),ms=[];g.traverse(o=>{if(o.isMesh&&!o.userData.noEdge&&!o.userData.edged&&!(o.material&&o.material.type==='MeshBasicMaterial')) ms.push(o);});
  for(const o of ms){const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,38),mat);e.renderOrder=3;o.userData.edged=1;o.add(e);}
  if(N3.L.length){const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(N3.L,3));const ls=new THREE.LineSegments(ge,mat);ls.renderOrder=3;g.add(ls);}N3.L=[];}
@@ -13098,7 +13113,7 @@ function n3Skeg(g,m,H,xp,Rp,x1){const zmin=H.zmin,xa=xp+Rp*0.6,pts=[[x1,zmin],[x
 function n3Rudder(g,m,x,z0,z1,c,y){tlrPlateXZ(g,m,[[x,z1],[x-c,z1],[x-c,z0],[x-c*0.15,z0]],Math.max(24,c*0.12),y||0);}
 /* ======================== cada barco ======================== */
 function n3Tug(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>tlrDeckY(H,x),zmin=H.zmin;
- tlrBulwark(g,m,H,D0*0.13,0,L0*0.985);
+ n3Bulwark(g,m,H,D0*0.13);
  /* defensa de goma alrededor del casco */{const pts=[];for(let i=1;i<H.n;i++){const x=H.X[i];pts.push(new THREE.Vector3(x,yx(x)+D0*0.03,zx(x)-D0*0.06));}const bw=[...pts].reverse().map(p=>new THREE.Vector3(p.x,-p.y,p.z));const ax=H.X[0],aft=[new THREE.Vector3(ax-D0*0.03,0,zx(ax)-D0*0.06)];const cur=new THREE.CatmullRomCurve3([...pts,...bw,...aft],true,'centripetal');const tb=new THREE.Mesh(new THREE.TubeGeometry(cur,220,D0*0.05,10,true),m);tb.userData.noEdge=1;g.add(tb);}
  /* proa de empuje: defensas verticales en la roda */for(let i=0;i<3;i++){const x=L0*(0.965-i*0.012);n3Cyl(g,m,D0*0.045,D0*0.045,D0*0.32,x,0,zx(x)-D0*0.08,'z',12).userData.noEdge=1;}
  /* caseta principal con portillos y puertas */const x0=L0*0.36,x1=L0*0.72,zb=tlrDeckMin(H,x0,x1)-10,zt=tlrDeckMax(H,x0,x1)+D0*0.5;n3House(g,m,H,x0,x1,0.74,zb,zt,D0*0.02);
@@ -13117,19 +13132,19 @@ function n3Tug(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>tlr
  {const pr=[],Nn=20,ln=rn*1.1,tk=rn*0.14;for(let i=0;i<=Nn;i++){const a=Math.PI*2*i/Nn;pr.push(new THREE.Vector2(rn*1.02+tk/2+tk/2*Math.sin(a)*(0.6+0.4*Math.cos(a)),ln/2*Math.cos(a)));}const ge=new THREE.LatheGeometry(pr,32);ge.rotateZ(Math.PI/2);const nz=new THREE.Mesh(ge,m);nz.position.set(xp,0,zp);nz.userData.noEdge=1;g.add(nz);}
  tlrProp(g,m,xp,zp,rn*0.98,4,0.15);tlrPlateXZ(g,m,[[xp-rn*0.75,zp+rn*1.35],[xp-rn*1.9,zp+rn*1.35],[xp-rn*1.9,zp-rn*1.05],[xp-rn*0.75,zp-rn*1.05]],Math.max(24,B0*0.02));}
 function n3Trawler(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>tlrDeckY(H,x),zmin=H.zmin;
- tlrBulwark(g,m,H,D0*0.16,0,L0*0.985);
+ n3Bulwark(g,m,H,D0*0.16);
  /* castillo de proa (cubierta de abrigo) */{const U=n3Upper(g,m,H,{N:60,top:x=>zx(x)+D0*0.16+D0*0.34*n3sm((x-L0*0.8)/(L0*0.05)),tum:0.02,extra:[L0*0.85]});n3Deck(g,m,U,L0*0.85,L0*0.99,tlrDeckMax(H,L0*0.85,L0)+D0*0.34,12);n3Bulk(g,m,U,L0*0.85,zx(L0*0.85)-10,tlrDeckMax(H,L0*0.85,L0)+D0*0.34);}
  /* caseta y puente */const x0=L0*0.54,x1=L0*0.82,zt=tlrDeckMax(H,x0,x1)+D0*0.46;n3House(g,m,H,x0,x1,0.82,tlrDeckMin(H,x0,x1)-10,zt,D0*0.02);
  const win=[];for(const s of [1,-1]) for(let i=0;i<5;i++){const x=x0+(x1-x0)*(0.12+i*0.17),y=yx(x)*0.82;win.push([x,s*(y+4),zt-D0*0.2,D0*0.09,D0*0.03,D0*0.09]);}
  const w0=L0*0.62,w1=L0*0.79,hw=Math.min(yx(w0),yx(w1))*0.68,bh=D0*0.4,B=n3Bridge(g,m,{x0:w0,x1:w1,hw,z0:zt,h:bh,rake:bh*0.2,wing:Math.min(yx(w0),yx(w1))*0.95,mull:5});
- /* palo en A delante del puente, con radar arriba */const mx=L0*0.6;for(const s of [1,-1]) n3Pole(g,m,[mx,s*hw*0.8,B.zr],[mx-D0*0.05,0,B.zr+D0*0.95],D0*0.03);n3Mast(g,m,mx-D0*0.05,B.zr+D0*0.6,D0*0.55,{rz:0.1,rl:0.6});
- /* escape del motor */n3Funnel(g,m,L0*0.52,B0*0.17,zt-D0*0.1,D0*0.85,B0*0.035,B0*0.035,0.06,0.88);
+ /* palo en A sobre el techo del puente, con el mástil del radar en su vértice */const mx=w0+(w1-w0)*0.32,apz=B.zr+D0*0.75;for(const s of [1,-1]) n3Pole(g,m,[mx,s*hw*0.85,B.zr],[mx,0,apz],D0*0.03);n3Mast(g,m,mx,apz,D0*0.5,{rz:0.05,rl:0.6});
+ /* escape del motor, sobre el techo de la caseta */n3Funnel(g,m,x0+(x1-x0)*0.1,yx(x0+(x1-x0)*0.1)*0.55,zt,D0*0.85,B0*0.035,B0*0.035,0.06,0.88);
  /* balsas, aros */n3Raft(g,m,L0*0.57,B0*0.24,zt,D0*0.08);n3Raft(g,m,L0*0.57,-B0*0.24,zt,D0*0.08);for(const s of [1,-1]) n3Ring(g,m,x0+(x1-x0)*0.15,s*(yx(x0)*0.82+D0*0.03),zt-D0*0.15,D0*0.08,s);
- /* grúa (pluma) desde el palo hacia popa */n3Pole(g,m,[mx-D0*0.1,0,zt+D0*0.2],[L0*0.32,0,zt+D0*0.5],D0*0.03);N3.L.push(mx-D0*0.05,0,B.zr+D0*0.95,L0*0.32,0,zt+D0*0.5,L0*0.32,0,zt+D0*0.5,L0*0.32,0,zx(L0*0.32)+D0*0.3);
+ /* grúa: columna en el techo de la caseta y pluma hacia popa, con su cable y el gancho */{const cx=x0+(x1-x0)*0.05,tip=[L0*0.32,0,zt+D0*0.55];n3Cyl(g,m,D0*0.05,D0*0.06,D0*0.3,cx,0,zt+D0*0.15,'z',14);n3Pole(g,m,[cx,0,zt+D0*0.28],tip,D0*0.03);N3.L.push(mx,0,apz,...tip,...tip,tip[0],0,zx(tip[0])+D0*0.35);n3Cyl(g,m,D0*0.03,D0*0.03,D0*0.06,tip[0],0,zx(tip[0])+D0*0.32,'z',8);}
  /* escotilla de la bodega */const xh=L0*0.42,zh=zx(xh);tlrBox(g,m,xh-D0*0.3,xh+D0*0.3,B0*0.34,zh,zh+D0*0.12,0);tlrBox(g,m,xh-D0*0.26,xh+D0*0.26,B0*0.3,zh+D0*0.12,zh+D0*0.15,0);
  /* tambor de la red y pórtico de popa con las puertas de arrastre */const xd=L0*0.22,zd2=zx(xd);n3Cyl(g,m,D0*0.16,D0*0.16,B0*0.5,xd,0,zd2+D0*0.24,'y',20);for(const s of [1,-1]) n3Cyl(g,m,D0*0.24,D0*0.24,B0*0.02,xd,s*B0*0.26,zd2+D0*0.24,'y',20);
  const xg=L0*0.045,zg=zx(xg),hg=D0*1.05;for(const s of [1,-1]){const lg=tlrBox(g,m,xg-D0*0.05,xg+D0*0.05,D0*0.1,zg,zg+hg,s*yx(xg)*0.82);lg.rotation.x=s*0.08;}tlrBox(g,m,xg-D0*0.06,xg+D0*0.06,yx(xg)*1.75,zg+hg-D0*0.1,zg+hg,0);
- for(const s of [1,-1]){const yy=s*(yx(L0*0.1)+D0*0.06);tlrBox(g,m,L0*0.08,L0*0.13,D0*0.05,zx(L0*0.1)-D0*0.35,zx(L0*0.1)+D0*0.05,yy);}
+ /* puertas de arrastre colgadas del pórtico */for(const s of [1,-1]){const yy=s*(yx(xg)*0.82+D0*0.12),zd0=zg+hg*0.25,zd1=zg+hg*0.62;tlrBox(g,m,xg-D0*0.22,xg+D0*0.22,D0*0.05,zd0,zd1,yy);N3.L.push(xg,s*yx(xg)*0.85,zg+hg-D0*0.1,xg-D0*0.15,yy,zd1,xg,s*yx(xg)*0.85,zg+hg-D0*0.1,xg+D0*0.15,yy,zd1);}
  n3Boxes(g,m,win);
  const xp=L0*0.06,zkp=tlrZk(H,xp),Rp=Math.max(D0*0.08,Math.min(D0*0.25,(zkp-zmin)/2.4)),zp=zmin+Rp*1.08;n3Skeg(g,m,H,xp,Rp,L0*0.3);tlrProp(g,m,xp,zp,Rp,4,0.2);tlrPlateXZ(g,m,[[xp-Rp*0.4,zp+Rp*1.3],[xp-Rp*1.5,zp+Rp*1.3],[xp-Rp*1.5,zp-Rp*0.95],[xp-Rp*0.4,zp-Rp*0.95]],Math.max(24,B0*0.02));}
 /* NAO y CARABELA: la borda sube y forma los castillos (el costado sigue el del casco) */
@@ -13181,7 +13196,7 @@ function n3Cont(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>tl
  const xp=L0*0.03,Rp=Math.min(D0*0.32,(tlrZk(H,xp)-zmin)/2.2+D0*0.15);n3Skeg(g,m,H,xp,Rp*0.5,L0*0.12);tlrProp(g,m,xp,zmin+Rp*1.05,Rp,6,0.35);n3Rudder(g,m,xp-Rp*0.4,zmin+Rp*0.2,zx(0)-D0*0.2,Rp*1.1);}
 /* FERRY: tres cubiertas de salones con cristaleras, puente a proa, chimeneas a popa, botes salvavidas y rampa de popa */
 function n3Ferry(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>tlrDeckY(H,x),zmin=H.zmin,dk=Math.max(2200,D0*0.38);
- tlrBulwark(g,m,H,D0*0.12,L0*0.75,L0*0.985);
+ n3Bulwark(g,m,H,D0*0.12);
  const lv=[[L0*0.1,L0*0.86,0.97],[L0*0.13,L0*0.84,0.88],[L0*0.18,L0*0.8,0.82]],win=[];let zt=tlrDeckMax(H,L0*0.1,L0*0.86);
  for(let k=0;k<lv.length;k++){const [a,b,kk]=lv[k],z0=zt;zt=z0+dk;n3House(g,m,H,a,b,kk,z0-10,zt,dk*0.06);for(const s of [1,-1]){const step=dk*0.55;for(let x=a+dk*0.6;x<b-dk*0.6;x+=step){const y=yx(x)*kk;win.push([x,s*(y+8),z0+dk*0.55,step*0.78,20,dk*0.5]);}}
   /* paseo con barandilla en el borde de cada cubierta */if(k<lv.length-1){const [a2,b2,k2]=lv[k+1];for(const s of [1,-1]){const pts=[];for(let i=0;i<=12;i++){const x=a+(b-a)*i/12;pts.push([x,s*yx(x)*kk*0.99,zt]);}n3Rail(pts,dk*0.4,dk*0.6);}void a2;void b2;void k2;}}
@@ -13225,8 +13240,8 @@ function n3Liner(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>t
  tlrBox(g,m,s0,s1,2*hw,zS-10,zA,0);tlrBox(g,m,s0+L0*0.02,s1-L0*0.01,2*hw*0.88,zA,zB2,0);tlrBox(g,m,s0-L0*0.01,s1+L0*0.005,2*hw+400,zA-120,zA+120,0);
  /* puente y cuartos de oficiales a proa */const bx0=s1-L0*0.05,bx1=s1,B=n3Bridge(g,m,{x0:bx0,x1:bx1,hw:hw*0.55,z0:zB2,h:dk*0.95,rake:0,wing:hw*1.02,mull:9,roofRail:false});void B;
  /* filas de ventanas y portillos */const win=[];for(const s of [1,-1]){n3Windows(win,s0+L0*0.01,s1-L0*0.01,hw+10,zS+dk*0.55,1400,1200,2600,s);n3Windows(win,s0+L0*0.03,s1-L0*0.02,hw*0.88+10,zA+dk*0.55,1400,1100,3000,s);}
- const pt=[];for(const k of [0.5,1.5,2.5]) n3HullPorts(pt,H,L0*0.03,L0*0.95,zS-dk*k,450,2600);for(const s of [1,-1]) n3Windows(win,wells[0][1]+3000,wells[1][0]-3000,0,0,0,0,1e9,s);
- /* portillos en la obra muerta (la cubierta que sube) */for(const s of [1,-1]){const n=90;for(let i=0;i<n;i++){const x=L0*(0.02+0.95*i/n);if(wells.some(([a,b])=>x>a-1500&&x<b+1500)) continue;const z=zS-dk*0.45+dk*0.9,y=U.yAt(x,z);if(y<500) continue;pt.push([x,s*(y+15),z-dk*0.5+dk*0.45,450,90,450]);}}
+ const pt=[];{const n=100;for(let i=0;i<n;i++){const x=L0*(0.03+0.92*(i+0.5)/n);for(const k of [0.55,1.55,2.55]){const z=zx(x)-dk*k,y=n3HullY(H,x,z);if(y<B0*0.2) continue;for(const s of [1,-1]) pt.push([x,s*(y+12),z,450,80,450]);}}}
+ /* portillos en la obra muerta (solo donde el casco sube una cubierta, no en los pozos) */for(const s of [1,-1]){const n=100;for(let i=0;i<n;i++){const x=L0*(0.02+0.95*(i+0.5)/n);if(top(x)-zx(x)<dk*1.2) continue;const z=zx(x)+dk*0.5,y=U.yAt(x,z);if(y<B0*0.2) continue;pt.push([x,s*(y+12),z,450,80,450]);}}
  n3Boxes(g,m,pt);n3Boxes(g,m,win);
  /* barandilla de la cubierta de botes */for(const s of [1,-1]){const pts=[];for(let i=0;i<=20;i++){const x=s0+L0*0.02+(s1-s0-L0*0.03)*i/20;pts.push([x,s*hw*0.88,zB2]);}n3Rail(pts,1100,1800);}
  /* cuatro chimeneas elípticas, inclinadas hacia popa */const fx=[0.695,0.575,0.455,0.335];for(const f of fx) n3Funnel(g,m,L0*f,0,zB2-10,19000,3650,2950,0.065,0.86);
@@ -13236,12 +13251,52 @@ function n3Liner(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>t
  n3Cyl(g,m,1100,900,1800,mf-hm*0.42*rk,0,zx(mf)+hm*0.42,'z',14);N3.L.push(mf-hm*rk,0,zx(mf)+hm*0.97,mm-hm*0.9*rk,0,zx(mm)+hm*0.88);for(const s of [1,-1]){N3.L.push(mf-hm*rk,0,zx(mf)+hm,mf+L0*0.02,s*yx(mf)*0.9,zS);N3.L.push(mm-hm*0.9*rk,0,zx(mm)+hm*0.9,mm-L0*0.03,s*yx(mm)*0.9,zS);}
  N3.L.push(mf-hm*rk,0,zx(mf)+hm*0.98,L0*0.995,0,zS+1000);
  /* grúas de carga en los pozos */for(const [a,b] of wells){const xc=(a+b)/2;for(const s of [1,-1]){n3Cyl(g,m,250,250,4000,xc,s*yx(xc)*0.4,zx(xc)+2000,'z',10);n3Pole(g,m,[xc,s*yx(xc)*0.4,zx(xc)+1000],[xc+(a<L0*0.5?-1:1)*5000,s*yx(xc)*0.4,zx(xc)+6000],180);}}
- /* tres hélices y el timón */const Rp=3500,zp=zmin+4200;for(const [y,R1,xp] of [[0,Rp*0.85,L0*0.012],[B0*0.27,Rp,L0*0.05],[-B0*0.27,Rp,L0*0.05]]){const pg=new THREE.Group();tlrProp(pg,m,xp,0,R1,y?3:4,0.2);pg.position.set(0,y,zp);g.add(pg);if(y) n3Pole(g,m,[xp,y,zp],[L0*0.16,y*0.75,tlrZk(H,L0*0.16)+200],R1*0.1);}
- n3Rudder(g,m,-L0*0.002,zmin+600,zx(0)-D0*0.35,9000);}
+ /* codaste: quillote que baja hasta la quilla, timón detrás de la hélice central y las dos hélices laterales con sus arbotantes */const xr=L0*0.03,zr0=zmin+500,zr1=tlrZk(H,xr)+600;n3Skeg(g,m,H,xr+2600,2200,L0*0.2);
+ n3Rudder(g,m,xr,zr0,zr1,4600);{const pg=new THREE.Group();tlrProp(pg,m,xr+2600,0,2200,4,0.2);pg.position.set(0,0,zmin+2600);g.add(pg);}
+ for(const s2 of [1,-1]){const y=s2*B0*0.24,xp=L0*0.075,zp=zmin+3400,R1=3500;const pg=new THREE.Group();tlrProp(pg,m,xp,0,R1,3,0.2);pg.position.set(0,y,zp);g.add(pg);n3Pole(g,m,[xp,y,zp],[L0*0.2,y*0.7,tlrZk(H,L0*0.2)+300],R1*0.09);n3Pole(g,m,[xp+R1*0.6,y,zp],[xp+R1*0.6,y*0.45,n3ZkAt(H,xp+R1*0.6,y*0.45)+200],R1*0.06);}}
 /* sustituye la superestructura de los barcos: los nuevos y los mejorados */
-{const a=tlrSup3;tlrSup3=function(){const O=TLR.o,H=TLR.H,d=tlrD();if(!O||!H) return;const F={remol:n3Tug,pesq:n3Trawler,nao:n3Nao,cont:n3Cont,ferry:n3Ferry,yate:n3Yacht,titanic:n3Liner}[d.kind];if(!F) return a();
+{const a=tlrSup3;tlrSup3=function(){const O=TLR.o,H=TLR.H,d=tlrD();if(!O||!H) return;const F={remol:n3Tug,pesq:n3Trawler,nao:n3Nao,cont:n3Cont,ferry:n3Ferry,yate:n3Yacht,titanic:n3Liner,drakkar:n3Drakkar,mega:n3Mega}[d.kind];if(!F) return a();
  const g=new THREE.Group(),m=tlrMat(tlrTheme().hull);N3.L=[];try{F(g,m,H,d);}catch(e){console.warn(e);}n3Edges(g);
  for(const o of g.children) if(o.renderOrder===0) o.renderOrder=2;const w=O.skin.material.uniforms.uW.value;g.traverse(o=>{if(o.material&&o.material.uniforms&&o.material.uniforms.uW) o.material.uniforms.uW.value=w;});O.rig=g;O.gh.add(g);D();};}
+/* la cubierta se ve entera (antes era translúcida y en el monocromo desaparecía) */
+{const a=tlrUpdate;tlrUpdate=function(p){const r=a(p);try{const O=TLR.o;if(O&&O.deck){const mt=O.deck.material;if(mt.uniforms&&mt.uniforms.uOp) mt.uniforms.uOp.value=1;mt.transparent=false;mt.depthWrite=true;mt.needsUpdate=true;}}catch(e){}return r;};}
+/* DRAKKAR: tracas solapadas, escudos, remos, vela cuadra, roda y codaste en voluta, espadilla */
+function n3Drakkar(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D*Math.min(1,d.sheer[1][1]),zx=x=>tlrDeckZ(H,x),yx=x=>tlrDeckY(H,x),zmin=H.zmin;
+ /* tracas: un escalón por cada tablón (tingladillo) */for(const f of [0.18,0.34,0.5,0.66,0.82]){for(const s2 of [1,-1]){const pts=[];for(let i=1;i<60;i++){const x=L0*i/60,zk=tlrZk(H,x),z=zk+(zx(x)-zk)*f,y=n3HullY(H,x,z);if(y<D0*0.04) continue;pts.push(new THREE.Vector3(x,s2*(y+D0*0.006),z));}if(pts.length>4){const tb=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),120,D0*0.012,4,false),m);tb.userData.noEdge=1;g.add(tb);}}}
+ /* regala con escudos redondos solapados */const sh=[];for(const s2 of [1,-1]){const n=16;for(let i=0;i<n;i++){const x=L0*(0.2+0.6*(i+0.5)/n),y=yx(x),z=zx(x)-D0*0.08;const ge=new THREE.CylinderGeometry(D0*0.26,D0*0.26,D0*0.03,20);ge.rotateX(Math.PI/2);ge.rotateX(Math.PI/2);const sd=new THREE.Mesh(ge,m);sd.position.set(x,s2*(y+D0*0.02),z);g.add(sd);n3Cyl(g,m,D0*0.06,D0*0.06,D0*0.05,x,s2*(y+D0*0.05),z,'y',10);}}
+ /* remos asomando por las portas */for(const s2 of [1,-1]){const n=8;for(let i=0;i<n;i++){const x=L0*(0.24+0.52*(i+0.5)/n),y=yx(x),z=zx(x)-D0*0.25;n3Pole(g,m,[x+L0*0.01,s2*y*0.6,z+D0*0.2],[x-L0*0.05,s2*(y+B0*0.75),z-D0*0.9],D0*0.025);const tip=[x-L0*0.05,s2*(y+B0*0.75),z-D0*0.9];tlrBox(g,m,tip[0]-D0*0.04,tip[0]+D0*0.04,D0*0.03,tip[2]-D0*0.02,tip[2]+D0*0.45,tip[1]).rotation.x=s2*0.5;}}
+ /* bancos de los remeros */for(let i=0;i<8;i++){const x=L0*(0.24+0.52*(i+0.5)/8);tlrBox(g,m,x-D0*0.06,x+D0*0.06,yx(x)*1.8,zx(x)-D0*0.32,zx(x)-D0*0.26,0);}
+ /* roda y codaste en voluta: suben desde la quilla y se enroscan (en proa, una cabeza de dragón estilizada) */for(const [x0,sg] of [[L0,1],[0,-1]]){const pts=[];const zb=zx(x0),r0=D0*0.45;for(let i=0;i<=40;i++){const t=i/40;let px,pz;if(t<0.5){const u=t/0.5;px=x0+sg*D0*0.25*u;pz=zb-D0*0.3+u*D0*1.1;}else{const u=(t-0.5)/0.5,a=u*Math.PI*1.4;px=x0+sg*(D0*0.25+r0*Math.sin(a)*(1-u*0.45));pz=zb+D0*0.8+r0*(1-Math.cos(a))*(1-u*0.45)*0.9;}pts.push(new THREE.Vector3(px,0,pz));}
+  const tb=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),80,D0*0.07,8,false),m);tb.userData.noEdge=1;g.add(tb);
+  if(sg>0){const hp=pts[pts.length-1],hd=new THREE.ConeGeometry(D0*0.12,D0*0.42,10);hd.rotateZ(-Math.PI/2);const hm=new THREE.Mesh(hd,m);hm.position.set(hp.x+D0*0.15,0,hp.z+D0*0.02);hm.userData.noEdge=1;g.add(hm);for(const s2 of [1,-1]) n3Pole(g,m,[hp.x,s2*D0*0.05,hp.z+D0*0.08],[hp.x-D0*0.12,s2*D0*0.12,hp.z+D0*0.3],D0*0.02);}}
+ /* mástil, verga y vela cuadra (algo hinchada) */const xm=L0*0.5,hm=L0*0.5,zb=zx(xm)-D0*0.4;n3Pole(g,m,[xm,0,zb],[xm,0,zb+hm],L0*0.006);const zt=zb+hm*0.92,w=L0*0.42,h=hm*0.62;n3Pole(g,m,[xm+L0*0.008,-w*0.55,zt],[xm+L0*0.008,w*0.55,zt],L0*0.004);
+ {const ge=new THREE.PlaneGeometry(1,1,12,8),P=ge.attributes.position;for(let k=0;k<P.count;k++){const u=P.getX(k)+0.5,v=0.5-P.getY(k);P.setXYZ(k,xm+L0*0.016+L0*0.04*Math.sin(Math.PI*u)*Math.sin(Math.PI*Math.min(1,v*1.05)),(u-0.5)*w,zt-v*h);}ge.computeVertexNormals();const sm=new THREE.Mesh(ge,m);sm.userData.noEdge=1;g.add(sm);
+  for(let k=1;k<6;k++){const u=k/6;const ln=N3.L;for(let j=0;j<8;j++){const v0=j/8,v1=(j+1)/8,f=(v)=>[xm+L0*0.016+L0*0.04*Math.sin(Math.PI*u)*Math.sin(Math.PI*Math.min(1,v*1.05))+8,(u-0.5)*w,zt-v*h];ln.push(...f(v0),...f(v1));}}}
+ {const ls=N3.L,top=[xm,0,zb+hm];for(const s2 of [1,-1]) for(const dx of [-0.06,0.04]){const xb=xm+dx*L0;ls.push(...top,xb,s2*yx(xb),zx(xb));}ls.push(...top,L0*0.97,0,zx(L0)+D0*0.2,...top,L0*0.03,0,zx(0)+D0*0.2);}
+ /* espadilla (el timón de costado), a estribor y a popa */const xs=L0*0.1,ys=yx(xs)+D0*0.08;n3Pole(g,m,[xs,ys,zx(xs)+D0*0.2],[xs-L0*0.03,ys+D0*0.05,zmin-D0*0.1],D0*0.05);tlrBox(g,m,xs-L0*0.05,xs-L0*0.015,D0*0.05,zmin-D0*0.25,zmin+D0*0.45,ys+D0*0.04);
+ /* tienda o toldo de lona en la popa (opcional): un caballete */}
+/* MEGAYATE: cubiertas escalonadas con curvas, grandes cristaleras, helipuerto, mástil-aleta y cúpulas del radar */
+function n3Mega(g,m,H,d){const L0=d.L,B0=d.B,D0=d.D,zx=x=>tlrDeckZ(H,x),yx=x=>tlrDeckY(H,x),zmin=H.zmin,dk=Math.max(3000,D0*0.42);
+ n3Bulwark(g,m,H,D0*0.11);
+ /* planta redondeada de cada cubierta: contorno del casco encogido y con la proa en ojiva */const plan=(x0,x1,k,round)=>{const up=[],N=24;for(let i=0;i<=N;i++){const u=i/N,x=x0+(x1-x0)*u,taper=u>1-round?Math.sqrt(Math.max(0,1-Math.pow((u-(1-round))/round,2))):1,aft=u<0.08?0.85+0.15*Math.sin(Math.PI/2*u/0.08):1;up.push([x,Math.max(40,tlrDeckY(H,x)*k*taper*aft)]);}return [...up,...up.slice().reverse().map(p=>[p[0],-p[1]])];};
+ const lv=[[0.12,0.72,0.92,0.35],[0.18,0.64,0.84,0.4],[0.26,0.58,0.76,0.45],[0.34,0.52,0.62,0.5]];let z0=tlrDeckMax(H,L0*0.1,L0*0.75);const win=[];
+ for(let k=0;k<lv.length;k++){const [a,b,kk,rd]=lv[k],x0=L0*a,x1=L0*b,h=dk*(k===lv.length-1?0.8:1);tlrPrismXY(g,m,plan(x0,x1,kk,rd),z0-10,z0+h*0.36,h*0.08);
+  /* cristalera corrida que rodea la cubierta */tlrPrismXY(g,m,plan(x0+dk*0.15,x1-dk*0.1,kk*0.985,rd),z0+h*0.36,z0+h*0.86,h*0.04);
+  /* voladizo de la cubierta de encima, fino y redondeado */tlrPrismXY(g,m,plan(x0-dk*0.2,x1+dk*0.08,kk*1.02,rd),z0+h*0.86,z0+h,h*0.03);
+  /* montantes verticales de la cristalera */for(const s2 of [1,-1]){const n=Math.max(3,Math.round((x1-x0)/(dk*1.4)));for(let i=1;i<n;i++){const x=x0+dk*0.15+(x1-x0-dk*0.25)*i/n,y=tlrDeckY(H,x)*kk*0.985;win.push([x,s2*(y+8),z0+h*0.61,dk*0.05,20,h*0.5]);}}
+  z0+=h;}
+ /* mástil-aleta inclinado hacia popa, con cúpulas de radar y satélite */{const xm=L0*0.45,zm=z0;tlrPlateXZ(g,m,[[xm+dk*0.6,zm],[xm-dk*0.6,zm],[xm-dk*1.8,zm+dk*1.6],[xm-dk*1.1,zm+dk*1.6]],dk*0.18);
+  for(const [dx,dz,r] of [[-1.45,1.75,0.32],[-0.7,1.0,0.24]]){const sp=new THREE.Mesh(new THREE.SphereGeometry(dk*r,20,14),m);sp.position.set(xm+dx*dk,0,zm+dz*dk);sp.userData.noEdge=1;g.add(sp);}
+  tlrBox(g,m,xm-dk*1.5,xm-dk*1.2,dk*1.4,zm+dk*1.58,zm+dk*1.62,0);}
+ n3Boxes(g,m,win);
+ /* helipuerto en la cubierta de proa: disco con su H y su círculo */{const xh=L0*0.8,zh=zx(xh)+D0*0.12,rh=Math.min(yx(xh)*0.95,dk*2.2);const ge=new THREE.CylinderGeometry(rh,rh,D0*0.04,40);ge.rotateX(Math.PI/2);const hp=new THREE.Mesh(ge,m);hp.position.set(xh,0,zh);g.add(hp);
+  const ln=N3.L,zz=zh+D0*0.025,r2=rh*0.8;for(let i=0;i<40;i++){const a=i/40*Math.PI*2,b=(i+1)/40*Math.PI*2;ln.push(xh+Math.cos(a)*r2,Math.sin(a)*r2,zz,xh+Math.cos(b)*r2,Math.sin(b)*r2,zz);}
+  const hx=rh*0.28,hy=rh*0.36;ln.push(xh-hx,-hy,zz,xh-hx,hy,zz,xh+hx,-hy,zz,xh+hx,hy,zz,xh-hx,0,zz,xh+hx,0,zz);n3Cyl(g,m,D0*0.05,D0*0.06,D0*0.12,xh,0,zx(xh)+D0*0.06,'z',12);}
+ /* popa: escalones a la plataforma de baño y la puerta del garaje del bote */const zp=zx(0);for(let i=0;i<3;i++) tlrBox(g,m,-D0*0.08-i*D0*0.12,-D0*0.08-i*D0*0.12+D0*0.14,2*yx(0)*0.8,zp-D0*0.12-i*D0*0.1,zp-D0*0.08-i*D0*0.1,0);tlrBox(g,m,-D0*0.5,0,2*yx(0)*0.95,zmin+(zp-zmin)*0.42,zmin+(zp-zmin)*0.47,0);
+ for(const s2 of [1,-1]){const x=L0*0.2,z=zx(x)-D0*0.35,y=n3HullY(H,x,z);tlrBox(g,m,x-D0*0.7,x+D0*0.7,20,z-D0*0.2,z+D0*0.2,s2*(y+10));}
+ /* ventanales en el casco (franja continua) */for(const s2 of [1,-1]){const pts=[];for(let i=0;i<=20;i++){const x=L0*(0.28+0.4*i/20),z=zx(x)-D0*0.22,y=n3HullY(H,x,z);pts.push([x,s2*(y+15),z]);}for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i];N3.L.push(...p,...q,p[0],p[1],p[2]-D0*0.12,q[0],q[1],q[2]-D0*0.12);}}
+ /* barandilla de cristal en proa */for(const s2 of [1,-1]){const pts=[];for(let i=0;i<=10;i++){const x=L0*(0.72+0.26*i/10);pts.push([x,s2*yx(x)*0.97,zx(x)+D0*0.11]);}n3Rail(pts,D0*0.12,D0*0.3);}
+ /* dos hélices, ejes y timones */for(const s2 of [1,-1]){const y=s2*B0*0.2,Rp=D0*0.2,zp2=zmin+Rp*0.2;n3Pole(g,m,[L0*0.05,y,zp2],[L0*0.22,y*0.8,n3ZkAt(H,L0*0.22,y*0.8)+60],Rp*0.1);const pg=new THREE.Group();tlrProp(pg,m,L0*0.05,0,Rp,5,0.35);pg.position.set(0,y,zp2);g.add(pg);n3Rudder(g,m,L0*0.035,zp2-Rp*0.6,n3ZkAt(H,L0*0.03,y)+60,Rp*1.1,y);}}
 try{if(PROF.on()) window.__N3={ctLayout,n3HullY,n3Top,CT};}catch(e){}
 
 /* ===== Laboratorio diédrico · LÁMINA: las tres vistas en una hoja blanca A4 o A3 con marco y cajetín, a escala normalizada,
