@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.156.7-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.157.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.156.7 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.157.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.156.7', APP='infoGEOMETRIA3D';
+const VERSION='0.157.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4270,6 +4270,7 @@ const MV={group:new THREE.Group(),pick:[],triFace:[],triN:[],edgeMat:new LineMat
 scene.add(MV.group);
 const FACE_FRONT=new THREE.Color('#c3cddb'), FACE_BACK=new THREE.Color('#7a74a6'), LIGHT=new V3(.35,-.6,.72).normalize();
 function triFace(m,f){
+ {const T=triNeat(m,f);if(T) return T;}
  const n=f.normal,up=Math.abs(n.z)<.9?new V3(0,0,1):new V3(1,0,0);
  const u=new V3().crossVectors(up,n).normalize(),v=new V3().crossVectors(n,u);
  const loops=f.loops.map(l=>l.map(id=>{const p=m.v.get(id);return new V3(p.x,p.y,p.z);}));
@@ -4664,7 +4665,7 @@ function rebuildModel(){window.__aoDirty=true;try{glowUpd();}catch(e){}window.__
  for(const e of m.e.values()){if(e.hid&&!S.showHidden) continue;const a=m.v.get(e.a),b=m.v.get(e.b);
   /* las aristas sueltas o de borde también proyectan sombra: una cinta fina de cara al sol */
   if(lit&&S.edgeSh===true&&e.faces.size<2&&!e.hid){const tx=b.x-a.x,ty=b.y-a.y,tz=b.z-a.z,sx=ty*LD.z-tz*LD.y,sy=tz*LD.x-tx*LD.z,sz=tx*LD.y-ty*LD.x,sl=Math.hypot(sx,sy,sz);if(sl>1e-6) MV.eshS.push([a.x,a.y,a.z,b.x,b.y,b.z,sx/sl,sy/sl,sz/sl]);}
-  if(!showSoft&&(!S.showHidden||e.diag)&&isSoft(m,e)){if(e.faces.size===2){const [f1,f2]=[...e.faces].map(id=>m.f.get(id));MV.soft.push({a:new V3(a.x,a.y,a.z),b:new V3(b.x,b.y,b.z),n1:f1.normal,n2:f2.normal,f1:f1.id,f2:f2.id});}continue;}
+  if(!showSoft&&(!S.showHidden||(e.diag&&!S.topoDash))&&isSoft(m,e)){if(e.faces.size===2){const [f1,f2]=[...e.faces].map(id=>m.f.get(id));MV.soft.push({a:new V3(a.x,a.y,a.z),b:new V3(b.x,b.y,b.z),n1:f1.normal,n2:f2.normal,f1:f1.id,f2:f2.id});}continue;}
   if(!showSoft&&S.showHidden&&(e.hid||isSoft(m,e))){ehPush(m.f.get([...e.faces][0]),st,a,b,e.hid?'h':'s');if(!e.hid&&e.faces.size===2){const [f1,f2]=[...e.faces].map(id=>m.f.get(id));MV.soft.push({a:new V3(a.x,a.y,a.z),b:new V3(b.x,b.y,b.z),n1:f1.normal,n2:f2.normal,f1:f1.id,f2:f2.id});}continue;}
   if(e.st&&!e.hid){stE(a,b,e.st);continue;}ep.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!e.hid&&(e.faces.size===1||e.faces.size===2)){const fs=[...e.faces].map(id=>m.f.get(id)).filter(Boolean);if(fs.length&&!fs.some(F=>F.hid)) MV.hard.push({a:new V3(a.x,a.y,a.z),b:new V3(b.x,b.y,b.z),n1:fs[0].normal,n2:fs[1]?fs[1].normal:null,id:e.id});}}
  const __cb=(dm,M,top)=>{let TDi=new Map();if(st==='textured'){try{TDi=texSurf(dm,v=>MX.ap(M,dm.v.get(v)),f=>MX.nrm(M,f.normal));}catch(e){console.warn(e);}}
@@ -4672,7 +4673,7 @@ function rebuildModel(){window.__aoDirty=true;try{glowUpd();}catch(e){}window.__
    for(const t of T0){const T=t.map(p=>MX.ap(M,p)),V=t.map(p=>MX.nrm(M,smoothN(dm,f,p)));if(new V3().subVectors(T[1],T[0]).cross(new V3().subVectors(T[2],T[0])).dot(n)<0){[T[1],T[2]]=[T[2],T[1]];[V[1],V[2]]=[V[2],V[1]];}TT.push(T);VN.push(V);}
    addF(TT,n,'i'+top,VN,f.mat,TDi.get(f.id)||null);}
   for(const e of dm.e.values()){const a=MX.ap(M,dm.v.get(e.a)),b=MX.ap(M,dm.v.get(e.b));IW.seg(top,a,b,isSoft(dm,e)&&e.faces.size===2?[...e.faces].map(fid=>{const F=dm.f.get(fid);return F?MX.nrm(M,F.normal):null;}):null);
-   if(!showSoft&&isSoft(dm,e)){/* topología (tecla T): también la malla de los grupos (sin las diagonales ocultas) */if(S.showHidden&&!e.diag) ehPush(dm.f.get([...e.faces][0]),st,a,b,'s');if(e.faces.size===2){const [f1,f2]=[...e.faces].map(id=>dm.f.get(id));MV.soft.push({a,b,n1:MX.nrm(M,f1.normal),n2:MX.nrm(M,f2.normal)});}}else if(e.st&&!e.hid) stE(a,b,e.st);else{ep.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!e.hid&&(e.faces.size===1||e.faces.size===2)){const fs=[...e.faces].map(id=>dm.f.get(id)).filter(Boolean);if(fs.length&&!fs.some(F=>F.hid)) MV.hard.push({a,b,n1:MX.nrm(M,fs[0].normal),n2:fs[1]?MX.nrm(M,fs[1].normal):null,ins:top});}}}
+   if(!showSoft&&isSoft(dm,e)){/* topología (tecla T): también la malla de los grupos (sin las diagonales ocultas) */if(S.showHidden&&(!e.diag||S.topoDash)) ehPush(dm.f.get([...e.faces][0]),st,a,b,'s');if(e.faces.size===2){const [f1,f2]=[...e.faces].map(id=>dm.f.get(id));MV.soft.push({a,b,n1:MX.nrm(M,f1.normal),n2:MX.nrm(M,f2.normal)});}}else if(e.st&&!e.hid) stE(a,b,e.st);else{ep.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!e.hid&&(e.faces.size===1||e.faces.size===2)){const fs=[...e.faces].map(id=>dm.f.get(id)).filter(Boolean);if(fs.length&&!fs.some(F=>F.hid)) MV.hard.push({a,b,n1:MX.nrm(M,fs[0].normal),n2:fs[1]?MX.nrm(M,fs[1].normal):null,ins:top});}}}
   for(const v of dm.v.values()) IW.vert(top,MX.ap(M,v));},__J=[];
  {const RC=RCACHE,gsig=[st,showSoft,lit?1:0,LD.x.toFixed(5),LD.y.toFixed(5),LD.z.toFixed(5),cK2,JSON.stringify(VP),JSON.stringify(TN),STUO?1:0,CSUN?1:0,FF.getHex(),FB.getHex(),FH.getHex(),FM.getHex(),(()=>{try{return shadowOp();}catch(e){return '';}})(),clayOK()?1:0,gOp(),gFin(),(()=>{try{return JSON.stringify(S);}catch(e){return Math.random();}})()].join('|');
   if(RC.sig!==gsig){RC.map=new Map();RC.sz=0;RC.sig=gsig;}RC.hit=0;RC.miss=0;RC.tFp=0;RC.t0=performance.now();const FPM=new Map(),HITS=[];
@@ -7417,7 +7418,7 @@ addEventListener('keydown',e=>{if(e.key==='Control'||e.key==='Shift'||e.key==='M
 addEventListener('keyup',e=>{if(e.key==='Control'||e.key==='Shift'||e.key==='Meta') SELB.upd({ctrlKey:e.ctrlKey,metaKey:e.metaKey,shiftKey:e.shiftKey});});
 addEventListener('blur',()=>SELB.upd(null));
 function pickEntity(cx,cy){const r=cv.getBoundingClientRect(),mx=cx-r.left,my=cy-r.top,m=App.model;let best=null,bd=6;
- const inv=S.faceStyle!=='wire'&&!S.xray;for(const e of m.e.values()){if(inv&&((e.hid&&!S.showHidden)||(isSoft(m,e)&&(!S.showHidden||e.diag)))) continue;const A3=m.pos(e.a),B3=m.pos(e.b),a=scr(A3),b=scr(B3);if(!a||!b) continue;const d=segDist2D(mx,my,a,b);if(d<bd){if(inv){const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0.02,0.98):.5;if(occluded(A3.clone().lerp(B3,tt))) continue;}bd=d;best={t:'e',id:e.id};}}
+ const inv=S.faceStyle!=='wire'&&!S.xray;for(const e of m.e.values()){if(inv&&((e.hid&&!S.showHidden)||(isSoft(m,e)&&(!S.showHidden||(e.diag&&!S.topoDash))))) continue;const A3=m.pos(e.a),B3=m.pos(e.b),a=scr(A3),b=scr(B3);if(!a||!b) continue;const d=segDist2D(mx,my,a,b);if(d<bd){if(inv){const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0.02,0.98):.5;if(occluded(A3.clone().lerp(B3,tt))) continue;}bd=d;best={t:'e',id:e.id};}}
  /* una arista suelta (p. ej. una diagonal dibujada sobre la tapa de un grupo) tiene preferencia: el grupo solo se coge si su arista está claramente más cerca */
  const lo=best&&best.t==='e'?3:0;
  const PJ=iwProj();for(let q=0;q<PJ.n;q++){const o=q*4;if(PJ.A[o]!==PJ.A[o]) continue;if(Math.min(PJ.A[o],PJ.A[o+2])>mx+bd||Math.max(PJ.A[o],PJ.A[o+2])<mx-bd||Math.min(PJ.A[o+1],PJ.A[o+3])>my+bd||Math.max(PJ.A[o+1],PJ.A[o+3])<my-bd) continue;const sg=IW.segs[q],a={x:PJ.A[o],y:PJ.A[o+1]},b={x:PJ.A[o+2],y:PJ.A[o+3]};const d=segDist2D(mx,my,a,b);if(d<bd-lo){if(inv){const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0.02,0.98):.5;if(occluded(sg.a.clone().lerp(sg.b,tt))) continue;}bd=d;best={t:'i',id:sg.i};}}
@@ -7442,7 +7443,7 @@ function clickSelect(e,count){let hit=pickEntity(e.clientX,e.clientY);const mode
  if(hit&&hit.t==='e'&&S.faceStyle!=='wire'&&!S.xray){const ed=m.e.get(hit.id);if(ed&&ed.faces.size===2&&isSoft(m,ed)) hit={t:'f',id:[...ed.faces][0]};}
  /* doble clic en un grupo: se entra a editarlo, pero no si se está sumando o quitando (Ctrl, Mayús): eso son dos clics seguidos */
  if(hit&&hit.t==='i'&&count===2&&mode==='replace'){enterEdit(hit.id);return;}
- if(!hit&&App.ctx&&mode==='replace'&&!Sel.size()&&count===1){exitEdit();return;}
+ if(!hit&&App.ctx&&mode==='replace'){Sel.clear();exitEdit();return;}
  if(!hit){if(mode==='replace'){Sel.clear();R('sel',{how:'clear'});}return;}
  let items;
  if(count>=3) items=connectedOf(hit);
@@ -8685,21 +8686,23 @@ function drawGhosts(){const m=App.model,defs=m.defs,TH=themeVal,w=view.clientWid
   const mm=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color('#7fa6d9'),transparent:true,opacity:.18,depthWrite:false,side:THREE.DoubleSide}));mm.renderOrder=2;MV.group.add(mm);}
  if(ce.length){const g=new LineSegmentsGeometry();g.setPositions(ce);const lm=new LineMaterial({color:new THREE.Color('#5d86bf'),linewidth:1,transparent:true,opacity:.55,depthWrite:false});lm.resolution.set(w,h);const l=new LineSegments2(g,lm);l.renderOrder=2;MV.group.add(l);}}
 function ctxRef(a,b){if(CTXW.segs.length>20000) return;CTXW.segs.push({a,b,i:'ctx'});const K=CTXW.k||(CTXW.k=new Set());for(const p of [a,b]){const k=Math.round(p.x*100)+','+Math.round(p.y*100)+','+Math.round(p.z*100);if(K.has(k)) continue;K.add(k);CTXW.verts.push({p,i:'ctx'});}}
-function drawCtx(){const c=App.ctx,TH=themeVal,w=view.clientWidth,h=view.clientHeight,cp=[],ce=[],lp=[],le=[],lb=[];
- const cc0=[],CM=[],CL=new V3(0.35,-0.45,0.82).normalize(),CW=new THREE.Color(S.theme==='light'?'#ffffff':'#e9eaec'),CF=TH('faceF');
- const addTri=(tris,lk,mt)=>{const A=lk?lp:cp;for(const tri of tris){for(const p of tri) A.push(p.x,p.y,p.z);if(!lk){const c=new THREE.Color((mt&&mt.c)||CF),n=new V3().crossVectors(tri[1].clone().sub(tri[0]),tri[2].clone().sub(tri[0])).normalize(),sh=0.72+0.28*Math.abs(n.dot(CL));c.multiplyScalar(sh).lerp(CW,0.5);for(let k=0;k<3;k++) cc0.push(c.r,c.g,c.b);CM.push(mt||null);}}};
+function drawCtx(){const c=App.ctx,GK=S.theme+'|'+(S.ctxHideRest?1:0)+'|'+(S.ctxHideSim?1:0)+'|'+themeVal('faceF')+'|'+themeVal('edge'),GH0=(c.kind!=='comp'&&c._gh&&c._gh.k===GK)?c._gh:null,TH=themeVal,w=view.clientWidth,h=view.clientHeight,cp=GH0?GH0.cp:[],ce=GH0?GH0.ce:[],lp=[],le=[],lb=[];
+ const cc0=GH0?GH0.cc0:[],CM=GH0?GH0.CM:[],CL=new V3(0.35,-0.45,0.82).normalize(),CW=new THREE.Color(S.theme==='light'?'#ffffff':'#e9eaec'),CF=TH('faceF');
+ const addTri=(tris,lk,mt)=>{if(lk?S.ctxHideSim:S.ctxHideRest) return;const A=lk?lp:cp;for(const tri of tris){for(const p of tri) A.push(p.x,p.y,p.z);if(!lk){const c=new THREE.Color((mt&&mt.c)||CF),n=new V3().crossVectors(tri[1].clone().sub(tri[0]),tri[2].clone().sub(tri[0])).normalize(),sh=0.72+0.28*Math.abs(n.dot(CL));c.multiplyScalar(sh).lerp(CW,0.5);for(let k=0;k<3;k++) cc0.push(c.r,c.g,c.b);CM.push(mt||null);}}};
  /* todo lo de fuera, tenue: cada nivel de los grupos en los que se ha entrado, sin el grupo que se está editando dentro de él */
+ if(GH0){CTXW.segs=GH0.segs;CTXW.verts=GH0.verts;CTXW.k=GH0.kset;}else{
  for(let cc=c;cc;cc=cc.parent){const R=cc.root;
- for(const f of R.f.values()) if(!f.hid) addTri(triFace(R,f),false,f.mat);
- for(const e of R.e.values()){if(e.hid) continue;const a=R.v.get(e.a),b=R.v.get(e.b);if(!(e.faces.size===2&&isSoft(R,e))){ce.push(a.x,a.y,a.z,b.x,b.y,b.z);ctxRef(new V3(a.x,a.y,a.z),new V3(b.x,b.y,b.z));}}
+ if(!S.ctxHideRest) for(const f of R.f.values()) if(!f.hid) addTri(triFace(R,f),false,f.mat);
+ for(const e of R.e.values()){if(e.hid||S.ctxHideRest) continue;const a=R.v.get(e.a),b=R.v.get(e.b);if(!(e.faces.size===2&&isSoft(R,e))){ce.push(a.x,a.y,a.z,b.x,b.y,b.z);ctxRef(new V3(a.x,a.y,a.z),new V3(b.x,b.y,b.z));}}
  /* las demás copias del componente que se edita se dibujan con lo que se está editando ahora: los cambios se ven en todas a la vez */
  const live=(App.preview&&App.preview.f&&!LIVE.base)?App.preview:App.model,ed=c.def,
-  put=(dm,M,lk)=>{for(const f of dm.f.values()) if(!f.hid) addTri(triFace(dm,f).map(t=>t.map(p=>MX.ap(M,p))),lk,f.mat);
+  put=(dm,M,lk)=>{if(lk?S.ctxHideSim:S.ctxHideRest) return;for(const f of dm.f.values()) if(!f.hid) addTri(triFace(dm,f).map(t=>t.map(p=>MX.ap(M,p))),lk,f.mat);
    for(const e of dm.e.values()){if(e.hid) continue;const a=MX.ap(M,dm.v.get(e.a)),b=MX.ap(M,dm.v.get(e.b));if(lk){if(!(e.faces.size===2&&isSoft(dm,e))) le.push(a.x,a.y,a.z,b.x,b.y,b.z);}else if(!(e.faces.size===2&&isSoft(dm,e))) ce.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!(e.faces.size===2&&isSoft(dm,e))) ctxRef(a,b);}},
   walk=(mm,M,top,dep,sub,lk)=>{if(dep>40) return;for(const i of mm.ins.values()){if(i.hid) continue;const d=R.defs.get(i.def);if(!d) continue;const Mi=MX.mul(M,i.m),tp=top??i.id;if(tp===cc.iid) continue;
-   if(sub&&i.def===ed){const T=MX.mul(Mi,c.Minv);put(live,T,true);walk(live,T,tp,dep+1,false,true);if(cc===c){try{const bb=live.bounds();if(!bb.isEmpty()) lb.push([bb,T]);}catch(x){}}continue;}
+   if(sub&&i.def===ed){const T=MX.mul(Mi,c.Minv);put(live,T,true);walk(live,T,tp,dep+1,false,true);if(cc===c&&!S.ctxHideSim){try{const bb=live.bounds();if(!bb.isEmpty()) lb.push([bb,T]);}catch(x){}}continue;}
    put(d.model,Mi,lk);walk(d.model,Mi,tp,dep+1,sub,lk);}};
  walk(R,MX.I(),null,0,c.kind==='comp');}
+ if(c.kind!=='comp') c._gh={k:GK,cp,ce,cc0,CM,segs:CTXW.segs,verts:CTXW.verts,kset:CTXW.k};}
  if(cp.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(cp,3));
   g.setAttribute('color',new THREE.Float32BufferAttribute(cc0,3));const mm=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}));mm.renderOrder=-1;MV.group.add(mm);MV.ctxPick=[mm];MV.ctxMat=CM;}
  if(ce.length){const g=new LineSegmentsGeometry();g.setPositions(ce);const lm=new LineMaterial({color:new THREE.Color(TH('edge')),linewidth:1,transparent:true,opacity:.3,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});lm.resolution.set(w,h);MV.group.add(new LineSegments2(g,lm));}
@@ -13742,7 +13745,7 @@ function ciuLoad(){if(CIUG.idx||CIUG.st==='load'||CIUG.st==='err') return;CIUG.s
 function gbCiuBody(){if(!CIUG.idx){ciuLoad();return `<p class="muted tnote">${t(CIUG.st==='err'?'gb_err':'gb_loading')}</p>`;}
  return `<p class="muted tnote">${t('gb_ciu_note')}</p><div class="galgrid">${CIUG.idx.map(r=>`<button class="galc" data-gal="ciu:${r.id}" data-tip-text="${t('gb_ciu_tip').replace('{n}',r.name).replace(/"/g,'&quot;')}"><img src="${GB_BASE}ciudad/th/${r.id}.jpg" alt="" loading="lazy" draggable="false"><span>${r.name}</span></button>`).join('')}</div><p class="muted tnote">${t('gal_count').replace('{n}',CIUG.idx.length)}</p>`;}
 function galRefresh(){try{const bd=document.getElementById('galblocks');if(bd) bd.innerHTML=gbBlocks();else refreshTray(true);}catch(e){}}
-function gbHead(id,name,n){const op=gbOpen(id),lk=gbLk(id);return `<div class="gbh"><button class="gbt" data-gal="blk:${id}" data-tip-text="${t('gb_tg')}"><i class="gbar${op?' op':''}"></i><b>${name}</b><em>${n}</em></button>${(id==='rob'||id==='int'||id==='ciu')?`<button class="gblk gbbig" data-gal="big:${id}" data-tip-text="${t('gb_big_tt').replace(/"/g,'&quot;')}"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M6.5 16l4-4.5 3 3 2-2 2.5 3.5"/><circle cx="15.5" cy="9" r="1.3"/></svg></button>`:''}${gbProf()?`<button class="gblk${lk?' on':''}" data-gal="lk:${id}" data-tip-text="${t(lk?'gb_lk_on':'gb_lk_off').replace(/"/g,'&quot;')}">${lk?'<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>':'<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 7.6-1.7"/></svg>'}</button>`:''}</div>`;}
+function gbHead(id,name,n){const op=gbOpen(id),lk=gbLk(id);return `<div class="gbh"><button class="gbt" data-gal="blk:${id}" data-tip-text="${t('gb_tg')}"><i class="gbar${op?' op':''}"></i><b>${name}</b><em>${n}</em></button>${id==='ciu'?`<button class="gblk gbbig gbseed" data-gal="seed:ciu" data-tip-text="${t('cs_btn_tt').replace(/"/g,'&quot;')}">${csDiceSvg()}</button>`:''}${(id==='rob'||id==='int'||id==='ciu')?`<button class="gblk gbbig" data-gal="big:${id}" data-tip-text="${t('gb_big_tt').replace(/"/g,'&quot;')}"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M6.5 16l4-4.5 3 3 2-2 2.5 3.5"/><circle cx="15.5" cy="9" r="1.3"/></svg></button>`:''}${gbProf()?`<button class="gblk${lk?' on':''}" data-gal="lk:${id}" data-tip-text="${t(lk?'gb_lk_on':'gb_lk_off').replace(/"/g,'&quot;')}">${lk?'<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>':'<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 7.6-1.7"/></svg>'}</button>`:''}</div>`;}
 function gbRobBody(){if(!ROBG.idx){robLoad();return `<p class="muted tnote">${t(ROBG.st==='err'?'gb_err':'gb_loading')}</p>`;}
  return `<p class="muted tnote">${t('gb_rob_note')}</p><div class="galgrid">${ROBG.idx.map(r=>`<button class="galc" data-gal="rob:${r.id}" data-tip-text="${t('gb_rob_tip').replace('{n}',r.name).replace(/"/g,'&quot;')}"><img src="${GB_BASE}robots/th/${r.id}.jpg" alt="" loading="lazy" draggable="false"><span>${r.name}</span></button>`).join('')}</div><p class="muted tnote">${t('gal_count').replace('{n}',ROBG.idx.length)}</p>`;}
 function gbBlocks(){let h='';
@@ -13772,7 +13775,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(a==='blk'){e.stopImmediatePropagation();if(v==='rob'&&ROBG.st==='err') ROBG.st='';if(v==='ciu'&&CIUG.st==='err') CIUG.st='';S.galOpen=Object.assign({},S.galOpen||{},{[v]:!gbOpen(v)});try{saveS();snd();}catch(x){}galRefresh();}
  else if(a==='lk'){e.stopImmediatePropagation();if(!gbProf()) return;S.galLock=Object.assign({},S.galLock||{},{[v]:!gbLk(v)});try{saveS();snd();}catch(x){}galRefresh();}
  else if(a==='rob'){e.stopImmediatePropagation();robInsert(v);}else if(a==='ciu'){e.stopImmediatePropagation();ciuInsert(v);}else if(a==='ins'){e.stopImmediatePropagation();galInsert(v);}
- else if(a==='big'){e.stopImmediatePropagation();gbBig(v);}
+ else if(a==='big'){e.stopImmediatePropagation();gbBig(v);}else if(a==='seed'){e.stopImmediatePropagation();try{snd();}catch(x){}csOpen();}
  else if(a==='fam'){/* el filtro de familias ahora vive dentro del bloque Interiorismo */}},true);
 window.__GB={GAL:()=>GAL,galParts:g=>galParts(g),galBoxOf:g=>galBoxOf(g),galName:g=>galName(g),ROBG,CIUG,ciuInsert,base:GB_BASE,robInsert,gbLk};
 /* miniaturas de Interiorismo: se dibujan poco a poco (unas cuantas por fotograma) en vez de todas de golpe al abrir la galería, que bloqueaba el programa unos segundos */
@@ -13816,6 +13819,172 @@ function gbPrevClose(){if(GBP.el){GBP.el.remove();GBP.el=null;}}
 function gbPrevPut(){const Lst=gbList(GBP.kind),it=Lst[GBP.i];if(!it) return;const k=GBP.kind;gbPrevClose();if(k==='rob') robInsert(it.id);else if(k==='ciu') ciuInsert(it.id);else galInsert(it.id);}
 addEventListener('keydown',e=>{if(!GBP.el||e.target.matches?.('input,select,textarea')) return;if(e.key==='ArrowLeft'){GBP.i--;gbPrevDraw();}else if(e.key==='ArrowRight'){GBP.i++;gbPrevDraw();}else if(e.key==='Escape') gbPrevClose();else if(e.key==='Enter') gbPrevPut();else return;e.preventDefault();e.stopImmediatePropagation();},true);
 
+/* ===== Ciudad por semilla: sobre una cara horizontal se levanta una maqueta 1:100 con asfalto, aceras con bordillo, césped y plazas,
+   marcas viales, árboles y los edificios de la galería Ciudad. La misma semilla (y la misma cara) da siempre la misma ciudad.
+   Sin caras coincidentes: cada capa se hunde unas décimas en la de debajo (aceras en el asfalto, césped en la acera, edificios en el césped) ===== */
+Object.assign(L,{
+ cs_title:['Ciudad por semilla','Ciutat per llavor','City from a seed'],
+ cs_tt:['<b>Ciudad por semilla</b><br>Sobre una cara horizontal (un rectángulo en el suelo) genera una maqueta de ciudad a 1:100: asfalto, aceras, césped, plazas, árboles y edificios de la galería. La misma semilla da siempre la misma ciudad.','<b>Ciutat per llavor</b><br>Sobre una cara horitzontal (un rectangle a terra) genera una maqueta de ciutat a 1:100: asfalt, voreres, gespa, places, arbres i edificis de la galeria. La mateixa llavor dona sempre la mateixa ciutat.','<b>City from a seed</b><br>On a horizontal face (a rectangle on the ground) it builds a 1:100 city model: asphalt, pavements, lawns, squares, trees and gallery buildings. The same seed always gives the same city.'],
+ cs_nosel:['Selecciona con la flecha una <b>cara horizontal</b> (por ejemplo, un rectángulo dibujado en el suelo): la ciudad se levanta sobre ella.','Selecciona amb la fletxa una <b>cara horitzontal</b> (per exemple, un rectangle dibuixat a terra): la ciutat s’alça damunt.','Select a <b>horizontal face</b> with the arrow (e.g. a rectangle drawn on the ground): the city is built on it.'],
+ cs_ctx:['Sal del grupo para generar la ciudad','Ix del grup per a generar la ciutat','Leave the group to build the city'],
+ cs_small:['La cara es pequeña para una ciudad: haz un rectángulo de al menos 30 × 30 cm','La cara és menuda per a una ciutat: fes un rectangle d’almenys 30 × 30 cm','The face is too small for a city: draw a rectangle of at least 30 × 30 cm'],
+ cs_info:['Cara de <b>{w} × {h} m</b> (en la realidad, {W} × {H} m) · <b>{n} edificios</b> en {m} manzanas','Cara de <b>{w} × {h} m</b> (en la realitat, {W} × {H} m) · <b>{n} edificis</b> en {m} illes','Face <b>{w} × {h} m</b> (real size {W} × {H} m) · <b>{n} buildings</b> in {m} blocks'],
+ cs_seed:['Semilla','Llavor','Seed'],cs_seed_tt:['<b>Semilla</b><br>Un número: con el mismo número y la misma cara sale siempre la misma ciudad','<b>Llavor</b><br>Un número: amb el mateix número i la mateixa cara ix sempre la mateixa ciutat','<b>Seed</b><br>A number: the same number on the same face always gives the same city'],
+ cs_rand:['<b>Otra semilla</b><br>Un número al azar','<b>Una altra llavor</b><br>Un número a l’atzar','<b>Another seed</b><br>A random number'],
+ cs_dens:['Densidad','Densitat','Density'],cs_dens_tt:['<b>Densidad</b><br>Baja: manzanas grandes y casas separadas · Alta: manzanas pequeñas y edificios juntos','<b>Densitat</b><br>Baixa: illes grans i cases separades · Alta: illes menudes i edificis junts','<b>Density</b><br>Low: big blocks, spaced houses · High: small blocks, tight buildings'],
+ cs_d0:['Baja','Baixa','Low'],cs_d1:['Media','Mitjana','Medium'],cs_d2:['Alta','Alta','High'],
+ cs_ws:['Calles','Carrers','Streets'],cs_ws_tt:['<b>Ancho de las calles</b> (en la realidad; en la maqueta, 100 veces menos)','<b>Amplària dels carrers</b> (en la realitat; en la maqueta, 100 vegades menys)','<b>Street width</b> (real size; 100 times smaller in the model)'],
+ cs_max:['Máximo de edificios','Màxim d’edificis','Max buildings'],cs_max_ph:['todos los que quepan','tots els que càpiguen','as many as fit'],cs_max_tt:['<b>Máximo de edificios</b><br>Para probar la carga con 5, 20, 50 u 80 edificios. Vacío: todos los que quepan','<b>Màxim d’edificis</b><br>Per a provar la càrrega amb 5, 20, 50 o 80 edificis. Buit: tots els que càpiguen','<b>Max buildings</b><br>To test the load with 5, 20, 50 or 80 buildings. Empty: as many as fit'],
+ cs_go:['Generar','Generar','Generate'],cs_go_tt:['<b>Generar</b> <kbd>Intro</kbd><br>Levanta la ciudad sobre la cara elegida (un solo paso: Ctrl+Z la quita)','<b>Generar</b> <kbd>Intro</kbd><br>Alça la ciutat sobre la cara triada (un sol pas: Ctrl+Z la lleva)','<b>Generate</b> <kbd>Enter</kbd><br>Builds the city on the chosen face (one step: Ctrl+Z removes it)'],
+ cs_keys:['<kbd>Intro</kbd> generar · <kbd>Esc</kbd> cerrar · dado: otra semilla','<kbd>Intro</kbd> generar · <kbd>Esc</kbd> tancar · dau: una altra llavor','<kbd>Enter</kbd> generate · <kbd>Esc</kbd> close · die: another seed'],
+ cs_get:['Trayendo edificios de GitHub… {i}/{n}','Portant edificis de GitHub… {i}/{n}','Fetching buildings from GitHub… {i}/{n}'],
+ cs_fail:['No se han podido traer los edificios de GitHub','No s’han pogut portar els edificis de GitHub','Could not fetch the buildings from GitHub'],
+ cs_done:['Ciudad generada · semilla {s}: {n} edificios, {t} árboles · {f} caras','Ciutat generada · llavor {s}: {n} edificis, {t} arbres · {f} cares','City built · seed {s}: {n} buildings, {t} trees · {f} faces'],
+ cs_close:['<b>Cerrar</b> <kbd>Esc</kbd>','<b>Tancar</b> <kbd>Esc</kbd>','<b>Close</b> <kbd>Esc</kbd>'],
+ cs_btn_tt:['<b>Ciudad por semilla</b><br>Genera una ciudad entera sobre una cara horizontal, con calles, aceras, árboles y estos edificios','<b>Ciutat per llavor</b><br>Genera una ciutat sencera sobre una cara horitzontal, amb carrers, voreres, arbres i aquests edificis','<b>City from a seed</b><br>Builds a whole city on a horizontal face, with streets, pavements, trees and these buildings'],
+ cmd_ciugen:['Ciudad por semilla','Ciutat per llavor','City from a seed'],
+ cs_g_city:['Ciudad · semilla {s}','Ciutat · llavor {s}','City · seed {s}'],cs_g_asf:['Asfalto','Asfalt','Asphalt'],cs_g_mark:['Marcas viales','Marques vials','Road markings'],cs_g_walk:['Aceras','Voreres','Pavements'],cs_g_lawn:['Césped y plazas','Gespa i places','Lawns and squares'],cs_g_path:['Caminos','Camins','Paths'],cs_g_tree:['Árbol','Arbre','Tree'],cs_g_pine:['Pino','Pi','Pine']});
+const CSP={seed:1000+Math.floor(Math.random()*9000),dens:1,ws:100,max:0};
+try{const o=JSON.parse(localStorage.getItem('infogeo3d_ciuseed')||'null');if(o&&typeof o==='object') Object.assign(CSP,o);}catch(e){}
+const csSave=()=>{try{localStorage.setItem('infogeo3d_ciuseed',JSON.stringify(CSP));}catch(e){}};
+const CSK=0.01;/* escala de la maqueta */
+function csRng(seed){let a=((seed|0)*2654435761)>>>0||1;return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};}
+/* la cara: su contorno en coordenadas propias (s a lo largo del lado más largo, t de través), con origen en la esquina del rectángulo que la envuelve */
+function csFaceGeo(m,f){if(!f||!f.normal||Math.abs(f.normal.z)<0.999) return null;const P=f.loops[0].map(v=>m.pos(v)),z=P[0].z;let u=null,bl=0;
+ for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy);if(l>bl+1e-6){bl=l;u=[dx/l,dy/l];}}if(!u) return null;
+ if(u[0]<-1e-9||(Math.abs(u[0])<1e-9&&u[1]<0)) u=[-u[0],-u[1]];const v=[-u[1],u[0]];let s0=1e18,s1=-1e18,t0=1e18,t1=-1e18;
+ const Q=P.map(p=>{const s=p.x*u[0]+p.y*u[1],t=p.x*v[0]+p.y*v[1];s0=Math.min(s0,s);s1=Math.max(s1,s);t0=Math.min(t0,t);t1=Math.max(t1,t);return [s,t];});
+ return {fid:f.id,z,u,v,s0,t0,W:s1-s0,H:t1-t0,poly:Q.map(q=>[q[0]-s0,q[1]-t0])};}
+function csFace(){if(Sel.f.size!==1||Sel.i.size) return null;const m=App.model;return csFaceGeo(m,m.f.get([...Sel.f][0]));}
+function csIn(P,x,y){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi+1e-12)+xi)) c=!c;}return c;}
+/* el plano de la ciudad: manzanas, calles, qué edificio va en cada sitio y los árboles */
+function csPlan(F,p,idx){const R=csRng(p.seed),W=F.W,H=F.H;if(!(W>=250&&H>=250)) return {err:'small'};
+ const dens=Math.max(0,Math.min(2,p.dens|0)),Ws=Math.max(50,Math.min(p.ws||100,0.2*Math.min(W,H))),Wsw=Math.min(30,Ws*0.32);
+ const Lt=[950,720,540][dens],Dt=[380,330,300][dens],gap0=[9,5,2.5][dens],gapR=[10,6,3][dens];
+ const split=(T,tg,mn)=>{let n=Math.max(1,Math.round((T-Ws)/(tg+Ws)));while(n>1&&(T-Ws*(n+1))/n<mn) n--;const free=T-Ws*(n+1);if(free<120) return null;const w=[];for(let i=0;i<n;i++) w.push(0.82+0.36*R());const sw=w.reduce((a,b)=>a+b,0),o=[];let c=Ws;for(let i=0;i<n;i++){const l=w[i]/sw*free;o.push([c,c+l]);c+=l+Ws;}return o;};
+ const SB=split(W,Lt,260),TB=split(H,Dt,220);if(!SB||!TB) return {err:'small'};
+ const blocks=[];for(let i=0;i<SB.length;i++) for(let j=0;j<TB.length;j++){const b={i,j,s0:SB[i][0],s1:SB[i][1],t0:TB[j][0],t1:TB[j][1]};if(![[b.s0,b.t0],[b.s1,b.t0],[b.s1,b.t1],[b.s0,b.t1]].every(q=>csIn(F.poly,q[0],q[1]))) continue;b.edge=i===0||j===0||i===SB.length-1||j===TB.length-1;blocks.push(b);}
+ if(!blocks.length) return {err:'small'};
+ for(const b of blocks){const r=R();b.ty=blocks.length===1?'res':r<0.48?'res':r<0.68?'cen':r<0.8?'esp':r<0.9?'par':(b.edge?'ind':'cen');}
+ if(blocks.length>=6&&!blocks.some(b=>b.ty==='par')) blocks[Math.floor(R()*blocks.length)].ty='par';
+ const BY={};for(const r of idx) if(r.b&&r.cat&&r.cat!=='rural') (BY[r.cat]=BY[r.cat]||[]).push(r);
+ const POOL={res:[['casa',62],['adosados',16],['bloque',8],['tienda',6]],cen:[['tienda',30],['oficinas',16],['bloque',18],['hotel',10],['publico',8],['adosados',8],['servicio',5],['iglesia',2]],ind:[['industria',60],['gasolinera',14],['servicio',14],['oficinas',8]]};
+ const dim=r=>({w:(r.b[2]-r.b[0])*CSK,d:(r.b[3]-r.b[1])*CSK});
+ const wpick=(list,ok,avoid)=>{const c=[];for(const [cat,w] of list){const A=(BY[cat]||[]).filter(ok);for(const r of A) c.push([r,w/A.length*(avoid&&avoid.has(r.id)?0.3:1)]);}if(!c.length) return null;let tot=0;for(const x of c) tot+=x[1];let x=R()*tot;for(const [r,w] of c){x-=w;if(x<=0) return r;}return c[c.length-1][0];};
+ const MAX=p.max>0?p.max:1e9,B=[],T=[],lots=[],paths=[],ST=[],used=new Set();let cnt=0;
+ const row=(r0,r1,dir,s0,s1,ty)=>{const RD=r1-r0-3;let cur=s0+1+R()*4,first=true;const last=[];
+  while(cnt<MAX){const left=s1-1-cur;if(left<45) break;const ok=x=>{const q=dim(x);return q.w<=left&&q.d<=RD;};let r=null;
+   if((first||left<170)&&ty!=='ind'&&R()<(ty==='cen'?0.6:0.4)) r=wpick([['tienda',1]],ok,new Set(last));if(!r) r=wpick(POOL[ty]||POOL.res,ok,new Set(last));if(!r) break;
+   const q=dim(r),sb=1.2+(r.cat==='casa'?R()*3:0);if(dir<0) B.push({id:r.id,s:cur-r.b[0]*CSK,t:r0+sb-r.b[1]*CSK,rot:0});else B.push({id:r.id,s:cur+r.b[2]*CSK,t:r1-sb+r.b[1]*CSK,rot:1});
+   cnt++;last.push(r.id);if(last.length>2) last.shift();first=false;cur+=q.w+gap0+R()*gapR;}
+  for(let x=cur+14;x<s1-12;x+=36+R()*16) T.push({s:x,t:(r0+r1)/2+(R()-0.5)*(r1-r0)*0.5,on:1});};
+ for(const b of blocks){const is0=b.s0+Wsw,is1=b.s1-Wsw,it0=b.t0+Wsw,it1=b.t1-Wsw,IS=is1-is0,ID=it1-it0,inner=[is0,it0,is1,it1];b.inner=inner;
+  /* árboles en la acera, a lo largo de los lados largos */
+  const sp=[150,120,100][dens];for(let x=b.s0+22+R()*10;x<b.s1-22;x+=sp*(0.85+R()*0.3)){T.push({s:x,t:b.t0+Wsw*0.5,on:0});T.push({s:x+sp*0.5,t:b.t1-Wsw*0.5,on:0});}
+  if(b.ty==='esp'){const r=cnt<MAX?wpick([['escuela',1],['hospital',1],['publico',1.2],['estacion',0.8],['iglesia',0.8],['hotel',0.5]],x=>{const q=dim(x);return !used.has(x.id)&&q.w<=IS-16&&q.d<=ID-8;}):null;
+   if(r){used.add(r.id);const q=dim(r),c0=is0+(IS-q.w)/2;B.push({id:r.id,s:c0-r.b[0]*CSK,t:it0+3-r.b[1]*CSK,rot:0});cnt++;lots.push({r:inner,c:'plaza'});
+    const oc=[c0-8,it0,c0+q.w+8,it0+3+q.d+8];for(let x=is0+12;x<is1-10;x+=30) for(let y=it0+12;y<it1-10;y+=30){if(x>oc[0]&&x<oc[2]&&y>oc[1]&&y<oc[3]) continue;if(R()<0.22) T.push({s:x+(R()-0.5)*8,t:y+(R()-0.5)*8,on:1});}
+    continue;}
+   b.ty='cen';}
+  if(b.ty==='par'){lots.push({r:inner,c:'grass'});const cs=(is0+is1)/2,ct=(it0+it1)/2,pw=8;paths.push([is0,ct-pw/2,is1,ct+pw/2],[cs-pw/2,it0,cs+pw/2,ct-pw/2],[cs-pw/2,ct+pw/2,cs+pw/2,it1]);let oc=null;
+   const ft=cnt<MAX?wpick([['parque',1]],x=>{const q=dim(x);return q.w<=Math.min(IS,ID)*0.55&&q.d<=Math.min(IS,ID)*0.55;}):null;
+   if(ft&&R()<0.75){const q=dim(ft);B.push({id:ft.id,s:cs-(ft.b[0]+ft.b[2])/2*CSK,t:ct-(ft.b[1]+ft.b[3])/2*CSK,rot:0});cnt++;oc=[cs-q.w/2-7,ct-q.d/2-7,cs+q.w/2+7,ct+q.d/2+7];paths.push([cs-q.w/2-5,ct-q.d/2-5,cs-pw/2,ct-pw/2],[cs+pw/2,ct-q.d/2-5,cs+q.w/2+5,ct-pw/2],[cs-q.w/2-5,ct+pw/2,cs-pw/2,ct+q.d/2+5],[cs+pw/2,ct+pw/2,cs+q.w/2+5,ct+q.d/2+5]);}
+   const n=Math.round(IS*ID/2400),pts=[];for(let k=0;k<n*6&&pts.length<n;k++){const x=is0+6+R()*(IS-12),y=it0+6+R()*(ID-12);if(Math.abs(y-ct)<pw/2+7||Math.abs(x-cs)<pw/2+7) continue;if(oc&&x>oc[0]&&x<oc[2]&&y>oc[1]&&y<oc[3]) continue;if(pts.some(q=>Math.hypot(q[0]-x,q[1]-y)<26)) continue;pts.push([x,y]);}
+   for(const [x,y] of pts) T.push({s:x,t:y,on:1});continue;}
+  const two=ID>=110;if(two){row(it0,it0+ID/2,-1,is0,is1,b.ty);row(it0+ID/2,it1,1,is0,is1,b.ty);}else row(it0,it1,-1,is0,is1,b.ty);
+  lots.push({r:inner,c:b.ty==='ind'?'pav':'grass'});}
+ /* marcas viales: línea discontinua en el eje de cada tramo y pasos de cebra junto a los cruces */
+ const bands=(G,Tot)=>{const o=[[0,G[0][0]]];for(let k=0;k<G.length-1;k++) o.push([G[k][1],G[k+1][0]]);o.push([G[G.length-1][1],Tot]);return o;};
+ const add=(r)=>{const cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2;if(csIn(F.poly,cx,cy)) ST.push(r);};
+ for(const [a,b2] of bands(TB,H)){if(b2-a<40) continue;const tc=(a+b2)/2;for(const [s0,s1] of SB){for(let x=s0+36;x+18<=s1-36;x+=34) add([x,tc-0.7,x+18,tc+0.7]);
+   for(const z0 of [s0+5,s1-27]) if(R()<0.7) for(let y=a+5;y+5<=b2-5;y+=10) add([z0,y,z0+22,y+5]);}}
+ for(const [a,b2] of bands(SB,W)){if(b2-a<40) continue;const sc=(a+b2)/2;for(const [t0,t1] of TB){for(let y=t0+36;y+18<=t1-36;y+=34) add([sc-0.7,y,sc+0.7,y+18]);
+   for(const z0 of [t0+5,t1-27]) if(R()<0.7) for(let x=a+5;x+5<=b2-5;x+=10) add([x,z0,x+5,z0+22]);}}
+ for(const tr of T){tr.k=R()<0.3?1:0;tr.sc=0.8+R()*0.45;tr.a=R()*Math.PI*2;}
+ return {blocks,B,T,lots,paths,ST,Ws,Wsw,n:cnt};}
+/* geometría: una pieza cerrada por grupo; colores por cara */
+function csMk(polys,col,o){const mm=new Model();for(const P of polys){const ids=P.map(q=>mm.vertex(q[0],q[1],q[2]));if(new Set(ids).size<3) continue;try{const id=mm.face([ids]);const f=mm.f.get(id);if(f) f.mat={c:P.c||col};}catch(e){}}
+ try{mm.orientClosed();}catch(e){}if(o&&o.hid) for(const e of mm.e.values()) e.hid=true;if(o&&o.soft) for(const e of mm.e.values()){if(e.faces.size!==2) continue;const [a,b]=[...e.faces].map(x=>mm.f.get(x));if(a&&b&&a.mat&&b.mat&&a.mat.c===b.mat.c&&a.mat.c!==o.hard) e.soft=true;}return mm;}
+function csTreeP(k){const out=[],ring=(r,z,n,ph)=>{const o=[];for(let i=0;i<n;i++){const a=ph+i/n*Math.PI*2;o.push([r*Math.cos(a),r*Math.sin(a),z]);}return o;},band=(A,Bq,c)=>{for(let i=0;i<A.length;i++){const j=(i+1)%A.length,P=[A[i],A[j],Bq[j],Bq[i]];P.c=c;out.push(P);}},cap=(A,c,up)=>{const P=up?A.slice():A.slice().reverse();P.c=c;out.push(P);},apex=(A,z,c)=>{for(let i=0;i<A.length;i++){const P=[A[i],A[(i+1)%A.length],[0,0,z]];P.c=c;out.push(P);}};
+ const tk='#7a5536',n=6;const t0=ring(1.5,-0.4,5,0),t1=ring(1.3,k?12:15,5,0);cap(t0,tk,false);band(t0,t1,tk);cap(t1,tk,true);
+ if(!k){const g='#5f9e45',r0=ring(6,12,n,0.2),r1=ring(15,26,n,0.5),r2=ring(10.5,43,n,0.8);cap(r0,g,false);band(r0,r1,g);band(r1,r2,g);apex(r2,53,g);}
+ else{const g='#3f7d4a',a0=ring(11,10,n,0),b0=ring(8,25,n,0.4);cap(a0,g,false);apex(a0,34,g);cap(b0,g,false);apex(b0,54,g);}
+ return out;}
+function csApply(m,p){if(!CIUG.idx) throw new Error('ciudad: índice');const f=m.f.get(p.f),F=csFaceGeo(m,f);if(!F) throw new Error('ciudad: cara');const PL=csPlan(F,p,CIUG.idx);if(PL.err) throw new Error('ciudad: '+PL.err);
+ for(const id of new Set(PL.B.map(b=>b.id))) if(!ROBG.cache.has(id)) throw new Error('ciudad: falta '+id);
+ const z0=F.z,Ta=3,Cu=1.6,WT=z0+Ta+Cu,LT=WT+0.5,WP=(s,t,z)=>[(s+F.s0)*F.u[0]+(t+F.t0)*F.v[0],(s+F.s0)*F.u[1]+(t+F.t0)*F.v[1],z];
+ const box=(r,za,zb,c)=>{const [s0,t0,s1,t1]=r,a=WP(s0,t0,za),b=WP(s1,t0,za),cc=WP(s1,t1,za),d=WP(s0,t1,za),a2=WP(s0,t0,zb),b2=WP(s1,t0,zb),c2=WP(s1,t1,zb),d2=WP(s0,t1,zb);const o=[[a,d,cc,b],[a2,b2,c2,d2],[a,b,b2,a2],[b,cc,c2,b2],[cc,d,d2,c2],[d,a,a2,d2]];if(c) for(const P of o) P.c=c;return o;};
+ /* la cara de partida, si va suelta, la sustituye el asfalto */
+ try{const inf=m.xtInfo?m.xtInfo(p.f):null;if(inf&&inf.lone) m.erase([...f.edges].filter(id=>{const e=m.e.get(id);return e&&e.faces.size<=1;}),[p.f]);}catch(e){}
+ const Q=F.poly,bot=Q.map(q=>WP(q[0],q[1],z0)),top=Q.map(q=>WP(q[0],q[1],z0+Ta)),asf=[bot.slice().reverse(),top];for(let i=0;i<Q.length;i++){const j=(i+1)%Q.length;asf.push([bot[i],bot[j],top[j],top[i]]);}
+ const walk=[],lawn=[],path=[],mark=[];for(const b of PL.blocks) walk.push(...box([b.s0,b.t0,b.s1,b.t1],z0+Ta-0.2,WT));
+ const LC={grass:'#7fb35a',plaza:'#d9cfb6',pav:'#b9b4aa'};for(const l of PL.lots) lawn.push(...box(l.r,WT-0.2,LT,LC[l.c]||LC.grass));
+ for(const r of PL.paths) path.push(...box(r,LT-0.1,LT+0.35));for(const r of PL.ST) mark.push(...box(r,z0+Ta-0.15,z0+Ta+0.45));
+ const cm=new Model();const put=(did,M)=>{const iid=m.nid++;cm.ins.set(iid,{id:iid,def:did,m:M});return iid;};const I=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+ const geo=(key,polys,col,o)=>{if(!polys.length) return;const did=m.nid++;m.defs.set(did,{id:did,name:t(key),kind:'group',model:csMk(polys,col,o)});put(did,I.slice());};
+ geo('cs_g_asf',asf,'#45494f');geo('cs_g_walk',walk,'#c8c4ba');geo('cs_g_lawn',lawn,'#7fb35a');geo('cs_g_path',path,'#dcc79a');geo('cs_g_mark',mark,'#f1f1ea',{hid:true});
+ /* árboles: dos componentes (frondoso y pino), muchas copias */
+ const TD=[0,1].map(k=>{const did=m.nid++;m.defs.set(did,{id:did,name:t(k?'cs_g_pine':'cs_g_tree'),kind:'comp',model:csMk(csTreeP(k),'#5f9e45',{soft:1,hard:'#7a5536'})});return did;});
+ const th=Math.atan2(F.u[1],F.u[0]);for(const tr of PL.T){const [x,y]=WP(tr.s,tr.t,0),z=(tr.on?LT:WT)-0.3,c=Math.cos(tr.a)*tr.sc,s=Math.sin(tr.a)*tr.sc;put(TD[tr.k],[c,s,0,0,-s,c,0,0,0,0,tr.sc,0,x,y,z,1]);}
+ /* edificios: cada uno se copia una vez y se repite como grupo (al editar uno se separa solo) */
+ const BD=new Map(),bdef=id=>{if(BD.has(id)) return BD.get(id);const J=ROBG.cache.get(id).model,map=new Map();for(const r of J.defs||[]) map.set(r[0],m.nid++);
+  for(const [did,name,kind,mj] of J.defs||[]){const mm=new Model();mm.fromJSON(mj);const ins2=new Map();for(const In of mm.ins.values()){const nid=m.nid++;ins2.set(nid,{...In,id:nid,def:map.get(In.def)});}mm.ins=ins2;m.defs.set(map.get(did),{id:map.get(did),name,kind,model:mm});}
+  const tp=(J.ins||[])[0],r={def:map.get(tp[1]),M:tp[2]||I.slice()};BD.set(id,r);return r;};
+ for(const b of PL.B){const D=bdef(b.id),a=th+(b.rot?Math.PI:0),c=Math.cos(a)*CSK,s=Math.sin(a)*CSK,[x,y]=WP(b.s,b.t,0);put(D.def,MX.mul([c,s,0,0,-s,c,0,0,0,0,CSK,0,x,y,LT-0.3,1],D.M));}
+ const gid=m.nid++;m.defs.set(gid,{id:gid,name:t('cs_g_city').replace('{s}',p.seed),kind:'group',model:cm});const iid=m.nid++;m.ins.set(iid,{id:iid,def:gid,m:I.slice()});m._lastI=iid;m._csInfo={n:PL.B.length,t:PL.T.length};}
+try{CMDS.ciugen={key:'cmd_ciugen',apply:(m,p)=>csApply(m,p)};}catch(e){console.warn('ciugen',e);}
+/* ---------- la tarjeta ---------- */
+function csDiceSvg(){return '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.4"/><g fill="currentColor" stroke="none"><circle cx="8.7" cy="8.7" r="1.45"/><circle cx="15.3" cy="8.7" r="1.45"/><circle cx="12" cy="12" r="1.45"/><circle cx="8.7" cy="15.3" r="1.45"/><circle cx="15.3" cy="15.3" r="1.45"/></g></svg>';}
+const CSDICE=csDiceSvg();
+function csCSS(){if(document.getElementById('cscss')) return;const st=document.createElement('style');st.id='cscss';st.textContent=`
+#cscard{position:fixed;z-index:60;left:104px;top:108px;width:318px;background:var(--csb);color:var(--csf);border:1px solid var(--csl);border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.35);padding:12px 14px 14px;font-size:13px;user-select:none}
+#cscard .csh{display:flex;align-items:center;gap:8px;margin-bottom:8px}#cscard .csh svg{width:22px;height:22px;stroke:var(--csa);fill:none;stroke-width:1.6}#cscard .csh svg g{fill:var(--csa)}#cscard .csh b{flex:1;font-size:15px}
+#cscard .csx{width:28px;height:28px;border-radius:8px;border:1px solid var(--csl);background:transparent;color:var(--csf);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#cscard .csst{background:var(--csi);border-radius:9px;padding:8px 10px;line-height:1.4;margin-bottom:10px;min-height:38px}
+#cscard .csrow{display:flex;align-items:center;gap:8px;margin:7px 0}#cscard .csrow label{flex:0 0 112px;opacity:.85}
+#cscard input{flex:1;min-width:0;height:30px;border-radius:8px;border:1px solid var(--csl);background:var(--csi);color:var(--csf);padding:0 9px;font-size:13px}
+#cscard .csb{width:32px;height:30px;border-radius:8px;border:1px solid var(--csl);background:var(--csi);color:var(--csf);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .12s}
+#cscard .csb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}#cscard .csb:active,#cscard .csseg button:active,#cscard .csgo:active{transform:scale(.94)}
+#cscard .csseg{flex:1;display:flex;border:1px solid var(--csl);border-radius:8px;overflow:hidden}#cscard .csseg button{flex:1;height:30px;border:0;background:var(--csi);color:var(--csf);cursor:pointer;font-size:12.5px;transition:transform .12s}
+#cscard .csseg button+button{border-left:1px solid var(--csl)}#cscard .csseg button.on{background:var(--csa);color:#fff}
+#cscard .cskeys{font-size:11.5px;opacity:.7;margin:9px 0 10px}#cscard kbd{font-size:10.5px;padding:0 4px;border:1px solid var(--csl);border-radius:4px}
+#cscard .csgo{width:100%;height:36px;border-radius:9px;border:0;background:var(--csa);color:#fff;font-weight:600;font-size:14px;cursor:pointer;transition:transform .12s}#cscard .csgo:disabled{opacity:.45;cursor:default}`;document.head.appendChild(st);}
+function csClose(){const o=document.getElementById('cscard');if(o){o.remove();clearInterval(CSP._tk);}}
+function csOpen(){csCSS();csClose();if(!CIUG.idx){if(CIUG.st==='err') CIUG.st='';ciuLoad();}const lt=S.theme==='light',el=document.createElement('div');el.id='cscard';
+ el.style.cssText=lt?'--csb:#f4f6f9;--csf:#141a22;--csl:#c3cbd6;--csi:#e6eaf0;--csa:#2f7fd6':'--csb:#2b2d31;--csf:#eceef1;--csl:#4a4d54;--csi:#3a3c42;--csa:#ff9127';
+ const seg=(k,opts)=>`<div class="csseg" data-k="${k}">${opts.map(([v,lb])=>`<button data-v="${v}"${CSP[k]==v?' class="on"':''}>${lb}</button>`).join('')}</div>`,q=s=>s.replace(/"/g,'&quot;');
+ el.innerHTML=`<div class="csh">${CSDICE}<b>${t('cs_title')}</b><button class="csx" id="csx" data-tip-text="${q(t('cs_close'))}">✕</button></div><div class="csst" id="csst"></div>
+ <div class="csrow" data-tip-text="${q(t('cs_seed_tt'))}"><label>${t('cs_seed')}</label><input id="cssd" type="number" min="1" max="999999" value="${CSP.seed}"><button class="csb" id="csrd" data-tip-text="${q(t('cs_rand'))}">${CSDICE}</button></div>
+ <div class="csrow" data-tip-text="${q(t('cs_dens_tt'))}"><label>${t('cs_dens')}</label>${seg('dens',[[0,t('cs_d0')],[1,t('cs_d1')],[2,t('cs_d2')]])}</div>
+ <div class="csrow" data-tip-text="${q(t('cs_ws_tt'))}"><label>${t('cs_ws')}</label>${seg('ws',[[80,'8 m'],[100,'10 m'],[140,'14 m']])}</div>
+ <div class="csrow" data-tip-text="${q(t('cs_max_tt'))}"><label>${t('cs_max')}</label><input id="csmx" type="number" min="0" max="500" placeholder="${q(t('cs_max_ph'))}" value="${CSP.max>0?CSP.max:''}"></div>
+ <div class="cskeys">${t('cs_keys')}</div><button class="csgo" id="csgo" data-tip-text="${q(t('cs_go_tt'))}">${t('cs_go')}</button>`;
+ document.body.appendChild(el);const $c=s=>el.querySelector(s),upd=()=>{CSP._k='';csTick();};
+ for(const n of ['keydown','keyup','keypress']) el.addEventListener(n,e=>{if(e.target.tagName==='INPUT'||n==='keydown') e.stopPropagation();if(n==='keydown'&&e.key==='Escape'){e.preventDefault();csClose();}else if(n==='keydown'&&e.key==='Enter'){e.preventDefault();csGen();}});
+ el.addEventListener('pointerdown',e=>e.stopPropagation());
+ $c('#csx').onclick=()=>{try{snd();}catch(e){}csClose();};
+ $c('#cssd').oninput=e=>{const v=Math.round(+e.target.value);if(v>0){CSP.seed=v;csSave();upd();}};
+ $c('#csrd').onclick=()=>{try{snd();}catch(e){}CSP.seed=1+Math.floor(Math.random()*99999);$c('#cssd').value=CSP.seed;csSave();upd();};
+ $c('#csmx').oninput=e=>{const v=Math.round(+e.target.value);CSP.max=v>0?v:0;csSave();upd();};
+ el.querySelectorAll('.csseg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;try{snd();}catch(x){}CSP[g.dataset.k]=+b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));csSave();upd();}));
+ $c('#csgo').onclick=()=>{try{snd();}catch(e){}csGen();};CSP._k='';csTick();CSP._tk=setInterval(csTick,400);}
+function csTick(){const el=document.getElementById('cscard');if(!el) return;const st=el.querySelector('#csst'),go=el.querySelector('#csgo');if(CSP._busy) return;
+ if(App.ctx){st.innerHTML=t('cs_ctx');go.disabled=true;return;}const F=csFace(),k=F?[F.fid,F.W.toFixed(1),F.H.toFixed(1),CSP.seed,CSP.dens,CSP.ws,CSP.max,!!CIUG.idx].join('|'):'none';if(k===CSP._k) return;CSP._k=k;
+ if(!F){st.innerHTML=t('cs_nosel');go.disabled=true;return;}if(!CIUG.idx){st.innerHTML=t('gb_loading');go.disabled=true;CSP._k='';return;}
+ const PL=csPlan(F,{seed:CSP.seed,dens:CSP.dens,ws:CSP.ws,max:CSP.max},CIUG.idx);if(PL.err){st.innerHTML=t('cs_small');go.disabled=true;return;}
+ const f2=x=>(x/1000).toFixed(2).replace('.',','),f0=x=>Math.round(x/10);st.innerHTML=t('cs_info').replace('{w}',f2(F.W)).replace('{h}',f2(F.H)).replace('{W}',f0(F.W)).replace('{H}',f0(F.H)).replace('{n}',PL.n).replace('{m}',PL.blocks.length);go.disabled=false;}
+async function csGen(){const el=document.getElementById('cscard'),st=el&&el.querySelector('#csst'),go=el&&el.querySelector('#csgo');if(CSP._busy) return;if(App.ctx){toast(t('cs_ctx'));return;}
+ const F=csFace();if(!F){toast(t('cs_nosel').replace(/<[^>]+>/g,''));return;}if(!CIUG.idx){ciuLoad();toast(t('gb_loading'));return;}
+ const p={f:F.fid,seed:CSP.seed|0,dens:CSP.dens|0,ws:CSP.ws|0,max:CSP.max|0},PL=csPlan(F,p,CIUG.idx);if(PL.err){toast(t('cs_small'));return;}
+ const need=[...new Set(PL.B.map(b=>b.id))].filter(id=>!ROBG.cache.has(id));CSP._busy=true;if(go) go.disabled=true;
+ try{let i=0;const next=async()=>{while(need.length){const id=need.shift();const r=await fetch(GB_BASE+'ciudad/'+id+'.json');if(!r.ok) throw new Error('fetch '+id);ROBG.cache.set(id,await r.json());i++;if(st) st.innerHTML=t('cs_get').replace('{i}',i).replace('{n}',i+need.length);}};
+  await Promise.all([next(),next(),next(),next(),next(),next()]);
+  const ok=App.hist.exec('ciugen',p)!==false;if(ok){const mm=App.model;Sel.clear();if(mm._lastI!=null&&mm.ins.has(mm._lastI)) Sel.apply({i:[mm._lastI]},'replace');try{rebuildSel();}catch(e){}
+   let nf=0;try{const d=mm.defs.get(mm.ins.get(mm._lastI).def);const cntF=(dd,seen)=>{let n=dd.model.f.size;for(const In of dd.model.ins.values()){const s=mm.defs.get(In.def);if(s) n+=cntF(s);}return n;};nf=cntF(d);}catch(e){}
+   const I2=mm._csInfo||{n:PL.B.length,t:PL.T.length};toast(t('cs_done').replace('{s}',p.seed).replace('{n}',I2.n).replace('{t}',I2.t).replace('{f}',nf.toLocaleString('es-ES')));try{snd();}catch(e){}D();}}
+ catch(e){console.warn(e);toast(t('cs_fail'));}finally{CSP._busy=false;CSP._k='';csTick();}}
+try{if(PROF.on()) window.__CS={csPlan,csFace,csFaceGeo,csGen,csOpen,CSP};}catch(e){}
+
 
 Object.assign(L,{s_hgeo:['Geometría oculta','Geometria oculta','Hidden geometry'],tt_hgeo:['Enseña en discontinua las aristas suavizadas de las superficies curvas (la malla del cilindro, la esfera, el cono…), como la geometría oculta de los programas de modelado. Se pueden coger y editar.','Mostra en discontínua les arestes suavitzades de les superfícies corbes (la malla del cilindre, l’esfera, el con…), com la geometria oculta dels programes de modelatge. Es poden agafar i editar.','Shows the smoothed edges of curved surfaces dashed (the mesh of the cylinder, sphere, cone…), like the hidden geometry of modelling programs. They can be picked and edited.']});
 {const A=toggleOpt;toggleOpt=function(k){
@@ -13824,6 +13993,27 @@ Object.assign(L,{s_hgeo:['Geometría oculta','Geometria oculta','Hidden geometry
  if(k==='showHidden'&&!S.showHidden){S.topoDash=false;S.hidGeo=false;}
  return A.apply(this,arguments);};}
 {const A=syncTbState;syncTbState=function(){A.apply(this,arguments);try{S.hidGeo=!!(S.showHidden&&S.topoDash);$$('[data-tog="showHidden"]').forEach(b=>b.classList.toggle('on',!!(S.showHidden&&!S.topoDash)));$$('[data-tog="hidGeo"]').forEach(b=>b.classList.toggle('on',S.hidGeo));}catch(e){}};}
+
+
+/* triangulación ordenada (lo que llega a la tarjeta gráfica): un cuadrilátero convexo, siempre con la diagonal en el mismo sentido (una malla de cuadros sale en zigzag regular, sin diagonales cruzadas);
+   una cara redonda (polígono convexo casi regular de 8 lados o más), en abanico desde su centro, como los radios de una rueda */
+const TRI_R1=new V3(0.211,0.379,0.901).normalize(),TRI_R2=new V3(0.901,0.379,0.211).normalize();
+function triNeat(m,f){if(!f||f.loops.length!==1||!f.normal) return null;const L0=f.loops[0],k=L0.length;if(k!==4&&k<8) return null;const n=f.normal,P=new Array(k);
+ for(let i=0;i<k;i++){const p=m.v.get(L0[i]);if(!p) return null;P[i]=new V3(p.x,p.y,p.z);}
+ let pos=0,neg=0;const e1=new V3(),e2=new V3(),cr=new V3();for(let i=0;i<k;i++){e1.subVectors(P[(i+1)%k],P[i]);e2.subVectors(P[(i+2)%k],P[(i+1)%k]);const d=cr.crossVectors(e1,e2).dot(n);if(d>1e-9) pos++;else if(d<-1e-9) neg++;if(pos&&neg) return null;}
+ const ori=t=>{const A=t[0],B=t[1],C=t[2];if(new V3().subVectors(B,A).cross(new V3().subVectors(C,A)).dot(n)<0) return [A,C,B];return t;};
+ if(k===4){if(pos<3&&neg<3) return null;const Rf=Math.abs(n.dot(TRI_R1))>0.95?TRI_R2:TRI_R1,sc=(i,j)=>new V3().subVectors(P[j],P[i]).cross(n).dot(Rf);
+  return (sc(0,2)>=sc(1,3)?[[0,1,2],[0,2,3]]:[[0,1,3],[1,2,3]]).map(([a,b,c])=>ori([P[a],P[b],P[c]]));}
+ const C=new V3();for(const p of P) C.add(p);C.multiplyScalar(1/k);let mn=1e18,mx=0;for(const p of P){const d=p.distanceTo(C);if(d<mn) mn=d;if(d>mx) mx=d;}if(!(mx>0)||mn/mx<0.8) return null;
+ const out=[];for(let i=0;i<k;i++) out.push(ori([C.clone(),P[i],P[(i+1)%k]]));return out;}
+/* editar un grupo: ocultar el resto del modelo y las copias enlazadas (componentes similares) */
+Object.assign(L,{ctx_hr:['Ocultar el resto','Amagar la resta','Hide rest'],ctx_hr_tt:['<b>Ocultar el resto del modelo</b><br>Mientras editas este grupo, solo se ve el grupo (y sus copias enlazadas). Va más ligero en modelos grandes','<b>Amagar la resta del model</b><br>Mentre edites aquest grup, només es veu el grup (i les seues còpies enllaçades). Va més lleuger en models grans','<b>Hide the rest of the model</b><br>While editing this group, only the group (and its linked copies) is shown. Lighter on big models'],
+ ctx_hs:['Ocultar similares','Amagar similars','Hide similar'],ctx_hs_tt:['<b>Ocultar componentes similares</b><br>Las otras copias enlazadas de este componente no se ven mientras lo editas','<b>Amagar components similars</b><br>Les altres còpies enllaçades d’aquest component no es veuen mentre l’edites','<b>Hide similar components</b><br>The other linked copies of this component are hidden while you edit it']});
+function ctxHideBtns(c){const ey='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 20L20 4"/></svg>',b=(k,on,lb,tt)=>`<button class="ctxhb${on?' on':''}" data-ctxh="${k}" data-tip-text="${tt.replace(/"/g,'&quot;')}">${ey}<span>${lb}</span></button>`;
+ return `<span class="ctxhw">${b('rest',!!S.ctxHideRest,t('ctx_hr'),t('ctx_hr_tt'))}${c.kind==='comp'?b('sim',!!S.ctxHideSim,t('ctx_hs'),t('ctx_hs_tt')):''}</span>`;}
+{const st=document.createElement('style');st.textContent='#ctxbadge{flex-wrap:wrap;justify-content:center;max-width:470px}#ctxbadge>svg{width:18px;height:18px;flex:0 0 auto}#ctxbadge .ctxhw{display:flex;justify-content:center;gap:6px;flex-basis:100%;margin-top:5px;padding-top:5px;border-top:1px solid rgba(128,128,128,.35)}#ctxbadge .ctxhb{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:7px;border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer;pointer-events:auto;transition:transform .12s}#ctxbadge .ctxhb:active{transform:scale(.94)}#ctxbadge .ctxhb.on{background:#ff9127;border-color:#ff9127;color:#fff}body.light #ctxbadge .ctxhb.on{background:#2f7fd6;border-color:#2f7fd6}';document.head.appendChild(st);}
+{const A=ctxBadge;ctxBadge=function(){A.apply(this,arguments);try{const b=$('#ctxbadge'),c=App.ctx;if(b&&c&&!b.querySelector('.ctxhw')) b.insertAdjacentHTML('beforeend',ctxHideBtns(c));}catch(e){}};}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-ctxh]');if(!b) return;e.preventDefault();e.stopPropagation();const k=b.dataset.ctxh==='rest'?'ctxHideRest':'ctxHideSim';S[k]=!S[k];try{saveS();snd();}catch(x){}rebuildModel();ctxBadge();D();},true);
 
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
