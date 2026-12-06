@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.162.7-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.162.8-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.162.7 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.162.8 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.162.7', APP='infoGEOMETRIA3D';
+const VERSION='0.162.8', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -18487,7 +18487,7 @@ async function rndRender(){if(RNDJOB) return;const R=RND(),cam=Nav.camera,vw=cv.
  const job=RNDJOB={stop:false};const big=document.createElement('canvas');big.width=SW;big.height=SH;const bg=big.getContext('2d',{willReadFrequently:true});
  /* ventana con el progreso */openModal(`<h3>${ICON.p_render||''}${t('rn_title')}</h3><div style="position:relative;background:#0b1422;border-radius:10px;overflow:hidden"><canvas id="rnPrev" style="display:block;width:100%;height:auto"></canvas><div id="rnSt" style="position:absolute;left:10px;bottom:8px;color:#fff;font:600 12px system-ui;text-shadow:0 1px 2px #000"></div></div>
   <div class="foot"><button class="pbtn" id="rnSave" disabled>${t('rn_save')}</button><button class="pbtn" id="rnClose">${t('close')}</button></div>`);
- const pv=$('#rnPrev'),pg=pv.getContext('2d');pv.width=Math.min(1200,W);pv.height=Math.round(pv.width*H/W);const st=$('#rnSt');$('#rnClose').onclick=()=>{job.stop=true;snd();closeModal();};
+ const pv=$('#rnPrev'),pg=pv.getContext('2d');pv.width=Math.min(W,Math.max(1200,Math.round(($('#view').getBoundingClientRect().width)*(devicePixelRatio||1))));pv.height=Math.round(pv.width*H/W);rnBig(W,H);const st=$('#rnSt');$('#rnClose').onclick=()=>{job.stop=true;snd();closeModal();};
  const sv={ao:S.ao,fov:Nav.persp.fov,lite:S.lite};const curv=+R.curv||0;
  try{
   /* curvilínea: se parte de un campo visual amplio (las rectas se curvan al pasar a la imagen esférica o cilíndrica) */
@@ -21569,6 +21569,11 @@ const noHGeo=arr=>{const o=[];for(const x of arr){if(x&&x.k==='s_hgeo') continue
 try{if(S.hidGeo) toggleOpt('hidGeo');}catch(e){S.hidGeo=false;}
 try{OPT_X.extrude=(OPT_X.extrude||[]).filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i);}catch(e){}
 try{if(S.glowK!=null&&+S.glowK>100) S.glowK=100;if(S.glowK!=null&&+S.glowK<10) S.glowK=10;if(S.glowR!=null&&+S.glowR<5000) S.glowR=5000;}catch(e){}
+
+/* ===== v0.162.8: ventana del render del tamaño del visor ===== */
+function rnBig(W,H){try{const card=$('#mcard'),pv=$('#rnPrev'),v=$('#view').getBoundingClientRect();if(!card||!pv) return;const maxW=Math.max(320,v.width-28),maxH=Math.max(220,v.height-175);let w=maxW,h=w*H/W;if(h>maxH){h=maxH;w=h*W/H;}
+ card.style.maxWidth='none';card.style.width=Math.round(w+32)+'px';pv.style.width=Math.round(w)+'px';pv.style.height=Math.round(h)+'px';pv.style.margin='0 auto';
+ /* centrado sobre el visor, no sobre la ventana entera */const m=$('#modal');if(m){const cx=v.left+v.width/2-innerWidth/2;card.style.transform=`translateX(${Math.round(cx)}px)`;}}catch(e){console.warn(e);}}
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
