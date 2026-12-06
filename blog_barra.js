@@ -1,5 +1,5 @@
 /* Barra lateral del blog INFOGEOMETRIA: licencia, donar, programa 3D (cubo animado) y YouTube.
-   El gadget del blog solo lleva <div id="ig-barra"></div> y este script: cualquier cambio se hace aquí, en GitHub. */
+   El gadget del blog solo lleva <div id="ig-barra"></div> y este script: cualquier cambio se hace aqu\u00ed, en GitHub. */
 (function(){
   var B='https://departamentdedibuix-oss.github.io/';
   var YT='https://www.youtube.com/@departamentdedibuix/videos';
@@ -17,11 +17,11 @@
   '@keyframes igSw{0%,100%{transform:rotateY(0) rotateX(0)}25%{transform:rotateY(20deg) rotateX(7deg)}75%{transform:rotateY(-20deg) rotateX(-7deg)}}';
   var html=
   '<div><a class="igc" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener license" title="Licencia Creative Commons BY-NC-SA 4.0"><img src="'+B+'blog_licencia.png" alt="Licencia CC BY-NC-SA 4.0"></a>'+
-  '<p class="iglic">Los materiales de infogeometria.blogspot.com están bajo una licencia Creative Commons Reconocimiento-NoComercial-CompartirIgual 4.0.</p></div>'+
+  '<p class="iglic">Los materiales de infogeometria.blogspot.com est\u00e1n bajo una licencia Creative Commons Reconocimiento-NoComercial-CompartirIgual 4.0.</p></div>'+
   '<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" title="Apoya INFOGEOMETRIA con un donativo (PayPal)">'+
   '<input type="hidden" name="cmd" value="_donations"><input type="hidden" name="business" value="MTZCUWFKS6KF6"><input type="hidden" name="currency_code" value="EUR">'+
   '<input type="image" src="'+B+'blog_donar.png" name="submit" alt="Donar a INFOGEOMETRIA con PayPal"></form>'+
-  '<a class="igc ig3d" href="'+B+'infogeometria3d_beta.html" target="_blank" rel="noopener" title="Abrir infoGEOMETRIA³ᴰ, el programa 3D de la clase"><img src="'+B+'blog_programa3d.png" alt="infoGEOMETRIA³ᴰ · Programa 3D de la clase"><span class="igcb"><img src="'+B+'blog_cubo3d.png" alt=""></span></a>'+
+  '<a class="igc ig3d" href="'+B+'infogeometria3d_beta.html" target="_blank" rel="noopener" title="Abrir infoGEOMETRIA\u00b3\u1d30, el programa 3D de la clase"><img src="'+B+'blog_programa3d.png" alt="infoGEOMETRIA\u00b3\u1d30 \u00b7 Programa 3D de la clase"><span class="igcb"><img src="'+B+'blog_cubo3d.png" alt=""></span></a>'+
   (YT?'<a class="igc" href="'+YT+'" target="_blank" rel="noopener" title="Canal de YouTube de INFOGEOMETRIA"><img src="'+B+'blog_youtube.png" alt="Canal de YouTube de INFOGEOMETRIA"></a>':'');
   function go(){var el=document.getElementById('ig-barra');if(!el) return;var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);el.innerHTML=html;}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go);else go();
