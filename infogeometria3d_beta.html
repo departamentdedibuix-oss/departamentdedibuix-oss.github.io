@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.160.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.160.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.160.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.160.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.160.0', APP='infoGEOMETRIA3D';
+const VERSION='0.160.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3270,7 +3270,7 @@ function lineCorners(m,eids){const S=new Set(eids),out=[];const seen=new Set();
   const u1=PA.clone().sub(V),u2=PB.clone().sub(V),l1=u1.length(),l2=u2.length();if(l1<1e-6||l2<1e-6) continue;u1.normalize();u2.normalize();const cs=clamp(u1.dot(u2),-1,1);if(cs<-0.9998||cs>0.9998) continue;
   out.push({vid,V,A:E[0].a===vid?E[0].b:E[0].a,B:E[1].a===vid?E[1].b:E[1].a,u1,u2,l1,l2,th:Math.acos(cs)});}}
  const cs=new Set(out.map(c=>c.vid));for(const c of out){c.m1=c.l1*(cs.has(c.A)?0.5:1);c.m2=c.l2*(cs.has(c.B)?0.5:1);}return out;}
-Model.prototype.roundLines=function(p){const d=Math.abs(p.d);if(d<0.5) return;const cham=p.kind==='chamfer',ids=[];
+Model.prototype.roundLines=function(p){const d=Math.abs(p.d);if(d<0.05) return;const cham=p.kind==='chamfer',ids=[];
  for(const pv of p.verts||[]){const vid=this._vfind(...pv);if(vid==null) continue;for(const id of this.v.get(vid).edges) ids.push(id);}
  const C=lineCorners(this,ids).filter(c=>(p.verts||[]).some(q=>Math.abs(q[0]-c.V.x)+Math.abs(q[1]-c.V.y)+Math.abs(q[2]-c.V.z)<0.01));if(!C.length) throw new Error('sin esquinas');
  const tOf=c=>cham?d:d/Math.tan(c.th/2);for(const c of C){const t=tOf(c);if(t>Math.min(c.m1,c.m2)*1.0001) throw new Error('no cabe');c.t=t;}
@@ -3748,7 +3748,7 @@ const CSG=(()=>{const EPS=1e-3;
   /* el suavizado del redondeo queda fijado: aunque luego se escale o deforme la pieza, sus aristas siguen suaves */
   if(!cham) for(const fid of curved){const F=this.f.get(fid);if(!F) continue;for(const eid of F.edges){const e=this.e.get(eid);if(!e||e.faces.size!==2||e.soft||e.hard) continue;const [a,b]=[...e.faces].map(x=>this.f.get(x));if(a&&b&&a.normal.dot(b.normal)>0.94) e.soft=true;}}
   if(p.atMax){const nw=this._weld(made.filter(id=>this.f.has(id)),0.05);this._last=[...new Set(made.concat(nw))].filter(id=>this.f.has(id));}else this._last=made;return true;};
- P.roundObj=function(p){let d=Math.abs(p.d);if(d<0.5) return;
+ P.roundObj=function(p){let d=Math.abs(p.d);if(d<0.05) return;
   if(this._roundDirect(p,d)) return;/* rincones: solo la construcción directa (la resta booleana deja la malla hecha trizas y tarda segundos) */if(p.directOnly) return false;if(p.atMax&&p.kind!=='chamfer') d=Math.max(0.5,d-1);
   /* 1) cortadores calculados todos sobre la geometría original; 2) se restan de una vez por sólido */
   const jobs=new Map(),VX=new Map(),ex0=0.02;
@@ -7239,7 +7239,7 @@ function makeEdgeRound(kind){return {vcbKey:'vcb_dist',lastD:null,
   const out=L.map(e=>[arr3(m.pos(e.a)),arr3(m.pos(e.b))]);/* círculos (cada vértice con dos aristas de la selección): el tramo más corto no dice nada del tope */{const dg=new Map();for(const e of L) for(const v of [e.a,e.b]) dg.set(v,(dg.get(v)||0)+1);if(L.length>=6&&[...dg.values()].every(n=>n===2)) mx=Infinity;}let md=isFinite(mx)?Math.max(1,L.length>1?mx*0.5:Math.floor(mx)-1):Infinity;
   /* tope real: el mayor radio que la construcción directa admite (ensayo en seco), p. ej. en un cilindro */
   if(out.length){const key=kind+'|'+L.map(e=>e.id).join(',')+'|'+m.f.size+'|'+m.v.size;if(this._mk===key) md=this._mv;else{this._mdok=0;const ok=d=>{try{return m._roundDirect({kind,edges:out,d,corner:true,dry:true},d)===true;}catch(e){return false;}};
-    if(ok(1)){this._mdok=1;const bb=m.bounds(),hi0=bb.isEmpty()?1e4:bb.max.distanceTo(bb.min);if(isFinite(md)&&ok(md)&&!ok(md+0.01)){}else{let lo=1,hi=hi0;if(ok(hi)) lo=hi;else for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(ok(mid)) lo=mid;else hi=mid;}md=Math.floor(lo*1000)/1000;}}
+    const lo0=ok(1)?1:ok(0.1)?0.1:0;if(lo0){this._mdok=1;const bb=m.bounds(),hi0=bb.isEmpty()?1e4:bb.max.distanceTo(bb.min);if(isFinite(md)&&ok(md)&&!ok(md+0.01)){}else{let lo=lo0,hi=hi0;if(ok(hi)) lo=hi;else for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(ok(mid)) lo=mid;else hi=mid;}md=Math.floor(lo*1000)/1000;}}
     /* sin tope (rincones entrantes, que la construcción directa no hace): la mitad del lado menor de lo que rodea a las aristas */
     if(!isFinite(md)){const bb=new THREE.Box3();for(const e of L) for(const fid of e.faces){const F=m.f.get(fid);if(F) for(const v of F.loops[0]) bb.expandByPoint(m.pos(v));}const sz=bb.getSize(new V3()),dims=[sz.x,sz.y,sz.z].filter(x=>x>1).sort((a,b)=>a-b);md=dims.length?Math.max(1,Math.floor(dims[0]*0.5)):1000;}
     this._mk=key;this._mv=md;}}
@@ -7263,7 +7263,7 @@ function makeEdgeRound(kind){return {vcbKey:'vcb_dist',lastD:null,
   this.commit();return 'end';},
  up(e){if(this.on&&this.d>=1&&this.cx!=null&&Math.hypot(e.clientX-this.cx,e.clientY-this.cy)>8) this.commit();},
  move(e){if(!this.on) return;const c=Inf.cur;if(!c) return;this.d=Math.max(0,Math.round(Math.hypot(c.mx-this.sx,(c.my??this.sy)-this.sy)*Nav.wpp(this.P0)*0.5));this.edges();this.cap();if(this.d!==this.lk){this.lk=this.d;if(this.d>=1) previewCmd(this.cmd(),this.P());else clearPreview();}},
- commit(){const pp=this.P(),d=this.d,ck=this.cmd();clearPreview();this.on=false;if(d<1||!((pp.edges&&pp.edges.length)||pp.verts.length)){this.start();return;}App.hist.exec(ck,pp);this.lastD=d;Sel.clear();snd();this.start();},
+ commit(){const pp=this.P(),d=this.d,ck=this.cmd();clearPreview();this.on=false;if(d<0.1||!((pp.edges&&pp.edges.length)||pp.verts.length)){this.start();return;}App.hist.exec(ck,pp);this.lastD=d;Sel.clear();snd();this.start();},
  vcb(txt){const p=parseVCB(txt);if(p.bad||!p.nums.length) return false;if(!this.verts&&!this.edges().length&&!(this.lines&&this.lines.length)) return false;this.d=Math.abs(p.nums[0]);if(this.cap()) toast(t('toast_roundmax')+': '+fmtL(this.d));this.commit();return true;},
  preview(){return this.on?{polys:[],measure:fmtL(this.d)}:NONE;},
  hint(){return this.on?'h_round2':'h_round1';}};}
@@ -8292,7 +8292,7 @@ Model.prototype._roundConvex=function(p,r){try{if(typeof l3Clip!=='function'||!p
  m._dropFaces(comp);for(const e of [...m.e.values()]) if(!e.faces.size&&VS.has(e.a)&&VS.has(e.b)) m.removeEdge(e.id);m._preF=new Set(m.f.keys());const nfc=m._addPolys(out)||[];
  for(const fid of nfc){const F=m.f.get(fid);if(!F) continue;for(const eid of F.edges){const e=m.e.get(eid);if(!e||e.faces.size!==2||e.soft) continue;const [a,b]=[...e.faces].map(x=>m.f.get(x));if(a&&b&&a.normal.dot(b.normal)>0.9){e.soft=true;e.hard=false;}}}
  return true;}catch(err){console.warn('roundConvex',err);return false;}};
-(function(){const R0=Model.prototype.roundObj;Model.prototype.roundObj=function(p){const d=Math.abs(p.d);if(d>=0.5&&p.kind==='fillet'&&!p.lines&&(!p.verts||!p.verts.length)&&p.edges&&p.edges.length){const snap=this.toJSON?null:null;if(this._roundConvex(p,d)) return;}return R0.call(this,p);};})();
+(function(){const R0=Model.prototype.roundObj;Model.prototype.roundObj=function(p){const d=Math.abs(p.d);if(d>=0.05&&p.kind==='fillet'&&!p.lines&&(!p.verts||!p.verts.length)&&p.edges&&p.edges.length){let dok=false;try{dok=this._roundDirect({...p,dry:true},d)===true;}catch(x){}if(!dok){const oc=()=>{let c=0;for(const e of this.e.values()) if(e.faces.size===1||e.faces.size>2) c++;return c;},o0=oc(),sn=this.toJSON();if(this._roundConvex(p,d)){if(oc()<=o0) return;this.fromJSON(sn);}}}return R0.call(this,p);};})();
 
 {const cs=document.createElement('style');cs.textContent='.btn.on{background:color-mix(in srgb,var(--acc) 26%,transparent);box-shadow:inset 0 -2px 0 var(--acc)}body.light .btn.on{background:color-mix(in srgb,var(--acc) 17%,transparent);box-shadow:inset 0 -2px 0 var(--acc)}.btn.on,.btn.on:hover{--hb:color-mix(in srgb,var(--acc) 26%,var(--panel))}body.light .btn.on,body.light .btn.on:hover{--hb:color-mix(in srgb,var(--acc) 17%,var(--panel))}.btn.on svg .i-f{fill:var(--icf)}#tray .strip .btn.on,body.light #tray .strip .btn.on{color:var(--btnc0,var(--txt));background:transparent;box-shadow:none;--hb:var(--panel)}#stguide{color:var(--txt)}#stguide svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}';document.head.appendChild(cs);try{const b0=document.querySelector('.tb .btn:not(.on)');if(b0) document.body.style.setProperty('--btnc0',getComputedStyle(b0).color);}catch(e){}}
 function updStTool(){try{trayLater();}catch(e){}const tl=App.tool,ic=toolIco(tl),el=$('#stTool');
@@ -14611,14 +14611,17 @@ Model.prototype._roundDirect=function(p,d){
   const V=this.pos(vid),S=E.filter(e=>ES.has(e.id)),U=E.filter(e=>!ES.has(e.id)),k=S.length;
   /* vértice en mitad de una arista recta (la arista quedó partida en dos): se sigue de largo */
   if(E.length===2&&k===2){const [A,B]=E,XA=ES.get(A.id),XB=ES.get(B.id),dA=dirTo(vid,A),dB=dirTo(vid,B);
-   const sameF=(XA.F1===XB.F1&&XA.F2===XB.F2)||(XA.F1===XB.F2&&XA.F2===XB.F1);if(dA.dot(dB)>-0.9999||!sameF||Math.abs(XA.td-XB.td)>1e-3||XA.Q.length!==XB.Q.length) return false;
-   touched.set(vid,{k:2,V,E:E.map(e=>e.id),nM:dA.clone().sub(dB).normalize(),straight:true});continue;}
+   const sameF=(XA.F1===XB.F1&&XA.F2===XB.F2)||(XA.F1===XB.F2&&XA.F2===XB.F1);if(dA.dot(dB)>-0.9999||!sameF||Math.abs(XA.td-XB.td)>Math.max(1e-3,0.02*d)||XA.Q.length!==XB.Q.length) return false;
+   touched.set(vid,{k:2,V,E:E.map(e=>e.id),nM:dA.clone().sub(dB).normalize(),straight:true,XA,XB});continue;}
   if(E.length<3) return false;
   const info={k,V,E:E.map(e=>e.id)};
   if(k===1){if(E.length!==3) return false;touched.set(vid,info);continue;}
   /* dos aristas tratadas: el perfil se corta en el plano que pasa entre las dos (el meridiano en una pieza de revolución); las demás aristas tienen que estar en ese plano */
   if(k===2){const [A,B]=S,nM0=dirTo(vid,A).sub(dirTo(vid,B));if(nM0.length()<1e-6) return false;const nM=nM0.normalize(),XA=ES.get(A.id),XB=ES.get(B.id);
-   if(U.some(e=>Math.abs(dirTo(vid,e).dot(nM))>1e-3)||Math.abs(XA.td-XB.td)>1e-3||XA.Q.length!==XB.Q.length) return false;info.nM=nM;touched.set(vid,info);continue;}
+   const smU=e=>{if(e.faces.size!==2) return false;const [f,g]=[...e.faces].map(x=>this.f.get(x));return f.normal.dot(g.normal)>0.999;};if(U.some(e=>Math.abs(dirTo(vid,e).dot(nM))>0.02&&!smU(e))||Math.abs(XA.td-XB.td)>Math.max(1e-3,0.02*d)||XA.Q.length!==XB.Q.length) return false;info.nM=nM;info.XA=XA;info.XB=XB;touched.set(vid,info);continue;}
+  if(cham&&k===E.length&&k>=3){const FF=[...new Set(E.flatMap(e=>[...e.faces]))];if(FF.length!==k) return false;const cf=new Map();
+   for(const fid of FF){const XS=S.filter(e=>e.faces.has(fid)).map(e=>ES.get(e.id));if(XS.length!==2) return false;const C=isect(tl(XS[0],fid),tl(XS[1],fid));if(!C||C.distanceTo(V)>d*40) return false;cf.set(fid,C);}
+   const allCv=S.every(e=>!ES.get(e.id).conc),allCc=S.every(e=>ES.get(e.id).conc);if(!allCv&&!allCc) return false;info.cf=cf;info.FF=FF;info.sg=allCc?1:-1;touched.set(vid,info);continue;}
   if(k!==3||E.length!==3) return false;
   const cv=S.filter(e=>!ES.get(e.id).conc),cc=S.filter(e=>ES.get(e.id).conc),D=E.map(e=>dirTo(vid,e));
   const orth=cv.length===3&&Math.abs(D[0].dot(D[1]))<=0.02&&Math.abs(D[0].dot(D[2]))<=0.02&&Math.abs(D[1].dot(D[2]))<=0.02&&E.every(e=>Math.abs(ES.get(e.id).td-d)<=1e-3);
@@ -14643,7 +14646,8 @@ Model.prototype._roundDirect=function(p,d){
   if(T.Cc) return [T.Cc,X.t];if(T.k===2) return [T.V,T.nM];
   const f3=[...new Set(T.E.flatMap(id=>[...this.e.get(id).faces]))].find(id=>id!==X.F1&&id!==X.F2);if(f3==null) return null;return [T.V,this.f.get(f3).normal];};
  for(const [vid,T] of touched){if(T.k!==2) continue;const [XA,XB]=T.E.filter(id=>ES.has(id)).map(id=>ES.get(id)),GA=gens(XA,T.V,T.nM),GB=gens(XB,T.V,T.nM);if(GA.some(g=>!g)||GB.some(g=>!g)) return false;
-  const n=GA.length-1,same=GA.every((g,i)=>g.distanceTo(GB[i])<1e-4),rev=GA.every((g,i)=>g.distanceTo(GB[n-i])<1e-4);if(!same&&!rev) return false;}
+  const n=GA.length-1,tg=Math.max(1e-3,0.03*d),same=GA.every((g,i)=>g.distanceTo(GB[i])<tg),rev=!same&&GA.every((g,i)=>g.distanceTo(GB[n-i])<tg);if(!same&&!rev) return false;
+  const G=GA.map((g,i)=>g.clone().add(GB[same?i:n-i]).multiplyScalar(0.5));T.GA=G;T.GB=same?G:G.slice().reverse();}
  const tArc=M=>{const n=M.Xk.Q.length-1,o=[];for(let j=0;j<=n;j++){const s=j/n;o.push(M.P1t.clone().multiplyScalar((1-s)*(1-s)).addScaledVector(M.Xc,2*s*(1-s)).addScaledVector(M.P2t,s*s));}return o;};
  /* 1) caras planas: nuevo contorno */
  const FS=new Set();for(const vid of touched.keys()) for(const eid of this.v.get(vid).edges) for(const fid of this.e.get(eid).faces) FS.add(fid);
@@ -14653,10 +14657,15 @@ Model.prototype._roundDirect=function(p,d){
    for(let i=0;i<N;i++){const v=L[i],pv=L[(i-1+N)%N],nx=L[(i+1)%N],T=touched.get(v);if(!T){nl.push(v);continue;}
     const ein=this.ek.get(this._ekey(pv,v)),eout=this.ek.get(this._ekey(v,nx)),e3=T.E.find(x=>x!==ein&&x!==eout);if(ein==null||eout==null) return false;
     const V=T.V,dIn=this.pos(pv).sub(V).normalize(),dOut=this.pos(nx).sub(V).normalize();
+    if(T.cf){const C=T.cf.get(fid);if(!C) return false;nl.push(C.clone());continue;}
     if(T.mix){const M=T.mix;if(fid===M.A){nl.push(M.P1a);continue;}if(fid===M.B){nl.push(M.P2b);continue;}if(fid===M.T){const ar=tArc(M);nl.push(...(ES.get(ein)===M.Xa?ar:ar.reverse()));continue;}return false;}
     if(T.orth){nl.push(V.clone().addScaledVector(dIn,d).addScaledVector(dOut,d));continue;}
     if(T.Cc){nl.push(T.Cc.clone().addScaledVector(F.normal,-T.sg*d));continue;}
-    if(T.k===2){const X=ES.get(ein)||ES.get(eout);if(!X) return false;const q=lineP(X.a.clone().add(X.Q[X.F1===fid?0:X.Q.length-1]),X.t,V,T.nM);if(!q) return false;
+    if(T.k===2){let X=ES.get(ein)||ES.get(eout),fq=fid;
+     /* cara del abanico sin arista tratada (diagonal de una cara facetada casi plana): toma el extremo del perfil de su lado, buscándolo cara a cara alrededor del vértice */
+     if(!X){let e=ein,cur=fid;for(let st=0;st<64&&!X;st++){const nf=[...this.e.get(e).faces].find(x=>x!==cur);if(nf==null) return false;const NF=this.f.get(nf);let nx2=null;for(const L2 of NF.loops){const M2=L2.length;for(let j=0;j<M2;j++) if(L2[j]===v){const a2=this.ek.get(this._ekey(L2[(j-1+M2)%M2],v)),b2=this.ek.get(this._ekey(v,L2[(j+1)%M2]));nx2=a2===e?b2:a2;}}if(nx2==null) return false;if(ES.has(nx2)){X=ES.get(nx2);fq=nf;}else{e=nx2;cur=nf;}}if(!X) return false;}
+     const Gx=X===T.XA?T.GA:X===T.XB?T.GB:null,q=Gx?Gx[X.F1===fq?0:Gx.length-1].clone():lineP(X.a.clone().add(X.Q[X.F1===fq?0:X.Q.length-1]),X.t,V,T.nM);if(!q) return false;
+     if(L.length>3&&Math.abs(q.clone().sub(V).dot(F.normal))>Math.max(1e-3,0.02*d)) return false;
      const un=!ES.has(ein)?ein:!ES.has(eout)?eout:null;if(un!=null) use.set(un,(use.get(un)||0)+q.distanceTo(V)/2);nl.push(q);continue;}
     if(e3==null) return false;
     if(ES.has(ein)){const X=ES.get(ein),sn=new V3().crossVectors(X.t,dOut).length();if(sn<1e-6) return false;const s=X.td/sn;use.set(eout,(use.get(eout)||0)+s);nl.push(V.clone().addScaledVector(dOut,s));}
@@ -14673,11 +14682,11 @@ Model.prototype._roundDirect=function(p,d){
   if(L.length<3||nn.dot(fl.n)<-1e-3) return false;if(nn.dot(fl.n)<1e-3) fl.skip=true;}
  /* 2) tiras y esquinas, calculadas antes de tocar el modelo */
  const strips=[],pats=[];
- for(const X of ES.values()){const ends=[X.e.a,X.e.b].map(vid=>{const P=endP(X,vid);return P?gens(X,P[0],P[1]):null;});
+ for(const X of ES.values()){const ends=[X.e.a,X.e.b].map(vid=>{const T=touched.get(vid);if(T&&T.k===2&&T.GA){if(X===T.XA) return T.GA.map(q=>q.clone());if(X===T.XB) return T.GB.map(q=>q.clone());}if(T&&T.cf){const C1=T.cf.get(X.F1),C2=T.cf.get(X.F2);if(C1&&C2) return [C1.clone(),C2.clone()];}const P=endP(X,vid);return P?gens(X,P[0],P[1]):null;});
   if(ends.some(g=>!g||g.some(q=>!q))) return false;const [A,B]=ends;
   /* la tira no puede darse la vuelta (los dos extremos se cruzan): el radio no cabe en esa arista */
   for(let k=0;k<A.length;k++) if(B[k].clone().sub(A[k]).dot(X.t)<-1e-6*Math.max(1,X.len)) return false;
-  for(let k=0;k<X.Q.length-1;k++) strips.push({q:[A[k],A[k+1],B[k+1],B[k]],o:X.out[k]});}
+  for(let k=0;k<X.Q.length-1;k++) strips.push({q:[A[k],A[k+1],B[k+1],B[k]],o:X.out[k],X});}
  /* casquete en cuadrantes: un trozo de esfera de N lados (todos con el mismo número de tramos) se parte en N cuadriláteros que se juntan en el centro */
  const nquad=(sides,Cc,r,sg)=>{const n=sides.length,m=sides[0].length-1;if(m<2||m%2||sides.some(s=>s.length-1!==m)) return null;const h=m/2,dir=q=>q.clone().sub(Cc).normalize(),cd=new V3();for(const s of sides) for(const q of s) cd.add(dir(q));if(cd.length()<1e-9) return null;cd.normalize();
   const nl=(a,b,t)=>a.clone().multiplyScalar(1-t).addScaledVector(b,t).normalize(),sp=sides.map(s=>{const M=dir(s[h]),L=[];for(let j=0;j<=h;j++) L.push(nl(M,cd,j/h));return L;}),out=[];
@@ -14687,7 +14696,9 @@ Model.prototype._roundDirect=function(p,d){
      if(q.length()<1e-9) return null;row.push(Cc.clone().addScaledVector(q.normalize(),r));}G.push(row);}
    for(let a=0;a<h;a++) for(let b=0;b<h;b++){const q0=G[a][b],q1=G[a+1][b],q2=G[a+1][b+1],q3=G[a][b+1],o=q0.clone().add(q2).multiplyScalar(0.5).sub(Cc).multiplyScalar(-sg);out.push({q:[q0,q1,q2],o,dg:[q0,q2]},{q:[q0,q2,q3],o});}}
   return out;};
- for(const [vid,T] of touched){if(!T||T.k!==3) continue;
+ for(const [vid,T] of touched){if(!T||!T.cf) continue;const ord=[T.FF[0]],ES2=T.E.map(id=>this.e.get(id));while(ord.length<T.FF.length){const last=ord[ord.length-1],nx=ES2.filter(e=>e.faces.has(last)).flatMap(e=>[...e.faces]).find(f=>f!==last&&!ord.includes(f));if(nx==null) return false;ord.push(nx);}
+  const P=ord.map(f=>T.cf.get(f)),o=ord.reduce((a,f)=>a.add(this.f.get(f).normal),new V3()).multiplyScalar(-T.sg);if(P.length===3) pats.push({q:P,o});else{const c=P.reduce((a,q)=>a.add(q),new V3()).multiplyScalar(1/P.length);for(let i=0;i<P.length;i++) pats.push({q:[c,P[i],P[(i+1)%P.length]],o});}}
+ for(const [vid,T] of touched){if(!T||T.k!==3||T.cf) continue;
   if(T.orth){const [e1,e2,e3]=T.D,Cc=T.Cc;
    if(cham){pats.push({q:[T.V.clone().addScaledVector(e1,d).addScaledVector(e2,d),T.V.clone().addScaledVector(e2,d).addScaledVector(e3,d),T.V.clone().addScaledVector(e1,d).addScaledVector(e3,d)],o:e1.clone().add(e2).add(e3).negate()});continue;}
    const m=4,tn=i=>Math.tan(i*Math.PI/16);
@@ -14708,11 +14719,15 @@ Model.prototype._roundDirect=function(p,d){
  if(p.dry) return true;
  /* 3) se aplica */
  const reg=[],vid=x=>{if(typeof x==='number') return x;for(const r of reg) if(Math.abs(r.p.x-x.x)+Math.abs(r.p.y-x.y)+Math.abs(r.p.z-x.z)<2e-4) return r.id;const id=this.vertex(x.x,x.y,x.z);reg.push({p:x,id});return id;};
- const curved=[],made=[],mk=(q,o)=>{let ids=q.map(vid);ids=ids.filter((x,i)=>x!==ids[(i+1)%ids.length]);if(new Set(ids).size<3) return;const a=this.pos(ids[0]),b=this.pos(ids[1]),c=this.pos(ids[2]);if(new V3().crossVectors(b.sub(a),c.sub(a)).dot(o)<0) ids.reverse();const id=this.face([ids]);if(id!=null){made.push(id);curved.push(id);}};
- for(const fl of flats) this.removeFace(fl.fid);
- for(const fl of flats){if(fl.skip) continue;const loops=fl.NL.map(l=>{let ids=l.map(vid);return ids.filter((x,i)=>x!==ids[(i+1)%ids.length]);}).filter(l=>new Set(l).size>=3);if(!loops.length) continue;const id=this.face(loops);if(id!=null){made.push(id);if(fl.hid) this.f.get(id).hid=true;}}
- for(const S of strips) mk(S.q,S.o);
- for(const S of pats){mk(S.q,S.o);if(S.dg){const e=this.e.get(this.ek.get(this._ekey(vid(S.dg[0]),vid(S.dg[1]))));if(e){e.soft=true;e.diag=true;}}}
+ const curved=[],made=[],mk=(q,o)=>{let ids=q.map(vid);ids=ids.filter((x,i)=>x!==ids[(i+1)%ids.length]);if(new Set(ids).size<3) return;const a=this.pos(ids[0]),b=this.pos(ids[1]),c=this.pos(ids[2]);if(new V3().crossVectors(b.sub(a),c.sub(a)).dot(o)<0) ids.reverse();const id=this.face([ids]);if(id!=null){made.push(id);curved.push(id);}return id;};
+ /* v0.160.1: el color de la pieza pasa a las caras rehechas, a las bandas del redondeo y a los rincones */
+ const fmat=id=>{const F=this.f.get(id);return F&&F.mat?F.mat:null;},smat=(a,b)=>a&&b&&JSON.stringify(a)===JSON.stringify(b);
+ for(const S of strips) if(S.X){S.m1=fmat(S.X.F1);S.m2=fmat(S.X.F2);}
+ for(const fl of flats){fl.mat=fmat(fl.fid);this.removeFace(fl.fid);}
+ for(const fl of flats){if(fl.skip) continue;const loops=fl.NL.map(l=>{let ids=l.map(vid);return ids.filter((x,i)=>x!==ids[(i+1)%ids.length]);}).filter(l=>new Set(l).size>=3);if(!loops.length) continue;const id=this.face(loops);if(id!=null){made.push(id);if(fl.hid) this.f.get(id).hid=true;if(fl.mat) this.f.get(id).mat={...fl.mat};}}
+ for(const S of strips){const id=mk(S.q,S.o),mt=smat(S.m1,S.m2)?S.m1:(S.m1||S.m2);if(id!=null&&mt&&this.f.get(id)) this.f.get(id).mat={...mt};}
+ const patIds=[];for(const S of pats){{const id=mk(S.q,S.o);if(id!=null) patIds.push(id);}if(S.dg){const e=this.e.get(this.ek.get(this._ekey(vid(S.dg[0]),vid(S.dg[1]))));if(e){e.soft=true;e.diag=true;}}}
+ for(let it=0;it<4;it++){let ch=false;for(const id of patIds){const F=this.f.get(id);if(!F||F.mat) continue;const cnt=new Map();for(const eid of F.edges){const e=this.e.get(eid);if(!e) continue;for(const g of e.faces){if(g===id) continue;const G=this.f.get(g);if(G&&G.mat){const k=JSON.stringify(G.mat);cnt.set(k,(cnt.get(k)||0)+1);}}}if(cnt.size){const k=[...cnt].sort((x,y)=>y[1]-x[1])[0][0];F.mat=JSON.parse(k);ch=true;}}if(!ch) break;}
  for(const v0 of touched.keys()){const v=this.v.get(v0);if(!v) continue;for(const eid of [...v.edges]){const e=this.e.get(eid);if(e&&!e.faces.size&&!preLoose.has(eid)) this.removeEdge(eid);}}
  if(!cham) for(const fid of curved){const F=this.f.get(fid);if(!F) continue;for(const eid of F.edges){const e=this.e.get(eid);if(!e||e.faces.size!==2||e.soft||e.hard) continue;const [a,b]=[...e.faces].map(x=>this.f.get(x));if(a&&b&&a.normal.dot(b.normal)>0.94) e.soft=true;}}
  if(p.atMax){const nw=this._weld(made.filter(id=>this.f.has(id)),0.05);this._last=[...new Set(made.concat(nw))].filter(id=>this.f.has(id));}else this._last=made;return true;};
@@ -14785,11 +14800,27 @@ Model.prototype._roundConvex=function(p,r){try{if(typeof l3Clip!=='function'||!p
  return true;}catch(err){console.warn('roundConvex',err);return false;}};
 
 
-{const C=CMDS.round,ap0=C.apply;C.apply=(m,p)=>{try{const d=Math.abs(+p.d||0);if(d>=0.5&&p.edges&&p.edges.length&&!(p.verts&&p.verts.length)&&!p.lines&&m._roundDirect({...p,dry:true},d)===true){const open=()=>{let c=0;for(const e of m.e.values()) if(e.faces.size===1||e.faces.size>2) c++;return c;};const o0=open(),sn=m.toJSON();const r=m.roundObj(p);if(r!==false&&open()<=o0){try{m._softSeams(m._last||[]);}catch(x){}return r;}m.fromJSON(sn);}
+/* v0.160.1: las caras planas partidas en trozos coplanarios (diagonales, abanicos de la tapa) se funden antes de redondear: las aristas de más en los vértices del anillo impedían la construcción directa */
+const rndCopClean=(m,p)=>{const vs=new Set();for(const [a,b] of p.edges||[]){const va=m._vfind(...a),vb=m._vfind(...b);if(va!=null) vs.add(va);if(vb!=null) vs.add(vb);}
+ const mc=f=>f.mat&&f.mat.c!=null?String(f.mat.c):'',del=new Set();for(const vid of vs){const v=m.v.get(vid);if(!v) continue;for(const eid of v.edges){const e=m.e.get(eid);if(!e||e.faces.size!==2||e.hard) continue;const [f,g]=[...e.faces].map(x=>m.f.get(x));if(!f||!g||!f.normal||!g.normal) continue;if(f.normal.dot(g.normal)>0.9999&&mc(f)===mc(g)&&!!f.hid===!!g.hid){const P0=m.pos(f.loops[0][0]),n=f.normal;let ok=true;for(const L of g.loops) for(const id of L){if(Math.abs(m.pos(id).sub(P0).dot(n))>0.004){ok=false;break;}}if(ok) del.add(eid);}}}
+ if(del.size) m.erase([...del],[]);};
+{const C=CMDS.round,ap0=C.apply;C.apply=(m,p)=>{try{if(p.edges&&p.edges.length&&!(p.verts&&p.verts.length)) rndCopClean(m,p);}catch(x){console.warn(x);}try{const d=Math.abs(+p.d||0);if(d>=0.05&&p.edges&&p.edges.length&&!(p.verts&&p.verts.length)&&!p.lines&&m._roundDirect({...p,dry:true},d)===true){const open=()=>{let c=0;for(const e of m.e.values()) if(e.faces.size===1||e.faces.size>2) c++;return c;};const o0=open(),sn=m.toJSON();const r=m.roundObj(p);if(r!==false&&open()<=o0){try{m._softSeams(m._last||[]);}catch(x){}return r;}m.fromJSON(sn);}
  /* superficies curvas (con aristas suaves): la resta booleana con cortadores no sale y tarda segundos; solo se prueba la construcción directa */
- if(d>=0.5&&p.edges&&p.edges.length&&!p.directOnly){const va=m._vfind(...p.edges[0][0]),vb=m._vfind(...p.edges[0][1]),e0=va!=null&&vb!=null&&m.e.get(m.ek.get(m._ekey(va,vb)));if(e0&&e0.faces.size){const cp=m._comp([[...e0.faces][0]]);let sf=false;for(const fid of cp){const F=m.f.get(fid);if(F) for(const eid of F.edges){const e=m.e.get(eid);if(e&&e.soft){sf=true;break;}}if(sf) break;}if(sf) p={...p,directOnly:true};}}}catch(x){console.warn(x);}return ap0(m,p);};}
+ if(d>=0.05&&p.edges&&p.edges.length&&!p.directOnly){const va=m._vfind(...p.edges[0][0]),vb=m._vfind(...p.edges[0][1]),e0=va!=null&&vb!=null&&m.e.get(m.ek.get(m._ekey(va,vb)));if(e0&&e0.faces.size){const cp=m._comp([[...e0.faces][0]]);let sf=false;for(const fid of cp){const F=m.f.get(fid);if(F) for(const eid of F.edges){const e=m.e.get(eid);if(e&&e.soft){sf=true;break;}}if(sf) break;}if(sf) p={...p,directOnly:true};}}}catch(x){console.warn(x);}return ap0(m,p);};}
 
 
+
+/* v0.160.1: color tras redondear o achaflanar. Las caras nuevas sin pintura toman la de la cara original de su mismo plano o, en las bandas curvas, la de la cara original más cercana (si esa estaba pintada) */
+{const C=CMDS.round,ap1=C.apply;C.apply=(m,p)=>{let pre=null;
+ try{if(p.edges&&p.edges.length){const bb=new THREE.Box3();for(const [a,b] of p.edges){bb.expandByPoint(new V3(...a));bb.expandByPoint(new V3(...b));}const d=Math.abs(+p.d||0);bb.expandByScalar(3*d+1e-3);const L=[];let any=false;
+  for(const F of m.f.values()){if(!F.normal||!F.loops||!F.loops[0]) continue;const c=new V3();for(const v of F.loops[0]) c.add(m.pos(v));c.multiplyScalar(1/F.loops[0].length);if(!bb.containsPoint(c)){let hit=false;for(const v of F.loops[0]) if(bb.containsPoint(m.pos(v))){hit=true;break;}if(!hit) continue;}L.push({id:F.id,n:F.normal.clone(),w:F.normal.dot(m.pos(F.loops[0][0])),c,mat:F.mat||null});if(F.mat) any=true;}
+  if(any) pre={L,had:new Map(L.map(x=>[x.id,!!x.mat])),d,ids:new Set(m.f.keys())};}}catch(x){console.warn(x);pre=null;}
+ const r=ap1(m,p);
+ if(pre) try{const tol=Math.max(1e-3,pre.d*0.01);for(const F of m.f.values()){if(F.mat||!F.normal||!F.loops||!F.loops[0]) continue;if(pre.ids.has(F.id)&&pre.had.get(F.id)===false) continue;if(pre.ids.has(F.id)&&!pre.had.has(F.id)) continue;
+   const c=new V3();for(const v of F.loops[0]) c.add(m.pos(v));c.multiplyScalar(1/F.loops[0].length);let best=null,bd=Infinity,same=null,sd=Infinity;
+   for(const o of pre.L){const pd=o.n.dot(c)-o.w,cd=o.c.distanceTo(c);if(o.n.dot(F.normal)>0.9995&&Math.abs(pd)<tol){if(cd<sd){sd=cd;same=o;}continue;}if(pd>tol||pd<-2*pre.d-tol) continue;if(cd<bd){bd=cd;best=o;}}
+   const src=same||best;if(src&&src.mat) F.mat={...src.mat};}}catch(x){console.warn(x);}
+ return r;};}
 /* esquinas de una forma 2D: las aristas del borde de una cara suelta (una sola cara) también valen, si el vértice solo tiene esas dos aristas */
 {const LC0=lineCorners;lineCorners=function(m,eids){const out=LC0(m,eids),S=new Set(eids),seen=new Set(out.map(c=>c.vid));
  for(const id of S){const e=m.e.get(id);if(!e||e.faces.size!==1) continue;for(const vid of [e.a,e.b]){if(seen.has(vid)) continue;seen.add(vid);const v=m.v.get(vid);if(!v||v.edges.size!==2) continue;
