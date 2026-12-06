@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.157.12-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.157.13-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.157.12 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.157.13 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.157.12', APP='infoGEOMETRIA3D';
+const VERSION='0.157.13', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -7238,13 +7238,13 @@ function makeEdgeRound(kind){return {vcbKey:'vcb_dist',lastD:null,
   /* (las aristas que se redondean no cuentan: en un círculo todas son tramos cortos y el tope salía ridículo) */const LS=new Set(L.map(e=>e.id));let mx=Infinity;for(const e of L) for(const fid of e.faces){const F=m.f.get(fid);if(F) for(const x of F.edges){const q=m.e.get(x);if(q&&!LS.has(x)&&!isSoft(m,q)) mx=Math.min(mx,m.pos(q.a).distanceTo(m.pos(q.b)));}}
   const out=L.map(e=>[arr3(m.pos(e.a)),arr3(m.pos(e.b))]);/* círculos (cada vértice con dos aristas de la selección): el tramo más corto no dice nada del tope */{const dg=new Map();for(const e of L) for(const v of [e.a,e.b]) dg.set(v,(dg.get(v)||0)+1);if(L.length>=6&&[...dg.values()].every(n=>n===2)) mx=Infinity;}let md=isFinite(mx)?Math.max(1,L.length>1?mx*0.5:Math.floor(mx)-1):Infinity;
   /* tope real: el mayor radio que la construcción directa admite (ensayo en seco), p. ej. en un cilindro */
-  if(out.length){const key=kind+'|'+L.map(e=>e.id).join(',')+'|'+m.f.size+'|'+m.v.size;if(this._mk===key) md=this._mv;else{const ok=d=>{try{return m._roundDirect({kind,edges:out,d,corner:true,dry:true},d)===true;}catch(e){return false;}};
-    if(ok(1)){const bb=m.bounds(),hi0=bb.isEmpty()?1e4:bb.max.distanceTo(bb.min);if(isFinite(md)&&ok(md)&&!ok(md+0.01)){}else{let lo=1,hi=hi0;if(ok(hi)) lo=hi;else for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(ok(mid)) lo=mid;else hi=mid;}md=Math.floor(lo*1000)/1000;}}
+  if(out.length){const key=kind+'|'+L.map(e=>e.id).join(',')+'|'+m.f.size+'|'+m.v.size;if(this._mk===key) md=this._mv;else{this._mdok=0;const ok=d=>{try{return m._roundDirect({kind,edges:out,d,corner:true,dry:true},d)===true;}catch(e){return false;}};
+    if(ok(1)){this._mdok=1;const bb=m.bounds(),hi0=bb.isEmpty()?1e4:bb.max.distanceTo(bb.min);if(isFinite(md)&&ok(md)&&!ok(md+0.01)){}else{let lo=1,hi=hi0;if(ok(hi)) lo=hi;else for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(ok(mid)) lo=mid;else hi=mid;}md=Math.floor(lo*1000)/1000;}}
     /* sin tope (rincones entrantes, que la construcción directa no hace): la mitad del lado menor de lo que rodea a las aristas */
     if(!isFinite(md)){const bb=new THREE.Box3();for(const e of L) for(const fid of e.faces){const F=m.f.get(fid);if(F) for(const v of F.loops[0]) bb.expandByPoint(m.pos(v));}const sz=bb.getSize(new V3()),dims=[sz.x,sz.y,sz.z].filter(x=>x>1).sort((a,b)=>a-b);md=dims.length?Math.max(1,Math.floor(dims[0]*0.5)):1000;}
     this._mk=key;this._mv=md;}}
   /* dos aristas de la selección en la misma cara (la boca de un cajeado y el borde de la pieza, o el rincón y la boca): cada redondeo se come su radio de esa cara, así que no puede pasar de la mitad de lo que las separa */
-  if(L.length>1){try{const sd=(a,b,c,d2)=>{const u=b.clone().sub(a),v=d2.clone().sub(c),w=a.clone().sub(c),A=u.dot(u),B=u.dot(v),C=v.dot(v),D=u.dot(w),E=v.dot(w),den=A*C-B*B;let sc,tc;if(den<1e-9){sc=0;tc=C>1e-12?clamp(E/C,0,1):0;}else{sc=clamp((B*E-C*D)/den,0,1);tc=clamp((A*E-B*D)/den,0,1);}
+  if(L.length>1&&!this._mdok){try{const sd=(a,b,c,d2)=>{const u=b.clone().sub(a),v=d2.clone().sub(c),w=a.clone().sub(c),A=u.dot(u),B=u.dot(v),C=v.dot(v),D=u.dot(w),E=v.dot(w),den=A*C-B*B;let sc,tc;if(den<1e-9){sc=0;tc=C>1e-12?clamp(E/C,0,1):0;}else{sc=clamp((B*E-C*D)/den,0,1);tc=clamp((A*E-B*D)/den,0,1);}
      /* afinado: con uno fijo, el mejor del otro */if(C>1e-12) tc=clamp((v.dot(a.clone().addScaledVector(u,sc).sub(c)))/C,0,1);if(A>1e-12) sc=clamp((u.dot(c.clone().addScaledVector(v,tc).sub(a)))/A,0,1);return a.clone().addScaledVector(u,sc).distanceTo(c.clone().addScaledVector(v,tc));};
     const byF=new Map();for(const e of L) for(const fid of e.faces){if(!byF.has(fid)) byF.set(fid,[]);byF.get(fid).push(e);}let lim=Infinity;
     for(const [,es] of byF){if(es.length<2||es.length>200) continue;for(let i=0;i<es.length;i++) for(let j=i+1;j<es.length;j++){const e1=es[i],e2=es[j];if(e1.a===e2.a||e1.a===e2.b||e1.b===e2.a||e1.b===e2.b) continue;{const c1=curveOfEdge(e1.id);if(c1&&c1===curveOfEdge(e2.id)) continue;}
@@ -7252,7 +7252,7 @@ function makeEdgeRound(kind){return {vcbKey:'vcb_dist',lastD:null,
     if(isFinite(lim)) md=Math.min(md,Math.max(1,Math.floor(lim*1000)/1000));}catch(x){console.warn(x);}}
   this.maxD=md;this.lines=null;
   /* sin aristas de sólido: esquinas de líneas sueltas seleccionadas */
-  if(!out.length&&!this.verts){const C=lineCorners(m,[...Sel.e]);if(C.length){this.lines=C;let mx2=Infinity;for(const c of C){const tm=Math.min(c.m1,c.m2)*0.999;mx2=Math.min(mx2,kind==='chamfer'?tm:tm*Math.tan(c.th/2));}this.maxD=Math.max(1,Math.floor(mx2*1000)/1000);}}
+  if(!out.length&&!this.verts){const C=lineCorners(m,[...Sel.e,...[...Sel.f].flatMap(fid=>{const F=m.f.get(fid);return F?[...F.edges]:[];})]);if(C.length){this.lines=C;let mx2=Infinity;for(const c of C){const tm=Math.min(c.m1,c.m2)*0.999;mx2=Math.min(mx2,kind==='chamfer'?tm:tm*Math.tan(c.th/2));}this.maxD=Math.max(1,Math.floor(mx2*1000)/1000);}}
   return out;},
  cap(){if(this.verts||!(this.d>this.maxD)) return false;this.d=this.maxD;return true;},
  down(e,inf){if(!this.on){this.cx=e.clientX;this.cy=e.clientY;this.t0=performance.now();if(!Sel.e.size&&!Sel.f.size){const vv=this.vertAt(inf);if(vv){this.verts=[vv];this.on=true;this.sx=inf.mx;this.sy=inf.my;this.P0=inf.p.clone();return 'start';}const h=pickEntity(e.clientX,e.clientY);if(!h||h.t!=='e'){toast(t('toast_roundedge'));return null;}const he=App.model.e.get(h.id);
@@ -14185,6 +14185,246 @@ function trapWs(m,f,t){if(!f||f.loops.length!==1||f.loops[0].length!==4) return 
 /* rayos X: por defecto en azul de plano técnico (una vez; luego se recuerda lo que elija con Mayús+Y) */
 try{if(!S.xrV2){S.xrayTint='azul';S.xrV2=1;}}catch(e){}
 
+/* v0.157.12: redondeo directo general.
+   - todos los arcos con el mismo número de tramos (par): las esquinas se reparten en cuadrantes, como en el cubo, con cualquier ángulo (prisma hexagonal, pirámide…)
+   - esquina de tres aristas convexas (o tres cóncavas) con cualquier ángulo: la bola toca las tres caras; casquete esférico en cuadrantes
+   - esquina mixta (dos convexas y una cóncava: el centro del pacman, los rincones de una pinza): parche de silla (Coons) entre los tres redondeos
+   - anillo con costuras arriba y abajo (piezas de revolución apiladas): el perfil del anillo se corta en el plano del meridiano */
+Model.prototype._roundDirect=function(p,d){
+ if((p.verts&&p.verts.length)||p.corner===false||!p.edges||!p.edges.length) return false;
+ const cham=p.kind==='chamfer',ES=new Map(),touched=new Map(),PI=Math.PI,pre=[];
+ for(const [pa,pb] of p.edges){const va=this._vfind(...pa),vb=this._vfind(...pb);if(va==null||vb==null) continue;const eid=this.ek.get(this._ekey(va,vb)),e=eid!=null&&this.e.get(eid);if(!e||e.faces.size!==2||pre.some(q=>q.eid===eid)) continue;
+  const [F1,F2]=[...e.faces].map(id=>this.f.get(id)),a=this.pos(e.a),b=this.pos(e.b),t=b.clone().sub(a).normalize(),n1=F1.normal.clone(),n2=F2.normal.clone();
+  const wIn=(F,n)=>{for(const l of F.loops) for(let i=0;i<l.length;i++){const c=l[i],nx=l[(i+1)%l.length];if((c===e.a&&nx===e.b)||(c===e.b&&nx===e.a)) return new V3().crossVectors(n,this.pos(nx).sub(this.pos(c))).normalize();}
+   const w=new V3().crossVectors(n,t).normalize(),ct=F.loops[0].reduce((s,v)=>s.add(this.pos(v)),new V3()).multiplyScalar(1/F.loops[0].length);if(ct.sub(a).dot(w)<0) w.negate();return w;};
+  const w1=wIn(F1,n1),w2=wIn(F2,n2),conc=w2.dot(n1)>1e-3;if(!conc&&w2.dot(n1)>-1e-3) return false;
+  pre.push({eid,e,F1,F2,a,b,t,n1,n2,w1,w2,conc});}
+ if(!pre.length) return false;
+ let mxA=0;for(const q of pre){const al=PI-Math.acos(clamp(q.w1.dot(q.w2),-1,1));if(al>mxA) mxA=al;}
+ const NS=Math.max(4,2*Math.round(mxA/(PI/8)));
+ for(const q of pre){const {eid,e,F1,F2,a,t,n1,n2,w1,w2,conc}=q;let Q,out,td;
+  if(cham){td=d;Q=[w1.clone().multiplyScalar(d),w2.clone().multiplyScalar(d)];out=[n1.clone().add(n2).normalize()];}
+  else{const bis=w1.clone().add(w2).normalize(),half=Math.acos(clamp(w1.dot(w2),-1,1))/2,C=bis.clone().multiplyScalar(d/Math.sin(half));td=C.dot(w1);
+   const u0=w1.clone().multiplyScalar(td).sub(C).multiplyScalar(1/d),u1=w2.clone().multiplyScalar(td).sub(C).multiplyScalar(1/d),al=Math.acos(clamp(u0.dot(u1),-1,1));if(al<1e-3) return false;
+   const n=NS,U=[];for(let k=0;k<=n;k++){const s=k/n;U.push(u0.clone().multiplyScalar(Math.sin((1-s)*al)/Math.sin(al)).addScaledVector(u1,Math.sin(s*al)/Math.sin(al)));}
+   Q=U.map(u=>C.clone().addScaledVector(u,d));out=[];for(let k=0;k<n;k++){const o=U[k].clone().add(U[k+1]).normalize();out.push(conc?o.negate():o);}}
+  ES.set(eid,{e,F1:F1.id,F2:F2.id,a,t,Q,out,td,len:a.distanceTo(q.b),conc});touched.set(e.a,null);touched.set(e.b,null);}
+ const preLoose=new Set();for(const vid of touched.keys()) for(const id of this.v.get(vid).edges){const e=this.e.get(id);if(e&&!e.faces.size) preLoose.add(id);}
+ const dirTo=(vid,e)=>this.pos(e.a===vid?e.b:e.a).sub(this.pos(vid)).normalize();
+ const solve3=(N,H)=>{const [a,b,c]=N,bc=new V3().crossVectors(b,c),det=a.dot(bc);if(Math.abs(det)<1e-6) return null;return bc.multiplyScalar(H[0]).add(new V3().crossVectors(c,a).multiplyScalar(H[1])).add(new V3().crossVectors(a,b).multiplyScalar(H[2])).multiplyScalar(1/det);};
+ const tl=(X,f)=>({P:X.a.clone().add(X.Q[X.F1===f?0:X.Q.length-1]),t:X.t});
+ const isect=(L1,L2)=>{const w=new V3().crossVectors(L1.t,L2.t),w2=w.lengthSq();if(w2<1e-10) return null;const s=new V3().crossVectors(L2.P.clone().sub(L1.P),L2.t).dot(w)/w2;return L1.P.clone().addScaledVector(L1.t,s);};
+ const lineP=(Q0,t,P0,nP)=>{const den=t.dot(nP);if(Math.abs(den)<1e-6) return null;return Q0.clone().addScaledVector(t,P0.clone().sub(Q0).dot(nP)/den);};
+ const gens=(X,P0,nP)=>X.Q.map(q=>lineP(X.a.clone().add(q),X.t,P0,nP));
+ for(const vid of touched.keys()){const v=this.v.get(vid),E=[...v.edges].map(id=>this.e.get(id)).filter(e=>e&&e.faces.size>0);if(E.some(e=>e.faces.size!==2)) return false;
+  const V=this.pos(vid),S=E.filter(e=>ES.has(e.id)),U=E.filter(e=>!ES.has(e.id)),k=S.length;
+  /* vértice en mitad de una arista recta (la arista quedó partida en dos): se sigue de largo */
+  if(E.length===2&&k===2){const [A,B]=E,XA=ES.get(A.id),XB=ES.get(B.id),dA=dirTo(vid,A),dB=dirTo(vid,B);
+   const sameF=(XA.F1===XB.F1&&XA.F2===XB.F2)||(XA.F1===XB.F2&&XA.F2===XB.F1);if(dA.dot(dB)>-0.9999||!sameF||Math.abs(XA.td-XB.td)>1e-3||XA.Q.length!==XB.Q.length) return false;
+   touched.set(vid,{k:2,V,E:E.map(e=>e.id),nM:dA.clone().sub(dB).normalize(),straight:true});continue;}
+  if(E.length<3) return false;
+  const info={k,V,E:E.map(e=>e.id)};
+  if(k===1){if(E.length!==3) return false;touched.set(vid,info);continue;}
+  /* dos aristas tratadas: el perfil se corta en el plano que pasa entre las dos (el meridiano en una pieza de revolución); las demás aristas tienen que estar en ese plano */
+  if(k===2){const [A,B]=S,nM0=dirTo(vid,A).sub(dirTo(vid,B));if(nM0.length()<1e-6) return false;const nM=nM0.normalize(),XA=ES.get(A.id),XB=ES.get(B.id);
+   if(U.some(e=>Math.abs(dirTo(vid,e).dot(nM))>1e-3)||Math.abs(XA.td-XB.td)>1e-3||XA.Q.length!==XB.Q.length) return false;info.nM=nM;touched.set(vid,info);continue;}
+  if(k!==3||E.length!==3) return false;
+  const cv=S.filter(e=>!ES.get(e.id).conc),cc=S.filter(e=>ES.get(e.id).conc),D=E.map(e=>dirTo(vid,e));
+  const orth=cv.length===3&&Math.abs(D[0].dot(D[1]))<=0.02&&Math.abs(D[0].dot(D[2]))<=0.02&&Math.abs(D[1].dot(D[2]))<=0.02&&E.every(e=>Math.abs(ES.get(e.id).td-d)<=1e-3);
+  if(orth&&(cham||NS===8)){info.D=D;info.Cc=V.clone().addScaledVector(D[0],d).addScaledVector(D[1],d).addScaledVector(D[2],d);info.orth=true;touched.set(vid,info);continue;}
+  if(cham) return false;
+  const FF=[...new Set(E.flatMap(e=>[...e.faces]))];if(FF.length!==3) return false;
+  /* tres convexas (o tres cóncavas) con cualquier ángulo: el centro de la bola está a la distancia del radio de las tres caras */
+  if(cv.length===3||cc.length===3){const sg=cc.length===3?1:-1,N=FF.map(f=>this.f.get(f).normal.clone()),Cc=solve3(N,N.map(n=>n.dot(V)+sg*d));if(!Cc||Cc.distanceTo(V)>d*60) return false;
+   info.Cc=Cc;info.sg=sg;touched.set(vid,info);continue;}
+  /* mixta: dos convexas (Xa, Xb) que comparten la cara T y una cóncava (Xk) entre las caras A y B */
+  if(cv.length===2&&cc.length===1){const Xk=ES.get(cc[0].id),Xa=ES.get(cv[0].id),Xb=ES.get(cv[1].id),fk=[Xk.F1,Xk.F2],A=fk.find(f=>f===Xa.F1||f===Xa.F2),B=fk.find(f=>f===Xb.F1||f===Xb.F2),T=[Xa.F1,Xa.F2].find(f=>f===Xb.F1||f===Xb.F2);
+   if(A==null||B==null||T==null||A===B||T===A||T===B) return false;
+   const P1a=isect(tl(Xk,A),tl(Xa,A)),P2b=isect(tl(Xk,B),tl(Xb,B));if(!P1a||!P2b) return false;
+   const nA=this.f.get(A).normal,nB=this.f.get(B).normal,nT=this.f.get(T).normal,e1=new V3().crossVectors(Xk.t,nA),e2=new V3().crossVectors(Xk.t,nB);if(e1.length()<1e-6||e2.length()<1e-6) return false;e1.normalize();e2.normalize();
+   const P1t=lineP(tl(Xa,T).P,Xa.t,P1a,e1),P2t=lineP(tl(Xb,T).P,Xb.t,P2b,e2);if(!P1t||!P2t) return false;
+   const u=P2b.clone().sub(P1a);if(u.length()<1e-6) return false;u.normalize();const nK=nT.clone().addScaledVector(u,-nT.dot(u));if(nK.length()<1e-6) return false;nK.normalize();
+   const Xc=isect({P:P1t,t:Xa.t},{P:P2t,t:Xb.t})||P1t.clone().add(P2t).multiplyScalar(0.5);
+   if([P1a,P2b,P1t,P2t,Xc].some(q=>q.distanceTo(V)>d*30)) return false;
+   info.mix={Xk,Xa,Xb,A,B,T,P1a,P2b,P1t,P2t,Xc,e1,e2,nK};touched.set(vid,info);continue;}
+  return false;}
+ const endP=(X,vid)=>{const T=touched.get(vid);if(!T) return null;if(T.mix){const M=T.mix;if(X===M.Xk) return [M.P1a,M.nK];if(X===M.Xa) return [M.P1a,M.e1];if(X===M.Xb) return [M.P2b,M.e2];return null;}
+  if(T.Cc) return [T.Cc,X.t];if(T.k===2) return [T.V,T.nM];
+  const f3=[...new Set(T.E.flatMap(id=>[...this.e.get(id).faces]))].find(id=>id!==X.F1&&id!==X.F2);if(f3==null) return null;return [T.V,this.f.get(f3).normal];};
+ for(const [vid,T] of touched){if(T.k!==2) continue;const [XA,XB]=T.E.filter(id=>ES.has(id)).map(id=>ES.get(id)),GA=gens(XA,T.V,T.nM),GB=gens(XB,T.V,T.nM);if(GA.some(g=>!g)||GB.some(g=>!g)) return false;
+  const n=GA.length-1,same=GA.every((g,i)=>g.distanceTo(GB[i])<1e-4),rev=GA.every((g,i)=>g.distanceTo(GB[n-i])<1e-4);if(!same&&!rev) return false;}
+ const tArc=M=>{const n=M.Xk.Q.length-1,o=[];for(let j=0;j<=n;j++){const s=j/n;o.push(M.P1t.clone().multiplyScalar((1-s)*(1-s)).addScaledVector(M.Xc,2*s*(1-s)).addScaledVector(M.P2t,s*s));}return o;};
+ /* 1) caras planas: nuevo contorno */
+ const FS=new Set();for(const vid of touched.keys()) for(const eid of this.v.get(vid).edges) for(const fid of this.e.get(eid).faces) FS.add(fid);
+ const use=new Map(),flats=[];
+ for(const fid of FS){const F=this.f.get(fid),NL=[];
+  for(const L of F.loops){const nl=[],N=L.length;
+   for(let i=0;i<N;i++){const v=L[i],pv=L[(i-1+N)%N],nx=L[(i+1)%N],T=touched.get(v);if(!T){nl.push(v);continue;}
+    const ein=this.ek.get(this._ekey(pv,v)),eout=this.ek.get(this._ekey(v,nx)),e3=T.E.find(x=>x!==ein&&x!==eout);if(ein==null||eout==null) return false;
+    const V=T.V,dIn=this.pos(pv).sub(V).normalize(),dOut=this.pos(nx).sub(V).normalize();
+    if(T.mix){const M=T.mix;if(fid===M.A){nl.push(M.P1a);continue;}if(fid===M.B){nl.push(M.P2b);continue;}if(fid===M.T){const ar=tArc(M);nl.push(...(ES.get(ein)===M.Xa?ar:ar.reverse()));continue;}return false;}
+    if(T.orth){nl.push(V.clone().addScaledVector(dIn,d).addScaledVector(dOut,d));continue;}
+    if(T.Cc){nl.push(T.Cc.clone().addScaledVector(F.normal,-T.sg*d));continue;}
+    if(T.k===2){const X=ES.get(ein)||ES.get(eout);if(!X) return false;const q=lineP(X.a.clone().add(X.Q[X.F1===fid?0:X.Q.length-1]),X.t,V,T.nM);if(!q) return false;
+     const un=!ES.has(ein)?ein:!ES.has(eout)?eout:null;if(un!=null) use.set(un,(use.get(un)||0)+q.distanceTo(V)/2);nl.push(q);continue;}
+    if(e3==null) return false;
+    if(ES.has(ein)){const X=ES.get(ein),sn=new V3().crossVectors(X.t,dOut).length();if(sn<1e-6) return false;const s=X.td/sn;use.set(eout,(use.get(eout)||0)+s);nl.push(V.clone().addScaledVector(dOut,s));}
+    else if(ES.has(eout)){const X=ES.get(eout),sn=new V3().crossVectors(X.t,dIn).length();if(sn<1e-6) return false;const s=X.td/sn;use.set(ein,(use.get(ein)||0)+s);nl.push(V.clone().addScaledVector(dIn,s));}
+    else{const X=ES.get(e3),G=gens(X,V,F.normal);if(G.some(g=>!g)) return false;const Fa=[...this.e.get(ein).faces].find(x=>x!==fid);if(Fa===X.F1) nl.push(...G);else nl.push(...G.slice().reverse());}}
+   if(nl.length===N) for(let i=0;i<N;i++){const A0=this.pos(L[i]),B0=this.pos(L[(i+1)%N]),a1=typeof nl[i]==='number'?this.pos(nl[i]):nl[i],b1=typeof nl[(i+1)%N]==='number'?this.pos(nl[(i+1)%N]):nl[(i+1)%N],o=B0.clone().sub(A0);if(b1.clone().sub(a1).dot(o)<-1e-6*o.lengthSq()) return false;}
+   NL.push(nl);}
+  flats.push({fid,NL,n:F.normal.clone(),hid:F.hid});}
+ for(const [eid,s] of use){const e=this.e.get(eid);if(this.pos(e.a).distanceTo(this.pos(e.b))-s<-1e-6) return false;}
+ const P3=x=>typeof x==='number'?this.pos(x):x;
+ for(const fl of flats){if(fl.NL.length<2) continue;const n=fl.n,up=Math.abs(n.z)<.9?new V3(0,0,1):new V3(1,0,0),u=new V3().crossVectors(up,n).normalize(),w=new V3().crossVectors(n,u),to2=q=>{const P=P3(q);return [P.dot(u),P.dot(w)];};
+  const O=fl.NL[0].map(to2);for(let h=1;h<fl.NL.length;h++) for(const q of fl.NL[h]){if(!pip(to2(q),O)) return false;}}
+ for(const fl of flats){const L=fl.NL[0].map(P3),nn=new V3();for(let i=0;i<L.length;i++){const a=L[i],b=L[(i+1)%L.length];nn.x+=(a.y-b.y)*(a.z+b.z);nn.y+=(a.z-b.z)*(a.x+b.x);nn.z+=(a.x-b.x)*(a.y+b.y);}
+  if(L.length<3||nn.dot(fl.n)<-1e-3) return false;if(nn.dot(fl.n)<1e-3) fl.skip=true;}
+ /* 2) tiras y esquinas, calculadas antes de tocar el modelo */
+ const strips=[],pats=[];
+ for(const X of ES.values()){const ends=[X.e.a,X.e.b].map(vid=>{const P=endP(X,vid);return P?gens(X,P[0],P[1]):null;});
+  if(ends.some(g=>!g||g.some(q=>!q))) return false;const [A,B]=ends;
+  /* la tira no puede darse la vuelta (los dos extremos se cruzan): el radio no cabe en esa arista */
+  for(let k=0;k<A.length;k++) if(B[k].clone().sub(A[k]).dot(X.t)<-1e-6*Math.max(1,X.len)) return false;
+  for(let k=0;k<X.Q.length-1;k++) strips.push({q:[A[k],A[k+1],B[k+1],B[k]],o:X.out[k]});}
+ /* casquete en cuadrantes: un trozo de esfera de N lados (todos con el mismo número de tramos) se parte en N cuadriláteros que se juntan en el centro */
+ const nquad=(sides,Cc,r,sg)=>{const n=sides.length,m=sides[0].length-1;if(m<2||m%2||sides.some(s=>s.length-1!==m)) return null;const h=m/2,dir=q=>q.clone().sub(Cc).normalize(),cd=new V3();for(const s of sides) for(const q of s) cd.add(dir(q));if(cd.length()<1e-9) return null;cd.normalize();
+  const nl=(a,b,t)=>a.clone().multiplyScalar(1-t).addScaledVector(b,t).normalize(),sp=sides.map(s=>{const M=dir(s[h]),L=[];for(let j=0;j<=h;j++) L.push(nl(M,cd,j/h));return L;}),out=[];
+  for(let i=0;i<n;i++){const Sp=sides[(i-1+n)%n],Sn=sides[i],spP=sp[(i-1+n)%n],spN=sp[i],K=dir(Sn[0]),Mp=dir(Sp[h]),Mn=dir(Sn[h]),G=[];
+   for(let a=0;a<=h;a++){const row=[];for(let b=0;b<=h;b++){if(b===0){row.push(Sp[m-a].clone());continue;}if(a===0){row.push(Sn[b].clone());continue;}const s=a/h,t=b/h;
+     const c1=dir(Sp[m-a]).multiplyScalar(1-t).addScaledVector(spN[a],t),c2=dir(Sn[b]).multiplyScalar(1-s).addScaledVector(spP[b],s),bl=K.clone().multiplyScalar((1-s)*(1-t)).addScaledVector(Mp,s*(1-t)).addScaledVector(Mn,(1-s)*t).addScaledVector(cd,s*t),q=c1.add(c2).sub(bl);
+     if(q.length()<1e-9) return null;row.push(Cc.clone().addScaledVector(q.normalize(),r));}G.push(row);}
+   for(let a=0;a<h;a++) for(let b=0;b<h;b++){const q0=G[a][b],q1=G[a+1][b],q2=G[a+1][b+1],q3=G[a][b+1],o=q0.clone().add(q2).multiplyScalar(0.5).sub(Cc).multiplyScalar(-sg);out.push({q:[q0,q1,q2],o,dg:[q0,q2]},{q:[q0,q2,q3],o});}}
+  return out;};
+ for(const [vid,T] of touched){if(!T||T.k!==3) continue;
+  if(T.orth){const [e1,e2,e3]=T.D,Cc=T.Cc;
+   if(cham){pats.push({q:[T.V.clone().addScaledVector(e1,d).addScaledVector(e2,d),T.V.clone().addScaledVector(e2,d).addScaledVector(e3,d),T.V.clone().addScaledVector(e1,d).addScaledVector(e3,d)],o:e1.clone().add(e2).add(e3).negate()});continue;}
+   const m=4,tn=i=>Math.tan(i*Math.PI/16);
+   for(const [ea,eb,ec] of [[e1,e2,e3],[e2,e3,e1],[e3,e1,e2]]){const G=(i,j)=>Cc.clone().sub(ea.clone().addScaledVector(eb,tn(i)).addScaledVector(ec,tn(j)).normalize().multiplyScalar(d));
+    for(let i=0;i<m;i++) for(let j=0;j<m;j++){const a=G(i,j),b=G(i+1,j),c=G(i+1,j+1),e=G(i,j+1);pats.push({q:[a,b,c],o:a.clone().sub(Cc),dg:[a,c]});pats.push({q:[a,c,e],o:a.clone().sub(Cc)});}}continue;}
+  if(T.Cc){const XS=T.E.map(id=>ES.get(id)),G=XS.map(X=>gens(X,T.Cc,X.t)),tol=Math.max(1e-3,d*0.02);if(G.some(g=>g.some(q=>!q))) return false;
+   const ord=[G[0]],used=[0];let end=G[0][G[0].length-1];
+   for(let s=0;s<2;s++){let bi=-1,rv=false,bd=Infinity;for(let i=0;i<3;i++){if(used.includes(i)) continue;const d0=G[i][0].distanceTo(end),d1=G[i][G[i].length-1].distanceTo(end);if(d0<bd){bd=d0;bi=i;rv=false;}if(d1<bd){bd=d1;bi=i;rv=true;}}
+    if(bi<0||bd>tol) return false;const g=rv?G[bi].slice().reverse():G[bi];ord.push(g);used.push(bi);end=g[g.length-1];}
+   if(end.distanceTo(ord[0][0])>tol) return false;const P=nquad(ord,T.Cc,d,T.sg);if(!P) return false;pats.push(...P);continue;}
+  if(T.mix){const M=T.mix,g1=gens(M.Xa,M.P1a,M.e1),g2=gens(M.Xb,M.P2b,M.e2),gk=gens(M.Xk,M.P1a,M.nK);if([g1,g2,gk].some(g=>g.some(q=>!q))) return false;
+   const C1=M.Xa.F1===M.T?g1:g1.slice().reverse(),C2=M.Xb.F1===M.T?g2:g2.slice().reverse(),Kp=M.Xk.F1===M.A?gk:gk.slice().reverse(),nk=Kp.length-1,nc=C1.length-1;if(C2.length-1!==nc) return false;const Ta=tArc(M);
+   const Sf=(i,j)=>{if(j===0) return Ta[i].clone();if(j===nc) return Kp[i].clone();if(i===0) return C1[j].clone();if(i===nk) return C2[j].clone();const u=i/nk,w=j/nc;
+     return Ta[i].clone().multiplyScalar(1-w).addScaledVector(Kp[i],w).addScaledVector(C1[j],1-u).addScaledVector(C2[j],u).sub(C1[0].clone().multiplyScalar((1-u)*(1-w)).addScaledVector(C2[0],u*(1-w)).addScaledVector(C1[nc],(1-u)*w).addScaledVector(C2[nc],u*w));};
+   const G=[];for(let i=0;i<=nk;i++){const r=[];for(let j=0;j<=nc;j++) r.push(Sf(i,j));G.push(r);}
+   const nT=this.f.get(M.T).normal;let sgn=1;{const nn=new V3().crossVectors(G[1][0].clone().sub(G[0][0]),G[0][1].clone().sub(G[0][0]));if(nn.dot(nT)<0) sgn=-1;}
+   for(let i=0;i<nk;i++) for(let j=0;j<nc;j++){const q0=G[i][j],q1=G[i+1][j],q2=G[i+1][j+1],q3=G[i][j+1],o=new V3().crossVectors(q1.clone().sub(q0),q3.clone().sub(q0)).add(new V3().crossVectors(q3.clone().sub(q2),q1.clone().sub(q2))).multiplyScalar(sgn);pats.push({q:[q0,q1,q2],o,dg:[q0,q2]},{q:[q0,q2,q3],o});}}}
+ if(p.dry) return true;
+ /* 3) se aplica */
+ const reg=[],vid=x=>{if(typeof x==='number') return x;for(const r of reg) if(Math.abs(r.p.x-x.x)+Math.abs(r.p.y-x.y)+Math.abs(r.p.z-x.z)<2e-4) return r.id;const id=this.vertex(x.x,x.y,x.z);reg.push({p:x,id});return id;};
+ const curved=[],made=[],mk=(q,o)=>{let ids=q.map(vid);ids=ids.filter((x,i)=>x!==ids[(i+1)%ids.length]);if(new Set(ids).size<3) return;const a=this.pos(ids[0]),b=this.pos(ids[1]),c=this.pos(ids[2]);if(new V3().crossVectors(b.sub(a),c.sub(a)).dot(o)<0) ids.reverse();const id=this.face([ids]);if(id!=null){made.push(id);curved.push(id);}};
+ for(const fl of flats) this.removeFace(fl.fid);
+ for(const fl of flats){if(fl.skip) continue;const loops=fl.NL.map(l=>{let ids=l.map(vid);return ids.filter((x,i)=>x!==ids[(i+1)%ids.length]);}).filter(l=>new Set(l).size>=3);if(!loops.length) continue;const id=this.face(loops);if(id!=null){made.push(id);if(fl.hid) this.f.get(id).hid=true;}}
+ for(const S of strips) mk(S.q,S.o);
+ for(const S of pats){mk(S.q,S.o);if(S.dg){const e=this.e.get(this.ek.get(this._ekey(vid(S.dg[0]),vid(S.dg[1]))));if(e){e.soft=true;e.diag=true;}}}
+ for(const v0 of touched.keys()){const v=this.v.get(v0);if(!v) continue;for(const eid of [...v.edges]){const e=this.e.get(eid);if(e&&!e.faces.size&&!preLoose.has(eid)) this.removeEdge(eid);}}
+ if(!cham) for(const fid of curved){const F=this.f.get(fid);if(!F) continue;for(const eid of F.edges){const e=this.e.get(eid);if(!e||e.faces.size!==2||e.soft||e.hard) continue;const [a,b]=[...e.faces].map(x=>this.f.get(x));if(a&&b&&a.normal.dot(b.normal)>0.94) e.soft=true;}}
+ if(p.atMax){const nw=this._weld(made.filter(id=>this.f.has(id)),0.05);this._last=[...new Set(made.concat(nw))].filter(id=>this.f.has(id));}else this._last=made;return true;};
+
+/* v0.157.12: redondeo de un sólido convexo entero (versión 2)
+   - las aristas suaves (costuras de un cono o un cilindro) no se redondean: sus caras siguen juntándose en la arista de siempre
+   - la punta de un cono se convierte en un casquete de esfera
+   - todos los arcos con el mismo número de tramos; las esquinas sin costuras se reparten en cuadrantes (como en el cubo), sin polo radial
+   - se usa cuando hay vértices de cuatro o más aristas, una punta de cono, o cuando la construcción directa no sabe hacerlo */
+Model.prototype._roundConvex=function(p,r){try{if(typeof l3Clip!=='function'||!p.edges||!p.edges.length) return false;const m=this,E0=[];
+ for(const [pa,pb] of p.edges){const va=m._vfind(...pa),vb=m._vfind(...pb);if(va==null||vb==null) return false;const eid=m.ek.get(m._ekey(va,vb)),e=eid!=null&&m.e.get(eid);if(!e||e.faces.size!==2) return false;E0.push(e);}
+ const comp=m._comp([[...E0[0].faces][0]]),cs=new Set(comp),sel=new Set(E0.map(e=>e.id)),PL=[],VS=new Set(),par=new Map();let val4=false,apex=false;
+ for(const f of comp) par.set(f,f);const fnd=x=>{while(par.get(x)!==x){par.set(x,par.get(par.get(x)));x=par.get(x);}return x;};
+ for(const fid of comp){const F=m.f.get(fid);if(!F||F.loops.length!==1) return false;for(const v of F.loops[0]) VS.add(v);
+  for(const eid of F.edges){const e=m.e.get(eid);if(!e||e.faces.size!==2) return false;const [a,b]=[...e.faces];if(!cs.has(a)||!cs.has(b)) return false;if(sel.has(eid)) continue;
+   const cop=m.f.get(a).normal.dot(m.f.get(b).normal)>0.999999;if(!cop&&!(e.soft||isSoft(m,e))) return false;par.set(fnd(a),fnd(b));}}
+ for(const fid of comp){const F=m.f.get(fid),n=F.normal,h=n.dot(m.pos(F.loops[0][0]));if(!PL.some(q=>q.n.dot(n)>0.999999&&Math.abs(q.h-h)<1e-3)) PL.push({n:n.clone(),h,g:fnd(fid)});}
+ /* una superficie suave hecha de triángulos (un cono torcido, una elipse deformada) puede tener pliegues algo hundidos: se toleran si son pequeños; un hueco de verdad no */
+ const GS=new Map();for(const fid of comp){const g=fnd(fid);GS.set(g,(GS.get(g)||0)+1);}const bb0=new THREE.Box3();for(const v of VS) bb0.expandByPoint(m.pos(v));const tolS=bb0.getSize(new V3()).length()*0.01;
+ for(const v of VS){const q=m.pos(v);for(const pl of PL){const ex=pl.n.dot(q)-pl.h;if(ex>0.05&&!(GS.get(pl.g)>1&&ex<tolS)) return false;}let k=0;const NN=[];for(const id of m.v.get(v).edges){const e=m.e.get(id);if(e&&e.faces.size===2&&sel.has(id)) k++;if(e) for(const f of e.faces){const n=m.f.get(f).normal;if(!NN.some(x=>x.dot(n)>0.9999)) NN.push(n);}}
+  if(k>3) val4=true;if(k===0&&NN.length>=3) apex=true;}
+ if(!val4&&!apex&&!p.forceConvex){let ok=false;try{ok=m._roundDirect({...p,dry:true},r)===true;}catch(e){}if(ok) return false;}
+ /* sólido encogido */
+ const bb=new THREE.Box3();for(const v of VS) bb.expandByPoint(m.pos(v));const c0=bb.getCenter(new V3()),S=bb.getSize(new V3()).length()*2+10,bx=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(q=>[c0.x+q[0]*S,c0.y+q[1]*S,c0.z+q[2]*S]);
+ let Q=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].map(f=>f.map(i=>bx[i]));for(const pl of PL){Q=l3Clip(Q,[pl.n.x,pl.n.y,pl.n.z],pl.h-r);if(!Q.length) return false;}
+ Q=Q.filter(f=>f.length>=3&&l3Area(f)>1e-3);if(Q.length<4) return false;for(const f of Q) for(const q of f) if(Math.abs(q[0]-c0.x)>S*0.9||Math.abs(q[1]-c0.y)>S*0.9||Math.abs(q[2]-c0.z)>S*0.9) return false;
+ /* los vértices casi iguales del sólido encogido se sueldan (en la punta de un cono se juntan muchos planos en un punto: sin soldar quedaban aristas de 0,001 mm y caras que no casaban) */
+ {const tol=Math.max(0.02,r*0.004),CL=[],cl=q=>{for(const c of CL) if(Math.abs(c[0]-q[0])<tol&&Math.abs(c[1]-q[1])<tol&&Math.abs(c[2]-q[2])<tol) return c;const c=[q[0],q[1],q[2]];CL.push(c);return c;};
+  Q=Q.map(f=>{const o=[];for(const q of f){const c=cl(q);if(!o.length||o[o.length-1]!==c) o.push(c);}if(o.length>1&&o[0]===o[o.length-1]) o.pop();o.n0=l3Nrm(f);return o;}).filter(f=>f.length>=3);}
+ const key=q=>Math.round(q[0]*1e3)+','+Math.round(q[1]*1e3)+','+Math.round(q[2]*1e3),FN=Q.map(f=>{const n=f.n0||l3Nrm(f);return new V3(n[0],n[1],n[2]).normalize();}),EM=new Map(),VM=new Map(),V=q=>new V3(q[0],q[1],q[2]);
+ /* cada cara del sólido encogido sabe de qué grupo suave viene (las costuras no se redondean) */
+ const GR=FN.map((n,fi)=>{let b=null,bd=-2;for(const pl of PL){const dd=pl.n.dot(n);if(dd>bd){bd=dd;b=pl;}}return b&&bd>0.99999?b.g:'q'+fi;}),soft=(f,g)=>GR[f]===GR[g];
+ Q.forEach((f,fi)=>{for(let i=0;i<f.length;i++){const a=f[i],b=f[(i+1)%f.length],ka=key(a),kb=key(b);if(ka===kb) continue;const k=ka<kb?ka+'|'+kb:kb+'|'+ka;if(!EM.has(k)) EM.set(k,{a:ka<kb?a:b,b:ka<kb?b:a,F:[]});EM.get(k).F.push(fi);if(!VM.has(ka)) VM.set(ka,{p:a,F:new Set()});VM.get(ka).F.add(fi);}});
+ for(const e of EM.values()) if(e.F.length!==2) return false;
+ /* el mismo número de tramos (par) en todos los arcos */
+ let mxA=0;for(const e of EM.values()){const [f,g]=e.F;if(soft(f,g)) continue;const an=Math.acos(Math.max(-1,Math.min(1,FN[f].dot(FN[g]))));if(an>mxA) mxA=an;}
+ const K=Math.max(4,2*Math.round(mxA/(Math.PI/8)));
+ /* caras alrededor de cada vértice, en orden */
+ for(const [kv,vx] of VM){const F=[...vx.F],c=new V3();for(const f of F) c.add(FN[f]);if(c.length()<1e-6) return false;c.normalize();const u=new V3().crossVectors(Math.abs(c.z)<0.9?new V3(0,0,1):new V3(1,0,0),c).normalize(),w=new V3().crossVectors(c,u);
+  F.sort((a,b)=>Math.atan2(FN[a].dot(w),FN[a].dot(u))-Math.atan2(FN[b].dot(w),FN[b].dot(u)));vx.L=F;vx.c=c;}
+ const mit=(f,g)=>FN[f].clone().add(FN[g]).multiplyScalar(1/(1+FN[f].dot(FN[g])));
+ /* ancla de la cara f en el vértice, del lado de la cara g: si las une una costura, el punto de inglete (la arista de siempre); si no, el pie de la bola (o el inglete de su otra costura) */
+ const anc=(vx,f,g)=>{if(soft(f,g)) return mit(f,g);const L=vx.L,i=L.indexOf(f),n=L.length,pv=L[(i-1+n)%n],nx=L[(i+1)%n],o=g===pv?nx:pv;return soft(f,o)?mit(f,o):FN[f].clone();};
+ const arc=(vx,f,g)=>{const A=anc(vx,f,g),B=anc(vx,g,f),la=A.length(),lb=B.length(),a=A.clone().normalize(),b=B.clone().normalize(),P0=V(vx.p),o=[];for(let i=0;i<=K;i++){const t=i/K;o.push(P0.clone().addScaledVector(a.clone().multiplyScalar(1-t).addScaledVector(b,t).normalize(),r*((1-t)*la+t*lb)));}return o;};
+ const out=[],put=(pts,ref)=>{const P3=pts.map(q=>[q.x,q.y,q.z]);for(let i=P3.length-1;i>0;i--) if(key(P3[i])===key(P3[i-1])) P3.splice(i,1);if(P3.length>1&&key(P3[0])===key(P3[P3.length-1])) P3.pop();if(P3.length<3||l3Area(P3)<1e-4) return;const n=l3Nrm(P3);if(n[0]*ref.x+n[1]*ref.y+n[2]*ref.z<0) P3.reverse();out.push(P3);};
+ /* caras planas */
+ const ekk=(a,b)=>{const ka=key(a),kb=key(b);return ka<kb?ka+'|'+kb:kb+'|'+ka;};
+ Q.forEach((f,fi)=>{const pts=[];const n=f.length;for(let j=0;j<n;j++){const q=f[j],vx=VM.get(key(q));if(!vx) continue;const ep=EM.get(ekk(f[(j-1+n)%n],q)),en=EM.get(ekk(q,f[(j+1)%n]));if(!ep||!en) continue;const gp=ep.F.find(x=>x!==fi),gn=en.F.find(x=>x!==fi),A=anc(vx,fi,gp),B=anc(vx,fi,gn),P0=V(vx.p);
+   pts.push(P0.clone().addScaledVector(A,r));if(A.distanceTo(B)>1e-9) pts.push(P0.clone().addScaledVector(B,r));}put(pts,FN[fi]);});
+ /* bandas: solo en las aristas vivas */
+ for(const e of EM.values()){const [f,g]=e.F;if(soft(f,g)||FN[f].dot(FN[g])>0.999999) continue;const A=arc(VM.get(key(e.a)),f,g),B=arc(VM.get(key(e.b)),f,g);for(let i=0;i<K;i++){const ref=FN[f].clone().multiplyScalar(1-(i+0.5)/K).addScaledVector(FN[g],(i+0.5)/K);put([A[i],B[i],B[i+1],A[i+1]],ref);}}
+ /* esquinas */
+ const nl=(a,b,t)=>a.clone().multiplyScalar(1-t).addScaledVector(b,t).normalize();
+ for(const vx of VM.values()){const L=vx.L,n=L.length;if(n<3) continue;const P0=V(vx.p),c=vx.c,allHard=L.every((f,i)=>!soft(f,L[(i+1)%n])&&FN[f].dot(FN[L[(i+1)%n]])<0.999999);
+  if(allHard){/* cuadrantes */const sides=L.map((f,i)=>arc(vx,f,L[(i+1)%n])),h=K/2,dir=q=>q.clone().sub(P0).normalize(),sp=sides.map(s=>{const M=dir(s[h]),R0=[];for(let j=0;j<=h;j++) R0.push(nl(M,c,j/h));return R0;});
+   for(let i=0;i<n;i++){const Sp=sides[(i-1+n)%n],Sn=sides[i],spP=sp[(i-1+n)%n],spN=sp[i],Kd=dir(Sn[0]),Mp=dir(Sp[h]),Mn=dir(Sn[h]),G=[];
+    for(let a=0;a<=h;a++){const row=[];for(let b=0;b<=h;b++){if(b===0){row.push(Sp[K-a]);continue;}if(a===0){row.push(Sn[b]);continue;}const s=a/h,t=b/h,c1=dir(Sp[K-a]).multiplyScalar(1-t).addScaledVector(spN[a],t),c2=dir(Sn[b]).multiplyScalar(1-s).addScaledVector(spP[b],s),bl=Kd.clone().multiplyScalar((1-s)*(1-t)).addScaledVector(Mp,s*(1-t)).addScaledVector(Mn,(1-s)*t).addScaledVector(c,s*t);row.push(P0.clone().addScaledVector(c1.add(c2).sub(bl).normalize(),r));}G.push(row);}
+    for(let a=0;a<h;a++) for(let b=0;b<h;b++){const ref=G[a][b].clone().add(G[a+1][b+1]).multiplyScalar(0.5).sub(P0);put([G[a][b],G[a+1][b],G[a+1][b+1]],ref);put([G[a][b],G[a+1][b+1],G[a][b+1]],ref);}}
+   continue;}
+  /* con costuras (punta de cono, borde de un cilindro): anillos hacia el centro */
+  const Bd=[];for(let i=0;i<n;i++){const f=L[i],pv=L[(i-1+n)%n],nx=L[(i+1)%n],A=anc(vx,f,pv),B=anc(vx,f,nx);Bd.push(P0.clone().addScaledVector(A,r));if(A.distanceTo(B)>1e-9) Bd.push(P0.clone().addScaledVector(B,r));if(!soft(f,nx)&&FN[f].dot(FN[nx])<0.999999){const ar=arc(vx,f,nx);for(let k=1;k<ar.length-1;k++) Bd.push(ar[k]);}}
+  for(let i=Bd.length-1;i>0;i--) if(Bd[i].distanceTo(Bd[i-1])<1e-6) Bd.splice(i,1);if(Bd.length>1&&Bd[0].distanceTo(Bd[Bd.length-1])<1e-6) Bd.pop();if(Bd.length<3) continue;
+  const ar=new V3();for(let i=0;i<Bd.length;i++){const a=Bd[i].clone().sub(P0),b=Bd[(i+1)%Bd.length].clone().sub(P0);ar.add(new V3().crossVectors(a,b));}if(ar.length()<1e-4*r*r) continue;
+  const D0=Bd.map(q=>q.clone().sub(P0)),R=Math.max(2,Math.round(K/2)),ring=j=>D0.map(b=>j===0?b.clone():b.clone().normalize().multiplyScalar(1-j/R).addScaledVector(c,j/R).normalize().multiplyScalar(r*((1-j/R)*b.length()/r+j/R)));let prev=ring(0);
+  for(let j=1;j<=R;j++){const cur=j===R?null:ring(j);for(let i=0;i<D0.length;i++){const i2=(i+1)%D0.length,a=prev[i],b=prev[i2];if(cur) put([P0.clone().add(a),P0.clone().add(b),P0.clone().add(cur[i2]),P0.clone().add(cur[i])],a.clone().add(b));else put([P0.clone().add(a),P0.clone().add(b),P0.clone().addScaledVector(c,r)],c);}prev=cur;}}
+ if(out.length<8) return false;
+ /* se cambia el sólido viejo por el nuevo */
+ m._dropFaces(comp);for(const e of [...m.e.values()]) if(!e.faces.size&&VS.has(e.a)&&VS.has(e.b)) m.removeEdge(e.id);m._preF=new Set(m.f.keys());const nfc=m._addPolys(out)||[];
+ for(const fid of nfc){const F=m.f.get(fid);if(!F) continue;for(const eid of F.edges){const e=m.e.get(eid);if(!e||e.faces.size!==2||e.soft) continue;const [a,b]=[...e.faces].map(x=>m.f.get(x));if(a&&b&&a.normal.dot(b.normal)>0.9){e.soft=true;e.hard=false;}}}
+ return true;}catch(err){console.warn('roundConvex',err);return false;}};
+
+
+{const C=CMDS.round,ap0=C.apply;C.apply=(m,p)=>{try{const d=Math.abs(+p.d||0);if(d>=0.5&&p.edges&&p.edges.length&&!(p.verts&&p.verts.length)&&!p.lines&&m._roundDirect({...p,dry:true},d)===true){const open=()=>{let c=0;for(const e of m.e.values()) if(e.faces.size===1||e.faces.size>2) c++;return c;};const o0=open(),sn=m.toJSON();const r=m.roundObj(p);if(r!==false&&open()<=o0){try{m._softSeams(m._last||[]);}catch(x){}return r;}m.fromJSON(sn);}
+ /* superficies curvas (con aristas suaves): la resta booleana con cortadores no sale y tarda segundos; solo se prueba la construcción directa */
+ if(d>=0.5&&p.edges&&p.edges.length&&!p.directOnly){const va=m._vfind(...p.edges[0][0]),vb=m._vfind(...p.edges[0][1]),e0=va!=null&&vb!=null&&m.e.get(m.ek.get(m._ekey(va,vb)));if(e0&&e0.faces.size){const cp=m._comp([[...e0.faces][0]]);let sf=false;for(const fid of cp){const F=m.f.get(fid);if(F) for(const eid of F.edges){const e=m.e.get(eid);if(e&&e.soft){sf=true;break;}}if(sf) break;}if(sf) p={...p,directOnly:true};}}}catch(x){console.warn(x);}return ap0(m,p);};}
+
+
+/* esquinas de una forma 2D: las aristas del borde de una cara suelta (una sola cara) también valen, si el vértice solo tiene esas dos aristas */
+{const LC0=lineCorners;lineCorners=function(m,eids){const out=LC0(m,eids),S=new Set(eids),seen=new Set(out.map(c=>c.vid));
+ for(const id of S){const e=m.e.get(id);if(!e||e.faces.size!==1) continue;for(const vid of [e.a,e.b]){if(seen.has(vid)) continue;seen.add(vid);const v=m.v.get(vid);if(!v||v.edges.size!==2) continue;
+  const E=[...v.edges].map(x=>m.e.get(x));if(E.some(x=>!x||x.faces.size!==1||!S.has(x.id))) continue;const f0=[...E[0].faces][0];if([...E[1].faces][0]!==f0) continue;
+  const V=m.pos(vid),A=E[0].a===vid?E[0].b:E[0].a,B=E[1].a===vid?E[1].b:E[1].a,u1=m.pos(A).sub(V),u2=m.pos(B).sub(V),l1=u1.length(),l2=u2.length();if(l1<1e-6||l2<1e-6) continue;u1.normalize();u2.normalize();const cs=clamp(u1.dot(u2),-1,1);if(cs<-0.9998||cs>0.9998) continue;
+  out.push({vid,V,A,B,u1,u2,l1,l2,th:Math.acos(cs),face:f0});}}
+ const cs=new Set(out.map(c=>c.vid));for(const c of out){c.m1=c.l1*(cs.has(c.A)?0.5:1);c.m2=c.l2*(cs.has(c.B)?0.5:1);}return out;};}
+/* y el comando: en las caras sueltas se rehace la cara con su contorno redondeado (o achaflanado) */
+{const RL=Model.prototype.roundLines;Model.prototype.roundLines=function(p){const d=Math.abs(p.d),cham=p.kind==='chamfer',ids=[];
+ for(const pv of p.verts||[]){const vid=this._vfind(...pv);if(vid==null) continue;for(const id of this.v.get(vid).edges) ids.push(id);}
+ const C=lineCorners(this,ids).filter(c=>c.face!=null&&(p.verts||[]).some(q=>Math.abs(q[0]-c.V.x)+Math.abs(q[1]-c.V.y)+Math.abs(q[2]-c.V.z)<0.01));
+ if(!C.length) return RL.call(this,p);
+ const byV=new Map(C.map(c=>[c.vid,c])),FS=new Set(C.map(c=>c.face));
+ for(const c of C){const t=cham?d:d/Math.tan(c.th/2);if(t>Math.min(c.m1,c.m2)*1.0001) throw new Error('no cabe');c.t=t;}
+ const pts=(c,from,to)=>{/* de la arista hacia «from» a la arista hacia «to» */const uf=this.pos(from).sub(c.V).normalize(),ut=this.pos(to).sub(c.V).normalize(),T1=c.V.clone().addScaledVector(uf,c.t),T2=c.V.clone().addScaledVector(ut,c.t);if(cham) return [T1,T2];
+  const bis=uf.clone().add(ut).normalize(),Cc=c.V.clone().addScaledVector(bis,d/Math.sin(c.th/2)),a=T1.clone().sub(Cc).multiplyScalar(1/d),b0=T2.clone().sub(Cc).multiplyScalar(1/d),al=Math.acos(clamp(a.dot(b0),-1,1)),n=Math.max(2,Math.round(al/(Math.PI/16))),P=[];
+  for(let k=0;k<=n;k++){const s2=k/n;P.push(Cc.clone().addScaledVector(a,d*Math.sin((1-s2)*al)/Math.sin(al)).addScaledVector(b0,d*Math.sin(s2*al)/Math.sin(al)));}return P;};
+ const V3i=q=>this.vertex(Math.round(q.x*1000)/1000,Math.round(q.y*1000)/1000,Math.round(q.z*1000)/1000),made=[],arcK=new Set();
+ for(const fid of FS){const F=this.f.get(fid);if(!F) continue;const mat=F.mat,hid=F.hid,NL=[];
+  for(const L of F.loops){const nl=[],N=L.length;for(let i=0;i<N;i++){const v=L[i],c=byV.get(v);if(!c){nl.push(v);continue;}const P=pts(c,L[(i-1+N)%N],L[(i+1)%N]).map(V3i);for(let k=0;k<P.length-1;k++) arcK.add(this._ekey(P[k],P[k+1]));nl.push(...P);}
+   NL.push(nl.filter((x,i)=>x!==nl[(i+1)%nl.length]));}
+  this.removeFace(fid);for(const c of C) if(c.face===fid) for(const id of [...(this.v.get(c.vid)||{edges:[]}).edges]){const e=this.e.get(id);if(e&&!e.faces.size) this.removeEdge(id);}
+  const nf=this.face(NL);if(nf!=null){const G=this.f.get(nf);if(mat) G.mat=mat;if(hid) G.hid=hid;made.push(nf);}}
+ const mE=[];if(!cham) for(const k of arcK){const id=this.ek.get(k);const e=id!=null&&this.e.get(id);if(e){e.curve=true;mE.push(id);}}
+ this._last=made;this._lastE=mE;};}
+
 function l3HFrame(){const s=l3Sel(),w=L3H.el;if(!s||!s.live||App.preview||App.tool==='gizmo3'||(typeof PH!=='undefined'&&PH.run)){if(w&&w.childElementCount&&!L3H.drag){w.innerHTML='';L3H.built='';}return;}
  const el=l3HEl(),r=cv.getBoundingClientRect(),tR=document.getElementById('tray')?.getBoundingClientRect(),xR=tR&&tR.width>0?Math.min(r.right,tR.left-8):r.right,g=L3H.drag,list=g?L3H.dlist:l3HSpecs(s.d);if(g&&!list) return;
  const sig=s.d.id+':'+list.map(x=>x.k).join();if(L3H.built!==sig||el.childElementCount!==list.length*2+1){L3H.built=sig;
@@ -15644,8 +15884,8 @@ function wvWeld(m,P){const T=0.02,vs=[];for(const p of P){const v=m._vfind(p.x,p
 /* al explotar, las líneas que ya estaban dibujadas sobre las caras del grupo (p. ej. las de intersecar) las parten, y las del grupo parten las caras sueltas: todo pasa a ser una sola pieza */
 {const ap=CMDS.explode.apply;CMDS.explode.apply=(m,p)=>{const F0=new Set(m.f.keys()),E0=new Set(m.e.keys());const r=ap(m,p);
   try{const NF=[...m.f.keys()].filter(id=>!F0.has(id)),NE=[...m.e.keys()].filter(id=>!E0.has(id)),OF=[...F0].filter(id=>m.f.has(id)),OE=[...E0].filter(id=>m.e.has(id));
-   const segs=[],on=(fids,eids)=>{if(fids.length*eids.length>4e6) return;const pl=fids.map(id=>{const f=m.f.get(id);return f?{n:f.normal,d:f.normal.dot(m.pos(f.loops[0][0])),f}:null;}).filter(Boolean);
-    for(const eid of eids){const e=m.e.get(eid);if(!e) continue;const a=m.pos(e.a),b=m.pos(e.b);for(const P of pl){if(Math.abs(P.n.dot(a)-P.d)<0.05&&Math.abs(P.n.dot(b)-P.d)<0.05&&!P.f.edges.has(eid)){segs.push([a,b]);break;}}}};
+   const segs=[],on=(fids,eids)=>{if(fids.length*eids.length>4e6) return;const pl=fids.map(id=>{const f=m.f.get(id);if(!f) return null;const bb=new THREE.Box3();for(const v of f.loops[0]) bb.expandByPoint(m.pos(v));bb.expandByScalar(0.05);return {n:f.normal,d:f.normal.dot(m.pos(f.loops[0][0])),f,bb};}).filter(Boolean);
+    for(const eid of eids){const e=m.e.get(eid);if(!e) continue;const a=m.pos(e.a),b=m.pos(e.b);const eb=new THREE.Box3().setFromPoints([a,b]);for(const P of pl){if(Math.abs(P.n.dot(a)-P.d)<0.05&&Math.abs(P.n.dot(b)-P.d)<0.05&&P.bb.intersectsBox(eb)&&!P.f.edges.has(eid)){segs.push([a,b]);break;}}}};
    on(NF,OE);on(OF,NE);for(const [a,b] of segs){try{m.addPolyline([[a.x,a.y,a.z],[b.x,b.y,b.z]],false,null,true);}catch(x){}}}catch(x){console.warn(x);}
   return r;};}
 /* malla en rejilla dentro del modelo: rows[j][i]; cu = filas cerradas, cv = la última fila se une con la primera. Cuadrados alabeados → dos triángulos con diagonal oculta; aristas suaves donde la superficie no quiebra */
