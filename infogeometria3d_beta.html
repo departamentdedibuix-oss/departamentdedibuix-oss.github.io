@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.164.7-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.165.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.164.7 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.165.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.164.7', APP='infoGEOMETRIA3D';
+const VERSION='0.165.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -13958,7 +13958,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(a==='blk'){e.stopImmediatePropagation();if(v==='rob'&&ROBG.st==='err') ROBG.st='';if(v==='ciu'&&CIUG.st==='err') CIUG.st='';if(v==='veh'&&VEHG.st==='err') VEHG.st='';S.galOpen=Object.assign({},S.galOpen||{},{[v]:!gbOpen(v)});try{saveS();snd();}catch(x){}galRefresh();}
  else if(a==='lk'){e.stopImmediatePropagation();if(!gbProf()) return;S.galLock=Object.assign({},S.galLock||{},{[v]:!gbLk(v)});try{saveS();snd();}catch(x){}galRefresh();}
  else if(a==='rob'){e.stopImmediatePropagation();robInsert(v);}else if(a==='ciu'){e.stopImmediatePropagation();ciuInsert(v);}else if(a==='veh'){e.stopImmediatePropagation();vehInsert(v);}else if(a==='ins'){e.stopImmediatePropagation();galInsert(v);}
- else if(a==='big'){e.stopImmediatePropagation();gbBig(v);}else if(a==='seed'){e.stopImmediatePropagation();try{snd();}catch(x){}csOpen();}
+ else if(a==='big'){e.stopImmediatePropagation();gbBig(v);}else if(a==='seed'&&v==='ciu'){e.stopImmediatePropagation();try{snd();}catch(x){}csOpen();}
  else if(a==='fam'){/* el filtro de familias ahora vive dentro del bloque Interiorismo */}},true);
 window.__GB={GAL:()=>GAL,galParts:g=>galParts(g),galBoxOf:g=>galBoxOf(g),galName:g=>galName(g),ROBG,CIUG,ciuInsert,VEHG,vehInsert,base:GB_BASE,robInsert,gbLk};
 /* miniaturas de Interiorismo: se dibujan poco a poco (unas cuantas por fotograma) en vez de todas de golpe al abrir la galería, que bloqueaba el programa unos segundos */
@@ -14635,6 +14635,535 @@ Object.assign(L,{gb_cir_note:['Cincuenta y nueve piezas para montar un circuito 
 
 /* cuántas piezas tiene (la cabecera del bloque las cuenta antes de abrirlo) */
 try{if(typeof GB_N!=='undefined') GB_N.cir=59;}catch(e){}
+
+/* ===================== galería «Venecia» y Venecia por semilla =====================
+   62 piezas de arquitectura veneciana a tamaño real (mm) en una rejilla de 3 m: agua y canales, calles y campos, mobiliario, puentes,
+   casas, palacios, iglesias y monumentos, y embarcaciones. Se insertan a 1:10, como la ciudad y el parque; el estándar (cotas del agua,
+   de la repisa y del suelo, puertos y apoyos) está en index.json (std). El dado de la cabecera monta un barrio entero por semilla. */
+if(typeof GB_EMPTY!=='undefined'&&!GB_EMPTY.some(b=>b[0]==='ven')){GB_EMPTY.push(['ven',['Venecia','Venècia','Venice']]);if(typeof GB_LOCK0!=='undefined'&&!GB_LOCK0.includes('ven')) GB_LOCK0.push('ven');}
+const VEN_CAT={'Agua y canales':['Agua y canales','Aigua i canals','Water and canals'],'Calles y campos':['Calles y campos','Carrers i camps','Streets and squares'],
+ 'Campo y mobiliario':['Campo y mobiliario','Camp i mobiliari','Square furniture'],'Puentes':['Puentes','Ponts','Bridges'],'Casas':['Casas','Cases','Houses'],
+ 'Palacios':['Palacios','Palaus','Palaces'],'Iglesias y monumentos':['Iglesias y monumentos','Esglésies i monuments','Churches and monuments'],'Embarcaciones':['Embarcaciones','Embarcacions','Boats']};
+PKG.ven={dir:'venecia',jk:'venecia',sc:0.1,G:{idx:null,st:'',busy:false,pv:false,packs:new Map()},note:'gb_ven_note',tip:'gb_ven_tip',fail:'gb_ven_fail',seedTT:'vn_btn_tt',open:()=>vnOpen(),
+ tipf:r=>`<b>${r.name}</b><br><i>${VEN_CAT[r.cat]?tl(VEN_CAT[r.cat]):(r.cat||'')}</i>${r.cells?' · '+r.cells.join(' × ')+' '+t('gb_ven_cells'):''}${r.real?'<br>'+r.real:''}<br>${t('gb_ven_click')}`};
+Object.assign(L,{gb_ven_note:['Sesenta y dos piezas para montar Venecia en maqueta a <b>escala 1:10</b>, como la ciudad: canales con sus repisas de piedra de Istria, fondamenta, rio terà, calles y campos; brocal de pozo, farolas, puestos y terrazas; puentes de ladrillo, de hierro y de piedra, el de Rialto y el de los Suspiros; casas de dos a cinco plantas con chimeneas de embudo, persianas verdes y altanas; palacios góticos y renacentistas, la Ca’ d’Oro y el Palacio Ducal; iglesias, campaniles, la Salute y las columnas de San Marcos; góndolas, vaporetti y bricole. Todas encajan en una rejilla de 3 m (30 cm en la maqueta). El dado de la cabecera monta un barrio entero por semilla.',
+  'Seixanta-dues peces per a muntar Venècia en maqueta a <b>escala 1:10</b>, com la ciutat: canals amb les seues repises de pedra d’Ístria, fondamenta, rio terà, carrers i camps; brocal de pou, fanals, parades i terrasses; ponts de rajola, de ferro i de pedra, el de Rialto i el dels Sospirs; cases de dos a cinc plantes amb xemeneies d’embut, persianes verdes i altanes; palaus gòtics i renaixentistes, la Ca’ d’Oro i el Palau Ducal; esglésies, campanars, la Salute i les columnes de Sant Marc; gòndoles, vaporetti i bricole. Totes encaixen en una reixeta de 3 m (30 cm en la maqueta). El dau de la capçalera munta un barri sencer per llavor.',
+  'Sixty-two pieces to build Venice as a <b>1:10 scale</b> model, like the city: canals with their Istrian stone ledges, fondamenta, rio terà, streets and squares; wellhead, lamp posts, stalls and café terraces; brick, iron and stone bridges, the Rialto and the Bridge of Sighs; two- to five-storey houses with funnel chimneys, green shutters and altane; Gothic and Renaissance palaces, the Ca’ d’Oro and the Doge’s Palace; churches, campanili, the Salute and the columns of St Mark; gondolas, vaporetti and bricole. They all fit a 3 m grid (30 cm in the model). The dice in the header builds a whole district from a seed.'],
+ gb_ven_tip:['<b>{n}</b><br>Clic: la trae de GitHub y la coloca a escala 1:10 en un sitio libre, ya seleccionada','<b>{n}</b><br>Clic: la porta de GitHub i la col·loca a escala 1:10 en un lloc lliure, ja seleccionada','<b>{n}</b><br>Click: fetches it and places it at 1:10 in a free spot, already selected'],
+ gb_ven_click:['Clic: la trae de GitHub y la coloca a escala 1:10 en un sitio libre, ya seleccionada','Clic: la porta de GitHub i la col·loca a escala 1:10 en un lloc lliure, ja seleccionada','Click: fetches it and places it at 1:10 in a free spot, already selected'],
+ gb_ven_cells:['celdas de 3 m','cel·les de 3 m','3 m cells'],
+ gb_ven_fail:['No se ha podido traer la pieza','No s’ha pogut portar la peça','Could not fetch the piece'],
+ vn_btn_tt:['<b>Venecia por semilla</b><br>Monta un barrio veneciano entero: islas (insulae) separadas por canales, casas y palacios con la fachada al agua, fondamenta, calles con sus puentes, un campo con la iglesia, el campanile y el pozo, y góndolas, paline y bricole en el agua',
+  '<b>Venècia per llavor</b><br>Munta un barri venecià sencer: illes (insulae) separades per canals, cases i palaus amb la façana a l’aigua, fondamenta, carrers amb els seus ponts, un camp amb l’església, el campanar i el pou, i gòndoles, paline i bricole a l’aigua',
+  '<b>Venice from a seed</b><br>Builds a whole Venetian district: islands (insulae) separated by canals, houses and palaces facing the water, fondamenta, streets with their bridges, a campo with its church, campanile and wellhead, and gondolas, paline and bricole on the water'],
+ vn_title:['Venecia por semilla','Venècia per llavor','Venice from a seed'],vn_seed:['Semilla','Llavor','Seed'],
+ vn_seed_tt:['<b>Semilla</b><br>El mismo número da siempre la misma Venecia','<b>Llavor</b><br>El mateix número dona sempre la mateixa Venècia','<b>Seed</b><br>The same number always gives the same Venice'],
+ vn_rand:['Otra semilla al azar','Una altra llavor a l’atzar','Another random seed'],
+ vn_size:['Tamaño','Mida','Size'],
+ vn_size_tt:['<b>Tamaño</b><br>Pequeño: un barrio de 72 × 60 m · Mediano: 84 × 72 m · Grande: 108 × 90 m, con la laguna alrededor (el Gran Canal añade 18 m)','<b>Mida</b><br>Menut: un barri de 72 × 60 m · Mitjà: 84 × 72 m · Gran: 108 × 90 m, amb la llacuna al voltant (el Gran Canal hi afig 18 m)','<b>Size</b><br>Small: a 72 × 60 m district · Medium: 84 × 72 m · Large: 108 × 90 m, with the lagoon around it (the Grand Canal adds 18 m)'],
+ vn_s0:['Pequeño','Menut','Small'],vn_s1:['Mediano','Mitjà','Medium'],vn_s2:['Grande','Gran','Large'],
+ vn_opts:['Opciones','Opcions','Options'],
+ vn_gc:['Gran Canal','Gran Canal','Grand Canal'],
+ vn_gc_tt:['<b>Gran Canal</b><br>Un canal de 18 m cruza el barrio con palacios en sus orillas, una parada del vaporetto, el puente de Rialto (en Mediano y Grande) y, en Grande, la Salute','<b>Gran Canal</b><br>Un canal de 18 m travessa el barri amb palaus a les seues vores, una parada del vaporetto, el pont de Rialto (en Mitjà i Gran) i, en Gran, la Salute','<b>Grand Canal</b><br>An 18 m canal crosses the district with palaces on its banks, a vaporetto stop, the Rialto bridge (Medium and Large) and, in Large, the Salute'],
+ vn_sm:['San Marco','Sant Marc','St Mark’s'],
+ vn_sm_tt:['<b>San Marco</b><br>Junto a la laguna: la Piazzetta con las columnas del león y de San Teodoro, el campanile de San Marcos, el Palacio Ducal y el Puente de los Suspiros sobre el rio di Palazzo','<b>Sant Marc</b><br>Vora la llacuna: la Piazzetta amb les columnes del lleó i de Sant Teodor, el campanar de Sant Marc, el Palau Ducal i el Pont dels Sospirs sobre el rio di Palazzo','<b>St Mark’s</b><br>By the lagoon: the Piazzetta with the columns of the lion and St Theodore, St Mark’s campanile, the Doge’s Palace and the Bridge of Sighs over the rio di Palazzo'],
+ vn_bar:['Barcas','Barques','Boats'],
+ vn_bar_tt:['<b>Barcas</b><br>Góndolas, sandoli, vaporetti, taxis y barcas de carga por los canales (los paline de los palacios y las bricole de la laguna salen siempre)','<b>Barques</b><br>Gòndoles, sandoli, vaporetti, taxis i barques de càrrega pels canals (els paline dels palaus i les bricole de la llacuna ixen sempre)','<b>Boats</b><br>Gondolas, sandoli, vaporetti, water taxis and cargo boats on the canals (the palaces’ paline and the lagoon’s bricole always appear)'],
+ vn_info:['Unas <b>{n}</b> piezas ({c} casas y palacios, {b} puentes, {g} barcas) en <b>{w} × {h} m</b> de verdad · en la maqueta 1:10, {mw} × {mh} m','Unes <b>{n}</b> peces ({c} cases i palaus, {b} ponts, {g} barques) en <b>{w} × {h} m</b> reals · en la maqueta 1:10, {mw} × {mh} m','About <b>{n}</b> pieces ({c} houses and palaces, {b} bridges, {g} boats) on <b>{w} × {h} m</b> real size · {mw} × {mh} m in the 1:10 model'],
+ vn_smoff:['San Marco no cabe en el tamaño Pequeño con el Gran Canal: sube a Mediano.','Sant Marc no cap en la mida Menut amb el Gran Canal: puja a Mitjà.','St Mark’s does not fit in Small with the Grand Canal: choose Medium.'],
+ vn_go:['Generar Venecia','Generar Venècia','Build Venice'],
+ vn_go_tt:['<b>Generar</b><br>Trae de GitHub las piezas que falten y coloca el barrio en un sitio libre <kbd>Intro</kbd>','<b>Generar</b><br>Porta de GitHub les peces que falten i col·loca el barri en un lloc lliure <kbd>Intro</kbd>','<b>Build</b><br>Fetches the missing pieces and places the district in a free spot <kbd>Enter</kbd>'],
+ vn_keys:['<kbd>Intro</kbd> generar · <kbd>Esc</kbd> cerrar · dado: otra semilla','<kbd>Intro</kbd> generar · <kbd>Esc</kbd> tancar · dau: una altra llavor','<kbd>Enter</kbd> build · <kbd>Esc</kbd> close · dice: another seed'],
+ vn_close:['Cerrar <kbd>Esc</kbd>','Tancar <kbd>Esc</kbd>','Close <kbd>Esc</kbd>'],
+ vn_get:['Trayendo piezas de GitHub… {i} de {n}','Portant peces de GitHub… {i} de {n}','Fetching pieces from GitHub… {i} of {n}'],
+ vn_done:['Venecia semilla {s}: {n} piezas','Venècia llavor {s}: {n} peces','Venice seed {s}: {n} pieces'],
+ vn_fail:['No se ha podido montar Venecia','No s’ha pogut muntar Venècia','Could not build Venice'],
+ vn_g:['Venecia · semilla {s}','Venècia · llavor {s}','Venice · seed {s}'],cmd_vngen:['Venecia por semilla','Venècia per llavor','Venice from a seed'],
+ vn_ctx:['Sal primero de la edición del grupo','Ix primer de l’edició del grup','Leave group editing first']});
+/* ---------------- VENECIA POR SEMILLA: plano en celdas de 3 m (agua en losetas de 2 × 2 alineadas en celdas pares) ---------------- */
+function vnPlan(p,IDX){const R=csRng((p.seed|0)*7+13),G=3000,ZW=600,ZL=1500,BY={};for(const r of IDX) BY[r.id]=r;const ok=id=>!!BY[id];
+ const pick=a=>a[Math.floor(R()*a.length)],shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;},chance=x=>R()<x;
+ const SZ=Math.max(0,Math.min(2,p.size|0)),GC=!!p.gc,BAR=!!p.bar,SM=!!p.sm&&!(GC&&SZ===0);
+ const NX=[24,28,36][SZ],NY=[20,24,30][SZ]+(GC?6:0)+(SM&&SZ===0?4:0);
+ /* T: 'W' agua · 'L' tierra libre · 'C' calle · 'P' campo · 'F' fondamenta · 'R' rio terà · 'B' ocupada por una pieza */
+ const T=[];for(let i=0;i<NX;i++){T.push([]);for(let j=0;j<NY;j++) T[i].push((i<2||j<2||i>=NX-2||j>=NY-2)?'W':'L');}
+ const inG=(i,j)=>i>=0&&j>=0&&i<NX&&j<NY,at=(i,j)=>inG(i,j)?T[i][j]:'W',set=(i,j,v)=>{if(inG(i,j)) T[i][j]=v;};
+ const P=[],put=(id,rot,i,j,z,extra)=>{const c=BY[id].cells,w=rot%2?c[1]:c[0],d=rot%2?c[0]:c[1];const q={id,rot,pos:[(i+w/2)*G,(j+d/2)*G,z||0]};if(extra) Object.assign(q,extra);P.push(q);return q;};
+ const claim=(i,j,w,d,v)=>{for(let a=i;a<i+w;a++) for(let b=j;b<j+d;b++) set(a,b,v||'B');};
+ const allIs=(i,j,w,d,f)=>{for(let a=i;a<i+w;a++) for(let b=j;b<j+d;b++) if(!f(at(a,b),a,b)) return false;return true;};
+ const footOf=(id,rot)=>{const c=BY[id].cells;return rot%2?[c[1],c[0]]:[c[0],c[1]];};
+ const ROT={S:0,E:1,N:2,O:3},DIR={S:[0,-1],E:[1,0],N:[0,1],O:[-1,0]},OPP={S:'N',N:'S',E:'O',O:'E'};
+ /* 1) bandas de tierra (y el Gran Canal) y su reparto en franjas separadas por rii horizontales */
+ let g0=-1;const bands=[];
+ if(GC){const lo=SM?14:8,hi=NY-(SM?16:14);g0=lo+2*Math.floor(R()*((hi-lo)/2+1));if(g0>hi) g0=hi-(hi-lo)%2;for(let i=0;i<NX;i++) for(let j=g0;j<g0+6;j++) T[i][j]='W';bands.push([2,g0],[g0+6,NY-2]);}
+ else bands.push([2,NY-2]);
+ const splitLen=(L,opts,need)=>{/* trozos pares (de opts) separados por 2 de canal que suman L; need[q]: tamaño mínimo del trozo q */
+  need=Array.isArray(need)?need:(need?[need]:[]);const mn=Math.min(...opts);
+  for(let t=0;t<80;t++){const out=[];let rem=L;while(rem>0){const q=out.length,nq=need[q]||0;let c=shuf(opts.filter(o=>o<=rem&&o>=nq));if(!c.length) break;
+    let o=c.find(x=>rem-x===0||rem-x>=2+mn);if(o==null) break;out.push(o);rem-=o;if(rem>0) rem-=2;}
+   if(rem===0&&need.every((n,q)=>(out[q]||0)>=n)) return out;}
+  return [L];};
+ const strips=[];/* {y0,y1} */
+ let cband=0;{const hs=bands.map(b=>b[1]-b[0]);cband=hs.indexOf(Math.max(...hs));if(SM&&cband===0&&bands.length>1&&hs[1]>=8) cband=1;}
+ bands.forEach((b,k)=>{const L=b[1]-b[0];const need=[];if(SM&&k===0) need.push(10);if(k===cband) need.push(8);const hs=splitLen(L,L>=14?[6,8,10,12]:[6,8,10,12,14],need);let y=b[0];hs.forEach((h,q)=>{strips.push({y0:y,y1:y+h,band:k,i:strips.length});y+=h;if(q<hs.length-1){for(let i=2;i<NX-2;i++){T[i][y]='W';T[i][y+1]='W';}y+=2;}});});
+ /* 2) en cada franja, rii verticales en sitios propios (de ahí las T); San Marco fuerza el rio di Palazzo en la columna 16 */
+ const insulae=[];
+ for(const s of strips){const W=NX-4;let ws;
+  if(SM&&s.band===0&&s.y0===2){const rest=W-14-2;ws=[14].concat(rest>=6?splitLen(rest,[6,8,10,12],0):[rest]);}
+  else ws=splitLen(W,[6,8,10,12],0);
+  let x=2;const cuts=[];ws.forEach((w,q)=>{cuts.push([x,x+w]);x+=w;if(q<ws.length-1){for(let j=s.y0;j<s.y1;j++){T[x][j]='W';T[x+1][j]='W';}s.vc=(s.vc||[]).concat([x]);x+=2;}});
+  /* algún rio que no llega a cruzar (final de canal) o cegado (rio terà) */
+  for(const cx of (s.vc||[])){if(SM&&s.band===0&&s.y0===2&&cx===16) continue;const h=s.y1-s.y0;if(h>=8&&chance(0.22)){const L=h-4-2*Math.floor(R()*((h-6)/4));const fromTop=chance(0.5);for(let j=s.y0;j<s.y1;j++){const inC=fromTop?(j>=s.y1-L):(j<s.y0+L);if(!inC){T[cx][j]='L';T[cx+1][j]='L';}}}
+   else if(h>=6&&chance(0.08)){for(let j=s.y0;j<s.y1;j++){T[cx][j]='R';T[cx+1][j]='R';}}}
+  s.ins=cuts;}
+ /* 3) espina de cada franja (calle que la cruza de punta a punta) y puentes sobre los rii que encuentra */
+ const bridges=[];/* {i,j,rot,id} */
+ const brHit=(x,y,w,h)=>bridges.some(b=>{const [bw,bd]=b.rot%2?[4,1]:[1,4];return b.i<x+w&&b.i+bw>x&&b.j<y+h&&b.j+bd>y;});
+ const bridgeIds=()=>{const r=R();return r<0.45?'vn025':r<0.65?'vn026':r<0.82?'vn027':'vn028';};
+ for(const s of strips){const h=s.y1-s.y0;s.ys=s.y0+Math.floor(h/2)-(h>=8&&chance(0.5)?1:0);}
+ /* el campo: la ínsula mayor (no la de San Marco) */
+ let campo=null;
+ for(let pass=0;pass<2&&!campo;pass++){
+   if(pass===1){/* no cabía: se juntan dos ínsulas vecinas (se ciega el rio entre ellas) en la franja más alta */
+    const ss=strips.filter(s=>s.y1-s.y0>=8&&!(SM&&s.band===0&&s.y0===2)).sort((a,b)=>(b.y1-b.y0)-(a.y1-a.y0));let done=false;
+    for(const s of ss){for(let q=0;q+1<s.ins.length&&!done;q++){const a=s.ins[q],b=s.ins[q+1];if(b[1]-a[0]<10||b[1]-a[0]>22) continue;const cx=a[1];
+      for(let j=s.y0;j<s.y1;j++){T[cx][j]='L';T[cx+1][j]='L';}s.ins.splice(q,2,[a[0],b[1]]);s.vc=(s.vc||[]).filter(x=>x!==cx);done=true;}if(done) break;}
+    if(!done) break;}
+   const cand=[];for(const s of strips) for(const [x0,x1] of s.ins){if(SM&&s.band===0&&s.y0===2) continue;const w=x1-x0,h=s.y1-s.y0;cand.push({s,x0,x1,w,h,a:w*h-Math.abs((x0+x1)/2-NX/2)*2});}
+   cand.sort((a,b)=>b.a-a.a);
+   for(const c of cand){const {s,x0,x1,w,h}=c;
+    if(h>=12&&w>=8){const cx=x0+Math.max(2,Math.floor((w-4)/2))-(w>=10?Math.floor(R()*2):0);campo={kind:'A',s,x0,x1,cx,cy:s.y1-7,pc:[Math.max(x0,cx-2),Math.min(x1,cx+6)],pr:[s.y1-11,s.y1-7]};s.ys=s.y1-9;break;}
+    if(h>=8&&w>=10){const left=chance(0.5);const cy=s.y1-4;campo={kind:'B',s,x0,x1,left,cy,cx:left?x0:x1-7,pc:left?[x0+7,Math.min(x1,x0+11)]:[Math.max(x0,x1-11),x1-7],pr:[s.y1-8,s.y1]};s.ys=s.y1-7;break;}}
+ }
+ const SMs=SM?strips.find(s=>s.band===0&&s.y0===2):null;
+ if(SMs){SMs.ys=Math.min(SMs.y1-2,8);}
+ for(const s of strips){for(let i=2;i<NX-2;i++){const v=at(i,s.ys);if(v==='L') set(i,s.ys,'C');}
+  for(const cx of (s.vc||[])){if(at(cx,s.ys)==='W'&&at(cx-1,s.ys)==='C'&&at(cx+2,s.ys)==='C') bridges.push({i:cx-1,j:s.ys,rot:1,id:bridgeIds()});}}
+ /* 5) el campo con su iglesia, el campanile y el pozo */
+ const furn=[];/* {id,x,y,rot} en mm, a la cota del suelo */
+ if(campo){const {kind,cx,cy,pc,pr}=campo;
+  if(kind==='A'){if(allIs(cx,cy,4,7,v=>v!=='W')){claim(cx,cy,4,7);put('vn049',0,cx,cy,0);}
+   for(let i=pc[0];i<pc[1];i++) for(let j=pr[0];j<pr[1];j++) if(at(i,j)!=='W') set(i,j,'P');
+   if(cx+6<=campo.x1&&allIs(cx+4,cy,2,2,v=>v==='L')){claim(cx+4,cy,2,2);put('vn050',0,cx+4,cy,0);}
+   else if(cx-2>=campo.x0&&allIs(cx-2,cy,2,2,v=>v==='L')){claim(cx-2,cy,2,2);put('vn050',0,cx-2,cy,0);}}
+  else{const rot=campo.left?1:3;if(allIs(cx,cy,7,4,v=>v!=='W')){claim(cx,cy,7,4);put('vn049',rot,cx,cy,0);}
+   for(let i=pc[0];i<pc[1];i++) for(let j=pr[0];j<pr[1];j++) if(at(i,j)!=='W'&&at(i,j)!=='B') set(i,j,'P');
+   const tx=campo.left?cx+5:cx;if(allIs(tx,cy-2,2,2,v=>v==='L')){claim(tx,cy-2,2,2);put('vn050',0,tx,cy-2,0);}}
+  const mx=(pc[0]+pc[1])/2*G,my=(pr[0]+pr[1])/2*G;furn.push({id:'vn017',x:mx,y:my,rot:0});
+  campo.mid=[mx,my];}
+ /* 6) San Marco: Piazzetta con las dos columnas, campanile, Palacio Ducal, rio di Palazzo con el Puente de los Suspiros */
+ if(SMs){const y1=SMs.y1;
+  for(let i=2;i<7;i++) for(let j=2;j<Math.min(12,y1);j++) set(i,j,'P');
+  if(ok('vn052')){claim(2,7,4,5);put('vn052',0,2,7,0);}
+  if(ok('vn053')){claim(3,2,1,1);put('vn053',0,3,2,0);}
+  if(ok('vn054')){claim(5,2,1,1);put('vn054',0,5,2,0);}
+  if(ok('vn048')){claim(7,2,8,5);put('vn048',0,7,2,0);}
+  for(let j=2;j<7;j++) set(15,j,'C');
+  if(ok('vn030')){claim(15,3,1,2);claim(18,3,1,2);put('vn030',1,15,3,0,{over:1});}
+  for(let i=18;i<NX-2;i++){if(at(i,2)==='L') set(i,2,'F');}
+  bridges.push({i:15,j:2,rot:1,id:'vn028'});
+  furn.push({id:'vn024',x:6.5*G,y:9.5*G,rot:0},{id:'vn024',x:6.5*G,y:6.0*G,rot:0});}
+ /* 7) Gran Canal: Rialto, parada del vaporetto con su fondamenta, la Salute en la boca */
+ const gcStuff={rialto:null,stop:null};
+ if(GC){const S0=strips.filter(s=>s.band===0),S1=strips.filter(s=>s.band===1);const sS=S0[S0.length-1],sN=S1[0];
+  if(SZ>=1&&ok('vn029')){const cand=[];for(let i=3;i<=NX-7;i++){if(allIs(i,g0-3,4,3,v=>v==='L'||v==='C')&&allIs(i,g0+6,4,3,v=>v==='L'||v==='C')&&!brHit(i,g0-3,4,3)&&!brHit(i,g0+6,4,3)) cand.push(i);}
+   const mid=cand.filter(i=>Math.abs(i+2-NX/2)<NX/4);const rx=(mid.length?pick(mid):cand.length?pick(cand):-1);
+   if(rx>=0){claim(rx,g0-2,4,2);claim(rx,g0+6,4,2);put('vn029',0,rx,g0-2,0,{over:1});gcStuff.rialto=rx;
+    for(let i=rx;i<rx+4;i++){set(i,g0-3,'P');set(i,g0+8,'P');}
+    for(let j=sS.ys+1;j<g0-3;j++){for(const i of [rx+1,rx+2]) if(at(i,j)==='L') set(i,j,'C');}for(let j=g0+9;j<sN.ys;j++){for(const i of [rx+1,rx+2]) if(at(i,j)==='L') set(i,j,'C');}}}
+  if(ok('vn061')){const cand=[];for(let i=3;i<=NX-7;i+=1){if(gcStuff.rialto!=null&&Math.abs(i-gcStuff.rialto)<8) continue;if(allIs(i-1,g0+6,6,1,v=>v==='L'||v==='C')) cand.push(i);}
+   const cf=cand.filter(i=>!brHit(i-1,g0+6,6,1));if(cf.length){const vx=pick(cf);for(let i=vx-1;i<vx+5;i++) set(i,g0+6,'F');gcStuff.stop=vx;P.push({id:'vn061',rot:0,pos:[(vx+2)*G,(g0+4+1)*G,0]});}}
+  if(SZ===2&&ok('vn051')){const tryS=(x0,y0,rot)=>{const st=strips.find(s=>s.y0<=y0&&s.y1>=y0+8);if(!st) return false;const vcc=new Set();for(const c of (st.vc||[])){vcc.add(c);vcc.add(c+1);}
+    if(!allIs(x0,y0,8,8,(v,a)=>v==='L'||v==='C'||v==='R'||(v==='W'&&vcc.has(a)))||brHit(x0,y0,8,8)) return false;
+    for(const c of (st.vc||[])){if(c+1<x0||c>x0+7) continue;if(c<x0||c+1>x0+7) return false;}
+    claim(x0,y0,8,8);put('vn051',rot,x0,y0,0);gcStuff.salute=x0;return true;};
+   let done=false;for(let x0=NX-2-8;x0>=2&&!done;x0--){if(gcStuff.rialto!=null&&x0<gcStuff.rialto+5&&x0+8>gcStuff.rialto-1) continue;done=tryS(x0,g0-8,2)||tryS(x0,g0+6,0);}}}
+ /* 4) puentes sobre los rii horizontales, con su calle (spur) hasta las espinas de ambos lados */
+ for(let k=0;k+1<strips.length;k++){const A=strips[k],B=strips[k+1];if(A.band!==B.band) continue;const yc=A.y1;
+  const cols=[];for(let i=3;i<NX-3;i++){if(at(i,yc-1)==='L'||at(i,yc-1)==='C') if(at(i,yc+2)==='L'||at(i,yc+2)==='C') if(at(i-1,yc-1)!=='W'&&at(i+1,yc-1)!=='W'&&at(i-1,yc+2)!=='W'&&at(i+1,yc+2)!=='W') cols.push(i);}
+  shuf(cols);const nb=Math.min(cols.length,[1,2,3][SZ]);const used=[];
+  for(const c of cols){if(used.length>=nb) break;if(used.some(u=>Math.abs(u-c)<5)) continue;
+   let okc=true;for(let j=A.ys+1;j<B.ys&&okc;j++){if(j>=yc&&j<yc+2) continue;const v=at(c,j);if(v!=='L'&&v!=='C') okc=false;}if(!okc) continue;
+   used.push(c);bridges.push({i:c,j:yc-1,rot:0,id:bridgeIds()});for(let j=A.ys+1;j<yc;j++) if(at(c,j)==='L') set(c,j,'C');for(let j=yc+2;j<B.ys;j++) if(at(c,j)==='L') set(c,j,'C');}}
+ /* charcas: losetas de agua rodeadas de tierra por los cuatro lados (un rio cegado por la Salute) se vuelven tierra; fuera los puentes que ya no cruzan agua */
+ for(let it=0;it<4;it++){let ch=false;for(let j=2;j<NY-2;j+=2) for(let i=2;i<NX-2;i+=2){if(![[0,0],[1,0],[0,1],[1,1]].every(([a,b])=>at(i+a,j+b)==='W')) continue;
+   const land=(a,b)=>[[0,0],[1,0],[0,1],[1,1]].some(([x,y])=>{const v=at(a+x,b+y);return v!=='W';});if(land(i,j-2)&&land(i,j+2)&&land(i-2,j)&&land(i+2,j)){for(const [a,b] of [[0,0],[1,0],[0,1],[1,1]]) set(i+a,j+b,'L');ch=true;}}if(!ch) break;}
+ for(let k=bridges.length-1;k>=0;k--){const b=bridges[k],mid=b.rot%2?[[b.i+1,b.j],[b.i+2,b.j]]:[[b.i,b.j+1],[b.i,b.j+2]];if(!mid.every(([a,c])=>at(a,c)==='W')) bridges.splice(k,1);}
+ /* 8) fondamenta en algunos lados de rio (y una con escalinata para las góndolas) */
+ for(const s of strips) for(const [x0,x1] of s.ins){const sides=[['S',s.y0,x0,x1],['N',s.y1-1,x0,x1]];
+  for(const [sd,row,a,b] of sides){const wr=sd==='S'?row-1:row+1;if(b-a<4) continue;const water=[];for(let i=a;i<b;i++) if(at(i,wr)==='W') water.push(i);if(water.length<4) continue;
+   const isGC=GC&&wr>=g0&&wr<g0+6;const isLag=wr<2||wr>=NY-2;
+   if(chance(isGC?0.12:isLag?0.3:0.3)){for(const i of water) if(at(i,row)==='L') set(i,row,'F');}}
+  const sidesV=[['O',x0,s.y0,s.y1],['E',x1-1,s.y0,s.y1]];
+  for(const [sd,col,a,b] of sidesV){const wc=sd==='O'?col-1:col+1;if(b-a<5) continue;const water=[];for(let j=a;j<b;j++) if(at(wc,j)==='W') water.push(j);if(water.length<4) continue;
+   if(chance(0.22)){for(const j of water) if(at(col,j)==='L') set(col,j,'F');}}}
+ /* 9) casas y palacios: descomposición de la tierra libre en rectángulos; cada uno mira al agua (o, si no tiene, a la calle) */
+ const H2=[['vn037',2],['vn040',2],['vn038',3],['vn039',3]],H3=[['vn032',2],['vn035',2],['vn036',2],['vn042',2],['vn033',3],['vn034',3],['vn041',3],['vn043',3]];
+ const PAL=[['vn045',4],['vn046',5],['vn047',5]];
+ const sideKind=(i,j,w,d,sd)=>{/* qué hay al otro lado de cada lado del rectángulo: 'agua', 'pub' (calle/campo/fondamenta) o 'casa' */
+  const cells=[];if(sd==='S') for(let a=i;a<i+w;a++) cells.push(at(a,j-1));if(sd==='N') for(let a=i;a<i+w;a++) cells.push(at(a,j+d));if(sd==='O') for(let b=j;b<j+d;b++) cells.push(at(i-1,b));if(sd==='E') for(let b=j;b<j+d;b++) cells.push(at(i+w,b));
+  const nw=cells.filter(v=>v==='W').length,np=cells.filter(v=>v==='C'||v==='P'||v==='F'||v==='R').length;return {w:nw/cells.length,p:np/cells.length,n:cells.length};};
+ const houseRow=(i,j,len,dep,front,onGC)=>{/* una fila de casas de fondo dep (2 o 3) a lo largo de 'len' celdas; front: lado hacia el que miran */
+  const along=(front==='S'||front==='N');let k=0;const water=sideKind(...(along?[i,j,len,dep]:[i,j,dep,len]),front).w>0.5;
+  while(k<len){const rem=len-k;let id=null,w=0;
+   if(dep===3&&water&&rem>=4&&(onGC?chance(0.55):chance(0.12))){const cs=PAL.filter(([pid,pw])=>pw<=rem&&rem-pw!==1&&ok(pid));if(cs.length){[id,w]=pick(cs);}}
+   if(!id){const L=(dep===3?H3:H2).filter(([pid,pw])=>ok(pid)&&pw<=rem&&rem-pw!==1);if(L.length){[id,w]=pick(L);}}
+   if(!id){/* resto de 1 celda: callejón */const a=along?i+k:i,b=along?j:j+k;for(let q=0;q<dep;q++) set(along?a:a+q,along?b+q:b,'C');k+=1;continue;}
+   const rot=water?ROT[front]:ROT[OPP[front]];
+   const a=along?i+k:i,b=along?j:j+k;const [fw,fd]=footOf(id,rot);claim(a,b,fw,fd);put(id,rot,a,b,0,{front,water});k+=w;}};
+ const fillRect=(i,j,w,d)=>{const sk={};for(const sd of ['S','N','O','E']) sk[sd]=sideKind(i,j,w,d,sd);
+  /* lado principal: el de más agua (largo), luego el público */
+  const score=sd=>(sk[sd].w*3+sk[sd].p)*(sd==='S'||sd==='N'?w:d)+((sd==='S'||sd==='N')?(w>=d?0.5:0):(d>w?0.5:0));
+  let order=['S','N','O','E'].sort((a,b)=>score(b)-score(a));let F=order[0];
+  const along=(F==='S'||F==='N');const len=along?w:d,dep=along?d:w;
+  const onGC=GC&&((F==='S'&&j===g0+6)||(F==='N'&&j+d===g0));
+  const rows=dep===1?[1]:dep===2?[2]:dep===3?[3]:dep===4?[2,2]:dep===5?[3,2]:dep===6?[3,3]:dep===7?[3,2,2]:[3,2,3].concat(dep>8?[dep-8]:[]);
+  let off=0;rows.forEach((dd,q)=>{const back=(q===rows.length-1&&rows.length>1);const fr=back?OPP[F]:F;
+   /* coordenadas de la fila */let ri,rj,rw,rd;if(F==='S'){ri=i;rj=j+off;rw=w;rd=dd;}else if(F==='N'){ri=i;rj=j+d-off-dd;rw=w;rd=dd;}else if(F==='O'){ri=i+off;rj=j;rw=dd;rd=d;}else{ri=i+w-off-dd;rj=j;rw=dd;rd=d;}
+   if(dd===1){for(let a=ri;a<ri+rw;a++) for(let b=rj;b<rj+rd;b++) if(at(a,b)==='L') set(a,b,'C');}
+   else if(q>0&&q<rows.length-1&&dd===2&&len>=2&&chance(0.5)&&ok('vn016')){/* patio interior: jardines tapiados */for(let k=0;k+2<=len;k+=2){const a=along?ri+k:ri,b=along?rj:rj+k;if(allIs(a,b,2,2,v=>v==='L')){claim(a,b,2,2);put('vn016',ROT[fr],a,b,0);}}}
+   else houseRow(ri,rj,len,dd,fr,onGC&&q===0);
+   off+=dd;});};
+ const rects=[];
+ for(let tries=0;tries<400;tries++){let s=null;for(let j=2;j<NY-2&&!s;j++) for(let i=2;i<NX-2&&!s;i++) if(at(i,j)==='L') s=[i,j];if(!s) break;
+  let [i,j]=s,w=1,d=1;while(at(i+w,j)==='L') w++;let grow=true;while(grow){for(let a=i;a<i+w;a++) if(at(a,j+d)!=='L'){grow=false;break;}if(grow) d++;}
+  if(w>14){w=Math.ceil(w/2);}rects.push([i,j,w,d]);for(let a=i;a<i+w;a++) for(let b=j;b<j+d;b++) set(a,b,'Q');}
+ for(const [i,j,w,d] of rects){for(let a=i;a<i+w;a++) for(let b=j;b<j+d;b++) set(a,b,'L');fillRect(i,j,w,d);}
+ for(let i=0;i<NX;i++) for(let j=0;j<NY;j++) if(T[i][j]==='L') T[i][j]='C';
+ /* 10) puentes (sus dos celdas de tierra son suyas) */
+ const brOn=new Set();
+ for(const b of bridges){if(!ok(b.id)) continue;const [w,d]=b.rot%2?[4,1]:[1,4];put(b.id,b.rot,b.i,b.j,0);for(let a=b.i;a<b.i+w;a++) for(let c=b.j;c<b.j+d;c++){brOn.add(a+','+c);if(at(a,c)!=='W') set(a,c,'B');}}
+ /* 11) suelos: fondamenta, campo, rio terà y calles */
+ const isW=(i,j)=>at(i,j)==='W';
+ for(let j=0;j<NY;j++) for(let i=0;i<NX;i++){if(T[i][j]!=='F') continue;
+  /* dirección del agua */let sd=isW(i,j-1)?'S':isW(i,j+1)?'N':isW(i-1,j)?'O':isW(i+1,j)?'E':null;if(!sd){T[i][j]='C';continue;}
+  const along=(sd==='S'||sd==='N');const ni=along?i+1:i,nj=along?j:j+1;
+  if(T[ni]&&at(ni,nj)==='F'&&(along?isW(ni,nj+(sd==='S'?-1:1)):isW(ni+(sd==='O'?-1:1),nj))){const id=(chance(0.15)&&ok('vn011'))?'vn011':'vn010';const rot=ROT[sd];const [fw,fd]=footOf(id,rot);put(id,rot,i,j,0,{fond:sd});T[i][j]='B';set(ni,nj,'B');}
+  else T[i][j]='C';}
+ for(let j=0;j<NY-1;j++) for(let i=0;i<NX-1;i++){if(T[i][j]==='P'&&T[i+1][j]==='P'&&T[i][j+1]==='P'&&T[i+1][j+1]==='P'){put('vn015',0,i,j,0);claim(i,j,2,2);}}
+ for(let j=0;j<NY-1;j++) for(let i=0;i<NX-1;i++){if(T[i][j]==='R'&&T[i+1][j]==='R'&&T[i][j+1]==='R'&&T[i+1][j+1]==='R'){put('vn012',0,i,j,0);claim(i,j,2,2);}}
+ for(let j=0;j<NY;j++) for(let i=0;i<NX;i++){const v=T[i][j];if(v!=='C'&&v!=='P'&&v!=='R') continue;
+  if(at(i,j+1)===v&&ok('vn014')){put('vn014',0,i,j,0);T[i][j]='B';T[i][j+1]='B';}
+  else if(at(i+1,j)===v&&ok('vn014')){put('vn014',1,i,j,0);T[i][j]='B';T[i+1][j]='B';}
+  else{put('vn013',0,i,j,0);T[i][j]='B';}}
+ /* 12) agua: cada loseta de 2 × 2 según la tierra que la rodea */
+ const TILES=[['vn001',['O','E'],[]],['vn002',['S','O'],['NE']],['vn003',['N'],['SO','SE']],['vn004',[],['SO','SE','NE','NO']],['vn005',['O','E','N'],[]],['vn006',[],['NO','NE']],['vn007',['N'],[]],['vn008',[],['NO']],['vn009',[],[]]];
+ const rs=(s,r)=>{const o=['S','E','N','O'];return o[(o.indexOf(s)+r)%4];},rc=(c,r)=>{const m={SO:0,SE:1,NE:2,NO:3},n=['SO','SE','NE','NO'];return n[(m[c]+r)%4];};
+ const landT=(ti,tj)=>{/* una loseta vecina es tierra si alguna de sus celdas no es agua */const i=ti*2,j=tj*2;if(i<0||j<0||i>=NX||j>=NY) return false;return [[0,0],[1,0],[0,1],[1,1]].some(([a,b])=>at(i+a,j+b)!=='W');};
+ const tileCells=new Set();
+ for(let tj=0;tj<NY/2;tj++) for(let ti=0;ti<NX/2;ti++){const i=ti*2,j=tj*2;if(![[0,0],[1,0],[0,1],[1,1]].every(([a,b])=>at(i+a,j+b)==='W')) continue;
+  const Ls=new Set(['S','E','N','O'].filter(s=>landT(ti+DIR[s][0],tj+DIR[s][1])));const Lc=new Set();
+  for(const [c,s1,s2] of [['SO','S','O'],['SE','S','E'],['NE','N','E'],['NO','N','O']]){const di=c.includes('E')?1:-1,dj=c[0]==='N'?1:-1;if(!Ls.has(s1)&&!Ls.has(s2)&&landT(ti+di,tj+dj)) Lc.add(c);}
+  let best=null,bs=-1;
+  for(const [id,bk,cn] of TILES){if(!ok(id)) continue;for(let r=0;r<4;r++){const B2=new Set(bk.map(s=>rs(s,r))),C2=new Set(cn.map(c=>rc(c,r)));if(B2.size!==Ls.size||[...Ls].some(s=>!B2.has(s))) continue;
+    if([...C2].some(c=>!Lc.has(c))) continue;const sc=C2.size;if(sc>bs){bs=sc;best=[id,r];}}}
+  if(best){put(best[0],best[1],i,j,0);tileCells.add(ti+','+tj);}}
+ /* 13) barcas, bricole y paline */
+ const boatOcc=new Set(),bk=(i,j)=>i+','+j;
+ if(gcStuff.stop!=null) for(let i=gcStuff.stop;i<gcStuff.stop+4;i++) for(let j=g0+4;j<g0+6;j++) boatOcc.add(bk(i,j));
+ const water2=(i,j)=>at(i,j)==='W'&&!brOn.has(bk(i,j))&&!boatOcc.has(bk(i,j));
+ const boat=(id,i,j,w,d,rot,dx,dy)=>{for(let a=i;a<i+w;a++) for(let b=j;b<j+d;b++) if(!water2(a,b)) return false;for(let a=i;a<i+w;a++) for(let b=j;b<j+d;b++) boatOcc.add(bk(a,b));
+  P.push({id,rot,pos:[(i+w/2)*G+(dx||0),(j+d/2)*G+(dy||0),ZW-(BY[id].flot||0)]});return true;};
+ /* paline delante de las puertas de agua de los palacios */
+ for(const q of P.slice()){if(!/^vn04[5-7]$/.test(q.id)||!q.water||!ok('vn063')) continue;const d=DIR[q.front];const [fw,fd]=footOf(q.id,q.rot);
+  const cxp=q.pos[0],cyp=q.pos[1];const off=(q.front==='S'||q.front==='N')?fd*G/2+1500:fw*G/2+1500;const x=cxp+d[0]*off,y=cyp+d[1]*off;const ci=Math.floor(x/G),cj=Math.floor(y/G);
+  if(at(ci,cj)==='W'&&!boatOcc.has(bk(ci,cj))){boatOcc.add(bk(ci,cj));P.push({id:'vn063',rot:(q.front==='S'||q.front==='N')?0:1,pos:[x,y,0]});}}
+ /* bricole en la laguna, a lo largo del anillo exterior */
+ if(ok('vn062')){const ring=[];for(let i=1;i<NX-1;i+=4){ring.push([i,0],[i,NY-1]);}for(let j=3;j<NY-3;j+=4){ring.push([0,j],[NX-1,j]);}
+  for(const [i,j] of ring){if(chance(0.4)&&water2(i,j)){boatOcc.add(bk(i,j));P.push({id:'vn062',rot:Math.floor(R()*4),pos:[(i+0.5)*G+(R()-0.5)*800,(j+0.5)*G+(R()-0.5)*800,0]});}}}
+ let nBoats=0;
+ if(BAR){/* góndolas en los rii: a lo largo del canal, centradas en su eje */
+  const runs=[];for(let j=2;j<NY-2;j++) for(let i=2;i<NX-2;i++){if(at(i,j)==='W'&&at(i+1,j)==='W'&&at(i-1,j)!=='W'&&at(i+2,j)!=='W') runs.push(['v',i,j]);if(at(i,j)==='W'&&at(i,j+1)==='W'&&at(i,j-1)!=='W'&&at(i,j+2)!=='W') runs.push(['h',i,j]);}
+  shuf(runs);const want=[3,6,10][SZ];
+  for(const [o,i,j] of runs){if(nBoats>=want) break;const id=chance(0.15)?'vn056':chance(0.25)?'vn057':chance(0.2)?'vn059':'vn055';if(!ok(id)) continue;const L=BY[id].cells[1];
+   if(o==='v'){if(boat(id,i,j,2,L,chance(0.5)?0:2)) nBoats++;}else{if(boat(id,i,j,L,2,chance(0.5)?1:3)) nBoats++;}}
+  /* góndola amarrada delante de cada escalinata */
+  for(const q of P.slice()){if(q.id!=='vn011') continue;const d=DIR[q.fond];const along=(q.fond==='S'||q.fond==='N');const ci=Math.floor(q.pos[0]/G),cj=Math.floor(q.pos[1]/G);
+   if(along){const j=cj+d[1];const i0=ci-2;if(boat('vn055',i0,d[1]<0?j:j,4,1,1,0,-d[1]*450)) nBoats++;}else{const i=ci+d[0];if(boat('vn055',i,cj-2,1,4,0,-d[0]*450,0)) nBoats++;}}
+  if(GC){/* vaporetti, taxi, barcas y góndolas en el Gran Canal */const lanes=[g0+1,g0+3];const list=['vn058','vn060','vn059','vn055','vn058','vn060','vn057','vn056'].slice(0,[4,6,8][SZ]);
+   for(const id of list){if(!ok(id)) continue;const L=BY[id].cells[1],w=BY[id].cells[0];for(let t=0;t<20;t++){const i=2+Math.floor(R()*(NX-4-L));const j=pick(lanes)-(w>1?0:0);if(boat(id,i,j,L,w,chance(0.5)?1:3)){nBoats++;break;}}}}
+  /* alguna barca en la laguna */
+  for(let t=0;t<[2,3,4][SZ];t++){const id=pick(['vn057','vn059','vn060','vn058']);if(!ok(id)) continue;const L=BY[id].cells[1],w=BY[id].cells[0];
+   for(let k=0;k<12;k++){const side=Math.floor(R()*2);if(side===0){const i=2+Math.floor(R()*(NX-4-L));if(boat(id,i,0,L,w>1?2:1,chance(0.5)?1:3,0,w>1?0:400)){nBoats++;break;}}else{const j=2+Math.floor(R()*(NY-4-L));if(boat(id,NX-(w>1?2:1),j,w>1?2:1,L,chance(0.5)?0:2,w>1?0:-400,0)){nBoats++;break;}}}}}
+ /* 14) mobiliario: campo, fondamenta y calles */
+ if(campo&&campo.mid){const [mx,my]=campo.mid;const pc=campo.pc,pr=campo.pr;
+  const cx0=pc[0]*G,cx1=pc[1]*G,cy0=pr[0]*G,cy1=pr[1]*G;const pts=[[cx0+1200,cy0+1200,'vn019'],[cx1-1200,cy0+1200,'vn019'],[mx-3000,my,'vn020'],[mx+3000,my,'vn020'],[cx0+900,cy1-1000,'vn018'],[cx1-900,cy1-1000,'vn018'],[cx1-1500,(cy0+cy1)/2,'vn021'],[cx0+1600,(cy0+cy1)/2,'vn022'],[mx,cy0+900,'vn023']];
+  for(const [x,y,id] of pts){if(x>cx0+500&&x<cx1-500&&y>cy0+500&&y<cy1-500) furn.push({id,x,y,rot:Math.floor(R()*4)});}}
+ if(SMs){furn.push({id:'vn018',x:2.6*G,y:4.5*G,rot:0},{id:'vn018',x:6.4*G,y:4.5*G,rot:0},{id:'vn020',x:4*G,y:5.2*G,rot:0});}
+ if(gcStuff.rialto!=null){const rx=gcStuff.rialto;furn.push({id:'vn021',x:(rx+0.6)*G,y:(g0-2.5)*G,rot:0},{id:'vn021',x:(rx+3.4)*G,y:(g0-2.5)*G,rot:0},{id:'vn022',x:(rx+3.3)*G,y:(g0+8.5)*G,rot:2});}
+ /* farolas a lo largo de las fondamenta */
+ let nf=0;for(const q of P.slice()){if((q.id==='vn010')&&ok('vn018')&&nf<[6,12,20][SZ]&&chance(0.45)){const d=DIR[q.fond];furn.push({id:'vn018',x:q.pos[0]+d[0]*(-700)+(d[1]?1500:0),y:q.pos[1]+d[1]*(-700)+(d[0]?1500:0),rot:0});nf++;}}
+ for(const f of furn){if(ok(f.id)) P.push({id:f.id,rot:f.rot||0,pos:[f.x,f.y,ZL]});}
+ const nH=P.filter(q=>/^vn0(3[2-9]|4[0-8])$/.test(q.id)).length,nB=P.filter(q=>/^vn02[5-9]|vn030$/.test(q.id)).length;
+ return {P,box:[0,0,NX*G,NY*G],NX,NY,g0,houses:nH,bridges:nB,boats:nBoats,T,smOff:!!p.sm&&!SM};}
+/* el comando: un grupo «Venecia · semilla N» con una instancia de cada pieza (a 1:10), reutilizando las definiciones repetidas */
+Object.assign(CMDS,{vngen:{key:'cmd_vngen',apply:(m,p)=>{const G=PKG.ven.G;if(!G.idx) throw new Error('venecia: índice');const PL=vnPlan(p,G.idx),SC=PKG.ven.sc,I=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+ for(const q of PL.P) if(!ROBG.cache.has('ven/'+q.id)) throw new Error('venecia: falta '+q.id);
+ const cm=new Model(),put=(did,M)=>{const iid=m.nid++;cm.ins.set(iid,{id:iid,def:did,m:M});};
+ const BD=new Map(),bdef=id=>{if(BD.has(id)) return BD.get(id);const J=ROBG.cache.get('ven/'+id).model,map=new Map();for(const r of J.defs||[]) map.set(r[0],m.nid++);
+  for(const [did,name,kind,mj] of J.defs||[]){const mm=new Model();mm.fromJSON(mj);const ins2=new Map();for(const In of mm.ins.values()){const nid=m.nid++;ins2.set(nid,{...In,id:nid,def:map.get(In.def)});}mm.ins=ins2;m.defs.set(map.get(did),{id:map.get(did),name,kind,model:mm});}
+  const tp=(J.ins||[])[0],r={def:map.get(tp[1]),M:tp[2]||I.slice()};BD.set(id,r);return r;};
+ const at=p.at||[0,0,0],ox=at[0]-(PL.box[0]+PL.box[2])/2*SC,oy=at[1]-(PL.box[1]+PL.box[3])/2*SC,oz=at[2]||0;
+ for(const q of PL.P){const D=bdef(q.id),c=[1,0,-1,0][q.rot],s=[0,1,0,-1][q.rot];put(D.def,MX.mul([c*SC,s*SC,0,0,-s*SC,c*SC,0,0,0,0,SC,0,q.pos[0]*SC+ox,q.pos[1]*SC+oy,q.pos[2]*SC+oz,1],D.M));}
+ const gid=m.nid++;m.defs.set(gid,{id:gid,name:t('vn_g').replace('{s}',p.seed),kind:'group',model:cm});const iid=m.nid++;m.ins.set(iid,{id:iid,def:gid,m:I.slice()});m._lastI=iid;}}});
+/* la ventana (mismo aspecto que el parque, la ciudad y la base lunar por semilla) */
+const VNP=Object.assign({seed:1000+Math.floor(Math.random()*9000),size:1,gc:1,sm:0,bar:1},(()=>{try{return JSON.parse(localStorage.getItem('infogeo3d_vn')||'{}');}catch(e){return {};}})());
+const vnSave=()=>{try{localStorage.setItem('infogeo3d_vn',JSON.stringify({seed:VNP.seed,size:VNP.size,gc:VNP.gc,sm:VNP.sm,bar:VNP.bar}));}catch(e){}};
+function vnClose(){const o=document.getElementById('cscard');if(o&&o.dataset.vn) o.remove();clearInterval(VNP._tk);}
+{const PO=typeof pqOpen==='function'?pqOpen:null;if(PO) pqOpen=function(){vnClose();return PO.apply(this,arguments);};}
+{const CO=typeof csOpen==='function'?csOpen:null;if(CO) csOpen=function(){vnClose();return CO.apply(this,arguments);};}
+{const LO=typeof luOpen==='function'?luOpen:null;if(LO) luOpen=function(){vnClose();return LO.apply(this,arguments);};}
+function vnOpen(){try{csClose();}catch(e){}try{pqClose();}catch(e){}try{luClose();}catch(e){}vnClose();{const o=document.getElementById('cscard');if(o) o.remove();}csCSS();
+ const G=PKG.ven.G;if(!G.idx){if(G.st==='err') G.st='';pkLoad('ven');}const lt=S.theme==='light',el=document.createElement('div');el.id='cscard';el.dataset.vn=1;
+ el.style.cssText=(lt?'--csb:#f4f6f9;--csf:#141a22;--csl:#c3cbd6;--csi:#e6eaf0;--csa:#2f7fd6':'--csb:#2b2d31;--csf:#eceef1;--csl:#4a4d54;--csi:#3a3c42;--csa:#ff9127')+';width:380px';
+ const q=s=>s.replace(/"/g,'&quot;'),seg=(k,opts)=>`<div class="csseg" data-k="${k}">${opts.map(([v,lb])=>`<button data-v="${v}"${VNP[k]==v?' class="on"':''}>${lb}</button>`).join('')}</div>`,
+  tg=k=>`<button style="padding:0 2px" data-tg="${k}" data-tip-text="${q(t('vn_'+k+'_tt'))}"${VNP[k]?' class="on"':''}>${t('vn_'+k)}</button>`;
+ el.innerHTML=`<div class="csh">${CSDICE}<b>${t('vn_title')}</b><button class="csx" id="vnx" data-tip-text="${q(t('vn_close'))}">✕</button></div><div class="csst" id="vnst"></div>
+ <div class="csrow" data-tip-text="${q(t('vn_seed_tt'))}"><label>${t('vn_seed')}</label><input id="vnsd" type="number" min="1" max="999999" value="${VNP.seed}" data-tip-text="${q(t('vn_seed_tt'))}"><button class="csb" id="vnrd" data-tip-text="${q(t('vn_rand'))}">${CSDICE}</button></div>
+ <div class="csrow" data-tip-text="${q(t('vn_size_tt'))}"><label>${t('vn_size')}</label>${seg('size',[[0,t('vn_s0')],[1,t('vn_s1')],[2,t('vn_s2')]])}</div>
+ <div class="csrow"><label>${t('vn_opts')}</label><div class="csseg cstg">${tg('gc')}${tg('sm')}${tg('bar')}</div></div>
+ <div class="cskeys">${t('vn_keys')}</div><button class="csgo" id="vngo" data-tip-text="${q(t('vn_go_tt'))}">${t('vn_go')}</button>`;
+ document.body.appendChild(el);const $c=s=>el.querySelector(s),upd=()=>{VNP._k='';vnTick();};
+ for(const n of ['keydown','keyup','keypress']) el.addEventListener(n,e=>{if(e.target.tagName==='INPUT'||n==='keydown') e.stopPropagation();if(n==='keydown'&&e.key==='Escape'){e.preventDefault();vnClose();}else if(n==='keydown'&&e.key==='Enter'){e.preventDefault();vnGen();}});
+ el.addEventListener('pointerdown',e=>e.stopPropagation());$c('#vnx').onclick=()=>{try{snd();}catch(e){}vnClose();};
+ $c('#vnsd').oninput=e=>{const v=Math.round(+e.target.value);if(v>0){VNP.seed=v;vnSave();upd();}};
+ $c('#vnrd').onclick=()=>{try{snd();}catch(e){}VNP.seed=1+Math.floor(Math.random()*99999);$c('#vnsd').value=VNP.seed;vnSave();upd();};
+ el.querySelectorAll('.cstg button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();try{snd();}catch(x){}const k=b.dataset.tg;VNP[k]=VNP[k]?0:1;b.classList.toggle('on',!!VNP[k]);vnSave();upd();}));
+ el.querySelectorAll('.csseg:not(.cstg)').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;try{snd();}catch(x){}VNP[g.dataset.k]=+b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));vnSave();upd();}));
+ $c('#vngo').onclick=()=>{try{snd();}catch(e){}vnGen();};VNP._k='';vnTick();VNP._tk=setInterval(vnTick,400);}
+const vnParams=()=>({seed:VNP.seed|0,size:VNP.size|0,gc:VNP.gc?1:0,sm:VNP.sm?1:0,bar:VNP.bar?1:0});
+function vnTick(){const el=document.getElementById('cscard');if(!el||!el.dataset.vn){clearInterval(VNP._tk);return;}if(VNP._busy) return;const st=el.querySelector('#vnst'),go=el.querySelector('#vngo'),G=PKG.ven.G;
+ if(App.ctx){st.innerHTML=t('vn_ctx');go.disabled=true;return;}const p=vnParams(),k=JSON.stringify(p)+!!G.idx;if(k===VNP._k) return;VNP._k=k;
+ if(!G.idx){st.innerHTML=t(G.st==='err'?'gb_err':'gb_loading');go.disabled=true;VNP._k='';return;}
+ const PL=vnPlan(p,G.idx),w=(PL.box[2]-PL.box[0])/1000,h=(PL.box[3]-PL.box[1])/1000,f1=x=>(Math.round(x*10)/10).toFixed(1).replace('.',',');
+ st.innerHTML=t('vn_info').replace('{n}',PL.P.length).replace('{c}',PL.houses).replace('{b}',PL.bridges).replace('{g}',PL.boats).replace('{w}',Math.round(w)).replace('{h}',Math.round(h)).replace('{mw}',f1(w/10)).replace('{mh}',f1(h/10))+(PL.smOff?'<br>'+t('vn_smoff'):'');go.disabled=false;}
+async function vnGen(){const el=document.getElementById('cscard'),st=el&&el.querySelector('#vnst'),go=el&&el.querySelector('#vngo'),G=PKG.ven.G;if(VNP._busy) return;if(App.ctx){toast(t('vn_ctx'));return;}
+ if(!G.idx){await pkLoad('ven');if(!G.idx){toast(t('gb_err'));return;}}const p=vnParams(),PL=vnPlan(p,G.idx),need=[...new Set(PL.P.map(q=>q.id))].filter(id=>!ROBG.cache.has('ven/'+id));VNP._busy=true;if(go) go.disabled=true;
+ try{const packs=[...new Set(need.map(id=>(G.idx.find(r=>r.id===id)||{}).p||'p01'))];let i=0;for(const pk of packs){if(st) st.innerHTML=t('vn_get').replace('{i}',++i).replace('{n}',packs.length);await pkPack('ven',pk);}for(const id of need) await pkGet('ven',id);
+  const SC=PKG.ven.sc,bw=(PL.box[2]-PL.box[0])*SC,bh=(PL.box[3]-PL.box[1])*SC,c0=vnFree(bw,bh);p.at=[c0[0],c0[1],0];VNP._at=p.at;
+  if(App.hist.exec('vngen',p)!==false){const mm=App.model;Sel.clear();if(mm._lastI!=null&&mm.ins.has(mm._lastI)) Sel.apply({i:[mm._lastI]},'replace');try{rebuildSel();}catch(e){}toast(t('vn_done').replace('{s}',p.seed).replace('{n}',PL.P.length));try{snd();}catch(e){}D();}}
+ catch(e){console.warn(e);toast(t('vn_fail'));}finally{VNP._busy=false;VNP._k='';vnTick();}}
+/* sitio libre DENTRO de la rejilla (20 × 20 m centrada en el origen): el más cercano al centro de la vista que no pise nada */
+function vnFree(w,h){const O=[],H=10000,m=App.model;try{for(const id of m.ins.keys()){const b=bodyBox({t:'i',id});if(b) O.push(b.b);}}catch(e){}
+ try{if(m.v.size){const b=new THREE.Box3();for(const v of m.v.values()) b.expandByPoint(v);O.push(b);}}catch(e){}
+ const gap=300,hx=Math.max(0,H-w/2-100),hy=Math.max(0,H-h/2-100),t0=[Nav.target.x,Nav.target.y],C=[];
+ for(let x=-hx;x<=hx+1;x+=250) for(let y=-hy;y<=hy+1;y+=250) C.push([x,y,Math.hypot(x-t0[0],y-t0[1])]);C.sort((a,b)=>a[2]-b[2]);
+ const hit=(x,y)=>O.some(b=>b.max.x>x-w/2-gap&&b.min.x<x+w/2+gap&&b.max.y>y-h/2-gap&&b.min.y<y+h/2+gap);
+ for(const [x,y] of C) if(!hit(x,y)) return [Math.round(x/10)*10,Math.round(y/10)*10];
+ /* no cabe sin pisar nada: el sitio de la rejilla que menos pisa */
+ const ov=(x,y)=>O.reduce((a,b)=>a+Math.max(0,Math.min(b.max.x,x+w/2)-Math.max(b.min.x,x-w/2))*Math.max(0,Math.min(b.max.y,y+h/2)-Math.max(b.min.y,y-h/2)),0);
+ let best=[0,0],bv=1e30;for(const [x,y] of C){const v=ov(x,y);if(v<bv-1){bv=v;best=[x,y];}}return [Math.round(best[0]/10)*10,Math.round(best[1]/10)*10];}
+/* cuántas piezas tiene (la cabecera del bloque las cuenta antes de abrirlo) */
+try{if(typeof GB_N!=='undefined') GB_N.ven=62;}catch(e){}
+try{window.__VN={vnPlan,vnGen,vnOpen,vnClose,VNP};}catch(e){}
+
+/* ===================== galería «Far West» =====================
+   65 piezas de un pueblo del Oeste americano (siglo XIX) a tamaño real (mm) en una rejilla de 4 m: calle mayor, aceras y suelos,
+   comunidad, rancho y afueras, ferrocarril, transporte, detalles, desierto y mina. Se insertan a 1:10, como la ciudad y el parque;
+   los puertos de cada pieza están en index.json (std explica el convenio). El dado de la cabecera monta un pueblo entero por semilla. */
+/* el bloque, si la galería aún no lo tiene en la lista (sale bloqueado para los alumnos, como los demás bloques nuevos) */
+if(typeof GB_EMPTY!=='undefined'&&!GB_EMPTY.some(b=>b[0]==='fwe')){GB_EMPTY.push(['fwe',['Far West','Far West','Far West']]);if(typeof GB_LOCK0!=='undefined'&&!GB_LOCK0.includes('fwe')) GB_LOCK0.push('fwe');}
+const FWE_CAT={'Calle mayor':['Calle mayor','Carrer major','Main street'],'Aceras y suelos':['Aceras y suelos','Voreres i sòls','Boardwalks and ground'],'Comunidad':['Comunidad','Comunitat','Community'],
+ 'Rancho y afueras':['Rancho y afueras','Ranxo i afores','Ranch and outskirts'],'Ferrocarril':['Ferrocarril','Ferrocarril','Railroad'],'Transporte':['Transporte','Transport','Transport'],
+ 'Detalles':['Detalles','Detalls','Details'],'Desierto':['Desierto','Desert','Desert'],'Mina':['Mina','Mina','Mine']};
+PKG.fwe={dir:'farwest',jk:'farwest',sc:0.1,G:{idx:null,st:'',busy:false,pv:false,packs:new Map()},note:'gb_fwe_note',tip:'gb_fwe_tip',fail:'gb_fwe_fail',seedTT:'fwe_btn_tt',open:()=>fweOpen(),
+ tipf:r=>`<b>${r.name}</b><br><i>${FWE_CAT[r.cat]?tl(FWE_CAT[r.cat]):(r.cat||'')}</i>${r.cells&&(r.cells[0]||r.cells[1])?' · '+r.cells.join(' × ')+' '+t('gb_fwe_cells'):''}${r.real?'<br>'+r.real:''}<br>${t('gb_fwe_click')}`};
+Object.assign(L,{gb_fwe_note:['Sesenta y cinco piezas para montar en maqueta, a <b>escala 1:10</b> como la ciudad, un pueblo del Oeste americano del siglo XIX: la calle mayor con sus edificios de falsa fachada (saloon, hotel, banco, sheriff, almacén, barbería, correos, herrería, caballeriza…), aceras de tablones que casan con los porches, iglesia y escuela, rancho y casas de colonos, ferrocarril con estación, torre de agua y locomotora 4-4-0, diligencia y carretas, detalles de la calle y el desierto con saguaros, rocas y mesetas. Todas encajan en una rejilla de 4 m (40 cm en la maqueta). El dado de la cabecera monta un pueblo entero por semilla.',
+  'Seixanta-cinc peces per a muntar en maqueta, a <b>escala 1:10</b> com la ciutat, un poble de l’Oest americà del segle XIX: el carrer major amb els seus edificis de façana falsa (saloon, hotel, banc, xèrif, magatzem, barberia, correus, ferreria, cavallerissa…), voreres de taulons que encaixen amb els porxes, església i escola, ranxo i cases de colons, ferrocarril amb estació, torre d’aigua i locomotora 4-4-0, diligència i carretes, detalls del carrer i el desert amb saguaros, roques i muntanyes de cim pla. Totes encaixen en una reixeta de 4 m (40 cm en la maqueta). El dau de la capçalera munta un poble sencer per llavor.',
+  'Sixty-five pieces to build a 19th-century American Old West town as a <b>1:10 scale</b> model, like the city: the main street with its false-front buildings (saloon, hotel, bank, sheriff, general store, barber, post office, blacksmith, livery…), boardwalks that line up with the porches, church and school, ranch and settlers’ houses, a railroad with depot, water tower and a 4-4-0 locomotive, stagecoach and wagons, street details and the desert with saguaros, rocks and buttes. They all fit a 4 m grid (40 cm in the model). The dice builds a whole town from a seed.'],
+ gb_fwe_tip:['<b>{n}</b><br>Clic: la trae de GitHub y la coloca a escala 1:10 en un sitio libre, ya seleccionada','<b>{n}</b><br>Clic: la porta de GitHub i la col·loca a escala 1:10 en un lloc lliure, ja seleccionada','<b>{n}</b><br>Click: fetches it and places it at 1:10 in a free spot, already selected'],
+ gb_fwe_click:['Clic: la trae de GitHub y la coloca a escala 1:10 en un sitio libre, ya seleccionada','Clic: la porta de GitHub i la col·loca a escala 1:10 en un lloc lliure, ja seleccionada','Click: fetches it and places it at 1:10 in a free spot, already selected'],
+ gb_fwe_cells:['celdas de 4 m','cel·les de 4 m','4 m cells'],
+ gb_fwe_fail:['No se ha podido traer la pieza','No s’ha pogut portar la peça','Could not fetch the piece'],
+ fwe_btn_tt:['<b>Pueblo del Oeste por semilla</b><br>Monta un pueblo entero: la calle mayor con sus edificios y las aceras de tablones, la iglesia y la escuela algo apartadas, el rancho en las afueras, el ferrocarril con la estación y el desierto alrededor','<b>Poble de l’Oest per llavor</b><br>Munta un poble sencer: el carrer major amb els seus edificis i les voreres de taulons, l’església i l’escola una mica apartades, el ranxo als afores, el ferrocarril amb l’estació i el desert al voltant','<b>Western town from a seed</b><br>Builds a whole town: the main street with its buildings and boardwalks, the church and school a little apart, the ranch on the outskirts, the railroad with its depot and the desert all around'],
+ fwe_title:['Pueblo del Oeste por semilla','Poble de l’Oest per llavor','Western town from a seed'],
+ fwe_seed_tt:['<b>Semilla</b><br>El mismo número da siempre el mismo pueblo','<b>Llavor</b><br>El mateix número dona sempre el mateix poble','<b>Seed</b><br>The same number always gives the same town'],
+ fwe_size_tt:['<b>Tamaño</b><br>Pequeño: una calle corta con una docena de edificios · Mediano: calle mayor y calle transversal, con la iglesia al fondo · Grande: unos veinte edificios, rancho y estación con la vía que se va por el desierto','<b>Mida</b><br>Menut: un carrer curt amb una dotzena d’edificis · Mitjà: carrer major i carrer travesser, amb l’església al fons · Gran: uns vint edificis, ranxo i estació amb la via que se’n va pel desert','<b>Size</b><br>Small: a short street with a dozen buildings · Medium: main street and a cross street, with the church at the end · Large: about twenty buildings, a ranch and a depot with the track heading off into the desert'],
+ fwe_des:['Desierto','Desert','Desert'],fwe_des_tt:['<b>Desierto</b><br>Cuántos saguaros, nopales, matorrales, rocas y mesetas hay alrededor del pueblo','<b>Desert</b><br>Quants saguaros, nopals, mates, roques i muntanyes hi ha al voltant del poble','<b>Desert</b><br>How many saguaros, prickly pears, bushes, rocks and buttes surround the town'],
+ fwe_d0:['Ralo','Clar','Sparse'],fwe_d1:['Normal','Normal','Normal'],fwe_d2:['Denso','Dens','Dense'],
+ fwe_rail:['Ferrocarril','Ferrocarril','Railroad'],fwe_rail_tt:['<b>Ferrocarril</b><br>Estación con andén al final de la calle, vía con su topera, torre de agua y el tren: locomotora 4-4-0, ténder y coche de viajeros','<b>Ferrocarril</b><br>Estació amb andana al final del carrer, via amb la seua topera, torre d’aigua i el tren: locomotora 4-4-0, ténder i cotxe de viatgers','<b>Railroad</b><br>Depot with platform at the end of the street, track with its buffer stop, water tower and the train: 4-4-0 locomotive, tender and passenger car'],
+ fwe_mine:['Mina','Mina','Mine'],fwe_mine_tt:['<b>Mina</b><br>Entrada de una mina de oro con su vía y la vagoneta, al pie de una meseta, en las afueras','<b>Mina</b><br>Entrada d’una mina d’or amb la seua via i la vagoneta, al peu d’una muntanya de cim pla, als afores','<b>Mine</b><br>Entrance to a gold mine with its track and ore cart, at the foot of a butte, on the outskirts'],
+ fwe_info:['Unas <b>{n}</b> piezas ({b} edificios) en <b>{w} × {h} m</b> de verdad · en la maqueta 1:10, {mw} × {mh} m','Unes <b>{n}</b> peces ({b} edificis) en <b>{w} × {h} m</b> reals · en la maqueta 1:10, {mw} × {mh} m','About <b>{n}</b> pieces ({b} buildings) on <b>{w} × {h} m</b> real size · {mw} × {mh} m in the 1:10 model'],
+ fwe_go:['Generar pueblo','Generar poble','Build town'],fwe_go_tt:['<b>Generar</b><br>Trae de GitHub las piezas que falten y coloca el pueblo en un sitio libre <kbd>Intro</kbd>','<b>Generar</b><br>Porta de GitHub les peces que falten i col·loca el poble en un lloc lliure <kbd>Intro</kbd>','<b>Build</b><br>Fetches the missing pieces and places the town in a free spot <kbd>Enter</kbd>'],
+ fwe_get:['Trayendo piezas de GitHub… {i} de {n}','Portant peces de GitHub… {i} de {n}','Fetching pieces… {i} of {n}'],fwe_done:['Pueblo del Oeste semilla {s}: {n} piezas','Poble de l’Oest llavor {s}: {n} peces','Western town seed {s}: {n} pieces'],
+ fwe_fail:['No se ha podido montar el pueblo','No s’ha pogut muntar el poble','Could not build the town'],
+ fwe_g:['Pueblo del Oeste · semilla {s}','Poble de l’Oest · llavor {s}','Western town · seed {s}'],cmd_fwegen:['Pueblo del Oeste por semilla','Poble de l’Oest per llavor','Western town from a seed']});
+/* cuántas piezas tiene (la cabecera del bloque las cuenta antes de abrirlo) */
+try{if(typeof GB_N!=='undefined') GB_N.fwe=65;}catch(e){}
+const FWE_ID={saloon:'fw001',hotel:'fw002',bank:'fw003',sheriff:'fw004',store:'fw005',barber:'fw006',post:'fw007',smith:'fw008',livery:'fw009',under:'fw010',cafe:'fw011',gazette:'fw012',
+ house:'fw013',house2:'fw014',cabin:'fw015',barn:'fw016',walk:'fw017',walkC:'fw018',walkE:'fw019',walkE2:'fw063',street:'fw020',street1:'fw021',sand:'fw022',plain:'fw023',plain8:'fw065',
+ church:'fw024',narrow:'fw064',school:'fw025',well:'fw026',trough:'fw027',corral:'fw028',mill:'fw029',track:'fw030',curve:'fw031',buffer:'fw032',station:'fw033',tower:'fw034',loco:'fw035',tender:'fw036',coach:'fw037',
+ stage:'fw038',conestoga:'fw039',wagon:'fw040',horse:'fw041',hitch:'fw042',barrels:'fw043',crates:'fw044',hay:'fw045',signpost:'fw046',welcome:'fw047',lamp:'fw048',barrow:'fw049',bench:'fw050',wood:'fw051',
+ sag2:'fw052',sag3:'fw053',sag1:'fw054',nopal:'fw055',tumble:'fw056',shrub:'fw057',rocks:'fw058',butte:'fw059',skull:'fw060',fire:'fw061',mine:'fw062'};
+const FWEP=Object.assign({seed:1000+Math.floor(Math.random()*9000),size:1,des:1,rail:1,mine:1},(()=>{try{return JSON.parse(localStorage.getItem('infogeo3d_fwe')||'{}');}catch(e){return {};}})());
+const fweSave=()=>{try{localStorage.setItem('infogeo3d_fwe',JSON.stringify({seed:FWEP.seed,size:FWEP.size,des:FWEP.des,rail:FWEP.rail,mine:FWEP.mine}));}catch(e){}};
+/* ---------------- el planificador: rejilla de 4 m, calle mayor según X; piezas con huella con giros de 90°, sueltas con cualquier ángulo ---------------- */
+function fwePlan(p,IDX){const R=csRng((p.seed|0)*7+3),G=4000,SZ=Math.max(0,Math.min(2,p.size|0)),BY={};for(const r of IDX) BY[r.id]=r;const I=FWE_ID,ok=k=>!!BY[I[k]];
+ const pick=a=>a[Math.floor(R()*a.length)],shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;},rr=(a,b)=>a+R()*(b-a),ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+ const ZB=60,ZD=50,ZA=450,ZR=470,PI=Math.PI,P=[],occ=new Map(),ck=(i,j)=>i+','+j,loose=[],FRONT=[];let nB=0;
+ const dims=(k,rot)=>{const c=BY[I[k]].cells;return rot%2?[c[1],c[0]]:[c[0],c[1]];};
+ /* libre: sin nada en la huella y, con halo h, sin edificios alrededor (las calles sí pueden estar al lado) */
+ const free=(k,rot,i,j,h)=>{if(!ok(k)) return false;const [w,d]=dims(k,rot);h=h|0;for(let a=i-h;a<i+w+h;a++) for(let b=j-h;b<j+d+h;b++){const o=occ.get(ck(a,b));if(!o) continue;const ins=a>=i&&a<i+w&&b>=j&&b<j+d;if(ins||o!=='s') return false;}return true;};
+ const put=(k,rot,i,j,tag)=>{if(!ok(k)) return null;const [w,d]=dims(k,rot);for(let a=i;a<i+w;a++) for(let b=j;b<j+d;b++) occ.set(ck(a,b),tag||'b');const pl={id:I[k],rot,pos:[(i+w/2)*G,(j+d/2)*G,0],k,i,j,w,d};P.push(pl);return pl;};
+ const near=(x,y,r)=>loose.some(o=>Math.hypot(o.x-x,o.y-y)<o.r+r);
+ const prop=(k,x,y,z,a,rad)=>{if(!ok(k)) return null;if(z===ZB-10&&!occ.has(ck(Math.floor(x/G),Math.floor(y/G)))) z=ZD-10;const q={id:I[k],rot:0,a:a||0,pos:[x,y,z],k};P.push(q);if(rad) loose.push({x,y,r:rad});return q;};
+ /* 1) la calle mayor (según X), de SW celdas de ancho; calle transversal de CW celdas hacia la iglesia (y hacia el sur en los pueblos mediano y grande) */
+ const SW=5,CW=3,xS=SZ>=1,L0=[11,15,19][SZ]+ri(0,1),cx=Math.round(L0*rr(0.38,0.55)),Lt=L0+CW;
+ const inX=i=>i>=cx&&i<cx+CW;
+ const xa=-2,xb=Lt+(p.rail?0:1);
+ for(let i=xa;i<=xb;){if(i+1<=xb){put('street',0,i,0,'s');i+=2;}else{put('street1',0,i,0,'s');i++;}}
+ /* 2) manzanas: edificios con su acera y su porche, esquinas, solares vacíos y escalones en los extremos */
+ const deck=['saloon','store','sheriff','livery','barber','post','smith','cafe','under','gazette'];if(SZ>=1) deck.splice(1,0,'hotel');
+ const queue=shuf(deck.filter(ok)),extra=['barber','post','cafe','gazette','under','store','smith','post','cafe'].filter(ok);
+ const takeB=rem=>{for(let n=0;n<queue.length;n++){const w=BY[I[queue[n]]].cells[0];if(w<=rem&&rem-w!==1) return queue.splice(n,1)[0];}
+  for(let n=0;n<queue.length;n++){const w=BY[I[queue[n]]].cells[0];if(w<=rem) return queue.splice(n,1)[0];}
+  const e2=shuf(extra.slice());for(const c of e2){const w=BY[I[c]].cells[0];if(w<=rem&&rem-w!==1) return c;}for(const c of e2) if(BY[I[c]].cells[0]<=rem) return c;return null;};
+ const bankCorner=ok('bank')?ri(0,xS?3:1):-1;
+ const segsN=[[0,cx-1],[cx+CW,Lt-1]],segsS=xS?segsN:[[0,Lt-1]];
+ const corner=(N,west)=>{/* esquina con la transversal (al oeste o al este de ella) */
+  const idx=N?(west?1:0):(west?2:3),rot=idx;let w=0;
+  if(bankCorner===idx){const i=west?cx-3:cx+CW,j=N?SW:-3;if(free('bank',rot,i,j)){put('bank',rot,i,j);nB++;FRONT.push({k:'bank',x0:i*G,x1:(i+3)*G,side:N});w=3;}}
+  if(!w){put('walkC',rot,west?cx-1:cx+CW,N?SW:-1);w=1;}
+  const col=west?cx-1:cx+CW,r2=west?1:3;for(let k=w;k<4;k++){const j=N?SW+k:-1-k;if(free('walk',r2,col,j)) put('walk',r2,col,j);}
+  return w;};
+ for(const N of [true,false]){const rot=N?0:2,segs=N?segsN:segsS,hasC=N||xS;
+  for(let si=0;si<segs.length;si++){let [a,b]=segs[si];
+   if(hasC&&si===0) b-=corner(N,true);
+   if(hasC&&si===1) a+=corner(N,false);
+   if(si===0){put(N?'walkE':'walkE2',rot,a,N?SW:-1);a++;}
+   if(si===segs.length-1){put(N?'walkE2':'walkE',rot,b,N?SW:-1);b--;}
+   let cur=a,lastGap=true;
+   while(cur<=b){const rem=b-cur+1;
+    if(!lastGap&&rem>=3&&R()<0.13){put('walk',rot,cur,N?SW:-1);cur++;lastGap=true;continue;}
+    const k=takeB(rem);
+    if(!k){put('walk',rot,cur,N?SW:-1);cur++;lastGap=true;continue;}
+    const w=BY[I[k]].cells[0],d=BY[I[k]].cells[1];
+    if(!free(k,rot,cur,N?SW:-d)){put('walk',rot,cur,N?SW:-1);cur++;lastGap=true;continue;}
+    put(k,rot,cur,N?SW:-d);nB++;FRONT.push({k,x0:cur*G,x1:(cur+w)*G,side:N});cur+=w;lastGap=false;}}}
+ /* 3) calle transversal: al norte lleva a la iglesia, con la escuela al lado; al sur, un camino hacia el rancho */
+ let church=null,school=null;const g=2;
+ for(let j=SW;j<SW+4+g;j+=2) put('narrow',1,cx,j,'s');
+ if(xS) for(let j=-4;j<=-2;j+=2) put('narrow',1,cx,j,'s');
+ church=put('church',0,cx,SW+4+g);if(church) nB++;
+ {const sw=R()<0.5?-1:1;for(const s2 of [sw,-sw]){for(let dj=0;dj<3&&!school;dj++){const i=s2<0?cx-5:cx+CW+2,j=SW+5+dj;if(free('school',0,i,j,1)){school=put('school',0,i,j);nB++;}}if(school) break;}}
+ /* 4) ferrocarril: estación al final de la calle, vía norte-sur con su topera, torre de agua y el tren junto al andén */
+ let ti=null;
+ if(p.rail&&ok('station')&&ok('track')){const si=Lt+1;put('station',1,si,0);nB++;ti=si+2;
+  const jlo=SZ===0?-5:-8,jhi=SW+(SZ===0?3:SZ===1?5:6);let j=jlo;
+  if(SZ>=1&&ok('curve')) put('curve',1,ti,jlo-4);
+  for(;j+1<jhi;j+=2) put('track',0,ti,j);if(ok('buffer')) put('buffer',0,ti,j);
+  if(ok('tower')&&free('tower',3,ti+1,5)) put('tower',3,ti+1,5);
+  const x=(ti+0.5)*G,yc=2*G+300;prop('coach',x,yc,ZR-10,0,0);prop('tender',x,yc-10540,ZR-10,0,0);prop('loco',x,yc-10540-8060,ZR-10,0,0);}
+ /* 5) detalles de la calle: barandillas con caballos, abrevaderos, faroles, diligencia y carro */
+ let stageDone=false,wagonDone=false,lk=0;const lampEvery=SZ===2?3:2;
+ for(const f of FRONT){const N=f.side,xm=(f.x0+f.x1)/2,ye=N?SW*G:0,sg=N?1:-1;
+  if(['saloon','sheriff','livery','hotel','bank'].includes(f.k)&&ok('hitch')){const hx=xm+(f.k==='hotel'?2200:0),yr=ye-sg*900;prop('hitch',hx,yr,ZB-10,0,1700);
+   if(ok('horse')){const nh=f.k==='saloon'?2:1;for(let h=0;h<nh;h++) prop('horse',hx+(h?800:-800),yr-sg*1750,ZB-10,N?PI:0,0);}}
+  if((f.k==='livery'||f.k==='smith')&&ok('trough')) prop('trough',xm+(f.k==='livery'?3300:-2600),ye-sg*1100,ZB-10,0,1500);
+  if(f.k==='hotel'&&ok('stage')&&!stageDone){prop('stage',xm-2400,ye-sg*3300,ZB-10,N?-PI/2:PI/2,3200);stageDone=true;}
+  if(f.k==='store'&&ok('wagon')&&!wagonDone){prop('wagon',xm+900,ye-sg*3000,ZB-10,N?PI/2:-PI/2,2800);wagonDone=true;}
+  if(f.k==='smith'&&ok('barrow')) prop('barrow',xm+3400,ye+sg*1500,ZA-10,N?PI:0,0);
+  if(ok('lamp')&&(lk++%lampEvery===0)) prop('lamp',f.x0,ye+sg*260,ZA-10,N?PI:0,0);}
+ for(const q of P.slice()){if(q.k!=='walk'||q.rot%2) continue;const N=q.rot===0,ye=N?SW*G:0,sg=N?1:-1;const k=pick(['barrels','crates','hay','bench','barrels']);if(ok(k)) prop(k,q.pos[0],ye+sg*1500,ZA-10,N?0:PI,0);}
+ /* entrada del pueblo por el oeste: cartel de bienvenida, poste indicador y una carreta de colonos */
+ if(ok('welcome')) prop('welcome',-1.2*G,(SW+0.75)*G,ZB-10,0,2700);
+ if(ok('signpost')) prop('signpost',(xa+0.7)*G,-0.8*G,ZB-10,-PI/2,1400);
+ if(ok('conestoga')) prop('conestoga',(xa+1.1)*G,(SW-1.5)*G,ZB-10,-PI/2+0.08,3500);
+ /* 6) rancho y afueras: cada pieza va donde menos agranda el pueblo, cerca de su ancla y separada de lo demás */
+ let bb=(()=>{const u=[...occ.keys()].map(k=>k.split(',').map(Number));return [Math.min(...u.map(c=>c[0])),Math.min(...u.map(c=>c[1])),Math.max(...u.map(c=>c[0])),Math.max(...u.map(c=>c[1]))];})();
+ const spot=(k,rots,anchor,wd)=>{if(!ok(k)) return null;const [bx0,by0,bx1,by1]=bb,A0=(bx1-bx0+1)*(by1-by0+1);let best=null;
+  for(let i=bx0-6;i<=bx1+6;i++) for(let j=by0-6;j<=by1+6;j++){if(i>=-3&&i<=Lt+1&&j>=-5&&j<=SW+4) continue;for(const rot of rots){if(!free(k,rot,i,j,1)) continue;const [w,d]=dims(k,rot);
+   const A=(Math.max(bx1,i+w-1)-Math.min(bx0,i)+1)*(Math.max(by1,j+d-1)-Math.min(by0,j)+1);const sc=(A-A0)*0.6+wd*Math.hypot(i+w/2-anchor[0],j+d/2-anchor[1])+R()*4;if(!best||sc<best[0]) best=[sc,i,j,rot];}}
+  if(!best) return null;const pl=put(k,best[3],best[1],best[2]);const [w,d]=dims(k,best[3]);bb=[Math.min(bb[0],best[1]),Math.min(bb[1],best[2]),Math.max(bb[2],best[1]+w-1),Math.max(bb[3],best[2]+d-1)];return pl;};
+ const ranch=[],mid=Math.round(Lt/2),nH=[2,3,4][SZ],ra=[mid+ri(-4,4),-9];
+ const co=spot('corral',[2,1],ra,1.5);if(co) ranch.push(co);
+ const an=co?[co.i+2,co.j+2]:ra;
+ const mi=spot('mill',[2,3,1],[an[0]+ri(-4,4),an[1]+ri(-2,3)],2);if(mi) ranch.push(mi);
+ if(SZ>=1){const br=spot('barn',[2,1,3],[an[0]+ri(-6,6),an[1]],1.5);if(br){ranch.push(br);nB++;}}
+ const hs=shuf(['house','cabin','house2','house','cabin']);
+ for(let h=0;h<nH;h++){const k=hs[h%hs.length],side=R()<0.6?-1:1,anc=side<0?[ri(0,Lt),-8]:[ri(-2,Lt+2),SW+8];const pl=spot(k,side<0?[2]:[0],anc,1.2);if(pl){ranch.push(pl);nB++;}}
+ for(const pl of ranch){const x=pl.pos[0],y=pl.pos[1];
+  if(pl.k==='corral'&&ok('horse')){const a0=rr(0,6.28);for(let h=0;h<2+ri(0,1);h++){const a=a0+h*2.1;prop('horse',x+3800*Math.cos(a),y+3800*Math.sin(a),ZB-10,a+PI/2,0);}}
+  if((pl.k==='house'||pl.k==='house2')&&ok('wood')) prop('wood',x+pl.w*G/2+1700,y,ZB-10,PI/2,1900);
+  if(pl.k==='cabin'&&ok('well')) prop('well',x-pl.w*G/2-1600,y,ZB-10,0,1500);
+  if(pl.k==='barn'&&ok('hay')) prop('hay',x+pl.w*G/2+1700,y,ZB-10,PI/2,1800);}
+ /* la mina, en las afueras, de cara al pueblo, con una fogata de mineros */
+ if(p.mine&&ok('mine')){const north=R()<0.6,mn=spot('mine',[north?0:2],[R()<0.5?bb[0]:bb[2],north?bb[3]:bb[1]],1.0);
+  if(mn&&ok('fire')) prop('fire',mn.pos[0]+(R()<0.5?-1:1)*7500,mn.pos[1]+(north?-1:1)*2000,ZB-10,rr(0,6.28),1300);}
+ /* 7) límites del tablero (con un margen de desierto) y las mesetas, dentro, donde quepan */
+ let x0=bb[0]-2,y0=bb[1]-2,x1=bb[2]+2,y1=bb[3]+2;
+ const nButte=Math.max(0,[1,1,2][SZ]+(p.des===2?1:0)-(p.des===0?1:0));
+ for(let b=0,tr=0;b<nButte&&tr<60;tr++){const bx=(x0+2.5+R()*(x1-x0-4))*G,by=(y0+2+R()*(y1-y0-3))*G;
+  let okb=true;for(let i=Math.floor((bx-7500)/G)-2;i<=Math.floor((bx+7500)/G)+2&&okb;i++) for(let j=Math.floor((by-5500)/G)-2;j<=Math.floor((by+5500)/G)+2;j++) if(occ.get(ck(i,j))){okb=false;break;}
+  if(Math.floor((bx-7000)/G)<x0||Math.floor((bx+7000)/G)>x1||Math.floor((by-5000)/G)<y0||Math.floor((by+5000)/G)>y1) okb=false;
+  if(okb&&!near(bx,by,7600)){prop('butte',bx,by,ZB-10,rr(-0.5,0.5)+(R()<0.5?0:PI),7600);b++;}}
+ /* 8) desierto: grupos de plantas y rocas, lejos de las casas y fuera de las calles */
+ const nearB=(i,j,h)=>{for(let a=i-h;a<=i+h;a++) for(let b=j-h;b<=j+h;b++) if(occ.has(ck(a,b))) return true;return false;};
+ const area=(x1-x0+1)*(y1-y0+1),dens=[0.025,0.055,0.08][p.des|0],cap=[[18,34,48],[24,46,64],[30,60,82]][SZ][p.des|0];
+ const mix=[['sag2',900,10],['sag3',900,6],['sag1',700,8],['nopal',900,9],['shrub',800,14],['rocks',1500,8],['tumble',600,6]].filter(m=>ok(m[0]));
+ const wsum=mix.reduce((s,m)=>s+m[2],0),pickW=()=>{let x=R()*wsum;for(const m of mix){x-=m[2];if(x<=0) return m;}return mix[0];};
+ let nItems=Math.min(cap,Math.round(area*dens)),guard=0;
+ while(nItems>0&&mix.length&&guard++<3000){const ci=x0+1+R()*(x1-x0-1),cj=y0+1+R()*(y1-y0-1);if(nearB(Math.floor(ci),Math.floor(cj),1)) continue;
+  const nc=ri(2,5);for(let k=0;k<nc&&nItems>0;k++){const x=(ci+rr(-1.6,1.6))*G,y=(cj+rr(-1.6,1.6))*G,i=Math.floor(x/G),j=Math.floor(y/G);if(i<=x0||i>=x1||j<=y0||j>=y1||nearB(i,j,1)) continue;
+   const m=pickW();if(near(x,y,m[1]+300)) continue;prop(m[0],x,y,ZB-10,rr(0,6.28),m[1]);nItems--;}}
+ if(ok('skull')) for(let t2=0;t2<80;t2++){const x=(x0+1+R()*(x1-x0-2))*G,y=(y0+1+R()*(y1-y0-2))*G;if(nearB(Math.floor(x/G),Math.floor(y/G),1)||near(x,y,1300)) continue;prop('skull',x,y,ZB-10,rr(0,6.28),1000);break;}
+ /* 9) el suelo: losas de desierto de 16 m por debajo de todo (cara de arriba 1 cm por debajo de solares y calles) */
+ const nx=Math.ceil((x1-x0+1)/4),ny=Math.ceil((y1-y0+1)/4);x1=x0+nx*4-1;y1=y0+ny*4-1;
+ if(ok('plain')){const big=ok('plain8'),done=new Set();
+  if(big) for(let i=0;i+1<nx;i+=2) for(let j=0;j+1<ny;j+=2){P.push({id:I.plain8,rot:0,pos:[(x0+i*4+4)*G,(y0+j*4+4)*G,0],k:'plain8'});for(const [a,b] of [[i,j],[i+1,j],[i,j+1],[i+1,j+1]]) done.add(a+','+b);}
+  for(let i=0;i<nx;i++) for(let j=0;j<ny;j++) if(!done.has(i+','+j)) P.push({id:I.plain,rot:0,pos:[(x0+i*4+2)*G,(y0+j*4+2)*G,0],k:'plain'});}
+ return {P:P.map(q=>({id:q.id,rot:q.rot,a:q.a||0,pos:q.pos})),nb:nB,box:[x0*G,y0*G,(x1+1)*G,(y1+1)*G]};}
+/* el comando: un grupo «Pueblo del Oeste · semilla N» con una instancia de cada pieza (a 1:10); las repetidas comparten definición */
+Object.assign(CMDS,{fwegen:{key:'cmd_fwegen',apply:(m,p)=>{const G=PKG.fwe.G;if(!G.idx) throw new Error('far west: índice');const PL=fwePlan(p,G.idx),SC=PKG.fwe.sc,I=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+ for(const q of PL.P) if(!ROBG.cache.has('fwe/'+q.id)) throw new Error('far west: falta '+q.id);
+ const cm=new Model(),put=(did,M)=>{const iid=m.nid++;cm.ins.set(iid,{id:iid,def:did,m:M});};
+ const BD=new Map(),bdef=id=>{if(BD.has(id)) return BD.get(id);const J=ROBG.cache.get('fwe/'+id).model,map=new Map();for(const r of J.defs||[]) map.set(r[0],m.nid++);
+  for(const [did,name,kind,mj] of J.defs||[]){const mm=new Model();mm.fromJSON(mj);const ins2=new Map();for(const In of mm.ins.values()){const nid=m.nid++;ins2.set(nid,{...In,id:nid,def:map.get(In.def)});}mm.ins=ins2;m.defs.set(map.get(did),{id:map.get(did),name,kind,model:mm});}
+  const tp=(J.ins||[])[0],r={def:map.get(tp[1]),M:tp[2]||I.slice()};BD.set(id,r);return r;};
+ const at=p.at||[0,0,0],ox=at[0]-(PL.box[0]+PL.box[2])/2*SC,oy=at[1]-(PL.box[1]+PL.box[3])/2*SC,oz=at[2]||0;
+ for(const q of PL.P){const D=bdef(q.id);let c,s;if(q.a){c=Math.cos(q.a);s=Math.sin(q.a);}else{c=[1,0,-1,0][q.rot];s=[0,1,0,-1][q.rot];}
+  put(D.def,MX.mul([c*SC,s*SC,0,0,-s*SC,c*SC,0,0,0,0,SC,0,q.pos[0]*SC+ox,q.pos[1]*SC+oy,q.pos[2]*SC+oz,1],D.M));}
+ const gid=m.nid++;m.defs.set(gid,{id:gid,name:t('fwe_g').replace('{s}',p.seed),kind:'group',model:cm});const iid=m.nid++;m.ins.set(iid,{id:iid,def:gid,m:I.slice()});m._lastI=iid;}}});
+/* la tarjeta (mismo estilo que el parque, la base lunar y la ciudad por semilla) */
+function fweClose(){const o=document.getElementById('cscard');if(o&&o.dataset.fwe) o.remove();clearInterval(FWEP._tk);}
+{const PO=pqOpen;pqOpen=function(){fweClose();return PO();};}
+{const CO=csOpen;csOpen=function(){fweClose();return CO();};}
+try{if(typeof luOpen==='function'){const LO=luOpen;luOpen=function(){fweClose();return LO();};}}catch(e){}
+function fweOpen(){try{csClose();}catch(e){}try{pqClose();}catch(e){}try{luClose();}catch(e){}fweClose();{const o=document.getElementById('cscard');if(o) o.remove();}csCSS();const G=PKG.fwe.G;if(!G.idx){if(G.st==='err') G.st='';pkLoad('fwe');}
+ const lt=S.theme==='light',el=document.createElement('div');el.id='cscard';el.dataset.fwe=1;
+ el.style.cssText=(lt?'--csb:#f4f6f9;--csf:#141a22;--csl:#c3cbd6;--csi:#e6eaf0;--csa:#2f7fd6':'--csb:#2b2d31;--csf:#eceef1;--csl:#4a4d54;--csi:#3a3c42;--csa:#ff9127')+';width:350px';
+ const q=s=>s.replace(/"/g,'&quot;'),seg=(k,opts)=>`<div class="csseg" data-k="${k}">${opts.map(([v,lb])=>`<button data-v="${v}"${FWEP[k]==v?' class="on"':''}>${lb}</button>`).join('')}</div>`,tg=k=>`<button style="padding:0 2px" data-tg="${k}" data-tip-text="${q(t('fwe_'+k+'_tt'))}"${FWEP[k]?' class="on"':''}>${t('fwe_'+k)}</button>`;
+ el.innerHTML=`<div class="csh">${CSDICE}<b>${t('fwe_title')}</b><button class="csx" id="fwex" data-tip-text="${q(t('pq_close'))}">✕</button></div><div class="csst" id="fwest"></div>
+ <div class="csrow" data-tip-text="${q(t('fwe_seed_tt'))}"><label>${t('pq_seed')}</label><input id="fwesd" type="number" min="1" max="999999" value="${FWEP.seed}"><button class="csb" id="fwerd" data-tip-text="${q(t('pq_rand'))}">${CSDICE}</button></div>
+ <div class="csrow" data-tip-text="${q(t('fwe_size_tt'))}"><label>${t('pq_size')}</label>${seg('size',[[0,t('pq_s0')],[1,t('pq_s1')],[2,t('pq_s2')]])}</div>
+ <div class="csrow" data-tip-text="${q(t('fwe_des_tt'))}"><label>${t('fwe_des')}</label>${seg('des',[[0,t('fwe_d0')],[1,t('fwe_d1')],[2,t('fwe_d2')]])}</div>
+ <div class="csrow"><label>${t('pq_opts')}</label><div class="csseg cstg">${tg('rail')}${tg('mine')}</div></div>
+ <div class="cskeys">${t('pq_keys')}</div><button class="csgo" id="fwego" data-tip-text="${q(t('fwe_go_tt'))}">${t('fwe_go')}</button>`;
+ document.body.appendChild(el);const $c=s=>el.querySelector(s),upd=()=>{FWEP._k='';fweTick();};
+ for(const n of ['keydown','keyup','keypress']) el.addEventListener(n,e=>{if(e.target.tagName==='INPUT'||n==='keydown') e.stopPropagation();if(n==='keydown'&&e.key==='Escape'){e.preventDefault();fweClose();}else if(n==='keydown'&&e.key==='Enter'){e.preventDefault();fweGen();}});
+ el.addEventListener('pointerdown',e=>e.stopPropagation());$c('#fwex').onclick=()=>{try{snd();}catch(e){}fweClose();};
+ $c('#fwesd').oninput=e=>{const v=Math.round(+e.target.value);if(v>0){FWEP.seed=v;fweSave();upd();}};
+ $c('#fwerd').onclick=()=>{try{snd();}catch(e){}FWEP.seed=1+Math.floor(Math.random()*99999);$c('#fwesd').value=FWEP.seed;fweSave();upd();};
+ el.querySelectorAll('.cstg button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();try{snd();}catch(x){}const k=b.dataset.tg;FWEP[k]=FWEP[k]?0:1;b.classList.toggle('on',!!FWEP[k]);fweSave();upd();}));
+ el.querySelectorAll('.csseg:not(.cstg)').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;try{snd();}catch(x){}FWEP[g.dataset.k]=+b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fweSave();upd();}));
+ $c('#fwego').onclick=()=>{try{snd();}catch(e){}fweGen();};FWEP._k='';fweTick();FWEP._tk=setInterval(fweTick,400);}
+const fweParams=()=>({seed:FWEP.seed|0,size:FWEP.size|0,des:FWEP.des|0,rail:FWEP.rail?1:0,mine:FWEP.mine?1:0});
+function fweTick(){const el=document.getElementById('cscard');if(!el||!el.dataset.fwe){clearInterval(FWEP._tk);return;}if(FWEP._busy) return;const st=el.querySelector('#fwest'),go=el.querySelector('#fwego'),G=PKG.fwe.G;
+ if(App.ctx){st.innerHTML=t('pq_ctx');go.disabled=true;return;}const p=fweParams(),k=JSON.stringify(p)+!!G.idx;if(k===FWEP._k) return;FWEP._k=k;
+ if(!G.idx){st.innerHTML=t(G.st==='err'?'gb_err':'gb_loading');go.disabled=true;FWEP._k='';return;}
+ const PL=fwePlan(p,G.idx),w=(PL.box[2]-PL.box[0])/1000,h=(PL.box[3]-PL.box[1])/1000;
+ const dc=v=>(v/10).toFixed(1).replace('.',(typeof lang!=='undefined'&&lang==='en')?'.':',');
+ st.innerHTML=t('fwe_info').replace('{n}',PL.P.length).replace('{b}',PL.nb).replace('{w}',Math.round(w)).replace('{h}',Math.round(h)).replace('{mw}',dc(w)).replace('{mh}',dc(h));go.disabled=false;}
+async function fweGen(){const el=document.getElementById('cscard'),st=el&&el.querySelector('#fwest'),go=el&&el.querySelector('#fwego'),G=PKG.fwe.G;if(FWEP._busy) return;if(App.ctx){toast(t('pq_ctx'));return;}
+ if(!G.idx){await pkLoad('fwe');if(!G.idx){toast(t('gb_err'));return;}}const p=fweParams(),PL=fwePlan(p,G.idx),need=[...new Set(PL.P.map(q=>q.id))].filter(id=>!ROBG.cache.has('fwe/'+id));FWEP._busy=true;if(go) go.disabled=true;
+ try{const packs=[...new Set(need.map(id=>(G.idx.find(r=>r.id===id)||{}).p||'p01'))];let i=0;for(const pk of packs){if(st) st.innerHTML=t('fwe_get').replace('{i}',++i).replace('{n}',packs.length);await pkPack('fwe',pk);}for(const id of need) await pkGet('fwe',id);
+  const SC=PKG.fwe.sc,bx=[0,0,0,(PL.box[2]-PL.box[0])*SC,(PL.box[3]-PL.box[1])*SC,0],at0=gbFree(bx);p.at=[at0[0]+bx[3]/2,at0[1]+bx[4]/2,at0[2]||0];
+  if(App.hist.exec('fwegen',p)!==false){const mm=App.model;Sel.clear();if(mm._lastI!=null&&mm.ins.has(mm._lastI)) Sel.apply({i:[mm._lastI]},'replace');try{rebuildSel();}catch(e){}toast(t('fwe_done').replace('{s}',p.seed).replace('{n}',PL.P.length));try{snd();}catch(e){}D();}}
+ catch(e){console.warn(e);toast(t('fwe_fail'));}finally{FWEP._busy=false;FWEP._k='';fweTick();}}
+try{window.__FWE={fwePlan,fweGen,fweOpen,fweClose,FWEP,FWE_ID};}catch(e){}
+
+/* v0.165.0: las ventanas de Venecia y del Far West se cierran la una a la otra (como las del parque, la ciudad y la base lunar) */
+{const V0=vnOpen;vnOpen=function(){try{fweClose();}catch(e){}return V0.apply(this,arguments);};const F0=fweOpen;fweOpen=function(){try{vnClose();}catch(e){}return F0.apply(this,arguments);};}
 
 /* ===== v0.160.2: «Optimizar grupo» (barra «Editando grupo»).
    Cada pieza soldada (lo que está unido por aristas) pasa a su propio grupo, un solo nivel por debajo del grupo que se edita.
@@ -22052,6 +22581,22 @@ function doUndoRaw(){UNDO_RAW=1;try{doUndo();}finally{UNDO_RAW=0;}}
   if(!UNDO_RAW&&it&&it.glueP&&h.u.length<n0){const r=h.r[h.r.length-1];if(r) r.glueP=1;const tr=h.u[h.u.length-1];if(tr&&tr.type==='trif') U2();}};
  doRedo=function(){const h=App.hist,r0=h.r.length;R2();if(h.r.length<r0){const done=h.u[h.u.length-1],nx=h.r[h.r.length-1];if(done&&done.type==='trif'&&nx&&nx.glueP) R2();}};
  try{ACT.undo=doUndo;ACT.redo=doRedo;}catch(e){}}
+
+/* ===================== v0.165.0: galería ordenada y cada dado con su generador =====================
+   Arriba, las galerías hechas, por orden alfabético; debajo, en gris y sin abrirse, las que aún no tienen piezas («En preparación»).
+   El dado de cada bloque abre su propio generador (antes todos abrían el de la ciudad). */
+Object.assign(L,{gb_soon:['<b>En preparación</b><br>Este bloque todavía no tiene piezas','<b>En preparació</b><br>Aquest bloc encara no té peces','<b>In preparation</b><br>This block has no pieces yet'],gb_soon_t:['En preparación','En preparació','In preparation']});
+gbBlocks=function(){const L2=[],off=[],add=(id,name,n,body)=>L2.push({id,name,n,body});
+ if(gbVis('int')) add('int',t('gb_int'),GAL.length,()=>`<input id="galq" class="galq" type="search" placeholder="${t('gal_search')}" value="${GALS.q.replace(/"/g,'&quot;')}" autocomplete="off"><div id="galbody">${galBody()}</div>`);
+ if(gbVis('rob')) add('rob',t('gb_rob'),ROBG.idx?ROBG.idx.length:'',()=>gbRobBody());
+ if(gbVis('ciu')) add('ciu',t('gb_ciu'),CIUG.idx?CIUG.idx.length:'',()=>gbCiuBody());
+ if(gbVis('veh')) add('veh',t('gb_veh'),VEHG.idx?VEHG.idx.length:'',()=>gbVehBody());
+ for(const [id,nm] of GB_EMPTY) if(gbVis(id)){const pk=typeof PKG!=='undefined'&&PKG[id];if(pk) add(id,tl(nm),pk.G.idx?pk.G.idx.length:'',()=>pkBody(id));else off.push({id,name:tl(nm)});}
+ const cmp=(a,b)=>a.name.localeCompare(b.name,'es',{sensitivity:'base'});L2.sort(cmp);off.sort(cmp);
+ let h='';for(const x of L2) h+=`<div class="gblk-w">`+gbHead(x.id,x.name,x.n)+(gbOpen(x.id)?`<div class="gbb">${x.body()}</div>`:'')+`</div>`;
+ if(off.length){const tt=t('gb_soon').replace(/"/g,'&quot;');h+=`<p class="gbsoon">${t('gb_soon_t')}</p>`;for(const x of off) h+=`<div class="gblk-w gboff" data-tip-text="${tt}"><div class="gbh"><span class="gbt"><i class="gbar"></i><b>${x.name}</b><em></em></span></div></div>`;}
+ return h;};
+{const st=document.createElement('style');st.textContent='.gblk-w.gboff{opacity:.4;filter:grayscale(1)}.gblk-w.gboff .gbt{cursor:default}.gbsoon{margin:14px 3px 6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.5}';document.head.appendChild(st);}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
