@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.164.5-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.164.6-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.164.5 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.164.6 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.164.5', APP='infoGEOMETRIA3D';
+const VERSION='0.164.6', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4853,9 +4853,9 @@ var LSH={c:null,R:0,v:null,k:''};
 function pvB0(b,x){return x?b.clone().union(x):b;}
 function fitShadow(){if(!LSH.c||!SUN.castShadow) return;
  /* el suelo que recoge las sombras va un pelo por debajo de z=0: si coincide con una cara apoyada en el suelo, las dos se pelean al orbitar y la sombra parpadea entre clara y oscura */
- CATCH.position.z=0;let xB=null;try{const pv=App.preview;if(pv&&pv.bounds&&pv.f){const pb=pv.bounds();if(!pb.isEmpty()) xB=pb.clone();}}catch(x){}try{if(typeof LIVE!=='undefined'&&LIVE.key&&LIVE.M){if(LSH.lvK!==LIVE.key){LSH.lvK=LIVE.key;LSH.lvB=null;const sb=selBox();if(sb){const o=new THREE.Box3();for(let q=0;q<8;q++) o.expandByPoint(MX.ap(LIVE.M,new V3(q&1?sb.max.x:sb.min.x,q&2?sb.max.y:sb.min.y,q&4?sb.max.z:sb.min.z)));LSH.lvB=o;}}if(LSH.lvB) xB=xB?xB.union(LSH.lvB):LSH.lvB.clone();}}catch(x){}let Lc=LSH.c,R=LSH.R;if(xB&&LSH.b){const b2=LSH.b.clone().union(xB);b2.expandByPoint(new V3(b2.min.x,b2.min.y,0));if(b2.getSize(new V3()).length()*.75>LSH.R*1.02){Lc=b2.getCenter(new V3());R=b2.getSize(new V3()).length()*.75;}}const full=R*1.25;/* zona del mapa algo más ceñida a lo que se mira (antes 1,8): el doble de puntos de sombra por metro y menos dientes de sierra *//* en cónica, la zona es la que se ve alrededor del punto que se mira (no el centro de toda la escena: en una escena grande y repartida eso alejaba el mapa y la sombra salía a escalones o borrosa) *//* lo que se mira de verdad: si el objetivo de la cámara queda fuera de la escena (en el aire, tras acercarse con la rueda), el centro de la sombra es donde el rayo de la vista entra en la escena (con el suelo); así la sombra no desaparece al acercarse */let FO=Nav.target,fd=Nav.dist;try{const b0=LSH.b&&pvB0(LSH.b,xB);if(b0&&!b0.isEmpty()){const bb=b0.clone();bb.min.z=Math.min(bb.min.z,0);const pd=Math.max(1,bb.getSize(new V3()).length()*0.02);bb.expandByScalar(pd);if(!bb.containsPoint(Nav.target)){const bk=Nav.back(),o=Nav.target.clone().addScaledVector(bk,Nav.ortho?Math.max(Nav.dist,bb.getSize(new V3()).length()*2):Nav.dist),hit=new THREE.Ray(o,bk.clone().negate()).intersectBox(bb,new V3());FO=hit||bb.clampPoint(Nav.target,new V3());fd=Math.max(1,FO.distanceTo(o));}}}catch(e){}try{const r2=shFocusFix(FO,fd);if(r2){FO=r2[0];fd=r2[1];}}catch(e){}let view=Nav.ortho?(Nav.vh||Nav.dist)*1.2:fd*Math.max(1,Nav.tanH()*(Nav.aspect||1.4)*2.2);
+ CATCH.position.z=0;let xB=null;try{const pv=App.preview;if(pv&&pv.bounds&&pv.f){const pb=pv.bounds();if(!pb.isEmpty()) xB=pb.clone();}}catch(x){}try{if(typeof LIVE!=='undefined'&&LIVE.key&&LIVE.M){if(LSH.lvK!==LIVE.key){LSH.lvK=LIVE.key;LSH.lvB=null;const sb=selBox();if(sb){const o=new THREE.Box3();for(let q=0;q<8;q++) o.expandByPoint(MX.ap(LIVE.M,new V3(q&1?sb.max.x:sb.min.x,q&2?sb.max.y:sb.min.y,q&4?sb.max.z:sb.min.z)));LSH.lvB=o;}}if(LSH.lvB) xB=xB?xB.union(LSH.lvB):LSH.lvB.clone();}}catch(x){}let Lc=LSH.c,R=LSH.R;if(xB&&LSH.b){const b2=LSH.b.clone().union(xB);b2.expandByPoint(new V3(b2.min.x,b2.min.y,0));if(b2.getSize(new V3()).length()*.75>LSH.R*1.02){Lc=b2.getCenter(new V3());R=b2.getSize(new V3()).length()*.75;}}const full=R*1.25;/* zona del mapa algo más ceñida a lo que se mira (antes 1,8): el doble de puntos de sombra por metro y menos dientes de sierra *//* en cónica, la zona es la que se ve alrededor del punto que se mira (no el centro de toda la escena: en una escena grande y repartida eso alejaba el mapa y la sombra salía a escalones o borrosa) *//* lo que se mira de verdad: si el objetivo de la cámara queda fuera de la escena (en el aire, tras acercarse con la rueda), el centro de la sombra es donde el rayo de la vista entra en la escena (con el suelo); así la sombra no desaparece al acercarse */let FO=Nav.target,fd=Nav.dist;try{const b0=LSH.b&&pvB0(LSH.b,xB);if(b0&&!b0.isEmpty()){const bb=b0.clone();bb.min.z=Math.min(bb.min.z,0);const pd=Math.max(1,bb.getSize(new V3()).length()*0.02);bb.expandByScalar(pd);if(!bb.containsPoint(Nav.target)){const bk=Nav.back(),o=Nav.target.clone().addScaledVector(bk,Nav.ortho?Math.max(Nav.dist,bb.getSize(new V3()).length()*2):Nav.dist),hit=new THREE.Ray(o,bk.clone().negate()).intersectBox(bb,new V3());FO=hit||bb.clampPoint(Nav.target,new V3());fd=Math.max(1,FO.distanceTo(o));{const sh=shCenterHit();if(sh){FO=sh[0];fd=Math.max(1,sh[1]);}}}}}catch(e){}try{const r2=shFocusFix(FO,fd);if(r2){FO=r2[0];fd=r2[1];}}catch(e){}let view=Nav.ortho?(Nav.vh||Nav.dist)*1.2:fd*Math.max(1,Nav.tanH()*(Nav.aspect||1.4)*2.2);
  /* tamaños escalonados (para que no parpadee al hacer zoom) y nunca mayor que la escena */
- let Rs=full<=view*4?full:Math.min(full,Math.max(200,Math.pow(1.3,Math.ceil(Math.log(Math.max(1,view*2))/Math.log(1.3)))));
+ let Rs=full<=view*2.2?full:Math.min(full,Math.max(200,Math.pow(1.3,Math.ceil(Math.log(Math.max(1,view*2))/Math.log(1.3)))));
  const ms=SUN.shadow.mapSize.x||2048,tex=2*Rs/ms,v=LSH.v,/* los mismos ejes que usa la cámara de sombras (mira al objetivo con «arriba» = Y): solo así el ajuste a la rejilla coincide con los puntos reales del mapa y la sombra no baila al mover la vista */up=Math.abs(v.y)<0.999?new V3(0,1,0):new V3(0,0,1),ax=new V3().crossVectors(up,v).normalize(),ay=new V3().crossVectors(v,ax).normalize();
  /* centro: lo que se mira, ajustado a la rejilla de píxeles del mapa para que la sombra no tiemble al desplazar */
  const T=Rs>=full?Lc:FO,cx=Math.round(T.dot(ax)/tex)*tex,cy=Math.round(T.dot(ay)/tex)*tex,cz=Lc.dot(v);const pvB=xB;const k=Rs.toFixed(1)+'|'+cx.toFixed(1)+'|'+cy.toFixed(1)+(pvB?'|'+[pvB.min.x,pvB.min.y,pvB.min.z,pvB.max.x,pvB.max.y,pvB.max.z].map(q=>Math.round(q/25)).join(','):'');if(k===LSH.k) return;LSH.k=k;
@@ -4930,7 +4930,7 @@ const Nav={
  /* velocidad de desplazamiento: la del punto que hay bajo el cursor, con tope por si es el horizonte. El tope ya no depende solo del centro de órbita: si ese centro se había quedado pegado a la cámara (archivos antiguos), desplazar casi no movía nada */
  pan(dx,dy,depthPt){if(this._pbV!==window.__mv){this._pbV=window.__mv;try{const b=App.model.bounds();this._pbC=b&&isFinite(b.min.x)?b.getCenter(new V3()):null;}catch(e){this._pbC=null;}}const wt=Math.max(this.wpp(this.target),this._pbC?this.wpp(this._pbC):0),w=Math.min(this.wpp(depthPt),wt*1.25);this.target.addScaledVector(this.right(),-dx*w).addScaledVector(this.up(),dy*w);this.update();},
  orthoWorld(ndc){return this.target.clone().addScaledVector(this.right(),ndc.x*this.vh/2*this.aspect).addScaledVector(this.up(),ndc.y*this.vh/2);},
- zoomAt(ndc,f,P){
+ zoomAt(ndc,f,P){try{navSane();}catch(e){}
   if(this.ortho){const w1=this.orthoWorld(ndc);this.vh=clamp(this.vh*f,1,5e5);const w2=this.orthoWorld(ndc);this.target.add(w1.sub(w2));}
   else{/* al acercar hacia un punto lejano, el centro de la cámara se iba pegando a ella hasta 1 mm y la rueda ya no acercaba más (y la sombra se calculaba solo alrededor de la cámara): si el centro queda muy por delante del punto, se recoloca en el camino hacia él, sin mover la cámara */if(f<1&&P){try{const p0=this.pos(),fw0=this.fwd(),dP=P.clone().sub(p0).dot(fw0);if(dP>3&&this.dist*f<dP*0.03){const nd=dP*0.35;this.target.copy(p0).addScaledVector(fw0,nd);this.dist=nd;}}catch(e){}}if((f<1&&this.dist*f<1)||(f>1&&this.dist*f>3e5)) return;const p=this.pos();
    const np=P.clone().add(p.sub(P).multiplyScalar(f)), nt=P.clone().add(this.target.clone().sub(P).multiplyScalar(f));
@@ -18629,7 +18629,7 @@ function exportPNG(){const done=hiRender();cv.toBlob(b=>{done();if(b) offerDownl
 function exportLastRec(){if(!App.lastRec){toast(t('toast_norec'));return;}offerDownload(App.lastRec.id+'.json',JSON.stringify(App.lastRec));}
 $('#fileModel').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;
  let d=null;try{d=JSON.parse(await f.text());if(d.format!=='INFOGEO3D'||!d.model) throw 0;}catch(_){toast(t('toast_bad'));return;}
- ofAsk(f.name,()=>{try{App.hist.exec('load',{model:d.model});App.fileName=fnClean(f.name)||App.fileName;App._savedLen=App.hist.u.length;if(d.camera) Nav.setState(d.camera);updateViewUI();}catch(_){toast(t('toast_bad'));}});});
+ ofAsk(f.name,()=>{try{App.hist.exec('load',{model:d.model});App.fileName=fnClean(f.name)||App.fileName;App._savedLen=App.hist.u.length;if(d.camera) Nav.setState(d.camera);updateViewUI();setTimeout(()=>{try{navSane();}catch(x){}},400);}catch(_){toast(t('toast_bad'));}});});
 $('#fileRec').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;
  try{const d=JSON.parse(await f.text());if(d.format!=='INFOGEO3D-REC'||!d.events) throw 0;App.sessionRecs.unshift(d);Player.open(d);}catch(_){toast(t('toast_bad'));}});
 
@@ -21994,6 +21994,36 @@ const ofEsc=x=>String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(
 function ofAsk(name,go,top){if(!unsavedWork()){go();return;}const md=$('#modal');md.style.zIndex=top?'450':'';const q=s=>t(s).replace(/"/g,'&quot;');
  openModal(`<h3 style="margin:0 0 8px">${t('nf_title')}</h3><p style="margin:0 0 14px">${t('of_txt').replace('{n}',ofEsc(name))}</p><div class="foot"><button class="pbtn ghost" id="nfCancel" data-tip-text="${q('of_tt_c')}">${t('nf_cancel')}</button><button class="pbtn ghost" id="nfNo" data-tip-text="${q('of_tt_n')}">${t('nf_no')}</button><button class="pbtn" id="nfYes" data-tip-text="${q('of_tt_y')}">${t('nf_yes')}</button></div>`);
  $('#nfCancel').onclick=()=>{snd();closeModal();};$('#nfNo').onclick=()=>{closeModal();go();};$('#nfYes').onclick=()=>{closeModal();saveModel(go);};}
+
+/* ===================== v0.164.6: la sombra se centra en lo que se ve en el centro de la pantalla =====================
+   Tras acercarse mucho con la rueda, el punto al que «mira» la cámara puede quedar muy lejos, fuera de la escena (incluso bajo el suelo).
+   Antes la zona de sombras se centraba donde la línea de la vista entraba en la caja de la escena (en el aire): la zona quedaba
+   desplazada y la sombra desaparecía en parte, o se hacía enorme y salía a escalones. Ahora se centra en la primera superficie
+   que hay en el centro de la pantalla (una pieza o el suelo). */
+const SHC={k:'',r:null};
+function shCenterHit(){if(Nav.ortho) return null;const cp=Nav.pos(),fw=Nav.fwd().normalize(),k=[cp.x,cp.y,cp.z,fw.x*1e4,fw.y*1e4,fw.z*1e4].map(v=>Math.round(v)).join(',');if(k===SHC.k) return SHC.r;SHC.k=k;let r=null;
+ try{const rc=new THREE.Raycaster(cp.clone(),fw.clone());const h=pickHits(rc);if(h.length) r=[h[0].point.clone(),h[0].distance];}catch(e){}
+ if(!r&&fw.z<-1e-4&&cp.z>0){const t=-cp.z/fw.z;r=[cp.clone().addScaledVector(fw,t),t];}
+ SHC.r=r;return r;}
+
+/* ===================== v0.164.6: el centro de la cámara no se escapa de la escena =====================
+   Acercando y alejando con la rueda hacia puntos distintos, el punto al que «mira» la cámara podía irse muy lejos, detrás de la escena
+   (a cientos de metros, incluso bajo el suelo), aunque la cámara siguiera cerca del modelo. Entonces la rueda ya no alejaba (se llegaba
+   al tope de distancia), la rejilla se iba con ese punto y no se veía, el plano cercano recortaba y la sombra se calculaba en otro sitio.
+   Ahora, si ese punto queda mucho más allá de la escena, se recoloca sobre lo que se ve en el centro de la pantalla, sin mover la cámara. */
+function navSane(){try{if(Nav.ortho||typeof SCN==='undefined'||!SCN||!SCN.c||!(SCN.R>0)||(typeof Tween!=='undefined'&&Tween.a)) return false;
+ const R=SCN.R;if(Nav.target.distanceTo(SCN.c)<=R*2) return false;
+ const p=Nav.pos(),fw=Nav.fwd().normalize();
+ /* lo primero que se ve en el centro de la pantalla: una pieza o el suelo */
+ let dh=null;try{const rc=new THREE.Raycaster(p.clone(),fw.clone());const h=pickHits(rc);if(h.length) dh=h[0].distance;}catch(e){}
+ if(fw.z<-1e-4&&p.z>0){const tg=-p.z/fw.z;if(dh==null||tg<dh) dh=tg;}
+ let d;
+ if(dh!=null){/* el punto está más o menos sobre lo que se ve (se trabaja en otra zona a propósito): se deja */if(dh>=Nav.dist*0.5) return false;d=dh;}
+ else{const dc=SCN.c.clone().sub(p).dot(fw);if(!(dc>-R)) return false;if(Nav.dist<=Math.max(dc,0)+R*2) return false;d=Math.max(dc,R*0.25,1);}
+ d=Math.max(d,1);Nav.target.copy(p).addScaledVector(fw,d);Nav.dist=d;Nav.update();return true;}catch(e){return false;}}
+/* al empezar a navegar con el ratón (rueda pulsada o botón derecho), y al arrancar con una cámara guardada */
+try{cv.addEventListener('pointerdown',e=>{if(e.button===1||e.button===2) navSane();},true);}catch(e){}
+setTimeout(()=>{try{navSane();}catch(e){}},1500);
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
