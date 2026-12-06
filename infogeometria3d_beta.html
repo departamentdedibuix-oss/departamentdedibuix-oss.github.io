@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.161.2-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.161.3-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.161.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.161.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.161.2', APP='infoGEOMETRIA3D';
+const VERSION='0.161.3', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -6521,7 +6521,7 @@ Tools.list.scale={vcbKey:'vcb_scale',
   const k=this.k(),A=this.anchor();polys.push(...xfPolys(this.M(k)),{pts:[A,MX.ap(this.M(k),this.g.p)],col:AMARILLO,w:1.8});
   return {polys,snapOnly:1,away,grips:[{p:MX.ap(this.M(k),this.g.p),hot:true},{p:A,anchor:true}],measure:'× '+String(k).replace('.',lang==='en'?'.':','),label:t(this.ctr?'i_sc_ctr':'i_sc_opp')};},
  hint(){return this.g?'h_scale3':Sel.size()?'h_scale2':'h_scale1';}};
-Tools.list.extrude={vcbKey:'vcb_dist',lastD:null,lastF:null,tEnd:0,surfOf(fid){return surfaceOf(fid);},
+Tools.list.extrude={vcbKey:'vcb_dist',lastD:null,lastF:null,tEnd:0,surfOf(fid){return facetMode()?[fid]:surfaceOf(fid);},
  start(){this.ln=null;this.f=null;this.sides=undefined;this.back=undefined;this.front=undefined;this.snapLbl='';this.P0=null;this.snap=null;this.liveD=null;Inf.skipV=null;Inf.anchor=null;Inf.plane=null;Inf.lock=null;if(App.preview){App.preview=null;rebuildModel();}},busy(){return this.f!=null||!!this.ln;},
  move(e){if(this.ln) return;if(this.f==null){this.hover=faceAt(e);if(!this.hover){const h=pickEntity(e.clientX,e.clientY);this.hovL=h&&h.t==='e'?h.id:null;}else this.hovL=null;return;}this.live();},
  /* línea o spline suelta: se levanta un muro sin grosor, en perpendicular a su plano (en vertical si está en el suelo) */
@@ -7441,7 +7441,7 @@ function edgeRun(id){const m=App.model;/* primero la curva con nodos: un trozo s
 function clickSelect(e,count){let hit=pickEntity(e.clientX,e.clientY);const mode=selMode(e),m=App.model;
  /* el triedro: su marco, si no hay una arista más cerca; o el interior de un plano, si no hay ninguna pieza bajo el cursor */if(!App.ctx&&(((!hit||hit.t!=='e')&&labPick(e.clientX,e.clientY))||(!hit&&labPick(e.clientX,e.clientY,true)))){Sel.apply({lab:true},mode);snd();return;}
  /* con la topología a la vista, un clic sobre una de sus líneas (arista suave) cuenta como clic en la superficie, no en esa línea */
- if(hit&&hit.t==='e'&&S.faceStyle!=='wire'&&!S.xray&&!S.hidGeo&&!S.triView){const ed=m.e.get(hit.id);if(ed&&ed.faces.size===2&&isSoft(m,ed)) hit={t:'f',id:[...ed.faces][0]};}
+ if(hit&&hit.t==='e'&&S.faceStyle!=='wire'&&!S.xray&&!facetMode()){const ed=m.e.get(hit.id);if(ed&&ed.faces.size===2&&isSoft(m,ed)) hit={t:'f',id:[...ed.faces][0]};}
  /* doble clic en un grupo: se entra a editarlo, pero no si se está sumando o quitando (Ctrl, Mayús): eso son dos clics seguidos */
  if(hit&&hit.t==='i'&&count===2&&mode==='replace'){enterEdit(hit.id);return;}
  if(!hit&&App.ctx&&mode==='replace'){Sel.clear();exitEdit();return;}
@@ -7449,8 +7449,8 @@ function clickSelect(e,count){let hit=pickEntity(e.clientX,e.clientY);const mode
  let items;
  if(count>=3) items=connectedOf(hit);
  else if(hit.t==='i') items={i:[hit.id]};
- else if(count===2){if(hit.t==='f'){const F=surfaceOf(hit.id),E=new Set();for(const id of F) for(const eid of m.f.get(id).edges) if(!isSoft(m,m.e.get(eid))) E.add(eid);items={f:F,e:[...E]};}else{const ed=m.e.get(hit.id);items={e:edgeRun(hit.id),f:[...ed.faces]};}}
- else items=hit.t==='e'?{e:edgeRun(hit.id)}:hit.t==='i'?{i:[hit.id]}:{f:surfaceOf(hit.id)};
+ else if(count===2){if(hit.t==='f'){const F=facetMode()?[hit.id]:surfaceOf(hit.id),E=new Set();for(const id of F) for(const eid of m.f.get(id).edges) if(!isSoft(m,m.e.get(eid))) E.add(eid);items={f:F,e:[...E]};}else{const ed=m.e.get(hit.id);items={e:edgeRun(hit.id),f:[...ed.faces]};}}
+ else items=hit.t==='e'?{e:edgeRun(hit.id)}:hit.t==='i'?{i:[hit.id]}:{f:facetMode()?[hit.id]:surfaceOf(hit.id)};
  Sel.apply(items,mode);snd();R('sel',{how:['click','double','triple'][Math.min(count,3)-1],mode,hit:hit.t,e:Sel.e.size,f:Sel.f.size});}
 function segRect(a,b,r){const ins=p=>p.x>=r.x0&&p.x<=r.x1&&p.y>=r.y0&&p.y<=r.y1;if(ins(a)||ins(b)) return true;
  const C=[[r.x0,r.y0],[r.x1,r.y0],[r.x1,r.y1],[r.x0,r.y1]];
@@ -7590,7 +7590,7 @@ function curvePiece(id){const m=App.model,c=curveOfEdge(id);if(!c) return [id];c
 /* lo que va a cambiar la goma con Ctrl / Mayús / Ctrl+Mayús se ve antes de soltar: naranja suavizar, morado ocultar, celeste deshacer */
 const ERV={g:null};function ervLeg(on){let d=document.getElementById('ervleg');if(!on){if(d) d.style.display='none';return;}if(!d){d=document.createElement('div');d.id='ervleg';document.body.appendChild(d);}const r=cv.getBoundingClientRect(),c=!eraseMods?'#ff3b30':eraseMods===1?'#ff9a2e':eraseMods===2?'#b04dff':'#2ec8ff';d.style.cssText=`position:fixed;left:${r.left+12}px;top:${r.top+44}px;z-index:24;pointer-events:none;background:rgba(8,16,26,.85);color:#e8eef5;font:600 12px/1.3 system-ui,sans-serif;padding:5px 10px;border-radius:8px;display:flex;gap:8px;align-items:center`;d.innerHTML=`<i style='display:inline-block;width:22px;height:4px;border-radius:2px;background:${c}'></i>${t(!eraseMods?'x_er_del':eraseMods===1?'x_er_soft':eraseMods===2?'x_er_hide':'x_er_unsoft')}`;}
 function ervClear(){ervLeg(false);if(ERV.g){scene.remove(ERV.g);ERV.g.traverse(o=>{o.geometry&&o.geometry.dispose&&o.geometry.dispose();});ERV.g=null;}D();}
-function ervDraw(){ervClear();if(!eraseStroke||!eraseStroke.size) return;const m=App.model,arr=[];for(const id of eraseStroke){if(typeof id!=='number') continue;const ed=m.e.get(id);if(!ed) continue;const a=m.pos(ed.a),b=m.pos(ed.b);arr.push(a.x,a.y,a.z,b.x,b.y,b.z);}if(!arr.length) return;const col=!eraseMods?0xff3b30:eraseMods===1?0xff9a2e:eraseMods===2?0xb04dff:0x2ec8ff;if(!ERV.mt) ERV.mt={};if(!ERV.mt[col]) ERV.mt[col]=lmat({color:col,linewidth:4,depthTest:false,transparent:true});ERV.mt[col].resolution.copy(MV.edgeMat.resolution);const l=segs(arr,ERV.mt[col]);l.renderOrder=60;const g=new THREE.Group();g.add(l);scene.add(g);ERV.g=g;ervLeg(true);D();}
+function ervDraw(){ervClear();if(!eraseStroke||!eraseStroke.size) return;const m=App.model,arr=[];for(const id of eraseStroke){if(typeof id!=='number') continue;const ed=m.e.get(id);if(!ed) continue;const a=m.pos(ed.a),b=m.pos(ed.b);arr.push(a.x,a.y,a.z,b.x,b.y,b.z);}if(!arr.length) return;const col=!eraseMods?0xff3b30:eraseMods===1?0xff9a2e:eraseMods===2?0xb04dff:0x2ec8ff;if(!ERV.mt) ERV.mt={};if(!ERV.mt[col]) ERV.mt[col]=lmat({color:col,linewidth:2.2,depthTest:false,transparent:true});ERV.mt[col].resolution.copy(MV.edgeMat.resolution);const l=segs(arr,ERV.mt[col]);l.renderOrder=60;const g=new THREE.Group();g.add(l);scene.add(g);ERV.g=g;ervLeg(true);D();}
 function markErase(e){try{return markErase0(e);}finally{try{ervDraw();}catch(x){}}}
 function markErase0(e){{const di=dimAt(e.clientX,e.clientY);if(di>=0){App.dimSel=-1;App.dimHot=-1;App.hist.exec('dim',{del:di});toastOnce(t('toast_dimdel'));snd('lo');D();return;}}const h=pickEntity(e.clientX,e.clientY);if(!h) return;const k=h.t==='i'?'i'+h.id:h.id;/* arrastrando la goma, un grupo solo se borra al pasar por una de sus aristas, no por encima de sus caras; y si el trazo ya va borrando líneas sueltas, no se lleva grupos */if(h.t==='i'&&(eraseStroke.size&&h.face||[...eraseStroke].some(x=>typeof x==='number'))) return;if(h.t==='i'&&eraseMods){toastOnce(t('toast_er_grp'));return;}if((h.t==='e'||h.t==='i')&&!eraseStroke.has(k)){/* un arco o un círculo es una sola entidad: se borra entero (para borrar un tramo, antes «Explotar curva») */const ids=h.t==='e'?curvePiece(h.id):null;if(ids){for(const id of ids) eraseStroke.add(id);}else{eraseStroke.add(k);Sel.apply({i:[h.id]},'add');}}}
 function toolDown(e){const ic=Inf.cur=infer(e.clientX,e.clientY);const st=Tools.cur.down(e,ic);
@@ -14777,7 +14777,21 @@ function trapWs(m,f,t){if(!f||f.loops.length!==1||f.loops[0].length!==4) return 
 /* discontinuas que se cruzan en los vértices: en cada arista el trazo empieza y acaba con medio trazo centrado en el vértice (el dibujo se ajusta al largo de la arista) */
 {const P=LineSegments2.prototype,A0=P.computeLineDistances;P.computeLineDistances=function(){const M=this.material,F=this.userData&&this.userData.dfit;if(!F||!M||!M.dashed) return A0.call(this);const g=this.geometry,A=g.attributes.instanceStart,B=g.attributes.instanceEnd;if(!A||!B) return this;
  const n=A.count,d=new Float32Array(2*n),dl=+M.dashSize||1,p=dl+(+M.gapSize||1);
- for(let i=0;i<n;i++){const L=Math.hypot(B.getX(i)-A.getX(i),B.getY(i)-A.getY(i),B.getZ(i)-A.getZ(i)),k=Math.max(F,Math.round((L-dl)/p));d[2*i]=0;d[2*i+1]=k*p+dl;}
+ /* las curvas (muchos tramos cortos que siguen casi rectos) se encadenan: la discontinua corre seguida por toda la curva, con trazos iguales; si la curva es cerrada (un círculo) el dibujo da la vuelta sin salto. Las esquinas (giro grande) no se encadenan: ahí cada arista sigue con su trazo centrado en el vértice */
+ const PA=[],PB=[],Ls=new Float64Array(n);for(let i=0;i<n;i++){PA[i]=[A.getX(i),A.getY(i),A.getZ(i)];PB[i]=[B.getX(i),B.getY(i),B.getZ(i)];Ls[i]=Math.hypot(PB[i][0]-PA[i][0],PB[i][1]-PA[i][1],PB[i][2]-PA[i][2]);}
+ const fit1=i=>{const k=Math.max(F,Math.round((Ls[i]-dl)/p));d[2*i]=0;d[2*i+1]=k*p+dl;};
+ const q=100,key=P=>Math.round(P[0]*q)+','+Math.round(P[1]*q)+','+Math.round(P[2]*q),VX=new Map();
+ for(let i=0;i<n;i++){if(!(Ls[i]>1e-6)) continue;for(const e of [0,1]){const k=key(e?PB[i]:PA[i]);let a=VX.get(k);if(!a) VX.set(k,a=[]);a.push(2*i+e);}}
+ const lk=new Int32Array(2*n).fill(-1),out=h=>{const i=h>>1,P=h&1?PB[i]:PA[i],Q=h&1?PA[i]:PB[i],L=Ls[i];return [(Q[0]-P[0])/L,(Q[1]-P[1])/L,(Q[2]-P[2])/L];};
+ for(const a of VX.values()){if(a.length!==2||(a[0]>>1)===(a[1]>>1)) continue;const u=out(a[0]),w=out(a[1]);if(u[0]*w[0]+u[1]*w[1]+u[2]*w[2]<-0.8){lk[a[0]]=a[1];lk[a[1]]=a[0];}}
+ const done=new Uint8Array(n);
+ for(let i0=0;i0<n;i0++){if(done[i0]) continue;if(!(Ls[i0]>1e-6)){fit1(i0);done[i0]=1;continue;}
+  let h=2*i0,g=0,closed=false;while(lk[h]>=0&&g++<n){const hp=lk[h]^1;if((hp>>1)===i0){closed=true;break;}h=hp;}if(closed) h=2*i0;
+  const ch=[];let c=h;g=0;while(g++<=n){const i=c>>1;if(done[i]) break;done[i]=1;ch.push(c);const nx=lk[c^1];if(nx<0) break;c=nx;}
+  if(ch.length<2){for(const c2 of ch) fit1(c2>>1);continue;}
+  let T=0;for(const c2 of ch) T+=Ls[c2>>1];
+  const k=closed?Math.max(1,Math.round(T/p)):Math.max(F,Math.round((T-dl)/p)),sc=(closed?k*p:k*p+dl)/T;
+  let cum=0;for(const c2 of ch){const i=c2>>1,L=Ls[i]*sc;if(c2&1){d[2*i+1]=cum;d[2*i]=cum+L;}else{d[2*i]=cum;d[2*i+1]=cum+L;}cum+=L;}}
  const IB=new THREE.InstancedInterleavedBuffer(d,2,1);g.setAttribute('instanceDistanceStart',new THREE.InterleavedBufferAttribute(IB,1,0));g.setAttribute('instanceDistanceEnd',new THREE.InterleavedBufferAttribute(IB,1,1));return this;};}
 
 
@@ -19202,7 +19216,7 @@ const P6=[];P6.push({demo:'sombras',t:'<b>Mira:</b> tres formas de ver mejor lo 
  P6.push({re:0,hs:'[data-tp="shadows"]',t:'<b>Ahora tú.</b> Abre el panel de <b>Sombras</b>, a la derecha.',w:{poll:()=>{const T=trayState();return T.open&&T.tab==='shadows';}}});
  P6.push({hs:'label:has(> input[data-tact="tog:shadows"])',t:'Marca <b>solo «Mostrar sombras»</b>. Lo demás déjalo <b>desmarcado</b>.',why:'Con «Mostrar sombras» basta para entender la luz, y el portátil va más suelto.',init:()=>{window.LSHL.lite();if(S.shadows){setShadows(false);try{lightRefresh();trayLater();}catch(e){}}},w:{poll:()=>!!S.shadows&&!S.ao&&S.penumbra===false&&S.edgeSh!==true}});
  P6.push({hs:'.tp[data-p="shadows"]',t:'Ahora <b>cambia la dirección de la luz</b> y mira cómo se mueven las sombras.',why:'Las demás opciones no hace falta tocarlas.',init:m=>{m.l0=[S.lightMode,S.lightAz,S.lightAlt,S.sunHour,S.sunMonth].join();},w:{poll:m=>[S.lightMode,S.lightAz,S.lightAlt,S.sunHour,S.sunMonth].join()!==m.l0&&!window.__lDrag}});
- P6.push({hs:'[data-tog="showHidden"]',keys:['t'],kcap:'Tecla <b>T</b>: estilos',t:'Activa la <b>topología</b>: pulsa este botón de arriba (o la tecla <kbd>T</kbd> hasta que salga «Topología»: la T pasa por los estilos uno a uno).',init:m=>{if(S.topoT) toggleOpt('showHidden');},w:{poll:()=>!!S.topoT}});
+ P6.push({hs:'[data-tog="showHidden"]',keys:['t'],kcap:'Tecla <b>T</b>: estilos',t:'Activa la <b>topología</b>: pulsa este botón de arriba (o la tecla <kbd>T</kbd> hasta que salga «Quads»: la T pasa por los estilos uno a uno).',init:m=>{if(S.topoT) toggleOpt('showHidden');},w:{poll:()=>!!S.topoT}});
  P6.push({t:'Esto es la <b>topología</b>: la malla de caras con la que está hecha cada superficie curva. En la esfera la forman <b>paralelos y meridianos</b>; en el cilindro y el cono, las <b>generatrices</b> que van de la base hacia arriba. El prisma y la pirámide no tienen: cada cara es una sola cara plana.',why:'Se quita con el mismo botón.',w:{manual:1}});
  P6.push({hs:'[data-tog="backEdges"]',keys:['t'],kcap:'Tecla <b>T</b>: estilos',t:'Ahora las <b>líneas ocultas</b>: pulsa este botón (o la tecla <kbd>T</kbd> hasta que salgan).',init:m=>{if(S.backEdges) toggleOpt('backEdges');},w:{poll:()=>!!S.backEdges}});
  P6.push({t:'Las <b>líneas ocultas</b> son las aristas que quedan detrás de los cuerpos: ahora se ven <b>discontinuas</b>, como en el dibujo técnico.',why:'Se quitan con el mismo botón.',w:{manual:1}});
@@ -21051,6 +21065,31 @@ function secPanelPos(){const el=SEC.panel;if(!el||el.style.display==='none') ret
  for(const c of document.querySelectorAll('.ltcol,#ltbpro,#ltbpro2')){if(!c.offsetParent) continue;const r=c.getBoundingClientRect();if(r.width<4||r.height<4) continue;if(r.right>P.left+L0-2&&r.left<P.left+L0+200) L0=Math.max(L0,r.right-P.left+10);}
  const v=Math.round(L0)+'px';if(el.style.left!==v) el.style.left=v;}
 {const SP0=secPanel;secPanel=function(){const r=SP0.apply(this,arguments);try{secPanelPos();}catch(x){}return r;};}
+
+/* ===== v0.161.3: Quads y Tris ===== */
+Object.assign(L,{v_hidden:['Quads','Quads','Quads'],s_tri:['Tris','Tris','Tris'],
+ tt_topo:['Muestra la malla de las superficies curvas (sus caras de 4 lados). En este modo un clic coge una sola cara, y la puedes extruir; con <kbd>Ctrl</kbd> sumas más.','Mostra la malla de les superfícies corbes (les seues cares de 4 costats). En aquest mode un clic agafa una sola cara, i la pots extrudir; amb <kbd>Ctrl</kbd> en sumes més.','Shows the mesh of curved surfaces (its 4-sided faces). In this mode a click picks a single face, and you can extrude it; <kbd>Ctrl</kbd> adds more.'],
+ tt_tri:['Muestra los triángulos de la malla. En este modo, la cara que tocas se parte en sus triángulos de verdad: puedes coger un triángulo, extruirlo o borrar sus diagonales (también el abanico de una tapa).','Mostra els triangles de la malla. En aquest mode, la cara que toques es parteix en els seus triangles de veritat: pots agafar un triangle, extrudir-lo o esborrar les seues diagonals (també el ventall d’una tapa).','Shows the mesh triangles. In this mode the face you touch is split into its real triangles: you can pick a triangle, extrude it or erase its diagonals (also the fan of a cap).'],
+ md_s_hgeo:['Enseña en discontinua las aristas suavizadas de las superficies curvas. En este modo un clic coge una sola cara (no toda la superficie), y la puedes extruir; con <kbd>Ctrl</kbd> sumas más.','Mostra en discontínua les arestes suavitzades de les superfícies corbes. En aquest mode un clic agafa una sola cara (no tota la superfície), i la pots extrudir; amb <kbd>Ctrl</kbd> en sumes més.','Shows the softened edges of curved surfaces as dashed lines. In this mode a click picks a single face (not the whole surface), and you can extrude it; <kbd>Ctrl</kbd> adds more.'],
+ x_er_topo:['Quads: ver las aristas suaves y ocultas','Quads: veure les arestes suaus i ocultes','Quads: show soft and hidden edges'],
+ kb_sty:['Estilos: Rayos X → Rayos X en color → Líneas ocultas → Geometría oculta → Quads → Tris → normal (Mayús+T: hacia atrás)','Estils: Raigs X → Raigs X en color → Línies ocultes → Geometria oculta → Quads → Tris → normal (Majús+T: cap arrere)','Styles: X-ray → X-ray in colour → Hidden lines → Hidden geometry → Quads → Tris → normal (Shift+T: backwards)'],
+ cmd_trif:['Partir en triángulos','Partir en triangles','Split into triangles'],
+ x_sty:['T: pasa por los seis estilos (Rayos X, Rayos X en color, Líneas ocultas, Geometría oculta, Quads, Tris) y vuelve al normal · Mayús+T: hacia atrás','T: passa pels sis estils (Raigs X, Raigs X en color, Línies ocultes, Geometria oculta, Quads, Tris) i torna al normal · Majús+T: cap arrere','T: cycles the six styles (X-ray, X-ray in colour, Hidden lines, Hidden geometry, Quads, Tris) and back to normal · Shift+T: backwards'],
+ c_topocol:['Color de los Quads (tecla T)','Color dels Quads (tecla T)','Quads colour (T key)'],c_topoop:['Intensidad de los Quads','Intensitat dels Quads','Quads intensity']});
+const facetMode=()=>!!(S.hidGeo||S.topoT||S.triView);
+/* partir caras en sus triángulos: las aristas nuevas quedan suaves y de diagonal (a la vista normal no cambia nada) */
+Model.prototype.triFaces=function(ids){let n=0;for(const fid of ids||[]){const F=this.f.get(fid);if(!F||(F.loops.length===1&&F.loops[0].length<=3)) continue;let T;try{T=triFace(this,F);}catch(e){continue;}
+  const tri=[];let bad=false;for(const t of T){const q=t.map(p=>this._vfind(p.x,p.y,p.z));if(q.some(x=>x==null)||new Set(q).size<3){bad=true;break;}tri.push(q);}if(bad||tri.length<2) continue;
+  const mat=F.mat,hid=F.hid,old=new Set(F.edges),N=F.normal.clone();this.removeFace(fid);
+  for(let [a,b,c] of tri){const pa=this.pos(a),pb=this.pos(b),pc=this.pos(c);if(new V3().subVectors(pb,pa).cross(new V3().subVectors(pc,pa)).dot(N)<0) [b,c]=[c,b];const id=this.face([[a,b,c]]);const G=id!=null&&this.f.get(id);if(!G) continue;if(mat) G.mat={...mat};if(hid) G.hid=true;for(const eid of G.edges){if(old.has(eid)) continue;const e=this.e.get(eid);if(e){e.soft=true;e.diag=true;e.hard=false;}}}
+  n++;}
+ if(!n) throw new Error('trif');return n;};
+CMDS.trif={key:'cmd_trif',apply:(m,p)=>{m.triFaces(p.f);}};
+/* en Tris: la cara (suelta) que hay bajo el cursor se parte antes de que la herramienta la use */
+function triAt(cx,cy){if(!S.triView||App.mode!=='edit'||S.faceStyle==='wire') return false;try{ray.setFromCamera(ndcOf(cx,cy),Nav.camera);const h=pickHits(ray);if(!h.length) return false;const tag=MV.triFace[h[0].faceIndex];if(typeof tag!=='number') return false;const F=App.model.f.get(tag);if(!F||(F.loops.length===1&&F.loops[0].length<=3)) return false;
+ App.hist.exec('trif',{f:[tag]});return true;}catch(e){console.warn(e);return false;}}
+cv.addEventListener('pointerdown',e=>{if(e.button!==0||!S.triView||App.mode!=='edit') return;if(!['select','eraser','extrude'].includes(App.tool)) return;if(App.tool==='extrude'){const T=Tools.cur;if(!T||T.f!=null||T.ln) return;}triAt(e.clientX,e.clientY);},true);
+{const ME0=markErase0;markErase0=function(e){if(S.triView&&eraseStroke) triAt(e.clientX,e.clientY);return ME0.apply(this,arguments);};}
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
