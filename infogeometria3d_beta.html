@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.165.2-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.165.3-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.165.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.165.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.165.2', APP='infoGEOMETRIA3D';
+const VERSION='0.165.3', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4350,7 +4350,7 @@ function revSil(R,eye,fw){/* puntos de tangencia sobre la base vistos desde el o
 function edgeC(){const c=S.edgeC!=null?+S.edgeC:DEF.edgeC;return Math.max(c,S.edge);}
 /* dirección de la vista para el contorno: en las oblicuas, la de los rayos de proyección (cizallados), no la de la cámara */
 function silFwd(){const f=Nav.fwd();try{if(typeof oblActive==='function'&&oblActive()){const sh=oblSh(),v=Nav.back().addScaledVector(Nav.right(),-sh[0]).addScaledVector(Nav.up(),-sh[1]).normalize();return v.negate();}}catch(e){}return f;}
-function updSil(){if(!SIL.mat){SIL.mat=lmat({color:0xf2f5fa,linewidth:edgeC(),polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-5});}SIL.mat.color.set(MV.edgeMat.color);SIL.mat.linewidth=edgeC();/* grosor 0 = sin aristas ni contorno */SIL.mat.visible=edgeC()>0;MV.edgeMat.visible=S.edge>0;if(!SIL.l){SIL.l=new LineSegments2(new LineSegmentsGeometry(),SIL.mat);SIL.l.frustumCulled=false;SIL.l.renderOrder=3;scene.add(SIL.l);}
+function updSil(){if(!SIL.mat){SIL.mat=lmat({color:0xf2f5fa,linewidth:edgeC(),polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-5});}SIL.mat.color.set(MV.edgeMat.color);SIL.mat.linewidth=edgeC();/* grosor 0 = sin aristas ni contorno */{const _ne=!!S.noEdge&&S.faceStyle!=='wire';SIL.mat.visible=edgeC()>0&&!_ne;MV.edgeMat.visible=S.edge>0&&!_ne;}if(!SIL.l){SIL.l=new LineSegments2(new LineSegmentsGeometry(),SIL.mat);SIL.l.frustumCulled=false;SIL.l.renderOrder=3;scene.add(SIL.l);}
  const L=MV.soft||[];if(!L.length&&!(MV.hard||[]).length){SIL.l.visible=false;if(SIL.s) SIL.s.visible=false;if(SIL.b) SIL.b.visible=false;return;}const eye=Nav.pos(),fw=silFwd(),out=[];
  if(!SIL.s){SIL.s=new LineSegments2(new LineSegmentsGeometry(),SELV.mat);SIL.s.frustumCulled=false;SIL.s.renderOrder=6;scene.add(SIL.s);}const os=[];
  /* contorno: las aristas reales de la malla que quedan de canto (una cara mira a la cámara y la otra no). Coincide siempre con el borde del relleno, de cerca y de lejos */
@@ -7807,7 +7807,7 @@ addEventListener('keydown',e=>{
  if(ctrl&&(k==='y'||(k==='z'&&e.shiftKey))){e.preventDefault();doRedo();return;}
  if(ctrl) return;
  if(k===' '){e.preventDefault();if(Tools.cur&&Tools.cur.space&&Tools.cur.space(true,e)) return;setTool('select');/* elegir la flecha a propósito anula «repetir la última herramienta» con el botón derecho */App.lastCmd=null;}
- else if(k==='t'){styCycle(e.shiftKey?-1:1);}else if(k==='o'){toggleOpt('ghosts');toast(t('s_ghosts')+(S.ghosts?' ✓':' ✕'));}else if(k==='v') setTool('revolve');else if(k==='h') setTool('pan');
+ else if(k==='t'){styCycle(e.shiftKey?-1:1);}else if(k==='o'){toggleOpt('ghosts');toast(t('s_ghosts')+(S.ghosts?' ✓':' ✕'));}else if(k==='k'){toggleOpt('noEdge');}else if(k==='v') setTool('revolve');else if(k==='h') setTool('pan');
  else if(k==='l') setTool('line');else if(k==='r') setTool('rect');else if(k==='c') setTool('circle');else if(k==='a') setTool('arc');else if(k==='n') setTool('polygon');else if(k==='e') setTool('eraser');
  else if({m:'move',q:'rotate',s:'scale',p:'extrude',f:'offset',w:'gizmo3'}[k]) setTool({m:'move',q:'rotate',s:'scale',p:'extrude',f:'offset',w:'gizmo3'}[k]);
  else if(k==='g'||k==='u') gToggle();
@@ -8031,7 +8031,7 @@ const XRCOL_IT=()=>({i:'sXray',k:'s_xrcol',kbd:'T',chk:()=>!!S.xray&&S.xrayTint=
 function XRSW(){return {on:()=>S.xrayTint==='color',lab:()=>t('xr_sw'),tip:()=>t('xr_sw_tt'),f:()=>{S.xrayTint=S.xrayTint==='color'?'azul':'color';saveS();if(S.xray){try{rebuildModel();}catch(e){}D();}toast(t('s_xray')+' · '+t(S.xrayTint==='color'?'xr_colw':'xr_az'));}};}
 function mRefresh(m){if(!m||m.style.display!=="block") return;for(const b of m.querySelectorAll("button")){const it=b._it;if(!it) continue;if(it.ic){b.classList.toggle("mon",!!it.chk());}else if(it.chk){const mi=b.querySelector(".mi");if(mi) mi.innerHTML=it.chk()?ICON.check:"";}const w=b.querySelector(".msw");if(w&&it.sw) w.classList.toggle("on",it.sw.on());}}
 function mSw(b,sw){const w=document.createElement('span');w.className='msw'+(sw.on()?' on':'');w.innerHTML=`<small>${sw.lab()}</small><i></i>`;w.dataset.tipText=sw.tip();w.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();try{snd();}catch(x){}sw.f();w.classList.toggle('on',sw.on());});w.addEventListener('pointerdown',e=>e.stopPropagation());b.style.display='flex';b.style.alignItems='center';const kb=b.querySelector(':scope > small');if(kb){b.insertBefore(w,kb);kb.style.marginLeft='12px';}else b.appendChild(w);}
-function grpExtra(id,arr){if(id!=='styles') return arr;const i=arr.findIndex(x=>x&&x.k==='s_xray');if(i>=0){arr[i].f=()=>toggleOpt('xray');arr[i].chk=()=>!!S.xray;delete arr[i].kbd;arr[i].sw=XRSW();}const th=arr.find(x=>x&&x.k==='v_hidden');if(th) th.chk=()=>!!S.topoT;/* tres bloques: cómo se ven las caras · qué líneas se ven · lo oculto */{const ORD=['s_wire','s_xray','s_shaded','s_textured',null,'s_back','s_hgeo','v_hidden','s_tri',null,'s_ghosts'],by=k=>arr.find(x=>x&&x.k===k),used=new Set(),out=[];for(const k of ORD){if(k===null){if(out.length&&out[out.length-1]!==null) out.push(null);continue;}const it=by(k);if(it){out.push(it);used.add(it);}}const rest=arr.filter(x=>x&&!used.has(x));if(rest.length){out.push(null);out.push(...rest);}while(out.length&&out[out.length-1]===null) out.pop();return exFaces(exLines(out));}}
+function grpExtra(id,arr){if(id!=='styles') return arr;const i=arr.findIndex(x=>x&&x.k==='s_xray');if(i>=0){arr[i].f=()=>toggleOpt('xray');arr[i].chk=()=>!!S.xray;delete arr[i].kbd;arr[i].sw=XRSW();}const th=arr.find(x=>x&&x.k==='v_hidden');if(th) th.chk=()=>!!S.topoT;/* tres bloques: cómo se ven las caras · qué líneas se ven · lo oculto */{const ORD=['s_wire','s_xray','s_shaded','s_textured',null,'s_back','s_hgeo','v_hidden','s_tri',null,'s_ghosts','s_edges'],by=k=>arr.find(x=>x&&x.k===k),used=new Set(),out=[];for(const k of ORD){if(k===null){if(out.length&&out[out.length-1]!==null) out.push(null);continue;}const it=by(k);if(it){out.push(it);used.add(it);}}const rest=arr.filter(x=>x&&!used.has(x));if(rest.length){out.push(null);out.push(...rest);}while(out.length&&out[out.length-1]===null) out.pop();return exFaces(exLines(out));}}
 
 const MENUS={
  file:()=>[{i:'newf',k:'f_new',f:fileNew},{i:'open',k:'f_open',f:()=>$('#fileModel').click()},{i:'save',k:'f_save',f:saveModel},null,
@@ -8201,7 +8201,7 @@ const TB_DEF=[
  {id:'proj',key:'tb_proj',side:'t',items:[{proj:1,i:'ortho',k:'v_pcyl'}]},
  {id:'views',key:'tb_views',side:'t',collapse:1,fixed:1,cur:()=>({iso:'vIso',front:'vFront',top:'vTop',left:'vLeft',right:'vRight',back:'vBack',bottom:'vBottom'})[App.view]||'vIso',items:[{view:'iso',i:'vIso',k:'v_iso',tt:'tt_viso',kbd:'1'},{view:'front',i:'vFront',k:'v_front',kbd:'2'},{view:'top',i:'vTop',k:'v_top',kbd:'3'},{view:'left',i:'vLeft',k:'v_left',kbd:'4'},{view:'right',i:'vRight',k:'v_right',kbd:'5'},{view:'back',i:'vBack',k:'v_back',kbd:'6'},{view:'bottom',i:'vBottom',k:'v_bottom',kbd:'7'}]},
  /* estilos: un solo botón desplegable arriba con todos (el panel lateral de estilos ya no hace falta) */
- {id:'styles',key:'tb_styles',side:'t',collapse:1,fixed:1,cur:()=>({wire:'sWire',shaded:'sShaded',textured:'sTextured'})[S.faceStyle||'shaded']||'sShaded',items:[{style:'wire',i:'sWire',k:'s_wire'},{style:'shaded',i:'sShaded',k:'s_shaded'},{style:'textured',i:'sTextured',k:'s_textured'},{tog:'xray',i:'sXray',k:'s_xray',kbd:'T',sep:1,chk:()=>!!S.xray&&S.xrayTint!=='color'},{tog:'backEdges',i:'sBack',k:'s_back',kbd:'T'},{tog:'hidGeo',i:'sHGeo',k:'s_hgeo',kbd:'T'},{tog:'showHidden',i:'sTopo',k:'v_hidden',kbd:'T'},{tog:'triView',i:'sTri',k:'s_tri',kbd:'T'},{tog:'ghosts',i:'eye',k:'s_ghosts',kbd:'O'}]},
+ {id:'styles',key:'tb_styles',side:'t',collapse:1,fixed:1,cur:()=>({wire:'sWire',shaded:'sShaded',textured:'sTextured'})[S.faceStyle||'shaded']||'sShaded',items:[{style:'wire',i:'sWire',k:'s_wire'},{style:'shaded',i:'sShaded',k:'s_shaded'},{style:'textured',i:'sTextured',k:'s_textured'},{tog:'xray',i:'sXray',k:'s_xray',kbd:'T',sep:1,chk:()=>!!S.xray&&S.xrayTint!=='color'},{tog:'backEdges',i:'sBack',k:'s_back',kbd:'T'},{tog:'hidGeo',i:'sHGeo',k:'s_hgeo',kbd:'T'},{tog:'showHidden',i:'sTopo',k:'v_hidden',kbd:'T'},{tog:'triView',i:'sTri',k:'s_tri',kbd:'T'},{tog:'ghosts',i:'eye',k:'s_ghosts',kbd:'O'},{tog:'noEdge',i:'sEdge',k:'s_edges',kbd:'K',tt:'tt_sedge',chk:()=>!S.noEdge}]},
  /* las sombras van aparte, en su propio botón: no se pliegan con los estilos */
  {id:'sun',key:'tb_shadows',side:'t',items:[{tog:'shadows',i:'shadow',k:'s_shadows',tt:'tt_shadows'}]},
 ];
@@ -13972,6 +13972,7 @@ function gbFree(lb){const m=App.model,O=[];try{for(const id of m.ins.keys()){con
  try{if(m.v.size){const b=new THREE.Box3();for(const v of m.v.values()) b.expandByPoint(v);O.push(b);}}catch(e){}
  const w=lb[3]-lb[0],d=lb[4]-lb[1],gap=Math.max(60,Math.max(w,d)*0.25),st=Math.max(w,d)+gap,t0=[Math.round(Nav.target.x/10)*10,Math.round(Nav.target.y/10)*10];
  const free=(x,y)=>{const x0=x+lb[0]-gap/2,x1=x+lb[3]+gap/2,y0=y+lb[1]-gap/2,y1=y+lb[4]+gap/2;return !O.some(b=>b.max.x>x0&&b.min.x<x1&&b.max.y>y0&&b.min.y<y1);};
+ {const c0=[-Math.round((lb[0]+lb[3])/20)*10,-Math.round((lb[1]+lb[4])/20)*10];if(free(c0[0],c0[1])) return [c0[0],c0[1],0];}/* v0.165.3: el origen, si está libre, es el centro de lo que se inserta */
  if(free(t0[0],t0[1])) return [t0[0],t0[1],0];
  for(let r=1;r<40;r++) for(let i=-r;i<=r;i++) for(const [a,c] of [[i,-r],[i,r],[-r,i],[r,i]]){const x=t0[0]+a*st,y=t0[1]+c*st;if(free(x,y)) return [Math.round(x/10)*10,Math.round(y/10)*10,0];}
  return [t0[0],t0[1],0];}
@@ -14946,7 +14947,7 @@ async function vnGen(){const el=document.getElementById('cscard'),st=el&&el.quer
 /* sitio libre DENTRO de la rejilla (20 × 20 m centrada en el origen): el más cercano al centro de la vista que no pise nada */
 function vnFree(w,h){const O=[],H=10000,m=App.model;try{for(const id of m.ins.keys()){const b=bodyBox({t:'i',id});if(b) O.push(b.b);}}catch(e){}
  try{if(m.v.size){const b=new THREE.Box3();for(const v of m.v.values()) b.expandByPoint(v);O.push(b);}}catch(e){}
- const gap=300,hx=Math.max(0,H-w/2-100),hy=Math.max(0,H-h/2-100),t0=[Nav.target.x,Nav.target.y],C=[];
+ const gap=300,hx=Math.max(0,H-w/2-100),hy=Math.max(0,H-h/2-100),t0=[0,0],C=[];/* v0.165.3: lo más cerca del origen */
  for(let x=-hx;x<=hx+1;x+=250) for(let y=-hy;y<=hy+1;y+=250) C.push([x,y,Math.hypot(x-t0[0],y-t0[1])]);C.sort((a,b)=>a[2]-b[2]);
  const hit=(x,y)=>O.some(b=>b.max.x>x-w/2-gap&&b.min.x<x+w/2+gap&&b.max.y>y-h/2-gap&&b.min.y<y+h/2+gap);
  for(const [x,y] of C) if(!hit(x,y)) return [Math.round(x/10)*10,Math.round(y/10)*10];
@@ -18514,7 +18515,7 @@ Object.assign(L,{tt_keys:['<b>Teclado y ratón</b><br>Qué herramienta activa ca
  t_cutpl:['Plano de corte','Pla de tall','Cutting plane']});
 function openKeys(){const ic=n=>ICON[n]||'',K={
   '1':['vIso','v_iso'],'2':['vFront','v_front'],'3':['vTop','v_top'],'4':['vLeft','v_left'],'5':['vRight','v_right'],'6':['vBack','v_back'],'7':['vBottom','v_bottom'],
-  q:['rotate','t_rotate'],e:['eraser','t_eraser'],r:['t_rect','t_rect'],t:['sXray','kb_sty'],o:['eye','kb_ghosts'],p:['extrude','t_extrude'],
+  q:['rotate','t_rotate'],e:['eraser','t_eraser'],r:['t_rect','t_rect'],t:['sXray','kb_sty'],o:['eye','kb_ghosts'],k:['sEdge','s_edges'],p:['extrude','t_extrude'],
   a:['t_arc','t_arc'],s:['scale','t_scale'],d:['dim','t_dim'],f:['offset','t_offset'],g:['comp','ctx_comp'],u:['group','ctx_group'],h:['pan','t_pan'],l:['t_line','t_line'],
   z:['zoom','t_zoom'],c:['t_circle','t_circle'],v:['revolve','t_revolve'],b:['paint','t_paint'],n:['t_polygon','t_polygon'],m:['move','t_move']};
  const key=(lab,o={})=>{const d=K[String(lab).toLowerCase()],name=o.n||(d?t(d[1]):''),icon=o.i!==undefined?o.i:(d?ic(d[0]):'');return `<div class="kk${icon||o.n?' on':''}${o.cls?' '+o.cls:''}" style="${o.w?'flex:'+o.w+' 1 0':''}" data-n="${(name||'').replace(/"/g,'&quot;')}" data-k="${String(o.cap||lab).replace(/"/g,'&quot;')}"><i>${lab}</i>${icon?'<span>'+icon+'</span>':(o.txt?'<em>'+o.txt+'</em>':'')}</div>`;};
@@ -22608,7 +22609,7 @@ Object.assign(L,{
  gr_fitv:['Se adapta al rectángulo: {a} × {b} m.','S’adapta al rectangle: {a} × {b} m.','It adapts to the rectangle: {a} × {b} m.'],
  gr_less:['El tamaño {s0} no cabe: se generará {s}.','La mida {s0} no hi cap: es generarà {s}.','Size {s0} does not fit: it will be {s}.'],
  gr_small:['<b>El rectángulo de {w} × {h} m es pequeño</b>: hace falta al menos {a} × {b} m. Dibuja uno más grande o quita la selección.','<b>El rectangle de {w} × {h} m és menut</b>: cal com a mínim {a} × {b} m. Dibuixa’n un de més gran o lleva la selecció.','<b>The {w} × {h} m rectangle is too small</b>: at least {a} × {b} m is needed. Draw a bigger one or clear the selection.'],
- gr_none:['<b>Sin rectángulo seleccionado</b>: se generará como un grupo en un sitio libre. Para ponerlo en un sitio concreto, dibuja un rectángulo en el suelo y selecciónalo.','<b>Sense rectangle seleccionat</b>: es generarà com un grup en un lloc lliure. Per a posar-lo en un lloc concret, dibuixa un rectangle a terra i selecciona’l.','<b>No rectangle selected</b>: it will be built as a group in a free spot. To place it somewhere specific, draw a rectangle on the ground and select it.'],
+ gr_none:['<b>Sin rectángulo seleccionado</b>: se generará como un grupo centrado en el origen (si ya hay algo allí, en el sitio libre más cercano). Para ponerlo en otro sitio, dibuja un rectángulo en el suelo y selecciónalo.','<b>Sense rectangle seleccionat</b>: es generarà com un grup centrat en l’origen (si ja hi ha alguna cosa allí, en el lloc lliure més pròxim). Per a posar-lo en un altre lloc, dibuixa un rectangle a terra i selecciona’l.','<b>No rectangle selected</b>: it will be built as a group centred on the origin (if something is already there, in the nearest free spot). To place it elsewhere, draw a rectangle on the ground and select it.'],
  gr_wait:['Cargando las piezas…','Carregant les peces…','Loading the pieces…'],
  gr_sz:[['Pequeño','Mediano','Grande'],['Menut','Mitjà','Gran'],['Small','Medium','Large']]});
 const grT=(k,o)=>{let s=t(k);for(const [a,b] of Object.entries(o||{})) s=s.split('{'+a+'}').join(b);return s;};
@@ -22656,6 +22657,236 @@ function grNote(k){const el=document.getElementById('cscard');if(!el||!el.datase
 {const O={pq:'pqOpen',lu:'luOpen',vn:'vnOpen',fwe:'fweOpen'};const W=(k,f)=>function(){const r=f.apply(this,arguments);setTimeout(()=>grNote(k),0);setTimeout(()=>grNote(k),600);return r;};
  pqOpen=W('pq',pqOpen);luOpen=W('lu',luOpen);vnOpen=W('vn',vnOpen);fweOpen=W('fwe',fweOpen);}
 {const st=document.createElement('style');st.textContent='#cscard .grnote{display:flex;gap:8px;align-items:flex-start;margin:2px 0 10px;padding:8px 10px;border-radius:9px;border:1px solid var(--csl);background:var(--csi);font-size:12px;line-height:1.4;color:var(--csf)}#cscard .grnote.on{border-color:var(--csa);box-shadow:inset 3px 0 0 var(--csa)}#cscard .grnote .grico{flex:0 0 18px;height:18px;margin-top:1px;color:var(--csa);opacity:.95}#cscard .grnote:not(.on) .grico{color:var(--csf);opacity:.55}#cscard .grnote .grico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#cscard .grnote b{font-weight:700}';document.head.appendChild(st);}
+
+/* ===================== v0.165.3: «Circuito por semilla» =====================
+   El dado del bloque «Circuito modular» monta un circuito cerrado entero con las piezas de la galería (rejilla de 10 m).
+   El trazado sale de un polígono ortogonal al azar (bloques de 4 × 4 celdas, recorrido en el sentido de las agujas del reloj),
+   con una curva de 5, 15 o 25 m (o peraltada) en cada vértice. La recta de meta lleva la calle de boxes con su edificio,
+   la parrilla y el pórtico de salida; enfrente, tribunas y pantalla, y detrás el acceso del público. Opciones: un tramo elevado
+   con rampas que pasa una curva por arriba, y un rizo. Escapatorias y barreras por fuera de las curvas, y paisaje en el resto.
+   Como los demás generadores, con un rectángulo seleccionado se genera encima (v0.165.2). */
+Object.assign(L,{
+ crs_title:['Circuito por semilla','Circuit per llavor','Race track from a seed'],
+ crs_btn_tt:['<b>Circuito por semilla</b><br>Monta un circuito de carreras cerrado y entero: recta de meta con boxes, parrilla y semáforos, curvas de varios radios, tribunas, seguridad y paisaje. Con un rectángulo seleccionado, se genera encima.','<b>Circuit per llavor</b><br>Munta un circuit de carreres tancat i sencer: recta de meta amb boxes, graella i semàfors, corbes de diversos radis, tribunes, seguretat i paisatge. Amb un rectangle seleccionat, es genera damunt.','<b>Race track from a seed</b><br>Builds a whole closed race track: main straight with pits, starting grid and lights, curves of several radii, grandstands, safety and scenery. With a rectangle selected, it is built on it.'],
+ crs_seed_tt:['<b>Semilla</b><br>El mismo número da siempre el mismo circuito','<b>Llavor</b><br>El mateix número dona sempre el mateix circuit','<b>Seed</b><br>The same number always gives the same track'],
+ crs_size_tt:['<b>Tamaño</b><br>Pequeño: unos 150 × 120 m · Mediano: unos 190 × 160 m · Grande: unos 230 × 200 m (en la maqueta 1:10, la décima parte)','<b>Mida</b><br>Menut: uns 150 × 120 m · Mitjà: uns 190 × 160 m · Gran: uns 230 × 200 m (en la maqueta 1:10, la desena part)','<b>Size</b><br>Small: about 150 × 120 m · Medium: about 190 × 160 m · Large: about 230 × 200 m (a tenth of that in the 1:10 model)'],
+ crs_dens:['Paisaje','Paisatge','Scenery'],
+ crs_dens_tt:['<b>Paisaje</b><br>Cuántos árboles, rocas, colinas y carteles hay entre la pista y los bordes; el resto es césped','<b>Paisatge</b><br>Quants arbres, roques, tossals i cartells hi ha entre la pista i les vores; la resta és gespa','<b>Scenery</b><br>How many trees, rocks, hills and billboards there are around the track; the rest is grass'],
+ crs_d0:['Ralo','Escàs','Sparse'],crs_d1:['Normal','Normal','Normal'],crs_d2:['Denso','Dens','Dense'],
+ crs_elev:['Elevado','Elevat','Elevated'],
+ crs_elev_tt:['<b>Tramo elevado</b><br>Una rampa sube la pista 5,2 m, pasa una curva por arriba sobre pilares y otra rampa la baja','<b>Tram elevat</b><br>Una rampa puja la pista 5,2 m, passa una corba per dalt sobre pilars i una altra rampa la baixa','<b>Elevated section</b><br>A ramp lifts the track 5.2 m, it takes a curve up on pillars and another ramp brings it down'],
+ crs_rizo:['Rizo','Bucle','Loop'],
+ crs_rizo_tt:['<b>Rizo</b><br>Una vuelta completa en vertical, como en las pistas de juguete (la pista sale desplazada una celda)','<b>Bucle</b><br>Una volta completa en vertical, com en les pistes de joguet (la pista ix desplaçada una cel·la)','<b>Loop</b><br>A full vertical loop, like on toy tracks (the track comes out one cell to the side)'],
+ crs_go:['Generar circuito','Generar circuit','Build track'],
+ crs_go_tt:['<b>Generar circuito</b> (Intro)<br>Trae de GitHub las piezas que falten y monta el circuito como un solo grupo, ya seleccionado','<b>Generar circuit</b> (Intro)<br>Porta de GitHub les peces que falten i munta el circuit com un sol grup, ja seleccionat','<b>Build track</b> (Enter)<br>Fetches the missing pieces and builds the track as a single group, already selected'],
+ crs_info:['Unas <b>{n}</b> piezas · vuelta de <b>{l} m</b> · en <b>{w} × {h} m</b> de verdad · en la maqueta 1:10, {mw} × {mh} m','Unes <b>{n}</b> peces · volta de <b>{l} m</b> · en <b>{w} × {h} m</b> de veritat · en la maqueta 1:10, {mw} × {mh} m','About <b>{n}</b> pieces · <b>{l} m</b> lap · <b>{w} × {h} m</b> real size · {mw} × {mh} m in the 1:10 model'],
+ crs_get:['Trayendo piezas de GitHub ({i} de {n})…','Portant peces de GitHub ({i} de {n})…','Fetching pieces ({i} of {n})…'],
+ crs_done:['Circuito semilla {s}: {n} piezas','Circuit llavor {s}: {n} peces','Track seed {s}: {n} pieces'],
+ crs_fail:['No se ha podido montar el circuito','No s’ha pogut muntar el circuit','Could not build the track'],
+ crs_g:['Circuito · semilla {s}','Circuit · llavor {s}','Race track · seed {s}'],
+ cmd_crgen:['Circuito por semilla','Circuit per llavor','Race track from a seed']});
+const CRP=Object.assign({seed:1000+Math.floor(Math.random()*9000),size:1,dens:1,elev:1,rizo:1},(()=>{try{return JSON.parse(localStorage.getItem('infogeo3d_crs')||'{}');}catch(e){return {};}})());
+const crSave=()=>{try{localStorage.setItem('infogeo3d_crs',JSON.stringify({seed:CRP.seed,size:CRP.size,dens:CRP.dens,elev:CRP.elev,rizo:CRP.rizo}));}catch(e){}};
+const CRD=[[0,1],[1,0],[0,-1],[-1,0]];/* N, E, S, O */
+const crRot=(r,x,y)=>{r=((r%4)+4)%4;return r===0?[x,y]:r===1?[-y,x]:r===2?[-x,-y]:[y,-x];};
+/* la forma: un poliominó de bloques de 4 × 4 celdas sin agujeros ni esquinas que se toquen; la fila de abajo, entera (la recta de meta) */
+function crShape(R,SZ,rect){const B=4,WH=[[3,2],[4,3],[5,4]][SZ],cw=WH[0],ch=WH[1],F=[];for(let i=0;i<cw;i++){F.push([]);for(let j=0;j<ch;j++) F[i].push(true);}
+ const at=(i,j)=>i>=0&&j>=0&&i<cw&&j<ch&&F[i][j];
+ const valid=()=>{let n=0,s=null;for(let i=0;i<cw;i++) for(let j=0;j<ch;j++) if(F[i][j]){n++;if(!s) s=[i,j];}if(!s) return false;
+  const seen=new Set([s[0]+','+s[1]]),st=[s];while(st.length){const c=st.pop();for(const d of CRD){const a=c[0]+d[0],b=c[1]+d[1];if(at(a,b)&&!seen.has(a+','+b)){seen.add(a+','+b);st.push([a,b]);}}}if(seen.size!==n) return false;
+  const out=new Set(),q=[];for(let i=-1;i<=cw;i++) for(let j=-1;j<=ch;j++) if(i<0||j<0||i>=cw||j>=ch){out.add(i+','+j);q.push([i,j]);}
+  while(q.length){const c=q.pop();for(const d of CRD){const a=c[0]+d[0],b=c[1]+d[1];if(a<-1||b<-1||a>cw||b>ch) continue;const k=a+','+b;if(!out.has(k)&&!at(a,b)){out.add(k);q.push([a,b]);}}}
+  for(let i=0;i<cw;i++) for(let j=0;j<ch;j++) if(!F[i][j]&&!out.has(i+','+j)) return false;
+  for(let i=-1;i<cw;i++) for(let j=-1;j<ch;j++){const a=at(i,j),b=at(i+1,j),c=at(i,j+1),d=at(i+1,j+1);if((a&&d&&!b&&!c)||(b&&c&&!a&&!d)) return false;}
+  return true;};
+ if(!rect){const nr=[[0,1],[1,2],[1,4]][SZ],want=nr[0]+Math.floor(R()*(nr[1]-nr[0]+1));let done=0;
+  for(let g=0;g<80&&done<want;g++){const i=Math.floor(R()*cw),j=1+Math.floor(R()*(ch-1));if(!F[i][j]) continue;F[i][j]=false;if(valid()) done++;else F[i][j]=true;}}
+ const E=new Map(),add=(a,b,c,d)=>E.set(a+','+b,[c,d]);
+ for(let i=0;i<cw;i++) for(let j=0;j<ch;j++) if(F[i][j]){if(!at(i-1,j)) add(i,j,i,j+1);if(!at(i,j+1)) add(i,j+1,i+1,j+1);if(!at(i+1,j)) add(i+1,j+1,i+1,j);if(!at(i,j-1)) add(i+1,j,i,j);}
+ const pts=[];let cur=[cw,0];for(let g=0;g<1000;g++){pts.push(cur);const nx=E.get(cur[0]+','+cur[1]);if(!nx) return null;cur=nx;if(cur[0]===cw&&cur[1]===0) break;}
+ const V=[],n=pts.length;for(let a=0;a<n;a++){const p0=pts[(a+n-1)%n],p1=pts[a],p2=pts[(a+1)%n];if(p1[0]-p0[0]!==p2[0]-p1[0]||p1[1]-p0[1]!==p2[1]-p1[1]) V.push([p1[0]*B,p1[1]*B]);}
+ return V;}
+/* un intento de circuito con el generador R; null si algo no encaja (se prueba otra vez con otra tirada) */
+function crTry(R,p,BY,att){const G=10000,SZ=Math.max(0,Math.min(2,p.size|0)),DN=Math.max(0,Math.min(2,p.dens|0)),rect=att>=36,easy=att>=26;
+ const V0=crShape(R,SZ,rect);if(!V0||V0.length<4) return null;const V=V0.map(v=>v.slice()),n=V.length;
+ const hd=(a,b)=>{const dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]);return dy>0?0:dx>0?1:dy<0?2:3;};
+ const H=V.map((v,i)=>hd(v,V[(i+1)%n])),T=V.map((v,i)=>(H[i]-H[(i+n-1)%n]+4)%4);/* 1: a la derecha · 3: a la izquierda */
+ if(H[0]!==3) return null;
+ const KW=[[.35,.5,.15],[.25,.5,.25],[.2,.45,.35]][SZ],K=V.map(()=>{const r=R();return r<KW[0]?1:r<KW[0]+KW[1]?2:3;});if(easy) for(let i=0;i<n;i++) K[i]=Math.min(K[i],2);
+ const cons=V.map(()=>0),Lg=i=>{const a=V[i],b=V[(i+1)%n],d=CRD[H[i]];return (b[0]-a[0])*d[0]+(b[1]-a[1])*d[1];},sOf=i=>Lg(i)-1-(K[i]-1)-(K[(i+1)%n]-1),need=i=>(i===0?9:0)+cons[i];
+ const fix=()=>{for(let i=0;i<n;i++){const j=(i+1)%n;while(sOf(i)<need(i)){if(K[i]<=1&&K[j]<=1) return false;if(K[i]>=K[j]) K[i]--;else K[j]--;}}for(let i=0;i<n;i++) if(sOf(i)<need(i)) return false;return true;};
+ if(!fix()) return null;
+ const sv=()=>({K:K.slice(),c:cons.slice(),V:V.map(v=>v.slice())}),rs=o=>{for(let i=0;i<n;i++){K[i]=o.K[i];cons[i]=o.c[i];V[i]=o.V[i];}};
+ /* tramo elevado: sube en el lado anterior a un vértice (no en la recta de meta), pasa la curva arriba y baja en el siguiente */
+ let EL=null;if(p.elev&&!easy){const cand=[];for(let v=2;v<n;v++) cand.push(v);for(let a=cand.length-1;a>0;a--){const b=Math.floor(R()*(a+1));[cand[a],cand[b]]=[cand[b],cand[a]];}
+  for(const v of cand){const o=sv(),e1=Math.floor(R()*(SZ+2)),e2=Math.floor(R()*(SZ+2));K[v]=Math.min(K[v],2);cons[v-1]+=4+e1;cons[v]+=4+e2;if(fix()){EL={v,e1,e2};break;}rs(o);}}
+ /* rizo y eses: desplazan la pista una celda a la derecha; lo absorbe el lado siguiente, que se alarga o se acorta */
+ const JG={};const jog=(t,len)=>{const cand=[];for(let i=1;i<n;i++) if(!JG[i]&&!(EL&&(i===EL.v-1||i===EL.v))) cand.push(i);
+  for(let a=cand.length-1;a>0;a--){const b=Math.floor(R()*(a+1));[cand[a],cand[b]]=[cand[b],cand[a]];}
+  for(const i of cand){const o=sv(),j=(i+1)%n,d=CRD[(H[i]+1)%4];cons[i]+=len;V[j]=[V[j][0]+d[0],V[j][1]+d[1]];if(fix()){JG[i]=t;return true;}rs(o);}return false;};
+ if(p.rizo&&!easy) jog('rizo',3);
+ if(!easy&&R()<[0.2,0.45,0.6][SZ]) jog('eses',2);
+ /* ---- la pista: se recorre a partir del vértice 0 ---- */
+ const occ=new Map(),P=[],ck=(i,j)=>i+','+j;let bad=false,lap=0;
+ const put=(id,g,cells,kind)=>{const r=BY[id];if(!r){bad=true;return -1;}let i0=1e9,i1=-1e9,j0=1e9,j1=-1e9;for(const c of cells){i0=Math.min(i0,c[0]);i1=Math.max(i1,c[0]);j0=Math.min(j0,c[1]);j1=Math.max(j1,c[1]);}
+  const w=g%2?r.cells[1]:r.cells[0],d=g%2?r.cells[0]:r.cells[1];if(i1-i0+1!==w||j1-j0+1!==d){bad=true;return -1;}
+  const ox=(i0+i1+1)/2*G,oy=(j0+j1+1)/2*G,free=new Set();
+  if(r.libre) for(const lb of r.libre){const q=crRot(g,(lb[0]+.5)*G-r.cells[0]*G/2,(lb[1]+.5)*G-r.cells[1]*G/2);free.add(ck(Math.floor((ox+q[0])/G),Math.floor((oy+q[1])/G)));}
+  const k0=P.length;for(const c of cells){const k=ck(c[0],c[1]);if(free.has(k)) continue;if(occ.has(k)) bad=true;occ.set(k,k0);}
+  P.push({id,rot:((g%4)+4)%4,pos:[ox,oy,0],kind});return k0;};
+ const ID={str:'cr001',str3:'cr002',c1:'cr003',c2:'cr004',c3:'cr005',chic:'cr007',eses:'cr008',bank:'cr009',pasa:'cr011',tun:'cr012',urb:'cr013',grid:'cr014',meta:'cr015',pin:'cr016',pit:'cr017',pout:'cr018',box:'cr019',ctrl:'cr020',podio:'cr021',ramp:'cr022',e1:'cr023',e3:'cr024',ec1:'cr025',ec2:'cr026',rizo:'cr028',trib:'cr029',grada:'cr030',pant:'cr031',tpos:'cr032',med:'cr033',heli:'cr034',arco:'cr035',carpa:'cr036',comida:'cr037',noria:'cr038',acamp:'cr039',parking:'cr040',grava:'cr041',gravc:'cr042',asf:'cr043',neum:'cr044',guard:'cr045',muro:'cr046',comis:'cr047',frena:'cr048',cesped:'cr049',pinar:'cr050',arbol:'cr051',rocas:'cr052',colina:'cr053',lago:'cr054',cartel:'cr055',neug:'cr056',mast:'cr057',copa:'cr058',granja:'cr059'};
+ const ok=k=>!!BY[ID[k]];
+ let pos=null,h=0;const rho=hh=>(4-hh)%4,toG=(x,y,pp,hh)=>{pp=pp||pos;hh=hh==null?h:hh;const f=CRD[hh],r=CRD[(hh+1)%4];return [pp[0]+x*r[0]+y*f[0],pp[1]+x*r[1]+y*f[1]];};
+ const el=(k,lr,lc,adv,kind)=>{const i=put(ID[k],rho(h)+lr,lc.map(c=>toG(c[0],c[1])),kind||'pista');if(adv) pos=toG(adv[0],adv[1]);return i;};
+ const U=[];let run=0;const unit=lvl=>{const c=toG(0,0),k=ck(c[0],c[1]);if(occ.has(k)) bad=true;occ.set(k,'u');U.push({c,h,lvl,run});pos=toG(0,1);lap+=10;};
+ const CV=[],ML=[],PIT={};
+ const curve=i=>{const hin=H[(i+n-1)%n],k=K[i],tr=T[i],lvl=EL&&EL.v===i?1:0;h=hin;pos=[V[i][0]-(k-1)*CRD[hin][0],V[i][1]-(k-1)*CRD[hin][1]];
+  const cells=[];for(let x=0;x<k;x++) for(let y=0;y<k;y++) cells.push([tr===1?x:-x,y]);
+  const id=lvl?(k===1?'ec1':'ec2'):(k===1?'c1':k===2?(R()<0.3&&ok('bank')?'bank':'c2'):'c3');el(id,tr===1?0:3,cells,null,'curva');
+  CV.push({i,h:hin,p:pos.slice(),tr,k,lvl});lap+=Math.PI*(10*k-5)/2;pos=[V[i][0]+k*CRD[H[i]][0],V[i][1]+k*CRD[H[i]][1]];h=H[i];run++;};
+ const units=(m,lvl)=>{for(let a=0;a<m;a++) unit(lvl);};
+ curve(0);
+ for(let i=0;i<n;i++){const s=sOf(i);
+  if(i===0){const m=s>=13&&SZ>0?4:2,fill=s-(7+m),pad1=Math.min(fill,Math.floor(R()*(fill+1)*0.6)),pad2=fill-pad1;const m0=pos.slice();
+   units(pad1,0);run++;const pit0=pos.slice();el('pin',0,[[0,0],[1,0],[0,1],[1,1]],null,'boxes');
+   for(let a=0;a<m;a++) el('pit',0,[[0,2+a],[1,2+a]],null,'boxes');for(let a=0;a<m;a+=2) el('box',3,[[2,2+a],[2,3+a]],null,'boxes');
+   el('pout',0,[[0,2+m],[1,2+m],[0,3+m],[1,3+m]],[0,4+m],'boxes');lap+=10*(4+m);
+   PIT.cells={beside0:toG(2,0,pit0),beside1:toG(2,1,pit0),after0:toG(2,2+m,pit0),after1:toG(2,3+m,pit0),back:[...Array(m)].map((_,a)=>toG(3,2+a,pit0)),h};
+   const g0=pos.slice();el('grid',0,[[0,0],[0,1]],[0,2],'meta');el('meta',0,[[0,0]],[0,1],'meta');lap+=30;PIT.grid=[toG(0,0,g0),toG(0,1,g0),toG(0,2,g0)];
+   run++;units(pad2,0);
+   const L0=Math.max(0,Math.round((pos[0]-m0[0])*CRD[h][0]+(pos[1]-m0[1])*CRD[h][1]));for(let y=0;y<L0;y++) ML.push({c1:toG(-1,y,m0),c2:toG(-2,y,m0),y,g:PIT.grid.some(c=>{const q=toG(0,y,m0);return c[0]===q[0]&&c[1]===q[1];})});
+  }else if(EL&&i===EL.v-1){const a=s-4-EL.e1;units(a,0);run++;el('ramp',0,[[0,0],[0,1],[0,2],[0,3]],[0,4],'elevado');lap+=40.3;run++;units(EL.e1,1);}
+  else if(EL&&i===EL.v){run++;units(EL.e2,1);run++;el('ramp',2,[[0,0],[0,1],[0,2],[0,3]],[0,4],'elevado');lap+=40.3;run++;units(s-4-EL.e2,0);}
+  else if(JG[i]){const ln=JG[i]==='rizo'?3:2,rest=s-ln,a=Math.floor(rest/2)+(rest>1&&R()<.5?-1:0),b=rest-a;units(a,0);run++;
+   if(JG[i]==='rizo'){el('rizo',0,[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]],[1,3],'rizo');lap+=70.8;}else{el('eses',0,[[0,0],[1,0],[0,1],[1,1]],[1,2],'pista');lap+=22.4;}run++;units(b,0);}
+  else units(s,0);
+  run++;if(i<n-1) curve(i+1);}
+ {const k=K[0],e=[V[0][0]-(k-1)*CRD[H[n-1]][0],V[0][1]-(k-1)*CRD[H[n-1]][1]];if(!pos||pos[0]!==e[0]||pos[1]!==e[1]||h!==H[n-1]) bad=true;}
+ if(bad) return null;
+ /* ---- rectas: se agrupan las celdas sueltas en piezas (y alguna especial: túnel, chicane, pasarela, recta urbana) ---- */
+ const runs=new Map();for(const u of U){const k=u.run;if(!runs.has(k)) runs.set(k,[]);runs.get(k).push(u);}
+ const fr=c=>!occ.has(ck(c[0],c[1])),spec={tun:0,chic:0,pasa:0,urb:0};
+ const onMain=u=>H[0]===u.h&&u.c[1]===V[0][1];
+ for(const rr of runs.values()){const h0=rr[0].h,lv=rr[0].lvl,p0=rr[0].c,Lr=rr.length,mn=lv===0&&rr.every(onMain);let a=0;
+  const at=(x,y)=>toG(x,y,p0,h0),pl=(k,lr,lc,kind)=>{for(const c of lc){const g=at(c[0],c[1]);occ.delete(ck(g[0],g[1]));}return put(ID[k],rho(h0)+lr,lc.map(c=>at(c[0],c[1])),kind||'pista');};
+  while(a<Lr){const left=Lr-a;
+   if(lv===1){if(left>=3&&ok('e3')){pl('e3',0,[[0,a],[0,a+1],[0,a+2]],'elevado');a+=3;}else{pl('e1',0,[[0,a]],'elevado');a++;}continue;}
+   if(!mn){const r=R();
+    if(left>=2&&!spec.tun&&ok('tun')&&r<0.16){pl('tun',0,[[0,a],[0,a+1]]);spec.tun++;a+=2;continue;}
+    if(left>=3&&spec.chic<1+(SZ>1?1:0)&&ok('chic')&&r<0.3){const sd=R()<.5?1:-1,side=[[sd,a],[sd,a+1],[sd,a+2]].map(c=>at(c[0],c[1]));if(side.every(fr)){pl('chic',sd>0?0:2,[[0,a],[0,a+1],[0,a+2],[sd,a],[sd,a+1],[sd,a+2]]);spec.chic++;a+=3;continue;}}
+    if(!spec.pasa&&ok('pasa')&&r<0.42){if(fr(at(-1,a))&&fr(at(1,a))){pl('pasa',0,[[-1,a],[0,a],[1,a]]);spec.pasa++;a++;continue;}}
+    if(SZ>0&&!spec.urb&&left>=2&&ok('urb')&&r<0.52){const nu=Math.min(left,2+(SZ>1&&left>2?1:0));let okk=true;for(let y=a;y<a+nu;y++) if(!fr(at(-1,y))||!fr(at(1,y))) okk=false;
+     if(okk){for(let y=a;y<a+nu;y++) pl('urb',R()<.5?0:2,[[-1,y],[0,y],[1,y]]);spec.urb++;a+=nu;continue;}}}
+   if(left>=3&&ok('str3')&&R()<0.75){pl('str3',0,[[0,a],[0,a+1],[0,a+2]]);a+=3;}else{pl('str',0,[[0,a]]);a++;}}}
+ for(const [k,v] of occ) if(v==='u') return null;
+ /* ---- el recinto: la huella de la pista con un margen (dos filas por debajo de la recta de meta, para el público) ---- */
+ let i0=1e9,i1=-1e9,j0=1e9,j1=-1e9;for(const k of occ.keys()){const c=k.split(',').map(Number);i0=Math.min(i0,c[0]);i1=Math.max(i1,c[0]);j0=Math.min(j0,c[1]);j1=Math.max(j1,c[1]);}
+ i0-=1;i1+=1;j0-=2;j1+=1;const inB=c=>c[0]>=i0&&c[0]<=i1&&c[1]>=j0&&c[1]<=j1,free=c=>inB(c)&&!occ.has(ck(c[0],c[1]));
+ const deco=(k,g,cells,kind)=>{if(!ok(k)||!cells.every(free)) return false;put(ID[k],g,cells,kind||'decorado');return true;};
+ const g1=(k,lr,c,hh,kind)=>deco(k,rho(hh)+lr,[c],kind);
+ /* dentro o fuera del trazado (rayo horizontal sobre el polígono) */
+ const inside=c=>{let x=c[0],y=c[1]+.5,ins=false;for(let a=0;a<n;a++){const A=V[a],B2=V[(a+1)%n];if((A[1]>y)!==(B2[1]>y)){const xx=A[0]+(y-A[1])*(B2[0]-A[0])/(B2[1]-A[1]);if(x<xx) ins=!ins;}}return ins;};
+ /* boxes: torre de control, podio, carpas, centro médico y helipuerto junto a la calle de boxes */
+ {const ph=PIT.cells.h;const wish=[['ctrl',PIT.cells.after0],['podio',PIT.cells.beside1],['carpa',PIT.cells.beside0],['med',PIT.cells.after1]];for(const [k,c] of wish) g1(k,3,c,ph);
+  const bk=PIT.cells.back;if(bk.length){g1('heli',3,bk[bk.length-1],ph);for(let a=0;a<bk.length-1;a++) g1('carpa',3,bk[a],ph);}}
+ /* recta de meta: tribunas frente a la parrilla, pantalla y torre de posiciones a los lados; detrás, el acceso del público */
+ {const mh=H[0],nt=[1,2,3][SZ];let gi=ML.findIndex(m=>m.g);if(gi<0) gi=Math.floor(ML.length/2);
+  let st=Math.max(0,Math.min(ML.length-2*nt,gi+1-nt));const used=new Set();
+  for(let a=0;a<nt;a++){const y=st+2*a;if(y+1<ML.length&&deco('trib',rho(mh)+1,[ML[y].c1,ML[y+1].c1],'publico')){used.add(y);used.add(y+1);}}
+  const ends=[st-1,st+2*nt];if(ends[0]>=0) g1(R()<.5?'pant':'tpos',1,ML[ends[0]].c1,mh,'publico');if(ends[1]<ML.length) g1(R()<.5?'tpos':'pant',1,ML[ends[1]].c1,mh,'publico');
+  let ng=SZ;const mw=R()<.5&&ok('muro');for(let y=0;y<ML.length;y++){if(used.has(y)) continue;if(ng>0&&R()<.35&&g1('grada',1,ML[y].c1,mh,'publico')){ng--;continue;}if(R()<[.45,.6,.75][DN]) g1(mw?'muro':'guard',1,ML[y].c1,mh,'seguridad');}
+  const mid=Math.min(ML.length-1,Math.max(0,st+nt));g1('arco',1,ML[mid].c2,mh,'publico');let np=1+SZ;
+  for(let d=1;d<ML.length&&np>0;d++) for(const y of [mid-d,mid+d]) if(np>0&&y>=0&&y<ML.length&&g1('parking',1,ML[y].c2,mh,'publico')) np--;
+  const fun=['comida','noria','copa','mast','neug','comida'];let fi=0;for(let y=0;y<ML.length;y++){const c=ML[y].c2;if(!free(c)) continue;if(fi<fun.length&&R()<.55){if(g1(fun[fi],1,c,mh,'publico')) fi++;}}}
+ /* exterior de las curvas: escapatorias de grava (o asfaltadas) y barreras de neumáticos en las cerradas */
+ for(const cv of CV){if(cv.lvl) continue;const k=cv.k,R1=cv.tr===1,sx=R1?-1:1,lrS=R1?1:3,lrC=R1?0:3,asf=k===3&&R()<.4;
+  const sideK=k===1?'neum':asf?'asf':'grava',topK=sideK;
+  for(let y=0;y<k;y++) g1(sideK,lrS,toG(sx,y,cv.p,cv.h),cv.h,'seguridad');
+  for(let x=0;x<k;x++) g1(topK,0,toG(R1?x:-x,k,cv.p,cv.h),cv.h,'seguridad');
+  if(k>1&&!asf) g1('gravc',lrC,toG(sx,k,cv.p,cv.h),cv.h,'seguridad');}
+ /* carteles de frenada antes de las curvas que vienen tras una recta */
+ {let nf=1+SZ;for(const cv of CV){if(nf<=0||cv.lvl) break;const sx=cv.tr===1?-1:1;let st=true;for(let y=1;y<=3;y++){const q=toG(0,-y,cv.p,cv.h),v=occ.get(ck(q[0],q[1]));if(v==null||!P[v]||!/^cr00[12]$/.test(P[v].id)) st=false;}
+  if(st&&g1('frena',cv.tr===1?1:3,toG(sx,-2,cv.p,cv.h),cv.h,'seguridad')) nf--;}}
+ /* rectas: guardarraíl por fuera en algunas, gradas y puestos de comisarios */
+ {let ng=1+SZ,nc=1+(SZ>1?1:0);for(const rr of runs.values()){if(rr[0].lvl||rr.every(onMain)) continue;const h0=rr[0].h,p0=rr[0].c,lft=c=>toG(-1,c,p0,h0);const gd=R()<[.25,.4,.55][DN];
+  for(let y=0;y<rr.length;y++){const c=lft(y);if(ng>0&&rr.length>=3&&y===1&&R()<.5&&g1('grada',1,c,h0,'publico')){ng--;continue;}if(nc>0&&y===rr.length-1&&R()<.4&&g1('comis',1,c,h0,'seguridad')){nc--;continue;}if(gd) g1('guard',1,c,h0,'seguridad');}}}
+ /* el lago, dentro del trazado si hay sitio */
+ if(ok('lago')&&R()<[.5,.75,.9][DN]){const cs=[];for(let i=i0;i<i1;i++) for(let j=j0;j<j1;j++){const q=[[i,j],[i+1,j],[i,j+1],[i+1,j+1]];if(q.every(free)&&q.every(inside)) cs.push(q);}if(cs.length) deco('lago',Math.floor(R()*4),cs[Math.floor(R()*cs.length)],'paisaje');}
+ /* el resto: paisaje o césped (las franjas del césped, alternas) */
+ {const pr=[.12,.3,.5][DN];let gr=0,ac=0;const near=c=>{for(let d=0;d<4;d++){const q=[c[0]+CRD[d][0],c[1]+CRD[d][1]],v=occ.get(ck(q[0],q[1]));if(v!=null&&P[v]&&P[v].kind!=='decorado'&&P[v].kind!=='paisaje'&&P[v].kind!=='publico'&&P[v].kind!=='seguridad') return d;}return -1;};
+  for(let j=j0;j<=j1;j++) for(let i=i0;i<=i1;i++){const c=[i,j];if(!free(c)) continue;const ins=inside(c),nd=near(c);let k=null;
+   if(R()<pr){const r=R();if(nd>=0&&r<.18) k='cartel';else if(ins) k=r<.45?'arbol':r<.62?'rocas':r<.8?'colina':'pinar';else{if(!gr&&r<.1) k='granja';else if(ac<2&&r<.2) k='acamp';else k=r<.5?'pinar':r<.72?'arbol':r<.86?'colina':'rocas';}}
+   if(k==='cartel'){if(deco('cartel',[2,1,0,3][nd],[c],'paisaje')) continue;}
+   else if(k&&deco(k,Math.floor(R()*4),[c],'paisaje')){if(k==='granja') gr++;if(k==='acamp') ac++;continue;}
+   deco('cesped',(i+j)&1,[c],'paisaje');}}
+ if(bad) return null;
+ return {P:P.map(q=>({id:q.id,rot:q.rot,pos:q.pos})),box:[i0*G,j0*G,(i1+1)*G,(j1+1)*G],lap:Math.round(lap/5)*5,nt:P.filter(q=>q.kind!=='paisaje').length,el:!!EL,rz:Object.values(JG).includes('rizo')};}
+function crPlan(p,IDX){const BY={};for(const r of IDX||[]) BY[r.id]=r;
+ for(let att=0;att<44;att++){const R=csRng((p.seed|0)*5+17+att*7919);let L2=null;try{L2=crTry(R,p,BY,att);}catch(e){L2=null;}if(L2) return L2;}
+ throw new Error('circuito: sin trazado');}
+const crParams=()=>({seed:CRP.seed|0,size:CRP.size|0,dens:CRP.dens|0,elev:CRP.elev?1:0,rizo:CRP.rizo?1:0});
+/* la orden: un grupo «Circuito · semilla N» con una instancia por pieza (a 1:10); las repetidas comparten definición */
+Object.assign(CMDS,{crgen:{key:'cmd_crgen',apply:(m,p)=>{const G=PKG.cir.G;if(!G.idx) throw new Error('circuito: índice');const PL=crPlan(p,G.idx),SC=PKG.cir.sc,I=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+ for(const q of PL.P) if(!ROBG.cache.has('cir/'+q.id)) throw new Error('circuito: falta '+q.id);
+ const cm=new Model(),put=(did,M)=>{const iid=m.nid++;cm.ins.set(iid,{id:iid,def:did,m:M});};
+ const BD=new Map(),bdef=id=>{if(BD.has(id)) return BD.get(id);const J=ROBG.cache.get('cir/'+id).model,map=new Map();for(const r of J.defs||[]) map.set(r[0],m.nid++);
+  for(const [did,name,kind,mj] of J.defs||[]){const mm=new Model();mm.fromJSON(mj);const ins2=new Map();for(const In of mm.ins.values()){const nid=m.nid++;ins2.set(nid,{...In,id:nid,def:map.get(In.def)});}mm.ins=ins2;m.defs.set(map.get(did),{id:map.get(did),name,kind,model:mm});}
+  const tp=(J.ins||[])[0],r={def:map.get(tp[1]),M:tp[2]||I.slice()};BD.set(id,r);return r;};
+ const at=p.at||[0,0,0],ox=at[0]-(PL.box[0]+PL.box[2])/2*SC,oy=at[1]-(PL.box[1]+PL.box[3])/2*SC,oz=at[2]||0;
+ for(const q of PL.P){const D=bdef(q.id),c=[1,0,-1,0][q.rot],s=[0,1,0,-1][q.rot];
+  put(D.def,MX.mul([c*SC,s*SC,0,0,-s*SC,c*SC,0,0,0,0,SC,0,q.pos[0]*SC+ox,q.pos[1]*SC+oy,q.pos[2]*SC+oz,1],D.M));}
+ const gid=m.nid++;m.defs.set(gid,{id:gid,name:t('crs_g').replace('{s}',p.seed),kind:'group',model:cm});const iid=m.nid++;m.ins.set(iid,{id:iid,def:gid,m:I.slice()});m._lastI=iid;}}});
+/* la tarjeta (mismo estilo que el parque, Venecia y el Far West) */
+function crClose(){const o=document.getElementById('cscard');if(o&&o.dataset.cr) o.remove();clearInterval(CRP._tk);}
+function crOpen(){try{csClose();}catch(e){}try{pqClose();}catch(e){}try{luClose();}catch(e){}crClose();{const o=document.getElementById('cscard');if(o) o.remove();}csCSS();const G=PKG.cir.G;if(!G.idx){if(G.st==='err') G.st='';pkLoad('cir');}
+ const lt=S.theme==='light',el=document.createElement('div');el.id='cscard';el.dataset.cr=1;
+ el.style.cssText=(lt?'--csb:#f4f6f9;--csf:#141a22;--csl:#c3cbd6;--csi:#e6eaf0;--csa:#2f7fd6':'--csb:#2b2d31;--csf:#eceef1;--csl:#4a4d54;--csi:#3a3c42;--csa:#ff9127')+';width:350px';
+ const q=s=>s.replace(/"/g,'&quot;'),seg=(k,opts)=>`<div class="csseg" data-k="${k}">${opts.map(([v,lb])=>`<button data-v="${v}"${CRP[k]==v?' class="on"':''}>${lb}</button>`).join('')}</div>`,tg=k=>`<button style="padding:0 2px" data-tg="${k}" data-tip-text="${q(t('crs_'+k+'_tt'))}"${CRP[k]?' class="on"':''}>${t('crs_'+k)}</button>`;
+ el.innerHTML=`<div class="csh">${CSDICE}<b>${t('crs_title')}</b><button class="csx" id="crx" data-tip-text="${q(t('pq_close'))}">✕</button></div><div class="csst" id="crst"></div>
+ <div class="csrow" data-tip-text="${q(t('crs_seed_tt'))}"><label>${t('pq_seed')}</label><input id="crsd" type="number" min="1" max="999999" value="${CRP.seed}"><button class="csb" id="crrd" data-tip-text="${q(t('pq_rand'))}">${CSDICE}</button></div>
+ <div class="csrow" data-tip-text="${q(t('crs_size_tt'))}"><label>${t('pq_size')}</label>${seg('size',[[0,t('pq_s0')],[1,t('pq_s1')],[2,t('pq_s2')]])}</div>
+ <div class="csrow" data-tip-text="${q(t('crs_dens_tt'))}"><label>${t('crs_dens')}</label>${seg('dens',[[0,t('crs_d0')],[1,t('crs_d1')],[2,t('crs_d2')]])}</div>
+ <div class="csrow"><label>${t('pq_opts')}</label><div class="csseg cstg">${tg('elev')}${tg('rizo')}</div></div>
+ <div class="cskeys">${t('pq_keys')}</div><button class="csgo" id="crgo" data-tip-text="${q(t('crs_go_tt'))}">${t('crs_go')}</button>`;
+ document.body.appendChild(el);const $c=s=>el.querySelector(s),upd=()=>{CRP._k='';crTick();};
+ for(const nn of ['keydown','keyup','keypress']) el.addEventListener(nn,e=>{if(e.target.tagName==='INPUT'||nn==='keydown') e.stopPropagation();if(nn==='keydown'&&e.key==='Escape'){e.preventDefault();crClose();}else if(nn==='keydown'&&e.key==='Enter'){e.preventDefault();crGen();}});
+ el.addEventListener('pointerdown',e=>e.stopPropagation());$c('#crx').onclick=()=>{try{snd();}catch(e){}crClose();};
+ $c('#crsd').oninput=e=>{const v=Math.round(+e.target.value);if(v>0){CRP.seed=v;crSave();upd();}};
+ $c('#crrd').onclick=()=>{try{snd();}catch(e){}CRP.seed=1+Math.floor(Math.random()*99999);$c('#crsd').value=CRP.seed;crSave();upd();};
+ el.querySelectorAll('.cstg button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();try{snd();}catch(x){}const k=b.dataset.tg;CRP[k]=CRP[k]?0:1;b.classList.toggle('on',!!CRP[k]);crSave();upd();}));
+ el.querySelectorAll('.csseg:not(.cstg)').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;try{snd();}catch(x){}CRP[g.dataset.k]=+b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));crSave();upd();}));
+ $c('#crgo').onclick=()=>{try{snd();}catch(e){}crGen();};CRP._k='';crTick();CRP._tk=setInterval(crTick,400);}
+function crTick(){const el=document.getElementById('cscard');if(!el||!el.dataset.cr){clearInterval(CRP._tk);return;}if(CRP._busy) return;const st=el.querySelector('#crst'),go=el.querySelector('#crgo'),G=PKG.cir.G;
+ if(App.ctx){st.innerHTML=t('pq_ctx');go.disabled=true;return;}const p=crParams(),k=JSON.stringify(p)+!!G.idx;if(k===CRP._k) return;CRP._k=k;
+ if(!G.idx){st.innerHTML=t(G.st==='err'?'gb_err':'gb_loading');go.disabled=true;CRP._k='';return;}
+ let PL=null;try{PL=crPlan(p,G.idx);}catch(e){st.innerHTML=t('crs_fail');go.disabled=true;return;}
+ const w=(PL.box[2]-PL.box[0])/1000,h=(PL.box[3]-PL.box[1])/1000,en=typeof lang!=='undefined'&&lang==='en',dc=v=>(v/10).toFixed(1).replace('.',en?'.':',');
+ st.innerHTML=t('crs_info').replace('{n}',PL.P.length).replace('{l}',PL.lap.toLocaleString(en?'en':'es')).replace('{w}',Math.round(w)).replace('{h}',Math.round(h)).replace('{mw}',dc(w)).replace('{mh}',dc(h));go.disabled=false;}
+async function crGen(){const el=document.getElementById('cscard'),st=el&&el.querySelector('#crst'),go=el&&el.querySelector('#crgo'),G=PKG.cir.G;if(CRP._busy) return;if(App.ctx){toast(t('pq_ctx'));return;}
+ if(!G.idx){await pkLoad('cir');if(!G.idx){toast(t('gb_err'));return;}}let p,PL;try{p=crParams();PL=crPlan(p,G.idx);}catch(e){toast(t('crs_fail'));return;}
+ const need=[...new Set(PL.P.map(q=>q.id))].filter(id=>!ROBG.cache.has('cir/'+id));CRP._busy=true;if(go) go.disabled=true;
+ try{const packs=[...new Set(need.map(id=>(G.idx.find(r=>r.id===id)||{}).p||'p01'))];let i=0;for(const pk of packs){if(st) st.innerHTML=t('crs_get').replace('{i}',++i).replace('{n}',packs.length);await pkPack('cir',pk);}for(const id of need) await pkGet('cir',id);
+  const SC=PKG.cir.sc,bx=[0,0,0,(PL.box[2]-PL.box[0])*SC,(PL.box[3]-PL.box[1])*SC,0],at0=gbFree(bx);p.at=[at0[0]+bx[3]/2,at0[1]+bx[4]/2,at0[2]||0];
+  if(App.hist.exec('crgen',p)!==false){const mm=App.model;Sel.clear();if(mm._lastI!=null&&mm.ins.has(mm._lastI)) Sel.apply({i:[mm._lastI]},'replace');try{rebuildSel();}catch(e){}toast(t('crs_done').replace('{s}',p.seed).replace('{n}',PL.P.length));try{snd();}catch(e){}D();}}
+ catch(e){console.warn(e);toast(t('crs_fail'));}finally{CRP._busy=false;CRP._k='';crTick();}}
+/* el dado en la cabecera del bloque «Circuito modular» */
+try{PKG.cir.seedTT='crs_btn_tt';PKG.cir.open=()=>crOpen();}catch(e){}
+/* con un rectángulo seleccionado: lo mismo que los demás generadores (grect.js) */
+try{GRS.cr={pk:'cir',cmd:'crgen',st:()=>CRP,par:()=>crParams(),plan:p=>crPlan(p,PKG.cir.G.idx)};
+ {const A0=CMDS.crgen.apply;CMDS.crgen.apply=(m,p)=>{if(GRC.cur&&GRC.cur.k==='cr'&&p&&p.rz==null){const C=GRC.cur;p.at=[C.cx,C.cy,C.z];p.rz=C.rz;p.gz=C.z;}
+  const r=A0(m,p);if(p&&(p.rz||p.gz)){const I=m._lastI!=null&&m.ins.get(m._lastI);if(I){let M=I.m;if(p.gz&&Math.abs((M[14]||0)-p.gz)>1e-6) M=MX.mul(MX.T(0,0,p.gz-(M[14]||0)),M);if(p.rz) M=MX.mul(MX.about(MX.R(new V3(0,0,1),p.rz),new V3(p.at[0],p.at[1],0)),M);I.m=M;}}return r;};}
+ {const C0=crGen;crGen=function(){return grRun('cr',C0);};}
+ {const O0=crOpen;crOpen=function(){const r=O0.apply(this,arguments);setTimeout(()=>grNote('cr'),0);setTimeout(()=>grNote('cr'),600);return r;};}}catch(e){console.warn(e);}
+try{window.__CRS={crPlan,crGen,crOpen,crClose,CRP};}catch(e){}
+
+/* ===================== v0.165.3: «Aristas» de un clic en el menú de estilos (tecla K) =====================
+   Muestra u oculta todas las aristas y el contorno sin tocar los grosores de Configuración. Con mallas densas
+   (circuitos, pueblos…) se ve más limpio. En el estilo Alambre siempre se ven (si no, no quedaría nada). */
+Object.assign(L,{s_edges:['Aristas','Arestes','Edges'],
+ tt_sedge:['<b>Aristas</b> (K)<br>Muestra u oculta de un clic todas las aristas y el contorno. Con mallas muy densas se ve más limpio sin ellas. Los grosores siguen en Configuración; en Alambre se ven siempre.','<b>Arestes</b> (K)<br>Mostra o amaga d’un clic totes les arestes i el contorn. Amb malles molt denses es veu més net sense elles. Els gruixos continuen en Configuració; en Filferro es veuen sempre.','<b>Edges</b> (K)<br>Shows or hides all edges and the outline in one click. Very dense meshes look cleaner without them. Line widths stay in Settings; in Wireframe they always show.']});
+try{ICON.sEdge=sv(`<path d="${CF.front}" fill="currentColor" fill-opacity=".35" stroke="none"/><path d="${CF.top}" fill="currentColor" fill-opacity=".15" stroke="none"/><path d="${CF.right}" fill="currentColor" fill-opacity=".6" stroke="none"/><path class="i-rs" stroke-width="2.1" d="${CEDGE}"/>`);}catch(e){}
+{const TO=toggleOpt;toggleOpt=function(k){if(k!=='noEdge') return TO.apply(this,arguments);S.noEdge=!S.noEdge;saveS();try{SIL.hk=null;updSil();}catch(e){}try{syncTbState();}catch(e){}D();
+ try{toast(t('s_edges')+(S.noEdge?' ✕':' ✓'));}catch(e){}try{R('opt',{k:'noEdge',v:S.noEdge});}catch(e){}};}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
