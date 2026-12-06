@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.162.5-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.162.6-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.162.5 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.162.6 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.162.5', APP='infoGEOMETRIA3D';
+const VERSION='0.162.6', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4159,14 +4159,14 @@ const GFADE={value:new THREE.Vector2(1e9,2e9)};const GRID={};const gridGroup=new
 /* alfombrilla de la rejilla (tema ZBrush): el cuadrado de la rejilla en verde oscuro; fuera, el suelo gris. Se pinta como fondo, justo después del cielo, sin profundidad (como la mantilla) */
 /* el suelo del tema Estudio: un foco que ilumina el suelo alrededor del modelo y se va apagando hacia fuera, hasta fundirse con el suelo del cielo
    (como en el taller pop-up). Así el suelo se lee como un suelo y no como un vacío. El centro y el tamaño los da el modelo */
-const GLOW={c:new THREE.Vector2(0,0),r:3000};if(!S.techV2){S.techV2=1;S.techLine=0;S.techFill=50;}if(+S.techLine>2) S.techLine=2;if(!S.glowV2){S.glowV2=1;S.glowR=100000;S.glowK=100;S.glowSoft=100;S.glowX=0;S.glowY=0;S.glowShow=false;}if(!S.glowV3){S.glowV3=1;S.glowR=100000;S.glowK=100;S.glowSoft=100;}
+const GLOW={c:new THREE.Vector2(0,0),r:3000};if(!S.techV2){S.techV2=1;S.techLine=0;S.techFill=50;}if(+S.techLine>2) S.techLine=2;if(!S.glowV2){S.glowV2=1;S.glowR=20000;S.glowK=100;S.glowSoft=100;S.glowX=0;S.glowY=0;S.glowShow=false;}if(!S.glowV3){S.glowV3=1;S.glowK=100;S.glowSoft=100;}if(!S.glowV4){S.glowV4=1;S.glowR=20000;}
 const GMAT=(()=>{/* sin «transparent»: así se pinta como fondo, antes que las piezas; la mezcla con el cielo se hace a mano */const mat=new THREE.ShaderMaterial({transparent:false,blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendEquation:THREE.AddEquation,depthTest:false,depthWrite:false,
  uniforms:{uIn:{value:0},uE:{value:1},uK:{value:1},uC:{value:GLOW.c},uR:{value:GLOW.r},uNear:{value:new THREE.Color('#3f5541')},uFar:{value:new THREE.Color('#1c241d')},uOut:{value:new THREE.Color('#0e0e0e')}},
  vertexShader:'varying vec2 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xy;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:'uniform vec2 uC;uniform float uR,uIn,uE,uK;uniform vec3 uNear,uFar,uOut;varying vec2 vW;void main(){float d=distance(vW,uC)/uR;float g=1.0-smoothstep(uIn,uE,d);vec3 c=mix(uFar,uNear,clamp(g*g*(3.0-2.0*g)*uK,0.0,2.0));float a=1.0-smoothstep(uE,uE+1.6,d);gl_FragColor=vec4(mix(uOut,c,a),a);\n#include <colorspace_fragment>\n}'});
  /* compatibilidad: material.color sigue existiendo (es el color de la luz del foco) */mat.color=mat.uniforms.uNear.value;
  const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat);m.renderOrder=-60;m.frustumCulled=false;m.visible=false;scene.add(m);return m;})();
-function glowUpd(){try{const cx=+S.glowX||0,cy=+S.glowY||0,r=clamp(S.glowR!=null?+S.glowR:100000,5000,100000),U=GMAT.material.uniforms;U.uK.value=clamp(S.glowK!=null?+S.glowK:100,10,100)/100;const sf=clamp((S.glowSoft!=null?+S.glowSoft:100)/100,0,1);U.uIn.value=clamp(1-sf,0,0.95);U.uE.value=1.0+0.9*sf*sf;
+function glowUpd(){try{const cx=+S.glowX||0,cy=+S.glowY||0,r=clamp(S.glowR!=null?+S.glowR:20000,5000,100000),U=GMAT.material.uniforms;U.uK.value=clamp(S.glowK!=null?+S.glowK:100,10,100)/100;const sf=clamp((S.glowSoft!=null?+S.glowSoft:100)/100,0,1);U.uIn.value=clamp(1-sf,0,0.95);U.uE.value=1.0+0.9*sf*sf;
  GLOW.c.set(cx,cy);GLOW.r=r;GMAT.material.uniforms.uR.value=r;GMAT.position.x=cx;GMAT.position.y=cy;const k=r*(U.uE.value+1.7);GMAT.scale.set(k,k,1);}catch(e){}}
 (function buildGrid(){const ext=10000,minor=100,major=1000,pm=[],pM=[];
  for(let i=-ext;i<=ext;i+=minor){if(i===0) continue;const a=(i%major===0)?pM:pm;a.push(-ext,i,0,ext,i,0,i,-ext,0,i,ext,0);}
@@ -18149,7 +18149,7 @@ function envHTML(){
  <div class="trow">${[[0,'l_sky0'],[1,S.theme==='light'?'l_sky1':'l_sky2']].map(([k,l])=>`<button class="tbtn${((S.skyCl||S.skyStar)?1:0)===k?' on':''}" data-tact="sky:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>`}
  <div class="tsub">${t('l_gndh')}</div>
  <div class="tgrid g3">${[[0,'l_g0'],[1,'l_g1'],[2,'l_g2'],[3,'l_g3'],[4,'l_g4'],[5,'l_g5']].map(([k,l])=>`<button class="tbtn${(+S.gndT||0)===k?' on':''}" data-tact="gnd:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>
- ${(S.theme==='zbrush'||S.theme==='dark')?`<div class="tsub">${t('gl_h')}</div>${sl('glowR','gl_r',5000,100000,500,S.glowR!=null?+S.glowR:100000,glowRTxt())}${sl('glowK','gl_k',10,100,1,S.glowK!=null?+S.glowK:100,(S.glowK!=null?+S.glowK:100)+' %')}${sl('glowSoft','gl_s',0,100,1,S.glowSoft!=null?+S.glowSoft:100,(S.glowSoft!=null?+S.glowSoft:100)+' %')}
+ ${(S.theme==='zbrush'||S.theme==='dark')?`<div class="tsub">${t('gl_h')}</div>${sl('glowR','gl_r',5000,100000,500,S.glowR!=null?+S.glowR:20000,glowRTxt())}${sl('glowK','gl_k',10,100,1,S.glowK!=null?+S.glowK:100,(S.glowK!=null?+S.glowK:100)+' %')}${sl('glowSoft','gl_s',0,100,1,S.glowSoft!=null?+S.glowSoft:100,(S.glowSoft!=null?+S.glowSoft:100)+' %')}
  <label class="tchk" data-tip-text="${t('gl_show_tt')}"><input type="checkbox" data-tact="glow:show" ${S.glowShow?'checked':''}>${t('gl_show')}</label><div class="trow"><button class="tbtn" data-tact="glow:reset" data-tip-text="${t('gl_reset_tt')}">↺ ${t('gl_reset')}</button></div>
  <p class="muted tnote">${t('gl_note')}</p>`:''}
  <div class="tsub">${t('l_fogh')}</div>
@@ -18236,13 +18236,13 @@ function focoFrame(){if(!FOCO.h||!FOCO.h.visible) return;FOCO.hs.forEach((h,i)=>
 
 /* el foco del suelo en la escena: cruz en el centro (se arrastra para moverlo) y un círculo con un tirador (se arrastra para el alcance) */
 const GH={g:null};
-function glowRTxt(){const v=S.glowR!=null?+S.glowR:100000;return (Math.round(v/100)/10).toLocaleString(lang==='en'?'en-GB':'es-ES')+' m';}
-function glowAct(k){if(k==='reset'){S.glowR=100000;S.glowK=100;S.glowSoft=100;S.glowX=0;S.glowY=0;}else if(k==='show') S.glowShow=!S.glowShow;else if(k==='origin'){S.glowX=0;S.glowY=0;}else if(k==='model'){const {c,R}=sceneCR();S.glowX=Math.round(c.x);S.glowY=Math.round(c.y);S.glowR=clamp(Math.round(R*2.4/100)*100,5000,100000);}R('opt',{k:'glow',v:k});}
+function glowRTxt(){const v=S.glowR!=null?+S.glowR:20000;return (Math.round(v/100)/10).toLocaleString(lang==='en'?'en-GB':'es-ES')+' m';}
+function glowAct(k){if(k==='reset'){S.glowR=20000;S.glowK=100;S.glowSoft=100;S.glowX=0;S.glowY=0;}else if(k==='show') S.glowShow=!S.glowShow;else if(k==='origin'){S.glowX=0;S.glowY=0;}else if(k==='model'){const {c,R}=sceneCR();S.glowX=Math.round(c.x);S.glowY=Math.round(c.y);S.glowR=clamp(Math.round(R*2.4/100)*100,5000,100000);}R('opt',{k:'glow',v:k});}
 function glowHandles(){const on=!!S.glowShow&&!!themeVal('mat')&&S.grid!==false;if(!GH.g){const g=new THREE.Group(),col=0xffc53a,mb=new THREE.LineBasicMaterial({color:col,depthTest:false,transparent:true,opacity:.9});
   const P=[];for(let i=0;i<=96;i++){const a=2*Math.PI*i/96;P.push(new V3(Math.cos(a),Math.sin(a),0));}GH.ring=new THREE.Line(new THREE.BufferGeometry().setFromPoints(P),new THREE.LineDashedMaterial({color:col,dashSize:.03,gapSize:.02,depthTest:false,transparent:true,opacity:.85}));GH.ring.computeLineDistances();
   GH.cross=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new V3(-1,0,0),new V3(1,0,0),new V3(0,-1,0),new V3(0,1,0)]),mb);
   GH.knob=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshBasicMaterial({color:col,depthTest:false,transparent:true}));for(const o of [GH.ring,GH.cross,GH.knob]){o.renderOrder=41;g.add(o);}scene.add(g);GH.g=g;}
- GH.g.visible=on;if(!on) return;const cx=+S.glowX||0,cy=+S.glowY||0,r=Math.max(200,S.glowR!=null?+S.glowR:100000),z=1;GH.C=new V3(cx,cy,z);GH.K=new V3(cx+r,cy,z);
+ GH.g.visible=on;if(!on) return;const cx=+S.glowX||0,cy=+S.glowY||0,r=Math.max(200,S.glowR!=null?+S.glowR:20000),z=1;GH.C=new V3(cx,cy,z);GH.K=new V3(cx+r,cy,z);
  GH.ring.position.set(cx,cy,z);GH.ring.scale.set(r,r,1);GH.cross.position.copy(GH.C);GH.knob.position.copy(GH.K);let w=1,wk=1;try{w=Nav.wpp(GH.C);wk=Nav.wpp(GH.K);}catch(e){}GH.cross.scale.setScalar(w*12);GH.knob.scale.setScalar(wk*(FOCO.hot&&FOCO.hot.i===-2&&FOCO.hot.k==='r'?8:6));}
 /* arrastrar: la bombilla sube o baja el foco; la cruz lo lleva por el suelo */
 const FDRAG={i:-1,k:null,pl:null},FRAY=new THREE.Raycaster();
@@ -21545,7 +21545,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.c
 {const st=document.createElement('style');st.textContent='#ctxbadge .ctxq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;flex-basis:100%;margin-top:5px;padding-top:5px;border-top:1px solid rgba(128,128,128,.35);pointer-events:auto}#ctxbadge .ctxq .qt{font-size:12px;opacity:1;margin-right:2px}#ctxbadge .ctxq,#ctxbadge .ctxq .ctxhb,#ctxbadge .ctxq .ctxhb span{opacity:1}#ctxbadge .ctxq .ctxhb.on,body.light #ctxbadge .ctxq .ctxhb.on{background:color-mix(in srgb,var(--acc) 30%,transparent);border-color:var(--acc);color:#fff}';document.head.appendChild(st);}
 
 Object.assign(L,{l_sky2:['Estrellado','Estrelat','Starry'],l_sky2_tt:['Cielo de noche de verano (en el tema oscuro; en el claro son las nubes) con la Vía Láctea sobre el horizonte, su núcleo sobre Sagitario y Escorpión (con Antares, la roja), el Triángulo de verano, la Osa Mayor y Casiopea. Solo en perspectiva.','Cel de nit d’estiu amb la Via Làctia eixint de l’horitzó, el seu nucli sobre Sagitari i Escorpí (amb Antares, la roja), el Triangle d’estiu, l’Óssa Major i Cassiopea. Només en perspectiva.','Summer night sky with the Milky Way rising from the horizon, its core over Sagittarius and Scorpius (with red Antares), the Summer Triangle, the Big Dipper and Cassiopeia. Perspective only.'],
- gl_reset:['Restaurar','Restaurar','Reset'],gl_reset_tt:['Vuelve a los valores de fábrica: alcance 100 m, intensidad 100 %, difuminado 100 % y el foco en el origen.','Torna als valors de fàbrica: abast 100 m, intensitat 100 %, difuminat 100 % i el focus a l’origen.','Back to the defaults: reach 100 m, intensity 100 %, softness 100 % and the light at the origin.']});
+ gl_reset:['Restaurar','Restaurar','Reset'],gl_reset_tt:['Vuelve a los valores de fábrica: alcance 20 m, intensidad 100 %, difuminado 100 % y el foco en el origen.','Torna als valors de fàbrica: abast 20 m, intensitat 100 %, difuminat 100 % i el focus a l’origen.','Back to the defaults: reach 20 m, intensity 100 %, softness 100 % and the light at the origin.']});
 
 /* ===== v0.162.2: los cuatro estilos de caras, uno u otro ===== */
 const FSTY={s_wire:'wire',s_shaded:'shaded',s_textured:'textured'},FICO={s_wire:'sWire',s_xray:'sXray',s_shaded:'sShaded',s_textured:'sTextured'};
