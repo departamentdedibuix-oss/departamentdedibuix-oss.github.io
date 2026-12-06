@@ -13,7 +13,7 @@
   '<p class="iglic" lang="es">Los materiales de infogeometria.blogspot.com tienen licencia Creative Commons Reconocimiento-NoComercial-CompartirIgual 4.0.</p></div>'+
   '<a class="igc" href="'+B+'infogeometria3d_beta.html" target="_blank" rel="noopener" title="Abrir infoGEOMETRIA\u00b3\u1d30, el programa 3D de la clase"><img src="'+B+'blog_programa3d.png" alt="infoGEOMETRIA\u00b3\u1d30 \u00b7 Programa 3D de la clase"></a>'+
   (YT?'<a class="igc" href="'+YT+'" target="_blank" rel="noopener" title="Canal de YouTube de INFOGEOMETRIA"><img src="'+B+'blog_youtube.png" alt="Canal de YouTube de INFOGEOMETRIA"></a>':'')+
-  '<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" title="Apoya INFOGEOMETRIA con un donativo (PayPal)">'+
+  '<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" title="Apoya INFOGEOMETRIA con un donativo (PayPal)">'+
   '<input type="hidden" name="cmd" value="_donations"><input type="hidden" name="business" value="MTZCUWFKS6KF6"><input type="hidden" name="currency_code" value="EUR">'+
   '<input type="image" src="'+B+'blog_donar.png" name="submit" alt="Donar a INFOGEOMETRIA con PayPal"></form>';
   function go(){var el=document.getElementById('ig-barra');if(!el) return;var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);el.innerHTML=html;}
