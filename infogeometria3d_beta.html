@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.165.4-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.165.5-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.165.4 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.165.5 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.165.4', APP='infoGEOMETRIA3D';
+const VERSION='0.165.5', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -14023,6 +14023,18 @@ Object.assign(L,{gb_cir_note:['Cincuenta y nueve piezas para montar un circuito 
 /* cuántas piezas tiene (la cabecera del bloque las cuenta antes de abrirlo) */
 try{if(typeof GB_N!=='undefined') GB_N.cir=59;}catch(e){}
 
+/* ===== v0.165.5: suelos de UNA cara en los generadores por semilla (sin losas ni juntas) =====
+   g = {c: color, z: cota (mm reales), rects: [[x0,y0,x1,y1]…] (celdas o recintos), walls: [[x0,y0,x1,y1]…] (la cara mira a la derecha), w0: pie de las paredes, cw: color de las paredes}.
+   Las celdas que se tocan se funden en una sola cara al crear la malla. */
+Object.assign(L,{gnd_name:['Suelo','Sòl','Ground'],gnd_water:['Agua','Aigua','Water']});
+function gndAdd(m,cm,g,SC,ox,oy,oz,name){const z=g.z||0,w0=g.w0||0,P=[];
+ for(const r of g.rects||[]) P.push([[r[0],r[1],z],[r[2],r[1],z],[r[2],r[3],z],[r[0],r[3],z]]);
+ for(const w of g.walls||[]) P.push([[w[0],w[1],w0],[w[2],w[3],w0],[w[2],w[3],z],[w[0],w[1],z]]);
+ if(!P.length) return;const mm=new Model();mm._preF=new Set();mm._addPolys(P);
+ for(const f of mm.f.values()){const n=f.normal;f.mat={c:(g.cw&&n&&Math.abs(n.z)<0.5)?g.cw:g.c};}
+ const did=m.nid++;m.defs.set(did,{id:did,name:name||t('gnd_name'),kind:'group',model:mm});const iid=m.nid++;cm.ins.set(iid,{id:iid,def:did,m:[SC,0,0,0,0,SC,0,0,0,0,SC,0,ox,oy,oz,1]});}
+try{window.__GND={gndAdd,Model:()=>Model};}catch(e){}
+
 /* ===================== galería «Venecia» y Venecia por semilla =====================
    62 piezas de arquitectura veneciana a tamaño real (mm) en una rejilla de 3 m: agua y canales, calles y campos, mobiliario, puentes,
    casas, palacios, iglesias y monumentos, y embarcaciones. Se insertan a 1:10, como la ciudad y el parque; el estándar (cotas del agua,
@@ -14227,18 +14239,15 @@ function vnPlan(p,IDX){const R=csRng((p.seed|0)*7+13),G=3000,ZW=600,ZL=1500,BY={
   const along=(sd==='S'||sd==='N');const ni=along?i+1:i,nj=along?j:j+1;
   if(T[ni]&&at(ni,nj)==='F'&&(along?isW(ni,nj+(sd==='S'?-1:1)):isW(ni+(sd==='O'?-1:1),nj))){const id=(chance(0.15)&&ok('vn011'))?'vn011':'vn010';const rot=ROT[sd];const [fw,fd]=footOf(id,rot);put(id,rot,i,j,0,{fond:sd});T[i][j]='B';set(ni,nj,'B');}
   else T[i][j]='C';}
- for(let j=0;j<NY-1;j++) for(let i=0;i<NX-1;i++){if(T[i][j]==='P'&&T[i+1][j]==='P'&&T[i][j+1]==='P'&&T[i+1][j+1]==='P'){put('vn015',0,i,j,0);claim(i,j,2,2);}}
- for(let j=0;j<NY-1;j++) for(let i=0;i<NX-1;i++){if(T[i][j]==='R'&&T[i+1][j]==='R'&&T[i][j+1]==='R'&&T[i+1][j+1]==='R'){put('vn012',0,i,j,0);claim(i,j,2,2);}}
- for(let j=0;j<NY;j++) for(let i=0;i<NX;i++){const v=T[i][j];if(v!=='C'&&v!=='P'&&v!=='R') continue;
-  if(at(i,j+1)===v&&ok('vn014')){put('vn014',0,i,j,0);T[i][j]='B';T[i][j+1]='B';}
-  else if(at(i+1,j)===v&&ok('vn014')){put('vn014',1,i,j,0);T[i][j]='B';T[i+1][j]='B';}
-  else{put('vn013',0,i,j,0);T[i][j]='B';}}
+ /* v0.165.5: calles, campos y rii terà ya no son losetas: el suelo de cada isla es una sola cara a la cota del pavimento, con su muro donde da al agua */
+ const flR=[],flW=[];for(let j=0;j<NY;j++) for(let i=0;i<NX;i++){const v=T[i][j];if(v!=='C'&&v!=='P'&&v!=='R') continue;flR.push([i*G,j*G,(i+1)*G,(j+1)*G]);
+  if(at(i,j-1)==='W') flW.push([i*G,j*G,(i+1)*G,j*G]);if(at(i,j+1)==='W') flW.push([(i+1)*G,(j+1)*G,i*G,(j+1)*G]);if(at(i-1,j)==='W') flW.push([i*G,(j+1)*G,i*G,j*G]);if(at(i+1,j)==='W') flW.push([(i+1)*G,j*G,(i+1)*G,(j+1)*G]);T[i][j]='B';}
  /* 12) agua: cada loseta de 2 × 2 según la tierra que la rodea */
  const TILES=[['vn001',['O','E'],[]],['vn002',['S','O'],['NE']],['vn003',['N'],['SO','SE']],['vn004',[],['SO','SE','NE','NO']],['vn005',['O','E','N'],[]],['vn006',[],['NO','NE']],['vn007',['N'],[]],['vn008',[],['NO']],['vn009',[],[]]];
  const rs=(s,r)=>{const o=['S','E','N','O'];return o[(o.indexOf(s)+r)%4];},rc=(c,r)=>{const m={SO:0,SE:1,NE:2,NO:3},n=['SO','SE','NE','NO'];return n[(m[c]+r)%4];};
  const landT=(ti,tj)=>{/* una loseta vecina es tierra si alguna de sus celdas no es agua */const i=ti*2,j=tj*2;if(i<0||j<0||i>=NX||j>=NY) return false;return [[0,0],[1,0],[0,1],[1,1]].some(([a,b])=>at(i+a,j+b)!=='W');};
- const tileCells=new Set();
- for(let tj=0;tj<NY/2;tj++) for(let ti=0;ti<NX/2;ti++){const i=ti*2,j=tj*2;if(![[0,0],[1,0],[0,1],[1,1]].every(([a,b])=>at(i+a,j+b)==='W')) continue;
+ const tileCells=new Set();/* v0.165.5: el agua es una sola lámina (debajo, en el retorno del plano); ya no hay losetas */
+ if(false) for(let tj=0;tj<NY/2;tj++) for(let ti=0;ti<NX/2;ti++){const i=ti*2,j=tj*2;if(![[0,0],[1,0],[0,1],[1,1]].every(([a,b])=>at(i+a,j+b)==='W')) continue;
   const Ls=new Set(['S','E','N','O'].filter(s=>landT(ti+DIR[s][0],tj+DIR[s][1])));const Lc=new Set();
   for(const [c,s1,s2] of [['SO','S','O'],['SE','S','E'],['NE','N','E'],['NO','N','O']]){const di=c.includes('E')?1:-1,dj=c[0]==='N'?1:-1;if(!Ls.has(s1)&&!Ls.has(s2)&&landT(ti+di,tj+dj)) Lc.add(c);}
   let best=null,bs=-1;
@@ -14282,7 +14291,7 @@ function vnPlan(p,IDX){const R=csRng((p.seed|0)*7+13),G=3000,ZW=600,ZL=1500,BY={
  let nf=0;for(const q of P.slice()){if((q.id==='vn010')&&ok('vn018')&&nf<[6,12,20][SZ]&&chance(0.45)){const d=DIR[q.fond];furn.push({id:'vn018',x:q.pos[0]+d[0]*(-700)+(d[1]?1500:0),y:q.pos[1]+d[1]*(-700)+(d[0]?1500:0),rot:0});nf++;}}
  for(const f of furn){if(ok(f.id)) P.push({id:f.id,rot:f.rot||0,pos:[f.x,f.y,ZL]});}
  const nH=P.filter(q=>/^vn0(3[2-9]|4[0-8])$/.test(q.id)).length,nB=P.filter(q=>/^vn02[5-9]|vn030$/.test(q.id)).length;
- return {P,box:[0,0,NX*G,NY*G],NX,NY,g0,houses:nH,bridges:nB,boats:nBoats,T,smOff:!!p.sm&&!SM};}
+ return {P,box:[0,0,NX*G,NY*G],NX,NY,g0,houses:nH,bridges:nB,boats:nBoats,T,smOff:!!p.sm&&!SM,gnd:[{c:'#67a79c',z:600,rects:[[0,0,NX*G,NY*G]],nm:'gnd_water'},{c:'#9a999d',cw:'#a9573f',z:1500,w0:0,rects:flR,walls:flW}]};}
 /* el comando: un grupo «Venecia · semilla N» con una instancia de cada pieza (a 1:10), reutilizando las definiciones repetidas */
 Object.assign(CMDS,{vngen:{key:'cmd_vngen',apply:(m,p)=>{const G=PKG.ven.G;if(!G.idx) throw new Error('venecia: índice');const PL=vnPlan(p,G.idx),SC=PKG.ven.sc,I=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
  for(const q of PL.P) if(!ROBG.cache.has('ven/'+q.id)) throw new Error('venecia: falta '+q.id);
@@ -14292,6 +14301,7 @@ Object.assign(CMDS,{vngen:{key:'cmd_vngen',apply:(m,p)=>{const G=PKG.ven.G;if(!G
   const tp=(J.ins||[])[0],r={def:map.get(tp[1]),M:tp[2]||I.slice()};BD.set(id,r);return r;};
  const at=p.at||[0,0,0],ox=at[0]-(PL.box[0]+PL.box[2])/2*SC,oy=at[1]-(PL.box[1]+PL.box[3])/2*SC,oz=at[2]||0;
  for(const q of PL.P){const D=bdef(q.id),c=[1,0,-1,0][q.rot],s=[0,1,0,-1][q.rot];put(D.def,MX.mul([c*SC,s*SC,0,0,-s*SC,c*SC,0,0,0,0,SC,0,q.pos[0]*SC+ox,q.pos[1]*SC+oy,q.pos[2]*SC+oz,1],D.M));}
+ for(const g of PL.gnd||[]) gndAdd(m,cm,g,SC,ox,oy,oz,g.nm?t(g.nm):null);
  const gid=m.nid++;m.defs.set(gid,{id:gid,name:t('vn_g').replace('{s}',p.seed),kind:'group',model:cm});const iid=m.nid++;m.ins.set(iid,{id:iid,def:gid,m:I.slice()});m._lastI=iid;}}});
 /* la ventana (mismo aspecto que el parque, la ciudad y la base lunar por semilla) */
 const VNP=Object.assign({seed:1000+Math.floor(Math.random()*9000),size:1,gc:1,sm:0,bar:1},(()=>{try{return JSON.parse(localStorage.getItem('infogeo3d_vn')||'{}');}catch(e){return {};}})());
@@ -14496,10 +14506,9 @@ function fwePlan(p,IDX){const R=csRng((p.seed|0)*7+3),G=4000,SZ=Math.max(0,Math.
  if(ok('skull')) for(let t2=0;t2<80;t2++){const x=(x0+1+R()*(x1-x0-2))*G,y=(y0+1+R()*(y1-y0-2))*G;if(nearB(Math.floor(x/G),Math.floor(y/G),1)||near(x,y,1300)) continue;prop('skull',x,y,ZB-10,rr(0,6.28),1000);break;}
  /* 9) el suelo: losas de desierto de 16 m por debajo de todo (cara de arriba 1 cm por debajo de solares y calles) */
  const nx=Math.ceil((x1-x0+1)/4),ny=Math.ceil((y1-y0+1)/4);x1=x0+nx*4-1;y1=y0+ny*4-1;
- if(ok('plain')){const big=ok('plain8'),done=new Set();
-  if(big) for(let i=0;i+1<nx;i+=2) for(let j=0;j+1<ny;j+=2){P.push({id:I.plain8,rot:0,pos:[(x0+i*4+4)*G,(y0+j*4+4)*G,0],k:'plain8'});for(const [a,b] of [[i,j],[i+1,j],[i,j+1],[i+1,j+1]]) done.add(a+','+b);}
-  for(let i=0;i<nx;i++) for(let j=0;j<ny;j++) if(!done.has(i+','+j)) P.push({id:I.plain,rot:0,pos:[(x0+i*4+2)*G,(y0+j*4+2)*G,0],k:'plain'});}
- return {P:P.map(q=>({id:q.id,rot:q.rot,a:q.a||0,pos:q.pos})),nb:nB,box:[x0*G,y0*G,(x1+1)*G,(y1+1)*G]};}
+ /* v0.165.5: el llano ya no son losas de 16 m: una sola cara de arena a la cota de su cara de arriba */
+ const box=[x0*G,y0*G,(x1+1)*G,(y1+1)*G];
+ return {P:P.map(q=>({id:q.id,rot:q.rot,a:q.a||0,pos:q.pos})),nb:nB,box,gnd:[{c:'#d6b07a',z:45,rects:[box]}]};}
 /* el comando: un grupo «Pueblo del Oeste · semilla N» con una instancia de cada pieza (a 1:10); las repetidas comparten definición */
 Object.assign(CMDS,{fwegen:{key:'cmd_fwegen',apply:(m,p)=>{const G=PKG.fwe.G;if(!G.idx) throw new Error('far west: índice');const PL=fwePlan(p,G.idx),SC=PKG.fwe.sc,I=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
  for(const q of PL.P) if(!ROBG.cache.has('fwe/'+q.id)) throw new Error('far west: falta '+q.id);
@@ -14510,6 +14519,7 @@ Object.assign(CMDS,{fwegen:{key:'cmd_fwegen',apply:(m,p)=>{const G=PKG.fwe.G;if(
  const at=p.at||[0,0,0],ox=at[0]-(PL.box[0]+PL.box[2])/2*SC,oy=at[1]-(PL.box[1]+PL.box[3])/2*SC,oz=at[2]||0;
  for(const q of PL.P){const D=bdef(q.id);let c,s;if(q.a){c=Math.cos(q.a);s=Math.sin(q.a);}else{c=[1,0,-1,0][q.rot];s=[0,1,0,-1][q.rot];}
   put(D.def,MX.mul([c*SC,s*SC,0,0,-s*SC,c*SC,0,0,0,0,SC,0,q.pos[0]*SC+ox,q.pos[1]*SC+oy,q.pos[2]*SC+oz,1],D.M));}
+ for(const g of PL.gnd||[]) gndAdd(m,cm,g,SC,ox,oy,oz);
  const gid=m.nid++;m.defs.set(gid,{id:gid,name:t('fwe_g').replace('{s}',p.seed),kind:'group',model:cm});const iid=m.nid++;m.ins.set(iid,{id:iid,def:gid,m:I.slice()});m._lastI=iid;}}});
 /* la tarjeta (mismo estilo que el parque, la base lunar y la ciudad por semilla) */
 function fweClose(){const o=document.getElementById('cscard');if(o&&o.dataset.fwe) o.remove();clearInterval(FWEP._tk);}
@@ -22199,14 +22209,15 @@ function crTry(R,p,BY,att){const G=10000,SZ=Math.max(0,Math.min(2,p.size|0)),DN=
  /* el lago, dentro del trazado si hay sitio */
  if(ok('lago')&&R()<[.5,.75,.9][DN]){const cs=[];for(let i=i0;i<i1;i++) for(let j=j0;j<j1;j++){const q=[[i,j],[i+1,j],[i,j+1],[i+1,j+1]];if(q.every(free)&&q.every(inside)) cs.push(q);}if(cs.length) deco('lago',Math.floor(R()*4),cs[Math.floor(R()*cs.length)],'paisaje');}
  /* el resto: paisaje o césped (las franjas del césped, alternas) */
- {const pr=[.12,.3,.5][DN];let gr=0,ac=0;const near=c=>{for(let d=0;d<4;d++){const q=[c[0]+CRD[d][0],c[1]+CRD[d][1]],v=occ.get(ck(q[0],q[1]));if(v!=null&&P[v]&&P[v].kind!=='decorado'&&P[v].kind!=='paisaje'&&P[v].kind!=='publico'&&P[v].kind!=='seguridad') return d;}return -1;};
+ /* v0.165.5: los huecos ya no son losetas de césped: una sola cara de hierba a la cota del terreno de las piezas */
+ const GN=[];{const pr=[.12,.3,.5][DN];let gr=0,ac=0;const near=c=>{for(let d=0;d<4;d++){const q=[c[0]+CRD[d][0],c[1]+CRD[d][1]],v=occ.get(ck(q[0],q[1]));if(v!=null&&P[v]&&P[v].kind!=='decorado'&&P[v].kind!=='paisaje'&&P[v].kind!=='publico'&&P[v].kind!=='seguridad') return d;}return -1;};
   for(let j=j0;j<=j1;j++) for(let i=i0;i<=i1;i++){const c=[i,j];if(!free(c)) continue;const ins=inside(c),nd=near(c);let k=null;
    if(R()<pr){const r=R();if(nd>=0&&r<.18) k='cartel';else if(ins) k=r<.45?'arbol':r<.62?'rocas':r<.8?'colina':'pinar';else{if(!gr&&r<.1) k='granja';else if(ac<2&&r<.2) k='acamp';else k=r<.5?'pinar':r<.72?'arbol':r<.86?'colina':'rocas';}}
    if(k==='cartel'){if(deco('cartel',[2,1,0,3][nd],[c],'paisaje')) continue;}
    else if(k&&deco(k,Math.floor(R()*4),[c],'paisaje')){if(k==='granja') gr++;if(k==='acamp') ac++;continue;}
-   deco('cesped',(i+j)&1,[c],'paisaje');}}
+   GN.push([i*G,j*G,(i+1)*G,(j+1)*G]);}}
  if(bad) return null;
- return {P:P.map(q=>({id:q.id,rot:q.rot,pos:q.pos})),box:[i0*G,j0*G,(i1+1)*G,(j1+1)*G],lap:Math.round(lap/5)*5,nt:P.filter(q=>q.kind!=='paisaje').length,el:!!EL,rz:Object.values(JG).includes('rizo')};}
+ return {P:P.map(q=>({id:q.id,rot:q.rot,pos:q.pos})),box:[i0*G,j0*G,(i1+1)*G,(j1+1)*G],lap:Math.round(lap/5)*5,gnd:[{c:'#6f9e4c',z:60,rects:GN}],nt:P.filter(q=>q.kind!=='paisaje').length,el:!!EL,rz:Object.values(JG).includes('rizo')};}
 function crPlan(p,IDX){const BY={};for(const r of IDX||[]) BY[r.id]=r;
  for(let att=0;att<44;att++){const R=csRng((p.seed|0)*5+17+att*7919);let L2=null;try{L2=crTry(R,p,BY,att);}catch(e){L2=null;}if(L2) return L2;}
  throw new Error('circuito: sin trazado');}
@@ -22221,6 +22232,7 @@ Object.assign(CMDS,{crgen:{key:'cmd_crgen',apply:(m,p)=>{const G=PKG.cir.G;if(!G
  const at=p.at||[0,0,0],ox=at[0]-(PL.box[0]+PL.box[2])/2*SC,oy=at[1]-(PL.box[1]+PL.box[3])/2*SC,oz=at[2]||0;
  for(const q of PL.P){const D=bdef(q.id),c=[1,0,-1,0][q.rot],s=[0,1,0,-1][q.rot];
   put(D.def,MX.mul([c*SC,s*SC,0,0,-s*SC,c*SC,0,0,0,0,SC,0,q.pos[0]*SC+ox,q.pos[1]*SC+oy,q.pos[2]*SC+oz,1],D.M));}
+ for(const g of PL.gnd||[]) gndAdd(m,cm,g,SC,ox,oy,oz);
  const gid=m.nid++;m.defs.set(gid,{id:gid,name:t('crs_g').replace('{s}',p.seed),kind:'group',model:cm});const iid=m.nid++;m.ins.set(iid,{id:iid,def:gid,m:I.slice()});m._lastI=iid;}}});
 /* la tarjeta (mismo estilo que el parque, Venecia y el Far West) */
 function crClose(){const o=document.getElementById('cscard');if(o&&o.dataset.cr) o.remove();clearInterval(CRP._tk);}
