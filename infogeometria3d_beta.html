@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.164.4-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.164.5-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.164.4 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.164.5 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.164.4', APP='infoGEOMETRIA3D';
+const VERSION='0.164.5', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -6356,14 +6356,14 @@ function liveXf(M,copy,snap){LIVE.used=true;if(!M.every(x=>isFinite(x))) return;
   const sm=new Model();sm.fromJSON(App.model.toJSON());sm.defs=App.model.defs;sm._noGC=true;sm._live=true;
   try{sm.erase([...sm.e.keys()].filter(id=>!keepE.has(id)),[...sm.f.keys()].filter(id=>!keepF.has(id)),[...sm.ins.keys()].filter(id=>!keepI.has(id)));}catch(e){console.warn(e);}
   App.preview=sm;rebuildModel();try{LIVE.tsh=techTris3(sm);}catch(x){LIVE.tsh=null;}/* aristas vivas de lo que se mueve, para las vistas provisionales del laboratorio */try{const W=[];for(const e of sm.e.values()){if(e.hid||isSoft(sm,e)) continue;W.push([sm.pos(e.a).clone(),sm.pos(e.b).clone()]);}for(const sg of IW.segs) W.push([sg.a.clone(),sg.b.clone()]);LIVE.labSel=W;}catch(x){LIVE.labSel=null;}for(const c of [...MV.group.children]){MV.group.remove(c);if(c.userData&&c.userData.ctx){c.geometry?.dispose();c.material?.dispose?.();continue;}LIVEG.add(c);}LIVE.soft=(MV.soft||[]).slice();LIVE.hard=(MV.hard||[]).slice();
-  LIVE.base={sk,copy:null,sel};}
+  LIVE.base={sk,copy:null,sel};try{mlvBuild(sel);}catch(x){console.warn(x);}}
  if(LIVE.base.copy!==!!copy){/* 2) el resto (sin lo seleccionado si se mueve; todo si se copia) */
-  const bm=new Model();bm.fromJSON(App.model.toJSON());bm.defs=App.model.defs;bm._noGC=true;bm._live=true;if(!copy){const s0=LIVE.base.sel;try{bm.erase(s0.e,s0.f,s0.i);}catch(e){console.warn(e);}}
+  const bm=new Model();bm.fromJSON(App.model.toJSON());bm.defs=App.model.defs;bm._noGC=true;bm._live=true;if(!copy){const s0=LIVE.base.sel;try{bm.erase(s0.e,s0.f,s0.i.concat(LIVE.twI||[]));}catch(e){console.warn(e);}}
   App.preview=bm;rebuildModel();LIVE.base.copy=!!copy;LIVE.baseSoft=(MV.soft||[]).slice();LIVE.baseHard=(MV.hard||[]).slice();}
  if(LIVEG.matrix&&LIVEG.matrix.fromArray){LIVEG.matrix.fromArray(M);LIVEG.matrixWorldNeedsUpdate=true;}LIVEG.visible=true;try{liveTech(M);}catch(x){}if(LABFAST.on) labRedraw();
  /* contorno de las superficies curvas que se mueven */
  try{MV.soft=LIVE.baseSoft.concat(LIVE.soft.map(q=>({a:MX.ap(M,q.a),b:MX.ap(M,q.b),n1:MX.nrm(M,q.n1),n2:MX.nrm(M,q.n2)})));}catch(e){}
- try{MV.hard=(LIVE.baseHard||[]).concat((LIVE.hard||[]).map(q=>({a:MX.ap(M,q.a),b:MX.ap(M,q.b),n1:MX.nrm(M,q.n1),n2:q.n2?MX.nrm(M,q.n2):null})));}catch(e){}}
+ try{MV.hard=(LIVE.baseHard||[]).concat((LIVE.hard||[]).map(q=>({a:MX.ap(M,q.a),b:MX.ap(M,q.b),n1:MX.nrm(M,q.n1),n2:q.n2?MX.nrm(M,q.n2):null})));}catch(e){}try{mlvFrame(M,copy);}catch(x){}}
 function liveDeforms(sel){if(sel.lab) return true;if(!(sel.e&&sel.e.length)&&!(sel.f&&sel.f.length)) return false;const m=App.model;if(App.tool==='move'&&sel.f&&sel.f.length){try{if(m.bridgePlan(sel.f).length) return true;}catch(x){}}const E=new Set(sel.e||[]);for(const id of sel.f||[]) for(const e of m.f.get(id)?.edges||[]) E.add(e);
  const V=new Set();for(const id of E){const e=m.e.get(id);if(e){V.add(e.a);V.add(e.b);}}for(const v of V) for(const id of m.v.get(v)?.edges||[]) if(!E.has(id)) return true;return false;}
 function pvGate(){const now=performance.now();if(now-(PVG.t||0)<33){if(!PVG.to) PVG.to=setTimeout(()=>{PVG.to=0;try{D();}catch(x){}},34);return true;}PVG.t=now;return false;}const PVG={t:0,to:0};
@@ -7898,8 +7898,8 @@ function addTestBox(){const m=App.model;const x=m.empty?0:Math.round(m.bounds().
 /* archivo nuevo: si hay algo dibujado sin guardar, pregunta antes; el modelo nuevo empieza con el cubo de una unidad (1 m) */
 function tlrNewReset(){if(typeof TLR==='undefined') return;try{if(TLR.on||TLR.g) tlrOff(true);}catch(e){}TLR.d=null;TLR.H=null;TLR.fl=null;TLR.mode='design';TLR.made=false;TLR.hid=false;TLR.heel=0;TLR.hi=-1;try{S.tlr=null;}catch(e){}try{TVW.cam=null;TVW.max=null;TVW.key='';}catch(e){}try{const T=trayState();if(T.open&&['taller','arte','dis','arq'].includes(T.tab)) setTray(false);}catch(e){}try{saveS();}catch(e){}try{tlrRender();}catch(e){}D();}
 function fileNewNow(){App.fileName=null;try{if(typeof PH!=='undefined'&&PH.run) phStop(false);}catch(e){}try{tlrNewReset();}catch(e){}if(typeof REF!=='undefined'&&REF.tri){REF.tri=null;REF.col=null;REF.vis=false;REF.placing=false;try{refBuild();}catch(e){}}App.hist.exec('clear');try{App.hist.exec('box',{x:0,y:0,z:0,w:1000,d:1000,h:1000});Sel.clear();}catch(e){}App.hist.u.length=0;App.hist.r.length=0;try{IMPORTS.clear();}catch(e){}App._savedLen=0;try{updateUndoUI();}catch(e){}try{startView(true);R('fit','new');}catch(e){}snd();}
-function fileNew(){const m=App.model,has=m.v.size||m.ins.size,tl=typeof TLR!=='undefined'&&(TLR.on||!!TLR.g);if((!has||App._savedLen===App.hist.u.length)&&!tl){fileNewNow();return;}
- openModal(`<h3 style="margin:0 0 8px">${t('nf_title')}</h3><p style="margin:0 0 14px">${t('nf_txt')}</p>${tl?`<p style="margin:-6px 0 14px">${t('nf_tlr')}</p>`:''}<div class="foot"><button class="pbtn ghost" id="nfCancel">${t('nf_cancel')}</button><button class="pbtn ghost" id="nfNo">${t('nf_no')}</button><button class="pbtn" id="nfYes">${t('nf_yes')}</button></div>`);
+function fileNew(){const m=App.model,has=m.v.size||m.ins.size,tl=typeof TLR!=='undefined'&&(TLR.on||!!TLR.g);if(!unsavedWork()&&!tl){fileNewNow();return;}$('#modal').style.zIndex='';
+ openModal(`<h3 style="margin:0 0 8px">${t('nf_title')}</h3><p style="margin:0 0 14px">${t('nf_txt')}</p>${tl?`<p style="margin:-6px 0 14px">${t('nf_tlr')}</p>`:''}<div class="foot"><button class="pbtn ghost" id="nfCancel" data-tip-text="${t('of_tt_c').replace(/"/g,'&quot;')}">${t('nf_cancel')}</button><button class="pbtn ghost" id="nfNo" data-tip-text="${t('nf_tt_n').replace(/"/g,'&quot;')}">${t('nf_no')}</button><button class="pbtn" id="nfYes" data-tip-text="${t('nf_tt_y').replace(/"/g,'&quot;')}">${t('nf_yes')}</button></div>`);
  $('#nfCancel').onclick=()=>{snd();closeModal();};$('#nfNo').onclick=()=>{closeModal();fileNewNow();};$('#nfYes').onclick=()=>{closeModal();saveModel(()=>fileNewNow());};}
 const ACT={
  new:fileNew,undo:doUndo,redo:doRedo,fit:()=>fitAll('button'),home:()=>{startView(true);R('view','home');},
@@ -10057,7 +10057,7 @@ function enInbox(){const o=enOpen(`<h2>${EN_IC.inbox}${enT('inbox')}</h2><div cl
  g.addEventListener('dragover',e=>{e.preventDefault();g.classList.add('dz');});g.addEventListener('dragleave',()=>g.classList.remove('dz'));
  g.addEventListener('drop',async e=>{e.preventDefault();g.classList.remove('dz');const out=[],walk=async en=>{if(en.isFile) await new Promise(r=>en.file(f=>{out.push(f);r();},r));else if(en.isDirectory){const rd=en.createReader();for(;;){const b=await new Promise(r=>rd.readEntries(r,()=>r([])));if(!b.length) break;for(const x of b) await walk(x);}}};
   const its=[...(e.dataTransfer.items||[])].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);if(its.length){for(const en of its) await walk(en);}else out.push(...e.dataTransfer.files);enRead(out);});
- g.addEventListener('click',async e=>{const c=e.target.closest('.card');if(!c) return;const it=EN_.list[+c.dataset.i];if(!it) return;if(!it.d&&it.gid){toast(enT('g_opening'));try{const r=await enGas({accion:'leer',clave:enLS('infogeo3d_gaskey')||'',id:it.gid});if(!r||!r.ok){toast(enT('g_err').replace('{e}',(r&&r.error)||'?'));return;}it.d=r.archivo;}catch(x){toast(enT('g_err').replace('{e}','red'));return;}}if(!it.d) return;try{App.hist.exec('load',{model:it.d.model});App.fileName=fnClean(it.file)||App.fileName;if(it.d.camera) Nav.setState(it.d.camera);updateViewUI();toast(enT('opened').replace('{n}',it.cod+' · '+it.tarea));enClose();D();}catch(x){console.warn(x);toast(t('toast_opfail'));}});
+ g.addEventListener('click',async e=>{const c=e.target.closest('.card');if(!c) return;const it=EN_.list[+c.dataset.i];if(!it) return;if(!it.d&&it.gid){toast(enT('g_opening'));try{const r=await enGas({accion:'leer',clave:enLS('infogeo3d_gaskey')||'',id:it.gid});if(!r||!r.ok){toast(enT('g_err').replace('{e}',(r&&r.error)||'?'));return;}it.d=r.archivo;}catch(x){toast(enT('g_err').replace('{e}','red'));return;}}if(!it.d) return;ofAsk(it.file||(it.cod+' · '+it.tarea),()=>{try{App.hist.exec('load',{model:it.d.model});App.fileName=fnClean(it.file)||App.fileName;App._savedLen=App.hist.u.length;if(it.d.camera) Nav.setState(it.d.camera);updateViewUI();toast(enT('opened').replace('{n}',it.cod+' · '+it.tarea));enClose();D();}catch(x){console.warn(x);toast(t('toast_opfail'));}},true);});
  enInboxDraw();}
 function enCfgDlg(){const c=enCfg(),o=enOpen(`<h2>${EN_IC.inbox}${enT('cfg').replace('…','')}</h2><label>${enT('cfg_url')}</label><input id="en_u" placeholder="https://www.dropbox.com/request/…" value="${enEsc(c.buzon)}"><label>${enT('cfg_gas')}</label><input id="en_g" placeholder="https://script.google.com/macros/s/…/exec" value="${enEsc(c.gas||'')}"><label>${enT('cfg_tasks')}</label><textarea id="en_t">${enEsc((c.tareas||[]).join('\n'))}</textarea><div class="row"><button class="b pri" id="en_s">${enT('cfg_save')}</button><button class="b" id="en_x">${enT('close')}</button></div>`);
  o.querySelector('#en_x').onclick=()=>{enClose();enInbox();};o.querySelector('#en_s').onclick=async()=>{const u=o.querySelector('#en_u').value.trim(),ts=o.querySelector('#en_t').value.split('\n').map(x=>x.trim()).filter(Boolean);if(u&&!/^https:\/\//i.test(u)){toast(enT('cfg_bad'));return;}const gs=o.querySelector('#en_g').value.trim();if(gs&&!/^https:\/\/script\.google\.com\/.+\/exec$/i.test(gs)){toast(enT('cfg_gas_bad'));return;}const j={buzon:u,gas:gs,tareas:ts};enLS('infogeo3d_entregas',JSON.stringify(j));EN_.cfg=j;try{await offerDownload('entregas.json',JSON.stringify(j,null,1));}catch(e){}toast(enT('cfg_ok'));enClose();enInbox();};}
@@ -18628,7 +18628,8 @@ function exportPDF(){const done=hiRender();cv.toBlob(async b=>{done();if(!b){toa
 function exportPNG(){const done=hiRender();cv.toBlob(b=>{done();if(b) offerDownload((App.fileName?App.fileName+'_vista':'vista_infogeometria3d')+'.png',b);},'image/png');}
 function exportLastRec(){if(!App.lastRec){toast(t('toast_norec'));return;}offerDownload(App.lastRec.id+'.json',JSON.stringify(App.lastRec));}
 $('#fileModel').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;
- try{const d=JSON.parse(await f.text());if(d.format!=='INFOGEO3D'||!d.model) throw 0;App.hist.exec('load',{model:d.model});App.fileName=fnClean(f.name)||App.fileName;App._savedLen=App.hist.u.length;if(d.camera) Nav.setState(d.camera);updateViewUI();}catch(_){toast(t('toast_bad'));}});
+ let d=null;try{d=JSON.parse(await f.text());if(d.format!=='INFOGEO3D'||!d.model) throw 0;}catch(_){toast(t('toast_bad'));return;}
+ ofAsk(f.name,()=>{try{App.hist.exec('load',{model:d.model});App.fileName=fnClean(f.name)||App.fileName;App._savedLen=App.hist.u.length;if(d.camera) Nav.setState(d.camera);updateViewUI();}catch(_){toast(t('toast_bad'));}});});
 $('#fileRec').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;
  try{const d=JSON.parse(await f.text());if(d.format!=='INFOGEO3D-REC'||!d.events) throw 0;App.sessionRecs.unshift(d);Player.open(d);}catch(_){toast(t('toast_bad'));}});
 
@@ -21944,6 +21945,55 @@ addEventListener('pointerdown',e=>{if(App.tool==='gizmo3'&&gzIn(e)) GZH.p0=gzPos
 addEventListener('pointerup',e=>{const g=G3.drag;if(!g||!g.solo||!g.moved) return;const p0=GZH.p0;setTimeout(()=>gzStep(p0),0);},true);
 /* «Centrar el gizmo» y «Ejes de la escena / de la pieza» */
 addEventListener('click',e=>{if(App.tool!=='gizmo3') return;const b=e.target&&e.target.closest&&e.target.closest('[data-gz]');if(!b||!gzIn(e)) return;const a=b.dataset.gz;if(a!=='ctr'&&a!=='world') return;const p0=gzPose();setTimeout(()=>gzStep(p0),0);},true);
+
+/* ===================== v0.164.5: simetría en tiempo real =====================
+   Al mover, girar o escalar una pieza que tiene su copia reflejada enlazada (la del plano de simetría, «×2»), la gemela se mueve
+   a la vez al otro lado del plano mientras se arrastra (gizmo, Mover, Rotar, Escalar), no solo al soltar.
+   La gemela se dibuja aparte con la transformación reflejada R·M·R (R = reflexión del plano, M = lo que se arrastra); al soltar,
+   el enlace la deja exactamente ahí. Con copia (Ctrl) la gemela se queda quieta: la copia nueva no tiene pareja. */
+const MLV={g:[]};
+/* gemelas de lo seleccionado: las piezas enlazadas por un plano que no van en la selección (agrupadas por plano) */
+function mlvPairs(sel){const m=App.model;if(!m||!m.mpk||!m.mpk.length||!sel||!sel.i||!sel.i.length) return [];
+ const S=new Set(sel.i),top=(typeof mpTop==='function'&&mpTop())||m,P=new Map();
+ for(const k of m.mpk){let tw=null;if(S.has(k.s)&&!S.has(k.d)) tw=k.d;else if(S.has(k.d)&&!S.has(k.s)) tw=k.s;if(tw==null||!m.ins.has(tw)) continue;
+  const q=(top.mp||[]).find(x=>x.id===k.pl);if(!q) continue;let e=P.get(q.id);if(!e) P.set(q.id,e={R:mpMof(q),ids:new Set()});e.ids.add(tw);}
+ return [...P.values()];}
+function mlvClear(){for(const x of MLV.g){try{scene.remove(x.g);for(const c of [...x.g.children]){x.g.remove(c);c.geometry?.dispose();if(c.material!==MV.edgeMat&&c.material!==MV.backMat&&c.material!==MV.hidMat&&!(c.userData&&c.userData.keepMat)) c.material?.dispose?.();}}catch(e){}}
+ MLV.g=[];try{LIVE.twI=null;}catch(e){}}
+/* se construye una vez al empezar a arrastrar: la malla de cada gemela se separa a su propio grupo, que luego solo cambia de matriz */
+function mlvBuild(sel){mlvClear();const L=mlvPairs(sel);if(!L.length) return;const all=new Set();L.forEach(x=>x.ids.forEach(i=>all.add(i)));LIVE.twI=[...all];
+ const J=App.model.toJSON();
+ for(const x of L){const tm=new Model();tm.fromJSON(J);tm.defs=App.model.defs;tm._noGC=true;tm._live=true;
+  try{tm.erase([...tm.e.keys()],[...tm.f.keys()],[...tm.ins.keys()].filter(id=>!x.ids.has(id)));}catch(e){console.warn(e);continue;}
+  App.preview=tm;rebuildModel();const g=new THREE.Group();g.matrixAutoUpdate=false;g.visible=false;
+  for(const c of [...MV.group.children]){MV.group.remove(c);if(c.userData&&c.userData.ctx){c.geometry?.dispose();c.material?.dispose?.();continue;}g.add(c);}
+  x.soft=(MV.soft||[]).slice();x.hard=(MV.hard||[]).slice();x.g=g;scene.add(g);MLV.g.push(x);}}
+/* en cada fotograma del arrastre: la gemela con la transformación reflejada, y su contorno curvo con ella */
+function mlvFrame(M,copy){if(!MLV.g.length) return;
+ for(const x of MLV.g){x.g.visible=!copy;if(copy) continue;const Mt=MX.mul(x.R,MX.mul(M,x.R));x.g.matrix.fromArray(Mt);x.g.matrixWorldNeedsUpdate=true;
+  try{MV.soft=MV.soft.concat(x.soft.map(q=>({a:MX.ap(Mt,q.a),b:MX.ap(Mt,q.b),n1:MX.nrm(Mt,q.n1),n2:MX.nrm(Mt,q.n2)})));}catch(e){}
+  try{MV.hard=MV.hard.concat(x.hard.map(q=>({a:MX.ap(Mt,q.a),b:MX.ap(Mt,q.b),n1:MX.nrm(Mt,q.n1),n2:q.n2?MX.nrm(Mt,q.n2):null})));}catch(e){}}}
+{const C0=liveClear;liveClear=function(){mlvClear();return C0.apply(this,arguments);};}
+
+/* ===================== v0.164.5: al abrir un archivo, pregunta si se guardan los cambios =====================
+   Como en «Nuevo»: si hay algo dibujado sin guardar, antes de abrir otro modelo (Archivo › Abrir, Importar › Modelo o una entrega
+   de la bandeja) pregunta Guardar / No guardar / Cancelar. El cubo de partida sin tocar no cuenta como trabajo. */
+Object.assign(L,{of_txt:['Hay cosas dibujadas que no has guardado. Si abres «{n}» sin guardar, se perderán (aunque se pueden recuperar con Ctrl+Z).','Hi ha coses dibuixades que no has guardat. Si obris «{n}» sense guardar, es perdran (encara que es poden recuperar amb Ctrl+Z).','You have unsaved work. Opening «{n}» without saving will discard it (Ctrl+Z can still bring it back).'],
+ of_tt_c:['<b>Cancelar</b><br>Sigues con tu dibujo tal como está','<b>Cancel·lar</b><br>Continues amb el teu dibuix tal com està','<b>Cancel</b><br>You keep your drawing as it is'],
+ of_tt_n:['<b>No guardar</b><br>Abre el archivo y deja lo que no has guardado (Ctrl+Z lo recupera)','<b>No guardar</b><br>Obri l’arxiu i deixa el que no has guardat (Ctrl+Z ho recupera)','<b>Don’t save</b><br>Opens the file and drops your unsaved work (Ctrl+Z brings it back)'],
+ of_tt_y:['<b>Guardar</b><br>Primero guarda tu dibujo y después abre el archivo','<b>Guardar</b><br>Primer guarda el teu dibuix i després obri l’arxiu','<b>Save</b><br>Saves your drawing first and then opens the file'],
+ nf_tt_n:['<b>No guardar</b><br>Empieza un modelo nuevo y deja lo que no has guardado (Ctrl+Z lo recupera)','<b>No guardar</b><br>Comença un model nou i deixa el que no has guardat (Ctrl+Z ho recupera)','<b>Don’t save</b><br>Starts a new model and drops your unsaved work (Ctrl+Z brings it back)'],
+ nf_tt_y:['<b>Guardar</b><br>Primero guarda tu dibujo y después empieza uno nuevo','<b>Guardar</b><br>Primer guarda el teu dibuix i després en comença un de nou','<b>Save</b><br>Saves your drawing first and then starts a new one']});
+/* ¿hay trabajo sin guardar? */
+function unsavedWork(){const m=App.model;if(!(m.v.size||m.ins.size)) return false;if(App._savedLen===App.hist.u.length) return false;
+ /* el cubo de partida, sin tocar, no es trabajo */
+ try{if(!App.hist.u.length&&!m.ins.size&&m.v.size===8&&m.f.size===6){const b=m.bounds(),a=[...b.min.toArray(),...b.max.toArray()];if([0,0,0,1000,1000,1000].every((v,i)=>Math.abs(a[i]-v)<1e-6)) return false;}}catch(e){}
+ return true;}
+const ofEsc=x=>String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+/* top: por encima de la bandeja de entregas */
+function ofAsk(name,go,top){if(!unsavedWork()){go();return;}const md=$('#modal');md.style.zIndex=top?'450':'';const q=s=>t(s).replace(/"/g,'&quot;');
+ openModal(`<h3 style="margin:0 0 8px">${t('nf_title')}</h3><p style="margin:0 0 14px">${t('of_txt').replace('{n}',ofEsc(name))}</p><div class="foot"><button class="pbtn ghost" id="nfCancel" data-tip-text="${q('of_tt_c')}">${t('nf_cancel')}</button><button class="pbtn ghost" id="nfNo" data-tip-text="${q('of_tt_n')}">${t('nf_no')}</button><button class="pbtn" id="nfYes" data-tip-text="${q('of_tt_y')}">${t('nf_yes')}</button></div>`);
+ $('#nfCancel').onclick=()=>{snd();closeModal();};$('#nfNo').onclick=()=>{closeModal();go();};$('#nfYes').onclick=()=>{closeModal();saveModel(go);};}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
