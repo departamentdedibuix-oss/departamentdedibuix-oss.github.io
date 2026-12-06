@@ -5,7 +5,7 @@
   var YT='https://www.youtube.com/@departamentdedibuix/videos';
   var css='#ig-barra{display:flex;flex-direction:column;gap:16px;max-width:100%}'+
   '#ig-barra a,#ig-barra form{display:block;margin:0;padding:0;text-decoration:none;border:0}'+
-  '#ig-barra img,#ig-barra input[type=image]{width:100%;height:auto;display:block;border:0;padding:0;margin:0;background:none;box-shadow:none;border-radius:0;transition:transform .2s,filter .2s}'+
+  '#ig-barra img,#ig-barra input[type=image]{width:100%;height:auto;display:block;border:0!important;padding:0!important;margin:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;transition:transform .2s,filter .2s}'+
   '#ig-barra .igc:hover>img,#ig-barra form:hover input[type=image]{transform:translateY(-2px);filter:brightness(1.08)}'+
   '#ig-barra .iglic{font-size:13px;line-height:1.4;margin:8px 0 0;padding:0;text-align:justify;-webkit-hyphens:auto;hyphens:auto;opacity:.85}';
   var html=
