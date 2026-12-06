@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.163.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.164.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.163.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.164.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.163.1', APP='infoGEOMETRIA3D';
+const VERSION='0.164.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -14731,6 +14731,10 @@ function triNeat(m,f){if(!f||!f.normal) return null;const NL=f.loops.length;if(N
  const convex=!(pos&&neg);
  if(k===4&&convex&&(pos>=3||neg>=3)){const tt=new V3().crossVectors(Math.abs(n.z)<0.9995?TRI_Z:TRI_X,n).normalize(),vq=new V3().crossVectors(n,tt),sc=(i,j)=>{const D=new V3().subVectors(P[j],P[i]);return D.dot(tt)*D.dot(vq);};
   return (sc(0,2)>=sc(1,3)?[[0,1,2],[0,2,3]]:[[0,1,3],[1,2,3]]).map(([a,b,c])=>ori([P[a],P[b],P[c]]));}
+ /* hacia el centro: si desde el centro de áreas de la cara se ve todo su contorno (convexa o en estrella), los triángulos salen de ese centro, como los radios de una rueda */
+ if(k>=5){const Q=P.map(to2);let A2=0,cx=0,cy=0;for(let i=0;i<k;i++){const p=Q[i],q=Q[(i+1)%k],w=p[0]*q[1]-q[0]*p[1];A2+=w;cx+=(p[0]+q[0])*w;cy+=(p[1]+q[1])*w;}
+  if(Math.abs(A2)>1e-9){cx/=3*A2;cy/=3*A2;const sg=A2>0?1:-1;let ok=true;for(let i=0;i<k&&ok;i++){const p=Q[i],q=Q[(i+1)%k],ax=p[0]-cx,ay=p[1]-cy,bx=q[0]-cx,by=q[1]-cy,cr=(ax*by-ay*bx)*sg;if(!(cr>0.02*Math.hypot(ax,ay)*Math.hypot(bx,by))) ok=false;}
+   if(ok){const Cc=o0.clone().addScaledVector(uu,cx).addScaledVector(vv,cy),out=[];for(let i=0;i<k;i++) out.push(ori([Cc.clone(),P[i],P[(i+1)%k]]));return out;}}}
  /* círculos, y también círculos deformados (elipses, óvalos): radios desde el centro */
  if(convex&&k>=8){const C=new V3();for(const p of P) C.add(p);C.multiplyScalar(1/k);let mn=1e18,mx=0;for(const p of P){const d=p.distanceTo(C);if(d<mn) mn=d;if(d>mx) mx=d;}const A=2*Math.PI/k;
   if(mx>0&&(mn/mx>=0.8||ex.every(a=>a>0.15*A&&a<3.5*A))){const out=[];for(let i=0;i<k;i++) out.push(ori([C.clone(),P[i],P[(i+1)%k]]));return out;}}
@@ -21142,7 +21146,8 @@ function facetUnit(fid){const m=App.model,F=m&&m.f.get(fid);if(!F||S.triView||!S
  if(F.loops.length!==1||F.loops[0].length!==3) return [fid];const D0=dg(F);if(D0.length!==1||D0[0].faces.size!==2) return [fid];const g=[...D0[0].faces].find(x=>x!==fid),G=m.f.get(g);if(!G||G.loops.length!==1||G.loops[0].length!==3||dg(G).length!==1) return [fid];return [fid,g];}
 /* partir caras en sus triángulos: las aristas nuevas quedan suaves y de diagonal (a la vista normal no cambia nada) */
 Model.prototype.triFaces=function(ids){let n=0;for(const fid of ids||[]){const F=this.f.get(fid);if(!F||(F.loops.length===1&&F.loops[0].length<=3)) continue;let T;try{T=triFace(this,F);}catch(e){continue;}
-  const tri=[];let bad=false;for(const t of T){const q=t.map(p=>this._vfind(p.x,p.y,p.z));if(q.some(x=>x==null)||new Set(q).size<3){bad=true;break;}tri.push(q);}if(bad||tri.length<2) continue;
+  const tri=[],NEW=new Map();let bad=false;for(const t of T){const q=t.map(p=>{const id=this._vfind(p.x,p.y,p.z);if(id!=null) return id;const kk='N'+p.x.toFixed(4)+','+p.y.toFixed(4)+','+p.z.toFixed(4);if(!NEW.has(kk)) NEW.set(kk,p);return kk;});if(new Set(q).size<3){bad=true;break;}tri.push(q);}if(bad||tri.length<2||NEW.size>1) continue;
+  if(NEW.size){const ids=new Map();for(const [kk,p] of NEW) ids.set(kk,this.vertex(p.x,p.y,p.z));for(const q of tri) for(let j=0;j<3;j++) if(typeof q[j]==='string') q[j]=ids.get(q[j]);}
   const mat=F.mat,hid=F.hid,old=new Set(F.edges),N=F.normal.clone();this.removeFace(fid);
   for(let [a,b,c] of tri){const pa=this.pos(a),pb=this.pos(b),pc=this.pos(c);if(new V3().subVectors(pb,pa).cross(new V3().subVectors(pc,pa)).dot(N)<0) [b,c]=[c,b];const id=this.face([[a,b,c]]);const G=id!=null&&this.f.get(id);if(!G) continue;if(mat) G.mat={...mat};if(hid) G.hid=true;for(const eid of G.edges){if(old.has(eid)) continue;const e=this.e.get(eid);if(e){e.soft=true;e.diag=true;e.hard=false;}}}
   n++;}
@@ -21748,6 +21753,126 @@ function quadVisIns(){if(!S.topoT||S.triView||S.faceStyle==='wire'||App.mode!=='
  try{const c=themeVal('topo')||'#9aa3ae';MV.quadMat.color.set(c);MV.quadMat.opacity=clamp((S.topoOp??DEF.topoOp)/100,0.05,1);try{topoMul(MV.quadMat,c,MV.quadMat.opacity);}catch(x){}MV.quadMat.resolution.copy(MV.edgeMat.resolution);}catch(x){}
 const g=new LineSegmentsGeometry();g.setPositions(pos);const l=new LineSegments2(g,MV.quadMat);l.userData.keepMat=true;l.renderOrder=-2;MV.group.add(l);}
 {const RB1=rebuildModel;rebuildModel=function(){const r=RB1.apply(this,arguments);try{quadVisIns();}catch(e){console.warn(e);}return r;};}
+/* ===================== Estadística de uso (anónima) =====================
+   El programa cuenta cómo se usa, sin nombres ni nada que identifique a nadie, y lo manda al buzón de Google del profesor
+   (el mismo de las Entregas), que lo apunta en una hoja de cálculo de su Drive. Los alumnos no ven nada ni reciben ningún aviso.
+   Se cuentan sesiones (cada vez que se abre el programa), no personas: el código de sesión es al azar y no se guarda en el ordenador.
+   El profesor lo ve en el panel «Estadística» del buzón (con su clave): por días, semanas o meses. */
+Object.assign(L,{
+ st_title:['Estadística de uso','Estadística d’ús','Usage statistics'],
+ st_btn:['Estadística','Estadística','Statistics'],
+ st_btn_tt:['Cómo se usa el programa: aperturas, horas, herramientas, exportaciones y errores. Anónimo: se cuentan sesiones, no personas.','Com s’usa el programa: obertures, hores, eines, exportacions i errors. Anònim: es compten sessions, no persones.','How the program is used: opens, hours, tools, exports and errors. Anonymous: sessions are counted, not people.'],
+ st_day:['Días','Dies','Days'],st_week:['Semanas','Setmanes','Weeks'],st_month:['Meses','Mesos','Months'],
+ st_alu:['Alumnos','Alumnes','Students'],st_prof:['Profesor','Professor','Teacher'],st_all:['Todo','Tot','All'],
+ st_reload:['Actualizar','Actualitzar','Refresh'],st_sheet:['Abrir la hoja','Obrir el full','Open the sheet'],
+ st_sheet_tt:['Abre en Google la hoja de cálculo de tu Drive donde se apunta todo','Obri a Google el full de càlcul del teu Drive on s’apunta tot','Opens the spreadsheet in your Drive where everything is recorded'],
+ st_opens:['Aperturas','Obertures','Opens'],st_ses:['Sesiones con uso','Sessions amb ús','Sessions with use'],st_hours:['Horas de uso','Hores d’ús','Hours of use'],st_ops:['Operaciones','Operacions','Operations'],st_errs:['Errores','Errors','Errors'],
+ st_opens_c:['Aperturas del programa','Obertures del programa','Program opens'],st_hours_c:['Horas de uso activo','Hores d’ús actiu','Active hours of use'],
+ st_tools:['Herramientas más elegidas','Eines més triades','Most chosen tools'],st_cmds:['Acciones más hechas','Accions més fetes','Most done actions'],st_exp:['Guardados y exportaciones','Desats i exportacions','Saves and exports'],
+ st_dev:['Dispositivo','Dispositiu','Device'],st_ori:['Desde dónde se abre','Des d’on s’obri','Opened from'],st_ver:['Versiones','Versions','Versions'],st_gal:['Piezas de galería insertadas','Peces de galeria inserides','Gallery pieces inserted'],
+ st_err_t:['Errores del programa','Errors del programa','Program errors'],st_err_m:['Mensaje','Missatge','Message'],st_err_w:['Dónde','On','Where'],st_err_v:['Versión','Versió','Version'],st_err_n:['Veces','Vegades','Times'],st_err_u:['Última','Última','Last'],
+ st_none:['Todavía no hay datos en este periodo.','Encara no hi ha dades en aquest període.','No data in this period yet.'],
+ st_noerr:['Ningún error en este periodo.','Cap error en aquest període.','No errors in this period.'],
+ st_wait:['Leyendo la estadística…','Llegint l’estadística…','Reading the statistics…'],
+ st_old:['Tu buzón de Google todavía no guarda la estadística: actualiza su código a la versión 1.2 (Apps Script → pegar el código nuevo → Implementar → Gestionar implementaciones → editar → Nueva versión).','El teu bústia de Google encara no guarda l’estadística: actualitza el seu codi a la versió 1.2 (Apps Script → enganxar el codi nou → Implementar → Gestionar implementacions → editar → Nova versió).','Your Google mailbox does not store statistics yet: update its code to version 1.2 (Apps Script → paste the new code → Deploy → Manage deployments → edit → New version).'],
+ st_nogas:['Para la estadística hace falta el buzón de Google (Configurar buzón).','Per a l’estadística cal el bústia de Google (Configurar bústia).','Statistics need the Google mailbox (Configure mailbox).'],
+ st_note:['Anónimo: se cuentan sesiones (cada vez que se abre el programa), no personas; sin nombres ni direcciones. Todo queda en tu Drive, en la hoja «Estadística infoGEOMETRIA 3D».','Anònim: es compten sessions (cada vegada que s’obri el programa), no persones; sense noms ni adreces. Tot queda al teu Drive, en el full «Estadística infoGEOMETRIA 3D».','Anonymous: sessions (each time the program opens) are counted, not people; no names or addresses. Everything stays in your Drive, in the sheet «Estadística infoGEOMETRIA 3D».'],
+ st_pc:['PC','PC','PC'],st_movil:['Móvil','Mòbil','Phone'],st_tab:['Tableta','Tauleta','Tablet'],st_blog:['Blog','Blog','Blog'],st_dir:['Directo','Directe','Direct'],
+ st_mode_tt:['Qué sesiones se cuentan: las de los alumnos, las tuyas (con la vista de profesor) o todas','Quines sessions es compten: les dels alumnes, les teues (amb la vista de professor) o totes','Which sessions are counted: students’, yours (teacher view) or all'],
+ st_per_tt:['Cómo se agrupan los datos en las gráficas: por días (últimos 30), por semanas (últimas 12) o por meses (últimos 12)','Com s’agrupen les dades en les gràfiques: per dies (últims 30), per setmanes (últimes 12) o per mesos (últims 12)','How data is grouped in the charts: by days (last 30), weeks (last 12) or months (last 12)'],
+ ab_stat:['El programa cuenta su uso de forma anónima (sin nombres) para poder mejorarlo.','El programa compta el seu ús de manera anònima (sense noms) per a poder millorar-lo.','The program counts its use anonymously (no names) so it can be improved.']});
+const STAT={sid:'s'+Math.random().toString(36).slice(2,10),t0:Date.now(),last:Date.now(),act:0,ops:0,h:{},c:{},x:{},g:{},e:[],eK:new Set(),opened:false,dirty:false};
+function stUrl(){try{const c=enCfg();return c&&c.gas?c.gas:'';}catch(e){return '';}}
+function stMode(){try{return PROF.real()?(PROF.asStu()?'prof-alu':'prof'):'alu';}catch(e){return 'alu';}}
+function stDev(){try{if(matchMedia('(any-pointer:fine)').matches) return 'pc';return Math.min(screen.width,screen.height)<=520?'movil':'tableta';}catch(e){return 'pc';}}
+function stBrowser(){const u=navigator.userAgent||'';const b=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'Otro';
+ const o=/Android/.test(u)?'Android':/iPhone|iPad|iPod/.test(u)?'iOS':/CrOS/.test(u)?'ChromeOS':/Windows/.test(u)?'Windows':/Mac OS X/.test(u)?'Mac':/Linux/.test(u)?'Linux':'?';return b+' · '+o;}
+function stOrigin(){try{const r=document.referrer||'';if(!r) return 'directo';const h=new URL(r).hostname;if(/blogspot|blogger/.test(h)) return 'blog';if(h===location.hostname) return 'directo';return h.replace(/^www\./,'');}catch(e){return 'directo';}}
+function stPost(o,beacon){const u=stUrl();if(!u) return;const body=JSON.stringify(o);try{if(beacon&&navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([body],{type:'text/plain'}))) return;}catch(e){}
+ try{fetch(u,{method:'POST',body,mode:'no-cors',keepalive:body.length<60000}).catch(()=>{});}catch(e){}}
+const stInc=(o,k,n)=>{k=String(k||'?').slice(0,40);o[k]=(o[k]||0)+(n||1);STAT.dirty=true;};
+function stOpen(){if(STAT.opened||!stUrl()) return;STAT.opened=true;stPost({accion:'stat',tipo:'abre',s:STAT.sid,v:VERSION,m:stMode(),d:stDev(),o:stOrigin(),l:S.lang||'es',b:stBrowser()});}
+function stFlush(beacon){if(!STAT.opened) stOpen();if(!STAT.opened||!STAT.dirty&&STAT.act<6) return;const o={accion:'stat',tipo:'uso',s:STAT.sid,v:VERSION,m:stMode(),d:stDev(),l:S.lang||'es',b:stBrowser(),min:Math.round(STAT.act/6)/10,ops:STAT.ops,h:STAT.h,c:STAT.c,x:STAT.x,g:STAT.g,e:STAT.e};
+ if(!o.ops&&!o.min&&!o.e.length&&!Object.keys(o.x).length&&!Object.keys(o.g).length&&!Object.keys(o.h).length) return;
+ stPost(o,beacon);STAT.act=0;STAT.ops=0;STAT.h={};STAT.c={};STAT.x={};STAT.g={};STAT.e=[];STAT.dirty=false;}
+/* tiempo de uso activo: cuenta de 10 en 10 segundos mientras hay ratón, teclado o dedo en el último minuto y la pestaña se ve */
+for(const ev of ['pointerdown','keydown','wheel','pointermove']) addEventListener(ev,()=>{STAT.last=Date.now();},{passive:true,capture:true});
+setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-STAT.last<60000) STAT.act++;},10000);
+setTimeout(stOpen,6000);setInterval(()=>stFlush(false),10*60000);
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden') stFlush(true);});addEventListener('pagehide',()=>stFlush(true));
+/* qué se usa: herramientas elegidas, acciones hechas (deshacer cuenta aparte), guardados y exportaciones, piezas de galería */
+{const _st=setTool;setTool=function(name){try{if(name&&name!==App.tool) stInc(STAT.h,name);}catch(e){}return _st.apply(this,arguments);};}
+{const _ex=History.prototype.exec;History.prototype.exec=function(type){const r=_ex.apply(this,arguments);try{if(r!==false&&this===App.hist&&type!=='load'){STAT.ops++;stInc(STAT.c,type);}}catch(e){}return r;};}
+{const _od=offerDownload;offerDownload=function(name){try{const m=/\.([a-z0-9]{1,6})$/i.exec(String(name||''));stInc(STAT.x,m?m[1].toLowerCase():'?');}catch(e){}return _od.apply(this,arguments);};}
+{const nm=(arr,id)=>{try{const r=(arr||[]).find(x=>x&&x.id===id);return r&&(r.name||r.n)?String(r.name||r.n):String(id);}catch(e){return String(id);}};
+ try{const _a=galInsert;galInsert=function(id){try{let n=String(id);try{const g=GAL.find(x=>x.id===id);if(g) n=galName(g)||n;}catch(x){}stInc(STAT.g,'props · '+n);}catch(e){}return _a.apply(this,arguments);};}catch(e){}
+ try{const _b=robInsert;robInsert=function(id){try{stInc(STAT.g,'robots · '+nm(ROBG.idx,id));}catch(e){}return _b.apply(this,arguments);};}catch(e){}
+ try{const _c=vehInsert;vehInsert=function(id){try{stInc(STAT.g,'vehículos · '+nm(VEHG.idx,id));}catch(e){}return _c.apply(this,arguments);};}catch(e){}
+ try{const _d=ciuInsert;ciuInsert=function(id){try{stInc(STAT.g,'ciudad · '+nm(CIUG.idx,id));}catch(e){}return _d.apply(this,arguments);};}catch(e){}
+ try{const _p=pkInsert;pkInsert=function(k,id){try{const P=PKG[k];stInc(STAT.g,(P&&P.dir||k)+' · '+nm(P&&P.G&&P.G.idx,id));}catch(e){}return _p.apply(this,arguments);};}catch(e){}}
+/* errores del programa (sin datos del alumno): el mensaje y dónde, como mucho 10 distintos por sesión */
+function stErr(msg,where){try{const m=String(msg||'?').slice(0,300),w=String(where||'').slice(0,120),k=m+'|'+w;if(STAT.eK.has(k)||STAT.eK.size>=10) return;STAT.eK.add(k);STAT.e.push({m,w});STAT.dirty=true;clearTimeout(STAT.et);STAT.et=setTimeout(()=>stFlush(false),30000);}catch(e){}}
+addEventListener('error',e=>{if(!e||!e.message) return;const f=String(e.filename||'').split('/').pop().slice(0,40);stErr(e.message,(f?f+':':'')+(e.lineno||0)+':'+(e.colno||0));});
+addEventListener('unhandledrejection',e=>{try{const r=e.reason;stErr(r&&r.message?r.message:String(r),r&&r.stack?String(r.stack).split('\n')[1]||'':'promesa');}catch(x){}});
+/* «Acerca de»: una línea que dice que se cuenta el uso de forma anónima */
+{const _ab=openAbout;openAbout=function(){const r=_ab.apply(this,arguments);try{const f=document.querySelector('#mcard .foot');if(f&&!document.getElementById('abStat')){const p=document.createElement('p');p.id='abStat';p.className='muted';p.style.cssText='margin:10px 0 0;text-align:center;font-size:11.5px';p.textContent=t('ab_stat');f.parentNode.insertBefore(p,f);}}catch(e){}return r;};}
+
+/* ===== panel del profesor ===== */
+const STP={per:'d',mode:'alu',data:null,url:''};
+function stIco(){return '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';}
+async function stPanel(ask){if(!PROF.real()) return;if(!stUrl()){toast(t('st_nogas'));return;}let k=enLS('infogeo3d_gaskey')||'';
+ if(!k||ask){const o=enOpen(`<h2>${stIco()}${t('st_title')}</h2><label>${enT('g_key')}</label><input id="st_k" type="password" placeholder="${enT('g_key_ph')}" value="${enEsc(k)}"><div class="row"><button class="b pri" id="st_ok">${t('st_btn')}</button><button class="b" id="st_x">${enT('close')}</button></div>`);
+  const go=()=>{const v=o.querySelector('#st_k').value;if(!v) return;enLS('infogeo3d_gaskey',v);stPanel(false);};o.querySelector('#st_ok').onclick=go;o.querySelector('#st_x').onclick=enClose;o.querySelector('#st_k').addEventListener('keydown',e=>{if(e.key==='Enter') go();});setTimeout(()=>{try{o.querySelector('#st_k').focus();}catch(e){}},60);return;}
+ stDraw(true);let r=null;try{r=await enGas({accion:'estadistica',clave:k},60000);}catch(e){stDraw(false,enT('g_err').replace('{e}',(e&&e.name==='AbortError')?'tiempo':'red'));return;}
+ if(!r||!r.ok){if(r&&r.error==='clave'){toast(enT('g_badkey'));enLS('infogeo3d_gaskey','');stPanel(true);return;}stDraw(false,r&&r.error==='accion'?t('st_old'):enT('g_err').replace('{e}',(r&&r.error)||'?'));return;}
+ STP.data=r;STP.url=r.hoja||'';stDraw(false);}
+function stCSS(){if(document.getElementById('stcss')) return;const s=document.createElement('style');s.id='stcss';s.textContent=`
+#enov .stbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}#enov .seg{display:inline-flex;border:1px solid var(--enl);border-radius:9px;overflow:hidden}
+#enov .seg button{all:unset;cursor:pointer;padding:7px 12px;font-weight:600;font-size:13px;color:var(--enf);background:var(--eni);transition:transform .08s}#enov .seg button+button{border-left:1px solid var(--enl)}
+#enov .seg button.on{background:color-mix(in srgb,var(--ena) 30%,transparent);color:#fff;box-shadow:inset 0 0 0 1px var(--ena)}#enov .seg button:active{transform:scale(.94)}
+#enov .stsc{flex:1;min-height:0;overflow:auto;overflow-x:hidden;padding-right:4px}#enov .stkpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
+#enov .stkpi{box-sizing:border-box;min-width:0;background:var(--eni);border:1px solid var(--enl);border-radius:11px;padding:10px 12px}#enov .stkpi b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}#enov .stkpi span{font-size:12px;opacity:.75}
+#enov .stcard{box-sizing:border-box;min-width:0;background:var(--eni);border:1px solid var(--enl);border-radius:11px;padding:10px 12px;margin-bottom:12px}#enov .stcard h3{margin:0 0 8px;font-size:13.5px;font-weight:700;opacity:.9}
+#enov .stcols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#enov .stcols2 .stcard{margin-bottom:12px}#enov .stcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#enov .stcols .stcard{margin:0}
+#enov .sthb{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 8px;align-items:center;font-size:12.5px}#enov .sthb .stlb{position:relative;padding:3px 6px;border-radius:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#enov .sthb .stlb i{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--ena) 34%,transparent);border-radius:5px}#enov .sthb .stlb em{position:relative;font-style:normal}#enov .sthb .stn{text-align:right;font-variant-numeric:tabular-nums;opacity:.85}
+#enov .stchart svg{display:block;width:100%;height:auto}#enov .stchart text{fill:var(--enf);font:11px system-ui,sans-serif;opacity:.7}
+#enov table.er{width:100%;border-collapse:collapse;font-size:12.5px}#enov table.er th{text-align:left;font-weight:600;opacity:.7;padding:4px 6px;border-bottom:1px solid var(--enl)}#enov table.er td{padding:5px 6px;border-bottom:1px solid color-mix(in srgb,var(--enl) 60%,transparent);vertical-align:top}#enov table.er td.n{text-align:right;font-variant-numeric:tabular-nums}
+#enov .stnote{font-size:12px;opacity:.7;margin:4px 0 0}#enov .stmsg{padding:30px 10px;text-align:center;opacity:.85}
+@media (max-width:820px){#enov .stkpis{grid-template-columns:repeat(2,minmax(0,1fr))}#enov .stcols{grid-template-columns:1fr}#enov .stcols2{grid-template-columns:1fr}}`;document.head.appendChild(s);}
+/* agrupar por día, semana (empieza en lunes) o mes; los últimos 30 días, 12 semanas o 12 meses */
+function stBuckets(per){const out=[],now=new Date();now.setHours(12,0,0,0);const f2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+f2(d.getMonth()+1)+'-'+f2(d.getDate()),MES=(t('p_months')||'').split(',');
+ if(per==='d'){for(let i=29;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);out.push({k:iso(d),lab:d.getDate()+'/'+(d.getMonth()+1),from:iso(d),to:iso(d)});}}
+ else if(per==='w'){const d0=new Date(now);d0.setDate(d0.getDate()-((d0.getDay()+6)%7));for(let i=11;i>=0;i--){const a=new Date(d0);a.setDate(a.getDate()-7*i);const b=new Date(a);b.setDate(b.getDate()+6);out.push({k:iso(a),lab:a.getDate()+'/'+(a.getMonth()+1),from:iso(a),to:iso(b)});}}
+ else{for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1,12);const e=new Date(d.getFullYear(),d.getMonth()+1,0,12);out.push({k:iso(d),lab:(MES[d.getMonth()]||String(d.getMonth()+1)).slice(0,3)+(d.getMonth()===0||i===11?' '+String(d.getFullYear()).slice(2):''),from:iso(d),to:iso(e)});}}
+ return out;}
+function stMatch(m){return STP.mode==='all'||(STP.mode==='alu'?m==='alu':m!=='alu');}
+function stBars(vals,labs,col,fmt){const W=560,H=190,pl=36,pb=22,pt=10,n=vals.length,mx=Math.max(1,...vals),nice=(()=>{const p=Math.pow(10,Math.floor(Math.log10(mx)));for(const k of [1,2,2.5,5,10]) if(k*p>=mx) return k*p;return 10*p;})(),bw=(W-pl-6)/n;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;for(const q of [0,0.5,1]){const y=pt+(H-pt-pb)*(1-q);s+=`<line x1="${pl}" x2="${W-4}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity=".14"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${fmt(nice*q)}</text>`;}
+ vals.forEach((v,i)=>{const h=(H-pt-pb)*v/nice,x=pl+i*bw+bw*0.16,w=Math.max(2,bw*0.68);if(v>0) s+=`<rect x="${x}" y="${pt+(H-pt-pb)-h}" width="${w}" height="${Math.max(1,h)}" rx="3" fill="${col}"><title>${labs[i]}: ${fmt(v)}</title></rect>`;
+  const every=n>16?Math.ceil(n/10):1;if(i%every===0||i===n-1) s+=`<text x="${x+w/2}" y="${H-5}" text-anchor="middle">${labs[i]}</text>`;});return s+'</svg>';}
+function stList(o,lab,max){const E=Object.entries(o).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,max||12);if(!E.length) return `<div class="stnote">${t('st_none')}</div>`;const mx=E[0][1];
+ return `<div class="sthb">${E.map(([k,v])=>`<div class="stlb" data-tip-text="${enEsc(lab(k))}"><i style="width:${Math.max(3,100*v/mx)}%"></i><em>${enEsc(lab(k))}</em></div><div class="stn">${v.toLocaleString(S.lang==='en'?'en':'es')}</div>`).join('')}</div>`;}
+function stDraw(wait,msg){stCSS();const o=enOpen(`<h2>${stIco()}${t('st_title')}</h2><div class="stbar"><span class="seg" data-tip-text="${enEsc(t('st_per_tt'))}">${[['d','st_day'],['w','st_week'],['m','st_month']].map(([k,l])=>`<button data-per="${k}" class="${STP.per===k?'on':''}">${t(l)}</button>`).join('')}</span><span class="seg" data-tip-text="${enEsc(t('st_mode_tt'))}">${[['alu','st_alu'],['prof','st_prof'],['all','st_all']].map(([k,l])=>`<button data-mode="${k}" class="${STP.mode===k?'on':''}">${t(l)}</button>`).join('')}</span><span class="sp" style="flex:1"></span><button class="b" id="st_r">${t('st_reload')}</button>${STP.url?`<button class="b" id="st_h" data-tip-text="${enEsc(t('st_sheet_tt'))}">${t('st_sheet')}</button>`:''}<button class="b" id="st_x">${enT('close')}</button></div><div class="stsc"></div>`,true);
+ const sc=o.querySelector('.stsc');o.querySelector('#st_x').onclick=enClose;o.querySelector('#st_r').onclick=()=>stPanel(false);if(o.querySelector('#st_h')) o.querySelector('#st_h').onclick=()=>{try{window.open(STP.url,'_blank','noopener');}catch(e){}};
+ o.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{try{snd('lo');}catch(e){}STP.per=b.dataset.per;stDraw(false);});o.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{try{snd('lo');}catch(e){}STP.mode=b.dataset.mode;stDraw(false);});
+ if(wait){sc.innerHTML=`<div class="stmsg">${t('st_wait')}</div>`;return;}if(msg||!STP.data){sc.innerHTML=`<div class="stmsg">${enEsc(msg||t('st_none'))}</div>`;return;}
+ const B=stBuckets(STP.per),from=B[0].from,to=B[B.length-1].to,idx=d=>{for(let i=B.length-1;i>=0;i--) if(d>=B[i].from) return d<=B[i].to?i:-1;return -1;};
+ const op=B.map(()=>0),hr=B.map(()=>0),tot={abre:0,ses:0,min:0,ops:0},H={},C={},X={},DV={},OR={},VR={},G={};const add=(A,o2)=>{for(const k in o2||{}) A[k]=(A[k]||0)+o2[k];};
+ for(const r of STP.data.dias||[]){if(!stMatch(r.modo)||r.dia<from||r.dia>to) continue;const i=idx(r.dia);if(i<0) continue;op[i]+=r.abre||0;hr[i]+=(r.min||0)/60;tot.abre+=r.abre||0;tot.ses+=r.ses||0;tot.min+=r.min||0;tot.ops+=r.ops||0;add(H,r.h);add(C,r.c);add(X,r.x);add(DV,r.dev);add(OR,r.ori);add(VR,r.ver);add(G,r.g);}
+ const ER=(STP.data.errores||[]).filter(e=>stMatch(e.modo)&&e.ult.slice(0,10)>=from);const nE=ER.reduce((a,e)=>a+e.n,0);
+ const toolLab=k=>L['t_'+k]?t('t_'+k):k,cmdLab=k=>{try{const c=CMDS[k];return c&&L[c.key]?t(c.key):k;}catch(e){return k;}},devLab=k=>({pc:t('st_pc'),movil:t('st_movil'),tableta:t('st_tab')})[k]||k,oriLab=k=>({blog:t('st_blog'),directo:t('st_dir')})[k]||k,expLab=k=>k.toUpperCase();
+ const loc=S.lang==='en'?'en':'es',fH=v=>v.toLocaleString(loc,{maximumFractionDigits:v>=10?0:1}),fN=v=>Math.round(v).toLocaleString(loc),labs=B.map(b=>b.lab);
+ sc.innerHTML=`<div class="stkpis"><div class="stkpi"><b>${fN(tot.abre)}</b><span>${t('st_opens')}</span></div><div class="stkpi"><b>${fN(tot.ses)}</b><span>${t('st_ses')}</span></div><div class="stkpi"><b>${fH(tot.min/60)}</b><span>${t('st_hours')}</span></div><div class="stkpi"><b>${fN(tot.ops)}</b><span>${t('st_ops')}</span></div><div class="stkpi"><b>${fN(nE)}</b><span>${t('st_errs')}</span></div></div>
+ <div class="stcols2"><div class="stcard stchart"><h3>${t('st_opens_c')}</h3>${stBars(op,labs,'var(--ena)',fN)}</div><div class="stcard stchart"><h3>${t('st_hours_c')}</h3>${stBars(hr,labs,'#4f8fd6',fH)}</div></div>
+ <div class="stcols"><div class="stcard"><h3>${t('st_tools')}</h3>${stList(H,toolLab)}</div><div class="stcard"><h3>${t('st_cmds')}</h3>${stList(C,cmdLab)}</div><div class="stcard"><h3>${t('st_exp')}</h3>${stList(X,expLab)}</div>
+ <div class="stcard"><h3>${t('st_dev')}</h3>${stList(DV,devLab)}</div><div class="stcard"><h3>${t('st_ori')}</h3>${stList(OR,oriLab)}</div><div class="stcard"><h3>${t('st_ver')}</h3>${stList(VR,k=>'v'+k)}</div></div>
+ <div class="stcard" style="margin-top:12px"><h3>${t('st_gal')}</h3>${stList(G,k=>k,15)}</div>
+ <div class="stcard"><h3>${t('st_err_t')}</h3>${ER.length?`<table class="er"><tr><th>${t('st_err_m')}</th><th>${t('st_err_w')}</th><th>${t('st_err_v')}</th><th>${t('st_err_n')}</th><th>${t('st_err_u')}</th></tr>${ER.slice(0,60).map(e=>`<tr><td>${enEsc(e.m)}</td><td>${enEsc(e.w)}</td><td>${enEsc(e.v)}</td><td class="n">${e.n}</td><td>${enEsc(e.ult)}</td></tr>`).join('')}</table>`:`<div class="stnote">${t('st_noerr')}</div>`}</div>
+ <p class="stnote">${t('st_note')}</p>`;}
+/* el botón, en el buzón del profesor (junto a «Cargar del buzón») */
+{const _ib=enInbox;enInbox=function(){const r=_ib.apply(this,arguments);try{const bar=document.querySelector('#enov .bar');if(bar&&PROF.real()&&stUrl()&&!document.getElementById('en_st')){const b=document.createElement('button');b.className='b';b.id='en_st';b.dataset.tipText=t('st_btn_tt');b.innerHTML=t('st_btn');b.onclick=()=>{try{snd();}catch(e){}stPanel(false);};const ref=bar.querySelector('#en_how');bar.insertBefore(b,ref||null);}}catch(e){console.warn(e);}return r;};}
+
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
