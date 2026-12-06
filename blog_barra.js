@@ -7,7 +7,7 @@
   '#ig-barra a,#ig-barra form{display:block;margin:0;padding:0;text-decoration:none;border:0}'+
   '#ig-barra img,#ig-barra input[type=image]{width:100%;height:auto;display:block;border:0;padding:0;margin:0;background:none;box-shadow:none;border-radius:0;transition:transform .2s,filter .2s}'+
   '#ig-barra .igc:hover>img,#ig-barra form:hover input[type=image]{transform:translateY(-2px);filter:brightness(1.08)}'+
-  '#ig-barra .iglic{font-size:11px;line-height:1.35;margin:6px 2px 0;opacity:.8}'+
+  '#ig-barra .iglic{font-size:13px;line-height:1.4;margin:8px 0 0;padding:0;text-align:justify;-webkit-hyphens:auto;hyphens:auto;opacity:.85}'+
   '#ig-barra .ig3d{position:relative}'+
   '#ig-barra .igcb{position:absolute;left:11.1%;top:18.2%;width:27.7%;perspective:700px}'+
   '#ig-barra .igcb img{filter:drop-shadow(0 0 10px rgba(51,204,255,.45));animation:igIn 1.1s cubic-bezier(.2,.8,.2,1) both,igFl 5s ease-in-out 1.2s infinite}'+
@@ -17,7 +17,7 @@
   '@keyframes igSw{0%,100%{transform:rotateY(0) rotateX(0)}25%{transform:rotateY(20deg) rotateX(7deg)}75%{transform:rotateY(-20deg) rotateX(-7deg)}}';
   var html=
   '<div><a class="igc" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener license" title="Licencia Creative Commons BY-NC-SA 4.0"><img src="'+B+'blog_licencia.png" alt="Licencia CC BY-NC-SA 4.0"></a>'+
-  '<p class="iglic">Los materiales de infogeometria.blogspot.com est\u00e1n bajo una licencia Creative Commons Reconocimiento-NoComercial-CompartirIgual 4.0.</p></div>'+
+  '<p class="iglic" lang="es">Los materiales de infogeometria.blogspot.com tienen licencia Creative Commons Reconocimiento-NoComercial-CompartirIgual 4.0.</p></div>'+
   '<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" title="Apoya INFOGEOMETRIA con un donativo (PayPal)">'+
   '<input type="hidden" name="cmd" value="_donations"><input type="hidden" name="business" value="MTZCUWFKS6KF6"><input type="hidden" name="currency_code" value="EUR">'+
   '<input type="image" src="'+B+'blog_donar.png" name="submit" alt="Donar a INFOGEOMETRIA con PayPal"></form>'+
