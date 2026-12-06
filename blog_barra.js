@@ -2,7 +2,7 @@
    El gadget del blog solo lleva <div id="ig-barra"></div> y este script: cualquier cambio se hace aquí, en GitHub. */
 (function(){
   var B='https://departamentdedibuix-oss.github.io/';
-  var YT='';/* dirección del canal de YouTube (pendiente) */
+  var YT='https://www.youtube.com/@departamentdedibuix/videos';
   var css='#ig-barra{display:flex;flex-direction:column;gap:16px;max-width:100%}'+
   '#ig-barra a,#ig-barra form{display:block;margin:0;padding:0;text-decoration:none;border:0}'+
   '#ig-barra img,#ig-barra input[type=image]{width:100%;height:auto;display:block;border:0;padding:0;margin:0;background:none;box-shadow:none;border-radius:0;transition:transform .2s,filter .2s}'+
