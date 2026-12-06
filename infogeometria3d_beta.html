@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.164.2-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.164.3-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.164.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.164.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.164.2', APP='infoGEOMETRIA3D';
+const VERSION='0.164.3', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -21894,6 +21894,57 @@ function quadDiagBuild(m){const M=new Map(),Q=[];for(const f of m.f.values()) if
     for(const gid of e.faces){if(gid===f.id||!isQ.has(gid)||M.has(gid)) continue;const g=m.f.get(gid),LG=g.loops[0];M.set(gid,{s:LG.join(','),d:(LG[0]===o||LG[2]===o)?0:1});st.push(g);}}}}
  return M;}
 function quadDiag(m,f){try{const sig=f.loops[0].join(',');let r=m._dgm&&m._dgm.get(f.id);if(r&&r.s===sig) return r.d;if(m._dgBusy) return null;m._dgBusy=true;try{m._dgm=quadDiagBuild(m);}finally{m._dgBusy=false;}r=m._dgm.get(f.id);return r&&r.s===sig?r.d:null;}catch(e){return null;}}
+/* ===================== v0.164.3: Ctrl+Z devuelve siempre el gizmo a donde estaba =====================
+   - Al deshacer una orden hecha con el gizmo en la mano, el gizmo vuelve a la posición y al giro que tenía antes de esa orden
+     (y al rehacer, a los de después), aunque se hubiera llevado a otro sitio con Alt o con el candado.
+   - Mover solo el gizmo (Alt o candado abierto), «Centrar» y «Ejes de la escena / de la pieza» son pasos que también se deshacen.
+   Esos pasos del gizmo no tocan el modelo: no ocupan memoria de deshacer ni marcan el archivo como cambiado. */
+const GZH={u:[],r:[],p0:null,solo:false};
+function gzPose(){try{if(!G3.C||!G3.ax) return null;return {C:G3.C.clone(),ax:G3.ax.map(v=>v.clone()),w:!!G3.world,k:JSON.stringify(selSnap())};}catch(e){return null;}}
+function gzPoseEq(a,b){if(!a||!b) return !a&&!b;if(a.w!==b.w||a.k!==b.k) return false;const s=1e-6*(1+a.C.length());if(a.C.distanceTo(b.C)>s) return false;
+ for(let i=0;i<3;i++) if(a.ax[i].dot(b.ax[i])<1-1e-9) return false;return true;}
+/* coloca el gizmo; solo si la selección es la misma que cuando se guardó (si no, el gizmo va a su sitio de siempre) */
+function gzPoseSet(p){if(!p) return false;let ok=false;try{if(JSON.stringify(selSnap())!==p.k) return false;
+  if(G3.world!==p.w){G3.world=p.w;S.gzWorld=p.w;try{saveS();}catch(e){}}
+  G3.C=p.C.clone();G3.ax=p.ax.map(v=>v.clone());G3.key=p.k;const c=gzCenter();G3.bc=c?c.clone():null;G3.settle=0;ok=true;}catch(e){}
+ /* por si algo lo recoloca justo después (el modelo se rehace al deshacer), se vuelve a poner en los dos fotogramas siguientes */
+ if(ok){let n=2;const again=()=>{try{if(JSON.stringify(selSnap())===p.k&&G3.C&&!gzPoseEq(gzPose(),p)){G3.C=p.C.clone();G3.ax=p.ax.map(v=>v.clone());G3.key=p.k;const c=gzCenter();G3.bc=c?c.clone():null;G3.settle=0;D();}}catch(e){}if(--n>0) requestAnimationFrame(again);};requestAnimationFrame(again);}
+ try{D();}catch(e){}return ok;}
+const gzLive=()=>App.tool==='gizmo3'&&App.mode==='edit'&&Sel.size()>0&&!G3.drag&&!!G3.C;
+/* contador de órdenes hechas en cada historial (no se ve afectado por el tope de pasos que se guardan) */
+{const E0=History.prototype.exec,U0=History.prototype.undo,R0=History.prototype.redo;
+ History.prototype.exec=function(type,params){const p=(this===App.hist&&gzLive())?gzPose():null,ok=E0.apply(this,arguments);
+  if(ok!==false){this._k=(this._k||0)+1;const it=this.u[this.u.length-1];if(it&&p&&!('gz0' in it)) it.gz0=p;const h=this;GZH.r=GZH.r.filter(g=>g.h!==h);}return ok;};
+ History.prototype.undo=function(){const ok=U0.apply(this,arguments);if(ok) this._k=(this._k||0)-1;return ok;};
+ History.prototype.redo=function(){const ok=R0.apply(this,arguments);if(ok) this._k=(this._k||0)+1;return ok;};}
+function gzHas(list,h){const g=list[list.length-1];return !!(g&&g.h===h&&g.n===(h._k||0));}
+/* deshacer / rehacer del usuario (Ctrl+Z, Ctrl+Y, botones y menús) */
+{const U1=doUndo,R1=doRedo;
+ doUndo=function(){const h=App.hist;if(typeof Tut!=='undefined'&&Tut.on&&Tut.demoOn) return U1();
+  if(gzHas(GZH.u,h)){if(gzLive()){const g=GZH.u.pop();GZH.r.push(g);gzPoseSet(g.p0);try{snd('lo');}catch(e){}try{updateUndoUI();}catch(e){}return;}
+   /* con otra herramienta esos pasos del gizmo ya no significan nada: se olvidan */
+   while(gzHas(GZH.u,h)) GZH.u.pop();}
+  const it=h.u[h.u.length-1],cur=gzPose(),r0=h.r.length;U1();
+  if(it&&h.r.length>r0){const r=h.r[h.r.length-1];if('gz0' in it){r.gz0=it.gz0;r.gz1=cur;}if(it.gz0&&App.tool==='gizmo3') gzPoseSet(it.gz0);}
+  try{updateUndoUI();}catch(e){}};
+ doRedo=function(){const h=App.hist;if(typeof Tut!=='undefined'&&Tut.on&&Tut.demoOn) return R1();
+  if(gzHas(GZH.r,h)){if(gzLive()){const g=GZH.r.pop();GZH.u.push(g);gzPoseSet(g.p1);try{snd();}catch(e){}try{updateUndoUI();}catch(e){}return;}
+   while(gzHas(GZH.r,h)) GZH.r.pop();}
+  const it=h.r[h.r.length-1],r0=h.r.length;R1();
+  if(it&&h.r.length<r0&&it.gz1&&App.tool==='gizmo3') gzPoseSet(it.gz1);try{updateUndoUI();}catch(e){}};
+ try{ACT.undo=doUndo;ACT.redo=doRedo;}catch(e){}}
+/* los botones de deshacer / rehacer cuentan también los pasos del gizmo */
+{const UI0=updateUndoUI;updateUndoUI=function(){UI0();try{const h=App.hist,u=$('#bUndo'),r=$('#bRedo');if(u&&u.disabled&&gzHas(GZH.u,h)&&App.tool==='gizmo3') u.disabled=false;if(r&&r.disabled&&gzHas(GZH.r,h)&&App.tool==='gizmo3') r.disabled=false;}catch(e){}};}
+/* un paso del gizmo solo: se guarda si de verdad ha cambiado su posición, su giro o sus ejes */
+function gzStep(p0){const p1=gzPose();if(!p0||!p1||gzPoseEq(p0,p1)||p0.k!==p1.k) return;const h=App.hist;
+ GZH.u.push({h,n:h._k||0,p0,p1});if(GZH.u.length>300) GZH.u.splice(0,GZH.u.length-300);GZH.r=GZH.r.filter(g=>g.h!==h);try{h.r.length=0;}catch(e){}try{updateUndoUI();}catch(e){}}
+const gzIn=e=>{try{return !!(G3.el&&e&&e.target&&G3.el.contains(e.target));}catch(x){return false;}};
+/* arrastrar solo el gizmo (Alt o candado abierto) */
+addEventListener('pointerdown',e=>{if(App.tool==='gizmo3'&&gzIn(e)) GZH.p0=gzPose();},true);
+addEventListener('pointerup',e=>{const g=G3.drag;if(!g||!g.solo||!g.moved) return;const p0=GZH.p0;setTimeout(()=>gzStep(p0),0);},true);
+/* «Centrar el gizmo» y «Ejes de la escena / de la pieza» */
+addEventListener('click',e=>{if(App.tool!=='gizmo3') return;const b=e.target&&e.target.closest&&e.target.closest('[data-gz]');if(!b||!gzIn(e)) return;const a=b.dataset.gz;if(a!=='ctr'&&a!=='world') return;const p0=gzPose();setTimeout(()=>gzStep(p0),0);},true);
+
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
