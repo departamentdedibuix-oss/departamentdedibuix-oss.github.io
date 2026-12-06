@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.161.3-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.161.4-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.161.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.161.4 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.161.3', APP='infoGEOMETRIA3D';
+const VERSION='0.161.4', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -6521,7 +6521,7 @@ Tools.list.scale={vcbKey:'vcb_scale',
   const k=this.k(),A=this.anchor();polys.push(...xfPolys(this.M(k)),{pts:[A,MX.ap(this.M(k),this.g.p)],col:AMARILLO,w:1.8});
   return {polys,snapOnly:1,away,grips:[{p:MX.ap(this.M(k),this.g.p),hot:true},{p:A,anchor:true}],measure:'× '+String(k).replace('.',lang==='en'?'.':','),label:t(this.ctr?'i_sc_ctr':'i_sc_opp')};},
  hint(){return this.g?'h_scale3':Sel.size()?'h_scale2':'h_scale1';}};
-Tools.list.extrude={vcbKey:'vcb_dist',lastD:null,lastF:null,tEnd:0,surfOf(fid){return facetMode()?[fid]:surfaceOf(fid);},
+Tools.list.extrude={vcbKey:'vcb_dist',lastD:null,lastF:null,tEnd:0,surfOf(fid){return facetMode()?facetUnit(fid):surfaceOf(fid);},
  start(){this.ln=null;this.f=null;this.sides=undefined;this.back=undefined;this.front=undefined;this.snapLbl='';this.P0=null;this.snap=null;this.liveD=null;Inf.skipV=null;Inf.anchor=null;Inf.plane=null;Inf.lock=null;if(App.preview){App.preview=null;rebuildModel();}},busy(){return this.f!=null||!!this.ln;},
  move(e){if(this.ln) return;if(this.f==null){this.hover=faceAt(e);if(!this.hover){const h=pickEntity(e.clientX,e.clientY);this.hovL=h&&h.t==='e'?h.id:null;}else this.hovL=null;return;}this.live();},
  /* línea o spline suelta: se levanta un muro sin grosor, en perpendicular a su plano (en vertical si está en el suelo) */
@@ -6574,7 +6574,7 @@ Tools.list.extrude={vcbKey:'vcb_dist',lastD:null,lastF:null,tEnd:0,surfOf(fid){r
   const P=f.loops[0].map(id=>m.pos(id)),E=P.map((p,i)=>P[(i+1)%4].clone().sub(p));for(let i=0;i<4;i++) if(Math.abs(E[i].clone().normalize().dot(E[(i+1)%4].clone().normalize()))>1e-3) return null;
   const a=E[0].length(),b=E[1].length();return Math.abs(a-b)<0.5?{sq:true,L:[a]}:{sq:false,L:[a,b]};},
  run(fid,d){if(App.preview) App.preview=null;if(this.multi&&this.multi.length){App.hist.exec('pushmulti',{f:this.multi,d:Math.round(d*1000)/1000,...(this.nf?{nf:1}:{})});this.lastMulti=this.multi;this.lastD=d;this.lastF=null;this.tEnd=performance.now();snd();return;}this.lastMulti=null;const S2=this.surfOf(fid);if(S2.length>1) App.hist.exec('pushsurf',this.nf?{f:S2,d:Math.round(d*1000)/1000,nf:1}:{f:S2,d:Math.round(d*1000)/1000});else App.hist.exec('pushpull',this.nf?{f:fid,d:Math.round(d*1000)/1000,nf:1}:{f:fid,d:Math.round(d*1000)/1000});this.lastD=d;this.lastF=fid;this.tEnd=performance.now();snd();},
- commit(d){const fid=this.f,mu=this.multi;this.start();if(Math.abs(d)<0.5) return;this.multi=mu;this.run(fid,d);this.multi=null;this.nf=false;},
+ commit(d){const fid=this.f,mu=this.multi;this.start();if(Math.abs(d)<0.5) return;this.multi=mu;this.run(fid,d);this.multi=null;this.nf=facetMode();},
  vcb(txt){const p=parseVCB(txt);if(p.bad||!p.nums.length) return false;let d=p.nums[0];
   if(this.ln){if(this.d()<0&&d>0) d=-d;this.lnCommit(d);return true;}
   if(this.f!=null){if(this.d()<0&&d>0) d=-d;this.commit(d);return true;}
@@ -7449,8 +7449,8 @@ function clickSelect(e,count){let hit=pickEntity(e.clientX,e.clientY);const mode
  let items;
  if(count>=3) items=connectedOf(hit);
  else if(hit.t==='i') items={i:[hit.id]};
- else if(count===2){if(hit.t==='f'){const F=facetMode()?[hit.id]:surfaceOf(hit.id),E=new Set();for(const id of F) for(const eid of m.f.get(id).edges) if(!isSoft(m,m.e.get(eid))) E.add(eid);items={f:F,e:[...E]};}else{const ed=m.e.get(hit.id);items={e:edgeRun(hit.id),f:[...ed.faces]};}}
- else items=hit.t==='e'?{e:edgeRun(hit.id)}:hit.t==='i'?{i:[hit.id]}:{f:facetMode()?[hit.id]:surfaceOf(hit.id)};
+ else if(count===2){if(hit.t==='f'){const F=facetMode()?facetUnit(hit.id):surfaceOf(hit.id),E=new Set();for(const id of F) for(const eid of m.f.get(id).edges) if(!isSoft(m,m.e.get(eid))) E.add(eid);items={f:F,e:[...E]};}else{const ed=m.e.get(hit.id);items={e:edgeRun(hit.id),f:[...ed.faces]};}}
+ else items=hit.t==='e'?{e:edgeRun(hit.id)}:hit.t==='i'?{i:[hit.id]}:{f:facetMode()?facetUnit(hit.id):surfaceOf(hit.id)};
  Sel.apply(items,mode);snd();R('sel',{how:['click','double','triple'][Math.min(count,3)-1],mode,hit:hit.t,e:Sel.e.size,f:Sel.f.size});}
 function segRect(a,b,r){const ins=p=>p.x>=r.x0&&p.x<=r.x1&&p.y>=r.y0&&p.y<=r.y1;if(ins(a)||ins(b)) return true;
  const C=[[r.x0,r.y0],[r.x1,r.y0],[r.x1,r.y1],[r.x0,r.y1]];
@@ -7810,7 +7810,7 @@ const CTRLTAP={solo:false};
 function ctrlTap(){if(!Tools.cur||App.mode!=='edit'||!$('#modal').classList.contains('hidden')) return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
  if(Tools.cur&&App.tool==='srect'){const T=Tools.cur;T.center=!T.center;toast(t(T.center?'i_center':'i_corner'));D();return;}
  if(Tools.cur&&Tools.cur.centerable){const T=Tools.cur;if(App.tool==='rect'){T.center=!T.center;toast(t(T.center?'i_center':'i_corner'));}else{T.circ=!T.circ;toast(t(T.circ?'i_circ':'i_insc'));}R('lock',{tool:App.tool,key:'Control'});D();return;}
- if(Tools.cur&&(App.tool==='extrude'||App.tool==='spush')){const T=Tools.cur;T.nf=!T.nf;T.liveD=null;if(T.f!=null) T.live();toast(t(T.nf?'toast_nf_on':'toast_nf_off'));R('lock',{tool:App.tool,key:'Control',nf:T.nf});D();return;}
+ if(Tools.cur&&(App.tool==='extrude'||App.tool==='spush')){const T=Tools.cur;T.nf=!T.nf;T.liveD=null;if(T.f!=null) T.live();toast(t(facetMode()&&App.tool==='extrude'?(T.nf?'toast_nf_facet_on':'toast_nf_facet_off'):(T.nf?'toast_nf_on':'toast_nf_off')));R('lock',{tool:App.tool,key:'Control',nf:T.nf});D();return;}
  if(Tools.cur&&App.tool==='arc'){const T=Tools.cur;if(T.B) return;T.noTan=!T.noTan;toast(t(T.noTan?'toast_tan_off':'toast_tan_on'));R('lock',{tool:App.tool,key:'Control',noTan:T.noTan});D();return;}
  if(Tools.cur&&App.tool==='scale'){Tools.cur.ctr=!Tools.cur.ctr;toast(t(Tools.cur.ctr?'i_sc_ctr':'i_sc_opp'));R('lock',{tool:'scale',key:'Control',ctr:Tools.cur.ctr});D();return;}
  if(Tools.cur&&App.tool==='gizmo3'&&gzLoose()){G3.xm=!G3.xm;Tools.cur.copy=false;toast(t(G3.xm?'gz_ext_on1':'gz_ext_off1'));try{updOpts();}catch(x){}D();return;}
@@ -7833,7 +7833,7 @@ addEventListener('keyup',e=>{if(e.key===' '&&Tools.cur&&Tools.cur.space) Tools.c
 $('#vcb').addEventListener('input',e=>{VCB.buf=e.target.value;e.target.classList.toggle('typing',!!VCB.buf);});
 $('#vcb').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=e.target.value;if(v) applyVCB(v);e.target.blur();}else if(e.key==='Escape'){VCB.set('');e.target.blur();}});
 /* ============ ACCIONES ============ */
-function setTool(name){if(App.tool===name) return;Inf.cref=null;if(!['select','eraser','orbit','pan','zoom'].includes(name)) App.lastCmd=name;Inf.skipV=null;Inf.planeLock=null;LIVE.key=null;try{liveClear();}catch(e){}MV.hold=null;if(App.preview){App.preview=null;rebuildModel();}Tools.list.extrude.nf=false;try{Tools.list.spush.nf=false;}catch(e){}Tools.list.scale&&(Tools.list.scale.copy=false);App.tool=name;R('tool',name);if(['orbit','pan','zoom'].includes(name)&&S.navTool!==name){S.navTool=name;try{saveS();setTimeout(navSync,0);}catch(e){}}
+function setTool(name){if(App.tool===name) return;Inf.cref=null;if(!['select','eraser','orbit','pan','zoom'].includes(name)) App.lastCmd=name;Inf.skipV=null;Inf.planeLock=null;LIVE.key=null;try{liveClear();}catch(e){}MV.hold=null;if(App.preview){App.preview=null;rebuildModel();}Tools.list.extrude.nf=facetMode();try{Tools.list.spush.nf=false;}catch(e){}Tools.list.scale&&(Tools.list.scale.copy=false);App.tool=name;R('tool',name);if(['orbit','pan','zoom'].includes(name)&&S.navTool!==name){S.navTool=name;try{saveS();setTimeout(navSync,0);}catch(e){}}
  Tools.cur?.start?.();Inf.reset();VCB.set('');Tools.cur=Tools.list[name]||null;App._toolT=performance.now();if(Tools.cur) Tools.cur.start();
  $('#vcb').disabled=!Tools.cur;$('#vcbLbl').textContent=Tools.cur?t(Tools.cur.vcbKey):t('measures');D();$$('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===name));setCursor();setHint();try{cmdLog('▸ '+t('t_'+name));const ct=document.getElementById('cmdtool');if(ct) ct.textContent=t('t_'+name)+' ›';}catch(e){}}
 const toolIco=tl=>({psolid:'pBox',divide:'t_line',shell:'bShell',select:'select',eraser:'eraser',orbit:'orbit',pan:'pan',zoom:'zoom',move:'move',rotate:'rotate',scale:'scale',extrude:'extrude',offset:'offset',spline:'spline',revolve:'revolve',place:'comp',paint:'paint',dim:'dim',note:'note',text3d:'text3d'})[tl]||'t_'+tl;
@@ -8001,7 +8001,9 @@ function menuTip(it,dis){if(!it) return '';try{
  return `<b>${lab}</b>${kb}`+soon+off;}catch(x){return '';}}
 function xrTintToggle(){S.xrayTint=S.xrayTint==='azul'?'color':'azul';saveS();if(!S.xray) toggleOpt('xray');else{rebuildModel();D();}toast(t('s_xray')+' · '+t(S.xrayTint==='azul'?'xr_az':'xr_col'));}
 const XRCOL_IT=()=>({i:'sXray',k:'s_xrcol',kbd:'T',chk:()=>!!S.xray&&S.xrayTint==='color',f:()=>{if(S.xray&&S.xrayTint==='color'){toggleOpt('xray');return;}S.xrayTint='color';saveS();if(!S.xray) toggleOpt('xray');else{rebuildModel();D();}}});
-function grpExtra(id,arr){if(id!=='styles') return arr;const i=arr.findIndex(x=>x&&x.k==='s_xray');if(i>=0){arr[i].f=()=>{try{xrBlue();}catch(e){toggleOpt('xray');}};arr.splice(i+1,0,XRCOL_IT());}const th=arr.find(x=>x&&x.k==='v_hidden');if(th) th.chk=()=>!!S.topoT;return arr;}
+function XRSW(){return {on:()=>S.xrayTint==='color',lab:()=>t('xr_sw'),tip:()=>t('xr_sw_tt'),f:()=>{S.xrayTint=S.xrayTint==='color'?'azul':'color';saveS();if(S.xray){try{rebuildModel();}catch(e){}D();}toast(t('s_xray')+' · '+t(S.xrayTint==='color'?'xr_colw':'xr_az'));}};}
+function mSw(b,sw){const w=document.createElement('span');w.className='msw'+(sw.on()?' on':'');w.innerHTML=`<small>${sw.lab()}</small><i></i>`;w.dataset.tipText=sw.tip();w.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();try{snd();}catch(x){}sw.f();w.classList.toggle('on',sw.on());});w.addEventListener('pointerdown',e=>e.stopPropagation());b.style.display='flex';b.style.alignItems='center';const kb=b.querySelector(':scope > small');if(kb){b.insertBefore(w,kb);kb.style.marginLeft='12px';}else b.appendChild(w);}
+function grpExtra(id,arr){if(id!=='styles') return arr;const i=arr.findIndex(x=>x&&x.k==='s_xray');if(i>=0){arr[i].f=()=>toggleOpt('xray');arr[i].chk=()=>!!S.xray;arr[i].kbd='T';arr[i].sw=XRSW();}const th=arr.find(x=>x&&x.k==='v_hidden');if(th) th.chk=()=>!!S.topoT;return arr;}
 
 const MENUS={
  file:()=>[{i:'newf',k:'f_new',f:fileNew},{i:'open',k:'f_open',f:()=>$('#fileModel').click()},{i:'save',k:'f_save',f:saveModel},null,
@@ -8012,7 +8014,7 @@ const MENUS={
   {i:'xcircle',k:'ctx_erase',f:eraseSel,kbd:'Supr'},null,
   {i:'select',k:'ctx_selall',f:selectAll,kbd:'Ctrl+A'},{i:'close',k:'e_selnone',f:()=>{Sel.clear();R('sel',{how:'clear'});},kbd:'Esc'},{i:'invert',k:'ctx_invert',f:invertSel,kbd:'Ctrl+Mayús+I'}],
  view:()=>[{i:'toolbars',k:'m_toolbars',sub:'toolbars'},null,{k:'c_grid',chk:()=>S.grid,f:()=>toggleOpt('grid')},{k:'c_axes',chk:()=>S.axes,f:()=>toggleOpt('axes')},null,
-  {i:'sShaded',k:'m_facestyle',sub:'styles'},{k:'s_xray',kbd:'T',chk:()=>!!S.xray&&S.xrayTint!=='color',f:()=>xrBlue()},XRCOL_IT(),{k:'s_back',kbd:'T',chk:()=>S.backEdges,f:()=>toggleOpt('backEdges')},{k:'s_hgeo',kbd:'T',chk:()=>!!S.hidGeo,f:()=>toggleOpt('hidGeo')},{i:'sTri',k:'s_tri',kbd:'T',chk:()=>!!S.triView,f:()=>toggleOpt('triView')},{i:'shadow',k:'s_shadows',chk:()=>!!S.shadows,f:()=>setShadows(!S.shadows)},null,
+  {i:'sShaded',k:'m_facestyle',sub:'styles'},{k:'s_xray',kbd:'T',chk:()=>!!S.xray,f:()=>toggleOpt('xray'),sw:XRSW()},{k:'s_back',kbd:'T',chk:()=>S.backEdges,f:()=>toggleOpt('backEdges')},{k:'s_hgeo',kbd:'T',chk:()=>!!S.hidGeo,f:()=>toggleOpt('hidGeo')},{i:'sTri',k:'s_tri',kbd:'T',chk:()=>!!S.triView,f:()=>toggleOpt('triView')},{i:'shadow',k:'s_shadows',chk:()=>!!S.shadows,f:()=>setShadows(!S.shadows)},null,
   {i:S.theme==='light'?'sun':'moon',k:'tt_theme_s',sub:'theme'},{i:'fullscreen',k:'tt_fs_s',f:()=>ACT.fs()}],
  toolbars:()=>TB_DEF.map(d=>({tbd:d,k:d.key,chk:()=>{const el=tbEl(d.id);return !!el&&!el.classList.contains('hide');},f:()=>toggleTb(d.id)})),
  styles:()=>['wire','shaded','textured'].map(s=>({k:'s_'+s,chk:()=>S.faceStyle===s,f:()=>setStyle(s)})),
@@ -8035,7 +8037,7 @@ function openMenu(name,anchor,level=0,pos){const m=menuEl(level);
  m.innerHTML='';
  for(const it of MENUS[name]()){if(!it){const s=document.createElement('div');s.className='msep';m.appendChild(s);continue;}
   const b=document.createElement('button'),on=it.chk?it.chk():false;
-  b.innerHTML=`<span class="mi">${it.chk?(on?ICON.check:''):(it.i?ICON[it.i]||'':'')}</span><span>${it.label||t(it.k)}</span>`+(it.soon?`<small>${t('soon')}</small>`:it.kbd?`<small>${it.kbd}</small>`:'')+(it.sub?'<small>▸</small>':'');{const tp=menuTip(it);if(tp) b.dataset.tipText=tp;}
+  b.innerHTML=`<span class="mi">${it.chk?(on?ICON.check:''):(it.i?ICON[it.i]||'':'')}</span><span>${it.label||t(it.k)}</span>`+(it.soon?`<small>${t('soon')}</small>`:it.kbd?`<small>${it.kbd}</small>`:'')+(it.sub?'<small>▸</small>':'');{const tp=menuTip(it);if(tp) b.dataset.tipText=tp;}if(it.sw) mSw(b,it.sw);
   if(it.soon) b.classList.add('soonm');
   if(it.sub){const open=()=>{const r=b.getBoundingClientRect();openMenu(it.sub,b,1,{x:r.right-2,y:r.top-4});};b.onmouseenter=open;b.onclick=e=>{e.stopPropagation();snd();open();};}
   else{if(!level) b.onmouseenter=closeSub;
@@ -21003,7 +21005,7 @@ function styCycle(dir){if(App.tool==='eraser'){toggleOpt('showHidden');toast(t('
  const want=k=>nx>=0&&STY_C[nx][0]===k,flag={xray:()=>!!S.xray,backEdges:()=>!!S.backEdges,hidGeo:()=>!!S.hidGeo,showHidden:()=>!!S.topoT,triView:()=>!!S.triView};
  if(nx>=0&&STY_C[nx][3]&&S.xrayTint!==STY_C[nx][3]){S.xrayTint=STY_C[nx][3];saveS();if(S.xray){try{rebuildModel();}catch(e){}}}
  for(const k of ['xray','backEdges','hidGeo','showHidden','triView']){if(flag[k]()!==want(k)){try{toggleOpt(k);}catch(e){console.warn(e);}}}
- try{syncTbState();}catch(e){}D();toast(nx<0?t('sty_none'):`${t(STY_C[nx][2])} · ${nx+1}/${STY_C.length}`);}
+ try{syncTbState();}catch(e){}try{if(App.tool==='extrude'&&Tools.cur&&Tools.cur.f==null) Tools.cur.nf=facetMode();}catch(e){}D();toast(nx<0?t('sty_none'):`${t(STY_C[nx][2])}${STY_C[nx][0]==='xray'&&S.xrayTint==='color'?' '+t('xr_colw'):''} · ${nx+1}/${STY_C.length}`);}
 
 /* ===== v0.160.2: lo activado, en el naranja corporativo entero (azul en el tema claro) y con letra blanca ===== */
 {const st=document.createElement('style');st.textContent='.btn.on,.btn.on:hover{background:var(--acc);color:#fff;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--acc) 70%,#000);--hb:color-mix(in srgb,var(--acc) 88%,#fff)}body.light .btn.on,body.light .btn.on:hover{background:var(--acc);color:#fff;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--acc) 70%,#000);--hb:color-mix(in srgb,var(--acc) 88%,#fff)}.btn.on svg .i-f{fill:rgba(255,255,255,.22)}'+
@@ -21076,7 +21078,10 @@ Object.assign(L,{v_hidden:['Quads','Quads','Quads'],s_tri:['Tris','Tris','Tris']
  cmd_trif:['Partir en triángulos','Partir en triangles','Split into triangles'],
  x_sty:['T: pasa por los seis estilos (Rayos X, Rayos X en color, Líneas ocultas, Geometría oculta, Quads, Tris) y vuelve al normal · Mayús+T: hacia atrás','T: passa pels sis estils (Raigs X, Raigs X en color, Línies ocultes, Geometria oculta, Quads, Tris) i torna al normal · Majús+T: cap arrere','T: cycles the six styles (X-ray, X-ray in colour, Hidden lines, Hidden geometry, Quads, Tris) and back to normal · Shift+T: backwards'],
  c_topocol:['Color de los Quads (tecla T)','Color dels Quads (tecla T)','Quads colour (T key)'],c_topoop:['Intensidad de los Quads','Intensitat dels Quads','Quads intensity']});
-const facetMode=()=>!!(S.hidGeo||S.topoT||S.triView);
+function facetMode(){return !!(S.hidGeo||S.topoT||S.triView);}
+/* en Quads, un cuadrado partido en dos triángulos (con su diagonal oculta) se coge entero: los dos triángulos a la vez */
+function facetUnit(fid){const m=App.model,F=m&&m.f.get(fid);if(!F||S.triView||!S.topoT) return [fid];const dg=G=>{const r=[];for(const eid of G.edges){const e=m.e.get(eid);if(e&&e.diag) r.push(e);}return r;};
+ if(F.loops.length!==1||F.loops[0].length!==3) return [fid];const D0=dg(F);if(D0.length!==1||D0[0].faces.size!==2) return [fid];const g=[...D0[0].faces].find(x=>x!==fid),G=m.f.get(g);if(!G||G.loops.length!==1||G.loops[0].length!==3||dg(G).length!==1) return [fid];return [fid,g];}
 /* partir caras en sus triángulos: las aristas nuevas quedan suaves y de diagonal (a la vista normal no cambia nada) */
 Model.prototype.triFaces=function(ids){let n=0;for(const fid of ids||[]){const F=this.f.get(fid);if(!F||(F.loops.length===1&&F.loops[0].length<=3)) continue;let T;try{T=triFace(this,F);}catch(e){continue;}
   const tri=[];let bad=false;for(const t of T){const q=t.map(p=>this._vfind(p.x,p.y,p.z));if(q.some(x=>x==null)||new Set(q).size<3){bad=true;break;}tri.push(q);}if(bad||tri.length<2) continue;
@@ -21090,6 +21095,92 @@ function triAt(cx,cy){if(!S.triView||App.mode!=='edit'||S.faceStyle==='wire') re
  App.hist.exec('trif',{f:[tag]});return true;}catch(e){console.warn(e);return false;}}
 cv.addEventListener('pointerdown',e=>{if(e.button!==0||!S.triView||App.mode!=='edit') return;if(!['select','eraser','extrude'].includes(App.tool)) return;if(App.tool==='extrude'){const T=Tools.cur;if(!T||T.f!=null||T.ln) return;}triAt(e.clientX,e.clientY);},true);
 {const ME0=markErase0;markErase0=function(e){if(S.triView&&eraseStroke) triAt(e.clientX,e.clientY);return ME0.apply(this,arguments);};}
+
+/* ===== v0.161.4: Rayos X con conmutador de color ===== */
+Object.assign(L,{xr_colw:['en color','en color','in colour'],xr_sw:['Color','Color','Colour'],
+ xr_sw_tt:['<b>Rayos X en color</b><br>Encendido: las caras transparentes conservan su color · Apagado: azul de plano técnico (lo normal). La <kbd>T</kbd> usa el que dejes aquí.','<b>Raigs X en color</b><br>Encés: les cares transparents conserven el seu color · Apagat: blau de plànol tècnic (el normal). La <kbd>T</kbd> fa servir el que deixes ací.','<b>X-ray in colour</b><br>On: see-through faces keep their colour · Off: technical-drawing blue (the default). <kbd>T</kbd> uses whichever you leave here.'],
+ md_s_xray:['Caras transparentes: ves a través del modelo y puedes seleccionar lo que hay detrás. Por defecto en azul de plano técnico; con el conmutador <b>Color</b> de esta misma fila se ven con el color de cada cara.','Cares transparents: veus a través del model i pots seleccionar el que hi ha darrere. Per defecte en blau de plànol tècnic; amb el commutador <b>Color</b> d’aquesta mateixa fila es veuen amb el color de cada cara.','See-through faces: look through the model and select what is behind. Technical-drawing blue by default; the <b>Colour</b> switch on this same row shows each face’s colour.'],
+ kb_sty:['Estilos: Rayos X → Líneas ocultas → Geometría oculta → Quads → Tris → normal (Mayús+T: hacia atrás)','Estils: Raigs X → Línies ocultes → Geometria oculta → Quads → Tris → normal (Majús+T: cap arrere)','Styles: X-ray → Hidden lines → Hidden geometry → Quads → Tris → normal (Shift+T: backwards)'],
+ x_sty:['T: pasa por los cinco estilos (Rayos X, Líneas ocultas, Geometría oculta, Quads, Tris) y vuelve al normal · Mayús+T: hacia atrás','T: passa pels cinc estils (Raigs X, Línies ocultes, Geometria oculta, Quads, Tris) i torna al normal · Majús+T: cap arrere','T: cycles the five styles (X-ray, Hidden lines, Hidden geometry, Quads, Tris) and back to normal · Shift+T: backwards']});
+STY_C.length=0;STY_C.push(['xray',()=>!!S.xray,'s_xray'],['backEdges',()=>!!S.backEdges,'s_back'],['hidGeo',()=>!!S.hidGeo,'s_hgeo'],['showHidden',()=>!!S.topoT,'v_hidden'],['triView',()=>!!S.triView,'s_tri']);
+/* ===== v0.161.4: al extruir, lo nuevo hereda la pintura y el acabado de la cara que empujas (antes las paredes y, a veces, la tapa salían con el material por defecto) ===== */
+{const cen=(m,F)=>{const c=new V3();for(const v of F.loops[0]) c.add(m.pos(v));return c.multiplyScalar(1/F.loops[0].length);};
+ const wrap=k=>{const C=CMDS[k];if(!C||C._mc) return;const ap=C.apply;C._mc=1;C.apply=(m,p)=>{let src=[],ids=null;
+  try{const L=Array.isArray(p.f)?p.f:[p.f];for(const id of L){const F=m.f.get(id);if(F&&F.mat&&F.loops&&F.loops[0]) src.push({c:cen(m,F),n:F.normal.clone(),mat:JSON.parse(JSON.stringify(F.mat))});}if(src.length) ids=new Set(m.f.keys());}catch(x){src=[];}
+  const r=ap(m,p);
+  if(ids) try{for(const F of m.f.values()){if(ids.has(F.id)||F.mat||!F.loops||!F.loops[0]) continue;const c=cen(m,F);let b=null,bd=Infinity;for(const o of src){const d=o.c.distanceTo(c);if(d<bd){bd=d;b=o;}}if(b) F.mat=JSON.parse(JSON.stringify(b.mat));}}catch(x){console.warn(x);}
+  return r;};};
+ for(const k of ['pushpull','pushmulti','pushsurf']) wrap(k);}
+try{if(!S.xrV3){S.xrayTint='azul';S.xrV3=1;saveS();}}catch(e){}
+{const st=document.createElement('style');st.textContent=`
+.msw{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 2px 2px 8px;cursor:pointer;flex:none}
+.msw small{font-size:11px;color:var(--mut);margin:0!important}
+.msw i{position:relative;width:30px;height:16px;border-radius:9px;background:#4a5160;transition:background .15s;display:inline-block}
+.msw i::after{content:'';position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#e8ebf0;transition:left .15s}
+.msw.on i{background:var(--acc)}.msw.on i::after{left:16px;background:#fff}.msw.on small{color:var(--txt)}
+.msw:hover i{filter:brightness(1.15)}
+`;document.head.appendChild(st);}
+
+/* ===== v0.161.4: quads en las caras planas ===== */
+Object.assign(L,{cmd_quadf:['Partir en quads','Partir en quads','Split into quads'],
+ toast_nf_facet_on:['Extruir con paredes (como siempre en Quads)','Extrudir amb parets (com sempre en Quads)','Extrude with walls (the usual in Quads)'],
+ toast_nf_facet_off:['Desplazar la cara, sin paredes','Desplaçar la cara, sense parets','Move the face, no walls'],
+ x_ext_facet:['en Geometría oculta, Quads y Tris: desplazar la cara sin paredes (sin Ctrl, extruye con paredes)','en Geometria oculta, Quads i Tris: desplaçar la cara sense parets (sense Ctrl, extrudeix amb parets)','in Hidden geometry, Quads and Tris: move the face without walls (without Ctrl, extrudes with walls)']});
+/* ===== v0.161.4: dibujar sobre una cara pintada (una línea, un círculo, una equidistancia) ya no le quita la pintura: cada trozo nuevo toma la de la cara donde cae ===== */
+{const P=Model.prototype,RB=P.rebuildPlane;P.rebuildPlane=function(n,d,eye,hints){let rec=null;
+ try{const TP=0.05,on=v=>Math.abs(n.x*v.x+n.y*v.y+n.z*v.z-d)<TP,up=Math.abs(n.z)<.9?new V3(0,0,1):new V3(1,0,0),u=new V3().crossVectors(up,n).normalize(),w=new V3().crossVectors(n,u),to2=v=>[v.x*u.x+v.y*u.y+v.z*u.z,v.x*w.x+v.y*w.y+v.z*w.z];
+  const inP=f=>Math.abs(f.normal.dot(n))>=0.9999&&f.loops.every(l=>l.every(id=>{const v=this.v.get(id);return v&&on(v);}));const L=[];
+  for(const f of this.f.values()){if(!f.mat&&!f.hid) continue;if(!f.normal||!inP(f)) continue;L.push({poly:f.loops[0].map(id=>to2(this.v.get(id))),holes:f.loops.slice(1).map(l=>l.map(id=>to2(this.v.get(id)))),mat:f.mat,hid:f.hid,s:Math.sign(f.normal.dot(n))});}
+  if(L.length) rec={L,pre:new Set(this.f.keys()),to2,inP};}catch(e){rec=null;}
+ const r=RB.apply(this,arguments);
+ if(rec) try{for(const f of this.f.values()){if(rec.pre.has(f.id)||f.mat||!f.normal||!rec.inP(f)) continue;let pt=null;try{const T=triFace(this,f);if(T&&T.length){const t0=T[0];pt=rec.to2(t0[0].clone().add(t0[1]).add(t0[2]).multiplyScalar(1/3));}}catch(e){}if(!pt) continue;
+   const s=Math.sign(f.normal.dot(n));let best=null,ba=Infinity;for(const o of rec.L){if(o.s!==s||!pip(pt,o.poly)||o.holes.some(h=>pip(pt,h))) continue;const a=Math.abs(area2(o.poly));if(a<ba){ba=a;best=o;}}
+   if(best){if(best.mat) f.mat=JSON.parse(JSON.stringify(best.mat));if(best.hid) f.hid=true;}}}catch(e){console.warn(e);}
+ return r;};}
+function quadPlan(m,F){if(!F||!F.normal||!F.loops) return null;const n=F.normal,LP=F.loops;if(LP.length>2) return null;
+ const up=Math.abs(n.z)<.9?new V3(0,0,1):new V3(1,0,0),u=new V3().crossVectors(up,n).normalize(),v=new V3().crossVectors(n,u),P=id=>m.pos(id);
+ const to2=p=>[p.dot(u),p.dot(v)],ar2=pts=>{let a=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];a+=p[0]*q[1]-q[0]*p[1];}return a/2;};
+ const avg=l=>{const c=new V3();for(const id of l) c.add(P(id));return c.multiplyScalar(1/l.length);};
+ const okPolys=(polys,C)=>{for(const q of polys){const a=ar2(q.map(x=>to2(x==='C'?C:P(x))));if(!(a>1e-6)) return false;}return true;};
+ if(LP.length===2){const O0=LP[0],I0=LP[1];if(O0.length<3||I0.length<3) return null;const c=avg(I0),ang=id=>{const q=P(id).sub(c);return Math.atan2(q.dot(v),q.dot(u));};
+  const ccw=l=>ar2(l.map(id=>to2(P(id))))>0,O=ccw(O0)?O0.slice():O0.slice().reverse();let I=ccw(I0)?I0.slice():I0.slice().reverse();
+  /* los dos contornos tienen que verse «en estrella» desde el centro del agujero (cada vértice, un poco más girado que el anterior) */
+  const star=l=>{let s=0;for(let i=0;i<l.length;i++){let d=ang(l[(i+1)%l.length])-ang(l[i]);while(d<0) d+=2*Math.PI;while(d>=2*Math.PI) d-=2*Math.PI;if(!(d>1e-4&&d<Math.PI)) return false;s+=d;}return Math.abs(s-2*Math.PI)<1e-3;};
+  if(!star(O)||!star(I)) return null;
+  const a0=ang(O[0]);let j0=0,bd=9;I.forEach((id,j)=>{let d=Math.abs(ang(id)-a0);d=Math.min(d,2*Math.PI-d);if(d<bd){bd=d;j0=j;}});I=I.slice(j0).concat(I.slice(0,j0));
+  const unw=(l,base)=>{const r=[];let prev=null;for(let k=0;k<=l.length;k++){let a=ang(l[k%l.length]);if(prev==null){while(a<base-Math.PI) a+=2*Math.PI;while(a>base+Math.PI) a-=2*Math.PI;}else{while(a<=prev) a+=2*Math.PI;}r.push(a);prev=a;}return r;};
+  const tO=unw(O,a0),tI=unw(I,a0),no=O.length,ni=I.length,polys=[];let i=0,j=0,g=0;
+  while((i<no||j<ni)&&g++<4*(no+ni)){const nO=i<no?tO[i+1]:Infinity,nI=j<ni?tI[j+1]:Infinity,sO=i<no?tO[i+1]-tO[i]:Infinity,sI=j<ni?tI[j+1]-tI[j]:Infinity;
+   if(i<no&&j<ni&&Math.abs(nO-nI)<0.4*Math.min(sO,sI)){polys.push([O[i],O[(i+1)%no],I[(j+1)%ni],I[j%ni]]);i++;j++;}
+   else if(nO<=nI){polys.push([O[i],O[(i+1)%no],I[j%ni]]);i++;}else{polys.push([O[i%no],I[(j+1)%ni],I[j]]);j++;}}
+  if(i<no||j<ni||!okPolys(polys)) return null;return {kind:'ring',polys,C:null};}
+ const Lp=LP[0],k=Lp.length;if(k<5) return null;const p2=Lp.map(id=>to2(P(id)));if(!(ar2(p2)>0)) return null;
+ for(let i=0;i<k;i++){const a=p2[(i+k-1)%k],b=p2[i],c=p2[(i+1)%k],cr=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]),la=Math.hypot(b[0]-a[0],b[1]-a[1]),lc=Math.hypot(c[0]-b[0],c[1]-b[1]);if(!(cr>0.017*la*lc)) return null;}
+ /* centro de áreas */let cx=0,cy=0,A=0;for(let i=0;i<k;i++){const p=p2[i],q=p2[(i+1)%k],w=p[0]*q[1]-q[0]*p[1];A+=w;cx+=(p[0]+q[0])*w;cy+=(p[1]+q[1])*w;}cx/=3*A;cy/=3*A;
+ const z=n.dot(P(Lp[0])),C=u.clone().multiplyScalar(cx).addScaledVector(v,cy).addScaledVector(n,z);
+ const polys=[];for(let i=0;i+2<=k-(k%2?1:0);i+=2) polys.push(['C',Lp[i],Lp[(i+1)%k],Lp[(i+2)%k]]);if(k%2) polys.push(['C',Lp[k-1],Lp[0]]);
+ if(!okPolys(polys,C)) return null;return {kind:'fan',polys,C};}
+Model.prototype.quadFaces=function(ids){let n=0;for(const fid of ids||[]){const F=this.f.get(fid);const Q=quadPlan(this,F);if(!Q) continue;const mat=F.mat,hid=F.hid,old=new Set(F.edges);this.removeFace(fid);
+  let cid=null;if(Q.C) cid=this.vertex(Q.C.x,Q.C.y,Q.C.z);
+  for(const q of Q.polys){const L=q.map(x=>x==='C'?cid:x);if(new Set(L).size<3) continue;const id=this.face([L]);const G=id!=null&&this.f.get(id);if(!G) continue;if(mat) G.mat=JSON.parse(JSON.stringify(mat));if(hid) G.hid=true;for(const eid of G.edges){if(old.has(eid)) continue;const e=this.e.get(eid);if(e){e.soft=true;e.diag=false;e.hard=false;}}}
+  n++;}
+ if(!n) throw new Error('quadf');return n;};
+CMDS.quadf={key:'cmd_quadf',apply:(m,p)=>{m.quadFaces(p.f);}};
+/* en Quads: líneas grises de los quads que saldrán (aún sin hacer) */
+function quadVis(){if(!S.topoT||S.triView||S.faceStyle==='wire'||App.mode!=='edit') return;const m=App.model;if(!m||m.f.size>60000) return;
+ let bb=null;try{bb=m.bounds();}catch(e){}const eps=bb&&!bb.isEmpty()?Math.max(0.05,bb.getSize(new V3()).length()*1.5e-4):0.1;const pos=[];
+ for(const F of m.f.values()){if(F.hid||!F.loops||(F.loops.length===1&&F.loops[0].length<5)) continue;let Q=null;try{Q=quadPlan(m,F);}catch(e){Q=null;}if(!Q) continue;const off=F.normal.clone().multiplyScalar(eps),W=x=>(x==='C'?Q.C.clone():m.pos(x)).add(off);
+  const bnd=new Set();for(const l of F.loops) for(let i=0;i<l.length;i++){const a=l[i],b=l[(i+1)%l.length];bnd.add(a<b?a+'|'+b:b+'|'+a);}const seen=new Set();
+  for(const q of Q.polys) for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],k=String(a)<String(b)?a+'|'+b:b+'|'+a;if(seen.has(k)||(a!=='C'&&b!=='C'&&bnd.has(a<b?a+'|'+b:b+'|'+a))) continue;seen.add(k);const A=W(a),B=W(b);pos.push(A.x,A.y,A.z,B.x,B.y,B.z);}}
+ if(!pos.length) return;if(!MV.quadMat) MV.quadMat=lmat({color:0x9aa3ae,linewidth:1,transparent:true,opacity:.7,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});
+ try{const c=themeVal('topo')||'#9aa3ae';MV.quadMat.color.set(c);MV.quadMat.opacity=clamp((S.topoOp??DEF.topoOp)/100,0.05,1);try{topoMul(MV.quadMat,c,MV.quadMat.opacity);}catch(x){}MV.quadMat.resolution.copy(MV.edgeMat.resolution);}catch(x){}
+ const g=new LineSegmentsGeometry();g.setPositions(pos);const l=new LineSegments2(g,MV.quadMat);l.userData.keepMat=true;l.renderOrder=-2;MV.group.add(l);}
+{const RB0=rebuildModel;rebuildModel=function(){const r=RB0.apply(this,arguments);try{quadVis();}catch(e){console.warn(e);}return r;};}
+/* en Quads: la cara plana que tocas se reparte en sus quads antes de que la herramienta la use */
+function quadAt(cx,cy){if(!S.topoT||S.triView||App.mode!=='edit'||S.faceStyle==='wire') return false;try{ray.setFromCamera(ndcOf(cx,cy),Nav.camera);const h=pickHits(ray);if(!h.length) return false;const tag=MV.triFace[h[0].faceIndex];if(typeof tag!=='number') return false;const F=App.model.f.get(tag);if(!F||!quadPlan(App.model,F)) return false;
+ App.hist.exec('quadf',{f:[tag]});return true;}catch(e){console.warn(e);return false;}}
+cv.addEventListener('pointerdown',e=>{if(e.button!==0||!S.topoT||S.triView||App.mode!=='edit') return;if(!['select','extrude'].includes(App.tool)) return;if(App.tool==='extrude'){const T=Tools.cur;if(!T||T.f!=null||T.ln) return;}quadAt(e.clientX,e.clientY);},true);
+try{OPT_X.extrude=[['Ctrl','x_ext_facet'],...(OPT_X.extrude||[])];}catch(e){}
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
