@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.161.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.161.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.161.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.161.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.161.0', APP='infoGEOMETRIA3D';
+const VERSION='0.161.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4303,12 +4303,12 @@ function smoothN1(m,f,v,sf,C,vid){
  const G=GR.get(f.id);if(!G||G.length<2) return f.normal;
  /* polo (vértice de un cono): si las caras que confluyen miran en direcciones muy distintas, promediarlas falsea el sombreado; cada cara usa la suya */
  if(G.length>=5) for(const g of G) if(g.normal.dot(f.normal)<0.5) return f.normal;
- const s=new V3();let cnt=0;
+ const s=new V3();let cnt=0,MO=0;
  /* media ponderada por área: una cara plana grande junto a un redondeo manda, y así sigue viéndose plana */
- for(const g of G){if(g!==f&&g.normal.dot(f.normal)<=0.82) continue;cnt++;if(g._arv!==window.__mv){const L=g.loops[0],q=new V3();let px=m.v.get(L[L.length-1]);for(const vi of L){const c=m.v.get(vi);if(px&&c){q.x+=(px.y-c.y)*(px.z+c.z);q.y+=(px.z-c.z)*(px.x+c.x);q.z+=(px.x-c.x)*(px.y+c.y);}px=c;}g._ar=q.length()/2;g._arv=window.__mv;}s.addScaledVector(g.normal,Math.max(g._ar,1e-6));}
+ for(const g of G){if(g!==f&&g.normal.dot(f.normal)<=0.82) continue;cnt++;if(g._arv!==window.__mv){const L=g.loops[0],q=new V3();let px=m.v.get(L[L.length-1]);for(const vi of L){const c=m.v.get(vi);if(px&&c){q.x+=(px.y-c.y)*(px.z+c.z);q.y+=(px.z-c.z)*(px.x+c.x);q.z+=(px.x-c.x)*(px.y+c.y);}px=c;}g._ar=q.length()/2;g._arv=window.__mv;}if(g!==f) MO=Math.max(MO,g._ar||0);let w=0;for(const Lp of g.loops){const ix=Lp.indexOf(vid);if(ix<0) continue;const P0=m.v.get(Lp[(ix-1+Lp.length)%Lp.length]),P1=m.v.get(Lp[(ix+1)%Lp.length]);if(!P0||!P1) continue;const ax=P0.x-v.x,ay=P0.y-v.y,az=P0.z-v.z,bx=P1.x-v.x,by=P1.y-v.y,bz=P1.z-v.z;w=Math.atan2(Math.hypot(ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx),ax*bx+ay*by+az*bz);break;}if(!(w>0)) w=1e-6;if(g.loops[0].length>4) w*=4;s.addScaledVector(g.normal,w);}
  if(cnt<2||s.lengthSq()<=1e-9) return f.normal;s.normalize();
  /* una cara plana junto a un redondeo tangente (el borde de un agujero redondeado, la esquina de una caja redondeada): la media apenas la inclina, pero esa décima de grado sacaba trocitos de contorno sueltos encima de la cara. Se queda plana */
- return s.dot(f.normal)>0.9995?f.normal:s;}
+ return (s.dot(f.normal)>0.9995&&(f.loops[0].length>4||(f._ar||0)>3*MO))?f.normal:s;}
 /* contorno (generatrices límite) de las superficies curvas: aristas suaves donde una cara mira a la cámara y la otra no */
 const SIL={l:null};
 /* cilindros y conos de revolución detectados: su contorno aparente se calcula exacto (generatrices límite tangentes) */
@@ -7419,7 +7419,7 @@ addEventListener('keydown',e=>{if(e.key==='Control'||e.key==='Shift'||e.key==='M
 addEventListener('keyup',e=>{if(e.key==='Control'||e.key==='Shift'||e.key==='Meta') SELB.upd({ctrlKey:e.ctrlKey,metaKey:e.metaKey,shiftKey:e.shiftKey});});
 addEventListener('blur',()=>SELB.upd(null));
 function pickEntity(cx,cy){const r=cv.getBoundingClientRect(),mx=cx-r.left,my=cy-r.top,m=App.model;let best=null,bd=6;
- const inv=S.faceStyle!=='wire'&&!S.xray;for(const e of m.e.values()){if(inv&&((e.hid&&!S.showHidden)||(isSoft(m,e)&&(!S.showHidden||(e.diag&&!S.topoDash))))) continue;const A3=m.pos(e.a),B3=m.pos(e.b),a=scr(A3),b=scr(B3);if(!a||!b) continue;const d=segDist2D(mx,my,a,b);if(d<bd){if(inv){const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0.02,0.98):.5;if(occluded(A3.clone().lerp(B3,tt))) continue;}bd=d;best={t:'e',id:e.id};}}
+ const inv=S.faceStyle!=='wire'&&!S.xray;for(const e of m.e.values()){if(inv&&((e.hid&&((!e.faces.size||[...e.faces].every(id=>m.f.get(id)?.hid))?!S.ghosts:!S.showHidden))||(isSoft(m,e)&&!S.triView&&(!S.showHidden||(e.diag&&!S.topoDash))))) continue;const A3=m.pos(e.a),B3=m.pos(e.b),a=scr(A3),b=scr(B3);if(!a||!b) continue;const d=segDist2D(mx,my,a,b);if(d<bd){if(inv){const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0.02,0.98):.5;if(occluded(A3.clone().lerp(B3,tt))) continue;}bd=d;best={t:'e',id:e.id};}}
  /* una arista suelta (p. ej. una diagonal dibujada sobre la tapa de un grupo) tiene preferencia: el grupo solo se coge si su arista está claramente más cerca */
  const lo=best&&best.t==='e'?3:0;
  const PJ=iwProj();for(let q=0;q<PJ.n;q++){const o=q*4;if(PJ.A[o]!==PJ.A[o]) continue;if(Math.min(PJ.A[o],PJ.A[o+2])>mx+bd||Math.max(PJ.A[o],PJ.A[o+2])<mx-bd||Math.min(PJ.A[o+1],PJ.A[o+3])>my+bd||Math.max(PJ.A[o+1],PJ.A[o+3])<my-bd) continue;const sg=IW.segs[q],a={x:PJ.A[o],y:PJ.A[o+1]},b={x:PJ.A[o+2],y:PJ.A[o+3]};const d=segDist2D(mx,my,a,b);if(d<bd-lo){if(inv){const L2=(b.x-a.x)**2+(b.y-a.y)**2,tt=L2>1e-9?clamp(((mx-a.x)*(b.x-a.x)+(my-a.y)*(b.y-a.y))/L2,0.02,0.98):.5;if(occluded(sg.a.clone().lerp(sg.b,tt))) continue;}bd=d;best={t:'i',id:sg.i};}}
@@ -7441,7 +7441,7 @@ function edgeRun(id){const m=App.model;/* primero la curva con nodos: un trozo s
 function clickSelect(e,count){let hit=pickEntity(e.clientX,e.clientY);const mode=selMode(e),m=App.model;
  /* el triedro: su marco, si no hay una arista más cerca; o el interior de un plano, si no hay ninguna pieza bajo el cursor */if(!App.ctx&&(((!hit||hit.t!=='e')&&labPick(e.clientX,e.clientY))||(!hit&&labPick(e.clientX,e.clientY,true)))){Sel.apply({lab:true},mode);snd();return;}
  /* con la topología a la vista, un clic sobre una de sus líneas (arista suave) cuenta como clic en la superficie, no en esa línea */
- if(hit&&hit.t==='e'&&S.faceStyle!=='wire'&&!S.xray){const ed=m.e.get(hit.id);if(ed&&ed.faces.size===2&&isSoft(m,ed)) hit={t:'f',id:[...ed.faces][0]};}
+ if(hit&&hit.t==='e'&&S.faceStyle!=='wire'&&!S.xray&&!S.hidGeo&&!S.triView){const ed=m.e.get(hit.id);if(ed&&ed.faces.size===2&&isSoft(m,ed)) hit={t:'f',id:[...ed.faces][0]};}
  /* doble clic en un grupo: se entra a editarlo, pero no si se está sumando o quitando (Ctrl, Mayús): eso son dos clics seguidos */
  if(hit&&hit.t==='i'&&count===2&&mode==='replace'){enterEdit(hit.id);return;}
  if(!hit&&App.ctx&&mode==='replace'){Sel.clear();exitEdit();return;}
@@ -7474,8 +7474,8 @@ function windowSelect(x0,y0,x1,y1,crossing,mode){const cr=cv.getBoundingClientRe
  /* anotaciones y cotas: también entran en la ventana (dentro del todo) o en la captura (si la tocan) */
  try{const DS=new Set(mode==='add'&&App.dimSelS?App.dimSelS:[]);(m.dims||[]).forEach((d,ix)=>{const P=[d.p,d.q].filter(Boolean).map(a=>scr(new V3(...a)));if(!P.length) return;const hit=crossing?(P.some(ins)||(P.length===2&&P[0]&&P[1]&&segRect(P[0],P[1],r))):P.every(ins);if(hit) DS.add(ix);});App.dimSelS=DS.size?DS:null;App.dimSel=-1;}catch(x){console.warn(x);}
  Sel.apply({e:[...E],f:[...F],i:[...I]},mode);R('sel',{how:crossing?'crossing':'window',mode,e:Sel.e.size,f:Sel.f.size,rect:[Math.round(r.x0),Math.round(r.y0),Math.round(r.x1),Math.round(r.y1)]});}
-function selectAll(){const m=App.model;Sel.apply({e:[...m.e.keys()],f:[...m.f.keys()],i:[...m.ins.keys()]},'replace');R('sel',{how:'all',e:Sel.e.size,f:Sel.f.size});}
-function invertSel(){const m=App.model;const e=[...m.e.keys()].filter(id=>!Sel.e.has(id)),f=[...m.f.keys()].filter(id=>!Sel.f.has(id));Sel.apply({e,f},'replace');R('sel',{how:'invert',e:Sel.e.size,f:Sel.f.size});}
+function selectAll(){const m=App.model,ok=x=>S.ghosts||!x.hid;Sel.apply({e:[...m.e.values()].filter(ok).map(x=>x.id),f:[...m.f.values()].filter(ok).map(x=>x.id),i:[...m.ins.values()].filter(ok).map(x=>x.id)},'replace');R('sel',{how:'all',e:Sel.e.size,f:Sel.f.size});}
+function invertSel(){const m=App.model,ok=x=>S.ghosts||!x.hid;const e=[...m.e.values()].filter(x=>ok(x)&&!Sel.e.has(x.id)).map(x=>x.id),f=[...m.f.values()].filter(x=>ok(x)&&!Sel.f.has(x.id)).map(x=>x.id);Sel.apply({e,f},'replace');R('sel',{how:'invert',e:Sel.e.size,f:Sel.f.size});}
 function eraseSel(){if(!Sel.size()) return;if(Sel.lab){Sel.lab=false;const L=labRoot().lab;if(L){const nl=JSON.parse(JSON.stringify(L));nl.on=false;labCommit(nl);rebuildModel();refreshTray(true);}if(!Sel.e.size&&!Sel.f.size&&!Sel.i.size){rebuildSel();snd('lo');return;}}const p={e:[...Sel.e],f:[...Sel.f],i:[...Sel.i]};Sel.e.clear();Sel.f.clear();Sel.i.clear();App.hist.exec('erase',p);snd('lo');}
 function faceArea(f){const m=App.model;let a=0;f.loops.forEach((l,i)=>{const A=newellPts(l.map(id=>m.pos(id))).length()/2;a+=i?-A:A;});return a;}
 function entityInfo(){const m=App.model;let L=0,A=0;for(const id of Sel.e){const e=m.e.get(id);L+=m.pos(e.a).distanceTo(m.pos(e.b));}for(const id of Sel.f) A+=faceArea(m.f.get(id));
@@ -7515,14 +7515,14 @@ function openCtx(cx,cy){const hit=pickEntity(cx,cy);
  /* componentes con más copias: se pueden hacer únicos */
  const uniqable=[...Sel.i].filter(id=>{const m=App.model,i=m.ins.get(id),d=i&&m.defs.get(i.def);return d&&ctxDefUses(d.id)>1;});
  const items=has?[
-   ['info','ctx_info',entityInfo],['trash','ctx_erase',eraseSel,'Supr'],['eye','ctx_hide',()=>{App.hist.exec('flag',{e:[...Sel.e],f:[...Sel.f],i:[...Sel.i],k:'hid'});Sel.clear();snd('lo');}],...(anyHid?[['eye','ctx_unhide',()=>{App.hist.exec('flag',{all:true,k:'unhide'});snd();}]]:[]),
+   ['info','ctx_info',entityInfo],['trash','ctx_erase',eraseSel,'Supr'],(()=>{const mm=App.model,sh=[...Sel.i].some(id=>mm.ins.get(id)?.hid)||[...Sel.f].some(id=>mm.f.get(id)?.hid)||[...Sel.e].some(id=>mm.e.get(id)?.hid);return sh?['eye','ctx_show',()=>{App.hist.exec('flag',{e:[...Sel.e],f:[...Sel.f],i:[...Sel.i],k:'unhide'});snd();}]:['eye','ctx_hide',()=>{App.hist.exec('flag',{e:[...Sel.e],f:[...Sel.f],i:[...Sel.i],k:'hid'});Sel.clear();snd('lo');}];})(),
    ['select','ctx_selall',selectAll,'Ctrl+A'],['invert','ctx_invert',invertSel,'Ctrl+Mayús+I'],null,
    ['group','ctx_group',()=>makeGroup('comp'),'G'],['comp','ctx_uniq',uniqable.length?()=>{try{App.hist.exec('uniq',{i:uniqable});snd();toast(t('toast_uniq'));}catch(x){}}:null],...(Sel.i.size?[['cube','ctx_explode',explodeSel]]:[]),null,
    ...(Sel.f.size?[['flipN','ctx_flip',()=>{App.hist.exec('flip',{f:[...Sel.f]});snd();}],['unifyN','ctx_unify',()=>{const m=App.model;App.hist.exec('orient',{f:[...Sel.f]});snd();toast(t('toast_unify').replace('{n}',m._oriN||0));}]]:[]),
    /* suavizar aristas de lo seleccionado: abre la herramienta con su ángulo, ya aplicada a la selección */...(Sel.f.size||Sel.e.size||Sel.i.size?[['t_soften','ctx_soften',()=>{setTool('soften');snd();}]]:[]),
    /* siempre a la vista; activo con dos o más cosas (caras sueltas, grupos o las dos) */...[['bInter','ctx_intersect',Sel.f.size+Sel.i.size>=2?()=>{const m=App.model;App.hist.exec('intersect',{f:[...Sel.f],i:[...Sel.i]});const n=m._ixN||0;Sel.clear();snd(n?'':'lo');toast(n?t('toast_ix').replace('{n}',ixDesc(m._ixD,n)):t('toast_ix0'));}:null]],
    ...(Sel.e.size===1&&!Sel.f.size&&!Sel.i.size?[['t_line','ctx_divide',divideDlg]]:[]),
-   ...(Sel.e.size&&!Sel.f.size&&!Sel.i.size&&[...Sel.e].some(id=>flipOK(App.model,id))?[['t_line','ctx_flipd',()=>{const n0=[...Sel.e].filter(id=>flipOK(App.model,id)).length;App.hist.exec('flipdiag',{e:[...Sel.e]});const m=App.model;Sel.clear();if(m._flipE&&m._flipE.length) Sel.apply({e:m._flipE,f:[],i:[]},'replace');try{rebuildSel();}catch(x){}snd();toast(t('toast_flipd').replace('{n}',m._flipN||0));}]]:[]),
+   ...(false&&Sel.e.size&&!Sel.f.size&&!Sel.i.size&&[...Sel.e].some(id=>flipOK(App.model,id))?[['t_line','ctx_flipd',()=>{const n0=[...Sel.e].filter(id=>flipOK(App.model,id)).length;App.hist.exec('flipdiag',{e:[...Sel.e]});const m=App.model;Sel.clear();if(m._flipE&&m._flipE.length) Sel.apply({e:m._flipE,f:[],i:[]},'replace');try{rebuildSel();}catch(x){}snd();toast(t('toast_flipd').replace('{n}',m._flipN||0));}]]:[]),
    ...(Sel.e.size&&splOfSel().length?[['cube','ctx_splx',()=>splxSel()]]:[]),
    ...(Sel.e.size>1&&!Sel.i.size&&[...Sel.e].every(id=>curveOfEdge(id))?[['cube','ctx_uncurve',()=>{App.hist.exec('flag',{e:[...Sel.e],k:'nc'});Sel.clear();snd('lo');toast(t('toast_uncurve'));}]]:[]),
    ...(selCurve?[['t_circle',hasMark(selCurve.c)?'ctx_unmark':'ctx_mark',()=>{App.hist.exec('mark',{p:[selCurve.c.x,selCurve.c.y,selCurve.c.z].map(v=>Math.round(v*1000)/1000)});snd();D();}]]:[]),
@@ -7588,11 +7588,11 @@ function curvePiece(id){const m=App.model,c=curveOfEdge(id);if(!c) return [id];c
  for(let v of [e0.a,e0.b]){let cur=id;for(let g=0;g<c.edges.length;g++){const V=m.v.get(v);if(!V||V.edges.size!==2) break;const nx=[...V.edges].find(q=>q!==cur&&IN.has(q));if(nx==null||out.has(nx)) break;out.add(nx);const E=m.e.get(nx);v=E.a===v?E.b:E.a;cur=nx;}}
  return [...out];}
 /* lo que va a cambiar la goma con Ctrl / Mayús / Ctrl+Mayús se ve antes de soltar: naranja suavizar, morado ocultar, celeste deshacer */
-const ERV={g:null};function ervLeg(on){let d=document.getElementById('ervleg');if(!on){if(d) d.style.display='none';return;}if(!d){d=document.createElement('div');d.id='ervleg';document.body.appendChild(d);}const r=cv.getBoundingClientRect(),c=eraseMods===1?'#ff9a2e':eraseMods===2?'#b04dff':'#2ec8ff';d.style.cssText=`position:fixed;left:${r.left+12}px;top:${r.top+44}px;z-index:24;pointer-events:none;background:rgba(8,16,26,.85);color:#e8eef5;font:600 12px/1.3 system-ui,sans-serif;padding:5px 10px;border-radius:8px;display:flex;gap:8px;align-items:center`;d.innerHTML=`<i style='display:inline-block;width:22px;height:4px;border-radius:2px;background:${c}'></i>${t(eraseMods===1?'x_er_soft':eraseMods===2?'x_er_hide':'x_er_unsoft')}`;}
+const ERV={g:null};function ervLeg(on){let d=document.getElementById('ervleg');if(!on){if(d) d.style.display='none';return;}if(!d){d=document.createElement('div');d.id='ervleg';document.body.appendChild(d);}const r=cv.getBoundingClientRect(),c=!eraseMods?'#ff3b30':eraseMods===1?'#ff9a2e':eraseMods===2?'#b04dff':'#2ec8ff';d.style.cssText=`position:fixed;left:${r.left+12}px;top:${r.top+44}px;z-index:24;pointer-events:none;background:rgba(8,16,26,.85);color:#e8eef5;font:600 12px/1.3 system-ui,sans-serif;padding:5px 10px;border-radius:8px;display:flex;gap:8px;align-items:center`;d.innerHTML=`<i style='display:inline-block;width:22px;height:4px;border-radius:2px;background:${c}'></i>${t(!eraseMods?'x_er_del':eraseMods===1?'x_er_soft':eraseMods===2?'x_er_hide':'x_er_unsoft')}`;}
 function ervClear(){ervLeg(false);if(ERV.g){scene.remove(ERV.g);ERV.g.traverse(o=>{o.geometry&&o.geometry.dispose&&o.geometry.dispose();});ERV.g=null;}D();}
-function ervDraw(){ervClear();if(!eraseMods||!eraseStroke||!eraseStroke.size) return;const m=App.model,arr=[];for(const id of eraseStroke){if(typeof id!=='number') continue;const ed=m.e.get(id);if(!ed) continue;const a=m.pos(ed.a),b=m.pos(ed.b);arr.push(a.x,a.y,a.z,b.x,b.y,b.z);}if(!arr.length) return;const col=eraseMods===1?0xff9a2e:eraseMods===2?0xb04dff:0x2ec8ff;if(!ERV.mt) ERV.mt={};if(!ERV.mt[col]) ERV.mt[col]=lmat({color:col,linewidth:4,depthTest:false,transparent:true});ERV.mt[col].resolution.copy(MV.edgeMat.resolution);const l=segs(arr,ERV.mt[col]);l.renderOrder=60;const g=new THREE.Group();g.add(l);scene.add(g);ERV.g=g;ervLeg(true);D();}
+function ervDraw(){ervClear();if(!eraseStroke||!eraseStroke.size) return;const m=App.model,arr=[];for(const id of eraseStroke){if(typeof id!=='number') continue;const ed=m.e.get(id);if(!ed) continue;const a=m.pos(ed.a),b=m.pos(ed.b);arr.push(a.x,a.y,a.z,b.x,b.y,b.z);}if(!arr.length) return;const col=!eraseMods?0xff3b30:eraseMods===1?0xff9a2e:eraseMods===2?0xb04dff:0x2ec8ff;if(!ERV.mt) ERV.mt={};if(!ERV.mt[col]) ERV.mt[col]=lmat({color:col,linewidth:4,depthTest:false,transparent:true});ERV.mt[col].resolution.copy(MV.edgeMat.resolution);const l=segs(arr,ERV.mt[col]);l.renderOrder=60;const g=new THREE.Group();g.add(l);scene.add(g);ERV.g=g;ervLeg(true);D();}
 function markErase(e){try{return markErase0(e);}finally{try{ervDraw();}catch(x){}}}
-function markErase0(e){{const di=dimAt(e.clientX,e.clientY);if(di>=0){App.dimSel=-1;App.dimHot=-1;App.hist.exec('dim',{del:di});toastOnce(t('toast_dimdel'));snd('lo');D();return;}}const h=pickEntity(e.clientX,e.clientY);if(!h) return;const k=h.t==='i'?'i'+h.id:h.id;/* arrastrando la goma, un grupo solo se borra al pasar por una de sus aristas, no por encima de sus caras; y si el trazo ya va borrando líneas sueltas, no se lleva grupos */if(h.t==='i'&&(eraseStroke.size&&h.face||[...eraseStroke].some(x=>typeof x==='number'))) return;if(h.t==='i'&&eraseMods){toastOnce(t('toast_er_grp'));return;}if((h.t==='e'||h.t==='i')&&!eraseStroke.has(k)){/* un arco o un círculo es una sola entidad: se borra entero (para borrar un tramo, antes «Explotar curva») */const ids=h.t==='e'?curvePiece(h.id):null;if(ids){for(const id of ids) eraseStroke.add(id);Sel.apply({e:ids},'add');}else{eraseStroke.add(k);Sel.apply({i:[h.id]},'add');}}}
+function markErase0(e){{const di=dimAt(e.clientX,e.clientY);if(di>=0){App.dimSel=-1;App.dimHot=-1;App.hist.exec('dim',{del:di});toastOnce(t('toast_dimdel'));snd('lo');D();return;}}const h=pickEntity(e.clientX,e.clientY);if(!h) return;const k=h.t==='i'?'i'+h.id:h.id;/* arrastrando la goma, un grupo solo se borra al pasar por una de sus aristas, no por encima de sus caras; y si el trazo ya va borrando líneas sueltas, no se lleva grupos */if(h.t==='i'&&(eraseStroke.size&&h.face||[...eraseStroke].some(x=>typeof x==='number'))) return;if(h.t==='i'&&eraseMods){toastOnce(t('toast_er_grp'));return;}if((h.t==='e'||h.t==='i')&&!eraseStroke.has(k)){/* un arco o un círculo es una sola entidad: se borra entero (para borrar un tramo, antes «Explotar curva») */const ids=h.t==='e'?curvePiece(h.id):null;if(ids){for(const id of ids) eraseStroke.add(id);}else{eraseStroke.add(k);Sel.apply({i:[h.id]},'add');}}}
 function toolDown(e){const ic=Inf.cur=infer(e.clientX,e.clientY);const st=Tools.cur.down(e,ic);
  /* la herramienta puede acabar en este mismo clic (y limpiar la inferencia): se registra el punto que se usó */
  if(st&&ic) R('pick',{tool:App.tool,step:st,inf:ic.kind,p:arr3(ic.p)});setHint();D();}
@@ -7780,7 +7780,7 @@ addEventListener('keydown',e=>{
  if(ctrl&&(k==='y'||(k==='z'&&e.shiftKey))){e.preventDefault();doRedo();return;}
  if(ctrl) return;
  if(k===' '){e.preventDefault();if(Tools.cur&&Tools.cur.space&&Tools.cur.space(true,e)) return;setTool('select');/* elegir la flecha a propósito anula «repetir la última herramienta» con el botón derecho */App.lastCmd=null;}
- else if(k==='t'){styCycle(e.shiftKey?-1:1);}else if(k==='y'&&e.shiftKey){xrTintToggle();}else if(k==='v') setTool('revolve');else if(k==='h') setTool('pan');
+ else if(k==='t'){styCycle(e.shiftKey?-1:1);}else if(k==='o'){toggleOpt('ghosts');toast(t('s_ghosts')+(S.ghosts?' ✓':' ✕'));}else if(k==='v') setTool('revolve');else if(k==='h') setTool('pan');
  else if(k==='l') setTool('line');else if(k==='r') setTool('rect');else if(k==='c') setTool('circle');else if(k==='a') setTool('arc');else if(k==='n') setTool('polygon');else if(k==='e') setTool('eraser');
  else if({m:'move',q:'rotate',s:'scale',p:'extrude',f:'offset',w:'gizmo3'}[k]) setTool({m:'move',q:'rotate',s:'scale',p:'extrude',f:'offset',w:'gizmo3'}[k]);
  else if(k==='g'||k==='u') gToggle();
@@ -8000,8 +8000,8 @@ function menuTip(it,dis){if(!it) return '';try{
  if(it.label&&!it.k) return `<b>${lab}</b><br>${t('md_lang')}`;
  return `<b>${lab}</b>${kb}`+soon+off;}catch(x){return '';}}
 function xrTintToggle(){S.xrayTint=S.xrayTint==='azul'?'color':'azul';saveS();if(!S.xray) toggleOpt('xray');else{rebuildModel();D();}toast(t('s_xray')+' · '+t(S.xrayTint==='azul'?'xr_az':'xr_col'));}
-const XRCOL_IT=()=>({i:'sXray',k:'s_xrcol',kbd:'Mayús+Y',chk:()=>S.xrayTint==='color',f:()=>xrTintToggle()});
-function grpExtra(id,arr){if(id!=='styles') return arr;const i=arr.findIndex(x=>x&&x.k==='s_xray');if(i>=0) arr.splice(i+1,0,XRCOL_IT());return arr;}
+const XRCOL_IT=()=>({i:'sXray',k:'s_xrcol',kbd:'T',chk:()=>!!S.xray&&S.xrayTint==='color',f:()=>{if(S.xray&&S.xrayTint==='color'){toggleOpt('xray');return;}S.xrayTint='color';saveS();if(!S.xray) toggleOpt('xray');else{rebuildModel();D();}}});
+function grpExtra(id,arr){if(id!=='styles') return arr;const i=arr.findIndex(x=>x&&x.k==='s_xray');if(i>=0){arr[i].f=()=>{try{xrBlue();}catch(e){toggleOpt('xray');}};arr.splice(i+1,0,XRCOL_IT());}const th=arr.find(x=>x&&x.k==='v_hidden');if(th) th.chk=()=>!!S.topoT;return arr;}
 
 const MENUS={
  file:()=>[{i:'newf',k:'f_new',f:fileNew},{i:'open',k:'f_open',f:()=>$('#fileModel').click()},{i:'save',k:'f_save',f:saveModel},null,
@@ -8012,7 +8012,7 @@ const MENUS={
   {i:'xcircle',k:'ctx_erase',f:eraseSel,kbd:'Supr'},null,
   {i:'select',k:'ctx_selall',f:selectAll,kbd:'Ctrl+A'},{i:'close',k:'e_selnone',f:()=>{Sel.clear();R('sel',{how:'clear'});},kbd:'Esc'},{i:'invert',k:'ctx_invert',f:invertSel,kbd:'Ctrl+Mayús+I'}],
  view:()=>[{i:'toolbars',k:'m_toolbars',sub:'toolbars'},null,{k:'c_grid',chk:()=>S.grid,f:()=>toggleOpt('grid')},{k:'c_axes',chk:()=>S.axes,f:()=>toggleOpt('axes')},null,
-  {i:'sShaded',k:'m_facestyle',sub:'styles'},{k:'s_xray',kbd:'T',chk:()=>S.xray,f:()=>toggleOpt('xray')},XRCOL_IT(),{k:'s_back',kbd:'T',chk:()=>S.backEdges,f:()=>toggleOpt('backEdges')},{k:'s_hgeo',kbd:'T',chk:()=>!!S.hidGeo,f:()=>toggleOpt('hidGeo')},{i:'sTri',k:'s_tri',kbd:'T',chk:()=>!!S.triView,f:()=>toggleOpt('triView')},{i:'shadow',k:'s_shadows',chk:()=>!!S.shadows,f:()=>setShadows(!S.shadows)},null,
+  {i:'sShaded',k:'m_facestyle',sub:'styles'},{k:'s_xray',kbd:'T',chk:()=>!!S.xray&&S.xrayTint!=='color',f:()=>xrBlue()},XRCOL_IT(),{k:'s_back',kbd:'T',chk:()=>S.backEdges,f:()=>toggleOpt('backEdges')},{k:'s_hgeo',kbd:'T',chk:()=>!!S.hidGeo,f:()=>toggleOpt('hidGeo')},{i:'sTri',k:'s_tri',kbd:'T',chk:()=>!!S.triView,f:()=>toggleOpt('triView')},{i:'shadow',k:'s_shadows',chk:()=>!!S.shadows,f:()=>setShadows(!S.shadows)},null,
   {i:S.theme==='light'?'sun':'moon',k:'tt_theme_s',sub:'theme'},{i:'fullscreen',k:'tt_fs_s',f:()=>ACT.fs()}],
  toolbars:()=>TB_DEF.map(d=>({tbd:d,k:d.key,chk:()=>{const el=tbEl(d.id);return !!el&&!el.classList.contains('hide');},f:()=>toggleTb(d.id)})),
  styles:()=>['wire','shaded','textured'].map(s=>({k:'s_'+s,chk:()=>S.faceStyle===s,f:()=>setStyle(s)})),
@@ -8171,7 +8171,7 @@ const TB_DEF=[
  {id:'proj',key:'tb_proj',side:'t',items:[{proj:1,i:'ortho',k:'v_pcyl'}]},
  {id:'views',key:'tb_views',side:'t',collapse:1,fixed:1,cur:()=>({iso:'vIso',front:'vFront',top:'vTop',left:'vLeft',right:'vRight',back:'vBack',bottom:'vBottom'})[App.view]||'vIso',items:[{view:'iso',i:'vIso',k:'v_iso',tt:'tt_viso',kbd:'1'},{view:'front',i:'vFront',k:'v_front',kbd:'2'},{view:'top',i:'vTop',k:'v_top',kbd:'3'},{view:'left',i:'vLeft',k:'v_left',kbd:'4'},{view:'right',i:'vRight',k:'v_right',kbd:'5'},{view:'back',i:'vBack',k:'v_back',kbd:'6'},{view:'bottom',i:'vBottom',k:'v_bottom',kbd:'7'}]},
  /* estilos: un solo botón desplegable arriba con todos (el panel lateral de estilos ya no hace falta) */
- {id:'styles',key:'tb_styles',side:'t',collapse:1,fixed:1,cur:()=>({wire:'sWire',shaded:'sShaded',textured:'sTextured'})[S.faceStyle||'shaded']||'sShaded',items:[{style:'wire',i:'sWire',k:'s_wire'},{style:'shaded',i:'sShaded',k:'s_shaded'},{style:'textured',i:'sTextured',k:'s_textured'},{tog:'xray',i:'sXray',k:'s_xray',kbd:'T',sep:1},{tog:'backEdges',i:'sBack',k:'s_back',kbd:'T'},{tog:'hidGeo',i:'sHGeo',k:'s_hgeo',kbd:'T'},{tog:'showHidden',i:'sTopo',k:'v_hidden',kbd:'T'},{tog:'triView',i:'sTri',k:'s_tri',kbd:'T'},{tog:'ghosts',i:'eye',k:'s_ghosts'}]},
+ {id:'styles',key:'tb_styles',side:'t',collapse:1,fixed:1,cur:()=>({wire:'sWire',shaded:'sShaded',textured:'sTextured'})[S.faceStyle||'shaded']||'sShaded',items:[{style:'wire',i:'sWire',k:'s_wire'},{style:'shaded',i:'sShaded',k:'s_shaded'},{style:'textured',i:'sTextured',k:'s_textured'},{tog:'xray',i:'sXray',k:'s_xray',kbd:'T',sep:1,chk:()=>!!S.xray&&S.xrayTint!=='color'},{tog:'backEdges',i:'sBack',k:'s_back',kbd:'T'},{tog:'hidGeo',i:'sHGeo',k:'s_hgeo',kbd:'T'},{tog:'showHidden',i:'sTopo',k:'v_hidden',kbd:'T'},{tog:'triView',i:'sTri',k:'s_tri',kbd:'T'},{tog:'ghosts',i:'eye',k:'s_ghosts',kbd:'O'}]},
  /* las sombras van aparte, en su propio botón: no se pliegan con los estilos */
  {id:'sun',key:'tb_shadows',side:'t',items:[{tog:'shadows',i:'shadow',k:'s_shadows',tt:'tt_shadows'}]},
 ];
@@ -14580,52 +14580,68 @@ setInterval(gbLdTick,120);
    Las piezas idénticas (aunque estén giradas o en simetría) quedan como copias de un mismo componente.
    Las líneas sueltas sin caras y los grupos que ya había se quedan como están. Se deshace con un solo Ctrl+Z. ===== */
 Object.assign(L,{ctx_opt:['Optimizar grupo','Optimitzar grup','Optimise group'],
- ctx_opt_tt:['<b>Optimizar grupo</b><br>Cada pieza soldada pasa a su propio grupo dentro de este (un solo nivel). Las piezas idénticas, aunque estén giradas o en simetría, quedan como copias de un mismo componente: cambias una y cambian todas. Lo que ya estaba agrupado y las líneas sueltas se quedan igual. Se deshace con <kbd>Ctrl</kbd>+<kbd>Z</kbd>.','<b>Optimitzar grup</b><br>Cada peça soldada passa al seu propi grup dins d’aquest (un sol nivell). Les peces idèntiques, encara que estiguen girades o en simetria, queden com a còpies d’un mateix component: en canvies una i canvien totes. El que ja estava agrupat i les línies soltes es queden igual. Es desfà amb <kbd>Ctrl</kbd>+<kbd>Z</kbd>.','<b>Optimise group</b><br>Each welded piece goes into its own group inside this one (one level only). Identical pieces, even rotated or mirrored, become copies of the same component: change one and they all change. Existing groups and loose lines stay as they are. Undo with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.'],
+ ctx_opt_tt:['<b>Optimizar grupo</b><br>Deja todo lo de dentro en <b>un solo nivel</b>: deshace los grupos que hay dentro de otros grupos y pone cada pieza (unida y del mismo color) en su propio grupo. Las piezas iguales, aunque estén giradas o en simetría, quedan como copias de un mismo componente. Las líneas sueltas se quedan como están. Se deshace con <kbd>Ctrl</kbd>+<kbd>Z</kbd>.','<b>Optimitzar grup</b><br>Deixa tot el de dins en <b>un sol nivell</b>: desfà els grups que hi ha dins d’altres grups i posa cada peça (unida i del mateix color) en el seu propi grup. Les peces iguals, encara que estiguen girades o en simetria, queden com a còpies d’un mateix component. Les línies soltes es queden com estan. Es desfà amb <kbd>Ctrl</kbd>+<kbd>Z</kbd>.','<b>Optimise group</b><br>Puts everything inside on <b>one level</b>: breaks the groups nested inside other groups and puts each piece (joined and of one colour) in its own group. Identical pieces, even rotated or mirrored, become copies of one component. Loose lines stay as they are. Undo with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.'],
  cmd_optgrp:['Optimizar grupo','Optimitzar grup','Optimise group'],
  og_done:['Grupo optimizado: {p} piezas → {g} grupos y {c} componentes ({k} copias)','Grup optimitzat: {p} peces → {g} grups i {c} components ({k} còpies)','Group optimised: {p} pieces → {g} groups and {c} components ({k} copies)'],
- og_none:['Ya está optimizado: no hay piezas sueltas que agrupar.','Ja està optimitzat: no hi ha peces soltes per agrupar.','Already optimised: there are no loose pieces to group.'],
+ og_none:['Ya está optimizado: todo está en un solo nivel y cada grupo es una pieza.','Ja està optimitzat: tot està en un sol nivell i cada grup és una peça.','Already optimised: everything is on one level and each group is one piece.'],
  og_piece:['pieza','peça','piece']});
 (function(){const P=Model.prototype;
- const fArea=(m,F)=>{let a=0;F.loops.forEach((l,i)=>{const A=newellPts(l.map(id=>m.pos(id))).length()/2;a+=i?-A:A;});return a;};
+ const fArea=(Lp)=>{let a=0;Lp.forEach((pts,i)=>{const A=newellPts(pts).length()/2;a+=i?-A:A;});return a;};
  const frame=(o,x,z,flip)=>{const y=new V3().crossVectors(z,x);if(flip) y.negate();return [x.x,x.y,x.z,0,y.x,y.y,y.z,0,z.x,z.y,z.z,0,o.x,o.y,o.z,1];};
- P.optGroup=function(p){const m=this,par=new Map(),find=x=>{let r=x;while(par.get(r)!==r) r=par.get(r);while(par.get(x)!==r){const n=par.get(x);par.set(x,r);x=n;}return r;};
-  for(const v of m.v.keys()) par.set(v,v);for(const e of m.e.values()){const a=find(e.a),b=find(e.b);if(a!==b) par.set(a,b);}
-  const C=new Map();for(const F of m.f.values()){const r=find(F.loops[0][0]);if(!C.has(r)) C.set(r,{f:[],e:[],v:new Set()});C.get(r).f.push(F.id);}
-  for(const e of m.e.values()){const c=C.get(find(e.a));if(c) c.e.push(e.id);}
-  const PC=[...C.values()];for(const c of PC){for(const id of c.e){const e=m.e.get(id);c.v.add(e.a);c.v.add(e.b);}for(const id of c.f) for(const l of m.f.get(id).loops) for(const v of l) c.v.add(v);}
-  if(!PC.length||(PC.length===1&&!m.ins.size)){m._og={p:PC.length,g:0,c:0,k:0,none:true};return false;}
-  /* firma discreta: lo que no puede cambiar al mover, girar o reflejar la pieza */
-  for(const c of PC){const fv=[],mt=[];let A=0;for(const id of c.f){const F=m.f.get(id);fv.push(F.loops.map(l=>l.length).join('/'));mt.push(F.mat?JSON.stringify(F.mat):'-');A+=fArea(m,F);}
-   const bb=new THREE.Box3();for(const v of c.v) bb.expandByPoint(m.pos(v));c.diag=bb.isEmpty()?0:bb.max.distanceTo(bb.min);c.A=A;c.tol=Math.max(0.01,c.diag*2e-4);
-   c.sig=[c.v.size,c.e.length,c.f.length,fv.sort().join(','),mt.sort().join(',')].join('|');}
-  /* ¿B es A movida, girada o reflejada? devuelve la matriz que lleva A a B */
-  const grid=c=>{if(c.G) return c.G;const h=c.tol*4,G=new Map();for(const v of c.v){const q=m.pos(v),k=Math.floor(q.x/h)+','+Math.floor(q.y/h)+','+Math.floor(q.z/h);if(!G.has(k)) G.set(k,[]);G.get(k).push(v);}c.G={G,h};return c.G;};
-  const near=(c,q)=>{const {G,h}=grid(c),ix=Math.floor(q.x/h),iy=Math.floor(q.y/h),iz=Math.floor(q.z/h);let best=null,bd=c.tol;for(let a=-1;a<=1;a++) for(let b=-1;b<=1;b++) for(let d=-1;d<=1;d++){const L2=G.get((ix+a)+','+(iy+b)+','+(iz+d));if(!L2) continue;for(const v of L2){const dd=m.pos(v).distanceTo(q);if(dd<=bd){bd=dd;best=v;}}}return best;};
-  const anchor=c=>{if(c.anc) return c.anc;const cnt=new Map(),key=F=>F.loops.map(l=>l.length).join('/')+'|'+Math.round(fArea(m,F)/Math.max(1e-6,c.tol*c.tol*50));for(const id of c.f){const k=key(m.f.get(id));cnt.set(k,(cnt.get(k)||0)+1);}
-   let best=null,bs=Infinity;for(const id of c.f){const F=m.f.get(id),n=cnt.get(key(F)),a=fArea(m,F),sc=n*1e6-a;if(F.loops[0].length>=3&&sc<bs){bs=sc;best=F;}}
-   const L0=best.loops[0],p0=m.pos(L0[0]),p1=m.pos(L0[1]);c.anc={F:best,a:fArea(m,best),p0,len:p1.distanceTo(p0),FA:frame(p0,p1.clone().sub(p0).normalize(),best.normal.clone().normalize(),false)};return c.anc;};
-  const tryT=(A,B,T)=>{const used=new Set(),map=new Map();for(const v of A.v){const w=near(B,MX.ap(T,m.pos(v)));if(w==null||used.has(w)) return false;used.add(w);map.set(v,w);}
-   for(const id of A.e){const e=m.e.get(id);if(m.ek.get(m._ekey(map.get(e.a),map.get(e.b)))==null) return false;}return true;};
-  const match=(A,B)=>{if(A.sig!==B.sig||Math.abs(A.A-B.A)>Math.max(1e-3,A.A*1e-3)) return null;const an=anchor(A),iFA=MX.inv(an.FA),ln=A.loops;
-   for(const id of B.f){const F=m.f.get(id);if(F.loops.map(l=>l.length).join('/')!==an.F.loops.map(l=>l.length).join('/')||Math.abs(fArea(m,F)-an.a)>Math.max(1e-3,an.a*1e-3)) continue;
-    const L0=F.loops[0],N=L0.length,n=F.normal.clone().normalize();
-    for(let j=0;j<N;j++){const q0=m.pos(L0[j]),q1=m.pos(L0[(j+1)%N]);if(Math.abs(q0.distanceTo(q1)-an.len)>A.tol*2) continue;
-     for(const fl of [false,true]){const o=fl?q1:q0,x=(fl?q0.clone().sub(q1):q1.clone().sub(q0)).normalize(),T=MX.mul(frame(o,x,n,fl),iFA);if(tryT(A,B,T)) return T;}}}
+ /* piezas de un modelo: caras unidas por aristas y con la misma pintura; las líneas sueltas, aparte */
+ const piecesOf=(mm,withLines)=>{const mk=F=>F.mat?JSON.stringify(F.mat):'-',comp=new Map(),out=[];
+  for(const fid of mm.f.keys()){if(comp.has(fid)) continue;const k=mk(mm.f.get(fid)),st=[fid],c={f:[],e:new Set()};comp.set(fid,c);
+   while(st.length){const id=st.pop(),F=mm.f.get(id);c.f.push(id);for(const eid of F.edges){c.e.add(eid);const e=mm.e.get(eid);if(!e) continue;for(const g of e.faces){if(comp.has(g)) continue;const G=mm.f.get(g);if(!G||mk(G)!==k) continue;comp.set(g,c);st.push(g);}}}out.push(c);}
+  if(withLines){const par=new Map(),find=x=>{let r=x;while(par.get(r)!==r) r=par.get(r);return r;};const L0=[...mm.e.values()].filter(e=>!e.faces.size);for(const e of L0){for(const v of [e.a,e.b]) if(!par.has(v)) par.set(v,v);const a=find(e.a),b=find(e.b);if(a!==b) par.set(a,b);}
+   const G=new Map();for(const e of L0){const r=find(e.a);if(!G.has(r)) G.set(r,{f:[],e:new Set()});G.get(r).e.add(e.id);}out.push(...G.values());}
+  for(const c of out) c.e=[...c.e];return out;};
+ /* Optimizar grupo: todo lo que hay dentro (geometría suelta y grupos anidados, a cualquier profundidad) queda en un solo nivel:
+    cada pieza (unida y del mismo color) en su propio grupo; las piezas iguales, como copias de un mismo componente */
+ P.optFine=function(){const m=this;if([...m.f.values()].length) return false;const top=[...m.ins.values()];if(!top.length) return true;for(const I of top){const d=m.defs.get(I.def);if(!d||d.model.ins.size) return false;if(piecesOf(d.model,true).filter(c=>c.f.length||c.e.length).length!==1) return false;}return true;};
+ P.optGroup=function(p){const m=this,defs=m.defs,srcs=[{mm:m,M:MX.I(),root:true,hid:false,name:p&&p.name||''}];
+  const walk=(mm,M,dep,hid)=>{if(dep>40) return;for(const I of mm.ins.values()){const d=defs.get(I.def);if(!d) continue;const M2=MX.mul(M,I.m),h=hid||!!I.hid;srcs.push({mm:d.model,M:M2,root:false,hid:h,name:d.name,did:d.id});walk(d.model,M2,dep+1,h);}};
+  walk(m,MX.I(),0,false);
+  const PC=[],cache=new Map();
+  for(const s of srcs){let ps=s.root?null:cache.get(s.did);if(!ps){ps=piecesOf(s.mm,!s.root);if(!s.root) cache.set(s.did,ps);}
+   ps.forEach((c,k)=>{if(!c.f.length&&!c.e.length) return;PC.push({s,c,k});});}
+  /* ¿hace falta? ya en un nivel: nada suelto y cada grupo de dentro es una sola pieza sin grupos dentro */
+  {const rootP=PC.filter(x=>x.s.root).length,top=[...m.ins.values()];let fine=!rootP&&top.length>0;for(const I of top){const d=defs.get(I.def);if(!d||d.model.ins.size||cache.get(d.id)?.filter(c=>c.f.length||c.e.length).length!==1){fine=false;break;}}if(fine||!PC.length){m._og={p:PC.length,g:0,c:0,k:0,none:true};return false;}}
+  /* datos de cada pieza en coordenadas del grupo que se edita */
+  for(const x of PC){const {mm,M}=x.s,vs=new Set();for(const id of x.c.e){const e=mm.e.get(id);if(e){vs.add(e.a);vs.add(e.b);}}for(const id of x.c.f) for(const l of mm.f.get(id).loops) for(const v of l) vs.add(v);
+   x.V=new Map();for(const v of vs) x.V.set(v,MX.ap(M,mm.pos(v)));const bb=new THREE.Box3();for(const q of x.V.values()) bb.expandByPoint(q);x.diag=bb.isEmpty()?0:bb.max.distanceTo(bb.min);x.tol=Math.max(0.01,x.diag*2e-4);
+   const fv=[],mt=[];let A=0;x.FA=[];for(const id of x.c.f){const F=mm.f.get(id);fv.push(F.loops.map(l=>l.length).join('/'));mt.push(F.mat?JSON.stringify(F.mat):'-');const pts=F.loops.map(l=>l.map(v=>x.V.get(v))),a=fArea(pts);A+=a;x.FA.push({id,a,L:F.loops,n:newellPts(pts[0]).normalize()});}
+   x.A=A;x.sig=[x.V.size,x.c.e.length,x.c.f.length,fv.sort().join(','),mt.sort().join(',')].join('|');}
+  const grid=x=>{if(x.G) return x.G;const h=x.tol*4,G=new Map();for(const [v,q] of x.V){const k=Math.floor(q.x/h)+','+Math.floor(q.y/h)+','+Math.floor(q.z/h);if(!G.has(k)) G.set(k,[]);G.get(k).push(v);}x.G={G,h};return x.G;};
+  const near=(x,q)=>{const {G,h}=grid(x),ix=Math.floor(q.x/h),iy=Math.floor(q.y/h),iz=Math.floor(q.z/h);let best=null,bd=x.tol;for(let a=-1;a<=1;a++) for(let b=-1;b<=1;b++) for(let d=-1;d<=1;d++){const L2=G.get((ix+a)+','+(iy+b)+','+(iz+d));if(!L2) continue;for(const v of L2){const dd=x.V.get(v).distanceTo(q);if(dd<=bd){bd=dd;best=v;}}}return best;};
+  const ekey=(a,b)=>a<b?a+'_'+b:b+'_'+a,eset=x=>{if(x.ES) return x.ES;x.ES=new Set();for(const id of x.c.e){const e=x.s.mm.e.get(id);if(e) x.ES.add(ekey(e.a,e.b));}return x.ES;};
+  const anchor=x=>{if(x.anc) return x.anc;if(!x.FA.length) return null;let best=null,bs=Infinity;const cnt=new Map(),key=F=>F.L.map(l=>l.length).join('/')+'|'+Math.round(F.a/Math.max(1e-6,x.tol*x.tol*50));for(const F of x.FA) cnt.set(key(F),(cnt.get(key(F))||0)+1);
+   for(const F of x.FA){const sc=cnt.get(key(F))*1e6-F.a;if(sc<bs){bs=sc;best=F;}}const L0=best.L[0],p0=x.V.get(L0[0]),p1=x.V.get(L0[1]);x.anc={F:best,p0,len:p1.distanceTo(p0),FA:frame(p0,p1.clone().sub(p0).normalize(),best.n,false)};return x.anc;};
+  const tryT=(A,B,T)=>{const used=new Set(),map=new Map();for(const [v,q] of A.V){const w=near(B,MX.ap(T,q));if(w==null||used.has(w)) return false;used.add(w);map.set(v,w);}const EB=eset(B);for(const id of A.c.e){const e=A.s.mm.e.get(id);if(!EB.has(ekey(map.get(e.a),map.get(e.b)))) return false;}return true;};
+  const match=(A,B)=>{if(A.sig!==B.sig||Math.abs(A.A-B.A)>Math.max(1e-3,Math.abs(A.A)*1e-3)) return null;if(A.s.mm===B.s.mm&&A.k===B.k&&!A.s.root){const T=MX.mul(B.s.M,MX.inv(A.s.M));return T;}
+   const an=anchor(A);if(!an) return null;const iFA=MX.inv(an.FA),ls=an.F.L.map(l=>l.length).join('/');
+   for(const F of B.FA){if(F.L.map(l=>l.length).join('/')!==ls||Math.abs(F.a-an.F.a)>Math.max(1e-3,an.F.a*1e-3)) continue;const L0=F.L[0],N=L0.length;
+    for(let j=0;j<N;j++){const q0=B.V.get(L0[j]),q1=B.V.get(L0[(j+1)%N]);if(Math.abs(q0.distanceTo(q1)-an.len)>A.tol*2) continue;
+     for(const fl of [false,true]){const o=fl?q1:q0,xx=(fl?q0.clone().sub(q1):q1.clone().sub(q0)).normalize(),T=MX.mul(frame(o,xx,F.n,fl),iFA);if(tryT(A,B,T)) return T;}}}
    return null;};
-  /* familias de piezas iguales */
-  const fam=[];const bySig=new Map();for(const c of PC){if(!bySig.has(c.sig)) bySig.set(c.sig,[]);bySig.get(c.sig).push(c);}
-  for(const L2 of bySig.values()){const reps=[];for(const c of L2){let ok=false;for(const R of reps){const T=match(R.a,c);if(T){R.m.push({c,T});ok=true;break;}}if(!ok) reps.push({a:c,m:[]});}fam.push(...reps);}
-  /* se aplica: el primero de cada familia hace la definición; los demás, copias de ella en su sitio */
-  const base=p&&p.name?String(p.name):'',nm=k=>(base?base+' · ':'')+t('og_piece')+' '+k;let k=0,g=0,cc=0,cp=0;
-  fam.sort((a,b)=>Math.min(...a.a.f)-Math.min(...b.a.f));
-  for(const R of fam){k++;const kind=R.m.length?'comp':'group';const iid=m.makeGroup({f:R.a.f,e:R.a.e,kind,name:nm(k)});if(iid==null) continue;
-   if(kind==='comp'){cc++;const did=m.ins.get(iid).def;for(const {c,T} of R.m){for(const id of c.f) m.removeFace(id);for(const id of c.e){const e=m.e.get(id);if(e&&!e.faces.size) m.removeEdge(id);}m.placeInst({def:did,m:MX.r(T)});cp++;}}else g++;}
+  const bySig=new Map();for(const x of PC){if(!bySig.has(x.sig)) bySig.set(x.sig,[]);bySig.get(x.sig).push(x);}
+  const fam=[];for(const L2 of bySig.values()){const reps=[];for(const x of L2){let ok=false;for(const R of reps){const T=match(R.a,x);if(T){R.m.push({x,T});ok=true;break;}}if(!ok) reps.push({a:x,m:[]});}fam.push(...reps);}
+  /* se quita lo de antes: los grupos de dentro (sus definiciones se quedan: puede haber más copias fuera) y la geometría suelta que pasa a grupos */
+  for(const x of PC) if(x.s.root){for(const id of x.c.f) m.removeFace(id);}
+  for(const x of PC) if(x.s.root){for(const id of x.c.e){const e=m.e.get(id);if(e&&!e.faces.size) m.removeEdge(id);}}
+  for(const id of [...m.ins.keys()]) m.ins.delete(id);
+  /* y se hace todo de nuevo, en un solo nivel */
+  const base=p&&p.name?String(p.name):'';let k=0,g=0,cc=0,cp=0;
+  for(const R of fam){k++;const a=R.a,mm=a.s.mm,mm2=new Model(),map=new Map(),nv=id=>{if(!map.has(id)){const q=mm.pos(id);map.set(id,mm2.vertex(q.x,q.y,q.z));}return map.get(id);};
+   for(const id of a.c.e){const e=mm.e.get(id);if(e) mm2._cpE(e,nv(e.a),nv(e.b));}for(const id of a.c.f){const F=mm.f.get(id);mm2._cpF(F,F.loops.map(l=>l.map(nv)));}
+   const kind=R.m.length?'comp':'group',nm=(a.s.root?(base?base+' · ':''):((a.s.name||'')+' · '))+t('og_piece')+' '+k;
+   const did=m.nid++;m.defs.set(did,{id:did,name:nm,kind,model:mm2});const put=(M,hid)=>{const iid=m.nid++;const I={id:iid,def:did,m:MX.r(M)};if(hid) I.hid=true;m.ins.set(iid,I);};
+   put(a.s.M,a.s.hid);for(const {x,T} of R.m){put(MX.mul(T,a.s.M),x.s.hid);cp++;}if(kind==='comp') cc++;else g++;}
   m._og={p:PC.length,g,c:cc,k:cp+cc};return true;};
 })();
 CMDS.optgrp={key:'cmd_optgrp',apply:(m,p)=>{if(!m.optGroup(p)) throw new Error('optgrp');}};
 function optGroupRun(){const c=App.ctx;if(!c) return;const m=App.model;
  /* nada que hacer: se avisa sin tocar el historial */
- {const pr=new Model();try{pr.fromJSON(m.toJSON());pr.defs=m.defs;}catch(e){}let ok=true;try{ok=pr.optGroup({name:c.name});}catch(e){ok=false;}if(!ok){toast(t('og_none'));return;}}
+ if(m.optFine()){toast(t('og_none'));return;}
  const r=App.hist.exec('optgrp',{name:c.name});if(r===false) return;const o=m._og||{};Sel.clear();try{rebuildSel();}catch(e){}rebuildModel();snd();
  toast(t('og_done').replace('{p}',o.p).replace('{g}',o.g).replace('{c}',o.c).replace('{k}',o.k));D();}
 {const B0=ctxHideBtns;ctxHideBtns=function(c){const h=B0(c),ic='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="17" rx="2"/><rect x="5.5" y="7" width="5.5" height="5" rx="1"/><rect x="13" y="7" width="5.5" height="5" rx="1"/><rect x="9.2" y="14" width="5.5" height="4" rx="1"/></svg>';
@@ -14753,7 +14769,7 @@ function topoMul(mt,col,op){if(!mt) return;mt.userData.tMul=col;const xr=!!S.xra
 function trapW(P){const d=(a,b)=>new V3().subVectors(P[b],P[a]);for(const [a,b,c,e] of [[0,1,3,2],[1,2,0,3]]){const u=d(a,b),v=d(c,e),lu=u.length(),lv=v.length();if(lu<1e-9||lv<1e-9) continue;if(u.clone().cross(v).length()>2e-3*lu*lv||u.dot(v)<=0) continue;if(Math.abs(lu-lv)<1e-4*Math.max(lu,lv)) return null;const w=[0,0,0,0],mm=(lu+lv)/2;w[a]=w[b]=lu/mm;w[c]=w[e]=lv/mm;return w;}return null;}
 const TRW=new WeakMap();
 function trapWs(m,f,t){if(!f||f.loops.length!==1||f.loops[0].length!==4) return null;let C=TRW.get(m);if(!C||C.mv!==window.__mv){C={mv:window.__mv,f:new Map()};TRW.set(m,C);}
- let E=C.f.get(f.id);if(E===undefined){E=null;const P=f.loops[0].map(v=>m.v.get(v));if(P.every(Boolean)){const w=trapW(P.map(p=>new V3(p.x,p.y,p.z)));if(w) E={P,w};}C.f.set(f.id,E);}
+ let E=C.f.get(f.id);if(E===undefined){E=null;const P=f.loops[0].map(v=>m.v.get(v));const nbOK=[...f.edges].every(id=>{const e=m.e.get(id);if(!e||e.faces.size!==2||!isSoft(m,e)) return true;const g=m.f.get([...e.faces].find(x=>x!==f.id));return !!g&&g.loops.length===1&&g.loops[0].length===4;});if(nbOK&&P.every(Boolean)){const w=trapW(P.map(p=>new V3(p.x,p.y,p.z)));if(w) E={P,w};}C.f.set(f.id,E);}
  if(!E) return null;return t.map(p=>{let bi=0,bd=Infinity;for(let i=0;i<4;i++){const q=E.P[i],dd=(q.x-p.x)**2+(q.y-p.y)**2+(q.z-p.z)**2;if(dd<bd){bd=dd;bi=i;}}return E.w[bi];});}
 
 
@@ -17890,7 +17906,7 @@ Object.assign(L,{tt_keys:['<b>Teclado y ratón</b><br>Qué herramienta activa ca
  t_cutpl:['Plano de corte','Pla de tall','Cutting plane']});
 function openKeys(){const ic=n=>ICON[n]||'',K={
   '1':['vIso','v_iso'],'2':['vFront','v_front'],'3':['vTop','v_top'],'4':['vLeft','v_left'],'5':['vRight','v_right'],'6':['vBack','v_back'],'7':['vBottom','v_bottom'],
-  q:['rotate','t_rotate'],e:['eraser','t_eraser'],r:['t_rect','t_rect'],t:['sXray','kb_sty'],p:['extrude','t_extrude'],
+  q:['rotate','t_rotate'],e:['eraser','t_eraser'],r:['t_rect','t_rect'],t:['sXray','kb_sty'],o:['eye','kb_ghosts'],p:['extrude','t_extrude'],
   a:['t_arc','t_arc'],s:['scale','t_scale'],d:['dim','t_dim'],f:['offset','t_offset'],g:['comp','ctx_comp'],u:['group','ctx_group'],h:['pan','t_pan'],l:['t_line','t_line'],
   z:['zoom','t_zoom'],c:['t_circle','t_circle'],v:['revolve','t_revolve'],b:['paint','t_paint'],n:['t_polygon','t_polygon'],m:['move','t_move']};
  const key=(lab,o={})=>{const d=K[String(lab).toLowerCase()],name=o.n||(d?t(d[1]):''),icon=o.i!==undefined?o.i:(d?ic(d[0]):'');return `<div class="kk${icon||o.n?' on':''}${o.cls?' '+o.cls:''}" style="${o.w?'flex:'+o.w+' 1 0':''}" data-n="${(name||'').replace(/"/g,'&quot;')}" data-k="${String(o.cap||lab).replace(/"/g,'&quot;')}"><i>${lab}</i>${icon?'<span>'+icon+'</span>':(o.txt?'<em>'+o.txt+'</em>':'')}</div>`;};
@@ -20958,14 +20974,20 @@ if(!BETA){const box=document.createElement('pre');box.id='diag';box.style.cssTex
 window.__RC=RCACHE;window.__RBM=()=>{rebuildModel();return MV;};Object.assign(L,{x_gz_u:['centro amarillo: escalar entero (arriba amplía, abajo reduce)','centre groc: escalar sencer (amunt amplia, avall redueix)','yellow centre: scale everything (up enlarges, down shrinks)']});
 
 /* ===== v0.160.2: una sola tecla para los estilos ===== */
-Object.assign(L,{sty_none:['Estilo normal','Estil normal','Normal style'],
+Object.assign(L,{xr_tt:['Superficies transparentes en azul de plano técnico, con solo las aristas vivas. Con la <kbd>T</kbd>, el estilo siguiente es «Rayos X en color».','Superfícies transparents en blau de plànol tècnic, amb només les arestes vives. Amb la <kbd>T</kbd>, l’estil següent és «Raigs X en color».','See-through surfaces in technical-drawing blue, hard edges only. With <kbd>T</kbd>, the next style is «X-ray in colour».'],
+ md_s_xray:['Caras transparentes en azul de plano técnico: ves a través del modelo y puedes seleccionar lo que hay detrás. Con la <kbd>T</kbd> pasas a «Rayos X en color».','Cares transparents en blau de plànol tècnic: veus a través del model i pots seleccionar el que hi ha darrere. Amb la <kbd>T</kbd> passes a «Raigs X en color».','Transparent faces in technical-drawing blue: you see through the model and can select what is behind. <kbd>T</kbd> moves on to «X-ray in colour».'],
+ md_s_xrcol:['Rayos X con el color de cada cara. Si los rayos X están apagados, los enciende.','Raigs X amb el color de cada cara. Si els raigs X estan apagats, els encén.','X-ray keeping each face’s colour. If X-ray is off, it turns it on.'],
+ sty_none:['Estilo normal','Estil normal','Normal style'],
  sty_cyc:['<kbd>T</kbd> siguiente estilo · <kbd>Mayús</kbd>+<kbd>T</kbd> el anterior','<kbd>T</kbd> estil següent · <kbd>Majús</kbd>+<kbd>T</kbd> l’anterior','<kbd>T</kbd> next style · <kbd>Shift</kbd>+<kbd>T</kbd> previous'],
- kb_sty:['Estilos: Rayos X → Líneas ocultas → Geometría oculta → Topología → Triángulos → normal (Mayús+T: hacia atrás)','Estils: Raigs X → Línies ocultes → Geometria oculta → Topologia → Triangles → normal (Majús+T: cap arrere)','Styles: X-ray → Hidden lines → Hidden geometry → Topology → Triangles → normal (Shift+T: backwards)'],
+ kb_sty:['Estilos: Rayos X → Rayos X en color → Líneas ocultas → Geometría oculta → Topología → Triángulos → normal (Mayús+T: hacia atrás)','Estils: Raigs X → Raigs X en color → Línies ocultes → Geometria oculta → Topologia → Triangles → normal (Majús+T: cap arrere)','Styles: X-ray → X-ray in colour → Hidden lines → Hidden geometry → Topology → Triangles → normal (Shift+T: backwards)'],
  x_sty:['T: pasa por los cinco estilos (Rayos X, Líneas ocultas, Geometría oculta, Topología, Triángulos) y vuelve al normal · Mayús+T: hacia atrás','T: passa pels cinc estils (Raigs X, Línies ocultes, Geometria oculta, Topologia, Triangles) i torna al normal · Majús+T: cap arrere','T: cycles the five styles (X-ray, Hidden lines, Hidden geometry, Topology, Triangles) and back to normal · Shift+T: backwards']});
-const STY_C=[['xray',()=>!!S.xray,'s_xray'],['backEdges',()=>!!S.backEdges,'s_back'],['hidGeo',()=>!!S.hidGeo,'s_hgeo'],['showHidden',()=>!!S.topoT,'v_hidden'],['triView',()=>!!S.triView,'s_tri']];
+const STY_C=[['xray',()=>!!S.xray&&S.xrayTint!=='color','s_xray','azul'],['xray',()=>!!S.xray&&S.xrayTint==='color','s_xrcol','color'],['backEdges',()=>!!S.backEdges,'s_back'],['hidGeo',()=>!!S.hidGeo,'s_hgeo'],['showHidden',()=>!!S.topoT,'v_hidden'],['triView',()=>!!S.triView,'s_tri']];
+function xrBlue(){if(S.xray&&S.xrayTint!=='color'){toggleOpt('xray');return;}S.xrayTint='azul';saveS();if(!S.xray) toggleOpt('xray');else{rebuildModel();D();}}
 function styCycle(dir){if(App.tool==='eraser'){toggleOpt('showHidden');toast(t('v_hidden')+(S.topoT?' ✓':' ✕'));return;}let cur=-1;if(dir>0){STY_C.forEach((x,i)=>{if(x[1]()) cur=i;});}else{cur=STY_C.findIndex(x=>x[1]());if(cur<0) cur=STY_C.length;}
  let nx=cur+dir;if(nx>=STY_C.length) nx=-1;if(nx<-1) nx=STY_C.length-1;
- STY_C.forEach((x,i)=>{const want=i===nx;if(x[1]()!==want){try{toggleOpt(x[0]);}catch(e){console.warn(e);}}});
+ const want=k=>nx>=0&&STY_C[nx][0]===k,flag={xray:()=>!!S.xray,backEdges:()=>!!S.backEdges,hidGeo:()=>!!S.hidGeo,showHidden:()=>!!S.topoT,triView:()=>!!S.triView};
+ if(nx>=0&&STY_C[nx][3]&&S.xrayTint!==STY_C[nx][3]){S.xrayTint=STY_C[nx][3];saveS();if(S.xray){try{rebuildModel();}catch(e){}}}
+ for(const k of ['xray','backEdges','hidGeo','showHidden','triView']){if(flag[k]()!==want(k)){try{toggleOpt(k);}catch(e){console.warn(e);}}}
  try{syncTbState();}catch(e){}D();toast(nx<0?t('sty_none'):`${t(STY_C[nx][2])} · ${nx+1}/${STY_C.length}`);}
 
 /* ===== v0.160.2: lo activado, en el naranja corporativo entero (azul en el tema claro) y con letra blanca ===== */
@@ -20987,6 +21009,22 @@ function gTree(m,did,path){const d=m.defs.get(did);if(!d) return '';const esc=x=
    :`<div class="gtl" data-tip-text="${t('tt_gleaf')}"><i class="gta0"></i>${row}</div>`;}).join('');}
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('gtd')) GOPEN['t'+d.dataset.gtk]=d.open;},true);
 (function(){const st=document.createElement('style');st.textContent=`#tray .gtree{grid-column:1/-1;margin:2px 0 0}#tray .gtree summary{list-style:none;cursor:pointer}#tray .gtree summary::-webkit-details-marker{display:none}#tray .gtree summary,#tray .gtree .gtl{display:flex;align-items:center;gap:6px;padding:3px 2px;border-radius:5px}#tray .gtree summary:hover{background:rgba(127,127,127,.14)}#tray .gtree .gtn{flex:1;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#tray .gtree .gtn svg{width:13px;height:13px;flex:none;opacity:.75}#tray .gtree small{color:var(--mut);font-size:10.5px;white-space:nowrap}#tray .gtree b{min-width:26px;text-align:right}#tray .gtree .gta{width:0;height:0;flex:none;border-left:6px solid var(--acc);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;transition:transform .12s}#tray .gtree details[open]>summary .gta{transform:rotate(90deg)}#tray .gtree .gta0{width:6px;flex:none}#tray .gtree .gtc{margin-left:5px;padding-left:9px;border-left:1px dashed color-mix(in srgb,var(--acc) 55%,transparent)}`;document.head.appendChild(st);})();
+
+Object.assign(L,{x_er_del:['se borra','s’esborra','deleted'],ctx_show:['Mostrar','Mostrar','Show'],
+ md_ctx_show:['Vuelve a mostrar lo seleccionado. Si mezclas cosas ocultas y visibles, las muestra todas.','Torna a mostrar el que has seleccionat. Si mescles coses amagades i visibles, les mostra totes.','Shows the selection again. If you mix hidden and visible things, it shows them all.'],
+ md_ctx_hide:['Oculta lo seleccionado sin borrarlo. Para volver a verlo: tecla <kbd>O</kbd> (Objetos ocultos), selecciónalo y «Mostrar».','Amaga el que has seleccionat sense esborrar-ho. Per a tornar a veure-ho: tecla <kbd>O</kbd> (Objectes ocults), selecciona-ho i «Mostrar».','Hides the selection without deleting it. To see it again: key <kbd>O</kbd> (Hidden objects), select it and «Show».'],
+ md_s_ghosts:['Lo que has ocultado se ve como un fantasma transparente y solo entonces se puede seleccionar (para volver a mostrarlo). Tecla <kbd>O</kbd>.','El que has amagat es veu com un fantasma transparent i només llavors es pot seleccionar (per a tornar a mostrar-ho). Tecla <kbd>O</kbd>.','Hidden things show as transparent ghosts and only then can be selected (to show them again). Key <kbd>O</kbd>.'],
+ kb_ghosts:['Objetos ocultos','Objectes ocults','Hidden objects']});
+
+/* ===== v0.161.1: con «Objetos ocultos» (O) se puede coger lo oculto clicando su fantasma (grupos y caras), para volver a mostrarlo ===== */
+function ghostPick(cx,cy){const m=App.model;ray.setFromCamera(ndcOf(cx,cy),Nav.camera);const R=ray.ray,P=new V3();let best=null,bd=Infinity,nT=0;
+ const tri=(a,b,c)=>{nT++;const q=R.intersectTriangle(a,b,c,false,P);return q?q.distanceTo(R.origin):Infinity;};
+ for(const f of m.f.values()){if(!f.hid) continue;for(const T of triFace(m,f)){const d=tri(T[0],T[1],T[2]);if(d<bd){bd=d;best={t:'f',id:f.id};}}}
+ const walk=(mm,M,dep,iid)=>{if(dep>12||nT>60000) return;for(const f of mm.f.values()) for(const T of triFace(mm,f)){const d=tri(MX.ap(M,T[0]),MX.ap(M,T[1]),MX.ap(M,T[2]));if(d<bd){bd=d;best={t:'i',id:iid};}}
+  for(const I of mm.ins.values()){const d0=m.defs.get(I.def);if(d0) walk(d0.model,MX.mul(M,I.m),dep+1,iid);}};
+ for(const I of m.ins.values()){if(!I.hid) continue;const d0=m.defs.get(I.def);if(!d0) continue;const bb=defBox(I.def);if(bb.isEmpty()) continue;const wb=new THREE.Box3();for(let k=0;k<8;k++) wb.expandByPoint(MX.ap(I.m,new V3(k&1?bb.max.x:bb.min.x,k&2?bb.max.y:bb.min.y,k&4?bb.max.z:bb.min.z)));if(!R.intersectsBox(wb)) continue;walk(d0.model,I.m,0,I.id);}
+ return best?{hit:best,d:bd}:null;}
+{const PE0=pickEntity;pickEntity=function(cx,cy){const h=PE0(cx,cy);if(!S.ghosts) return h;try{const g=ghostPick(cx,cy);if(!g) return h;if(!h) return g.hit;if(h.t==='e') return h;ray.setFromCamera(ndcOf(cx,cy),Nav.camera);const hh=pickHits(ray);const d=hh.length?hh[0].distance:Infinity;return g.d<d-1e-6?g.hit:h;}catch(e){console.warn(e);return h;}};}
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
