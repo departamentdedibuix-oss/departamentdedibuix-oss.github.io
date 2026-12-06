@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.163.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.163.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.163.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.163.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.163.0', APP='infoGEOMETRIA3D';
+const VERSION='0.163.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8845,18 +8845,21 @@ function drawCtx(){const c=App.ctx,GK=S.theme+'|'+(facetMode()?'F':'')+(S.topoT?
  const cc0=GH0?GH0.cc0:[],CM=GH0?GH0.CM:[],CL=new V3(0.35,-0.45,0.82).normalize(),CW=new THREE.Color(S.theme==='light'?'#ffffff':'#e9eaec'),CF=TH('faceF');
  const addTri=(tris,lk,mt)=>{if(lk?S.ctxHideSim:S.ctxHideRest) return;const A=lk?lp:cp;for(const tri of tris){for(const p of tri) A.push(p.x,p.y,p.z);if(!lk){const c=new THREE.Color((mt&&mt.c)||CF),n=new V3().crossVectors(tri[1].clone().sub(tri[0]),tri[2].clone().sub(tri[0])).normalize(),sh=0.72+0.28*Math.abs(n.dot(CL));ctxVeil(c.multiplyScalar(sh));for(let k=0;k<3;k++) cc0.push(c.r,c.g,c.b);CM.push(mt||null);}}};
  /* todo lo de fuera, tenue: cada nivel de los grupos en los que se ha entrado, sin el grupo que se está editando dentro de él */
- if(GH0){CTXW.segs=GH0.segs;CTXW.verts=GH0.verts;CTXW.k=GH0.kset;}else{
+ const QF=[];if(GH0){CTXW.segs=GH0.segs;CTXW.verts=GH0.verts;CTXW.k=GH0.kset;}else{
  for(let cc=c;cc;cc=cc.parent){const R=cc.root;
- if(!S.ctxHideRest) for(const f of R.f.values()) if(!f.hid) addTri(triFace(R,f),false,f.mat);
- for(const e of R.e.values()){if(e.hid||S.ctxHideRest) continue;const a=R.v.get(e.a),b=R.v.get(e.b),sf=e.faces.size===2&&isSoft(R,e);if(!sf||facetMode()){ce.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!sf) ctxRef(new V3(a.x,a.y,a.z),new V3(b.x,b.y,b.z));}if(sf) ctxVtx(new V3(a.x,a.y,a.z),new V3(b.x,b.y,b.z));}
+ if(!S.ctxHideRest) for(const f of R.f.values()) if(!f.hid){addTri(triFace(R,f),false,f.mat);if(S.topoT&&!S.triView) QF.push([R,null,f]);}
+ for(const e of R.e.values()){if(e.hid||S.ctxHideRest) continue;const a=R.v.get(e.a),b=R.v.get(e.b),sf=e.faces.size===2&&isSoft(R,e);if(!sf||(S.topoT&&!S.triView&&!e.diag)){ce.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!sf) ctxRef(new V3(a.x,a.y,a.z),new V3(b.x,b.y,b.z));}if(sf) ctxVtx(new V3(a.x,a.y,a.z),new V3(b.x,b.y,b.z));}
  /* las demás copias del componente que se edita se dibujan con lo que se está editando ahora: los cambios se ven en todas a la vez */
  const live=(App.preview&&App.preview.f&&!LIVE.base)?App.preview:App.model,ed=c.def,
-  put=(dm,M,lk)=>{if(lk?S.ctxHideSim:S.ctxHideRest) return;for(const f of dm.f.values()) if(!f.hid) addTri(triFace(dm,f).map(t=>t.map(p=>MX.ap(M,p))),lk,f.mat);
-   for(const e of dm.e.values()){if(e.hid) continue;const a=MX.ap(M,dm.v.get(e.a)),b=MX.ap(M,dm.v.get(e.b));if(lk){if(!(e.faces.size===2&&isSoft(dm,e))) le.push(a.x,a.y,a.z,b.x,b.y,b.z);}else if(!(e.faces.size===2&&isSoft(dm,e))||facetMode()) ce.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!(e.faces.size===2&&isSoft(dm,e))) ctxRef(a,b);else ctxVtx(a,b);}},
+  put=(dm,M,lk)=>{if(lk?S.ctxHideSim:S.ctxHideRest) return;for(const f of dm.f.values()) if(!f.hid){addTri(triFace(dm,f).map(t=>t.map(p=>MX.ap(M,p))),lk,f.mat);if(!lk&&S.topoT&&!S.triView) QF.push([dm,M,f]);}
+   for(const e of dm.e.values()){if(e.hid) continue;const a=MX.ap(M,dm.v.get(e.a)),b=MX.ap(M,dm.v.get(e.b));if(lk){if(!(e.faces.size===2&&isSoft(dm,e))) le.push(a.x,a.y,a.z,b.x,b.y,b.z);}else if(!(e.faces.size===2&&isSoft(dm,e))||(S.topoT&&!S.triView&&!e.diag)) ce.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!(e.faces.size===2&&isSoft(dm,e))) ctxRef(a,b);else ctxVtx(a,b);}},
   walk=(mm,M,top,dep,sub,lk)=>{if(dep>40) return;for(const i of mm.ins.values()){if(i.hid) continue;const d=R.defs.get(i.def);if(!d) continue;const Mi=MX.mul(M,i.m),tp=top??i.id;if(tp===cc.iid) continue;
    if(sub&&i.def===ed){const T=MX.mul(Mi,c.Minv);put(live,T,true);walk(live,T,tp,dep+1,false,true);if(cc===c&&!S.ctxHideSim){try{const bb=live.bounds();if(!bb.isEmpty()) lb.push([bb,T]);}catch(x){}}continue;}
    put(d.model,Mi,lk);walk(d.model,Mi,tp,dep+1,sub,lk);}};
  walk(R,MX.I(),null,0,c.kind==='comp');}
+ /* Tris: todos los triángulos de lo de fuera; Quads: los quads de sus caras de n lados */
+ if(S.triView&&cp.length&&cp.length<3e6){const K=new Set(),q=i=>Math.round(cp[i]*100)+','+Math.round(cp[i+1]*100)+','+Math.round(cp[i+2]*100);for(let i=0;i+8<cp.length;i+=9) for(const [a,b] of [[0,3],[3,6],[6,0]]){const ka=q(i+a),kb=q(i+b),k=ka<kb?ka+'|'+kb:kb+'|'+ka;if(K.has(k)) continue;K.add(k);ce.push(cp[i+a],cp[i+a+1],cp[i+a+2],cp[i+b],cp[i+b+1],cp[i+b+2]);}}
+ else if(S.topoT&&QF.length&&QF.length<80000){let eps=0.1;try{const bb=c.root.bounds();if(!bb.isEmpty()) eps=Math.max(0.05,bb.getSize(new V3()).length()*1.5e-4);}catch(x){}for(const [dm,M,f] of QF){try{quadLinesOf(dm,M,f,eps,ce);}catch(x){}}}
  if(c.kind!=='comp') c._gh={k:GK,cp,ce,cc0,CM,segs:CTXW.segs,verts:CTXW.verts,kset:CTXW.k};}
  if(cp.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(cp,3));
   g.setAttribute('color',new THREE.Float32BufferAttribute(cc0,3));const mm=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}));mm.renderOrder=-1;MV.group.add(mm);MV.ctxPick=[mm];MV.ctxMat=CM;}
@@ -21731,6 +21734,20 @@ cv.addEventListener('pointerdown',()=>{try{const a=document.activeElement;if(a&&
 function ctxPickHit(r){try{if(!App.ctx||!MV.ctxPick||!MV.ctxPick.length) return null;const h=r.intersectObjects(MV.ctxPick,false);return h.length?h[0]:null;}catch(e){return null;}}
 /* lo de fuera, tenue pero con su color: una veladura del color del fondo, sin blanquear */
 function ctxVeil(c){const L0=c.r*.3+c.g*.59+c.b*.11,dark=S.theme!=='light';c.lerp(new THREE.Color(L0,L0,L0),0.25).lerp(new THREE.Color(dark?'#30343a':'#d4d7dc'),dark?0.42:0.4);return c;}
+
+/* ===== v0.163.1: líneas de Quads de una cara de n lados (las que saldrían), en coordenadas del mundo ===== */
+function quadLinesOf(dm,M,F,eps,pos){if(F.hid||!F.loops||(F.loops.length===1&&F.loops[0].length<5)) return;let Q=null;try{Q=quadPlan(dm,F);}catch(e){Q=null;}if(!Q) return;
+ const n=M?MX.nrm(M,F.normal):F.normal,off=n.clone().multiplyScalar(eps),W=x=>{const p=x==='C'?Q.C.clone():dm.pos(x);return (M?MX.ap(M,p):p).add(off);};
+ const bnd=new Set();for(const l of F.loops) for(let i=0;i<l.length;i++){const a=l[i],b=l[(i+1)%l.length];bnd.add(a<b?a+'|'+b:b+'|'+a);}const seen=new Set();
+ for(const q of Q.polys) for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],k=String(a)<String(b)?a+'|'+b:b+'|'+a;if(seen.has(k)||(a!=='C'&&b!=='C'&&bnd.has(a<b?a+'|'+b:b+'|'+a))) continue;seen.add(k);const A=W(a),B=W(b);pos.push(A.x,A.y,A.z,B.x,B.y,B.z);}}
+/* en Quads, los grupos de dentro también enseñan sus quads (antes solo la geometría suelta) */
+function quadVisIns(){if(!S.topoT||S.triView||S.faceStyle==='wire'||App.mode!=='edit') return;const m=App.model;if(!m||!m.ins.size) return;
+ let bb=null;try{bb=m.bounds();}catch(e){}const eps=bb&&!bb.isEmpty()?Math.max(0.05,bb.getSize(new V3()).length()*1.5e-4):0.1;const pos=[];let nf=0;
+ const walk=(mm,M,dep)=>{if(dep>30||nf>60000) return;for(const i of mm.ins.values()){if(i.hid) continue;const d=mm.defs?mm.defs.get(i.def):m.defs.get(i.def);const D=d||m.defs.get(i.def);if(!D) continue;const Mi=M?MX.mul(M,i.m):i.m;for(const F of D.model.f.values()){nf++;quadLinesOf(D.model,Mi,F,eps,pos);}walk(D.model,Mi,dep+1);}};
+ walk(m,null,0);if(!pos.length) return;if(!MV.quadMat) MV.quadMat=lmat({color:0x9aa3ae,linewidth:1,transparent:true,opacity:.7,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});
+ try{const c=themeVal('topo')||'#9aa3ae';MV.quadMat.color.set(c);MV.quadMat.opacity=clamp((S.topoOp??DEF.topoOp)/100,0.05,1);try{topoMul(MV.quadMat,c,MV.quadMat.opacity);}catch(x){}MV.quadMat.resolution.copy(MV.edgeMat.resolution);}catch(x){}
+const g=new LineSegmentsGeometry();g.setPositions(pos);const l=new LineSegments2(g,MV.quadMat);l.userData.keepMat=true;l.renderOrder=-2;MV.group.add(l);}
+{const RB1=rebuildModel;rebuildModel=function(){const r=RB1.apply(this,arguments);try{quadVisIns();}catch(e){console.warn(e);}return r;};}
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
