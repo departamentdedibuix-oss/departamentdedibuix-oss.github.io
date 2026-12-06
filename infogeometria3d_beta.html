@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.161.4-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.162.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.161.4 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.162.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.161.4', APP='infoGEOMETRIA3D';
+const VERSION='0.162.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4159,14 +4159,14 @@ const GFADE={value:new THREE.Vector2(1e9,2e9)};const GRID={};const gridGroup=new
 /* alfombrilla de la rejilla (tema ZBrush): el cuadrado de la rejilla en verde oscuro; fuera, el suelo gris. Se pinta como fondo, justo después del cielo, sin profundidad (como la mantilla) */
 /* el suelo del tema Estudio: un foco que ilumina el suelo alrededor del modelo y se va apagando hacia fuera, hasta fundirse con el suelo del cielo
    (como en el taller pop-up). Así el suelo se lee como un suelo y no como un vacío. El centro y el tamaño los da el modelo */
-const GLOW={c:new THREE.Vector2(0,0),r:3000};if(!S.techV2){S.techV2=1;S.techLine=0;S.techFill=50;}if(+S.techLine>2) S.techLine=2;if(!S.glowV2){S.glowV2=1;S.glowR=15000;S.glowK=100;S.glowSoft=100;S.glowX=0;S.glowY=0;S.glowShow=false;}
+const GLOW={c:new THREE.Vector2(0,0),r:3000};if(!S.techV2){S.techV2=1;S.techLine=0;S.techFill=50;}if(+S.techLine>2) S.techLine=2;if(!S.glowV2){S.glowV2=1;S.glowR=100000;S.glowK=100;S.glowSoft=100;S.glowX=0;S.glowY=0;S.glowShow=false;}if(!S.glowV3){S.glowV3=1;S.glowR=100000;S.glowK=100;S.glowSoft=100;}
 const GMAT=(()=>{/* sin «transparent»: así se pinta como fondo, antes que las piezas; la mezcla con el cielo se hace a mano */const mat=new THREE.ShaderMaterial({transparent:false,blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendEquation:THREE.AddEquation,depthTest:false,depthWrite:false,
  uniforms:{uIn:{value:0},uK:{value:1},uC:{value:GLOW.c},uR:{value:GLOW.r},uNear:{value:new THREE.Color('#3f5541')},uFar:{value:new THREE.Color('#1c241d')},uOut:{value:new THREE.Color('#0e0e0e')}},
  vertexShader:'varying vec2 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xy;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:'uniform vec2 uC;uniform float uR,uIn,uK;uniform vec3 uNear,uFar,uOut;varying vec2 vW;void main(){float d=distance(vW,uC)/uR;float g=1.0-smoothstep(uIn,1.0,d);vec3 c=mix(uFar,uNear,clamp(g*g*(3.0-2.0*g)*uK,0.0,2.0));float a=1.0-smoothstep(1.0,2.6,d);gl_FragColor=vec4(mix(uOut,c,a),a);\n#include <colorspace_fragment>\n}'});
  /* compatibilidad: material.color sigue existiendo (es el color de la luz del foco) */mat.color=mat.uniforms.uNear.value;
  const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat);m.renderOrder=-60;m.frustumCulled=false;m.visible=false;scene.add(m);return m;})();
-function glowUpd(){try{const cx=+S.glowX||0,cy=+S.glowY||0,r=Math.max(200,S.glowR!=null?+S.glowR:15000),U=GMAT.material.uniforms;U.uK.value=(S.glowK!=null?+S.glowK:100)/100;U.uIn.value=clamp(1-(S.glowSoft!=null?+S.glowSoft:100)/100,0,0.95);
+function glowUpd(){try{const cx=+S.glowX||0,cy=+S.glowY||0,r=Math.max(200,S.glowR!=null?+S.glowR:100000),U=GMAT.material.uniforms;U.uK.value=(S.glowK!=null?+S.glowK:100)/100;U.uIn.value=clamp(1-(S.glowSoft!=null?+S.glowSoft:100)/100,0,0.95);
  GLOW.c.set(cx,cy);GLOW.r=r;GMAT.material.uniforms.uR.value=r;GMAT.position.x=cx;GMAT.position.y=cy;const k=r*2.7;GMAT.scale.set(k,k,1);}catch(e){}}
 (function buildGrid(){const ext=10000,minor=100,major=1000,pm=[],pM=[];
  for(let i=-ext;i<=ext;i+=minor){if(i===0) continue;const a=(i%major===0)?pM:pm;a.push(-ext,i,0,ext,i,0,i,-ext,0,i,ext,0);}
@@ -4826,7 +4826,7 @@ function skyTint(){try{const u=SKY.material.uniforms,V=themeVal,TN=lightTint(),t
   hor.lerp(sc.clone().multiply(new THREE.Color(1,0.82,0.7)),0.15*TN.warm).lerp(ac,0.08*TN.cold);top.lerp(top.clone().multiply(ac),0.3);if(TN.warm>0) top.lerp(new THREE.Color(0.55,0.45,0.6),0.08*TN.warm);
   gnd.lerp(gnd.clone().multiply(sc),0.9);if(TN.dim<1){top.multiplyScalar(0.55);hor.multiplyScalar(0.75);gnd.multiplyScalar(0.7);}}
  /* nubes y suelo realista: toman el color de la luz (doradas al ocaso, con la cara en sombra lila) */
- {const dk=S.theme!=='light',sc=new THREE.Color(TN.sun[0],TN.sun[1],TN.sun[2]);u.uCloud.value=S.skyCl&&S.theme!=='zbrush'?1:0;u.uGndT.value=+S.gndT||0;u.uDark.value=dk?1:0;u.uGndK.value.copy(sc);
+ {const dk=S.theme!=='light',sc=new THREE.Color(TN.sun[0],TN.sun[1],TN.sun[2]);u.uCloud.value=S.skyCl&&!S.skyStar?1:0;u.uStars.value=S.skyStar?1:0;u.uGndT.value=+S.gndT||0;u.uDark.value=dk?1:0;u.uGndK.value.copy(sc);
   const cl=new THREE.Color(1,1,1).lerp(hor.clone().multiply(sc),0.55*TN.warm),cs=new THREE.Color('#c3c8d6').lerp(top,0.35);if(dk){cl.multiplyScalar(0.32);cs.multiplyScalar(0.25);}u.uCloudC.value.copy(cl);u.uCloudS.value.copy(cs);}
  u.uTop.value.copy(top);u.uHor.value.copy(hor);u.uGnd.value.copy(gnd);u.uGndF.value.copy(gnd).lerp(hor,.35);}catch(e){}}
 function updateLight(){skyTint();const on=LIT();SUN.visible=on&&S.lightSrc!=='studio';HEMI.visible=false;SUN.castShadow=on;CATCH.visible=on&&S.faceStyle!=='wire';
@@ -7696,10 +7696,36 @@ function drawBox(g){if(!box||!box.on) return;const r=cv.getBoundingClientRect(),
 
 /* ============ CIELO, HORIZONTE Y TEMA ============ */
 const SKY=new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3)),new THREE.ShaderMaterial({
- uniforms:{uInvProj:{value:new THREE.Matrix4()},uCamW:{value:new THREE.Matrix4()},uTop:{value:new THREE.Color()},uHor:{value:new THREE.Color()},uGnd:{value:new THREE.Color()},uGndF:{value:new THREE.Color()},uLine:{value:new THREE.Color()},uLineA:{value:.28},uOrtho:{value:0},uOInv:{value:new THREE.Matrix4()},uFwd:{value:new THREE.Vector3(0,0,-1)},uCloud:{value:0},uCloudC:{value:new THREE.Color(1,1,1)},uCloudS:{value:new THREE.Color(.78,.8,.86)},uGndT:{value:0},uGndK:{value:new THREE.Color(1,1,1)},uDark:{value:0},uFog:{value:new THREE.Vector3(0,0,0)}},
+ uniforms:{uInvProj:{value:new THREE.Matrix4()},uCamW:{value:new THREE.Matrix4()},uTop:{value:new THREE.Color()},uHor:{value:new THREE.Color()},uGnd:{value:new THREE.Color()},uGndF:{value:new THREE.Color()},uLine:{value:new THREE.Color()},uLineA:{value:.28},uOrtho:{value:0},uOInv:{value:new THREE.Matrix4()},uFwd:{value:new THREE.Vector3(0,0,-1)},uCloud:{value:0},uCloudC:{value:new THREE.Color(1,1,1)},uCloudS:{value:new THREE.Color(.78,.8,.86)},uGndT:{value:0},uGndK:{value:new THREE.Color(1,1,1)},uDark:{value:0},uFog:{value:new THREE.Vector3(0,0,0)},uStars:{value:0},uGN:{value:new THREE.Vector3(0.63635,0.74753,-0.19042)},uGC:{value:new THREE.Vector3(-0.40950,0.11809,-0.90464)},uBS:{value:[new THREE.Vector4(0.50009,-0.44478,0.74302,2.7542),new THREE.Vector4(0.34063,-0.70084,0.62673,3.8726),new THREE.Vector4(0.38490,-0.49709,0.77766,0.9638),new THREE.Vector4(0.46947,-0.68068,0.56237,0.6546),new THREE.Vector4(0.44883,-0.59378,0.66782,0.8551),new THREE.Vector4(0.43113,-0.58958,0.68303,0.9204),new THREE.Vector4(0.41461,-0.58250,0.69914,0.5598),new THREE.Vector4(0.45159,0.77014,0.45051,0.8395),new THREE.Vector4(0.52959,0.74553,0.40463,0.4920),new THREE.Vector4(0.51305,0.81001,0.28399,0.4613),new THREE.Vector4(0.44384,0.84781,0.29022,0.2070),new THREE.Vector4(0.39582,0.89129,0.22119,0.8551),new THREE.Vector4(0.34990,0.92152,0.16845,0.5395),new THREE.Vector4(0.34181,0.93825,0.05343,0.7870),new THREE.Vector4(-0.41214,0.41121,0.81305,0.5546),new THREE.Vector4(-0.42615,0.48142,0.76592,0.5346),new THREE.Vector4(-0.34173,0.45092,0.82455,0.4487),new THREE.Vector4(-0.29907,0.41832,0.85765,0.3698),new THREE.Vector4(-0.22107,0.44744,0.86656,0.1959),new THREE.Vector4(0.65047,-0.66893,0.35976,4.0000),new THREE.Vector4(0.24520,0.14215,0.95899,4.0000),new THREE.Vector4(0.17448,-0.37991,0.90842,1.9770),new THREE.Vector4(-0.00453,0.76421,0.64496,0.7047),new THREE.Vector4(0.82874,-0.28077,0.48409,3.1915)]},uBC:{value:[new THREE.Vector3(1.000,0.720,0.520),new THREE.Vector3(0.780,0.860,1.000),new THREE.Vector3(0.820,0.880,1.000),new THREE.Vector3(0.800,0.870,1.000),new THREE.Vector3(0.800,0.870,1.000),new THREE.Vector3(0.800,0.870,1.000),new THREE.Vector3(0.800,0.870,1.000),new THREE.Vector3(1.000,0.860,0.680),new THREE.Vector3(0.920,0.950,1.000),new THREE.Vector3(0.920,0.950,1.000),new THREE.Vector3(0.920,0.950,1.000),new THREE.Vector3(0.920,0.950,1.000),new THREE.Vector3(0.920,0.950,1.000),new THREE.Vector3(0.820,0.880,1.000),new THREE.Vector3(1.000,0.840,0.660),new THREE.Vector3(1.000,0.960,0.860),new THREE.Vector3(0.820,0.880,1.000),new THREE.Vector3(0.950,0.960,1.000),new THREE.Vector3(0.820,0.880,1.000),new THREE.Vector3(0.880,0.930,1.000),new THREE.Vector3(1.000,0.930,0.760),new THREE.Vector3(1.000,0.740,0.500),new THREE.Vector3(1.000,0.970,0.880),new THREE.Vector3(1.000,0.970,0.900)]}},
  vertexShader:'varying vec2 vN;void main(){vN=position.xy;gl_Position=vec4(position.xy,0.9999,1.0);}',
  fragmentShader:`uniform mat4 uInvProj;uniform mat4 uCamW;uniform vec3 uTop;uniform vec3 uHor;uniform vec3 uGnd;uniform vec3 uGndF;uniform vec3 uLine;uniform float uLineA;uniform float uOrtho;uniform mat4 uOInv;uniform vec3 uFwd;varying vec2 vN;
- uniform float uCloud;uniform vec3 uCloudC;uniform vec3 uCloudS;uniform float uGndT;uniform vec3 uGndK;uniform float uDark;uniform vec3 uFog;
+ uniform float uCloud;uniform vec3 uCloudC;uniform vec3 uCloudS;uniform float uGndT;uniform vec3 uGndK;uniform float uDark;uniform vec3 uFog;uniform float uStars;uniform vec3 uGN;uniform vec3 uGC;uniform vec4 uBS[24];uniform vec3 uBC[24];
+ float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
+ float vn3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+ float fb3(vec3 p){float a=0.5,s=0.0;for(int i=0;i<4;i++){s+=a*vn3(p);p=p*2.03+vec3(5.3,1.7,9.1);a*=0.5;}return s/0.9375;}
+ /* una capa de estrellas: una (o ninguna) por celda de una rejilla sobre la esfera del cielo */
+ vec3 starL(vec3 d,float K,float dens,float px){vec3 p=d*K,ip=floor(p),f=p-ip;float h=h3(ip);if(h>dens) return vec3(0.0);
+  vec3 o=vec3(h3(ip+17.1),h3(ip+31.7),h3(ip+53.3))*0.6+0.2;float r=max(px*K*0.75,0.004),dd=length(f-o);float m=0.16+0.84*pow(h3(ip+71.9),6.0);
+  float a=(1.0-smoothstep(0.0,r,dd))*m+exp(-dd*dd/(r*r*3.0))*max(0.0,m-0.45)*0.7;float tc=h3(ip+91.3);
+  vec3 col=tc<0.12?vec3(1.0,0.76,0.56):tc<0.32?vec3(1.0,0.91,0.78):tc<0.82?vec3(0.93,0.95,1.0):vec3(0.74,0.83,1.0);return col*a;}
+ vec3 nightSky(vec3 d,float z){float px=length(fwidth(d));
+  vec3 c=mix(vec3(0.050,0.066,0.105),vec3(0.010,0.014,0.030),pow(clamp(z,0.0,1.0),0.45));
+  /* la Vía Láctea: una banda inclinada, con el núcleo brillante, nubes de estrellas y polvo oscuro que la parte */
+  vec3 N=normalize(uGN),U=normalize(cross(N,vec3(0.0,0.0,1.0))),V=cross(N,U);float b=dot(d,N);
+  float band=exp(-b*b/0.030);float hz=smoothstep(0.0,0.22,z);float mw=0.0;vec3 mwc=vec3(0.0);
+  if(band>0.003){vec3 q=vec3(dot(d,U),dot(d,V),b*3.2);float ga=acos(clamp(dot(d,normalize(uGC)),-1.0,1.0));float core=exp(-ga*ga/0.35)*exp(-b*b/0.012);
+   float n1=fb3(q*2.6+vec3(3.0,1.0,2.0)),n2=fb3(q*7.5+vec3(9.0,2.0,4.0));float dust=smoothstep(0.50,0.72,fb3(vec3(q.xy*5.0,b*30.0)+vec3(2.0,7.0,1.0)))*exp(-b*b/0.004);
+   mw=band*(0.35+0.85*n1*n1)*(0.75+0.45*n2)+core*(0.6+0.5*n2);mw*=1.0-dust*0.8;mwc=mix(vec3(0.60,0.68,0.95),vec3(1.0,0.86,0.68),clamp(core*1.4+n2*0.15,0.0,1.0));}
+  c+=mwc*mw*0.10*hz;
+  /* estrellas: tres capas, más densas dentro de la Vía Láctea */
+  vec3 st=starL(d,60.0,0.06+0.06*band,px)*1.8+starL(d,140.0,0.022+0.07*band,px)*1.0+starL(d,300.0,0.004+0.04*band,px)*0.55;
+  c+=st*hz*1.25;
+  /* constelaciones de verdad: Orión, la Osa Mayor, Casiopea, Sirio, Capella, Aldebarán, Procyon y la Polar */
+  for(int i=0;i<24;i++){vec4 s=uBS[i];if(s.w<=0.0) continue;float an=length(d-s.xyz);float r=px*(1.3+0.5*s.w);float a=(1.0-smoothstep(0.0,r,an))*min(1.6,s.w)+exp(-an*an/(r*r*5.0))*s.w*0.55+exp(-an*an/(r*r*40.0))*s.w*0.08;c+=uBC[i]*a*smoothstep(0.0,0.12,z);}
+  /* luz del horizonte: un velo muy suave */
+  c+=vec3(0.06,0.075,0.10)*pow(1.0-clamp(z,0.0,1.0),6.0)*0.8;
+  return c;}
+
  /* ruido de valor y fbm: nubes y suelos hechos con código, sin imágenes */
  float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
  float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
@@ -7726,7 +7752,7 @@ const SKY=new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position',new 
    #include <colorspace_fragment>
    return;}
   vec4 p=uInvProj*vec4(vN,1.0,1.0);vec3 d=normalize((uCamW*vec4(p.xyz/p.w,0.0)).xyz);float z=d.z;vec3 c;
-  if(z>=0.0) c=mix(uHor,uTop,pow(clamp(z*1.6,0.0,1.0),0.55)); else c=mix(uGndF,uGnd,pow(clamp(-z*2.5,0.0,1.0),0.6));
+  if(z>=0.0) c=uStars>0.5?nightSky(d,z):mix(uHor,uTop,pow(clamp(z*1.6,0.0,1.0),0.55)); else c=mix(uGndF,uGnd,pow(clamp(-z*2.5,0.0,1.0),0.6));
   vec3 cp=uCamW[3].xyz;
   if(uCloud>0.5&&z>0.0){/* nubes: un techo de nubes proyectado, más finas hacia el horizonte */vec2 uv=d.xy/(z+0.12)*1.6;float fp=length(fwidth(uv));
    float n=fbm(uv*0.9+vec2(3.0,1.0),fp*0.9),cov=smoothstep(0.50,0.78,n),sh=fbm(uv*0.9+vec2(3.3,1.2),fp*0.9);
@@ -8002,19 +8028,20 @@ function menuTip(it,dis){if(!it) return '';try{
 function xrTintToggle(){S.xrayTint=S.xrayTint==='azul'?'color':'azul';saveS();if(!S.xray) toggleOpt('xray');else{rebuildModel();D();}toast(t('s_xray')+' · '+t(S.xrayTint==='azul'?'xr_az':'xr_col'));}
 const XRCOL_IT=()=>({i:'sXray',k:'s_xrcol',kbd:'T',chk:()=>!!S.xray&&S.xrayTint==='color',f:()=>{if(S.xray&&S.xrayTint==='color'){toggleOpt('xray');return;}S.xrayTint='color';saveS();if(!S.xray) toggleOpt('xray');else{rebuildModel();D();}}});
 function XRSW(){return {on:()=>S.xrayTint==='color',lab:()=>t('xr_sw'),tip:()=>t('xr_sw_tt'),f:()=>{S.xrayTint=S.xrayTint==='color'?'azul':'color';saveS();if(S.xray){try{rebuildModel();}catch(e){}D();}toast(t('s_xray')+' · '+t(S.xrayTint==='color'?'xr_colw':'xr_az'));}};}
+function mRefresh(m){if(!m||m.style.display!=="block") return;for(const b of m.querySelectorAll("button")){const it=b._it;if(!it) continue;if(it.chk){const mi=b.querySelector(".mi");if(mi) mi.innerHTML=it.chk()?ICON.check:"";}const w=b.querySelector(".msw");if(w&&it.sw) w.classList.toggle("on",it.sw.on());}}
 function mSw(b,sw){const w=document.createElement('span');w.className='msw'+(sw.on()?' on':'');w.innerHTML=`<small>${sw.lab()}</small><i></i>`;w.dataset.tipText=sw.tip();w.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();try{snd();}catch(x){}sw.f();w.classList.toggle('on',sw.on());});w.addEventListener('pointerdown',e=>e.stopPropagation());b.style.display='flex';b.style.alignItems='center';const kb=b.querySelector(':scope > small');if(kb){b.insertBefore(w,kb);kb.style.marginLeft='12px';}else b.appendChild(w);}
-function grpExtra(id,arr){if(id!=='styles') return arr;const i=arr.findIndex(x=>x&&x.k==='s_xray');if(i>=0){arr[i].f=()=>toggleOpt('xray');arr[i].chk=()=>!!S.xray;arr[i].kbd='T';arr[i].sw=XRSW();}const th=arr.find(x=>x&&x.k==='v_hidden');if(th) th.chk=()=>!!S.topoT;return arr;}
+function grpExtra(id,arr){if(id!=='styles') return arr;const i=arr.findIndex(x=>x&&x.k==='s_xray');if(i>=0){arr[i].f=()=>toggleOpt('xray');arr[i].chk=()=>!!S.xray;delete arr[i].kbd;arr[i].sw=XRSW();}const th=arr.find(x=>x&&x.k==='v_hidden');if(th) th.chk=()=>!!S.topoT;/* tres bloques: cómo se ven las caras · qué líneas se ven · lo oculto */{const ORD=['s_wire','s_xray','s_shaded','s_textured',null,'s_back','s_hgeo','v_hidden','s_tri',null,'s_ghosts'],by=k=>arr.find(x=>x&&x.k===k),used=new Set(),out=[];for(const k of ORD){if(k===null){if(out.length&&out[out.length-1]!==null) out.push(null);continue;}const it=by(k);if(it){out.push(it);used.add(it);}}const rest=arr.filter(x=>x&&!used.has(x));if(rest.length){out.push(null);out.push(...rest);}while(out.length&&out[out.length-1]===null) out.pop();return exLines(out);}}
 
 const MENUS={
  file:()=>[{i:'newf',k:'f_new',f:fileNew},{i:'open',k:'f_open',f:()=>$('#fileModel').click()},{i:'save',k:'f_save',f:saveModel},null,
   {i:'import',k:'m_import',sub:'imp'},{i:'export',k:'m_export',sub:'exp'}],
  imp:()=>[{i:'refimg',k:'t_refimg',f:()=>refImgToggle()},null,{i:'cube',k:'i_model',f:()=>$('#fileModel').click()},{i:'cube',k:'i_mesh',f:()=>{REF.nextModel=true;$('#fileRef').click();}},...(BETA?[]:[{i:'list',k:'i_rec',f:()=>$('#fileRec').click()}]),null,{i:'eye',k:'i_ref',f:()=>{REF.nextModel=false;$('#fileRef').click();}}],
- exp:()=>[{i:'image',k:'e_png',f:exportPNG},{i:'image',k:'e_pdf',f:exportPDF},null,{i:'cube',k:'e_model',f:saveModel},...(BETA?[]:[{i:'rec',k:'e_rec',f:exportLastRec}])],
+ exp:()=>[{i:'image',k:'e_png',f:exportPNG},{i:'image',k:'e_pdf',f:exportPDF},null,{i:'cube',k:'e_model',f:saveModel},null,{i:'cube',k:'e_stl',f:()=>expPrint('stl')},{i:'cube',k:'e_3mf',f:()=>expPrint('3mf')},{i:'cube',k:'e_obj',f:()=>expPrint('obj')},...(BETA?[]:[{i:'rec',k:'e_rec',f:exportLastRec}])],
  edit:()=>[{i:'undo',k:'undo',f:doUndo,kbd:'Ctrl+Z'},{i:'redo',k:'redo',f:doRedo,kbd:'Ctrl+Y'},null,
   {i:'xcircle',k:'ctx_erase',f:eraseSel,kbd:'Supr'},null,
   {i:'select',k:'ctx_selall',f:selectAll,kbd:'Ctrl+A'},{i:'close',k:'e_selnone',f:()=>{Sel.clear();R('sel',{how:'clear'});},kbd:'Esc'},{i:'invert',k:'ctx_invert',f:invertSel,kbd:'Ctrl+Mayús+I'}],
  view:()=>[{i:'toolbars',k:'m_toolbars',sub:'toolbars'},null,{k:'c_grid',chk:()=>S.grid,f:()=>toggleOpt('grid')},{k:'c_axes',chk:()=>S.axes,f:()=>toggleOpt('axes')},null,
-  {i:'sShaded',k:'m_facestyle',sub:'styles'},{k:'s_xray',kbd:'T',chk:()=>!!S.xray,f:()=>toggleOpt('xray'),sw:XRSW()},{k:'s_back',kbd:'T',chk:()=>S.backEdges,f:()=>toggleOpt('backEdges')},{k:'s_hgeo',kbd:'T',chk:()=>!!S.hidGeo,f:()=>toggleOpt('hidGeo')},{i:'sTri',k:'s_tri',kbd:'T',chk:()=>!!S.triView,f:()=>toggleOpt('triView')},{i:'shadow',k:'s_shadows',chk:()=>!!S.shadows,f:()=>setShadows(!S.shadows)},null,
+  {i:'sShaded',k:'m_facestyle',sub:'styles'},{k:'s_xray',chk:()=>!!S.xray,f:()=>toggleOpt('xray'),sw:XRSW()},{k:'s_back',kbd:'T',chk:()=>S.backEdges,f:()=>toggleOpt('backEdges')},{k:'s_hgeo',kbd:'T',chk:()=>!!S.hidGeo,f:()=>toggleOpt('hidGeo')},{i:'sTri',k:'s_tri',kbd:'T',chk:()=>!!S.triView,f:()=>toggleOpt('triView')},{i:'shadow',k:'s_shadows',chk:()=>!!S.shadows,f:()=>setShadows(!S.shadows)},null,
   {i:S.theme==='light'?'sun':'moon',k:'tt_theme_s',sub:'theme'},{i:'fullscreen',k:'tt_fs_s',f:()=>ACT.fs()}],
  toolbars:()=>TB_DEF.map(d=>({tbd:d,k:d.key,chk:()=>{const el=tbEl(d.id);return !!el&&!el.classList.contains('hide');},f:()=>toggleTb(d.id)})),
  styles:()=>['wire','shaded','textured'].map(s=>({k:'s_'+s,chk:()=>S.faceStyle===s,f:()=>setStyle(s)})),
@@ -8041,7 +8068,7 @@ function openMenu(name,anchor,level=0,pos){const m=menuEl(level);
   if(it.soon) b.classList.add('soonm');
   if(it.sub){const open=()=>{const r=b.getBoundingClientRect();openMenu(it.sub,b,1,{x:r.right-2,y:r.top-4});};b.onmouseenter=open;b.onclick=e=>{e.stopPropagation();snd();open();};}
   else{if(!level) b.onmouseenter=closeSub;
-   b.onclick=()=>{snd();closeMenu();R('ui','menu_'+name+'_'+(it.k||it.label));if(it.soon) toast(t(it.k)+' · '+t('soon_long'));else it.f&&it.f();};}
+   b.onclick=()=>{snd();if(it.chk&&!it.soon){R('ui','menu_'+name+'_'+(it.k||it.label));try{it.f&&it.f();}catch(x){console.warn(x);}setTimeout(()=>mRefresh(m),0);return;}closeMenu();R('ui','menu_'+name+'_'+(it.k||it.label));if(it.soon) toast(t(it.k)+' · '+t('soon_long'));else it.f&&it.f();};}b._it=it;
   m.appendChild(b);}
  m.style.display='block';m.dataset.open=name;
  if(pos){m.style.left=Math.max(4,Math.min(pos.x,innerWidth-m.offsetWidth-6))+'px';m.style.top=Math.max(4,Math.min(pos.y,innerHeight-m.offsetHeight-6))+'px';}
@@ -8167,7 +8194,7 @@ const TB_DEF=[
  {id:'pdef',key:'sec_deform',side:'p',items:[{tool:'ffd',i:'ffd',k:'t_ffd',tt:'tt_ffd',wide:1},{tool:'bend',i:'t_bend',k:'t_bend',tt:'tt_bend'},{tool:'twist',i:'t_twist',k:'t_twist',tt:'tt_twist'},{tool:'taper',i:'t_taper',k:'t_taper',tt:'tt_taper'},{tool:'shear',i:'t_shear',k:'t_shear',tt:'tt_shear'}]},
  {id:'ponsurf',key:'sec_onsurf',side:'p',items:[{id:'onsurf',i:'sline',k:'sec_onsurf',tt:'tt_onsurf',dd:1,solo:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="onsurf"]');if(b) surfPop(b);}}]},
  {id:'bool',key:'sec_solids',side:'p',items:[{id:'solids',i:'pBox',k:'sec_prim',tt:'tt_solids',dd:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="solids"]');if(b) solidsPop(b);}},{tool:'bool',i:'t_bool',k:'t_bool',tt:'tt_bool'},{tool:'shell',i:'bShell',k:'b_shell',tt:'tt_shell'},{tool:'thick',i:'thick',k:'t_thick',tt:'tt_thick'}]},
- {id:'q_eng',key:'sec_eng',side:'p',items:['arrl','arrp','arrpath','unfold','cutpl','section','secplane'].map(tl=>({tool:tl,i:tl,k:'t_'+tl,tt:'tt_'+tl}))},
+ {id:'q_eng',key:'sec_eng',side:'p',items:['arrl','arrp','arrpath','unfold','cutpl','section','secplane','mecan'].map(tl=>({tool:tl,i:tl,k:'t_'+tl,tt:'tt_'+tl}))},
  {id:'ptube',key:'sec_tubes',side:'p',items:[{tool:'tubee',i:'tubee',k:'t_tubee',tt:'tt_tubee'},{tool:'tubef',i:'tubef',k:'t_tubef',tt:'tt_tubef'}]},
  /* — arriba: vistas, navegación y estilo — */
  {id:'proj',key:'tb_proj',side:'t',items:[{proj:1,i:'ortho',k:'v_pcyl'}]},
@@ -8232,7 +8259,7 @@ function navUse(k){S.navTool=k;saveS();navSync();if(k==='fit') fitAll('button');
 function navBtn(b,ev){const r=b.getBoundingClientRect(),corner=ev&&ev.clientX>r.right-12&&ev.clientY>r.bottom-12;if(corner){openMenu('navdd',b);return;}navUse(navCur());}
 MENUS.navdd=()=>NAVK.map(k=>({i:k,k:'t_'+k,chk:()=>navCur()===k,f:()=>navUse(k)}));
 document.addEventListener('contextmenu',e=>{const b=e.target.closest&&e.target.closest('[data-tbid="nav"]');if(!b) return;e.preventDefault();snd();openMenu('navdd',b);},true);
-function runTbItem(it,b,quiet,ev){closeMenu();
+function runTbItem(it,b,quiet,ev){if(!quiet) closeMenu();
  if(it.soon){toast(t(it.k)+' · '+t('soon_cap'));R('ui',b.dataset.rec+'_soon');return;}
  if(!quiet){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');snd();}R('ui',b.dataset.rec);
  if(it.tool) setTool(it.tool);else if(it.view) viewBtn(it.view);else if(it.style) setStyle(it.style);else if(it.tog) toggleOpt(it.tog);else if(it.proj) setProj(!Nav.ortho);else it.f&&it.f(b,ev);syncTbState();}
@@ -18118,12 +18145,12 @@ function lightHTML(){const LP=lightPos();const hh=Math.floor(S.sunHour),mm=Math.
 /* panel Entorno: cielo, suelo (con la mantilla) y niebla */
 function envHTML(){
  const sl=(k,lab,min,max,st,val,txt,dis)=>`<div class="tsl${dis?' dis':''}"><span>${t(lab)}</span><input type="range" data-sun="${k}" min="${min}" max="${max}" step="${st}" value="${val}" ${dis?'disabled':''}><b data-lv="${k}">${txt}</b></div>`;
- const zb=S.theme==='zbrush';return `${zb?'':`<div class="tsub">${t('l_skyh')}</div>
- <div class="trow">${[[0,'l_sky0'],[1,'l_sky1']].map(([k,l])=>`<button class="tbtn${(S.skyCl?1:0)===k?' on':''}" data-tact="sky:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>`}
+ const zb=S.theme==='zbrush';return `${`<div class="tsub">${t('l_skyh')}</div>
+ <div class="trow">${[[0,'l_sky0'],[1,'l_sky1'],[2,'l_sky2']].map(([k,l])=>`<button class="tbtn${(S.skyStar?2:S.skyCl?1:0)===k?' on':''}" data-tact="sky:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>`}
  <div class="tsub">${t('l_gndh')}</div>
  <div class="tgrid g3">${[[0,'l_g0'],[1,'l_g1'],[2,'l_g2'],[3,'l_g3'],[4,'l_g4'],[5,'l_g5']].map(([k,l])=>`<button class="tbtn${(+S.gndT||0)===k?' on':''}" data-tact="gnd:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>
- ${(S.theme==='zbrush'||S.theme==='dark')?`<div class="tsub">${t('gl_h')}</div>${sl('glowR','gl_r',500,40000,100,S.glowR!=null?+S.glowR:15000,glowRTxt())}${sl('glowK','gl_k',0,200,1,S.glowK!=null?+S.glowK:100,(S.glowK!=null?+S.glowK:100)+' %')}${sl('glowSoft','gl_s',0,100,1,S.glowSoft!=null?+S.glowSoft:100,(S.glowSoft!=null?+S.glowSoft:100)+' %')}
- <label class="tchk" data-tip-text="${t('gl_show_tt')}"><input type="checkbox" data-tact="glow:show" ${S.glowShow?'checked':''}>${t('gl_show')}</label>
+ ${(S.theme==='zbrush'||S.theme==='dark')?`<div class="tsub">${t('gl_h')}</div>${sl('glowR','gl_r',500,200000,500,S.glowR!=null?+S.glowR:100000,glowRTxt())}${sl('glowK','gl_k',0,200,1,S.glowK!=null?+S.glowK:100,(S.glowK!=null?+S.glowK:100)+' %')}${sl('glowSoft','gl_s',0,100,1,S.glowSoft!=null?+S.glowSoft:100,(S.glowSoft!=null?+S.glowSoft:100)+' %')}
+ <label class="tchk" data-tip-text="${t('gl_show_tt')}"><input type="checkbox" data-tact="glow:show" ${S.glowShow?'checked':''}>${t('gl_show')}</label><div class="trow"><button class="tbtn" data-tact="glow:reset" data-tip-text="${t('gl_reset_tt')}">↺ ${t('gl_reset')}</button></div>
  <p class="muted tnote">${t('gl_note')}</p>`:''}
  <div class="tsub">${t('l_fogh')}</div>
  <label class="tchk"><input type="checkbox" data-tact="tog:fogOn" ${S.fogOn?'checked':''}>${t('l_fogon')}</label>
@@ -18209,13 +18236,13 @@ function focoFrame(){if(!FOCO.h||!FOCO.h.visible) return;FOCO.hs.forEach((h,i)=>
 
 /* el foco del suelo en la escena: cruz en el centro (se arrastra para moverlo) y un círculo con un tirador (se arrastra para el alcance) */
 const GH={g:null};
-function glowRTxt(){const v=S.glowR!=null?+S.glowR:15000;return (Math.round(v/100)/10).toLocaleString(lang==='en'?'en-GB':'es-ES')+' m';}
-function glowAct(k){if(k==='show') S.glowShow=!S.glowShow;else if(k==='origin'){S.glowX=0;S.glowY=0;}else if(k==='model'){const {c,R}=sceneCR();S.glowX=Math.round(c.x);S.glowY=Math.round(c.y);S.glowR=Math.round(Math.max(1500,R*2.4)/100)*100;}R('opt',{k:'glow',v:k});}
+function glowRTxt(){const v=S.glowR!=null?+S.glowR:100000;return (Math.round(v/100)/10).toLocaleString(lang==='en'?'en-GB':'es-ES')+' m';}
+function glowAct(k){if(k==='reset'){S.glowR=100000;S.glowK=100;S.glowSoft=100;S.glowX=0;S.glowY=0;}else if(k==='show') S.glowShow=!S.glowShow;else if(k==='origin'){S.glowX=0;S.glowY=0;}else if(k==='model'){const {c,R}=sceneCR();S.glowX=Math.round(c.x);S.glowY=Math.round(c.y);S.glowR=Math.round(Math.max(1500,R*2.4)/100)*100;}R('opt',{k:'glow',v:k});}
 function glowHandles(){const on=!!S.glowShow&&!!themeVal('mat')&&S.grid!==false;if(!GH.g){const g=new THREE.Group(),col=0xffc53a,mb=new THREE.LineBasicMaterial({color:col,depthTest:false,transparent:true,opacity:.9});
   const P=[];for(let i=0;i<=96;i++){const a=2*Math.PI*i/96;P.push(new V3(Math.cos(a),Math.sin(a),0));}GH.ring=new THREE.Line(new THREE.BufferGeometry().setFromPoints(P),new THREE.LineDashedMaterial({color:col,dashSize:.03,gapSize:.02,depthTest:false,transparent:true,opacity:.85}));GH.ring.computeLineDistances();
   GH.cross=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new V3(-1,0,0),new V3(1,0,0),new V3(0,-1,0),new V3(0,1,0)]),mb);
   GH.knob=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshBasicMaterial({color:col,depthTest:false,transparent:true}));for(const o of [GH.ring,GH.cross,GH.knob]){o.renderOrder=41;g.add(o);}scene.add(g);GH.g=g;}
- GH.g.visible=on;if(!on) return;const cx=+S.glowX||0,cy=+S.glowY||0,r=Math.max(200,S.glowR!=null?+S.glowR:15000),z=1;GH.C=new V3(cx,cy,z);GH.K=new V3(cx+r,cy,z);
+ GH.g.visible=on;if(!on) return;const cx=+S.glowX||0,cy=+S.glowY||0,r=Math.max(200,S.glowR!=null?+S.glowR:100000),z=1;GH.C=new V3(cx,cy,z);GH.K=new V3(cx+r,cy,z);
  GH.ring.position.set(cx,cy,z);GH.ring.scale.set(r,r,1);GH.cross.position.copy(GH.C);GH.knob.position.copy(GH.K);let w=1,wk=1;try{w=Nav.wpp(GH.C);wk=Nav.wpp(GH.K);}catch(e){}GH.cross.scale.setScalar(w*12);GH.knob.scale.setScalar(wk*(FOCO.hot&&FOCO.hot.i===-2&&FOCO.hot.k==='r'?8:6));}
 /* arrastrar: la bombilla sube o baja el foco; la cruz lo lleva por el suelo */
 const FDRAG={i:-1,k:null,pl:null},FRAY=new THREE.Raycaster();
@@ -18283,7 +18310,7 @@ function lightAct(v){if(v.startsWith('lfold:')){const k=v.slice(6);S.lfold=S.lfo
  else if(v.startsWith('mood:')){const k=v.slice(5),M=MOODS[k];if(M){S.lightK=M.K;S.lightMood=k;if(M.h!=null&&S.lightMode!=='manual') S.sunHour=M.h;R('opt',{k:'lightMood',v:k});}}
  else if(v.startsWith('lq:')){S.shQ=+v.slice(3);R('opt',{k:'shQ',v:S.shQ});}
  else if(v.startsWith('lite:')){S.lite=false;S.liteAuto=false;PF.slow=0;PF.slowN=0;}
- else if(v.startsWith('sky:')){S.skyCl=v.slice(4)==='1';R('opt',{k:'skyCl',v:S.skyCl});}
+ else if(v.startsWith('sky:')){const kq=v.slice(4);S.skyCl=kq==='1';S.skyStar=kq==='2';R('opt',{k:'skyCl',v:kq});}
  else if(v.startsWith('gnd:')){S.gndT=+v.slice(4)||0;R('opt',{k:'gndT',v:S.gndT});}
  else if(v.startsWith('mant:')){const k=v.slice(5);if(k==='tog') S.mant=!S.mant;else{S.matCol=MANT_COL[k]||MANT_COL.g;S.mant=true;}R('opt',{k:'mant',v:S.mant});}
  else if(v==='northset'){setTool('northset');}
@@ -21004,13 +21031,12 @@ function styCycle(dir){if(App.tool==='eraser'){toggleOpt('showHidden');toast(t('
  let nx=cur+dir;if(nx>=STY_C.length) nx=-1;if(nx<-1) nx=STY_C.length-1;
  const want=k=>nx>=0&&STY_C[nx][0]===k,flag={xray:()=>!!S.xray,backEdges:()=>!!S.backEdges,hidGeo:()=>!!S.hidGeo,showHidden:()=>!!S.topoT,triView:()=>!!S.triView};
  if(nx>=0&&STY_C[nx][3]&&S.xrayTint!==STY_C[nx][3]){S.xrayTint=STY_C[nx][3];saveS();if(S.xray){try{rebuildModel();}catch(e){}}}
- for(const k of ['xray','backEdges','hidGeo','showHidden','triView']){if(flag[k]()!==want(k)){try{toggleOpt(k);}catch(e){console.warn(e);}}}
+ for(const k of ['backEdges','hidGeo','showHidden','triView']){if(flag[k]()!==want(k)){try{toggleOpt(k);}catch(e){console.warn(e);}}}
  try{syncTbState();}catch(e){}try{if(App.tool==='extrude'&&Tools.cur&&Tools.cur.f==null) Tools.cur.nf=facetMode();}catch(e){}D();toast(nx<0?t('sty_none'):`${t(STY_C[nx][2])}${STY_C[nx][0]==='xray'&&S.xrayTint==='color'?' '+t('xr_colw'):''} · ${nx+1}/${STY_C.length}`);}
 
 /* ===== v0.160.2: lo activado, en el naranja corporativo entero (azul en el tema claro) y con letra blanca ===== */
-{const st=document.createElement('style');st.textContent='.btn.on,.btn.on:hover{background:var(--acc);color:#fff;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--acc) 70%,#000);--hb:color-mix(in srgb,var(--acc) 88%,#fff)}body.light .btn.on,body.light .btn.on:hover{background:var(--acc);color:#fff;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--acc) 70%,#000);--hb:color-mix(in srgb,var(--acc) 88%,#fff)}.btn.on svg .i-f{fill:rgba(255,255,255,.22)}'+
- '.tbtn.on,.tlrroot .tbtn.tlrb.on,#boolp .ops button.on,#secpanel .tg button.on,.labcat.on,.carb.on{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important;box-shadow:none}'+
- '#ctxbadge .ctxhw,#ctxbadge .ctxhb span{opacity:1}#ctxbadge .ctxhb.on,body.light #ctxbadge .ctxhb.on{background:var(--acc);border-color:var(--acc);color:#fff}';document.head.appendChild(st);}
+/* v0.162.0: el naranja entero se queda solo en los botones del cartel «Editando» (Ocultar el resto / similares); el resto de botones activos vuelve a su tono de antes */
+{const st=document.createElement('style');st.textContent='#ctxbadge .ctxhw,#ctxbadge .ctxhb span{opacity:1}#ctxbadge .ctxhb.on,body.light #ctxbadge .ctxhb.on{background:var(--acc);border-color:var(--acc);color:#fff}';document.head.appendChild(st);}
 
 /* ===== v0.160.2: árbol de anidamiento en «Información de entidad» ===== */
 Object.assign(L,{inf_lv:['Niveles de anidamiento','Nivells d’anidament','Nesting levels'],inf_lv1:['1 (ningún grupo lleva grupos dentro)','1 (cap grup porta grups dins)','1 (no group holds groups)'],
@@ -21098,11 +21124,16 @@ cv.addEventListener('pointerdown',e=>{if(e.button!==0||!S.triView||App.mode!=='e
 
 /* ===== v0.161.4: Rayos X con conmutador de color ===== */
 Object.assign(L,{xr_colw:['en color','en color','in colour'],xr_sw:['Color','Color','Colour'],
- xr_sw_tt:['<b>Rayos X en color</b><br>Encendido: las caras transparentes conservan su color · Apagado: azul de plano técnico (lo normal). La <kbd>T</kbd> usa el que dejes aquí.','<b>Raigs X en color</b><br>Encés: les cares transparents conserven el seu color · Apagat: blau de plànol tècnic (el normal). La <kbd>T</kbd> fa servir el que deixes ací.','<b>X-ray in colour</b><br>On: see-through faces keep their colour · Off: technical-drawing blue (the default). <kbd>T</kbd> uses whichever you leave here.'],
+ xr_sw_tt:['<b>Rayos X en color</b><br>Encendido: las caras transparentes conservan su color · Apagado: azul de plano técnico (lo normal). Se queda el que dejes aquí.','<b>Raigs X en color</b><br>Encés: les cares transparents conserven el seu color · Apagat: blau de plànol tècnic (el normal). Es queda el que deixes ací.','<b>X-ray in colour</b><br>On: see-through faces keep their colour · Off: technical-drawing blue (the default). Whichever you leave here stays.'],
  md_s_xray:['Caras transparentes: ves a través del modelo y puedes seleccionar lo que hay detrás. Por defecto en azul de plano técnico; con el conmutador <b>Color</b> de esta misma fila se ven con el color de cada cara.','Cares transparents: veus a través del model i pots seleccionar el que hi ha darrere. Per defecte en blau de plànol tècnic; amb el commutador <b>Color</b> d’aquesta mateixa fila es veuen amb el color de cada cara.','See-through faces: look through the model and select what is behind. Technical-drawing blue by default; the <b>Colour</b> switch on this same row shows each face’s colour.'],
- kb_sty:['Estilos: Rayos X → Líneas ocultas → Geometría oculta → Quads → Tris → normal (Mayús+T: hacia atrás)','Estils: Raigs X → Línies ocultes → Geometria oculta → Quads → Tris → normal (Majús+T: cap arrere)','Styles: X-ray → Hidden lines → Hidden geometry → Quads → Tris → normal (Shift+T: backwards)'],
- x_sty:['T: pasa por los cinco estilos (Rayos X, Líneas ocultas, Geometría oculta, Quads, Tris) y vuelve al normal · Mayús+T: hacia atrás','T: passa pels cinc estils (Raigs X, Línies ocultes, Geometria oculta, Quads, Tris) i torna al normal · Majús+T: cap arrere','T: cycles the five styles (X-ray, Hidden lines, Hidden geometry, Quads, Tris) and back to normal · Shift+T: backwards']});
-STY_C.length=0;STY_C.push(['xray',()=>!!S.xray,'s_xray'],['backEdges',()=>!!S.backEdges,'s_back'],['hidGeo',()=>!!S.hidGeo,'s_hgeo'],['showHidden',()=>!!S.topoT,'v_hidden'],['triView',()=>!!S.triView,'s_tri']);
+ kb_sty:['Líneas: Líneas ocultas → Geometría oculta → Quads → Tris → normal (Mayús+T: hacia atrás)','Línies: Línies ocultes → Geometria oculta → Quads → Tris → normal (Majús+T: cap arrere)','Lines: Hidden lines → Hidden geometry → Quads → Tris → normal (Shift+T: backwards)'],
+ x_sty:['T: pasa por los cuatro estilos de líneas (Líneas ocultas, Geometría oculta, Quads, Tris) y vuelve al normal · Mayús+T: hacia atrás','T: passa pels quatre estils de línies (Línies ocultes, Geometria oculta, Quads, Tris) i torna al normal · Majús+T: cap arrere','T: cycles the four line styles (Hidden lines, Hidden geometry, Quads, Tris) and back to normal · Shift+T: backwards']});
+/* en los menús, los cuatro estilos de líneas se alternan (como con la T): al elegir uno se apagan los otros; otra vez sobre el mismo, vuelve al normal */
+const LSTY={s_back:['backEdges',()=>!!S.backEdges],s_hgeo:['hidGeo',()=>!!S.hidGeo],v_hidden:['showHidden',()=>!!S.topoT],s_tri:['triView',()=>!!S.triView]};
+function lineSet(k){const L0=LSTY[k];if(!L0) return;const was=L0[1]();for(const q of Object.values(LSTY)) if(q[1]()) try{toggleOpt(q[0]);}catch(e){}if(!was) try{toggleOpt(L0[0]);}catch(e){}try{syncTbState();}catch(e){}try{if(App.tool==='extrude'&&Tools.cur&&Tools.cur.f==null) Tools.cur.nf=facetMode();}catch(e){}D();}
+function exLines(arr){for(const it of arr) if(it&&LSTY[it.k]) it.f=()=>lineSet(it.k);return arr;}
+{const V0=MENUS.view;MENUS.view=()=>exLines(V0());}
+STY_C.length=0;STY_C.push(['backEdges',()=>!!S.backEdges,'s_back'],['hidGeo',()=>!!S.hidGeo,'s_hgeo'],['showHidden',()=>!!S.topoT,'v_hidden'],['triView',()=>!!S.triView,'s_tri']);
 /* ===== v0.161.4: al extruir, lo nuevo hereda la pintura y el acabado de la cara que empujas (antes las paredes y, a veces, la tapa salían con el material por defecto) ===== */
 {const cen=(m,F)=>{const c=new V3();for(const v of F.loops[0]) c.add(m.pos(v));return c.multiplyScalar(1/F.loops[0].length);};
  const wrap=k=>{const C=CMDS[k];if(!C||C._mc) return;const ap=C.apply;C._mc=1;C.apply=(m,p)=>{let src=[],ids=null;
@@ -21181,6 +21212,321 @@ function quadAt(cx,cy){if(!S.topoT||S.triView||App.mode!=='edit'||S.faceStyle===
  App.hist.exec('quadf',{f:[tag]});return true;}catch(e){console.warn(e);return false;}}
 cv.addEventListener('pointerdown',e=>{if(e.button!==0||!S.topoT||S.triView||App.mode!=='edit') return;if(!['select','extrude'].includes(App.tool)) return;if(App.tool==='extrude'){const T=Tools.cur;if(!T||T.f!=null||T.ln) return;}quadAt(e.clientX,e.clientY);},true);
 try{OPT_X.extrude=[['Ctrl','x_ext_facet'],...(OPT_X.extrude||[])];}catch(e){}
+/* =====================================================================================
+   v0.162.0 · MECANIZADO: preparar un grupo para imprimirlo en 3D, y exportar STL, 3MF y OBJ
+   - Trabaja sobre una copia: el grupo original no se toca. El resultado es un grupo nuevo, la «bandeja».
+   - Piezas: cada sólido suelto que hay dentro del grupo (también dentro de sus subgrupos).
+   - Uniones: se meten una en otra · cara con cara · tangentes · separadas (a menos de 2 mm impresos).
+   - Opciones por unión: Contacto plano (se recorta la que entra) · Encaje (tetón y agujero con holgura) ·
+     Pegar · Acercar (se mete un poco y se recorta) · Dejar. ⇄ cambia cuál entra en cuál.
+   ===================================================================================== */
+Object.assign(L,{
+ t_mecan:['Mecanizado','Mecanitzat','Machining'],
+ tt_mecan:['<b>Mecanizado</b><br>Prepara un grupo para <b>imprimirlo en 3D</b>: lo separa en piezas, mira cómo se une cada una con las demás (se meten una en otra, se tocan cara con cara, son tangentes o están sueltas) y te deja elegir cada unión: <b>contacto plano</b> (quedan a tope, para pegar) o <b>encaje</b> con holgura. Al final saca una <b>bandeja</b>: las piezas separadas, apoyadas por su cara plana mayor y a la escala de impresión, listas para exportar en STL o 3MF. <b>El original no se toca.</b><br><b>Clic en un grupo</b> (o selecciónalo antes).','<b>Mecanitzat</b><br>Prepara un grup per a <b>imprimir-lo en 3D</b>: el separa en peces, mira com s’uneix cada una amb les altres (s’encaixen, es toquen cara amb cara, són tangents o estan soltes) i et deixa triar cada unió: <b>contacte pla</b> (queden a tope, per a apegar) o <b>encaix</b> amb folgança. Al final trau una <b>safata</b>: les peces separades, recolzades per la seua cara plana més gran i a l’escala d’impressió, a punt per a exportar en STL o 3MF. <b>L’original no es toca.</b><br><b>Clic en un grup</b> (o selecciona’l abans).','<b>Machining</b><br>Gets a group ready for <b>3D printing</b>: splits it into pieces, checks how each one meets the others (overlapping, face to face, tangent or loose) and lets you choose each joint: <b>flat contact</b> (butted, to glue) or a <b>fit</b> with clearance. Then it makes a <b>tray</b>: the pieces apart, lying on their largest flat face at print scale, ready to export as STL or 3MF. <b>The original is not touched.</b><br><b>Click a group</b> (or select it first).'],
+ h_mecan:['Mecanizado: clic en el grupo que quieres preparar para imprimir','Mecanitzat: clic en el grup que vols preparar per a imprimir','Machining: click the group to prepare for printing'],
+ x_mc_pick:['clic en un grupo: prepararlo para imprimir','clic en un grup: preparar-lo per a imprimir','click a group: get it ready to print'],
+ mc_title:['Mecanizado','Mecanitzat','Machining'],
+ mc_ctx:['Sal del grupo (Esc) para mecanizar: se trabaja con el grupo entero','Ix del grup (Esc) per a mecanitzar: es treballa amb el grup sencer','Leave the group (Esc) to machine: it works on the whole group'],
+ mc_nogroup:['Eso no es un grupo: agrupa antes las piezas','Això no és un grup: agrupa abans les peces','That is not a group: group the pieces first'],
+ mc_print:['Impresión','Impressió','Printing'],
+ mc_h:['Alto final','Alt final','Final height'],mc_h_tt:['Lo que medirá de alto el modelo impreso, en milímetros. De aquí sale la escala, y con ella la holgura, la profundidad y lo de «acercar» (todo va en milímetros de la pieza impresa).','El que farà d’alt el model imprés, en mil·límetres. D’ací ix l’escala, i amb ella la folgança, la profunditat i el «acostar» (tot va en mil·límetres de la peça impresa).','How tall the printed model will be, in millimetres. It sets the scale, and with it the clearance, depth and «move closer» (all in millimetres of the printed piece).'],
+ mc_hol:['Holgura','Folgança','Clearance'],mc_hol_tt:['Hueco que se deja alrededor del tetón en un encaje, por cada lado. Con PLA, 0,2 mm suele entrar justo; 0,3 mm, suelto.','Buit que es deixa al voltant del tetó en un encaix, per cada costat. Amb PLA, 0,2 mm sol entrar just; 0,3 mm, solt.','Gap left around the peg in a fit, on each side. With PLA, 0.2 mm is usually snug; 0.3 mm, loose.'],
+ mc_dep:['Profundidad','Profunditat','Depth'],mc_dep_tt:['Lo que entra el tetón de un encaje en la otra pieza. Si la pieza entraba más (un cuello muy largo dentro de la cabeza), se acorta a esta medida.','El que entra el tetó d’un encaix en l’altra peça. Si la peça entrava més (un coll molt llarg dins del cap), s’acurta a aquesta mida.','How far a fit’s peg goes into the other piece. If the piece went in further (a long neck inside the head), it is shortened to this.'],
+ mc_near:['Acercar','Acostar','Close in'],mc_near_tt:['En las uniones tangentes o separadas: cuánto se mete una pieza en la otra antes de recortarla, para que salga una cara de apoyo donde pegar.','En les unions tangents o separades: quant es fica una peça en l’altra abans de retallar-la, perquè isca una cara de suport on apegar.','For tangent or separated joints: how far one piece is pushed into the other before trimming, so there is a face to glue.'],
+ mc_bed:['Cama','Llit','Bed'],mc_bed_tt:['Tamaño de la cama de la impresora (ancho × fondo). Las piezas se reparten en ella; si no caben, sale otra cama al lado.','Mida del llit de la impressora (ample × fons). Les peces s’hi reparteixen; si no hi caben, ix un altre llit al costat.','Printer bed size (width × depth). The pieces are laid out on it; if they do not fit, another bed is added beside it.'],
+ mc_scale:['escala','escala','scale'],mc_pieces:['{n} piezas','{n} peces','{n} pieces'],
+ mc_joints:['Uniones','Unions','Joints'],mc_an:['Mirando cómo se unen las piezas… {p} %','Mirant com s’uneixen les peces… {p} %','Checking how the pieces meet… {p} %'],
+ mc_nojoint:['Ninguna pieza toca a otra','Cap peça en toca una altra','No piece touches another'],
+ mc_ty_pen:['se meten','s’encaixen','overlap'],mc_ty_con:['cara con cara','cara amb cara','face to face'],mc_ty_tan:['tangentes','tangents','tangent'],mc_ty_sep:['a {d} mm','a {d} mm','{d} mm apart'],
+ mc_ty_pen_tt:['Una pieza se mete dentro de la otra: hay que recortar o encajar.','Una peça es fica dins de l’altra: cal retallar o encaixar.','One piece goes inside the other: trim or fit.'],
+ mc_ty_con_tt:['Se tocan cara con cara, sin meterse: se pegan tal cual.','Es toquen cara amb cara, sense ficar-se: s’apeguen tal qual.','They touch face to face, without overlapping: glue as is.'],
+ mc_ty_tan_tt:['Solo se tocan en un punto o en una línea: no hay cara donde pegar. Acércalas, o arréglalo tú en el modelo.','Només es toquen en un punt o en una línia: no hi ha cara on apegar. Acosta-les, o arregla-ho tu en el model.','They only touch at a point or along a line: there is no face to glue. Close them in, or fix it in the model.'],
+ mc_ty_sep_tt:['No llegan a tocarse: queda una rendija. Acércalas, o arréglalo tú en el modelo.','No arriben a tocar-se: queda una escletxa. Acosta-les, o arregla-ho tu en el model.','They do not quite touch: there is a gap. Close them in, or fix it in the model.'],
+ mc_o_plano:['Contacto plano','Contacte pla','Flat contact'],mc_o_plano_tt:['<b>Contacto plano</b><br>La pieza que se recorta pierde lo que estaba dentro de la otra: quedan a tope, sin meterse, para pegarlas. Con <b>⇄</b> eliges cuál se recorta.','<b>Contacte pla</b><br>La peça que es retalla perd el que estava dins de l’altra: queden a tope, sense ficar-se, per a apegar-les. Amb <b>⇄</b> tries quina es retalla.','<b>Flat contact</b><br>The trimmed piece loses what was inside the other: they are butted, not overlapping, ready to glue. <b>⇄</b> chooses which is trimmed.'],
+ mc_o_enc:['Encaje','Encaix','Fit'],mc_o_enc_tt:['<b>Encaje</b><br>La pieza que entra se queda con un tetón de la profundidad elegida, y la otra recibe el agujero con la holgura. Con <b>⇄</b> eliges cuál entra en cuál.','<b>Encaix</b><br>La peça que entra es queda amb un tetó de la profunditat triada, i l’altra rep el forat amb la folgança. Amb <b>⇄</b> tries quina entra en quina.','<b>Fit</b><br>The entering piece keeps a peg of the chosen depth, and the other gets the hole with the clearance. <b>⇄</b> chooses which goes into which.'],
+ mc_o_peg:['Pegar','Apegar','Glue'],mc_o_peg_tt:['Se imprimen tal cual y se pegan por la cara que comparten.','S’imprimeixen tal qual i s’apeguen per la cara que comparteixen.','Printed as they are and glued on the shared face.'],
+ mc_o_acer:['Acercar','Acostar','Close in'],mc_o_acer_tt:['<b>Acercar</b><br>Mete la pieza que se mueve en la otra lo que diga «Acercar» y la recorta en contacto plano: sale una cara de apoyo para pegar. Con <b>⇄</b> eliges cuál se mueve.','<b>Acostar</b><br>Fica la peça que es mou en l’altra el que diga «Acostar» i la retalla en contacte pla: ix una cara de suport per a apegar. Amb <b>⇄</b> tries quina es mou.','<b>Close in</b><br>Pushes the moving piece into the other by «Close in» and trims it flat: you get a face to glue. <b>⇄</b> chooses which one moves.'],
+ mc_o_dej:['Dejar','Deixar','Leave'],mc_o_dej_tt:['No se toca: queda el aviso y lo arreglas tú en el modelo.','No es toca: queda l’avís i ho arregles tu en el model.','Left alone: the warning stays and you fix it in the model.'],
+ mc_swap_tt:['<b>⇄</b> Cambia cuál entra, cuál se recorta o cuál se mueve','<b>⇄</b> Canvia quina entra, quina es retalla o quina es mou','<b>⇄</b> Swaps which enters, which is trimmed or which moves'],
+ mc_r_cut:['se recorta {a}','es retalla {a}','{a} is trimmed'],mc_r_into:['{a} entra en {b}','{a} entra en {b}','{a} goes into {b}'],mc_r_move:['se mueve {a}','es mou {a}','{a} moves'],
+ mc_warn:['Avisos','Avisos','Warnings'],mc_float:['{a} no toca ninguna pieza','{a} no toca cap peça','{a} touches no piece'],mc_thin:['{a} queda muy fina: {d} mm','{a} queda molt fina: {d} mm','{a} is very thin: {d} mm'],mc_open:['{a} no es un sólido cerrado: va tal cual, sin recortes','{a} no és un sòlid tancat: va tal qual, sense retalls','{a} is not a closed solid: goes as is, untrimmed'],mc_big:['{a} no cabe en la cama','{a} no cap en el llit','{a} does not fit on the bed'],mc_fail:['No se pudo recortar {a} con {b}: quedan como estaban','No s’ha pogut retallar {a} amb {b}: queden com estaven','Could not trim {a} with {b}: left as they were'],
+ mc_crack:['{a}: quedan grietas pequeñas en la malla; tu programa de impresión las cierra solo al cargarla','{a}: queden escletxes xicotetes en la malla; el teu programa d’impressió les tanca sol en carregar-la','{a}: small cracks remain in the mesh; your slicer closes them when loading'],
+ mc_tray:['Crear bandeja','Crear safata','Make tray'],mc_tray_tt:['Hace un grupo nuevo, al lado del modelo, con las piezas ya mecanizadas: separadas, apoyadas por su cara plana mayor y repartidas en la cama, a la escala de impresión. El original no se toca.','Fa un grup nou, al costat del model, amb les peces ja mecanitzades: separades, recolzades per la seua cara plana més gran i repartides en el llit, a l’escala d’impressió. L’original no es toca.','Makes a new group beside the model with the machined pieces: apart, lying on their largest flat face and laid out on the bed at print scale. The original is not touched.'],
+ mc_work:['Mecanizando… {i}/{n}','Mecanitzant… {i}/{n}','Machining… {i}/{n}'],mc_done:['Bandeja lista: {n} piezas en {b} cama(s) · escala 1:{s}','Safata llesta: {n} peces en {b} llit(s) · escala 1:{s}','Tray ready: {n} pieces on {b} bed(s) · scale 1:{s}'],
+ mc_tray_name:['Bandeja','Safata','Tray'],mc_piece:['Pieza','Peça','Piece'],mc_close_tt:['Cerrar el panel','Tancar el panell','Close the panel'],
+ mc_exp_tt:['Exporta la bandeja (o, si aún no la has hecho, el grupo tal cual) en milímetros, para tu programa de impresión.','Exporta la safata (o, si encara no l’has feta, el grup tal qual) en mil·límetres, per al teu programa d’impressió.','Exports the tray (or, if you have not made it yet, the group as it is) in millimetres, for your slicer.'],
+ cmd_mecan:['Mecanizado','Mecanitzat','Machining'],
+ e_stl:['STL para imprimir','STL per a imprimir','STL for printing'],e_3mf:['3MF para imprimir (con colores)','3MF per a imprimir (amb colors)','3MF for printing (with colours)'],e_obj:['OBJ con colores','OBJ amb colors','OBJ with colours'],
+ md_e_stl:['Lo seleccionado (o todo, si no hay nada seleccionado) como malla de triángulos en milímetros. Lo abre cualquier programa de impresión 3D (Cura, PrusaSlicer, Bambu Studio…). Sin color.','El seleccionat (o tot, si no hi ha res seleccionat) com a malla de triangles en mil·límetres. L’obri qualsevol programa d’impressió 3D (Cura, PrusaSlicer, Bambu Studio…). Sense color.','The selection (or everything, if nothing is selected) as a triangle mesh in millimetres. Any 3D printing program opens it (Cura, PrusaSlicer, Bambu Studio…). No colour.'],
+ md_e_3mf:['Lo seleccionado (o todo) en milímetros, con el color de cada cara y cada pieza por separado, en un solo archivo. Es el formato que prefieren los programas de impresión modernos.','El seleccionat (o tot) en mil·límetres, amb el color de cada cara i cada peça per separat, en un sol arxiu. És el format que prefereixen els programes d’impressió moderns.','The selection (or everything) in millimetres, with each face’s colour and each piece separate, in a single file. Modern slicers prefer it.'],
+ md_e_obj:['Lo seleccionado (o todo) con sus colores (un .zip con el .obj y su .mtl), para llevarlo a otros programas 3D.','El seleccionat (o tot) amb els seus colors (un .zip amb l’.obj i el seu .mtl), per a portar-lo a altres programes 3D.','The selection (or everything) with its colours (a .zip with the .obj and its .mtl), for other 3D programs.'],
+ exp_none:['No hay nada que exportar','No hi ha res a exportar','Nothing to export'],exp_done:['Exportado: {n} triángulos','Exportat: {n} triangles','Exported: {n} triangles'],exp_ctx:['Sal del grupo (Esc) para exportar','Ix del grup (Esc) per a exportar','Leave the group (Esc) to export']});
+ICON.mecan='<svg class="i2" viewBox="0 0 24 24"><path class="i-f" stroke="none" d="M3.5 15.5l5-2.5 5 2.5-5 2.5z"/><path class="i-bf" stroke="none" style="fill-opacity:.7" d="M3.5 15.5v3l5 2.5v-3zM13.5 15.5v3l-5 2.5v-3z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M3.5 15.5l5-2.5 5 2.5-5 2.5zM3.5 15.5v3l5 2.5 5-2.5v-3M8.5 18v3"/><path style="fill:var(--icr);fill-opacity:.18;stroke:var(--icr);stroke-width:1.5px;stroke-linejoin:round" d="M12 6.5l4.5-2.25L21 6.5v5l-4.5 2.25L12 11.5z"/><path fill="none" style="stroke:var(--icr)" stroke-width="1.5" stroke-linejoin="round" d="M12 6.5l4.5 2.25L21 6.5M16.5 8.75v5"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1.6 1.8" d="M10.6 12.6l2.6-1.5"/></svg>';
+ICON.t_mecan=ICON.mecan;
+
+/* ---------- geometría de apoyo ---------- */
+const MCG={
+ sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+ crs:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len:a=>Math.hypot(a[0],a[1],a[2]),nrm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l];},
+ newell(P){let x=0,y=0,z=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];x+=(a[1]-b[1])*(a[2]+b[2]);y+=(a[2]-b[2])*(a[0]+b[0]);z+=(a[0]-b[0])*(a[1]+b[1]);}return [x,y,z];},
+ /* un polígono plano (de la booleana puede salir cóncavo) en triángulos */
+ tris(P){if(P.length<3) return [];if(P.length===3) return [P];const nn=MCG.newell(P),L=MCG.len(nn);if(L<1e-12) return [];const n=MCG.mul(nn,1/L);
+  let cv=true;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],c=P[(i+2)%P.length];if(MCG.dot(MCG.crs(MCG.sub(b,a),MCG.sub(c,b)),n)<-1e-9){cv=false;break;}}
+  if(cv){const o=[];for(let i=1;i+1<P.length;i++) o.push([P[0],P[i],P[i+1]]);return o;}
+  const up=Math.abs(n[2])<.9?[0,0,1]:[1,0,0],u=MCG.nrm(MCG.crs(up,n)),v=MCG.crs(n,u);let T=[];try{T=THREE.ShapeUtils.triangulateShape(P.map(p=>new THREE.Vector2(MCG.dot(p,u),MCG.dot(p,v))),[]);}catch(e){T=[];}
+  return T.map(([a,b,c])=>{const t=[P[a],P[b],P[c]];return MCG.dot(MCG.crs(MCG.sub(t[1],t[0]),MCG.sub(t[2],t[0])),n)<0?[t[0],t[2],t[1]]:t;});},
+ polysTris:P=>P.flatMap(p=>MCG.tris(p)),
+ vol(T){let v=0;for(const [a,b,c] of T) v+=MCG.dot(a,MCG.crs(b,c));return v/6;},
+ cen(T){let v=0,c=[0,0,0];for(const [a,b,d] of T){const w=MCG.dot(a,MCG.crs(b,d));v+=w;c=MCG.add(c,MCG.mul(MCG.add(MCG.add(a,b),d),w/4));}return Math.abs(v)>1e-12?MCG.mul(c,1/v):null;},
+ area(T){let s=0;for(const [a,b,c] of T) s+=MCG.len(MCG.crs(MCG.sub(b,a),MCG.sub(c,a)))/2;return s;},
+ bb(T){const b=[1e18,1e18,1e18,-1e18,-1e18,-1e18];for(const t of T) for(const p of t) for(let k=0;k<3;k++){if(p[k]<b[k]) b[k]=p[k];if(p[k]>b[k+3]) b[k+3]=p[k];}return b;},
+ bbOv(a,b,g){for(let k=0;k<3;k++) if(a[k]-g>b[k+3]||b[k]-g>a[k+3]) return false;return true;},
+ bbIn(a,b){let m=1e18;for(let k=0;k<3;k++) m=Math.min(m,Math.min(a[k+3],b[k+3])-Math.max(a[k],b[k]));return m;},
+ /* punto más cercano de un triángulo (Ericson) */
+ cpt(p,a,b,c){const ab=MCG.sub(b,a),ac=MCG.sub(c,a),ap=MCG.sub(p,a),d1=MCG.dot(ab,ap),d2=MCG.dot(ac,ap);if(d1<=0&&d2<=0) return a;
+  const bp=MCG.sub(p,b),d3=MCG.dot(ab,bp),d4=MCG.dot(ac,bp);if(d3>=0&&d4<=d3) return b;const vc=d1*d4-d3*d2;if(vc<=0&&d1>=0&&d3<=0) return MCG.add(a,MCG.mul(ab,d1/(d1-d3)));
+  const cp=MCG.sub(p,c),d5=MCG.dot(ab,cp),d6=MCG.dot(ac,cp);if(d6>=0&&d5<=d6) return c;const vb=d5*d2-d1*d6;if(vb<=0&&d2>=0&&d6<=0) return MCG.add(a,MCG.mul(ac,d2/(d2-d6)));
+  const va=d3*d6-d5*d4;if(va<=0&&(d4-d3)>=0&&(d5-d6)>=0) return MCG.add(b,MCG.mul(MCG.sub(c,b),(d4-d3)/((d4-d3)+(d5-d6))));const dn=1/(va+vb+vc);return MCG.add(a,MCG.add(MCG.mul(ab,vb*dn),MCG.mul(ac,vc*dn)));},
+ /* área común de dos triángulos de un mismo plano */
+ ovArea(t1,t2,n){const up=Math.abs(n[2])<.9?[0,0,1]:[1,0,0],u=MCG.nrm(MCG.crs(up,n)),v=MCG.crs(n,u),P=t=>t.map(p=>[MCG.dot(p,u),MCG.dot(p,v)]),ccw=q=>{const a=(q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0]);return a<0?[q[0],q[2],q[1]]:q;};
+  let S=ccw(P(t1));const C=ccw(P(t2));for(let i=0;i<3&&S.length;i++){const a=C[i],b=C[(i+1)%3],side=p=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);const O=[];
+   for(let j=0;j<S.length;j++){const p=S[j],q=S[(j+1)%S.length],sp=side(p),sq=side(q);if(sp>=0) O.push(p);if((sp>=0)!==(sq>=0)){const t=sp/(sp-sq);O.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]);}}S=O;}
+  let A=0;for(let i=0;i<S.length;i++){const p=S[i],q=S[(i+1)%S.length];A+=p[0]*q[1]-q[0]*p[1];}return Math.abs(A)/2;},
+ /* desplazar un sólido hacia fuera la distancia t (cada vértice, para que sus caras se muevan t): exacto en piezas convexas, aproximado en las demás */
+ offset(polys,t){const K=p=>p.map(x=>Math.round(x*500)).join(),NV=new Map();
+  for(const P of polys){const nn=MCG.newell(P),L=MCG.len(nn);if(L<1e-12) continue;const n=MCG.mul(nn,1/L);for(const p of P){const k=K(p);let a=NV.get(k);if(!a) NV.set(k,a=[]);if(!a.some(q=>MCG.dot(q,n)>0.999)) a.push(n);}}
+  const D=new Map();for(const [k,N] of NV){let A=[[1e-6,0,0],[0,1e-6,0],[0,0,1e-6]],b=[0,0,0];for(const n of N) for(let i=0;i<3;i++){b[i]+=n[i]*t;for(let j=0;j<3;j++) A[i][j]+=n[i]*n[j];}
+   const det=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]),d0=det(A);
+   if(Math.abs(d0)<1e-14){D.set(k,MCG.mul(N[0],t));continue;}const col=(i)=>A.map((r,ri)=>r.map((x,ci)=>ci===i?b[ri]:x));let d=[det(col(0))/d0,det(col(1))/d0,det(col(2))/d0];
+   const L=MCG.len(d);if(L>4*Math.abs(t)) d=MCG.mul(d,4*Math.abs(t)/L);D.set(k,d);}
+  return polys.map(P=>P.map(p=>MCG.add(p,D.get(K(p))||[0,0,0])));}
+};
+const MEC={st:null,el:null,hl:null,busy:false};
+/* ---------- piezas del grupo: cada sólido suelto, en coordenadas del mundo ---------- */
+function mcPieces(m,iid){const I=m.ins.get(iid);if(!I) return null;const defs=m.defs,out=[];
+ const leaf=(src,M,name,depth)=>{if(depth>24) return;const flip=MX.det(M)<0,tm=new Model();tm._noGC=true;const map=new Map(),nv=v=>{if(!map.has(v)){const q=MX.ap(M,src.v.get(v));map.set(v,tm.vertex(q.x,q.y,q.z));}return map.get(v);};
+  for(const e of src.e.values()) if(e.faces.size) tm._cpE(e,nv(e.a),nv(e.b));for(const f of src.f.values()){const Lp=f.loops.map(l=>l.map(nv));tm._cpF(f,flip?Lp.map(l=>l.slice().reverse()):Lp);}
+  if(tm.f.size){const seen=new Set();let k=0;for(const f0 of tm.f.keys()){if(seen.has(f0)) continue;const comp=[],st=[f0];seen.add(f0);
+    while(st.length){const id=st.pop();comp.push(id);const F=tm.f.get(id);for(const eid of F.edges){const e=tm.e.get(eid);if(!e) continue;for(const g of e.faces) if(!seen.has(g)){seen.add(g);st.push(g);}}}
+    const T=[],TM=[],cnt=new Map();let closed=true;const CS=new Set(comp);
+    for(const id of comp){const F=tm.f.get(id);let tr=[];try{tr=triFace(tm,F);}catch(x){tr=[];}const mk=F.mat?JSON.stringify(F.mat):'';for(const t of tr){const q=t.map(p=>[p.x,p.y,p.z]);T.push(q);TM.push(F.mat||null);cnt.set(mk,(cnt.get(mk)||0)+MCG.area([q]));}
+     for(const eid of F.edges){const e=tm.e.get(eid);if(!e||[...e.faces].filter(g=>CS.has(g)).length!==2) closed=false;}}
+    if(!T.length) continue;let v=MCG.vol(T);if(v<0){for(const t of T){const x=t[1];t[1]=t[2];t[2]=x;}v=-v;}
+    let dm='',bm=-1;for(const [k2,a] of cnt) if(a>bm){bm=a;dm=k2;}
+    k++;out.push({name:name||t('mc_piece'),k,T,TM,mat:dm?JSON.parse(dm):null,vol:v,closed:closed&&v>1e-6,bb:MCG.bb(T)});}}
+  for(const j of src.ins.values()){const DJ=defs.get(j.def);if(DJ&&DJ.model) leaf(DJ.model,MX.mul(M,j.m),DJ.name||name,depth+1);}};
+ const D=defs.get(I.def);if(!D||!D.model) return null;leaf(D.model,I.m,D.name,0);
+ /* nombres: si se repiten, con número */const cnt=new Map();for(const p of out) cnt.set(p.name,(cnt.get(p.name)||0)+1);const idx=new Map();out.forEach((p,i)=>{p.id=i;if(cnt.get(p.name)>1){const n=(idx.get(p.name)||0)+1;idx.set(p.name,n);p.label=p.name+' #'+n;}else p.label=p.name;p.col=(p.mat&&p.mat.c)||'#c9c2b6';
+  /* planos y pinturas de la pieza (para devolver el color después de recortar) */const PL=[];p.T.forEach((t,i)=>{const nn=MCG.newell(t),L=MCG.len(nn);if(L<1e-12) return;const n=MCG.mul(nn,1/L),d=MCG.dot(n,t[0]);if(!PL.some(q=>MCG.dot(q.n,n)>0.9995&&Math.abs(q.d-d)<0.05&&JSON.stringify(q.mat)===JSON.stringify(p.TM[i]))) PL.push({n,d,mat:p.TM[i]});});p.PL=PL;});
+ return out;}
+/* ---------- análisis de cada pareja ---------- */
+async function mcAnalyze(P,prog){const N=P.length;let diag=0;{const b=[1e18,1e18,1e18,-1e18,-1e18,-1e18];for(const p of P) for(let k=0;k<3;k++){b[k]=Math.min(b[k],p.bb[k]);b[k+3]=Math.max(b[k+3],p.bb[k+3]);}diag=Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2]);}
+ const R=Math.max(1,diag*0.03),pairs=[];for(let i=0;i<N;i++) for(let j=i+1;j<N;j++) if(MCG.bbOv(P[i].bb,P[j].bb,R)) pairs.push([i,j]);
+ const res=[];let t0=performance.now();
+ for(let q=0;q<pairs.length;q++){const [i,j]=pairs[q],A=P[i],B=P[j],r={a:i,b:j,vol:0,area:0,d:Infinity,pa:null,pb:null};
+  if(performance.now()-t0>40){prog&&prog(q/pairs.length);await new Promise(res2=>setTimeout(res2,0));t0=performance.now();}
+  try{/* ¿se meten? */if(A.closed&&B.closed&&MCG.bbIn(A.bb,B.bb)>Math.max(0.01,diag*1e-5)){const X=CSG.intersect(A.T,B.T);if(X&&X.length){const v=MCG.vol(MCG.polysTris(X));if(v>Math.max(1e-3,1e-4*Math.min(A.vol,B.vol))) r.vol=v;}}}catch(e){console.warn('mc pen',e);}
+  if(!r.vol){/* ¿cara con cara? */const ov=[Math.max(A.bb[0],B.bb[0])-0.1,Math.max(A.bb[1],B.bb[1])-0.1,Math.max(A.bb[2],B.bb[2])-0.1,Math.min(A.bb[3],B.bb[3])+0.1,Math.min(A.bb[4],B.bb[4])+0.1,Math.min(A.bb[5],B.bb[5])+0.1];
+   const near=T=>T.filter(t=>MCG.bbOv(MCG.bb([t]),ov,0));const TA=near(A.T),TB=near(B.T),pl=T=>T.map(t=>{const nn=MCG.newell(t),L=MCG.len(nn);if(L<1e-12) return null;const n=MCG.mul(nn,1/L);return {t,n,d:MCG.dot(n,t[0])};}).filter(Boolean);
+   const PA=pl(TA),PB=pl(TB);let ar=0;for(const x of PA) for(const y of PB){if(MCG.dot(x.n,y.n)>-0.9995||Math.abs(x.d+y.d)>0.05) continue;ar+=MCG.ovArea(x.t,y.t,x.n);}r.area=ar;
+   /* distancia más corta (vértices contra triángulos, en los dos sentidos) */if(ar<=1e-3){const ex=[ov[0]-R,ov[1]-R,ov[2]-R,ov[3]+R,ov[4]+R,ov[5]+R],nearR=T=>T.filter(t=>MCG.bbOv(MCG.bb([t]),ex,0));const TA2=nearR(A.T),TB2=nearR(B.T);
+    const scan=(V,T,sw)=>{const seen=new Set();for(const t of V) for(const p of t){const k=p.join();if(seen.has(k)) continue;seen.add(k);for(const [a,b,c] of T){const cp=MCG.cpt(p,a,b,c),d=MCG.len(MCG.sub(p,cp));if(d<r.d){r.d=d;r.pa=sw?cp:p;r.pb=sw?p:cp;}}}};
+    if(TA2.length&&TB2.length){scan(TA2,TB2,false);scan(TB2,TA2,true);}}}
+  if(r.vol||r.area>1e-3||r.d<R) res.push(r);}
+ prog&&prog(1);return res;}
+/* ---------- tipos según la escala ---------- */
+function mcClassify(st){const s=st.s,J=[],P=st.P,old=new Map((st.J||[]).map(j=>[j.a+'-'+j.b,j]));
+ for(const r of st.R){let ty=null;if(r.vol) ty='pen';else if(r.area>Math.max(1e-3,1e-6*Math.min(MCG.area(P[r.a].T),MCG.area(P[r.b].T)))) ty='con';else if(r.d*s<0.03) ty='tan';else if(r.d*s<2) ty='sep';if(!ty) continue;
+  const o=old.get(r.a+'-'+r.b),small=P[r.a].vol<=P[r.b].vol?r.a:r.b,open=!P[r.a].closed||!P[r.b].closed;
+  let opt=o&&o.ty===ty?o.opt:(ty==='pen'?'plano':ty==='con'?'pegar':'acer');if(open&&opt!=='pegar') opt='dejar';
+  J.push({a:r.a,b:r.b,ty,opt,m:o&&o.ty===ty?o.m:small,r,open});}
+ st.J=J;const W=[];const touched=new Set();for(const j of J){touched.add(j.a);touched.add(j.b);}
+ for(const p of P){if(P.length>1&&!touched.has(p.id)) W.push(t('mc_float').replace('{a}',p.label));if(!p.closed) W.push(t('mc_open').replace('{a}',p.label));const b=p.bb,mn=Math.min(b[3]-b[0],b[4]-b[1],b[5]-b[2])*s;if(mn<1.2) W.push(t('mc_thin').replace('{a}',p.label).replace('{d}',mn.toFixed(1)));}
+ st.W=W;}
+/* ---------- recortes ---------- */
+function mcMatOf(p,P){const nn=MCG.newell(P),L=MCG.len(nn);if(L<1e-12) return p.mat;const n=MCG.mul(nn,1/L),d=MCG.dot(n,P[0]);for(const q of p.PL) if(MCG.dot(q.n,n)>0.9995&&Math.abs(q.d-d)<0.05) return q.mat;return p.mat;}
+async function mcRun(st,prog){const P=st.P.map(p=>({...p,G:p.T.map(t=>t.map(q=>q.slice()))})),s=st.s,W=[],T=p=>MCG.polysTris(p.G);let i=0;
+ const csg=(op,a,b)=>{const r=CSG[op](a,b);if(!r) throw new Error('csg');return r;};
+ for(const j of st.J){prog&&prog(++i,st.J.length);await new Promise(r=>setTimeout(r,0));if(j.open||j.opt==='pegar'||j.opt==='dejar') continue;
+  const M=P[j.m],H=P[j.m===j.a?j.b:j.a];
+  try{
+   if(j.opt==='acer'){/* la que se mueve entra en la otra lo de «Acercar» y se recorta a tope */const r=j.r,pa=j.m===j.a?r.pa:r.pb,pb=j.m===j.a?r.pb:r.pa;let dir=pa&&pb?MCG.sub(pb,pa):null;const dl=dir?MCG.len(dir):0;
+    if(!dir||dl<1e-6){const c=MCG.cen(T(M))||[0,0,0];dir=pb?MCG.sub(pb,c):[0,0,-1];}dir=MCG.nrm(dir);const mv=MCG.mul(dir,dl+st.near/s);M.G=M.G.map(t=>t.map(p=>MCG.add(p,mv)));M.PL=M.PL.map(q=>({...q,d:q.d+MCG.dot(q.n,mv)}));
+    const r2=csg('subtract',T(M),T(H));if(MCG.vol(MCG.polysTris(r2))>1e-3) M.G=r2;continue;}
+   if(j.opt==='plano'){const r2=csg('subtract',T(M),T(H));if(MCG.vol(MCG.polysTris(r2))>1e-3*Math.max(1e-6,M.vol)) M.G=r2;else H.G=csg('subtract',T(H),T(M));continue;}
+   if(j.opt==='enc'){const TM=T(M),TH=T(H),C=csg('intersect',TM,TH),TC=MCG.polysTris(C);if(MCG.vol(TC)<1e-3){M.G=csg('subtract',TM,TH);continue;}
+    let ax=null;{const cC=MCG.cen(TC),cM=MCG.cen(TM),cH=MCG.cen(TH);if(cC&&cM&&MCG.len(MCG.sub(cC,cM))>1e-6) ax=MCG.nrm(MCG.sub(cC,cM));else if(cH&&cM&&MCG.len(MCG.sub(cH,cM))>1e-6) ax=MCG.nrm(MCG.sub(cH,cM));else ax=[0,0,1];}
+    let s0=1e18,s1=-1e18;for(const t of TC) for(const p of t){const x=MCG.dot(p,ax);s0=Math.min(s0,x);s1=Math.max(s1,x);}const dep=Math.min(st.dep/s,s1-s0),cut=s0+dep;
+    let TM2=TM;if(cut<s1-1e-6){/* lo que entra más allá de la profundidad se quita: caja (en el eje) desde ese nivel hacia dentro */const bbU=MCG.bb(TM.concat(TH)),c=[(bbU[0]+bbU[3])/2,(bbU[1]+bbU[4])/2,(bbU[2]+bbU[5])/2],Rr=Math.hypot(bbU[3]-bbU[0],bbU[4]-bbU[1],bbU[5]-bbU[2])+1;
+     const up=Math.abs(ax[2])<.9?[0,0,1]:[1,0,0],u=MCG.nrm(MCG.crs(up,ax)),v=MCG.crs(ax,u),o=MCG.add(c,MCG.mul(ax,cut-MCG.dot(c,ax))),Pt=(a,b,h)=>MCG.add(MCG.add(MCG.add(o,MCG.mul(u,a*Rr)),MCG.mul(v,b*Rr)),MCG.mul(ax,h*2*Rr));
+     const q0=[Pt(-1,-1,0),Pt(1,-1,0),Pt(1,1,0),Pt(-1,1,0)],q1=[Pt(-1,-1,1),Pt(1,-1,1),Pt(1,1,1),Pt(-1,1,1)],BX=[[q0[0],q0[3],q0[2],q0[1]],[q1[0],q1[1],q1[2],q1[3]],[q0[0],q0[1],q1[1],q1[0]],[q0[1],q0[2],q1[2],q1[1]],[q0[2],q0[3],q1[3],q1[2]],[q0[3],q0[0],q1[0],q1[3]]];
+     const K=csg('intersect',TH,MCG.polysTris(BX));if(K.length){const r2=csg('subtract',TM,MCG.polysTris(K));if(MCG.vol(MCG.polysTris(r2))>1e-3){M.G=r2;TM2=MCG.polysTris(r2);}}}
+    const PEG=csg('intersect',TM2,TH);if(PEG.length){const HOLE=MCG.offset(PEG.map(p=>MCG.tris(p)).flat(),st.hol/s);H.G=csg('subtract',TH,MCG.polysTris(HOLE));}continue;}
+  }catch(e){console.warn('mc',e);W.push(t('mc_fail').replace('{a}',M.label).replace('{b}',H.label));}}
+ return {P,W};}
+/* ---------- la bandeja: piezas a escala, apoyadas por su cara plana mayor, repartidas en la cama ---------- */
+function mcTray(st,R){const s=st.s,gap=5,BW=st.bw,BD=st.bd,items=[],W=[];
+ for(const p of R.P){const polys=p.G.filter(q=>q.length>=3);if(!polys.length) continue;const TT=MCG.polysTris(polys);if(MCG.area(TT)<1e-6) continue;
+  /* cara de apoyo: la plana más grande que deja toda la pieza a un lado */const PL=[];for(const q of polys){const nn=MCG.newell(q),L=MCG.len(nn);if(L<1e-12) continue;const n=MCG.mul(nn,1/L),d=MCG.dot(n,q[0]),a=L/2;let e=PL.find(x=>MCG.dot(x.n,n)>0.9995&&Math.abs(x.d-d)<0.05);if(!e) PL.push(e={n,d,a:0});e.a+=a;}
+  PL.sort((x,y)=>y.a-x.a);const V=[];for(const q of polys) for(const v of q) V.push(v);let base=null;for(const c of PL.slice(0,12)){const tol=Math.max(0.05,0.002*Math.sqrt(c.a));if(V.every(v=>MCG.dot(c.n,v)<=c.d+tol)){base=c;break;}}
+  const qq=new THREE.Quaternion();if(base) qq.setFromUnitVectors(new V3(...base.n),new V3(0,0,-1));
+  const tr=v=>{const w=new V3(v[0],v[1],v[2]).applyQuaternion(qq);return [w.x,w.y,w.z];};const G2=polys.map(q=>q.map(tr)),bb=MCG.bb(G2.map(q=>q.slice(0,3)));
+  {let b2=[1e18,1e18,1e18,-1e18,-1e18,-1e18];for(const q of G2) for(const v of q) for(let k=0;k<3;k++){b2[k]=Math.min(b2[k],v[k]);b2[k+3]=Math.max(b2[k+3],v[k]);}bb.splice(0,6,...b2);}
+  items.push({p,G:G2,mats:polys.map(q=>mcMatOf(p,q)),bb:bb.map(x=>x*s),w:(bb[3]-bb[0])*s,d:(bb[4]-bb[1])*s});}
+ items.sort((a,b)=>b.d-a.d||b.w-a.w);let bed=0,x=gap,y=gap,row=0;const beds=[0];
+ for(const it of items){if(it.w>BW-2*gap||it.d>BD-2*gap) W.push(t('mc_big').replace('{a}',it.p.label));
+  if(x+it.w>BW-gap&&x>gap){x=gap;y+=row+gap;row=0;}if(y+it.d>BD-gap&&y>gap){bed++;beds.push(bed);x=gap;y=gap;row=0;}
+  const ox=(bed*(BW+30)+x-it.bb[0])/s,oy=(y-it.bb[1])/s,oz=-it.bb[2]/s;it.G=it.G.map(q=>q.map(v=>[v[0]+ox,v[1]+oy,v[2]+oz]));x+=it.w+gap;row=Math.max(row,it.d);}
+ /* cada pieza como un modelo: los trozos de cada color, por separado (así no se mezclan las pinturas) */
+ const pieces=items.map((it,k)=>{const pm=new Model();pm._noGC=true;const byM=new Map();it.G.forEach((q,i)=>{const mk=it.mats[i]?JSON.stringify(it.mats[i]):'';if(!byM.has(mk)) byM.set(mk,[]);byM.get(mk).push(q);});
+  for(const [mk,list] of byM){const pre=new Set(pm.f.keys());pm._preF=new Set(pm.f.keys());try{pm._addPolys(list);}catch(e){console.warn(e);}if(mk) for(const F of pm.f.values()) if(!pre.has(F.id)) F.mat=JSON.parse(mk);}
+  /* grietas de la booleana: se sueldan y se tapan (como «Reparar sólido») */try{let op=0;for(const e of pm.e.values()) if(e.faces.size===1) op++;if(op){const keep=new Map([...pm.f.values()].map(F=>[F.id,F.mat]));for(let rp=0;rp<3;rp++){pm.repairSolid([...pm.f.keys()]);let o2=0;for(const e of pm.e.values()) if(e.faces.size!==2) o2++;if(!o2) break;}const dm=it.p.mat?JSON.stringify(it.p.mat):'';for(const F of pm.f.values()) if(!keep.has(F.id)&&!F.mat&&dm) F.mat=JSON.parse(dm);}}catch(e){console.warn('mc repair',e);}
+  {let o3=0;for(const e of pm.e.values()) if(e.faces.size!==2) o3++;if(o3) W.push(t('mc_crack').replace('{a}',it.p.label));}
+  /* se cose a la escala del modelo (con más detalle) y después se reduce a la de impresión */for(const v of pm.v.values()){v.x*=s;v.y*=s;v.z*=s;}try{pm.rehash();}catch(e){}try{pm.renorm();}catch(e){for(const F of pm.f.values()) F.normal=pm.normalOf(F.loops[0]);}
+  return {name:(k+1)+' · '+it.p.label,json:pm.toJSON()};});
+ return {pieces,beds:beds.length,W};}
+CMDS.mecan={key:'cmd_mecan',apply:(m,p)=>{const tm=new Model();tm.defs=m.defs;
+  for(const pc of p.pieces){const pm=new Model();pm.fromJSON(pc.json);pm.defs=m.defs;const did=m.nid++;m.defs.set(did,{id:did,name:pc.name,kind:'group',model:pm});const iid=tm.nid++;tm.ins.set(iid,{id:iid,def:did,m:MX.I()});}
+  /* el contorno de cada cama, en líneas */for(let b=0;b<p.beds;b++){const x0=b*(p.bw+30),V=[[x0,0],[x0+p.bw,0],[x0+p.bw,p.bd],[x0,p.bd]].map(q=>tm.vertex(q[0],q[1],0));for(let i=0;i<4;i++) tm.edge(V[i],V[(i+1)%4]);}
+  const did=m.nid++;m.defs.set(did,{id:did,name:p.name,kind:'group',model:tm});const iid=m.nid++;m.ins.set(iid,{id:iid,def:did,m:MX.T(p.at[0],p.at[1],p.at[2]||0)});m._lastI=iid;}};
+/* ---------- resaltar las piezas de una unión ---------- */
+function mcHL(j){try{if(MEC.hl){scene.remove(MEC.hl);MEC.hl.traverse(o=>{o.geometry?.dispose?.();});MEC.hl=null;}if(!j||!MEC.st){D();return;}const g=new THREE.Group();
+  for(const [id,col] of [[j.m,0xff7a1a],[j.m===j.a?j.b:j.a,0x3aa0ff]]){const p=MEC.st.P[id];if(!p) continue;const pos=new Float32Array(p.T.length*9);p.T.forEach((t,i)=>t.forEach((q,k)=>pos.set(q,i*9+k*3)));const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(pos,3));
+   g.add(new THREE.Mesh(ge,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.42,depthTest:false,side:THREE.DoubleSide})));}
+  g.renderOrder=50;scene.add(g);MEC.hl=g;D();}catch(e){console.warn(e);}}
+/* ---------- panel ---------- */
+function mcClose(){MEC.st=null;mcHL(null);if(MEC.el) MEC.el.style.display='none';}
+async function mcOpen(iid){const m=App.model;if(App.ctx){toast(t('mc_ctx'));return;}const I=m.ins.get(iid);if(!I){toast(t('mc_nogroup'));return;}
+ const P=mcPieces(m,iid);if(!P||!P.length){toast(t('mc_nogroup'));return;}let hz=0;{let z0=1e18,z1=-1e18;for(const p of P){z0=Math.min(z0,p.bb[2]);z1=Math.max(z1,p.bb[5]);}hz=z1-z0;}
+ const prev=MEC.prm||{H:150,hol:0.2,dep:4,near:0.6,bw:220,bd:220};MEC.prm=prev;
+ const st=MEC.st={iid,name:(m.defs.get(I.def)||{}).name||t('mc_title'),P,hz,R:[],J:[],W:[],an:0,...prev,s:prev.H/Math.max(1e-6,hz),tray:null};mcPanel();
+ const R=await mcAnalyze(P,f=>{if(MEC.st!==st) return;st.an=f;mcPanel();});if(MEC.st!==st) return;st.R=R;st.an=1;mcClassify(st);mcPanel();}
+function mcSet(k,v){const st=MEC.st;if(!st) return;v=+String(v).replace(',','.');if(!isFinite(v)||v<=0) return;st[k]=v;MEC.prm[k]=v;if(k==='H'){st.s=v/Math.max(1e-6,st.hz);}mcClassify(st);mcPanel();}
+function mcPanel(){const st=MEC.st;let el=MEC.el;if(!st){if(el) el.style.display='none';return;}
+ if(!el){el=MEC.el=document.createElement('div');el.id='mecpanel';(cv.parentElement||document.body).appendChild(el);
+  el.addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(!b) return;ev.stopPropagation();const k=b.dataset.k,i=+b.dataset.i,st2=MEC.st;if(!st2) return;try{snd();}catch(x){}
+   if(k==='x'){mcClose();return;}if(k==='opt'){const j=st2.J[i];if(j){j.opt=b.dataset.v;mcPanel();mcHL(j);}return;}if(k==='sw'){const j=st2.J[i];if(j){j.m=j.m===j.a?j.b:j.a;mcPanel();mcHL(j);}return;}
+   if(k==='row'){const j=st2.J[i];MEC.cur=MEC.cur===i?null:i;mcHL(MEC.cur==null?null:j);mcPanel();return;}if(k==='tray'){mcMake();return;}if(k==='stl'||k==='3mf'){mcExport(k);return;}});
+  el.addEventListener('change',ev=>{const inp=ev.target.closest('input[data-p]');if(inp) mcSet(inp.dataset.p,inp.value);});
+  el.addEventListener('pointerdown',ev=>ev.stopPropagation());el.addEventListener('keydown',ev=>ev.stopPropagation());}
+ el.style.display='block';const q=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),f1=x=>(Math.round(x*100)/100).toString().replace('.',',');
+ const N=Math.round(1/st.s),sc=st.s>=1?(Math.round(st.s*10)/10+':1'):'1:'+N,chip=c=>`<i class="cp" style="background:${q(c)}"></i>`;
+ const inp=(p,lab,tt,u,w)=>`<label data-tip-text="${q(t(tt))}"><span>${t(lab)}</span><input data-p="${p}" value="${f1(st[p])}" inputmode="decimal" style="width:${w||46}px"><small>${u}</small></label>`;
+ let h=`<div class="mh"><b>${t('mc_title')}</b><span class="nm">· ${q(st.name)}</span><button class="mx" data-k="x" data-tip-text="${q(t('mc_close_tt'))}">✕</button></div>`;
+ h+=`<div class="ms"><div class="mt">${t('mc_print')} <small>${t('mc_scale')} ${sc} · ${t('mc_pieces').replace('{n}',st.P.length)}</small></div><div class="mg">${inp('H','mc_h','mc_h_tt','mm',54)}${inp('hol','mc_hol','mc_hol_tt','mm')}${inp('dep','mc_dep','mc_dep_tt','mm')}${inp('near','mc_near','mc_near_tt','mm')}<label data-tip-text="${q(t('mc_bed_tt'))}"><span>${t('mc_bed')}</span><input data-p="bw" value="${f1(st.bw)}" style="width:42px">×<input data-p="bd" value="${f1(st.bd)}" style="width:42px"><small>mm</small></label></div></div>`;
+ if(st.an<1) h+=`<div class="ms"><div class="mw">${t('mc_an').replace('{p}',Math.round(st.an*100))}</div><div class="bar"><i style="width:${Math.round(st.an*100)}%"></i></div></div>`;
+ else{h+=`<div class="ms"><div class="mt">${t('mc_joints')} <small>${st.J.length}</small></div><div class="ml">`;
+  if(!st.J.length) h+=`<div class="none">${t('mc_nojoint')}</div>`;
+  st.J.forEach((j,i)=>{const A=st.P[j.a],B=st.P[j.b],Mv=st.P[j.m],Hv=st.P[j.m===j.a?j.b:j.a],ty=j.ty==='sep'?t('mc_ty_sep').replace('{d}',f1(j.r.d*st.s)):t('mc_ty_'+j.ty);
+   const opts=j.open?['dejar']:j.ty==='pen'?['plano','enc']:j.ty==='con'?['pegar']:['acer','dejar'];const lab={plano:'mc_o_plano',enc:'mc_o_enc',pegar:'mc_o_peg',acer:'mc_o_acer',dejar:'mc_o_dej'};
+   const res=j.opt==='plano'?t('mc_r_cut').replace('{a}',q(Mv.label)):j.opt==='enc'?t('mc_r_into').replace('{a}',q(Mv.label)).replace('{b}',q(Hv.label)):j.opt==='acer'?t('mc_r_move').replace('{a}',q(Mv.label)):'';
+   h+=`<div class="jr${MEC.cur===i?' on':''}"><div class="jt" data-k="row" data-i="${i}">${chip(A.col)}${q(A.label)} <span class="mu">—</span> ${chip(B.col)}${q(B.label)} <em class="ty ${j.ty}" data-tip-text="${q(t('mc_ty_'+j.ty+'_tt'))}">${ty}</em></div><div class="jo">`+opts.map(o=>`<button data-k="opt" data-i="${i}" data-v="${o}" class="${j.opt===o?'on':''}" data-tip-text="${q(t(lab[o]+'_tt'))}">${t(lab[o])}</button>`).join('')+(['plano','enc','acer'].includes(j.opt)?`<button data-k="sw" data-i="${i}" class="sw" data-tip-text="${q(t('mc_swap_tt'))}">⇄</button>`:'')+(res?`<span class="rs">${res}</span>`:'')+`</div></div>`;});
+  h+=`</div></div>`;const W=st.W.concat(st.tray&&st.tray.W||[]);if(W.length) h+=`<div class="ms"><div class="mt">${t('mc_warn')} <small>${W.length}</small></div><div class="mwl">${W.map(w=>`<div>⚠ ${q(w)}</div>`).join('')}</div></div>`;
+  h+=`<div class="mf">${st.busy?`<div class="mw">${q(st.busy)}</div>`:`<button class="go" data-k="tray" data-tip-text="${q(t('mc_tray_tt'))}">${t('mc_tray')}</button><button data-k="stl" data-tip-text="${q(t('md_e_stl')+'<br>'+t('mc_exp_tt'))}">STL</button><button data-k="3mf" data-tip-text="${q(t('md_e_3mf')+'<br>'+t('mc_exp_tt'))}">3MF</button>`}</div>`;}
+ el.innerHTML=h;try{mcPos();}catch(x){}}
+function mcPos(){const el=MEC.el;if(!el||el.style.display==='none') return;const par=el.offsetParent||el.parentElement;if(!par) return;const P=par.getBoundingClientRect();let L0=12;
+ for(const c of document.querySelectorAll('.ltcol,#ltbpro,#ltbpro2,#secpanel')){if(!c.offsetParent||c===el) continue;const r=c.getBoundingClientRect();if(r.width<4||r.height<4) continue;if(c.id==='secpanel'){continue;}if(r.right>P.left+L0-2&&r.left<P.left+L0+200) L0=Math.max(L0,r.right-P.left+10);}
+ el.style.left=Math.round(L0)+'px';}
+async function mcMake(){const st=MEC.st;if(!st||st.busy) return;st.busy=t('mc_work').replace('{i}',0).replace('{n}',st.J.length);mcPanel();
+ try{const R=await mcRun(st,(i,n)=>{st.busy=t('mc_work').replace('{i}',i).replace('{n}',n);mcPanel();});const TR=mcTray(st,R);
+  const m=App.model,b=m.bounds(),at=[Math.round(b.max.x+Math.max(200,(b.max.x-b.min.x)*0.15)),Math.round(b.min.y),0];
+  const ok=App.hist.exec('mecan',{name:t('mc_tray_name')+' · '+st.name,pieces:TR.pieces,beds:TR.beds,bw:st.bw,bd:st.bd,at});
+  st.tray={W:R.W.concat(TR.W),iid:m._lastI};st.busy=null;mcPanel();
+  if(ok!==false&&m._lastI!=null){Sel.clear();Sel.apply({i:[m._lastI]},'replace');try{rebuildSel();}catch(x){}
+   const c=new V3(at[0]+(st.bw*TR.beds+30*(TR.beds-1))/2,at[1]+st.bd/2,20),r=Math.max(st.bw*TR.beds,st.bd)*0.75,dd=r/Math.max(0.2,Nav.tanH())*1.1;try{Tween.start({t:c,q:Nav.q.clone(),d:dd,vh:r*2.4},600);}catch(x){}
+   toast(t('mc_done').replace('{n}',TR.pieces.length).replace('{b}',TR.beds).replace('{s}',Math.round(1/st.s)));try{snd();}catch(x){}}}
+ catch(e){console.warn(e);st.busy=null;mcPanel();toast('⚠ '+e.message);}}
+function mcExport(k){const st=MEC.st,m=App.model;const id=st&&st.tray&&m.ins.has(st.tray.iid)?st.tray.iid:(st?st.iid:null);if(id==null) return;Sel.clear();Sel.apply({i:[id]},'replace');try{rebuildSel();}catch(x){}expPrint(k);}
+{const st=document.createElement('style');st.textContent=`#mecpanel{position:absolute;left:12px;top:46px;z-index:13;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;font:12px system-ui,sans-serif;color:var(--txt);box-shadow:0 4px 14px #0005;width:400px;max-width:calc(100% - 24px);max-height:calc(100% - 70px);overflow:auto;user-select:none}
+#mecpanel .mh{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:4px}#mecpanel .mh .nm{flex:1;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mecpanel button{border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:7px;padding:4px 8px;cursor:pointer;font:inherit;transition:transform .08s}#mecpanel button:active{transform:scale(.93)}#mecpanel button.on{background:color-mix(in srgb,var(--acc) 26%,transparent);border-color:var(--acc)}
+#mecpanel .mx{border:none;padding:2px 6px}#mecpanel .ms{border-top:1px solid var(--line);padding:6px 0 4px}#mecpanel .mt{font-weight:700;margin-bottom:4px}#mecpanel .mt small{font-weight:400;color:var(--mut);margin-left:4px}
+#mecpanel .mg{display:flex;flex-wrap:wrap;gap:6px 10px}#mecpanel .mg label{display:flex;align-items:center;gap:4px}#mecpanel .mg label span{color:var(--mut)}#mecpanel .mg small{color:var(--mut)}
+#mecpanel input{background:var(--panel2,#0003);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:3px 5px;font:inherit;text-align:right}
+#mecpanel .ml{display:flex;flex-direction:column;gap:5px;max-height:330px;overflow:auto;padding-right:2px}#mecpanel .jr{border:1px solid var(--line);border-radius:8px;padding:5px 6px}#mecpanel .jr.on{border-color:var(--acc)}
+#mecpanel .jt{cursor:pointer;display:flex;align-items:center;gap:4px;flex-wrap:wrap}#mecpanel .cp{display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid #0006}#mecpanel .mu{color:var(--mut)}
+#mecpanel .ty{font-style:normal;margin-left:auto;font-size:11px;padding:1px 6px;border-radius:9px;background:#8883}#mecpanel .ty.pen{background:#ff7a1a33}#mecpanel .ty.tan,#mecpanel .ty.sep{background:#e0b02033}
+#mecpanel .jo{display:flex;align-items:center;gap:4px;margin-top:4px;flex-wrap:wrap}#mecpanel .jo .sw{padding:4px 7px}#mecpanel .rs{color:var(--mut);font-size:11px;margin-left:4px;flex:1 1 130px;min-width:0}
+#mecpanel .mwl div{padding:2px 0;color:#e0b020}#mecpanel .mf{display:flex;gap:6px;border-top:1px solid var(--line);padding-top:7px}#mecpanel .mf .go{flex:1;background:color-mix(in srgb,var(--acc) 26%,transparent);border-color:var(--acc);font-weight:700}
+#mecpanel .bar{height:6px;border-radius:3px;background:#8883;overflow:hidden}#mecpanel .bar i{display:block;height:100%;background:var(--acc)}#mecpanel .mw{color:var(--mut);padding:3px 0}#mecpanel .none{color:var(--mut);padding:4px}`;document.head.appendChild(st);}
+addEventListener('resize',()=>{try{mcPos();}catch(e){}});
+/* ---------- la herramienta ---------- */
+Tools.list.mecan={vcbKey:'measures',start(){Inf.anchor=null;Inf.plane=null;Inf.lock=null;if(App.ctx){toast(t('mc_ctx'));return;}if(Sel.i.size===1&&!MEC.st) mcOpen([...Sel.i][0]);},busy(){return false;},
+ move(){},down(e){if(App.ctx){toast(t('mc_ctx'));return null;}const h=pickEntity(e.clientX,e.clientY);if(h&&h.t==='i'){mcOpen(h.id);return 'end';}let tag=null;try{ray.setFromCamera(ndcOf(e.clientX,e.clientY),Nav.camera);const hh=pickHits(ray);if(hh.length) tag=MV.triFace[hh[0].faceIndex];}catch(x){}
+  const iid=typeof tag==='string'&&/^i?\d+/.test(tag)?+String(tag).replace(/^i/,'').split(/[^\d]/)[0]:null;if(iid!=null&&App.model.ins.has(iid)){mcOpen(iid);return 'end';}toast(t('mc_nogroup'));return null;},
+ vcb(){return false;},preview(){return {polys:[],measure:''};},hint(){return 'h_mecan';}};
+try{OPT_X.mecan=[['Clic','x_mc_pick'],['Esc','o_cancel']];}catch(e){}
+
+/* =====================================================================================
+   EXPORTAR PARA IMPRIMIR: STL (binario), 3MF (zip con colores y piezas) y OBJ (zip con .obj y .mtl)
+   ===================================================================================== */
+const ZIP={crc:(()=>{const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0;}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++) c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};})(),
+ make(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;for(const f of files){const name=enc.encode(f.name),data=typeof f.data==='string'?enc.encode(f.data):f.data,crc=ZIP.crc(data);
+   const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);
+   parts.push(new Uint8Array(h.buffer),name,data);const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+   cen.push(new Uint8Array(c.buffer),name);off+=30+name.length+data.length;}
+  const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/zip'});}};
+/* lo que se exporta: lo seleccionado (o todo); cada pieza con sus triángulos en milímetros y el color de cada uno */
+function expObjs(){const m=App.model,out=[];const fromIns=id=>{const P=mcPieces(m,id);if(P) for(const p of P) out.push({name:p.label,T:p.T,C:p.TM.map(x=>(x&&x.c)||'#c9c2b6')});};
+ const loose=fs=>{const T=[],C=[];for(const id of fs){const F=m.f.get(id);if(!F) continue;let tr=[];try{tr=triFace(m,F);}catch(e){}for(const t3 of tr){T.push(t3.map(p=>[p.x,p.y,p.z]));C.push((F.mat&&F.mat.c)||'#c9c2b6');}}if(T.length) out.push({name:App.fileName||'modelo',T,C});};
+ if(Sel.i.size||Sel.f.size){for(const id of Sel.i) fromIns(id);loose([...Sel.f]);}else{for(const id of m.ins.keys()) fromIns(id);loose([...m.f.keys()]);}
+ return out;}
+async function expPrint(k){if(App.ctx){toast(t('exp_ctx'));return;}const O=expObjs();const nT=O.reduce((a,o)=>a+o.T.length,0);if(!nT){toast(t('exp_none'));return;}const base=(App.fileName||'modelo').replace(/[^\w\-. ]+/g,'_');
+ if(k==='stl'){const buf=new ArrayBuffer(84+50*nT),dv=new DataView(buf);const hd='infoGEOMETRIA 3D - STL en mm';for(let i=0;i<hd.length&&i<80;i++) dv.setUint8(i,hd.charCodeAt(i));dv.setUint32(80,nT,true);let o=84;
+  for(const ob of O) for(const [a,b,c] of ob.T){const n=MCG.nrm(MCG.crs(MCG.sub(b,a),MCG.sub(c,a)));for(const x of [n,a,b,c]){dv.setFloat32(o,x[0],true);dv.setFloat32(o+4,x[1],true);dv.setFloat32(o+8,x[2],true);o+=12;}dv.setUint16(o,0,true);o+=2;}
+  await offerDownload(base+'.stl',new Blob([buf],{type:'model/stl'}));}
+ else if(k==='3mf'){const cols=[],ci=new Map();for(const ob of O) for(const c of ob.C){const cc=(/^#[0-9a-f]{6}$/i.test(c)?c:'#c9c2b6').toUpperCase();if(!ci.has(cc)){ci.set(cc,cols.length);cols.push(cc);}}
+  const esc=s2=>String(s2).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');let x='<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="es-ES" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">\n<metadata name="Application">infoGEOMETRIA 3D</metadata>\n<resources>\n<basematerials id="1">'+cols.map((c,i)=>`<base name="color${i+1}" displaycolor="${c}FF"/>`).join('')+'</basematerials>\n';
+  O.forEach((ob,k2)=>{const V=[],VI=new Map(),vi=p=>{const kk=p.map(v=>v.toFixed(4)).join(',');let i=VI.get(kk);if(i==null){i=V.length;VI.set(kk,i);V.push(p);}return i;};const tr=[];ob.T.forEach((t3,i)=>{const a=vi(t3[0]),b=vi(t3[1]),c=vi(t3[2]);if(a===b||b===c||a===c) return;const cc=(/^#[0-9a-f]{6}$/i.test(ob.C[i])?ob.C[i]:'#c9c2b6').toUpperCase();tr.push(`<triangle v1="${a}" v2="${b}" v3="${c}" pid="1" p1="${ci.get(cc)}"/>`);});
+   x+=`<object id="${k2+2}" type="model" pid="1" pindex="${ci.get(((/^#[0-9a-f]{6}$/i.test(ob.C[0])?ob.C[0]:'#c9c2b6')).toUpperCase())||0}" name="${esc(ob.name)}"><mesh><vertices>`+V.map(p=>`<vertex x="${+p[0].toFixed(4)}" y="${+p[1].toFixed(4)}" z="${+p[2].toFixed(4)}"/>`).join('')+'</vertices><triangles>'+tr.join('')+'</triangles></mesh></object>\n';});
+  x+='</resources>\n<build>'+O.map((ob,k2)=>`<item objectid="${k2+2}"/>`).join('')+'</build>\n</model>\n';
+  const ct='<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>',rl='<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>';
+  await offerDownload(base+'.3mf',ZIP.make([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:rl},{name:'3D/3dmodel.model',data:x}]));}
+ else{const cols=new Map();let ob='# infoGEOMETRIA 3D · OBJ en milímetros\nmtllib '+base+'.mtl\n',vo=1;
+  for(const o of O){ob+='o '+o.name.replace(/\s+/g,'_')+'\n';const V=[],VI=new Map(),vi=p=>{const kk=p.map(v=>v.toFixed(4)).join(',');let i=VI.get(kk);if(i==null){i=V.length;VI.set(kk,i);V.push(p);}return i;};const F=[];o.T.forEach((t3,i)=>F.push([t3.map(vi),o.C[i]]));
+   for(const p of V) ob+=`v ${+p[0].toFixed(4)} ${+p[1].toFixed(4)} ${+p[2].toFixed(4)}\n`;let cur=null;for(const [f,c] of F){const cc=(/^#[0-9a-f]{6}$/i.test(c)?c:'#c9c2b6').toLowerCase();if(!cols.has(cc)) cols.set(cc,'c'+cc.slice(1));if(cur!==cc){ob+='usemtl '+cols.get(cc)+'\n';cur=cc;}ob+=`f ${f[0]+vo} ${f[1]+vo} ${f[2]+vo}\n`;}vo+=V.length;}
+  let mt='# infoGEOMETRIA 3D\n';for(const [c,n] of cols){const h2=x2=>(parseInt(c.slice(x2,x2+2),16)/255).toFixed(4);mt+=`newmtl ${n}\nKd ${h2(1)} ${h2(3)} ${h2(5)}\nKa 0 0 0\nd 1\nillum 1\n\n`;}
+  await offerDownload(base+'_obj.zip',ZIP.make([{name:base+'.obj',data:ob},{name:base+'.mtl',data:mt}]));}
+ toast(t('exp_done').replace('{n}',nT));}
+
+/* ===== v0.162.0: al abrir un grupo, el cartel «Editando» pregunta una vez:
+   - si tiene grupos dentro de grupos: ¿optimizarlo (todo en un nivel)?
+   - si mezcla subgrupos con geometría suelta: verla o agruparla (cada pieza en su grupo)
+   Si dices «No», ese grupo no vuelve a preguntar (queda guardado en el archivo). ===== */
+Object.assign(L,{
+ ask_opt:['Este grupo tiene <b>{n} niveles</b> de anidamiento. ¿Optimizarlo (todo en un nivel)?','Aquest grup té <b>{n} nivells</b> d’anidament. Optimitzar-lo (tot en un nivell)?','This group has <b>{n} nesting levels</b>. Optimise it (all on one level)?'],
+ ask_loose:['Hay <b>geometría suelta</b> sin agrupar junto a los subgrupos ({n} piezas).','Hi ha <b>geometria solta</b> sense agrupar al costat dels subgrups ({n} peces).','There is <b>loose geometry</b> next to the subgroups ({n} pieces).'],
+ ask_yes:['Sí','Sí','Yes'],ask_no:['No','No','No'],ask_see:['Ver','Veure','Show'],ask_grp:['Agrupar','Agrupar','Group'],
+ ask_yes_tt:['Optimiza ahora el grupo: deshace los grupos de dentro de otros y deja cada pieza en su propio grupo (lo mismo que el botón «Optimizar grupo»). Se deshace con Ctrl+Z.','Optimitza ara el grup: desfà els grups de dins d’altres i deixa cada peça en el seu grup (el mateix que el botó «Optimitzar grup»). Es desfà amb Ctrl+Z.','Optimises the group now: undoes groups inside groups and puts each piece in its own group (same as the «Optimise group» button). Ctrl+Z undoes it.'],
+ ask_no_tt:['No preguntar más en este grupo (se guarda con el archivo).','No preguntar més en aquest grup (es guarda amb l’arxiu).','Do not ask again for this group (saved with the file).'],
+ ask_see_tt:['Selecciona la geometría suelta para que la veas resaltada.','Selecciona la geometria solta perquè la veges ressaltada.','Selects the loose geometry so you can see it highlighted.'],
+ ask_grp_tt:['Pone cada pieza suelta (unida) en su propio grupo, junto a los demás subgrupos. Se deshace con Ctrl+Z.','Posa cada peça solta (unida) en el seu propi grup, al costat dels altres subgrups. Es desfà amb Ctrl+Z.','Puts each loose (connected) piece in its own group, next to the other subgroups. Ctrl+Z undoes it.'],
+ cmd_grploose:['Agrupar lo suelto','Agrupar el solt','Group loose geometry']});
+/* lo que se decide se guarda en la definición del grupo (y en el archivo, como quinto dato de cada definición) */
+{const P=Model.prototype,_t=P.toJSON,_f=P.fromJSON;
+ P.toJSON=function(){const o=_t.call(this);if(o.defs&&this.defs) o.defs=o.defs.map(r=>{const d=this.defs.get(r[0]);return d&&d.ask?[r[0],r[1],r[2],r[3],{ask:{...d.ask}}]:r;});return o;};
+ P.fromJSON=function(d){_f.call(this,d);try{for(const r of d&&d.defs||[]){if(r&&r[4]&&r[4].ask){const D=this.defs.get(r[0]);if(D) D.ask={...r[4].ask};}}}catch(e){}};}
+const ASKS=new Map();/* también en esta sesión (por si un deshacer devuelve una copia anterior) */
+function askGet(c,k){const r=c&&c.root,d=r&&r.defs.get(c.def);return (d&&d.ask&&d.ask[k])||ASKS.get(c.def+'|'+k);}
+function askSet(c,k,v){const r=c&&c.root,d=r&&r.defs.get(c.def);if(d){d.ask={...(d.ask||{}),[k]:v};}ASKS.set(c.def+'|'+k,v);try{autoSave();}catch(e){}}
+function looseComps(m){const seen=new Set(),out=[];for(const f0 of m.f.keys()){if(seen.has(f0)) continue;const comp=[],st=[f0];seen.add(f0);while(st.length){const id=st.pop();comp.push(id);const F=m.f.get(id);if(!F) continue;for(const eid of F.edges){const e=m.e.get(eid);if(!e) continue;for(const g of e.faces) if(!seen.has(g)){seen.add(g);st.push(g);}}}out.push(comp);}return out;}
+CMDS.grploose={key:'cmd_grploose',apply:(m,p)=>{const C=looseComps(m);if(!C.length) throw new Error('grploose');for(const comp of C){const es=new Set();for(const id of comp){const F=m.f.get(id);if(F) for(const e of F.edges) es.add(e);}m.makeGroup({f:comp,e:[...es],kind:'group'});}}};
+function askRow(c){try{const m=App.model,root=c.root;if(!m||!root) return '';let dep=0;for(const i of m.ins.values()) dep=Math.max(dep,1+gDepth(root,i.def,[c.def,i.def]));const q=s=>String(s).replace(/"/g,'&quot;'),B=(k,lab,tt,main)=>`<button class="ctxhb${main?' on':''}" data-ctxq="${k}" data-tip-text="${q(t(tt))}"><span>${t(lab)}</span></button>`;let h='';
+  if(dep>=2&&askGet(c,'opt')!=='no') h+=`<span class="ctxq"><span class="qt">${t('ask_opt').replace('{n}',dep)}</span>${B('opt-yes','ask_yes','ask_yes_tt',1)}${B('opt-no','ask_no','ask_no_tt')}</span>`;
+  if(m.f.size&&m.ins.size&&askGet(c,'loose')!=='no'){const n=looseComps(m).length;h+=`<span class="ctxq"><span class="qt">${t('ask_loose').replace('{n}',n)}</span>${B('loose-see','ask_see','ask_see_tt')}${B('loose-grp','ask_grp','ask_grp_tt',1)}${B('loose-no','ask_no','ask_no_tt')}</span>`;}
+  return h;}catch(e){console.warn(e);return '';}}
+{const B0=ctxHideBtns;ctxHideBtns=function(c){const h=B0(c),r=askRow(c);return r?h+r:h;};}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-ctxq]');if(!b) return;e.preventDefault();e.stopPropagation();const c=App.ctx;if(!c) return;const k=b.dataset.ctxq;try{snd();}catch(x){}
+ if(k==='opt-yes'){try{optGroupRun();}catch(x){console.warn(x);}}else if(k==='opt-no') askSet(c,'opt','no');
+ else if(k==='loose-no') askSet(c,'loose','no');
+ else if(k==='loose-see'){const m=App.model,es=new Set();for(const F of m.f.values()) for(const id of F.edges) es.add(id);Sel.clear();Sel.apply({f:[...m.f.keys()],e:[...es]},'replace');try{rebuildSel();}catch(x){}D();return;}
+ else if(k==='loose-grp'){App.hist.exec('grploose',{});Sel.clear();try{rebuildSel();}catch(x){}}
+ try{const bd=$('#ctxbadge');if(bd) bd.querySelectorAll('.ctxhw,.ctxq').forEach(x=>x.remove());}catch(x){}ctxBadge();D();},true);
+{const st=document.createElement('style');st.textContent='#ctxbadge .ctxq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;flex-basis:100%;margin-top:5px;padding-top:5px;border-top:1px solid rgba(128,128,128,.35);pointer-events:auto}#ctxbadge .ctxq .qt{font-size:12px;opacity:.95;margin-right:2px}';document.head.appendChild(st);}
+
+Object.assign(L,{l_sky2:['Estrellado','Estrelat','Starry'],l_sky2_tt:['Cielo de noche con la Vía Láctea y las constelaciones de verdad (Orión, la Osa Mayor, Casiopea…), como se ven una noche de diciembre. Solo en perspectiva.','Cel de nit amb la Via Làctia i les constel·lacions de veritat (Orió, l’Óssa Major, Cassiopea…), com es veuen una nit de desembre. Només en perspectiva.','Night sky with the Milky Way and the real constellations (Orion, the Big Dipper, Cassiopeia…), as seen on a December night. Perspective only.'],
+ gl_reset:['Restaurar','Restaurar','Reset'],gl_reset_tt:['Vuelve a los valores de fábrica: alcance 100 m, intensidad 100 %, difuminado 100 % y el foco en el origen.','Torna als valors de fàbrica: abast 100 m, intensitat 100 %, difuminat 100 % i el focus a l’origen.','Back to the defaults: reach 100 m, intensity 100 %, softness 100 % and the light at the origin.']});
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
