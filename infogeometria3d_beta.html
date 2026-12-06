@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.165.8-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.165.9-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.165.8 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.165.9 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.165.8', APP='infoGEOMETRIA3D';
+const VERSION='0.165.9', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2274,7 +2274,7 @@ let lang='es';
 const t=k=>L[k]?L[k][LI[lang]]:k;
 
 /* ============ CONFIGURACIÓN ============ */
-const DEF={ctr:true,topoOp:50,edge:1,edgeC:2,grid:true,axes:true,gizmo:false,theme:'light',faceStyle:'shaded',xray:false,backEdges:false,fov:30,sound:true,lang:'es',iconSet:'clasico',aa:'alto',units:'m',showHidden:false,shadows:true,sunHour:13,sunMonth:6,sunLight:80,sunDark:20,ao:false,shRays:false,penumbra:false,pro:true,lightMode:'manual',lightAz:315,lightAlt:40,shQ:3,lightSrc:'sun'};
+const DEF={ctr:true,topoOp:50,edge:1,edgeC:2,grid:true,axes:true,gizmo:false,theme:'light',faceStyle:'shaded',xray:false,backEdges:false,fov:30,sound:true,lang:'es',iconSet:'clasico',aa:'alto',units:'m',showHidden:false,shadows:true,sunHour:13,sunMonth:6,sunLight:80,sunDark:20,ao:false,shRays:false,penumbra:false,pro:true,lightMode:'manual',lightAz:225,lightAlt:35,shQ:3,lightSrc:'sun'};
 const S=Object.assign({},DEF);
 try{Object.assign(S,JSON.parse(localStorage.getItem('infogeo3d_cfg')||'{}'));}catch(e){}
 /* el campo visual por defecto pasa de 40° a 30° (una sola vez; después manda lo que elija el usuario) */if(!S.fov30){if(+S.fov===40) S.fov=30;S.fov30=1;}
@@ -2282,7 +2282,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem('infogeo3d_cfg')||'{}'));}ca
 if(!S.lightV2){S.lightAz=45;S.lightAlt=35;S.lightV2=1;}
 /* las versiones 0.71.73-74 giraron el sol media vuelta al probar los ejes con el rojo a la derecha; al volver al primer octante se deshace (una vez) */if(!S.lightV4){if(S.lightV3) S.lightAz=(((+S.lightAz||0)+180)%360+360)%360;delete S.lightV3;S.lightV4=1;}
 /* el norte pasa al −Y: la luz no se mueve, pero su azimut cambia de número (media vuelta), una vez */if(!S.lightV5){S.lightAz=(((+S.lightAz||0)+180)%360+360)%360;S.lightV5=1;}
-/* luz por defecto (v0.73): natural, con sombras, azimut 230° y altitud 37° (sombra lateral), una vez */if(!S.lightV6){S.lightAz=230;S.lightAlt=37;S.shadows=true;S.lightSrc='sun';S.lightV6=1;} /* orientación base nueva (v0.157.6): azimut 315° y altitud 40°; solo cambia si seguía la de antes */if(!S.lightV7){if(Math.round(+S.lightAz)===230&&Math.round(+S.lightAlt)===37){S.lightAz=315;S.lightAlt=40;}S.lightV7=1;}
+/* luz por defecto (v0.73): natural, con sombras, azimut 230° y altitud 37° (sombra lateral), una vez */if(!S.lightV6){S.lightAz=230;S.lightAlt=37;S.shadows=true;S.lightSrc='sun';S.lightV6=1;} /* orientación base nueva (v0.157.6): azimut 315° y altitud 40°; solo cambia si seguía la de antes */if(!S.lightV7){if(Math.round(+S.lightAz)===230&&Math.round(+S.lightAlt)===37){S.lightAz=315;S.lightAlt=40;}S.lightV7=1;}/* v0.165.9: orientación base 225° / 35°; solo cambia si seguía la de antes */if(!S.lightV8){if(Math.round(+S.lightAz)===315&&Math.round(+S.lightAlt)===40){S.lightAz=225;S.lightAlt=35;}S.lightV8=1;}
 /* las cruces de los centros de los círculos salen activadas por defecto (una vez, también con la configuración guardada) */if(!S.ctrV2){S.ctr=true;S.ctrV2=1;}
 /* topología al 50 % por defecto (una vez, también con la configuración guardada) */if(!S.topoV2){S.topoOp=50;S.topoV2=1;}
 /* el acabado ya no va con el color de pintar (es general o se asigna aparte) */if(S.mat&&typeof S.mat==='object'&&S.mat.fin){delete S.mat.fin;delete S.mat.op;if(!Object.keys(S.mat).length) S.mat=null;}
@@ -18277,7 +18277,7 @@ function lightAct(v){if(v.startsWith('lfold:')){const k=v.slice(6);S.lfold=S.lfo
  else if(v.startsWith('mant:')){const k=v.slice(5);if(k==='tog') S.mant=!S.mant;else{S.matCol=MANT_COL[k]||MANT_COL.g;S.mant=true;}R('opt',{k:'mant',v:S.mant});}
  else if(v==='northset'){setTool('northset');}
  else if(v==='north0'){if(northDeg()!==0){App.hist.exec('north',{deg:0});northChanged();}}
- else if(v==='lmode:reset'){S.lightAz=315;S.lightAlt=40;S.lightMode='manual';R('opt',{k:'lightMode',v:'manual'});}
+ else if(v==='lmode:reset'){S.lightAz=225;S.lightAlt=35;S.lightMode='manual';R('opt',{k:'lightMode',v:'manual'});}
  else if(v.startsWith('lmode:')){const m=v.slice(6);if(m==='manual'&&S.lightMode!=='manual'){const sv=sunVec();S.lightAz=Math.round((Math.atan2(-sv.v.x,-sv.v.y)*180/Math.PI+360)%360);S.lightAlt=Math.round(clamp(sv.alt*180/Math.PI,15,89));}S.lightMode=m;R('opt',{k:'lightMode',v:m});}
  lightApply();lightRefresh();}
 function lightRefresh(){const p=$('#lpop');if(p&&p.style.display==='block') p.innerHTML=lightHTML()+envHTML();trayLater();requestAnimationFrame(lightSync);}
