@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.165.3-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.165.4-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.165.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.165.4 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.165.3', APP='infoGEOMETRIA3D';
+const VERSION='0.165.4', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -10472,57 +10472,6 @@ Object.assign(L,{gal_mine:['Mis componentes','Els meus components','My component
  galf_mesa:['Mesa y estantería','Taula i prestatgeria','Desk and shelf'],galf_tec:['Tecnología','Tecnologia','Technology'],galf_tex:['Textil','Tèxtil','Textiles'],galf_pared:['Pared','Paret','Wall'],galf_ocio:['Deporte y juegos','Esport i jocs','Sport and games'],galf_mus:['Música','Música','Music'],galf_luz:['Iluminación y varios','Il·luminació i diversos','Lighting and more'],galf_mob:['Mobiliario','Mobiliari','Furniture']});
 const GALF=['mesa','tec','tex','pared','ocio','mus','luz','mob'];
 const GAL=[];let GALS={tab:'mine',q:'',fam:''};const GAL_TH=new Map();
-/* ---------- taller de mallas low poly: cada pieza es una malla propia, con el color pintado cara a cara ---------- */
-const GM={
- col(P,c){for(const p of P) p.c=c;return P;},
- xf(P,M){return P.map(pl=>{const r=pl.map(p=>{const v=MX.ap(M,new V3(p[0],p[1],p[2]));return [v.x,v.y,v.z];});r.c=pl.c;return r;});},
- at(P,x,y,z,R){return GM.xf(P,R?MX.mul(MX.T(x,y,z),R):MX.T(x,y,z));},
- paint(P,fn){for(const pl of P){let x=0,y=0,z=0;for(const p of pl){x+=p[0];y+=p[1];z+=p[2];}const c=fn(x/pl.length,y/pl.length,z/pl.length,pl);if(c) pl.c=c;}return P;},
- /* torno: perfil [[r,z,color?]…] alrededor de Z; el color de cada tramo es el de su punto final */
- lathe(pf,n,col,closed){const P=[],m=closed?pf.length:pf.length-1;for(let i=0;i<m;i++){const a=pf[i],b=pf[(i+1)%pf.length],c=b[2]||col;
-   /* tapa plana (un extremo en el eje y la misma cota): un solo polígono; en abanico el modelo fundiría los triángulos coplanarios y el color se perdería */
-   if(Math.abs(a[1]-b[1])<1e-9&&(a[0]<=1e-6)!==(b[0]<=1e-6)){const up=a[0]<=1e-6,r=up?b[0]:a[0],q=[];for(let k=0;k<n;k++){const t=(up?n-k:k)/n*2*Math.PI;q.push([r*Math.cos(t),r*Math.sin(t),a[1]]);}q.c=c;P.push(q);continue;}
-   for(let k=0;k<n;k++){const t0=k/n*2*Math.PI,t1=(k+1)/n*2*Math.PI,q=[],ad=(r,z,t)=>q.push([r*Math.cos(t),r*Math.sin(t),z]);
-   if(a[0]>1e-6){ad(a[0],a[1],t0);ad(a[0],a[1],t1);}else ad(0,a[1],0);if(b[0]>1e-6){ad(b[0],b[1],t1);ad(b[0],b[1],t0);}else ad(0,b[1],0);if(q.length>=3){q.c=c;P.push(q);}}}return P;},
- /* tubo a lo largo de un camino 3D; r fijo o uno por punto; extremos planos */
- tube(path,r,n,col){const V=path.map(p=>new V3(p[0],p[1],p[2])),N=V.length,R=i=>Array.isArray(r)?r[i]:r,rings=[];let nv=null;
-  for(let i=0;i<N;i++){const tg=(i===0?V[1].clone().sub(V[0]):i===N-1?V[N-1].clone().sub(V[N-2]):V[i+1].clone().sub(V[i-1])).normalize();if(!nv){nv=Math.abs(tg.z)<0.9?new V3(0,0,1):new V3(1,0,0);}nv=nv.clone().sub(tg.clone().multiplyScalar(nv.dot(tg))).normalize();const bn=tg.clone().cross(nv).normalize(),ring=[];for(let k=0;k<n;k++){const a=k/n*2*Math.PI,ca=Math.cos(a)*R(i),sa=Math.sin(a)*R(i);ring.push([V[i].x+nv.x*ca+bn.x*sa,V[i].y+nv.y*ca+bn.y*sa,V[i].z+nv.z*ca+bn.z*sa]);}rings.push(ring);}
-  const P=[];for(let i=0;i<N-1;i++) for(let k=0;k<n;k++){const q=[rings[i][k],rings[i][(k+1)%n],rings[i+1][(k+1)%n],rings[i+1][k]];q.c=col;P.push(q);}
-  if(R(0)>1e-6){const q=rings[0].slice().reverse();q.c=col;P.push(q);}if(R(N-1)>1e-6){const q=rings[N-1].slice();q.c=col;P.push(q);}return P;},
- /* elipsoide de pocas caras */
- ell(rx,ry,rz,seg,rings,col){const P=[],pt=(i,k)=>{const la=-Math.PI/2+i/rings*Math.PI,lo=k/seg*2*Math.PI;return [rx*Math.cos(la)*Math.cos(lo),ry*Math.cos(la)*Math.sin(lo),rz*Math.sin(la)];};
-  for(let i=0;i<rings;i++) for(let k=0;k<seg;k++){const q=i===0?[pt(0,0),pt(1,k+1),pt(1,k)]:i===rings-1?[pt(i,k),pt(i,k+1),pt(rings,0)]:[pt(i,k),pt(i,k+1),pt(i+1,k+1),pt(i+1,k)];q.c=col;q.ik=[i,k];P.push(q);}return P;},
- /* tronco de pirámide de base rectangular (caja si a2=a y b2=b), base centrada en z=0 */
- box(a,b,h,col,a2,b2){const A=a/2,Bq=b/2,A2=(a2==null?a:a2)/2,B2=(b2==null?b:b2)/2,v=[[-A,-Bq,0],[A,-Bq,0],[A,Bq,0],[-A,Bq,0],[-A2,-B2,h],[A2,-B2,h],[A2,B2,h],[-A2,B2,h]],F=[[3,2,1,0],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];return F.map(f=>{const q=f.map(i=>v[i].slice());q.c=col;return q;});},
- /* polígono plano (en XY, antihorario) levantado h, con la cara de arriba escalada k */
- ext(poly,h,col,k=1){const n=poly.length,bot=poly.map(p=>[p[0],p[1],0]),top=poly.map(p=>[p[0]*k,p[1]*k,h]),P=[];const b=bot.slice().reverse();b.c=col;P.push(b);const tp=top.slice();tp.c=col;P.push(tp);for(let i=0;i<n;i++){const q=[bot[i],bot[(i+1)%n],top[(i+1)%n],top[i]];q.c=col;P.push(q);}return P;},
- /* rectángulo de esquinas redondeadas (polígono en XY) */
- rr(a,b,r,n=3){const o=[],A=a/2-r,B=b/2-r;[[A,B,0],[-A,B,90],[-A,-B,180],[A,-B,270]].forEach(([cx,cy,a0])=>{for(let i=0;i<=n;i++){const t=(a0+90*i/n)*Math.PI/180;o.push([cx+r*Math.cos(t),cy+r*Math.sin(t)]);}});return o;},
- rbox(a,b,h,r,col,k=1,n=3){return GM.ext(GM.rr(a,b,r,n),h,col,k);},
- cyl(r,h,n,col,r2){return GM.lathe([[0,0],[r,0],[r2==null?r:r2,h],[0,h]],n,col);},
- /* cojín: planta redondeada, abombado arriba y abajo */
- pillow(a,b,h,r,col){/* almohadón: costura a media altura y barriga hacia arriba y hacia abajo */const p=GM.rr(a,b,r,4),n=p.length,N=5,rg=[],P=[];const sm=Math.sin((N-1)/N*Math.PI/2);for(let k=-N+1;k<N;k++){const f=k/N*Math.PI/2,e=Math.pow(Math.cos(f),0.42),z=h/2+h/2*Math.sin(f)/sm;rg.push(p.map(q=>[q[0]*e,q[1]*e,z]));}for(let k=0;k<rg.length-1;k++) for(let i=0;i<n;i++){const q=[rg[k][i],rg[k][(i+1)%n],rg[k+1][(i+1)%n],rg[k+1][i]];q.c=col;P.push(q);}const A=rg[0].slice().reverse(),B=rg[rg.length-1].slice();A.c=B.c=col;P.push(A,B);return P;},
- /* tablero vertical (en XZ, mira a -Y, apoyado en z=0) con la cara delantera pintada por casillas */
- panel(w,h,t,nx,ny,fn,ec){const P=[],X=i=>-w/2+w*i/nx,Z=j=>h*j/ny,jt=Math.max(0.1,Math.max(w/nx,h/ny)*0.004),RL=[0,0,1,2],V=(i,j)=>[X(i),-t-jt*RL[(i%2)*2+(j%2)],Z(j)];
-  /* casillas en triángulos con un relieve mínimo (décimas de mm, no se ve) y periódico 2×2 [0,0,1,2]: con él, ningún par de triángulos que compartan un vértice queda en el mismo plano. Si fueran coplanarios el modelo los fundiría en una sola cara y se perdería el dibujo */
-  for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){const c=fn(i,j,nx,ny),a=[V(i,j),V(i+1,j),V(i+1,j+1)],d=[V(i,j),V(i+1,j+1),V(i,j+1)];a.c=d.c=c;P.push(a,d);}
-  /* dorso y cuatro cantos, cada uno de una pieza (cosidos a los vértices del frente) */
-  const bk=[[-w/2,0,0],[-w/2,0,h],[w/2,0,h],[w/2,0,0]],bt=[V(0,0),[-w/2,0,0],[w/2,0,0]],tp=[],lf=[],rt=[V(nx,0),[w/2,0,0],[w/2,0,h]];for(let i=nx;i>=1;i--) bt.push(V(i,0));for(let i=0;i<=nx;i++) tp.push(V(i,ny));tp.push([w/2,0,h],[-w/2,0,h]);for(let j=0;j<=ny;j++) lf.push(V(0,j));lf.push([-w/2,0,h],[-w/2,0,0]);for(let j=ny;j>=1;j--) rt.push(V(nx,j));
-  for(const q of [bk,bt,tp,lf,rt]){q.c=ec;P.push(q);}return P;},
- /* escala por ejes */
- sc(P,sx,sy,sz){return P.map(pl=>{const r=pl.map(p=>[p[0]*sx,p[1]*sy,p[2]*sz]);r.c=pl.c;if(pl.ik) r.ik=pl.ik;return r;});},
- /* media elipsoide (cúpula) apoyada en z=0, con su base */
- dome(rx,ry,rz,seg,rings,col){const pf=[[0,0],[1,0]];for(let i=1;i<rings;i++){const a=i/rings*Math.PI/2;pf.push([Math.cos(a),Math.sin(a)]);}pf.push([0,1]);return GM.sc(GM.lathe(pf,seg,col),rx,ry,rz);},
- /* piel entre anillos de puntos (todos con el mismo número); cols = color por lado o función (k,i) */
- loft(rings,cols,caps=true){const P=[],n=rings[0].length,cc=(k,i)=>typeof cols==='function'?cols(k,i):Array.isArray(cols)?cols[((k%cols.length)+cols.length)%cols.length]:cols;for(let i=0;i<rings.length-1;i++) for(let k=0;k<n;k++){const q=[rings[i][k],rings[i][(k+1)%n],rings[i+1][(k+1)%n],rings[i+1][k]].map(p=>p.slice());q.c=cc(k,i);P.push(q);}
-  if(caps){const a=rings[0].map(p=>p.slice()).reverse(),b=rings[rings.length-1].map(p=>p.slice());a.c=cc(-1,0);b.c=cc(-1,rings.length-1);P.push(a,b);}return P;},
- /* prisma: polígono 3D desplazado por un vector */
- prism(base,v,col){const n=base.length,top=base.map(p=>[p[0]+v[0],p[1]+v[1],p[2]+v[2]]),P=[];const b=base.map(p=>p.slice()).reverse();b.c=col;P.push(b);const tp=top.map(p=>p.slice());tp.c=col;P.push(tp);for(let i=0;i<n;i++){const q=[base[i].slice(),base[(i+1)%n].slice(),top[(i+1)%n].slice(),top[i].slice()];q.c=col;P.push(q);}return P;},
- /* cota más baja de varias listas de caras */
- minZ(...Ls){let z=1e18;for(const L2 of Ls) for(const pl of L2) for(const p of pl) if(p[2]<z) z=p[2];return z;},
- /* curva suave (Catmull-Rom) por puntos 2D, con k tramos entre cada dos; g0 y g1 = puntos fantasma de los extremos */
- smooth(pts,k,g0,g1){const o=[],N=pts.length,Q=i=>i<0?(g0||pts[0]):i>=N?(g1||pts[N-1]):pts[i];for(let i=0;i<N-1;i++) for(let j=0;j<k;j++){const t=j/k,a=Q(i-1),b=Q(i),c=Q(i+1),d=Q(i+2),f=m=>0.5*((2*b[m])+(-a[m]+c[m])*t+(2*a[m]-5*b[m]+4*c[m]-d[m])*t*t+(-a[m]+3*b[m]-3*c[m]+d[m])*t*t*t);o.push([f(0),f(1)]);}o.push(pts[N-1].slice());return o;},
- arc(cx,cz,R,a0,a1,n,y=0){const o=[];for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*Math.PI/180;o.push([cx+R*Math.cos(a),y,cz+R*Math.sin(a)]);}return o;}};
 function galKit(){const parts=[];return {parts,RX:a=>PHROT.x(a),RY:a=>PHROT.y(a),RZ:a=>PHROT.z(a),
  /* una pieza = una malla (varias listas de caras juntas) */
  mesh(n,...Ls){const P=[],C=[];for(const L2 of Ls) for(const pl of L2){P.push(pl.map(p=>[Math.round(p[0]*100)/100,Math.round(p[1]*100)/100,Math.round(p[2]*100)/100]));C.push(pl.c||'#c9c2b6');}parts.push({t:'_mesh',P,C,n});}};}
@@ -10564,571 +10513,8 @@ setTimeout(()=>{try{const st=document.createElement('style');st.textContent='.ga
  document.addEventListener('input',e=>{if(e.target&&e.target.id==='galq'){GALS.q=e.target.value;e.target.setAttribute('value',GALS.q);const bd=document.getElementById('galbody');if(bd) bd.innerHTML=galBody();}});
  document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='galq') e.stopPropagation();},true);}catch(e){console.warn(e);}},0);
 
-/* ---------- objetos: Mesa y estantería (mallas low poly) ---------- */
-const GALWM=['...........######.............####..','.###########.####.....####.#########','#############.##.....###############','.#.#########........#.##############','....########........################','....#######.........##.############.','.....#####.........######.########..','......###..........#######.##.##....','.......###.........#######..#.#.....','........####........#####......##...','........#####........####......###..','........####.........###.......####.','........###..........##........####.','........##......................#...','........#..........................#','....................................','..####################.#############','####################################'];
-const GC={wood:'#8a5a3c',woodD:'#5f3d28',brass:'#d2a53c',steel:'#6c7783',dark:'#39424e',cream:'#f3ead8',paper:'#f7f3e6',terra:'#c9683f',terraD:'#a9512e',soil:'#4a3526',g1:'#4f9d58',g2:'#6bbb62',g3:'#3f8a4c',red:'#d8443a',blue:'#2f6fd6',yel:'#f2c230',teal:'#3f9d8f',vio:'#8d5bd6'};
-galDef('globo','mesa',['Bola del mundo','Bola del món','Globe'],'globo terraqueo mapa mundo tierra planeta',K=>{const R=92,zc=178,tilt=K.RY(23);
- const sp=GM.paint(GM.ell(R,R,R,36,18,'#2a74c9'),(x,y,z,pl)=>{const row=17-pl.ik[0],c=GALWM[row][(pl.ik[1]+18)%36];if(row>=16||row<=1) return '#eef3f7';if(c!=='#') return row%2?'#2a74c9':'#2f7dd3';return Math.abs(row-8.5)<3?'#59a84f':row<5?'#86b85a':'#74b356';});
- K.mesh('Esfera',GM.at(sp,0,0,zc,tilt));
- const arc=GM.arc(0,0,R+12,-96,96,20),ar=GM.at(GM.tube(arc,4.5,10,GC.brass),0,0,zc,tilt),pin=GM.at(GM.tube([[0,0,-R-14],[0,0,R+14]],3.2,10,GC.brass),0,0,zc,tilt);let low=[0,0,1e9];for(const pl of ar) for(const p of pl) if(p[2]<low[2]) low=p;
- K.mesh('Arco',ar,pin,GM.at(GM.ell(8,8,8,10,6,GC.brass),...MX.ap(MX.mul(MX.T(0,0,zc),tilt),new V3(0,0,R+14)).toArray()),GM.tube([[low[0],0,56],[low[0],0,low[2]+4]],6,10,GC.brass));
- K.mesh('Peana',GM.at(GM.lathe([[0,0],[78,0,GC.woodD],[80,7,GC.woodD],[70,15,GC.wood],[44,20,GC.wood],[24,32,GC.woodD],[15,58,GC.wood],[0,60,GC.wood]],24,GC.wood),low[0],0,0));});
-galDef('flexo','mesa',['Flexo','Flexo','Desk lamp'],'lampara luz escritorio estudio',K=>{const c='#5f86c9',cD='#48699f',st=GC.steel,A=[0,56],B=[-70,300],C=[115,455];
- K.mesh('Base',GM.lathe([[0,0],[86,0,cD],[90,6,cD],[86,15,c],[34,20,c],[34,32,cD],[0,32,c]],28,c),GM.at(GM.box(34,40,36,cD),0,0,28.5));
- const bar=(P,Q,y)=>GM.tube([[P[0],y,P[1]],[Q[0],y,Q[1]]],4.2,10,st),jn=(P,r)=>GM.tube([[P[0],-21,P[1]],[P[0],21,P[1]]],r,12,cD);
- K.mesh('Brazo inferior',bar(A,B,13),bar(A,B,-13),jn(A,11));K.mesh('Brazo superior',bar(B,C,13),bar(B,C,-13),jn(B,12),jn(C,11));
- const sh=GM.lathe([[0,0,cD],[12,0,cD],[14,10,cD],[24,14,c],[36,40,c],[84,128,c],[80,131,cD],[32,44,'#fff6d8'],[18,18,'#fff6d8'],[0,18,'#fff6d8']],24,c),bulb=GM.at(GM.ell(17,17,24,12,6,'#ffe9a8'),0,0,62),sock=GM.at(GM.lathe([[0,0],[11,0],[11,26],[0,26]],10,GC.dark),0,0,16);
- K.mesh('Pantalla',GM.at([...sh,...sock],C[0]+4,0,C[1]+6,K.RY(140)));K.mesh('Bombilla',GM.at(bulb,C[0]+4,0,C[1]+6,K.RY(140)));});
-galDef('mesilla','mesa',['Lámpara de mesilla','Llum de tauleta','Bedside lamp'],'lampara luz noche pantalla',K=>{const c='#7fa2d6',cD='#5c80b8';
- K.mesh('Pie',GM.lathe([[0,0],[58,0,cD],[62,6,cD],[60,12,c],[34,20,c],[30,34,cD],[52,70,c],[60,104,c],[50,140,c],[26,166,cD],[20,172,GC.brass],[20,182,GC.brass],[8,186,GC.brass],[8,238,GC.brass],[0,238,GC.brass]],20,c));
- K.mesh('Bombilla',GM.at(GM.ell(20,20,27,12,6,'#ffe9a8'),0,0,262));
- /* pantalla abierta por abajo; la araña de arriba entra en la tela y el vástago en el pie */
- K.mesh('Pantalla',GM.lathe([[124,214,'#e9eefb'],[84,352,'#e9eefb'],[80,352,'#cfd9f3'],[120,214,'#fff6d8']],24,'#e9eefb',true),GM.tube([[-86,0,338],[86,0,338]],2.2,8,GC.brass),GM.tube([[0,-86,338],[0,86,338]],2.2,8,GC.brass),GM.at(GM.lathe([[0,0],[7,0],[9,8],[0,16]],10,GC.brass),0,0,350),GM.tube([[0,0,231],[0,0,354]],2.6,8,GC.brass));});
-/* libro: tapa en U (lomo hacia −Y), hojas metidas en la tapa y etiquetas que entran en el lomo */
-function galBook(w,d,h,col,o={}){const U=[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[w/2-4,d/2],[w/2-4,-d/2+4],[-w/2+4,-d/2+4],[-w/2+4,d/2],[-w/2,d/2]],P=[...GM.ext(U,h,col),...GM.at(GM.box(w-5,d-5.5,h-12,GC.paper),0,-0.25,6)];
- if(o.band) P.push(...GM.at(GM.box(w-3,3.4,o.bh||16,o.band),0,-d/2,h*(o.bz||0.7)));if(o.band2) P.push(...GM.at(GM.box(w-3,3.4,6,o.band2),0,-d/2,h*0.2));if(o.rib) P.push(...GM.at(GM.box(6,2,h*0.3,o.rib),w*0.12,d*0.1,-h*0.12));return P;}
-galDef('libros','mesa',['Libros de pie','Llibres drets','Standing books'],'libro lote lectura estanteria sujetalibros',K=>{const x0=-93.5;let x=x0;[[34,158,232,GC.red,{band:GC.yel,band2:GC.yel}],[26,150,206,GC.yel,{band:GC.dark}],[40,164,246,GC.blue,{band:GC.cream,bh:26,band2:GC.cream}],[24,146,196,GC.cream,{band:GC.red}],[32,156,222,GC.teal,{band:GC.yel,band2:GC.dark}]].forEach(([w,d,h,c,o],i)=>{K.mesh('Libro '+(i+1),GM.at(galBook(w,d,h,c,o),x+w/2,(164-d)/2,1.5));x+=w+1.5;});
- /* el sexto se apoya inclinado en el quinto (entra 1,5 mm) y pisa la lengüeta del sujetalibros */
- const L6=GM.xf(galBook(28,152,214,GC.vio,{band:GC.cream}),K.RY(-15));let mn=1e9;for(const pl of L6) for(const p of pl) if(p[0]<mn) mn=p[0];const sx=x-3-mn;K.mesh('Libro 6',GM.at(L6,sx,6,1.5-GM.minZ(L6)));
- const a=x0-1.5,b=sx+22;K.mesh('Sujetalibros',GM.prism([[a,-60,0],[b,-62,0],[b,-62,3],[a+3,-62,3],[a+3,-62,150],[a,-62,150]].map((p,i)=>i?p:[a,-62,0]),[0,124,0],GC.steel));});
-galDef('pila','mesa',['Libros apilados','Llibres apilats','Stacked books'],'libro pila lote monton',K=>{let z=0;[[36,170,236,GC.blue,{band:GC.cream,band2:GC.cream},5],[30,158,214,GC.red,{band:GC.yel,rib:GC.yel},-10],[24,146,190,GC.yel,{band:GC.dark},8]].forEach(([w,d,h,c,o,rz],i)=>{K.mesh('Libro '+(i+1),GM.xf(galBook(w,d,h,c,o),MX.mul(MX.T(0,0,z+w/2),MX.mul(K.RZ(rz),MX.mul(K.RY(90),MX.T(0,0,-h/2))))));z+=w-2;});});
-galDef('despertador','mesa',['Despertador','Despertador','Alarm clock'],'reloj alarma hora campanas',K=>{const c=GC.red,cD='#b23328',ch='#c9ced6',F=K.RX(90),zc=96,fr=P=>GM.xf(P,MX.mul(MX.T(0,0,zc),F));
- K.mesh('Caja',fr(GM.lathe([[0,-30,cD],[60,-30,cD],[70,-22,c],[70,22,c],[66,30,ch],[58,30,ch],[56,25,GC.cream],[0,25,GC.cream]],24,c)));
- const mk=[];for(let i=0;i<12;i++){const a=i*30*Math.PI/180,r=45;mk.push(...GM.xf(GM.box(i%3?3:5,i%3?8:13,3.2,GC.dark),MX.mul(MX.T(r*Math.sin(a),r*Math.cos(a),23.5),MX.mul(PHROT.z(-i*30),MX.T(0,-(i%3?4:6.5),0)))));}
- K.mesh('Esfera del reloj',fr([...mk,...GM.xf(GM.box(5,34,3.4,GC.dark),MX.mul(MX.T(0,0,23.5),MX.mul(PHROT.z(-60),MX.T(0,14,0)))),...GM.xf(GM.box(3.4,44,6.1,GC.dark),MX.mul(MX.T(0,0,22.5),MX.mul(PHROT.z(50),MX.T(0,19,0)))),...GM.at(GM.lathe([[0,0],[5,0],[5,7.5],[0,7.5]],10,c),0,0,23.5)]));
- for(const s of [1,-1]){const R=K.RY(s*28),O=MX.ap(R,new V3(0,0,74));K.mesh('Campana',GM.at(GM.lathe([[0,26],[10,25],[22,18],[28,6],[30,0],[26,0],[22,8],[0,14]],16,GC.brass),O.x,0,zc+O.z-4,R),GM.tube([[O.x*0.62,0,zc+O.z*0.86],[O.x*0.95,0,zc+O.z+2]],3,8,GC.steel));
-  K.mesh('Pata',GM.tube([[s*34,0,zc-58],[s*52,6,3]],[5,3.4],10,GC.steel),GM.at(GM.dome(6.5,6.5,7,10,3,GC.dark),s*52,6,0));}
- K.mesh('Asa',GM.tube(GM.arc(0,zc+78,30,20,160,10),3.2,10,GC.steel),GM.tube([[0,0,zc+68],[0,0,zc+96]],3,8,GC.steel),GM.at(GM.ell(9,9,7,10,4,GC.steel),0,0,zc+98));});
-function galPencil(col,L){return GM.lathe([[0,0,'#f28aa0'],[5.2,0,'#f28aa0'],[5.2,11,'#f28aa0'],[5.8,11,'#c9ced6'],[5.8,21,'#c9ced6'],[5.2,21,col],[5.2,L,col],[1.6,L+17,'#e8c9a0'],[0,L+22,'#39424e']],6,col);}
-galDef('lapices','mesa',['Portalápices','Portallapis','Pencil cup'],'lapiz boli bote lapicero colores regla',K=>{const c=GC.teal,cD='#2f7d72';
- /* bote redondo; la franja clara sobresale 1,5 mm (si fuera coplanaria con el resto, el modelo la fundiría y perdería el color) */
- K.mesh('Bote',GM.lathe([[0,0,cD],[45,0,cD],[47,5,cD],[47,34,c],[48.5,36,GC.cream],[48.5,58,GC.cream],[47,60,c],[47,100,c],[49.5,102,cD],[49.5,108,cD],[44,108,cD],[43,10,'#2a2f36'],[0,10,'#2a2f36']],20,c));
- [[GC.yel,150,-16,-12,-9,6],[GC.red,138,15,-14,8,-5],[GC.blue,160,14,14,5,-6],[GC.vio,128,-18,10,-7,-4]].forEach(([col,L,x,y,ry,rx],i)=>K.mesh('Lápiz '+(i+1),GM.at(galPencil(col,L),x,y,8.5,MX.mul(K.RY(ry),K.RX(rx)))));
- K.mesh('Regla',GM.at(GM.box(26,3,190,'#7fd0e8'),-2,2,8.5,MX.mul(K.RZ(24),K.RY(4))));});
-function galPot(R,h,col,colD){return GM.lathe([[0,0,colD],[R*0.66,0,colD],[R*0.9,h*0.82,col],[R,h*0.82,colD],[R,h,colD],[R*0.86,h,colD],[R*0.82,h*0.9,GC.soil],[0,h*0.9,GC.soil]],16,col);}
-/* platillo apoyado en z=0; la maceta entra 1,5 mm en su fondo (que está a 6) */
-function galSaucer(R,col,colD){return GM.lathe([[0,0,colD],[R*0.86,0,colD],[R,12,col],[R*0.92,12,col],[R*0.8,6,colD],[0,6,colD]],16,col);}
-galDef('maceta','mesa',['Maceta con planta','Test amb planta','Potted plant'],'planta flor tiesto verde hojas',K=>{const dz=4.5;K.mesh('Maceta',GM.at(galPot(84,128,GC.terra,GC.terraD),0,0,dz),galSaucer(88,GC.terra,GC.terraD));
- [[0,150,10,GC.g1],[52,190,34,GC.g2],[104,160,42,GC.g3],[156,215,26,GC.g1],[208,170,44,GC.g2],[260,200,30,GC.g3],[312,150,46,GC.g1],[30,250,12,GC.g2]].forEach(([az,len,out,col],i)=>{const a=az*Math.PI/180,cx=Math.cos(a),sy=Math.sin(a),z0=110+dz,tip=[cx*out*1.6,sy*out*1.6,z0+len];
-  K.mesh('Hoja '+(i+1),GM.tube([[cx*8,sy*8,z0],[cx*out*0.7,sy*out*0.7,z0+len*0.55],tip],[3.4,2.8,2.2],10,GC.g3),GM.xf(GM.ell(30,52,7,12,6,col),MX.mul(MX.T(tip[0],tip[1],tip[2]),MX.mul(K.RZ(az-90),MX.mul(K.RX(-42-out*0.5),MX.T(0,44,0))))));});});
-galDef('cactus','mesa',['Cactus','Cactus','Cactus'],'planta maceta desierto saguaro',K=>{const g=GC.g1,gl=GC.g2,dz=4.5,up=P=>GM.at(P,0,0,dz);K.mesh('Maceta',up(galPot(66,92,'#e9e2d0','#cfc5ad')),galSaucer(70,'#e9e2d0','#cfc5ad'));
- /* costillas vivas a propósito (8 lados): es un cactus */
- K.mesh('Tronco',up(GM.lathe([[0,78],[36,78,g],[42,120,g],[42,250,g],[36,282,gl],[22,300,gl],[0,306,gl]],8,g)));
- K.mesh('Brazo izquierdo',up(GM.tube([[-30,0,168],[-66,0,168],[-86,0,180],[-92,0,204],[-92,0,250],[-92,0,262]],[19,19,19,19,18,9],8,g)));
- K.mesh('Brazo derecho',up(GM.tube([[30,0,208],[60,0,208],[76,0,218],[80,0,238],[80,0,276],[80,0,286]],[16,16,16,16,15,7],8,gl)));
- K.mesh('Flor',up(GM.at(GM.lathe([[0,0],[8,0,'#ff7fb0'],[18,10,'#ff7fb0'],[12,14,'#ff9cc2'],[0,10,GC.yel]],8,'#ff7fb0'),0,0,302)));});
-galDef('jarron','mesa',['Jarrón con flores','Gerro amb flors','Vase with flowers'],'florero vasija ceramica tulipan flores',K=>{const a=GC.teal,b=GC.cream,d='#2f7d72';
- K.mesh('Jarrón',GM.lathe([[0,0,d],[44,0,d],[50,8,a],[78,70,a],[90,128,a],[90,150,b],[84,186,b],[78,200,GC.yel],[58,236,a],[38,268,a],[34,292,a],[46,318,d],[40,318,d],[30,292,'#24413c'],[30,200,'#24413c'],[0,200,'#24413c']],20,a));
- [[GC.red,-28,-10,470],[GC.yel,24,-22,520],[ '#ff7fb0',8,30,440]].forEach(([col,x,y,h],i)=>{K.mesh('Flor '+(i+1),GM.tube([[x*0.2,y*0.2,196],[x*0.7,y*0.7,h*0.7],[x,y,h]],3,10,GC.g3),GM.at(GM.lathe([[0,0],[13,4,col],[20,24,col],[15,46,col],[6,40,col],[0,22,GC.yel]],8,col),x,y,h-4),
-  GM.xf(GM.ell(12,44,4,10,4,GC.g2),MX.mul(MX.T(x*0.55,y*0.55,h*0.62),MX.mul(K.RZ(i*120+40),K.RX(-58)))));});});
-galDef('taza','mesa',['Taza con plato','Tassa amb plat','Cup and saucer'],'cafe te desayuno vaso cuchara',K=>{const w=GC.cream,c=GC.red;
- K.mesh('Plato',GM.lathe([[0,0],[40,0,'#e4dac6'],[76,10,w],[80,10,w],[80,14,w],[44,6,w],[0,6,w]],24,w));
- K.mesh('Taza',GM.at(GM.lathe([[0,0,w],[30,0,w],[36,6,w],[44,34,c],[46,58,c],[46,84,w],[42,84,w],[41,70,'#5a3a22'],[0,70,'#5a3a22']],24,w),0,0,4.5),GM.tube([[40,0,72],[62,0,74],[74,0,58],[72,0,38],[58,0,24],[38,0,22]],5.5,10,w));
- K.mesh('Cucharilla',GM.xf([...GM.tube([[0,0,0.5],[0,70,6]],[2.4,2],8,'#c9ced6'),...GM.at(GM.ell(9,14,3,10,4,'#c9ced6'),0,-12,0)],MX.mul(MX.T(-60,-4,11),K.RZ(-28))));});
-galDef('trofeo','mesa',['Trofeo','Trofeu','Trophy'],'copa premio campeon deporte',K=>{const g='#e0b23a',gD='#b98a22',w=GC.woodD;
- K.mesh('Peana',GM.box(130,130,22,w,118,118),GM.at(GM.box(104,104,34,GC.wood,96,96),0,0,20.5),GM.at(GM.box(66,6,18,g),0,-51,29));
- K.mesh('Copa',GM.at(GM.lathe([[0,0,gD],[42,0,gD],[36,10,g],[14,20,g],[9,58,g],[14,64,gD],[14,72,gD],[8,78,g],[22,92,g],[58,150,g],[70,214,g],[74,222,gD],[68,222,gD],[62,212,gD],[52,152,gD],[0,104,gD]],24,g),0,0,53));
- for(const s of [1,-1]) K.mesh('Asa',GM.tube([[s*58,0,235],[s*86,0,247],[s*104,0,233],[s*104,0,209],[s*86,0,187],[s*36,0,172]],5.5,10,g));
- K.mesh('Estrella',GM.xf(GM.ext([0,1,2,3,4,5,6,7,8,9].map(i=>{const a=(90+i*36)*Math.PI/180,r=i%2?9:22;return [r*Math.cos(a),r*Math.sin(a)];}),9,gD),MX.mul(MX.T(0,-60,243),K.RX(90))));});
-/* dibujos por casillas para pósters, cuadros y pantallas */
-const GIMG={
- ocaso:(i,j,nx,ny)=>{const x=(i+.5)/nx,y=(j+.5)/ny,m1=0.34-Math.abs(x-0.3)*0.55,m2=0.27-Math.abs(x-0.72)*0.42;if(y<Math.max(m1,m2,0.1)) return y<m2&&m2>m1?'#3b4a7a':y<0.1?'#2b3559':'#4a5c94';if(Math.hypot((x-0.6)*nx/ny,y-0.56)<0.13) return '#ffe08a';return y>0.8?'#f08a5d':y>0.62?'#f6b26b':y>0.45?'#f9d08b':'#f6b26b';},
- abstracto:(i,j,nx,ny)=>{const x=(i+.5)/nx,y=(j+.5)/ny;if(Math.hypot(x-0.32,(y-0.62)*ny/nx)<0.2) return '#d8443a';if(x>0.55&&y>0.18&&y<0.5) return '#2f6fd6';if(x+y>1.25) return '#f2c230';if(Math.abs(x-0.5)<0.03||Math.abs(y-0.52)<0.02) return '#2a2f36';return '#f3ead8';},
- escritorio:(i,j,nx,ny)=>{const x=(i+.5)/nx,y=(j+.5)/ny;if(y<0.08) return '#1d2733';if(x>0.14&&x<0.6&&y>0.3&&y<0.82) return y>0.74?'#39424e':x<0.3?'#dfe6ee':'#f7f9fb';if(x>0.72&&x<0.82&&y>0.62&&y<0.8) return '#f2c230';return y>0.5?'#3f7fdb':'#2f6fd6';},
- juego:(i,j,nx,ny)=>{const x=(i+.5)/nx,y=(j+.5)/ny;if(y<0.2) return (i%2)?'#7a5230':'#8a5a3c';if(y<0.26) return '#59a84f';if(y>0.36&&y<0.44&&x>0.55&&x<0.85) return '#8a5a3c';if(Math.hypot(x-0.25,(y-0.36)*ny/nx)<0.07) return '#d8443a';if(Math.hypot(x-0.8,(y-0.8)*ny/nx)<0.09) return '#ffe08a';if(y>0.6&&y<0.7&&x>0.15&&x<0.4) return '#f7f9fb';return '#6fb7f0';},
- corcho:(i,j,nx,ny)=>{const x=(i+.5)/nx,y=(j+.5)/ny,n=[[0.08,0.55,0.3,0.9,'#f2c230'],[0.38,0.5,0.62,0.88,'#f7f3e6'],[0.7,0.6,0.92,0.9,'#7fd0e8'],[0.12,0.12,0.42,0.42,'#ff9cc2'],[0.55,0.1,0.9,0.42,'#f7f3e6']].find(r=>x>r[0]&&x<r[2]&&y>r[1]&&y<r[3]);return n?n[4]:((i+j)%2?'#c79a62':'#bd8f58');},
- espejo:(i,j,nx,ny)=>{const d=(i/nx+j/ny);return Math.abs(d-0.9)<0.09||Math.abs(d-1.15)<0.04?'#eaf6fb':'#bfe0ee';},
- /* teclado: teclas de 2×2 casillas separadas por una casilla (nx y ny = 3·n+1); sp = [i0,i1] de la barra espaciadora en la fila de delante */
- keys:(kc,gc,sp)=>(i,j,nx,ny)=>{if(sp&&(j===1||j===2)&&i>=sp[0]&&i<=sp[1]) return kc;return (i%3===0||j%3===0)?gc:kc;}};
-/* tablero con marco: fr = ancho del marco, fc = su color. Dorso en y=0. El tablero entra 2 mm en el marco y los largueros entran en los travesaños;
-   los largueros van 0,8 mm más cortos de fondo y de ancho para que sus caras no sean coplanarias con las de los travesaños (el modelo las fundiría y el color se perdería) */
-const GALPF=(w,h,t,nx,ny,img,ec,fr,fc)=>{const fn=typeof img==='function'?img:GIMG[img];if(!fr) return GM.panel(w,h,t,nx,ny,fn,ec);const D=t+9;
- return [...GM.at(GM.panel(w+4,h+4,t,nx,ny,fn,ec),0,-3,fr-2),...GM.at(GM.box(w+2*fr,D,fr,fc),0,-D/2,0),...GM.at(GM.box(w+2*fr,D,fr,fc),0,-D/2,h+fr),...GM.at(GM.box(fr-0.8,D-1.6,h+6,fc),-w/2-fr/2,-D/2,fr-3),...GM.at(GM.box(fr-0.8,D-1.6,h+6,fc),w/2+fr/2,-D/2,fr-3)];};
-/* ---------- Mesa y estantería (resto) ---------- */
-galDef('marco','mesa',['Marco de fotos','Marc de fotos','Photo frame'],'foto retrato cuadro pequeño',K=>{const F=GM.xf(GALPF(120,160,6,12,16,'ocaso',GC.wood,14,GC.wood),K.RX(-12)),dz=-GM.minZ(F);K.mesh('Marco',GM.at(F,0,0,dz));
- /* pie: del suelo al dorso del marco, donde entra 2 mm */
- K.mesh('Pie',GM.xf(GM.box(50,5,122,GC.woodD),MX.mul(MX.T(0,64,0.9),K.RX(19.6))));});
-galDef('hucha','mesa',['Hucha','Guardiola','Piggy bank'],'cerdito ahorro dinero monedas',K=>{const c='#ff9cc2',d='#f07fae';K.mesh('Cuerpo',GM.at(GM.ell(100,76,70,18,12,c),0,0,80));K.mesh('Morro',GM.at(GM.lathe([[0,0,c],[32,0,c],[30,30,c],[27,38,d],[0,38,d]],14,c),80,0,80,K.RY(90)),GM.at(GM.ell(4,5,6,8,4,'#b9517f'),117,-10,83),GM.at(GM.ell(4,5,6,8,4,'#b9517f'),117,10,83),GM.at(GM.ell(7,7,7,10,6,GC.dark),70,-36,108),GM.at(GM.ell(7,7,7,10,6,GC.dark),70,36,108));
- for(const [x,y] of [[50,38],[50,-38],[-52,38],[-52,-38]]) K.mesh('Pata',GM.at(GM.lathe([[0,0],[21,0],[20,34],[13,62],[0,62]],12,d),x*0.92,y*0.9,0));for(const s of [1,-1]) K.mesh('Oreja',GM.xf(GM.ext([[-20,0],[20,0],[0,36]],8,d),MX.mul(MX.T(50,s*36,116),MX.mul(K.RZ(s*25),K.RX(-70*s+90)))));
- K.mesh('Ranura y rabo',GM.at(GM.box(46,7,3,'#7a3355'),-6,0,148.5),GM.tube([[-92,0,90],[-107,0,98],[-114,7,107],[-109,12,115],[-102,6,120],[-105,-3,125],[-111,-5,131]],[5,4.8,4.4,4,3.6,3.2,2.4],10,d));});
-galDef('altavoz','mesa',['Altavoz','Altaveu','Speaker'],'musica sonido bluetooth',K=>{const c='#39424e',r='#6c7783',k='#14171b',F=K.RX(90);K.mesh('Caja',GM.rbox(170,130,250,14,c,1,4));
- /* los conos arrancan 2 mm dentro de la caja y todas sus caras quedan por delante del frente (y=−65) */
- K.mesh('Altavoces',GM.at(GM.lathe([[60,0,r],[60,8,r],[55,11,r],[47,6.5,k],[15,3.8,k],[0,3.8,k]],20,k),0,-63,84,F),GM.at(GM.dome(16,16,8,12,3,r),0,-65.5,84,F),GM.at(GM.lathe([[32,0,r],[32,7,r],[29,9,r],[24,5.5,k],[0,3.8,k]],16,k),0,-63,190,F),GM.at(GM.cyl(6,7,10,GC.red),56,-63,226,F));});
-galDef('suculentas','mesa',['Suculentas','Suculentes','Succulents'],'planta maceta pequeña verde trio',K=>{/* las tres macetas comparten una bandeja de madera, en la que entran 1,5 mm */const B=8.5;K.mesh('Bandeja',GM.at(GM.rbox(336,140,10,24,GC.wood,1,4),-1,6,0));[[-110,0,46,62,'#e9e2d0','#cfc5ad'],[0,10,56,78,GC.terra,GC.terraD],[112,-6,42,54,'#7fa2d6','#5c80b8']].forEach(([x,y,R,h0,c,d],i)=>{const h=h0+B,L=[...GM.at(galPot(R,h0,c,d),x,y,B)];
-  if(i===1){for(let k=0;k<3;k++) for(let a=0;a<(k?6:8);a++){const az=a*(k?60:45)+k*22;L.push(...GM.xf(GM.col(GM.ell(11,30-k*5,7,8,4),k===2?'#9fd6a0':k?GC.g2:GC.g1),MX.mul(MX.T(x,y,B+h0*0.9+k*9),MX.mul(K.RZ(az),MX.mul(K.RX(20+k*26),MX.T(0,24-k*6,0))))));}}
-  else if(i===0){for(let a=0;a<5;a++) L.push(...GM.at(GM.lathe([[0,0],[13,0],[15,50+a*9],[9,70+a*9],[0,74+a*9]],8,a%2?GC.g2:GC.g3),x+Math.cos(a*1.26)*17,y+Math.sin(a*1.26)*17,B+h0*0.8+a*1.3));}
-  else{L.push(...GM.at(GM.ell(30,30,26,10,6,GC.g1),x,y,h+14));L.push(...GM.at(GM.ell(15,15,14,10,6,GC.g2),x+22,y-8,h+42),...GM.at(GM.lathe([[0,0],[5,2,'#ff7fb0'],[9,8,'#ff7fb0'],[0,9,GC.yel]],8,'#ff7fb0'),x-4,y+4,h+36.5));}K.mesh('Suculenta '+(i+1),L);});});
-/* ---------- Tecnología ---------- */
-galDef('monitor','tec',['Monitor','Monitor','Monitor'],'pantalla ordenador pc',K=>{const c='#2a2f36';K.mesh('Peana',GM.rbox(240,170,10,30,'#c9ced6',1,5),GM.at(GM.box(52,26,122,'#c9ced6',40,22),0,40,8.5));K.mesh('Pantalla',GM.at(GALPF(540,310,10,27,16,'escritorio',c,12,c),0,36,96,K.RX(-4)));});
-galDef('portatil','tec',['Portátil','Portàtil','Laptop'],'ordenador pc notebook',K=>{const c='#c9ced6',kb=GM.xf(GM.panel(300,110,3,43,16,GIMG.keys('#39424e',c,[13,29]),c),K.RX(-90));
- /* teclado y panel táctil entran 1,5 mm en la base y sobresalen otro tanto */
- K.mesh('Base',GM.rbox(340,230,14,14,c,1,4),GM.at(kb,0,-28,12.5),GM.at(GM.rbox(110,60,3,6,'#b3bac4'),0,-78,12.5));
- K.mesh('Tapa',GM.xf(GALPF(318,196,5,24,15,'escritorio','#b3bac4',9,'#2a2f36'),MX.mul(MX.T(0,110,11),K.RX(-18))));});
-galDef('teclado','tec',['Teclado y ratón','Teclat i ratolí','Keyboard and mouse'],'ordenador pc escribir',K=>{const d='#39424e',M=MX.mul(MX.T(0,0,5.7),K.RX(3)),kb=GM.xf(GM.panel(410,120,3,52,16,GIMG.keys('#e9edf2',d,[19,35]),d),K.RX(-90));
- /* teclado y ratón sobre una alfombrilla de escritorio, en la que entran 1,5 mm (antes el ratón era una pieza suelta y se hundía 12 mm en la mesa) */
- K.mesh('Alfombrilla',GM.at(GM.rbox(620,290,3,14,'#2f7d72',1,4),55,10,0));K.mesh('Teclado',GM.xf(GM.rbox(440,150,16,10,d,1,4),M),GM.xf(GM.at(kb,0,-60,14.5),M));
- /* ratón inalámbrico: media elipsoide apoyada en la mesa, con su rueda */
- K.mesh('Ratón',GM.at(GM.paint(GM.dome(31,52,29,14,5,'#e9edf2'),(x,y,z)=>z<6?d:(y>14?'#f7f9fb':null)),300,0,1.5),GM.tube([[300,18,27],[300,34,22]],4.2,10,d));});
-galDef('torre','tec',['Torre de ordenador','Torre d\'ordinador','PC tower'],'ordenador pc cpu caja',K=>{const c='#2a2f36',cy='#3fd0e0';K.mesh('Caja',GM.rbox(200,430,440,8,c));K.mesh('Frontal',GM.at(GM.panel(160,400,3,8,20,(i,j)=>j>15&&i>0&&i<7?'#14171b':j<12&&j>1&&i>0&&i<7&&(j%2)?'#39424e':'#2a2f36',c),0,-213.5,20),GM.at(GM.cyl(9,7,12,cy),0,-214,405,K.RX(90)),GM.at(GM.box(60,6,6,cy),0,-217,60));
- /* cristal tintado con tres ventiladores iluminados que sobresalen del cristal */
- const fan=(y,z)=>[...GM.at(GM.lathe([[52,0,cy],[52,3.2,cy],[43,3.2,cy],[43,0,cy]],20,cy),101.5,y,z,K.RY(90)),...GM.at(GM.cyl(13,3.2,12,cy),101.5,y,z,K.RY(90))];
- K.mesh('Lateral de cristal',GM.at(GM.box(5,360,360,'#35506e'),100.5,0,40),fan(-100,305),fan(-100,165),fan(100,305));});
-galDef('consola','tec',['Consola con mando','Consola amb comandament','Console and controller'],'videojuego gamepad play jugar',K=>{const w='#f7f9fb',k='#2a2f36';
- /* dos tapas blancas y una franja oscura rehundida entre ellas (antes era coplanaria con las tapas) */
- K.mesh('Consola',GM.rbox(280,220,16,16,w,1,4),GM.at(GM.rbox(272,212,12,14,k,1,4),0,0,14.5),GM.at(GM.rbox(280,220,18,16,w,1,4),0,0,25),GM.at(GM.box(90,5,4,'#3fd0e0'),-60,-106.5,18.5),GM.at(GM.cyl(4.5,4,10,'#c9ced6'),100,-104.5,21.5,K.RX(90)));
- /* el mando descansa sobre la consola (entra 1,5 mm en la tapa): ya no es una pieza suelta */
- const g='#39424e',Mm=MX.mul(MX.T(46,-28,41.5),MX.mul(K.RZ(-16),MX.T(0,210,0))),md=P=>GM.xf(P,Mm);K.mesh('Mando',md(GM.at(GM.rbox(150,70,24,18,g,1,4),0,-210,0)),md(GM.at(GM.ell(26,34,13,10,6,g),-66,-222,13,K.RZ(-18))),md(GM.at(GM.ell(26,34,13,10,6,g),66,-222,13,K.RZ(18))),
-  md(GM.at(GM.cyl(12,10,10,'#14171b',9),-28,-222,22)),md(GM.at(GM.cyl(12,10,10,'#14171b',9),28,-222,22)),...[[GC.red,52,-196],[GC.blue,64,-206],[GC.yel,40,-206],['#59a84f',52,-216]].map(([c,x,y])=>md(GM.at(GM.cyl(5,5.5,10,c),x,y,22))),md(GM.at(GM.box(30,9,5,'#6c7783'),-52,-202,22)),md(GM.at(GM.box(9,30,5.8,'#6c7783'),-52,-202,22)));});
-galDef('auriculares','tec',['Auriculares','Auriculars','Headphones'],'cascos musica sonido',K=>{const c='#2a2f36',a=GC.red,dz=-48;/* apoyados en la mesa sobre las dos copas */K.mesh('Diadema',GM.at(GM.tube(GM.arc(0,120,98,8,172,12),[9,10,11,12,12,12,12,12,12,12,11,10,9],10,c),0,0,dz));
- for(const s of [1,-1]) K.mesh('Auricular',GM.at(GM.lathe([[0,0,a],[40,0,a],[50,8,c],[52,28,c],[44,44,'#6c7783'],[0,44,'#6c7783']],16,c),s*74,0,100+dz,K.RY(s*90)),GM.at(GM.tube([[s*96,0,150],[s*98,0,122]],6,10,'#6c7783'),0,0,dz));});
-galDef('tele','tec',['Televisor','Televisor','TV'],'television pantalla tv',K=>{const c='#14171b',f='#2a2f36';K.mesh('Pies',GM.at(GM.box(30,220,14,f,14,200),-330,0,0),GM.at(GM.box(30,220,14,f,14,200),330,0,0),GM.at(GM.box(12,30,38,f),-330,8,12.5),GM.at(GM.box(12,30,38,f),330,8,12.5));K.mesh('Pantalla',GM.at(GALPF(1040,590,16,32,18,'juego',c,10,c),0,22,44));});
-galDef('movil','tec',['Móvil','Mòbil','Phone'],'telefono smartphone',K=>{K.mesh('Móvil',GM.rbox(74,156,9,10,'#2a2f36',1,4),GM.at(GM.xf(GM.panel(66,146,3,8,16,(i,j,nx,ny)=>j===0?'#1d2733':j>12?'#3f7fdb':(i%2&&j%3===1?[GC.red,GC.yel,'#59a84f','#3fd0e0'][((i>>1)+j)%4]:'#2f6fd6'),'#2a2f36'),K.RX(-90)),0,-73,7.5));});
-try{window.__GAL={list:GAL,thumb:galThumb,ins:galInsert,cnt:g=>{let f=0,e=0;for(const b of galBuild(galParts(g))){f+=b.mm.f.size;e+=b.mm.e?b.mm.e.size:0;}return [f,e];}};}catch(e){}
-/* ---------- Textil ---------- */
-galDef('cojin','tex',['Cojín','Coixí','Cushion'],'almohadon sofa cama blando',K=>{K.mesh('Cojín',GM.paint(GM.pillow(420,420,130,60,GC.teal),(x,y,z)=>Math.abs(z-65)<14?'#f3ead8':null),GM.at(GM.xf(GM.rbox(170,170,5,26,'#f3ead8',1,4),K.RZ(45)),0,0,127),GM.at(GM.dome(17,17,9,10,3,GC.yel),0,0,130.5));});
-galDef('almohada','tex',['Almohada','Coixí de llit','Pillow'],'cama dormir blando',K=>{K.mesh('Almohada',GM.paint(GM.pillow(720,400,130,70,'#f7f9fb'),(x,y,z)=>Math.abs(z-65)<14?'#cfe0f3':null));});
-galDef('manta','tex',['Manta doblada','Manta doblegada','Folded blanket'],'cama ropa abrigo plaid',K=>{const T=44,Pp=48,L=520,Wd=380,r=Pp/2,xb=L/2-r-T/2,z1=T/2+1.5;
- /* manta doblada en S: un solo perfil (tres capas y dos dobleces redondos) levantado a lo ancho */
- const prof=(hf,ex=0)=>{const C=[[-L/2-ex,z1,0,1],[xb,z1,0,1]];for(let i=1;i<8;i++){const a=(-90+i*22.5)*Math.PI/180;C.push([xb+r*Math.cos(a),z1+r+r*Math.sin(a),-Math.cos(a),-Math.sin(a)]);}C.push([xb,z1+Pp,0,-1],[-xb,z1+Pp,0,-1]);for(let i=1;i<8;i++){const a=(-90-i*22.5)*Math.PI/180;C.push([-xb+r*Math.cos(a),z1+Pp+r+r*Math.sin(a),Math.cos(a),Math.sin(a)]);}C.push([-xb,z1+2*Pp,0,1],[L/2+ex,z1+2*Pp,0,1]);
-  return [...C.map(p=>[p[0]+p[2]*hf,p[1]+p[3]*hf]),...C.slice().reverse().map(p=>[p[0]-p[2]*hf,p[1]-p[3]*hf])];},up=(P,y)=>GM.at(GM.xf(P,K.RX(90)),0,y,0);
- K.mesh('Manta',up(GM.ext(prof(T/2),Wd,'#d8443a'),Wd/2));K.mesh('Franjas',...[-96,-146,124,174].map(y=>up(GM.ext(prof(T/2+1.5,1.5),28,'#f3ead8'),y)));});
-galDef('alfombra','tex',['Alfombra rectangular','Catifa rectangular','Rectangular rug'],'suelo tapiz moqueta',K=>{const P=GM.xf(GM.panel(1600,1100,10,16,11,(i,j,nx,ny)=>(i===0||j===0||i===nx-1||j===ny-1)?'#2f5d8a':(i===1||j===1||i===nx-2||j===ny-2)?'#f3ead8':((i+j)%2?'#c9683f':'#e0a070'),'#2f5d8a'),K.RX(-90));K.mesh('Alfombra',GM.at(P,0,-550,0));
- /* flecos: entran 4 mm en el canto de la alfombra */
- const fl=[];for(let i=0;i<16;i++) for(const s of [1,-1]) fl.push(...GM.at(GM.box(14,64,4,'#f3ead8'),-750+i*100,s*578,1.5));K.mesh('Flecos',fl);});
-galDef('alfombra2','tex',['Alfombra redonda','Catifa redona','Round rug'],'suelo tapiz circular',K=>{K.mesh('Alfombra',GM.lathe([[0,0],[620,0,'#3f9d8f'],[620,12,'#3f9d8f'],[540,13,'#3f9d8f'],[540,14,'#f3ead8'],[430,15,'#f3ead8'],[430,16,'#f2c230'],[300,17,'#f2c230'],[300,18,'#f3ead8'],[170,19,'#f3ead8'],[170,20,'#d8443a'],[0,21,'#d8443a']],40,'#3f9d8f'));});
-galDef('puf','tex',['Puf','Puf','Pouf'],'asiento blando sentarse',K=>{const o='#f2a33a',cr='#f3ead8',t='#e28a1f';/* puf con costura: franja clara en relieve (2 mm) y casquete más oscuro con botón */K.mesh('Puf',GM.lathe([[0,0,t],[200,0,t],[272,34,o],[308,104,o],[320,170,o],[322.5,173,cr],[322.5,227,cr],[320,230,o],[306,296,o],[262,352,o],[184,384,t],[0,398,t]],20,o),GM.at(GM.dome(26,26,12,10,3,'#b96a12'),0,0,395));});
-galDef('peluche','tex',['Peluche','Peluix','Teddy bear'],'oso juguete muñeco',K=>{const c='#b9814f',l='#e8c9a0';K.mesh('Cuerpo',GM.at(GM.ell(118,104,122,16,10,c),0,0,124),GM.at(GM.ell(72,30,78,12,7,l),0,-82,128));
- K.mesh('Cabeza',GM.at(GM.ell(112,102,96,16,10,c),0,-6,318),GM.at(GM.ell(48,36,36,12,7,l),0,-92,296),GM.at(GM.ell(14,10,10,8,5,GC.dark),0,-124,306),GM.at(GM.ell(10,8,11,8,5,GC.dark),-40,-92,340),GM.at(GM.ell(10,8,11,8,5,GC.dark),40,-92,340));
- for(const s of [1,-1]){K.mesh('Oreja',GM.at(GM.ell(40,18,40,12,7,c),s*86,0,392),GM.at(GM.ell(23,9,23,10,5,l),s*86,-13,392));K.mesh('Brazo',GM.at(GM.ell(38,42,84,12,7,c),s*128,-34,150,K.RY(s*-24)),GM.at(GM.ell(24,8,24,10,5,l),s*152,-66,84,K.RY(s*-24)));K.mesh('Pierna',GM.at(GM.ell(54,88,50,12,7,c),s*74,-104,50,K.RZ(s*16)),GM.at(GM.ell(38,10,38,10,5,l),s*97,-184,54,K.RZ(s*16)));}});
-galDef('zapatillas','tex',['Zapatillas de casa','Sabatilles de casa','Slippers'],'pantuflas calzado pies',K=>{const c='#b7a6e0',d='#8f7cc4';
- /* suela, plantilla metida en la suela, puntera en media elipsoide apoyada encima (ya no atraviesa el suelo), boca oscura y pompón */
- const Z=()=>[...GM.rbox(100,250,18,44,'#f3ead8',1,5),...GM.at(GM.rbox(86,232,6,38,d,1,5),0,0,15),...GM.at(GM.paint(GM.dome(51,64,46,12,4,c),(x,y,z)=>z<12?d:null),0,58,16.5),...GM.at(GM.ell(26,9,17,10,4,'#5d4f8a'),0,2,21),...GM.at(GM.ell(11,11,10,8,4,'#f3ead8'),0,84,62)];
- /* la izquierda está ladeada 7° y se apoya en la derecha (entra en su suela): el par es una sola pieza */
- K.mesh('Zapatilla',GM.xf(Z(),MX.mul(MX.T(60,0,0),K.RZ(8))));const B=GM.xf(Z(),MX.mul(K.RZ(-8),K.RY(-7)));K.mesh('Zapatilla',GM.at(B,-56,0,-GM.minZ(B)));});
-galDef('cortinas','tex',['Cortinas','Cortines','Curtains'],'ventana tela barra visillo',K=>{const H=2100,W=1500,c='#d8a7a0',d='#c18d86',zt=H+72;K.mesh('Barra',GM.tube([[-W/2-80,-40,H+60],[W/2+80,-40,H+60]],16,12,GC.wood),GM.at(GM.ell(30,30,30,12,8,GC.woodD),-W/2-90,-40,H+60),GM.at(GM.ell(30,30,30,12,8,GC.woodD),W/2+90,-40,H+60));
- /* la tela sube hasta envolver la barra (antes quedaba 4 mm por debajo, suelta) */
- for(const s of [1,-1]){const P=[];for(let i=0;i<7;i++){const x0=s*(W/2-i*56),x1=s*(W/2-(i+1)*56),y0=i%2?-70:-14,y1=i%2?-14:-70,q=[[x0,y0,20],[x1,y1,20],[x1,y1,zt],[x0,y0,zt]],b=[[x0,y0+6,20],[x0,y0+6,zt],[x1,y1+6,zt],[x1,y1+6,20]];q.c=i%2?c:d;b.c=d;P.push(q,b);}
-  const e0=s*W/2,e1=s*(W/2-392),cap=(z)=>{const t=[];for(let i=0;i<=7;i++) t.push([s*(W/2-i*56),(i%2?-70:-14),z]);const bk=[];for(let i=7;i>=0;i--) bk.push([s*(W/2-i*56),(i%2?-70:-14)+6,z]);return [...t,...bk];};const tp=cap(zt);tp.c=d;const bt=cap(20).reverse();bt.c=d;const sa=[[e0,-14,20],[e0,-14,zt],[e0,-8,zt],[e0,-8,20]],sb=[[e1,-70,20],[e1,-64,20],[e1,-64,zt],[e1,-70,zt]];sa.c=sb.c=d;P.push(tp,bt,sa,sb);K.mesh('Cortina',P);}});
-/* ---------- Pared ---------- */
-galDef('cuadro','pared',['Cuadro','Quadre','Picture'],'pintura lamina marco arte pared',K=>{K.mesh('Cuadro',GALPF(600,440,8,24,18,'abstracto',GC.woodD,28,GC.woodD));});
-galDef('poster','pared',['Póster','Pòster','Poster'],'cartel lamina pared pelicula',K=>{/* lámina con dos listones de madera que la pinzan arriba y abajo */K.mesh('Póster',GM.at(GM.panel(500,700,3,20,28,GIMG.ocaso,'#f3ead8'),0,-1.5,8),GM.at(GM.box(520,8,20,GC.wood),0,-4,0),GM.at(GM.box(520,8,20,GC.wood),0,-4,696));});
-galDef('espejo','pared',['Espejo','Espill','Mirror'],'reflejo pared marco',K=>{K.mesh('Espejo',GALPF(500,1300,8,10,26,'espejo',GC.wood,34,GC.wood));});
-galDef('reloj','pared',['Reloj de pared','Rellotge de paret','Wall clock'],'hora tiempo esfera',K=>{const F=K.RX(90),fr=P=>GM.xf(P,MX.mul(MX.T(0,0,180),F));K.mesh('Caja',fr(GM.lathe([[0,0,GC.dark],[170,0,GC.dark],[180,10,GC.red],[180,34,GC.red],[164,40,GC.red],[160,30,GC.cream],[0,30,GC.cream]],32,GC.red)));
- /* marcas y agujas entran en la esfera y unas en otras (antes sus bases eran coplanarias con la esfera) */
- const mk=[];for(let i=0;i<12;i++){const a=i*30*Math.PI/180,r=132;mk.push(...GM.xf(GM.box(i%3?7:12,i%3?20:34,3.6,GC.dark),MX.mul(MX.T(r*Math.sin(a),r*Math.cos(a),28.5),MX.mul(PHROT.z(-i*30),MX.T(0,-(i%3?10:17),0)))));}
- K.mesh('Agujas',fr([...mk,...GM.xf(GM.box(12,90,4,GC.dark),MX.mul(MX.T(0,0,28.5),MX.mul(PHROT.z(-60),MX.T(0,36,0)))),...GM.xf(GM.box(8,124,7.1,GC.dark),MX.mul(MX.T(0,0,27.5),MX.mul(PHROT.z(50),MX.T(0,52,0)))),...GM.xf(GM.box(3,140,3,GC.red),MX.mul(MX.T(0,0,33),MX.mul(PHROT.z(160),MX.T(0,50,0)))),...GM.at(GM.cyl(12,11,12,GC.red),0,0,28.5)]));});
-galDef('corcho','pared',['Corcho con notas','Suro amb notes','Cork board'],'tablon notas chinchetas pared',K=>{K.mesh('Corcho',GALPF(800,560,10,20,14,'corcho',GC.wood,26,GC.wood));const ch=[];[[-250,420,GC.red],[0,405,GC.blue],[270,430,GC.yel],[-200,190,'#59a84f'],[150,180,GC.red]].forEach(([x,z,c])=>ch.push(...GM.at(GM.lathe([[0,0],[9,0],[5,8],[9,14],[0,16]],10,c),x,-11,z,K.RX(90))));K.mesh('Chinchetas',ch);});
-galDef('balda','pared',['Balda con escuadras','Lleixa amb esquadres','Shelf with brackets'],'estante estanteria repisa pared',K=>{K.mesh('Tabla',GM.at(GM.rbox(900,240,28,6,GC.wood),0,-120,200));
- /* escuadra: perfil en L con cartabón, pegado a la pared (y=0) y metido 2 mm en la tabla */
- for(const s of [1,-1]) K.mesh('Escuadra',GM.prism([[0,10],[0,198.5],[-3,198.5],[-3,202],[-200,202],[-200,188],[-26,188],[-14,176],[-14,10]].map(([y,z])=>[s*300-12,y,z]),[24,0,0],'#f7f9fb'));});
-galDef('perchero','pared',['Perchero de pared','Penjador de paret','Wall coat rack'],'colgador ganchos ropa',K=>{K.mesh('Tabla',GM.at(GM.rbox(700,26,110,10,GC.wood,1,4),0,-13,0));for(let i=0;i<4;i++){const x=-255+i*170;K.mesh('Gancho',GM.tube([[x,-19,74],[x,-70,66],[x,-96,74],[x,-104,98]],[9,8,8,7],10,'#c9ced6'),GM.at(GM.ell(13,13,13,10,6,'#c9ced6'),x,-104,102),GM.at(GM.cyl(15,5,12,'#c9ced6'),x,-24.5,74,K.RX(90)));}});
-galDef('enchufe','pared',['Enchufe e interruptor','Endoll i interruptor','Socket and switch'],'luz electricidad pared',K=>{const w='#f7f9fb',g='#cfd6de',F=K.RX(90);
- /* base redonda en relieve: el aro sobresale 4 mm de la placa y el fondo 1,6 mm */
- K.mesh('Marco doble',GM.at(GM.xf(GM.rbox(196,96,5,10,'#e3e8ee',1,4),F),50,0,48));
- /* los dos mecanismos entran 2 mm en un marco doble común (antes eran dos piezas sueltas) */
- K.mesh('Enchufe',GM.at(GM.xf(GM.rbox(84,84,10,8,w,1,4),F),0,-3,48),GM.at(GM.lathe([[34,-1.5,w],[34,4,w],[30,4,w],[27,1.6,g],[0,1.6,g]],20,g),0,-13,48,F),GM.at(GM.cyl(3.2,5,8,GC.dark),-9,-12,48,F),GM.at(GM.cyl(3.2,5,8,GC.dark),9,-12,48,F));
- K.mesh('Interruptor',GM.at(GM.xf(GM.rbox(84,84,10,8,w,1,4),F),100,-3,48),GM.xf(GM.box(48,10,60,g),MX.mul(MX.T(100,-12,18),K.RX(6))));});
-galDef('estor','pared',['Estor enrollable','Estor enrotllable','Roller blind'],'persiana ventana cortina',K=>{const W=1300;/* soportes hasta la pared; el rollo entra 3 mm en cada soporte */K.mesh('Rollo',GM.at(GM.cyl(34,W+6,16,'#e9e2d0'),-W/2-3,-40,1300,K.RY(90)),GM.at(GM.box(20,80,90,'#c9ced6'),-W/2-10,-40,1255),GM.at(GM.box(20,80,90,'#c9ced6'),W/2+10,-40,1255));
- K.mesh('Tela',GM.at(GM.panel(W-20,620,3,13,6,(i,j)=>j===0?'#b9a37c':'#e9e2d0','#d9d0b8'),0,-8,690),GM.at(GM.cyl(12,W-10,10,GC.wood),-W/2+5,-14,686,K.RY(90)),GM.tube([[W/2-60,-14,690],[W/2-60,-14,420]],2.5,8,'#f7f9fb'),GM.at(GM.lathe([[0,0],[9,0],[11,16],[5,26],[0,26]],10,GC.wood),W/2-60,-14,396));});
-/* ---------- Ocio ---------- */
-galDef('balon','ocio',['Balón','Pilota','Ball'],'futbol pelota deporte',K=>{/* icosaedro truncado (12 pentágonos y 20 hexágonos) con cada gajo abombado hasta la esfera */const g=(1+Math.sqrt(5))/2,V=[];for(const a of [1,-1]) for(const b of [g,-g]){V.push([0,a,b],[a,b,0],[b,0,a]);}const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2,nb=V.map((v,i)=>V.map((w,j)=>j).filter(j=>j!==i&&Math.abs(d2(v,V[j])-4)<1e-6)),lp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t],P=[];
- V.forEach((v,i)=>{const n=new V3(v[0],v[1],v[2]).normalize(),e1=new V3(...V[nb[i][0]]).sub(new V3(...v)),u=e1.clone().sub(n.clone().multiplyScalar(e1.dot(n))).normalize(),w=n.clone().cross(u),o=nb[i].map(j=>{const e=new V3(...V[j]).sub(new V3(...v));return [Math.atan2(e.dot(w),e.dot(u)),j];}).sort((a,b)=>a[0]-b[0]),q=o.map(([a,j])=>lp(v,V[j],1/3));q.c='#22262c';P.push(q);});
- for(let a=0;a<12;a++) for(const b of nb[a]) if(b>a) for(const c of nb[b]) if(c>b&&nb[a].includes(c)){const A=V[a],B=V[b],C=V[c],q=[lp(A,B,1/3),lp(A,B,2/3),lp(B,C,1/3),lp(B,C,2/3),lp(C,A,1/3),lp(C,A,2/3)];q.c='#f7f9fb';P.push(q);}
- const R0=110,sph=p=>{const l=Math.hypot(p[0],p[1],p[2]);return [p[0]/l*R0,p[1]/l*R0,p[2]/l*R0];},T=[];for(const q of P){const c=[0,0,0];for(const p of q){c[0]+=p[0];c[1]+=p[1];c[2]+=p[2];}const C=sph(c);for(let i=0;i<q.length;i++){const t=[sph(q[i]),sph(q[(i+1)%q.length]),C];t.c=q.c;T.push(t);}}
- K.mesh('Balón',GM.at(T,0,0,-GM.minZ(T)));});
-galDef('monopatin','ocio',['Monopatín','Monopatí','Skateboard'],'skate patinete tabla ruedas',K=>{const st='#aab2bd',yl='#f2c230',ys=[250,290,320,345,365,380,388],sec=y=>{const a=Math.abs(y),w=a<=290?100:100*Math.sqrt(1-((a-290)/100)**2),z=58+(a>250?(a-250)**2*0.0023:0);return [[-w,y,z],[w,y,z],[w,y,z+12],[-w,y,z+12]];};
- /* tabla con las dos colas levantadas: lija arriba, madera en el canto y rojo por debajo */
- K.mesh('Tabla',GM.loft([...ys.slice().reverse().map(v=>-v),...ys].map(sec),['#e2574c',GC.wood,'#2a2f36',GC.wood]));
- /* ejes: entran 1,5 mm en la tabla (antes la tabla flotaba 4 mm sobre las ruedas y 20 sobre los ejes) */
- for(const s of [1,-1]){K.mesh('Eje',GM.at(GM.box(36,30,37.5,st,70,56),0,s*250,22),GM.at(GM.cyl(6,180,10,st),-90,s*250,27,K.RY(90)));for(const t of [1,-1]) K.mesh('Rueda',GM.at(GM.lathe([[0,2,st],[11,2,st],[13,0,yl],[23,0,yl],[27,5,yl],[27,29,yl],[23,34,yl],[13,34,yl],[11,32,st],[0,32,st]],16,yl),t*82-17,s*250,27,K.RY(90)));}});
-galDef('raqueta','ocio',['Raqueta y pelota','Raqueta i pilota','Racket and ball'],'tenis padel deporte',K=>{const z=17.12,c='#2f6fd6',H=[];for(let i=0;i<=24;i++){const a=i/24*(2*Math.PI+0.08)-Math.PI/2-0.04;H.push([130*Math.cos(a),470+170*Math.sin(a),z]);}K.mesh('Aro',GM.tube(H,10,10,c),GM.tube([[0,232,z],[-50,300,z],[-80,334,z]],9,10,c),GM.tube([[0,232,z],[50,300,z],[80,334,z]],9,10,c));
- const S=[];for(let i=-5;i<=5;i++){const x=i*21,l=170*Math.sqrt(1-(x/130)**2);S.push(...GM.at(GM.box(2,2*l,2,'#f7f9fb'),x,470,z-1.6));}for(let j=-7;j<=7;j++){const y=j*21,l=130*Math.sqrt(1-(y/170)**2);S.push(...GM.at(GM.box(2*l,2,2,'#f7f9fb'),0,470+y,z-0.4));}K.mesh('Cordaje',S);
- /* la pelota descansa sobre el cordaje (entra 1,5 mm) */K.mesh('Mango',GM.tube([[0,0,z],[0,170,z],[0,244,z]],[16,15,10],10,'#22262c'),GM.at(GM.cyl(18,12,10,c),0,10,z,K.RX(90)));K.mesh('Pelota',GM.at(GM.paint(GM.ell(33,33,33,16,10,'#d7e84a'),(x,y,z)=>Math.abs(z-x*0.5)<5?'#f7f9fb':null),45,500,z+33.1));});
-galDef('guitarra','mus',['Guitarra','Guitarra','Guitar'],'musica instrumento cuerdas',K=>{const F=K.RX(90),w='#5f3d28',dk='#22262c',cr='#e9e2d0';
- /* silueta suavizada (antes era un polígono de 26 lados) y tamaño real: 1 m de alto, caja de 49 cm */
- const key=[[0,0],[80,4],[150,34],[183,96],[188,160],[170,224],[140,262],[127,292],[133,328],[146,372],[138,424],[104,462],[48,486],[0,490]],h0=GM.smooth(key,3,[-80,4],[-48,486]),y0=Math.min(...h0.map(p=>p[1])),h=h0.map(p=>[Math.max(0,p[0]),p[1]-y0]),o=[...h,...h.slice(1,-1).reverse().map(p=>[-p[0],p[1]])];
- K.mesh('Caja',GM.at(GM.paint(GM.ext(o,95,'#d9a45b'),(x,y,z)=>(z>1&&z<94)?'#8a5a3c':null),0,47,0,F),GM.at(GM.lathe([[52,0,w],[52,3.6,w],[41,3.6,w],[41,3.1,dk],[0,3.1,dk]],20,dk),0,-46.5,320,F),GM.at(GM.box(120,16,16,'#3a2618'),0,-52,118));
- K.mesh('Mástil',GM.at(GM.box(52,24,340,w,44,22),0,-38,478),GM.at(GM.box(48,9,440,'#2b1d14',40,9),0,-51,376),GM.at(GM.box(60,20,152,w,72,20),0,-36,812),GM.at(GM.box(46,6,7,cr),0,-57,813));
- const st=[];for(let i=0;i<6;i++){st.push(...GM.at(GM.box(1.6,1.6,692,cr),-15+i*6,-58,126));st.push(...GM.at(GM.ell(9,7,9,10,6,cr),(i<3?-37:37),-36,842+(i%3)*40));}K.mesh('Cuerdas y clavijas',st);});
-galDef('piano','mus',['Teclado musical','Teclat musical','Music keyboard'],'piano organo musica instrumento sintetizador',K=>{const d='#22262c';K.mesh('Cuerpo',GM.rbox(900,290,56,18,d,1,4),GM.at(GM.box(120,36,6,'#59d0e0'),0,104,53),GM.at(GM.lathe([[0,0],[40,0],[40,4],[0,4]],16,'#39424e'),-340,100,54),GM.at(GM.lathe([[0,0],[40,0],[40,4],[0,4]],16,'#39424e'),340,100,54));
- const W=[],B=[];for(let i=0;i<36;i++){const x=-420+i*24;W.push(...GM.at(GM.box(22,170,20,'#f7f9fb'),x,-40,44));if([0,1,3,4,5].includes(i%7)&&i<35) B.push(...GM.at(GM.box(13,105,27,'#14171b',11,100),x+12,-6,47));}K.mesh('Teclas blancas',W);K.mesh('Teclas negras',B);
- const kn=[];for(let i=0;i<4;i++) kn.push(...GM.at(GM.cyl(11,14,10,'#c9ced6'),-190+i*40,104,50));for(let i=0;i<5;i++) kn.push(...GM.at(GM.box(22,14,8,i%2?'#d8443a':'#f2c230'),110+i*34,104,52));K.mesh('Mandos',kn);});
-galDef('mochila','ocio',['Mochila','Motxilla','Backpack'],'bolsa cole escuela libros',K=>{const c='#2f7fb8',d='#225f8c',y='#f2c230';K.mesh('Cuerpo',GM.rbox(320,190,430,74,c,0.82,4),GM.at(GM.pillow(250,170,50,60,c),0,0,408));K.mesh('Bolsillo',GM.at(GM.rbox(236,70,200,30,d,0.9,4),0,-78,24),GM.at(GM.box(170,7,7,y),0,-111,196),GM.at(GM.box(16,8,26,y),70,-112.5,176));
- K.mesh('Asa',GM.tube([[-46,60,436],[-40,66,486],[0,70,504],[40,66,486],[46,60,436]],8,10,'#22262c'));for(const s of [1,-1]) K.mesh('Tirante',GM.tube([[s*80,66,420],[s*104,112,330],[s*108,118,180],[s*96,88,50]],[20,22,22,16],10,d));});
-galDef('juguetes','ocio',['Caja de juguetes','Caixa de joguets','Toy box'],'baul juegos cubos pelota',K=>{const w=GC.wood,t=18;
- /* paredes que entran unas en otras; los costados van 1,5 mm metidos y 2 mm más bajos para que sus caras no sean coplanarias con las del frente */
- K.mesh('Caja',GM.box(600,400,t,w),GM.at(GM.box(600,t,322,w),0,-200+t/2,t-1.5),GM.at(GM.box(600,t,322,w),0,200-t/2,t-1.5),GM.at(GM.box(t,400-2*t+4,318.5,GC.woodD),-300+t/2+1.5,0,t-0.5),GM.at(GM.box(t,400-2*t+4,318.5,GC.woodD),300-t/2-1.5,0,t-0.5));
- K.mesh('Relleno',GM.at(GM.box(572,372,6,'#3a2618'),0,0,236));
- /* los juguetes se hunden en el relleno (antes dos cubos flotaban) */
- K.mesh('Pelota',GM.at(GM.paint(GM.ell(105,105,105,16,10,'#d8443a'),(x,y,z)=>Math.abs(z)<22?'#f7f9fb':null),-150,10,300));
- K.mesh('Cubos',GM.xf(GM.box(110,110,110,'#2f6fd6'),MX.mul(MX.T(30,-70,246),MX.mul(K.RZ(20),K.RX(14)))),GM.xf(GM.box(100,100,100,'#59a84f'),MX.mul(MX.T(200,60,248),MX.mul(K.RZ(-30),K.RY(16)))),GM.xf(GM.box(90,90,90,'#f2c230'),MX.mul(MX.T(40,100,236),MX.mul(K.RZ(50),K.RX(-8)))));
- K.mesh('Cohete',GM.xf(GM.lathe([[0,0],[30,0,'#f7f9fb'],[34,90,'#f7f9fb'],[26,150,'#d8443a'],[0,200,'#d8443a']],12,'#f7f9fb'),MX.mul(MX.T(170,-110,232),MX.mul(K.RZ(25),K.RY(22)))));});
-galDef('rubik','ocio',['Cubo de colores','Cub de colors','Colour cube'],'rubik puzle rompecabezas juego',K=>{const H=28.5,C=['#f7f9fb','#f2c230','#d8443a','#f28a30','#2f6fd6','#3fae5a'],Rr=[MX.T(0,0,0),K.RX(180),K.RX(90),K.RX(-90),K.RY(90),K.RY(-90)],P=[],up=MX.T(0,0,1.5);K.mesh('Cubo',GM.at(GM.box(57,57,57,'#14171b'),0,0,1.5));
- /* pegatinas: entran 1,5 mm en el cubo y sobresalen otro tanto; el cubo sube 1,5 mm para que las de abajo apoyen en z=0 */
- Rr.forEach((R,f)=>{for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++){const c=C[(f+((i*3+j*5+f*7+18)%4===0?1+((i+j+2)%4):0))%6];P.push(...GM.xf(GM.box(16,16,3,c),MX.mul(up,MX.mul(MX.T(0,0,H),MX.mul(R,MX.T(i*18.6,j*18.6,H-1.5))))));}});K.mesh('Pegatinas',P);});
-galDef('flauta','mus',['Flauta y partituras','Flauta i partitures','Flute and sheet music'],'musica instrumento travesera notas',K=>{const pg=(i,j,nx,ny)=>{const b=j%8;if(i<2||i>nx-3||j<3||j>ny-4) return '#f7f3e6';if(b>=2&&b<=6&&b%2===0) return ((i*7+j*3)%11===0)?'#14171b':'#8b8f96';return ((i*5+((j/8)|0)*3)%7===0&&b>1&&b<7)?'#14171b':'#f7f3e6';};
- /* dos hojas apoyadas en la mesa (la de arriba entra 1,5 mm en la de abajo) y la flauta descansando sobre ellas */
- const sh=(x,y,a,z)=>GM.xf(GM.xf(GM.panel(210,297,3,10,40,pg,'#f7f3e6'),K.RX(-90)),MX.mul(MX.T(x,y,z),MX.mul(K.RZ(a),MX.T(0,-148,0))));K.mesh('Partituras',sh(-40,10,-8,0),sh(60,-10,6,1.5));
- const s='#cfd6de',d='#9aa3ad',z=12.6,Q=[];for(const x of [-150,-112,-74,-36,18,56,94,150,188]) Q.push(...GM.at(GM.cyl(8.5,6,10,d),x,0,z+6));Q.push(...GM.at(GM.rbox(34,22,5,9,d),-250,0,z+7));
- K.mesh('Flauta',GM.xf([...GM.tube([[-330,0,z],[-200,0,z],[330,0,z]],[10.5,9.6,9.6],12,s),...GM.at(GM.cyl(11.5,14,12,d),-334,0,z,K.RY(90)),...GM.at(GM.cyl(10.6,12,12,d),-206,0,z,K.RY(90)),...GM.at(GM.cyl(10.6,12,12,d),214,0,z,K.RY(90)),...Q],MX.mul(MX.T(10,-20,0),K.RZ(14))));});
-/* ---------- Luz y varios ---------- */
-galDef('lamptecho','luz',['Lámpara de techo','Llum de sostre','Ceiling lamp'],'luz colgante techo bombilla',K=>{const c='#f2a33a',n='#fff3d0';K.mesh('Florón y cable',GM.at(GM.lathe([[0,0],[14,0],[52,34],[52,40],[0,40]],16,'#f7f9fb'),0,0,660),GM.tube([[0,0,250],[0,0,666]],3.5,8,'#22262c'),GM.at(GM.cyl(20,62,12,'#22262c',14),0,0,198));
- /* la pantalla se cierra arriba sobre el portalámparas (antes quedaba un hueco de 14 mm y la pantalla flotaba) */
- K.mesh('Pantalla',GM.lathe([[12,254],[110,190],[200,60],[214,0],[206,0,n],[192,58,n],[104,184,n],[12,247,n]],24,c,true));K.mesh('Bombilla',GM.at(GM.lathe([[0,0],[26,8],[40,40],[36,70],[18,96],[16,116],[0,116]],14,'#ffe9a6'),0,0,96));});
-galDef('lamppie','luz',['Lámpara de pie','Llum de peu','Floor lamp'],'luz salon lectura bombilla',K=>{const st='#39424e';K.mesh('Pie',GM.lathe([[0,0],[160,0],[160,14],[30,30],[0,30]],24,st),GM.tube([[0,0,20],[0,0,1320]],11,10,st));
- /* la araña llega hasta la tela y entra en ella */
- K.mesh('Pantalla',GM.lathe([[130,1560],[220,1280],[212,1280,'#fff3d0'],[122,1560,'#fff3d0']],24,'#f3ead8',true),GM.tube([[-209,0,1300],[0,0,1320],[209,0,1300]],4,8,st),GM.tube([[0,-209,1300],[0,0,1320],[0,209,1300]],4,8,st));K.mesh('Bombilla',GM.at(GM.lathe([[0,0],[16,0],[18,24],[40,60],[40,90],[22,118],[0,124]],14,'#ffe9a6'),0,0,1318));});
-galDef('papelera','luz',['Papelera','Paperera','Waste bin'],'basura cubo papel',K=>{const c='#6c7783';K.mesh('Papelera',GM.lathe([[0,0],[110,0],[150,300],[156,300],[156,312],[142,312],[142,300],[104,12],[0,12]],20,c));
- const B=[];[[-30,10,150,'#f7f9fb'],[40,-30,170,'#f7f3e6'],[20,50,200,'#f7f9fb'],[-50,-40,215,'#e9e2d0'],[10,0,250,'#f7f9fb']].forEach(([x,y,z,c2],i)=>B.push(...GM.at(GM.ell(52,48,44,7,5,c2),x,y,z,K.RZ(i*37))));K.mesh('Papeles',B);K.mesh('Fondo de papeles',GM.at(GM.cyl(98,120,12,'#e9e2d0',112),0,0,10));});
-galDef('cesto','luz',['Cesto de ropa','Cistell de roba','Laundry basket'],'colada mimbre ropa sucia',K=>{const a='#d9b27a',b='#c49a5e',pf=[[0,0],[190,0,b],[204,40,b]];
- /* trenzado: diez franjas alternas con 2 mm de relieve (así no son coplanarias y cada una conserva su color) */
- for(let i=1;i<=10;i++) pf.push([204+26*i/10+(i%2?2:0),40+i*44,i%2?a:b]);pf.push([240,480,b],[240,500,b],[218,500,b],[218,480,b],[194,44,'#b98d55'],[0,24,'#b98d55']);K.mesh('Cesto',GM.lathe(pf,24,a));
- for(const s of [1,-1]) K.mesh('Asa',GM.tube([[s*214,-60,470],[s*262,-50,450],[s*270,0,440],[s*262,50,450],[s*214,60,470]],9,10,b));K.mesh('Ropa',GM.at(GM.ell(222,222,70,14,6,'#f7f9fb'),0,0,440),GM.at(GM.ell(120,110,60,12,6,'#e2574c'),-60,-40,490,K.RZ(20)),GM.at(GM.ell(110,130,55,12,6,'#2f7fb8'),70,40,486,K.RZ(-30)));});
-galDef('radiador','luz',['Radiador','Radiador','Radiator'],'calefaccion calor pared',K=>{const w='#f3f4f6',g='#c9ced6',E=[];for(let i=0;i<10;i++) E.push(...GM.at(GM.rbox(54,96,600,18,w,1,4),-279+i*62,0,90));K.mesh('Elementos',E);
- /* tubos y llave entran en los colectores (antes quedaban a 12 mm) y las patas entran 4 mm en los elementos */
- K.mesh('Colectores',GM.at(GM.cyl(22,620,12,g),-310,0,150,K.RY(90)),GM.at(GM.cyl(22,620,12,g),-310,0,630,K.RY(90)));K.mesh('Llave y tubos',GM.at(GM.cyl(26,62,12,'#f7f9fb'),300,0,630,K.RY(90)),GM.at(GM.cyl(30,24,12,'#d8443a'),356,0,630,K.RY(90)),GM.tube([[-300,0,150],[-350,0,150],[-350,0,0]],9,10,g),GM.tube([[300,0,150],[350,0,150],[350,0,0]],9,10,g));
- for(const s of [1,-1]) K.mesh('Soporte',GM.at(GM.box(30,70,94,g),s*186,40,0));});
-galDef('plantasuelo','luz',['Planta de suelo','Planta de terra','Floor plant'],'maceta grande hojas verde salon',K=>{K.mesh('Maceta',GM.lathe([[0,0],[150,0],[190,300],[200,300],[200,330],[176,330],[176,300],[0,290,GC.soil]],20,'#f3ead8'));
- const S=[],Lf=[],g=[GC.g1,GC.g2,GC.g3];for(let i=0;i<8;i++){const a=i*137.5*Math.PI/180,ad=i*137.5,r=150+((i*53)%90),h=700+((i*97)%420),cx=Math.cos(a),cy=Math.sin(a);S.push(...GM.tube([[cx*20,cy*20,280],[cx*r*0.35,cy*r*0.35,h*0.6],[cx*r,cy*r,h]],[9,7,6],10,GC.g3));const dr=18+(i%3)*10,L=150+(i%3)*24,dd=dr*Math.PI/180,k=L*0.86;
-  /* la hoja nace en la punta del tallo, que queda metida en ella */
-  Lf.push(...GM.at(GM.paint(GM.ell(L*0.56,L,7,12,6,g[i%3]),(x,y,z)=>Math.abs(x)<7&&z>0?GC.g2:null),cx*(r+k*Math.cos(dd)),cy*(r+k*Math.cos(dd)),h-k*Math.sin(dd),MX.mul(K.RZ(ad-90),K.RX(-dr))));}K.mesh('Tallos',S);K.mesh('Hojas',Lf);});
-/* ---------- Mobiliario ---------- */
-galDef('silla','mob',['Silla de escritorio','Cadira d’escriptori','Desk chair'],'ruedas oficina estudio giratoria',K=>{const d='#2a2f36',f='#2f7fb8',A=[];for(let i=0;i<5;i++){const a=(i*72+90)*Math.PI/180,x=Math.cos(a),y=Math.sin(a);A.push(...GM.tube([[x*14,y*14,81],[x*150,y*150,70],[x*300,y*300,56]],[20,16,13],10,d));A.push(...GM.at(GM.ell(30,30,30,10,6,'#14171b'),x*300,y*300,30));}
- K.mesh('Base',A,GM.at(GM.cyl(34,60,12,d,26),0,0,60));K.mesh('Columna',GM.at(GM.cyl(22,337,12,'#aab2bd',18),0,0,110),GM.at(GM.box(180,200,26,d),0,10,424));K.mesh('Asiento',GM.at(GM.pillow(470,450,90,90,f),0,0,440));
- K.mesh('Respaldo',GM.xf(GM.pillow(440,620,74,120,f),MX.mul(MX.T(0,270,840),K.RX(98))),GM.xf(GM.pillow(300,150,56,50,f),MX.mul(MX.T(0,282,1235),K.RX(96))),GM.tube([[0,150,436],[0,262,440],[0,284,520],[0,284,1000],[0,286,1215]],[18,18,16,15,13],10,d));
- for(const s of [1,-1]) K.mesh('Reposabrazos',GM.tube([[s*190,60,450],[s*262,60,470],[s*266,40,640]],[14,14,12],10,d),GM.at(GM.rbox(60,250,28,14,d,1,4),s*266,-10,634));});
-galDef('puerta','mob',['Puerta','Porta','Door'],'entrada marco manilla habitacion',K=>{const w='#f3ead8',m='#e2d6bd',W=825,H=2030;/* el dintel sobresale 2 mm de las jambas: sus caras ya no son coplanarias */K.mesh('Marco',GM.at(GM.box(70,110,H+40,m),-W/2-37,0,0),GM.at(GM.box(70,110,H+40,m),W/2+37,0,0),GM.at(GM.box(W+148,114,70,m),0,0,H+4));
- const pn=[];for(const [z0,hh] of [[160,720],[980,900]]) for(const s of [1,-1]) for(const x of [-195,195]) pn.push(...GM.at(GM.box(300,7,hh,m),x,s*21,z0));
- const mn=[];for(const s of [1,-1]) mn.push(...GM.at(GM.cyl(26,12,14,'#aab2bd'),W/2-70,s*18.5,1020,K.RX(-s*90)),...GM.tube([[W/2-70,s*24,1020],[W/2-70,s*62,1020],[W/2-200,s*66,1020]],[9,9,8],10,'#aab2bd'));
- K.mesh('Hoja',GM.at(GM.box(W-6,40,H-8,w),0,0,6),pn,mn);const bs=[];for(const z of [220,1010,1800]) bs.push(...GM.at(GM.cyl(9,110,10,'#aab2bd'),-W/2+1,-24,z));K.mesh('Bisagras',bs);});
-galDef('ventana','mob',['Ventana','Finestra','Window'],'cristal marco luz pared',K=>{const w='#f7f9fb',g='#bfe0f2',W=1200,H=1200,t=60,z0=28.5,b=52,A=W/2-t,zc=z0+H/2;
- /* marco: largueros enteros y travesaños que entran 3 mm en ellos; el alféizar apoya en z=0 y el marco entra en él */
- K.mesh('Marco',GM.at(GM.box(t,86,H,w),-W/2+t/2,0,z0),GM.at(GM.box(t,86,H,w),W/2-t/2,0,z0),GM.at(GM.box(W-2*t+6,90,t-1,w),0,0,z0+1),GM.at(GM.box(W-2*t+6,90,t-2,w),0,0,z0+H-t),GM.at(GM.box(W+120,150,30,w),0,-60,0));
- /* dos hojas que solapan en el centro: montantes que entran en el marco, peinazos que entran en los montantes y cristal que entra en todos */
- for(const s of [1,-1]){const D=s>0?46:50,yc=s>0?-5:-6,pen=s>0?1.5:2.5,xo=s*(A+1.5-b/2),xi=s*(b/2-1),xm=s*(A+0.5)/2,lw=A+2.5-2*b+6,hs=H-2*t+2*pen;
-  K.mesh('Hoja',GM.at(GM.box(b,D,hs,w),xo,yc,z0+t-pen),GM.at(GM.box(b,D,hs,w),xi,yc,z0+t-pen),GM.at(GM.box(lw,D-3,b,w),xm,yc,z0+t-0.5),GM.at(GM.box(lw,D-3,b,w),xm,yc,z0+H-t-b+0.5),GM.at(GM.box(lw-2,8,H-2*t-2*b+7,g),xm,yc,z0+t+b-3.5));}
- K.mesh('Manilla',GM.at(GM.cyl(16,12,12,'#aab2bd'),-25,-29.5,zc,K.RX(90)),GM.tube([[-25,-38,zc],[-25,-58,zc],[-25,-60,zc-130]],[8,8,7],10,'#aab2bd'));});
-/* ===== ampliación de la galería a 100 objetos: ayudantes ===== */
-/* caja por sus límites */
-GM.bx=(x0,x1,y0,y1,z0,z1,col)=>GM.at(GM.box(x1-x0,y1-y0,z1-z0,col),(x0+x1)/2,(y0+y1)/2,z0);
-/* sección rectangular horizontal (para GM.loft) */
-GM.sec=(x0,x1,y0,y1,z)=>[[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]];
-/* barra recta entre dos puntos */
-GM.rod=(a,b,r,n,col)=>GM.tube([a,b],r,n,col);
-/* toro alrededor de Z: R = radio del anillo, r = radio del tubo */
-GM.torus=(R,r,N,n,col,a0=0)=>{const pf=[];for(let i=0;i<n;i++){const a=a0+i/n*2*Math.PI;pf.push([R+r*Math.cos(a),r*Math.sin(a)]);}return GM.lathe(pf,N,col,true);};
-/* tubo cerrado sobre sí mismo (sin tapas): ref = vector de referencia de la sección, fijo o función del punto */
-GM.ring=(pts,r,n,col,ref)=>{const N=pts.length,V=pts.map(p=>new V3(p[0],p[1],p[2])),rg=[];for(let i=0;i<N;i++){const tg=V[(i+1)%N].clone().sub(V[(i+N-1)%N]).normalize(),rv=typeof ref==='function'?ref(pts[i]):ref,a=new V3(rv[0],rv[1],rv[2]),nv=a.sub(tg.clone().multiplyScalar(a.dot(tg))).normalize(),bn=tg.clone().cross(nv).normalize(),q=[];for(let k=0;k<n;k++){const t=k/n*2*Math.PI,c=Math.cos(t)*r,s=Math.sin(t)*r;q.push([V[i].x+nv.x*c+bn.x*s,V[i].y+nv.y*c+bn.y*s,V[i].z+nv.z*c+bn.z*s]);}rg.push(q);}
- const P=[];for(let i=0;i<N;i++) for(let k=0;k<n;k++){const j=(i+1)%N,q=[rg[i][k],rg[i][(k+1)%n],rg[j][(k+1)%n],rg[j][k]];q.c=col;P.push(q);}return P;};
-/* redondea las esquinas de una polilínea 3D: cada vértice se cambia por un arco de k tramos que empieza a d del vértice */
-GM.round=(pts,d,k,closed)=>{const N=pts.length,o=[],lp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t],ds=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);for(let i=0;i<N;i++){const B=pts[i];if(!closed&&(i===0||i===N-1)){o.push(B.slice());continue;}const A=pts[(i+N-1)%N],C=pts[(i+1)%N],p0=lp(B,A,Math.min(d,ds(A,B)*0.45)/ds(A,B)),p1=lp(B,C,Math.min(d,ds(B,C)*0.45)/ds(B,C));for(let j=0;j<=k;j++){const t=j/k,a=lp(p0,B,t),b=lp(B,p1,t);o.push(lp(a,b,t));}}return o;};
-/* curva cerrada suave por puntos 2D */
-GM.smoothC=(pts,k)=>{const N=pts.length,o=GM.smooth([...pts,pts[0]],k,pts[N-1],pts[1]);o.pop();return o;};
-/* curva suave (Catmull-Rom) por puntos 3D */
-GM.smooth3=(pts,k)=>{const o=[],N=pts.length,Q=i=>pts[Math.max(0,Math.min(N-1,i))];for(let i=0;i<N-1;i++) for(let j=0;j<k;j++){const t=j/k,a=Q(i-1),b=Q(i),c=Q(i+1),d=Q(i+2);o.push([0,1,2].map(m=>0.5*((2*b[m])+(-a[m]+c[m])*t+(2*a[m]-5*b[m]+4*c[m]-d[m])*t*t+(-a[m]+3*b[m]-3*c[m]+d[m])*t*t*t)));}o.push(pts[N-1].slice());return o;};
-/* pantalla de la tableta: una app de dibujo con su barra de colores y un paisaje a medio pintar */
-GIMG.dibujo=(i,j,nx,ny)=>{const x=(i+.5)/nx,y=(j+.5)/ny;if(i===0) return ['#2a2f36','#d8443a','#f2c230','#2f6fd6','#59a84f','#8d5bd6','#f7f9fb','#2a2f36'][Math.min(7,Math.floor(y*8))];if(i===1) return '#39424e';
- if(Math.hypot((x-14/18)*nx,(y-8/12)*ny)<2.6) return '#f2c230';if(y<0.2+0.07*Math.sin(x*9)) return '#59a84f';if(Math.abs(x-0.42)<(0.7-y)*0.42) return y>0.56?'#f7f9fb':'#8d5bd6';if(Math.abs(x-0.68)<(0.5-y)*0.5) return '#6c7fd0';return '#bfe0f2';};
-/* rueda (torno alrededor de Z, centrada): cubierta y buje */
-function galWheel(R,w,ty,hub,n){const a=w/2;return GM.lathe([[0,-a+2.5,hub],[R*0.5,-a+2.5,hub],[R*0.56,-a,ty],[R-5,-a,ty],[R,-a+5,ty],[R,a-5,ty],[R-5,a,ty],[R*0.56,a,ty],[R*0.5,a-2.5,hub],[0,a-2.5,hub]],n||16,ty);}
-/* cinta plana (sección rectangular tumbada) a lo largo de un camino */
-GM.ribbon=(pts,w,t,col)=>{const N=pts.length,rg=[];for(let i=0;i<N;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(N-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,sx=-dy/l*w/2,sy=dx/l*w/2,p=pts[i];rg.push([[p[0]-sx,p[1]-sy,p[2]-t/2],[p[0]+sx,p[1]+sy,p[2]-t/2],[p[0]+sx,p[1]+sy,p[2]+t/2],[p[0]-sx,p[1]-sy,p[2]+t/2]]);}return GM.loft(rg,col);};
-/* ---------- Música ---------- */
-galDef('violin','mus',['Violín con arco','Violí amb arquet','Violin and bow'],'musica instrumento cuerda arco orquesta viola',K=>{const F=K.RX(90),v='#c8702f',vD='#8f4420',nk='#a5552a',bk='#22262c',cr='#ecd2a6',st='#d9dee4';
- /* silueta en tres tramos suaves (así las cuatro puntas de las ces quedan vivas); tamaño real: 60 cm, caja de 36 */
- const lo=GM.smooth([[0,0],[52,3],[90,24],[104,62],[99,102],[82,132],[66,148]],3,[-52,3],[60,160]),ce=GM.smooth([[66,148],[57,162],[53,190],[58,220],[72,238]],3,[78,138],[82,250]),up=GM.smooth([[72,238],[83,262],[84,298],[71,332],[40,351],[0,356]],3,[64,226],[-40,351]),y0=Math.min(...lo.map(p=>p[1])),h=[...lo,...ce.slice(1),...up.slice(1)].map(p=>[Math.max(0,p[0]),p[1]-y0]),o=[...h,...h.slice(1,-1).reverse().map(p=>[-p[0],p[1]])];
- const efe=s=>[...GM.prism([[s*46-2.6,-15,136],[s*46+2.6,-15,136],[s*33+2.6,-15,196],[s*33-2.6,-15,196]],[0,-2,0],bk),...GM.at(GM.cyl(5,2.7,8,bk),s*49,-15,134,F),...GM.at(GM.cyl(4,2.7,8,bk),s*30,-15,198,F)];
- K.mesh('Caja',GM.at(GM.paint(GM.ext(o,32,v),(x,y,z)=>(z>1&&z<31)?vD:null),0,16,0,F),efe(1),efe(-1));
- K.mesh('Mástil',GM.loft([GM.sec(-15,15,-29.6,8,340),GM.sec(-11.5,11.5,-21,-5,486)],nk),GM.loft([GM.sec(-10,10,-22,-2,484),GM.sec(-9,9,-17,1,562)],nk),GM.at(GM.cyl(15,24,14,nk),-12,-9,572,K.RY(90)),GM.at(GM.cyl(8,34,10,vD),-17,-9,572,K.RY(90)));
- K.mesh('Diapasón',GM.loft([GM.sec(-21,21,-42,-36,216),GM.sec(-12.5,12.5,-26,-20,488)],bk),GM.bx(-13.5,13.5,-28,-19.5,485,491,cr));
- const pg=[];for(let i=0;i<4;i++){const s=i%2?1:-1,z=498+i*16;pg.push(...GM.rod([-s*13,-10,z],[s*30,-10,z],2.6,8,bk),...GM.at(GM.ell(4,9,9,8,6,bk),s*33,-10,z));}K.mesh('Clavijas',pg);
- K.mesh('Puente y cordal',GM.at(GM.ext([[-21,-15],[-17,-49.5],[17,-49.5],[21,-15]],3.5,cr),0,0,159),GM.loft([GM.sec(-8,8,-20,-14.5,3),GM.sec(-19,19,-33,-27,122)],bk),GM.at(GM.ell(30,7,24,12,6,bk),-50,-18,42));
- const S=[];for(let i=0;i<4;i++){const k=i-1.5;S.push(...GM.tube([[k*5.5,-27.5,489],[k*10.5,-49.8,160.7],[k*8,-31.5,118]],0.8,4,st));}K.mesh('Cuerdas',S);
- /* arco: apoyado de pie en el puente (entra 2 mm en él), con el talón en el suelo */
- const bw=[...GM.tube([[0,0,0],[0,3,250],[0,4,480],[0,1,690],[0,-6,738]],[4.2,4,3.6,3,2.6],8,'#5f3d28'),...GM.bx(-7,7,-25,-1.5,32,80,bk),...GM.at(GM.cyl(5.4,16,8,st),0,0,-13),...GM.bx(-5,5,-22.5,-21,40,741,cr),...GM.loft([GM.sec(-4.5,4.5,-24.5,-3,726),GM.sec(-3,3,-13,-3.5,750)],cr)],B=GM.xf(bw,K.RY(-17));
- K.mesh('Arco',GM.at(B,60,-53,-GM.minZ(B)));});
-galDef('saxo','mus',['Saxofón','Saxòfon','Saxophone'],'musica instrumento viento jazz saxo banda',K=>{const b='#dcae3e',bD='#b98a22',bk='#22262c',pe='#f3ead8',dk='#39424e',F=K.RX(90),Z=[585,520,300,150,110],AX=[-34,-28,-14,-4,0],RR=[13,15,22,29,31],li=(A,z)=>{for(let i=0;i<4;i++) if(z<=Z[i]&&z>=Z[i+1]) return A[i]+(A[i+1]-A[i])*(Z[i]-z)/(Z[i]-Z[i+1]);return A[0];},ax=z=>li(AX,z),rr=z=>li(RR,z);
- /* cuerpo cónico con su codo; la campana es un torno hueco que nace 8 mm dentro del tubo */
- const pth=Z.map((z,i)=>[AX[i],0,z]),rad=RR.slice();for(let a=210;a<=360;a+=30){const t=a*Math.PI/180;pth.push([48+48*Math.cos(t),0,112+48*Math.sin(t)]);rad.push(31+(a-180)/180*8);}pth.push([97,0,160],[99,0,230],[101,0,262]);rad.push(41,44,47);
- K.mesh('Cuerpo',GM.tube(pth,rad,12,b),GM.xf(GM.lathe([[0,-8],[44,-8],[46,0],[50,30],[60,55],[80,74],[89,77],[89,82,bD],[82,82,bD],[60,62,'#8f6a1c'],[47,36,'#8f6a1c'],[42,12,'#8f6a1c'],[0,12,'#5a4312']],16,b),MX.mul(MX.T(101,0,262),K.RY(12))),GM.tube([[-33.5,0,570],[-34.5,0,590]],16.5,12,bD),GM.rod([ax(245),0,245],[99,0,250],3.5,8,bD));
- K.mesh('Tudel y boquilla',GM.tube([[-34,0,580],[-36,0,610],[-50,0,640],[-80,0,655],[-112,0,648],[-132,0,632]],[13,12.5,11.5,10.5,9.5,9],10,b),GM.tube([[-127,0,636.5],[-147,0,619]],7.6,10,pe),GM.tube([[-141,0,624.5],[-165,0,603],[-190,0,581]],[11,10.5,5],10,bk),GM.tube([[-150,0,616.5],[-163,0,604.8]],12.4,10,'#c9ced6'));
- /* llaves: platillos que entran 2 mm en el tubo, con su nácar, y una varilla medio embutida */
- const ky=[];for(const [z,r] of [[505,9],[472,9],[439,9.5],[372,11],[337,11.5],[302,12],[240,14],[196,15.5]]){ky.push(...GM.at(GM.cyl(r,5.5,10,bD),ax(z),-rr(z)*0.96+2,z,F),...GM.at(GM.cyl(r*0.45,7,8,pe),ax(z),-rr(z)*0.96+2,z,F));}
- for(const z of [190,238]) ky.push(...GM.at(GM.cyl(18,6,10,bD),98.5,-(z>200?44.3:42)*0.96+2,z,F),...GM.at(GM.cyl(8,7.5,8,pe),98.5,-(z>200?44.3:42)*0.96+2,z,F));
- const c40=Math.cos(0.75),s40=Math.sin(0.75);ky.push(...GM.tube([540,520,300,170].map(z=>[ax(z)-(rr(z)+0.3)*s40,-(rr(z)+0.3)*c40,z]),2.4,6,bD));K.mesh('Llaves',ky);
- /* soporte: plato, copa donde descansa el codo (entra 2 mm), y horquilla tras la campana */
- K.mesh('Soporte',GM.at(GM.lathe([[0,0],[135,0],[135,8],[126,14],[0,14]],24,dk),58,28,0),GM.at(GM.lathe([[0,0],[36,0],[40,40],[32,40],[26,17.5],[0,17.5]],14,bk),48,0,13),GM.rod([99,84,10],[99,84,252],7,10,dk),GM.tube(GM.round([[43,-36,250],[43,84,250],[155,84,250],[155,-36,250]],26,4),6,10,dk),GM.at(GM.ell(9,9,9,8,6,bk),43,-36,250),GM.at(GM.ell(9,9,9,8,6,bk),155,-36,250));});
-galDef('clarinete','mus',['Clarinete','Clarinet','Clarinet'],'musica instrumento viento madera banda',K=>{const bk='#23272e',s='#cfd6de',d='#9aa3ad',F=K.RX(90);
- /* de pie en su soporte: la campana entra 2,5 mm en el plato */
- K.mesh('Clarinete',GM.lathe([[0,8.5],[39,8.5,s],[41,15,s],[37,17],[28,50],[21,96],[18.5,105],[20.5,105.6,s],[20.5,113,s],[14.5,114],[14,330],[17,330.6,s],[17,338,s],[14,338.6],[13.5,545],[17,545.6,s],[17,553,s],[15,554],[16.5,572],[15,590],[16.5,590.6,s],[16.5,596,s],[12.5,597],[12.2,614],[13.7,614.6,s],[13.7,631,s],[12.1,631.6],[12,640],[8,662],[0,668]],14,bk));
- const ky=[];for(const z of [505,470,435,300,265,230]) ky.push(...GM.at(GM.cyl(7.5,4.5,10,s),0,-12.3,z,F),...GM.at(GM.cyl(3.4,5.3,8,bk),0,-12.3,z,F));
- for(const [sd,z] of [[1,400],[1,190],[1,152],[-1,522],[-1,165]]) ky.push(...GM.at(GM.cyl(8.5,5,10,s),sd*12,0,z,K.RY(sd*90)));
- ky.push(...GM.rod([8.2,-11.6,140],[8.2,-11.6,322],2.2,6,d),...GM.rod([-8.2,-11.6,350],[-8.2,-11.6,532],2.2,6,d),...GM.at(GM.ell(9,3.4,15,8,4,s),-11,-11,176,K.RZ(-40)),...GM.at(GM.ell(9,3.4,13,8,4,s),11,-11.5,128,K.RZ(40)));K.mesh('Llaves',ky);
- K.mesh('Soporte',GM.lathe([[0,0],[98,0,'#4f5964'],[98,6,'#4f5964'],[90,11],[0,11]],20,'#6c7783'));});
-galDef('guitarrael','mus',['Guitarra eléctrica','Guitarra elèctrica','Electric guitar'],'musica instrumento cuerdas rock banda',K=>{const F=K.RX(90),c='#d8443a',cD='#a83228',w='#f7f9fb',mp='#e3bd7a',fb='#5a3a22',bk='#22262c',st='#c9ced6',cr='#f3ead8';
- /* cuerpo macizo de doble cuerno (silueta propia); 99 cm de alto, escala de 648 mm */
- const o=GM.smoothC([[0,0],[70,3],[128,22],[160,66],[166,118],[150,168],[132,204],[130,240],[142,282],[148,318],[136,346],[112,352],[84,330],[58,300],[34,300],[0,316],[-34,306],[-60,306],[-88,340],[-116,388],[-140,402],[-156,384],[-160,340],[-150,290],[-136,244],[-136,204],[-154,168],[-168,118],[-160,66],[-128,22],[-70,3]],2);
- const gd=GM.smoothC([[-50,286],[34,284],[64,264],[90,226],[120,186],[134,140],[124,96],[84,70],[40,84],[-6,118],[-46,180],[-62,240]],2);
- const pu=(z,a)=>GM.xf(GM.rbox(74,19,8.5,8,bk,1,3),MX.mul(MX.T(0,-22.5,z),MX.mul(K.RY(a),F)));
- K.mesh('Cuerpo',GM.at(GM.paint(GM.ext(o,44,c),(x,y,z)=>(z>1&&z<43)?cD:null),0,22,0,F));
- K.mesh('Golpeador',GM.at(GM.ext(gd,2.6,w),0,-21,0,F),pu(275,0),pu(232,0),pu(187,-9),GM.bx(-40,40,-39.2,-22.5,138,166,st),...[[92,112],[116,146],[68,88]].map(([x,z])=>GM.at(GM.cyl(11,11,10,bk,9.5),x,-22.5,z,F)),GM.rod([-30,-22.5,250],[-36,-40,258],2.6,8,st),GM.at(GM.ell(5,5,5,8,6,w),-36.5,-41,258.5));
- const hw=z=>29+(z-300)/500*-7.5,fr=[];for(let n=1;n<=21;n++){const z=800-648*(1-Math.pow(2,-n/12));fr.push(...GM.bx(-hw(z)+0.6,hw(z)-0.6,-36.2,-34,z-1,z+1,st));}
- K.mesh('Mástil',GM.loft([GM.sec(-29,29,-31,-10,296),GM.sec(-22,22,-31,-13,822)],mp),GM.at(GM.ext([[-22,796],[22,796],[27,832],[22,972],[2,990],[-38,972],[-44,850]],14,mp),0,-14,0,F));
- K.mesh('Diapasón',GM.loft([GM.sec(-28.2,28.2,-35,-29.5,318),GM.sec(-21.2,21.2,-35,-29.5,800)],fb),fr,GM.bx(-22.6,22.6,-38,-29,798,803,cr));
- const S=[],T=[];for(let i=0;i<6;i++){const zp=838+i*24;S.push(...GM.tube([[(i-2.5)*10.4,-39,150],[(i-2.5)*7,-37.2,800.5],[-18,-32,zp]],0.8,4,st));T.push(...GM.at(GM.cyl(3.4,8.5,8,st),-18,-26.5,zp,F),...GM.rod([-30,-21,zp],[-60,-21,zp],2.4,6,st),...GM.at(GM.ell(7,4,9,8,6,st),-62,-21,zp));}K.mesh('Cuerdas',S);K.mesh('Clavijas',T);});
-/* tambor: casco con sus dos aros y parches; nl bellotas alrededor */
-function galDrum(R,D,sh,hp,hd,n,nl,lug){const P=GM.lathe([[0,3,hd],[R-2,3,hd],[R-2,0,hp],[R+6,0,hp],[R+6,13,hp],[R,17,sh],[R,D-17,sh],[R+6,D-13,hp],[R+6,D,hp],[R-2,D,hp],[R-2,D-3,hd],[0,D-3,hd]],n,sh);for(let i=0;i<(nl||0);i++) P.push(...GM.xf(GM.at(GM.box(9,16,D*0.3,lug),R+1.2,0,D*0.35),PHROT.z((i+0.5)/nl*360)));return P;}
-function galCymbal(R,col,n){const b=R*0.09;return GM.lathe([[0,b+9],[R*0.15,b+6],[R*0.21,b-3],[R,-3],[R,0],[R*0.22,b],[R*0.16,b+10],[0,b+14]],n||12,col);}
-galDef('bateria','mus',['Batería','Bateria','Drum kit'],'musica instrumento percusion bombo caja platos tambor rock banda',K=>{const sh='#d8443a',hp='#c9ced6',hd='#f3ead8',st='#8b95a1',cy='#d9ae3f',bk='#22262c',F=K.RX(90),ZR=8,zk=ZR-1.5+286;
- /* todo el conjunto descansa en su alfombra (cada pata entra 1,5 mm en ella): es un solo objeto */
- K.mesh('Alfombra',GM.at(GM.rbox(1920,1340,ZR,40,'#3f4a5a',1,4),-50,230,0));
- const leg=(x,y,z,r,a0,rr=6)=>{const P=[];for(let i=0;i<3;i++){const a=(a0+i*120)*Math.PI/180;P.push(...GM.rod([x,y,z],[x+r*Math.cos(a),y+r*Math.sin(a),ZR-1.5],rr,6,st));}return P;};
- K.mesh('Bombo',GM.at(galDrum(280,400,sh,'#a83228',hd,20,8,hp),0,200,zk,F),GM.rod([236,-120,zk-150],[340,-170,ZR-1.5],7,6,st),GM.rod([-236,-120,zk-150],[-340,-170,ZR-1.5],7,6,st));
- K.mesh('Pedal',GM.at(GM.box(96,250,14,st),0,330,ZR-1.5),GM.rod([0,222,20],[0,214,330],5,6,st),GM.at(GM.ell(22,16,22,8,6,hd),0,206,330),GM.xf(GM.box(80,200,8,bk),MX.mul(MX.T(0,330,36),K.RX(-14))));
- for(const s of [1,-1]) K.mesh('Timbal',GM.xf(galDrum(150,190,sh,hp,hd,14),MX.mul(MX.T(s*172,40,626),K.RX(-20))),GM.rod([0,40,660],[s*60,64,690],9,6,st));
- K.mesh('Soporte de timbales',GM.rod([0,40,zk+270],[0,40,676],11,8,st));
- K.mesh('Timbal base',GM.at(galDrum(200,380,sh,hp,hd,16),540,400,180),...[30,150,270].map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return GM.tube([[540+204*c,400+204*s,380],[540+212*c,400+212*s,200],[540+250*c,400+250*s,ZR-1.5]],6,6,st);}));
- K.mesh('Caja',GM.at(galDrum(178,140,'#dfe4ea',hp,hd,16,8,st),-470,350,470),GM.rod([-470,350,220],[-470,350,474],9,6,st),leg(-470,350,260,190,90));
- K.mesh('Charles',GM.at(galCymbal(170,cy),-720,170,906),GM.at(galCymbal(170,cy),-720,170,893,K.RX(180)),GM.rod([-720,170,200],[-720,170,950],6.5,6,st),leg(-720,170,280,180,30),GM.xf(GM.box(70,210,10,bk),MX.mul(MX.T(-720,290,24),K.RX(-10))));
- K.mesh('Plato',GM.xf(galCymbal(215,cy),MX.mul(MX.T(-560,-90,1262),K.RX(16))),GM.rod([-560,-90,240],[-560,-90,1300],7,6,st),leg(-560,-90,330,200,-30),GM.at(GM.cyl(12,16,8,bk),-560,-90,1284));
- K.mesh('Plato',GM.xf(galCymbal(250,cy),MX.mul(MX.T(620,-40,1092),K.RY(-12))),GM.rod([620,-40,240],[620,-40,1130],7,6,st),leg(620,-40,330,200,90),GM.at(GM.cyl(12,16,8,bk),620,-40,1114));
- K.mesh('Taburete',GM.at(GM.lathe([[0,0],[150,0],[172,12],[172,52],[150,70],[0,76]],16,bk),0,660,468),GM.rod([0,660,230],[0,660,472],13,8,st),leg(0,660,290,220,90,8));});
-galDef('ukelele','mus',['Ukelele','Ukelele','Ukulele'],'musica instrumento cuerdas guitarra pequeña',K=>{const F=K.RX(90),t='#52b6c2',tD='#2f8792',w='#8a5a3c',fb='#3a2618',cr='#f3ead8';
- /* como la guitarra pero de 60 cm y cuatro cuerdas */
- const key=[[0,0],[42,2],[76,18],[92,52],[93,84],[84,116],[68,138],[60,156],[62,176],[68,198],[64,224],[48,243],[22,252],[0,254]],h0=GM.smooth(key,3,[-42,2],[-22,252]),y0=Math.min(...h0.map(p=>p[1])),h=h0.map(p=>[Math.max(0,p[0]),p[1]-y0]),o=[...h,...h.slice(1,-1).reverse().map(p=>[-p[0],p[1]])];
- K.mesh('Caja',GM.at(GM.paint(GM.ext(o,62,t),(x,y,z)=>(z>1&&z<61)?tD:null),0,31,0,F),GM.at(GM.lathe([[32,0,cr],[32,3.4,cr],[25,3.4,cr],[25,2.9,'#22262c'],[0,2.9,'#22262c']],16,'#22262c'),0,-29.5,170,F),GM.at(GM.box(72,12,12,fb),0,-35,56));
- const fr=[];for(let n=1;n<=12;n++){const z=398-336*(1-Math.pow(2,-n/12)),hw=16+(398-z)/194*3-0.7;fr.push(...GM.bx(-hw,hw,-38.8,-37,z-0.8,z+0.8,cr));}
- K.mesh('Mástil',GM.at(GM.box(40,18,150,w,34,16),0,-25,246),GM.at(GM.box(46,13,92,w,58,13),0,-25.2,392),GM.at(GM.box(38,8,194,fb,32,8),0,-34,204),fr,GM.at(GM.box(36,8,5,cr),0,-37,396));
- const st=[];for(let i=0;i<4;i++){st.push(...GM.at(GM.box(1.6,1.6,341,cr),(i-1.5)*8,-39.5,59));st.push(...GM.at(GM.ell(8,6,8,10,6,cr),(i<2?-1:1)*(i%2?33.5:31),-26,i%2?456:420));}K.mesh('Cuerdas y clavijas',st);});
-galDef('micro','mus',['Micrófono con pie','Micròfon amb peu','Microphone on stand'],'musica cantar voz karaoke micro escenario',K=>{const dk='#39424e',bk='#22262c',st='#aab2bd',R=K.RX(50),O=MX.ap(R,new V3(0,0,60)),M=MX.mul(MX.T(-O.x,-10-O.y,1230-O.z),R),W=(x,y,z)=>MX.ap(M,new V3(x,y,z)).toArray();
- K.mesh('Pie',GM.lathe([[0,0],[150,0],[150,10],[140,18],[30,27],[24,42],[0,42]],24,dk),GM.rod([0,0,30],[0,0,1214],10,10,st),GM.at(GM.lathe([[0,0],[14,0],[17,8],[17,62],[14,70],[0,70]],10,bk),0,0,640),GM.at(GM.ell(21,21,21,10,6,bk),0,0,1216));
- /* micrófono inclinado hacia quien canta; su pinza abraza el mango y entra en la rótula */
- K.mesh('Micrófono',GM.xf(GM.lathe([[0,0],[13,0],[15,8],[21,140],[23.5,146,st],[23.5,154,st],[21,158,st],[22,162,'#c9ced6'],[28,172,'#c9ced6'],[29.5,181,'#c9ced6'],[30.5,182,'#7d8791'],[30.5,188,'#7d8791'],[29.5,189,'#c9ced6'],[26,198,'#c9ced6'],[18,207,'#c9ced6'],[0,212,'#c9ced6']],14,dk),M),GM.xf(GM.at(GM.cyl(24,30,12,bk),0,0,44),M));
- K.mesh('Cable',GM.tube(GM.smooth3([W(0,0,4),W(0,0,-46),[0,100,1040],[6,66,820],[13,22,560],[15,15,300],[17,13,90],[64,26,21],[150,52,9.5],[240,84,5.2],[330,70,5.2],[372,-6,5.2],[318,-74,5.2],[236,-78,5.2]],3),4.6,6,bk));});
-galDef('tocadiscos','mus',['Tocadiscos con vinilos','Tocadiscos amb vinils','Record player with vinyls'],'musica disco vinilo plato giradiscos lp',K=>{const w='#8a5a3c',dk='#2a2f36',bk='#17191d',st='#c9ced6',lab='#d8443a',g='#3a424e';
- K.mesh('Mueble',GM.at(GM.rbox(440,360,70,14,w,1,4),0,0,8.5),GM.at(GM.rbox(424,344,6,10,dk,1,4),0,0,77),...[[-180,-140],[180,-140],[-180,140],[180,140]].map(([x,y])=>GM.at(GM.cyl(20,11,10,bk),x,y,0)));
- K.mesh('Plato',GM.at(GM.lathe([[0,0],[152,0,st],[152,11,st],[147,14,bk],[0,14,bk]],28,st),-50,10,81.5));
- K.mesh('Disco',GM.at(GM.lathe([[0,0],[149,0],[149,3],[145,3.8],[108,4.4],[104,5,g],[66,5.6],[62,6.2,g],[52,6.8],[50,7.6,lab],[0,7.6,lab]],28,bk),-50,10,94),GM.at(GM.cyl(3.6,12,8,st),-50,10,96));
- /* brazo: pivote, contrapeso y cápsula sobre el disco */
- const A=[150,112,128],B=[58,-52,112],d=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],l=Math.hypot(...d),u=d.map(x=>x/l),az=Math.atan2(u[1],u[0])*180/Math.PI;
- K.mesh('Brazo',GM.at(GM.lathe([[0,0],[24,0],[24,14],[15,20],[15,48],[0,48]],14,bk),150,112,81.5),GM.rod([A[0]-u[0]*64,A[1]-u[1]*64,A[2]-u[2]*64],B,4,8,st),GM.rod([A[0]-u[0]*70,A[1]-u[1]*70,A[2]-u[2]*70],[A[0]-u[0]*34,A[1]-u[1]*34,A[2]-u[2]*34],13,10,st),GM.xf(GM.box(34,20,11,bk),MX.mul(MX.T(B[0]+u[0]*8,B[1]+u[1]*8,B[2]-8.5),K.RZ(az))));
- K.mesh('Mandos',GM.at(GM.cyl(13,10,12,st),170,-135,81.5),GM.at(GM.cyl(13,10,12,st),130,-135,81.5),GM.at(GM.box(26,12,7,lab),84,-140,81.5),GM.at(GM.cyl(4,5,8,'#3fd0e0'),-180,-148,81.5));
- /* tres fundas apoyadas en el costado izquierdo del mueble (la primera entra 2 mm en su canto) y un disco que asoma */
- const fi=12,tn=Math.tan(fi*Math.PI/180),cols=[['#f2c230','#2f6fd6'],['#3f9d8f','#f3ead8'],['#8d5bd6','#f28a30']];
- cols.forEach(([c1,c2],k)=>{const L=[...GM.bx(-5-4*k,-4*k,-157,157,0,315,c1)];if(k===0) L.push(...GM.at(GM.cyl(96,2.2,20,c2),-1,0,180,K.RY(90)),...GM.at(GM.cyl(40,3.4,14,'#d8443a'),-1,34,206,K.RY(90)));
-  if(k===2) L.push(...GM.at(GM.cyl(150,2.4,24,bk),-11.7,0,345,K.RY(90)),...GM.at(GM.cyl(48,3.9,16,c2),-12.3,0,345,K.RY(90)));
-  const P=GM.xf(L,MX.mul(MX.T(0,k*26-20,0),MX.mul(K.RY(fi),K.RX(k*5-4))));K.mesh(k===2?'Funda y disco':'Funda',GM.at(P,-218-(78.5+GM.minZ(P))*tn,0,-GM.minZ(P)));});});
-/* ---------- Gaming y tecnología ---------- */
-galDef('consolapie','tec',['Videoconsola vertical','Videoconsola vertical','Upright game console'],'videojuego consola jugar torre gaming play',K=>{const w='#eef1f5',wD='#cfd6de',k='#2a2f36',v=GC.vio,F=K.RX(90);
- /* diseño propio: núcleo oscuro entre dos carcasas claras con la esquina delantera achaflanada; el núcleo entra 1,5 mm en cada carcasa y en la peana */
- const pf=(d,h,z0,ch)=>[[-d,z0],[d,z0],[d,h],[-d+ch,h],[-d,h-ch*0.85]],sl=(x0,x1,P,col)=>GM.prism(P.map(([y,z])=>[x0,y,z]),[x1-x0,0,0],col);
- K.mesh('Peana',GM.rbox(156,236,10,36,k,1,4));
- K.mesh('Núcleo',sl(-21.5,21.5,pf(123,372,8.5,70),k),GM.bx(-3.5,3.5,-124.6,-121,60,250,v),...[-30,5,40,75].map(y=>GM.bx(-15,15,y,y+17,370.5,374,'#4a5462')));
- K.mesh('Carcasa',sl(20,50,pf(130,380,16,75),w),GM.bx(32,38,-131.3,-128,150,280,k),GM.at(GM.cyl(5.5,3.2,10,'#aab2bd'),35,-128.5,112,F),GM.at(GM.lathe([[46,0],[60,0],[60,3.2],[46,3.2]],24,wD,true),48.4,8,190,K.RY(90)),GM.at(GM.cyl(11,4.4,12,v),48.4,8,190,K.RY(90)));
- K.mesh('Carcasa',sl(-50,-20,pf(130,380,16,75),w),GM.bx(-41,-29,-131.2,-128,62,68,k),GM.bx(-41,-29,-131.2,-128,78,84,k));});
-galDef('consolaport','tec',['Consola portátil','Consola portàtil','Handheld console'],'videojuego jugar portatil maquinita gaming mando',K=>{const c='#ef6a4a',k='#22262c',g='#39424e',R=K.RX(68);
- /* diseño propio; se apoya inclinada en su pata trasera */
- const L=[...GM.at(GM.rbox(264,112,17,26,c,1,5),0,56,0),...GM.at(GM.rbox(158,98,3,8,k,1,3),0,56,15.5),...GM.at(GM.xf(GM.panel(144,84,3,16,9,GIMG.juego,k),K.RX(-90)),0,14,16.5)];
- for(const s of [1,-1]){L.push(...GM.at(GM.cyl(13,7,12,k,11),s*104,36,15.5),...GM.at(GM.dome(10,10,5,10,3,g),s*104,36,21.5),...GM.bx(s*101-23,s*101+23,104,114.5,4,13,g),...GM.at(GM.ell(30,40,11,10,6,c),s*98,54,2));}
- L.push(...GM.at(GM.box(32,10,5,g),-104,76,15.5),...GM.at(GM.box(10,32,5.8,g),-104,76,15.5));[['#f7f9fb',0,12],['#f2c230',12,0],['#f2c230',-12,0],['#f7f9fb',0,-12]].forEach(([col,dx,dy])=>L.push(...GM.at(GM.cyl(5.6,5.5,10,col),104+dx,76+dy,15.5)));
- L.push(...GM.at(GM.box(14,5,4,g),-66,8,15.5),...GM.at(GM.box(14,5,4,g),66,8,15.5));
- const B=GM.xf(L,R),dz=-GM.minZ(B),pb=MX.ap(R,new V3(0,72,1)),py=pb.y,pz=pb.z+dz,fy=py+pz*0.53,ln=Math.hypot(fy-py,pz);K.mesh('Consola',GM.at(B,0,0,dz));
- K.mesh('Pata',GM.prism([[-42,py,pz],[42,py,pz],[42,fy,0],[-42,fy,0]],[0,pz/ln*4,(fy-py)/ln*4],g));});
-galDef('gafasvr','tec',['Gafas de realidad virtual','Ulleres de realitat virtual','VR headset'],'vr casco visor videojuego gaming virtual',K=>{const w='#eef1f5',k='#22262c',g='#4a5462',F=K.RX(90),zc=54;
- K.mesh('Visor',GM.at(GM.rbox(196,108,92,34,w,0.9,4),0,0,zc,F),GM.at(GM.rbox(168,82,7,26,k,0.94,4),0,-88,zc,F),GM.at(GM.cyl(7,3,10,'#6c7783'),62,-94,zc+24,F),GM.at(GM.cyl(7,3,10,'#6c7783'),-62,-94,zc+24,F),GM.at(GM.cyl(3,2.6,8,'#3fd0e0'),0,-94,zc-30,F));
- K.mesh('Almohadilla',GM.at(GM.rbox(184,98,26,32,g,1,4),0,24,zc,F));
- /* cinta rígida alrededor de la cabeza, con su apoyo de nuca y la cinta de arriba; todo entra en el visor */
- K.mesh('Cinta',GM.at(GM.sc(GM.lathe([[93,0],[98,0],[98,36],[93,36]],24,g,true),1,1.42,1),0,128,zc-20),GM.at(GM.ell(62,16,34,12,6,k),0,263,zc),GM.sc(GM.tube(GM.smooth3([[0,-30,zc+48],[0,20,zc+86],[0,128,zc+110],[0,230,zc+82],[0,262,zc+18]],2),6,10,g),2.4,1,1));});
-galDef('sillagaming','tec',['Silla gaming','Cadira gaming','Gaming chair'],'silla videojuego jugar ruedas escritorio racing',K=>{const d='#22262c',d2='#333a44',a=GC.red,st='#aab2bd',A=[];
- for(let i=0;i<5;i++){const t=(i*72+90)*Math.PI/180,x=Math.cos(t),y=Math.sin(t);A.push(...GM.tube([[x*14,y*14,84],[x*160,y*160,72],[x*320,y*320,58]],[21,17,14],10,d),...GM.at(GM.ell(31,31,31,8,5,'#14171b'),x*320,y*320,31));}
- K.mesh('Base',A,GM.at(GM.cyl(36,62,12,d,27),0,0,62));K.mesh('Columna',GM.at(GM.cyl(23,300,12,st,19),0,0,112),GM.at(GM.box(200,220,28,d),0,10,398));
- K.mesh('Asiento',GM.at(GM.pillow(500,500,110,90,d),0,-10,418),GM.at(GM.rbox(240,290,8,40,a,1,4),0,-20,523),GM.at(GM.ell(52,225,56,10,6,d2),235,-10,502),GM.at(GM.ell(52,225,56,10,6,d2),-235,-10,502));
- /* respaldo de butaca de carreras: silueta con alas, franja central, dos vivos en los hombros y sus cojines */
- const h=GM.smooth([[0,0],[190,0],[228,60],[240,190],[214,330],[206,450],[250,560],[262,660],[226,760],[170,850],[90,900],[0,912]],2,[-190,0],[-90,900]).map(p=>[Math.max(0,p[0]),p[1]]),o=[...h,...h.slice(1,-1).reverse().map(p=>[-p[0],p[1]])],M=MX.mul(MX.T(0,215,455),K.RX(82));
- K.mesh('Respaldo',GM.xf(GM.ext(o,110,d),M),GM.xf(GM.at(GM.ext([[-105,70],[105,70],[118,330],[100,470],[112,640],[84,800],[0,850],[-84,800],[-112,640],[-100,470],[-118,330]],8,a),0,0,105),M),GM.xf(GM.at(GM.ext([[150,560],[200,560],[224,700],[174,700]],6,a),0,0,107),M),GM.xf(GM.at(GM.ext([[-200,560],[-150,560],[-174,700],[-224,700]],6,a),0,0,107),M));
- K.mesh('Cojines',GM.xf(GM.at(GM.pillow(250,130,62,50,d2),0,790,96),M),GM.xf(GM.at(GM.pillow(310,150,72,60,d2),0,230,92),M));
- for(const s of [1,-1]) K.mesh('Reposabrazos',GM.tube([[s*200,40,450],[s*285,40,474],[s*290,20,690]],[15,15,13],10,d),GM.at(GM.rbox(72,270,30,16,d,1,4),s*290,-20,684),GM.at(GM.rbox(48,236,5,14,a,1,4),s*290,-20,711));});
-galDef('tableta','tec',['Tableta con lápiz','Tauleta amb llapis','Tablet with stylus'],'tablet dibujar digital pantalla lapiz stylus',K=>{const s='#c9ced6',k='#22262c',f='#3f9d8f',g='#6c7783',R=K.RX(70),M=MX.mul(MX.T(0,-12,2.5),R);
- /* funda abierta como atril: la tableta entra 1,5 mm en la base y la solapa trasera la sostiene */
- const pb=MX.ap(M,new V3(0,122,1)),dy=92-pb.y,dzz=pb.z-2.5,ln=Math.hypot(dy,dzz);
- K.mesh('Funda',GM.rbox(264,212,4,10,f,1,3),GM.prism([[-70,pb.y,pb.z],[70,pb.y,pb.z],[70,92,2.5],[-70,92,2.5]],[0,dzz/ln*4,dy/ln*4],'#2f7d72'));
- K.mesh('Tableta',GM.xf([...GM.at(GM.rbox(250,176,7,12,s,1,4),0,88,0),...GM.at(GM.rbox(242,168,2.5,9,k,1,4),0,88,5.5),...GM.at(GM.xf(GM.panel(222,148,3,18,12,GIMG.dibujo,k),K.RX(-90)),0,14,6.2)],M));
- K.mesh('Lápiz',GM.tube([[-78,-76,7.6],[61.1,-60.1,7.6]],4.6,10,'#f7f9fb'),GM.tube([[59.1,-60.3,7.6],[78,-58.2,7.6]],[4.6,1.1],10,g),GM.tube([[-79,-76.1,7.6],[-66,-74.6,7.6]],5,10,f));});
-galDef('camara','tec',['Cámara de fotos','Càmera de fotos','Camera'],'foto fotografia objetivo reflex camara',K=>{const k='#2a2f36',s='#c9ced6',sD='#9aa3ad',g='#4a5462',F=K.RX(90);
- /* cuerpo en tres franjas (base y tapa plateadas que vuelan 1,5 mm sobre el cuerpo negro), empuñadura, visor y pantalla trasera */
- K.mesh('Cuerpo',GM.rbox(134,60,9,11,s,1,4),GM.at(GM.rbox(131,57,66,10,k,1,4),0,0,7.5),GM.at(GM.rbox(134,60,17,11,s,1,4),0,0,72),GM.at(GM.rbox(30,28,59,10,k,1,3),-50,-36,10.5),GM.at(GM.cyl(4,2.6,8,GC.red),-26,-27,58,F),GM.bx(38,58,-29.8,-27,50,61,'#e9edf2'),GM.bx(-50,22,27,30.4,16,60,'#4a5a70'),GM.at(GM.cyl(4.5,3.4,8,sD),42,27,50,K.RX(-90)),GM.at(GM.cyl(4.5,3.4,8,sD),42,27,30,K.RX(-90)));
- K.mesh('Visor',GM.at(GM.box(46,52,26,s,32,40),6,2,87.5),GM.at(GM.box(20,18,4.5,sD),6,6,112),GM.bx(-5,17,24,33,90,106,k),GM.at(GM.cyl(8,7,12,sD),-48,-12,87.5),GM.at(GM.cyl(14,10,14,sD),46,2,87.5),GM.at(GM.cyl(5,13.5,8,k),46,2,87.5));
- K.mesh('Objetivo',GM.at(GM.lathe([[0,-3],[38,-3,s],[38,5,s],[34,7],[34,20],[36.5,21,g],[36.5,38,g],[34,39],[34,50],[31,54],[27,54],[25,47,'#14171b'],[0,44,'#3f6fb0']],20,k),8,-27,42,F),GM.at(GM.ell(7,2.2,5,8,4,'#bfe0f2'),-1,-72.6,51));});
-galDef('dron','tec',['Dron','Dron','Drone'],'drone volar camara helices cuadricoptero',K=>{const w='#eef1f5',k='#2a2f36',o='#f28a30',g='#6c7783',zb=74,F=K.RX(90);
- K.mesh('Cuerpo',GM.at(GM.paint(GM.ell(62,104,30,16,8,w),(x,y,z)=>y<-66?o:z>20?k:null),0,0,zb),GM.at(GM.ell(8,5,6,8,4,GC.red),0,101,zb));
- [[1,1,25],[1,-1,-40],[-1,1,70],[-1,-1,-15]].forEach(([sx,sy,an])=>{K.mesh('Brazo',GM.tube([[sx*30,sy*40,zb],[sx*110,sy*112,zb+4],[sx*158,sy*160,zb+2]],[13,10,9],10,w),GM.at(GM.cyl(21,30,12,k),sx*158,sy*160,zb-12));
-  K.mesh('Hélice',GM.at(GM.ext([[-78,0],[-40,-11],[0,-7],[40,-11],[78,0],[40,11],[0,7],[-40,11]],2.6,'#4a5462'),sx*158,sy*160,zb+19,K.RZ(an)),GM.at(GM.cyl(8,12,10,o),sx*158,sy*160,zb+14));});
- for(const s of [1,-1]) K.mesh('Patín',GM.tube([[s*74,-106,11],[s*70,-88,6],[s*70,88,6],[s*74,106,11]],6,10,g),GM.rod([s*34,46,zb-14],[s*70,62,6],5.5,8,g),GM.rod([s*34,-46,zb-14],[s*70,-62,6],5.5,8,g));
- K.mesh('Cámara',GM.at(GM.cyl(9,18,8,g),0,-58,zb-36),GM.at(GM.ell(17,17,17,10,6,k),0,-62,30),GM.at(GM.cyl(9,8,10,'#3f6fb0'),0,-76,30,F));});
-galDef('aroluz','tec',['Aro de luz con trípode','Anell de llum amb trípode','Ring light with tripod'],'luz anillo foco selfie video streaming tripode',K=>{const k='#22262c',g='#39424e',w='#fff3d0',st='#aab2bd',F=K.RX(90),zc=1330;
- K.mesh('Aro',GM.at(GM.lathe([[178,0],[236,0],[240,8],[240,30],[233,37,w],[181,37,w],[174,30,w],[174,8]],32,k,true),0,18,zc,F));
- const T=[...GM.rod([0,0,330],[0,0,900],12,10,g),...GM.rod([0,0,870],[0,0,zc-230],8,10,st),...GM.at(GM.cyl(17,44,10,k),0,0,858),...GM.at(GM.cyl(21,56,10,k),0,0,572),...GM.at(GM.cyl(16,34,10,k),0,0,326),...GM.at(GM.ell(17,17,17,10,6,k),0,0,zc-244)];
- for(const an of [90,210,330]){const c=Math.cos(an*Math.PI/180),s=Math.sin(an*Math.PI/180);T.push(...GM.rod([0,0,600],[400*c,400*s,10],9,10,g),...GM.at(GM.ell(15,15,10,8,4,k),400*c,400*s,10),...GM.rod([0,0,345],[200*c,200*s,305],5,6,st));}K.mesh('Trípode',T);
- /* soporte con un móvil en el centro del aro */
- K.mesh('Soporte del móvil',GM.rod([0,-4,zc-180],[0,-4,zc-84],5,8,k),GM.bx(-44,44,-13,4,zc-90,zc-76,k),GM.bx(-20,20,-13,4,zc+74,zc+86,k),GM.bx(-8,8,-3,7,zc-88,zc+82,k));
- K.mesh('Móvil',GM.at(GM.rbox(76,156,9,10,k,1,3),0,-2,zc,F),GM.at(GM.rbox(68,146,2,7,'#3f7fdb',1,3),0,-10,zc,F));});
-/* ---------- Deporte ---------- */
-galDef('basket','ocio',['Balón de baloncesto','Pilota de bàsquet','Basketball'],'baloncesto basket pelota canasta deporte',K=>{const R=120,o='#e8742c',k='#22262c',Rc=R-0.2,P=[...GM.ell(R,R,R,28,16,o)],cir=(f,N)=>{const p=[];for(let i=0;i<N;i++) p.push(f(i/N*2*Math.PI));return GM.ring(p,3.2,4,k,q=>q);};
- /* costuras en relieve (2,4 mm): ecuador, meridiano y los dos lazos laterales, que son óvalos sobre la esfera */
- P.push(...cir(t=>[Rc*Math.cos(t),Rc*Math.sin(t),0],28),...cir(t=>[0,Rc*Math.cos(t),Rc*Math.sin(t)],28));
- for(const s of [1,-1]) P.push(...cir(t=>{const a=62*Math.PI/180,b=38*Math.PI/180,ro=1/Math.sqrt((Math.cos(t)/a)**2+(Math.sin(t)/b)**2);return [s*Rc*Math.cos(ro),Rc*Math.sin(ro)*Math.cos(t),Rc*Math.sin(ro)*Math.sin(t)];},28));
- K.mesh('Balón',GM.at(P,0,0,R+3));});
-galDef('canasta','ocio',['Canasta de pared','Cistella de paret','Wall basketball hoop'],'baloncesto basket aro tablero red deporte',K=>{const w='#f7f9fb',o='#e8542c',n='#eef1f5',zr=310,cy=-262,F=[];
- /* tablero con el dorso en la pared (y=0); los listones del dibujo entran 2 mm en el tablero y los verticales sobresalen 0,6 mm menos que los horizontales */
- const fr=(x0,x1,z0,z1,t)=>{F.push(...GM.bx(x0,x1,-26.4,-22,z0,z0+t,o),...GM.bx(x0,x1,-26.4,-22,z1-t,z1,o),...GM.bx(x0+1,x0+t,-25.8,-21.4,z0+t-2,z1-t+2,o),...GM.bx(x1-t,x1-1,-25.8,-21.4,z0+t-2,z1-t+2,o));};fr(-352,352,228,692,20);fr(-130,130,zr+14,zr+204,16);
- K.mesh('Tablero',GM.bx(-360,360,-24,0,220,700,w),F);
- K.mesh('Aro',GM.at(GM.torus(195,8.5,24,8,o),0,cy,zr),GM.bx(-62,62,-36,-23,zr-36,zr+10,o),GM.bx(-24,24,-74,-32,zr-13,zr+11,o),GM.rod([-58,-30,zr-26],[-120,cy+150,zr-2],5,6,o),GM.rod([58,-30,zr-26],[120,cy+150,zr-2],5,6,o));
- const N=[],pt=(r,a,z)=>[r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180),z];for(let i=0;i<12;i++) for(const s of [1,-1]) N.push(...GM.tube([pt(195,i*30,zr),pt(160,i*30+s*15,zr-130),pt(118,i*30+s*30,4.5)],2.4,4,n));
- K.mesh('Red',N,GM.at(GM.torus(118,4.5,24,6,n,Math.PI/2),0,cy,4.5),GM.at(GM.torus(160,3,24,4,n),0,cy,zr-130));});
-galDef('patinete','ocio',['Patinete','Patinet','Kick scooter'],'scooter ruedas manillar deporte calle',K=>{const c='#2fa8a0',cD='#237f79',st='#c9ced6',k='#22262c',ty='#2a2f36',F=K.RX(90),u=[-0.139,0,0.990],A=[322,0,118],top=[A[0]+u[0]*795,0,A[2]+u[2]*795];
- for(const x of [330,-330]) K.mesh('Rueda',GM.at(galWheel(55,26,ty,c,16),x,0,55,F),GM.rod([x,-25,55],[x,25,55],5,8,st));
- /* tabla con su lija; la cola abraza la rueda trasera y el guardabarros hace de freno */
- K.mesh('Tabla',GM.at(GM.rbox(470,112,22,20,c,1,3),-25,0,58),GM.at(GM.rbox(440,94,3.5,14,k,1,3),-25,0,78),GM.bx(-352,-244,16,22,44,76,cD),GM.bx(-352,-244,-22,-16,44,76,cD),GM.sc(GM.tube([[-246,0,74],[-268,0,88],[-292,0,106],[-320,0,117],[-346,0,116],[-370,0,102]],3.4,8,cD),1,5.6,1));
- K.mesh('Horquilla',GM.tube([[176,0,69],[252,0,88],[306,0,150]],15,10,c),GM.rod([321.4,0,122],[303,0,256],18,12,c),GM.rod([322,20,130],[330,20,55],6,8,st),GM.rod([322,-20,130],[330,-20,55],6,8,st));
- K.mesh('Manillar',GM.rod(A,top,12,10,st),GM.rod([A[0]+u[0]*430,0,A[2]+u[2]*430],[A[0]+u[0]*485,0,A[2]+u[2]*485],17,10,k),GM.rod([top[0],-175,top[2]-12],[top[0],175,top[2]-12],11,10,st),GM.rod([top[0],-185,top[2]-12],[top[0],-95,top[2]-12],15,10,k),GM.rod([top[0],185,top[2]-12],[top[0],95,top[2]-12],15,10,k));});
-galDef('bici','ocio',['Bicicleta','Bicicleta','Bicycle'],'bici ciclismo ruedas pedales deporte montaña paseo',K=>{const c=GC.blue,st='#c9ced6',k='#22262c',br='#6b4630',F=K.RX(90),Rw=335,BB=[-80,0,290],SC=[-172,0,790],HT=[324,0,846],HB=[352,0,690];
- /* ruedas: cubierta, llanta y doce radios que entran en la llanta y en el buje */
- const wheel=x=>{const P=[...GM.torus(Rw-17,17,24,6,k),...GM.lathe([[291,-8],[303,-10],[303,10],[291,8]],24,st,true),...GM.at(GM.cyl(15,64,8,st),0,0,-32)];for(let i=0;i<12;i++){const a=(i*30+7)*Math.PI/180;P.push(...GM.rod([13*Math.cos(a),13*Math.sin(a),i%2?16:-16],[294*Math.cos(a),294*Math.sin(a),0],1.9,3,st));}return GM.at(P,x,0,Rw,F);};
- K.mesh('Rueda',wheel(-510));K.mesh('Rueda',wheel(510));
- const T=(a,b,r)=>GM.rod(a,b,r,10,c),fr=[...T(BB,SC,17),...T(SC,HT,16),...T(BB,HB,19),...GM.rod([356,0,668],[320,0,868],21,10,c),...GM.rod([-80,-46,290],[-80,46,290],24,10,c)];
- for(const s of [1,-1]) fr.push(...T([-80,s*27,290],[-510,s*44,335],10),...T([-172,s*18,782],[-510,s*44,335],9),...GM.tube([[356,s*30,676],[420,s*40,520],[510,s*44,335]],[11,10,8],10,c));fr.push(...T([356,-36,676],[356,36,676],12));K.mesh('Cuadro',fr);
- K.mesh('Sillín',GM.rod([-172,0,770],[-192,0,884],11,10,st),GM.at(GM.ell(96,72,22,12,6,br),-216,0,898),GM.at(GM.ell(96,34,17,10,6,br),-124,0,897));
- K.mesh('Manillar',GM.tube([[322,0,858],[316,0,902],[384,0,922]],[13,13,12],10,st),GM.rod([384,-280,922],[384,280,922],10,10,st),GM.rod([384,-290,922],[384,-180,922],14,10,br),GM.rod([384,290,922],[384,180,922],14,10,br));
- /* transmisión en el lado derecho (−Y): plato, piñón, cadena, bielas y pedales */
- const ca=-28*Math.PI/180,cx=140*Math.cos(ca),cz=140*Math.sin(ca);
- K.mesh('Transmisión',GM.at(GM.cyl(88,5,20,'#4a5462'),-80,-49,290,K.RX(-90)),GM.at(GM.cyl(36,5,12,'#4a5462'),-510,-44,335,K.RX(-90)),GM.rod([-82,-46.5,376],[-512,-41.5,369],3.4,4,k),GM.rod([-82,-46.5,204],[-512,-41.5,301],3.4,4,k),GM.rod([-80,-56,290],[-80,62,290],9,10,st),GM.rod([-80,-60,290],[-80+cx,-60,290+cz],8,6,st),GM.rod([-80,62,290],[-80-cx,62,290-cz],8,6,st),GM.bx(-80+cx-46,-80+cx+46,-128,-58,290+cz-9,290+cz+9,k),GM.bx(-80-cx-46,-80-cx+46,60,130,290-cz-9,290-cz+9,k));
- K.mesh('Pata de cabra',GM.rod([-150,20,296],[-196,150,5],7,6,st),GM.at(GM.ell(16,12,6,8,4,k),-197,152,6));
- for(const x of [-510,510]) K.mesh('Eje',GM.rod([x,-52,335],[x,52,335],7,8,st));});
-galDef('casco','ocio',['Casco','Casc','Helmet'],'bici patinete proteccion cabeza deporte ciclismo skate',K=>{const c='#2fa8a0',cD='#237f79',k='#22262c',rx=106,ry=140,rz=124,NT=12,NF=15,P=[],pt=(i,j)=>{const th=i/NT*Math.PI,fi=j/NF*Math.PI,st=Math.sin(th);return [rx*st*Math.cos(fi),-ry*Math.cos(th)*(Math.cos(th)<0?1.06:1),rz*st*Math.sin(fi)*(1-0.1*Math.cos(th))];};
- /* media cáscara con los gajos de delante atrás: así las ranuras de ventilación siguen la forma del casco */
- const vent={3:[4,8],5:[3,9],7:[2,9],9:[3,9],11:[4,8]};for(let i=0;i<NT;i++) for(let j=0;j<NF;j++){const q=i===0?[pt(0,0),pt(1,j+1),pt(1,j)]:i===NT-1?[pt(i,j),pt(i,j+1),pt(NT,0)]:[pt(i,j),pt(i,j+1),pt(i+1,j+1),pt(i+1,j)],v=vent[j];q.c=(v&&i>=v[0]&&i<v[1])?k:(j===0||j===NF-1)?cD:c;P.push(q);}
- const rim=[];for(let i=0;i<=NT;i++) rim.push(pt(i,0));for(let i=NT-1;i>=1;i--) rim.push(pt(i,NF));const cap=rim.map(p=>[p[0],p[1],0]);cap.c='#39424e';P.push(cap);
- K.mesh('Casco',P);
- /* visera, ruleta de ajuste y la correa con su cierre, que sale por debajo y descansa en la mesa */
- const vs=[];for(let a=-56;a<=56;a+=14){const t=a*Math.PI/180;vs.push([rx*0.98*Math.sin(t),-ry*0.86*Math.cos(t)-30-18*Math.cos(t*1.6)]);}for(let a=56;a>=-56;a-=14){const t=a*Math.PI/180;vs.push([rx*0.9*Math.sin(t),-ry*0.84*Math.cos(t)]);}
- K.mesh('Visera',GM.xf(GM.ext(vs,7,k),MX.mul(MX.T(0,0,30),K.RX(6))),GM.at(GM.cyl(15,12,10,k),0,ry*1.0,26,K.RX(-90)));
- K.mesh('Correa',GM.ribbon(GM.smooth3([[76,44,7],[104,22,2.8],[128,-16,1.8],[140,-62,1.8],[138,-104,1.8]],3),17,3,k),GM.xf([...GM.box(25,36,8,'#39424e'),...GM.at(GM.box(13,12,9.4,'#aab2bd'),0,-4,0)],MX.mul(MX.T(137,-112,0),K.RZ(4))));});
-galDef('pesas','ocio',['Pesas y esterilla','Peses i estoreta','Dumbbells and mat'],'gimnasio yoga deporte mancuernas fitness ejercicio',K=>{const c='#9a86dc',cD='#7d68c4',t='#2fa8a0',tD='#237f79',st='#c9ced6',W=600;
- /* esterilla a medio desenrollar: el rollo descansa sobre la parte extendida (entra 1,5 mm) */
- K.mesh('Esterilla',GM.bx(-W/2,W/2,-340,196,0,6,c),GM.at(GM.lathe([[0,3,'#5d4f8a'],[16,3,'#5d4f8a'],[16,0.6,c],[32,0.6,c],[32,1.4,cD],[48,1.4,cD],[48,0,c],[66,0,c],[66,W+3,c],[48,W+3,c],[48,W+1.6,cD],[32,W+1.6,cD],[32,W+2.4,c],[16,W+2.4,c],[16,W,'#5d4f8a'],[0,W,'#5d4f8a']],20,c),-W/2-1.5,196,70.5,K.RY(90)));
- const db=(x,y,a)=>{const h=GM.xf(GM.lathe([[0,0,tD],[40,0,tD],[48,7,t],[48,55,t],[40,62,tD],[0,62,tD]],6,t),K.RZ(30)),zc=4.5+48*Math.cos(Math.PI/6);return GM.xf([...GM.at(h,0,0,-122),...GM.at(h,0,0,60),...GM.at(GM.cyl(13,128,10,st),0,0,-64),...GM.at(GM.cyl(15,8,10,'#9aa3ad'),0,0,-4)],MX.mul(MX.T(x,y,zc),MX.mul(K.RZ(a),K.RY(90))));};
- K.mesh('Pesa',db(-120,-190,8));K.mesh('Pesa',db(110,-60,-22));});
-galDef('padel','ocio',['Raqueta de pádel','Raqueta de pàdel','Padel racket'],'pala padel deporte pelota raqueta',K=>{const c='#ef5a4a',k='#22262c',w='#f7f9fb',yb='#d7e84a';
- const h=GM.smooth([[0,0],[13,0],[13.5,122],[28,160],[70,206],[112,262],[130,332],[122,402],[88,446],[40,464],[0,468]],3,[-13,0],[-40,464]).map(p=>[Math.max(0,p[0]),p[1]]),o=[...h,...h.slice(1,-1).reverse().map(p=>[-p[0],p[1]])];
- /* pala maciza con sus agujeros (cilindros que la atraviesan y asoman 0,8 mm por cada cara); descansa sobre el puño, que es 2 mm más grueso */
- const H=[];for(let j=-4;j<=4;j++) for(let i=-5;i<=5;i++){const x=i*25+(j%2?12.5:0),y=338+j*22;if(Math.hypot(x/100,(y-338)/104)<1) H.push(...GM.at(GM.cyl(6,39.6,6,k),x,y,1.2));}
- K.mesh('Pala',GM.at(GM.paint(GM.ext(o,38,c),(x,y,z)=>(z>1&&z<37)?k:null),0,0,2),H,GM.at(GM.ext([[-42,192],[42,192],[22,234],[-22,234]],39.4,w),0,0,1.3));
- K.mesh('Puño',GM.at(GM.rbox(34,124,40.8,9,w,1,3),0,60,0.6),GM.at(GM.rbox(38,12,44,5,k,1,3),0,-5,0),GM.tube(GM.smooth3([[-6,-6,10],[-30,-40,4],[-34,-86,4],[0,-112,4],[34,-86,4],[30,-40,4],[6,-6,10]],3),3.2,6,k));
- K.mesh('Pelota',GM.at(GM.paint(GM.ell(32,32,32,16,10,yb),(x,y,z)=>Math.abs(z-x*0.5)<5?w:null),40,372,40+32-1.5));});
-/* ---------- Decoración ---------- */
-galDef('tiraled','luz',['Tira de luces LED','Tira de llums LED','LED strip'],'led luces tira colores rgb ambiente gaming neon',K=>{const L=500,w='#f3f4f6',cu='#d9a441',cols=['#ff4d5e','#ff8a3d','#ffd23a','#7ddc4f','#3fd0e0','#4f8dff','#8d5bd6','#ff5fa8','#ff4d5e','#ff8a3d'],C=[],D=[];
- /* tramo recto de 50 cm para pegar a la pared o a un mueble: dorso en y=0, diez ledes cada 5 cm; los extremos son planos para empalmar varios tramos */
- for(let i=0;i<10;i++){const x=-225+i*50;C.push(...GM.bx(x-6.5,x+6.5,-6.4,-2,1.5,14.5,'#fbfbf7'),...GM.bx(x+9.5,x+16.5,-4.6,-2,5.5,10.5,'#22262c'));if(i<9) C.push(...GM.bx(x+21.5,x+28.5,-3.7,-2,2.5,6.5,cu),...GM.bx(x+21.5,x+28.5,-3.7,-2,9.5,13.5,cu));D.push(...GM.at(GM.dome(4.8,4.8,3.6,8,3,cols[i]),x,-5.4,8,K.RX(90)));}
- K.mesh('Tira',GM.bx(-L/2,L/2,-3,0,0,16,w),C);K.mesh('Ledes',D);});
-galDef('neon','luz',['Letrero de neón','Rètol de neó','Neon sign'],'neon luz rayo letrero cartel pared gaming led',K=>{const k='#22262c',y='#ffd23a',F=K.RX(90),yt=-30;
- /* un rayo de tubo de neón (esquinas curvadas, como el vidrio doblado) sobre su placa, con el dorso en la pared */
- const pts=[[34,0,506],[-112,0,262],[-22,0,262],[-74,0,36],[122,0,326],[26,0,326],[92,0,506]].map(p=>[p[0],yt,p[2]]),pth=GM.round(pts,24,3,true);
- K.mesh('Placa',GM.at(GM.rbox(390,560,8,40,k,1,4),0,0,280,F));K.mesh('Tubo de neón',GM.ring(pth,10,10,y,[0,-1,0]));
- const mid=(a,b,t)=>[a[0]+(b[0]-a[0])*t,0,a[2]+(b[2]-a[2])*t],S=[];for(const [i,t] of [[0,0.5],[1,0.5],[2,0.45],[3,0.5],[4,0.5],[5,0.5],[6,0.5]]){const m=mid(pts[i],pts[(i+1)%7],t);S.push(...GM.rod([m[0],-6,m[2]],[m[0],yt+2,m[2]],3.4,6,'#aab2bd'));}K.mesh('Soportes',S);});
-galDef('lava','luz',['Lámpara de lava','Llum de lava','Lava lamp'],'lampara luz lava retro burbujas ambiente',K=>{const st='#c9ced6',sD='#9aa3ad',gl='#7b5bd6',lv='#ff7a59';
- K.mesh('Lámpara',GM.lathe([[0,0],[64,0,sD],[67,8,sD],[44,92,st],[38,108,st],[40,112,gl],[49,132,gl],[56,158,gl],[60,196,gl],[58,228,gl],[53,262,gl],[45,290,gl],[36,314,gl],[28,330,gl],[29.5,333,st],[23,372,st],[16,392,st],[0,396,sD]],20,st));
- /* la lava: burbujas que asoman unos milímetros por el cristal */
- const B=[...GM.at(GM.ell(47,47,24,12,6,lv),0,0,124)];for(const [az,z,rc,r] of [[-62,168,34,30],[38,214,32,34],[165,176,37,28],[-128,262,30,30],[-20,296,24,24],[100,270,32,26]]){const a=az*Math.PI/180;B.push(...GM.at(GM.ell(r,r,r*1.12,10,7,lv),rc*Math.cos(a),rc*Math.sin(a),z));}K.mesh('Lava',B);});
-galDef('guirnalda','luz',['Guirnalda de bombillas','Garlanda de bombetes','String lights'],'luces bombillas guirnalda fiesta pared ambiente verbena',K=>{const k='#22262c',wm='#ffd98a',W=600,sag=170,yc=-38,cz=x=>-sag*(1-(x/W)**2),P=[],Bs=[],pc=[];
- /* cable en catenaria entre dos alcayatas de pared (dorso en y=0), con siete bombillas colgando */
- for(let x=-W;x<=W;x+=75) pc.push([x,yc,cz(x)]);P.push(...GM.tube(pc,3,6,k));
- for(const s of [1,-1]) P.push(...GM.at(GM.cyl(15,6,10,'#c9ced6'),s*W,0,0,K.RX(90)),...GM.rod([s*W,-2,0],[s*W,yc-6,0],4,8,'#c9ced6'),...GM.at(GM.ell(7,7,7,8,5,'#c9ced6'),s*W,yc-6,0));
- for(let i=0;i<7;i++){const x=-450+i*150,z=cz(x);P.push(...GM.at(GM.cyl(13,30,8,k,14.5),x,yc,z-25));Bs.push(...GM.at(GM.lathe([[0,-78],[12,-74],[24,-61],[28,-40],[21,-17],[12,0],[0,0]],10,wm),x,yc,z-20));}
- const dz=-GM.minZ(Bs);K.mesh('Cable',GM.at(P,0,0,dz));K.mesh('Bombillas',GM.at(Bs,0,0,dz));});
-galDef('banderines','pared',['Banderines','Banderoles','Bunting'],'fiesta banderas guirnalda cumpleaños pared decoracion',K=>{const W=800,sag=170,yc=-9,cz=x=>-sag*(1-(x/W)**2),cols=[GC.red,GC.yel,GC.teal,GC.blue,'#f28a30',GC.vio,GC.red,GC.yel],pc=[[-W,yc,0]],Fl=[];
- for(let i=0;i<=8;i++) pc.push([-680+i*170,yc,cz(-680+i*170)]);pc.push([W,yc,0]);
- /* cada banderín cuelga de un tramo recto del cordón, que pasa por dentro de su borde */
- for(let i=0;i<8;i++){const a=pc[i+1],b=pc[i+2],dx=b[0]-a[0],dzz=b[2]-a[2],l=Math.hypot(dx,dzz),ux=dx/l,uz=dzz/l,A=[a[0]+ux*4,yc-1.6,a[2]+uz*4],B=[b[0]-ux*4,yc-1.6,b[2]-uz*4],M=[(a[0]+b[0])/2+uz*215,yc-1.6,(a[2]+b[2])/2-ux*215];Fl.push(...GM.prism([A,B,M],[0,3.2,0],cols[i]));}
- const C=[...GM.tube(pc,3.2,6,'#f3ead8')];for(const s of [1,-1]) C.push(...GM.at(GM.cyl(11,16,10,GC.wood),s*W,0,0,K.RX(90)));
- const dz=-GM.minZ(Fl);K.mesh('Cordón',GM.at(C,0,0,dz));K.mesh('Banderines',GM.at(Fl,0,0,dz));});
-galDef('boladisco','luz',['Bola de discoteca','Bola de discoteca','Disco ball'],'fiesta espejos disco baile luces techo',K=>{const R=150,sv=['#dfe6ee','#c3ccd6','#f7f9fb','#aab4c0','#d0d8e2','#eef2f6'],hl=['#8fd3ea','#ffb3d1','#ffe08a','#b7a6e0'],k='#39424e';
- /* cuelga del techo: el punto más bajo es z=0 y el florón de arriba es el anclaje */
- K.mesh('Bola',GM.at(GM.paint(GM.ell(R,R,R,20,12,sv[0]),(x,y,z,pl)=>{const i=pl.ik[0],j=pl.ik[1],h=(i*37+j*53+i*j*7)%17;return h<3?hl[(i+j)%4]:sv[(i*5+j*3)%6];}),0,0,R));
- K.mesh('Florón y varilla',GM.at(GM.cyl(24,18,12,k,16),0,0,2*R-6),GM.rod([0,0,2*R+6],[0,0,2*R+266],3.5,8,k),GM.at(GM.lathe([[0,0],[16,0],[46,10],[46,44],[0,44]],16,k),0,0,2*R+256));});
-galDef('pecera','mesa',['Pecera con pez','Peixera amb peix','Fish bowl'],'pez acuario agua mascota pecera peces',K=>{const wt='#8fd3ea',sn='#e9c98a',rm='#dff3fa',o='#ff8a3d',g=GC.g1,ky=0.66,PF=[[0,0],[62,0,sn],[98,20,sn],[121,46,sn],[122,48,wt],[130,90,wt],[128,130,wt],[112,172,wt],[92,196,wt],[90,205,rm],[96,214,rm],[90,217,rm],[84,206,rm],[84,197,rm],[0,197,'#6fc3e6']];
- const rp=z=>{for(let i=1;i<9;i++) if(z<=PF[i+1][1]) return PF[i][0]+(PF[i+1][0]-PF[i][0])*(z-PF[i][1])/(PF[i+1][1]-PF[i][1]);return 90;},ys=(x,z)=>-ky*Math.sqrt(Math.max(0,rp(z)**2-x*x)),sl=(x,z)=>Math.atan2(ys(x+4,z)-ys(x-4,z),8)*180/Math.PI;
- /* pecera achatada de cristal macizo: lo de dentro (pez, plantas, burbujas) asoma 2–8 mm por la pared, como visto a través del cristal */
- K.mesh('Pecera',GM.sc(GM.lathe(PF,24,wt),1,ky,1));
- const fx=6,fz=112,fy=ys(fx,fz)+5,a=sl(fx,fz),Mf=MX.mul(MX.T(fx,fy,fz),K.RZ(a)),tl=sl(fx+60,fz)-a;
- K.mesh('Pez',GM.xf(GM.ell(42,13,23,12,6,o),Mf),GM.xf(GM.at(GM.xf(GM.ext([[0,0],[32,22],[25,0],[32,-22]],5.5,'#ff6a2a'),K.RX(90)),0,2.75,0),MX.mul(Mf,MX.mul(MX.T(36,-4,0),K.RZ(tl-2)))),GM.xf(GM.at(GM.xf(GM.ext([[-10,0],[18,0],[12,17]],5,'#ff6a2a'),K.RX(90)),0,2.5,19),Mf),GM.xf(GM.at(GM.ell(4.2,2.4,4.2,8,4,'#22262c'),-24,-9.4,6),Mf));
- const L=[];for(const [x,h,col] of [[-92,70,g],[-76,104,GC.g2],[-58,82,GC.g3]]){const z=50+h/2;L.push(...GM.xf(GM.ell(10,6,h/2+6,8,5,col),MX.mul(MX.T(x,ys(x,z)+2.5,z),K.RZ(sl(x,z)))));}K.mesh('Plantas',L);
- const Bb=[];for(const [x,z,r] of [[52,150,6],[64,168,4.5],[44,172,3.6]]) Bb.push(...GM.at(GM.ell(r,r,r,8,4,'#eaf8fd'),x,ys(x,z)+r*0.3,z));K.mesh('Burbujas',Bb);
- const xb=-18,zb=120,Mb=MX.mul(MX.T(xb,-ys(xb,zb)-4,zb),K.RZ(-sl(xb,zb))),tb=Math.abs(sl(xb-45,zb)-sl(xb,zb));K.mesh('Pez del fondo',GM.xf(GM.ell(28,10,16,10,5,'#ff6a2a'),Mb),GM.xf(GM.at(GM.xf(GM.ext([[0,0],[-22,-15],[-17,0],[-22,15]],5,o),K.RX(90)),0,2.5,0),MX.mul(Mb,MX.mul(MX.T(-24,3,0),K.RZ(tb-2)))));
- const sx=120,sy=14,sz=120;K.mesh('Pez pequeño',GM.at(GM.ell(9,23,13,10,5,'#ffd23a'),Math.sqrt(Math.max(0,rp(sz)**2-(sy/ky)**2))-4,sy,sz),GM.at(GM.ext([[0,0],[-14,14],[-10,0],[-14,-14]].map(p=>[p[1],-p[0]]),4,'#f2a81c'),0,0,0,MX.mul(MX.T(Math.sqrt(Math.max(0,rp(sz)**2-((sy+28)/ky)**2))-1,sy+19,sz),MX.mul(K.RZ(-24),K.RY(90)))));});
-galDef('terrario','mesa',['Terrario con cactus','Terrari amb cactus','Cactus terrarium'],'terrario cactus plantas geometrico suculentas decoracion',K=>{const br=GC.brass,k='#39424e',sn='#e9c98a',A=100,H=170,T=258,Fq=[];
- /* terrario geométrico de varillas de latón (sin cristal): casita abierta sobre una bandeja con arena */
- K.mesh('Bandeja',GM.box(210,210,26,k),GM.at(GM.box(196,196,11,sn,176,176),0,0,21));
- for(const [x,y] of [[A,A],[-A,A],[-A,-A],[A,-A]]) Fq.push(...GM.rod([x,y,23],[x,y,H],3.6,4,br),...GM.rod([x,y,H],[0,0,T],3.6,4,br));
- for(const [a,b] of [[[A,A],[-A,A]],[[-A,A],[-A,-A]],[[-A,-A],[A,-A]],[[A,-A],[A,A]]]) Fq.push(...GM.rod([a[0],a[1],H],[b[0],b[1],H],3.6,4,br));Fq.push(...GM.at(GM.torus(11,3,10,6,br),0,0,T+10,K.RX(90)));K.mesh('Estructura',Fq);
- K.mesh('Cactus alto',GM.at(GM.lathe([[0,0],[19,0,GC.g1],[23,30,GC.g1],[23,92,GC.g1],[18,112,GC.g2],[9,122,GC.g2],[0,125,GC.g2]],8,GC.g1),-34,22,27),GM.tube([[-20,22,74],[2,22,76],[12,22,86],[14,22,112],[14,22,120]],[9.5,9.5,9.5,9,4.5],8,GC.g2));
- K.mesh('Cactus bola',GM.at(GM.ell(31,31,27,8,6,GC.g3),38,-28,50),GM.at(GM.lathe([[0,0],[5,2,'#ff7fb0'],[10,9,'#ff7fb0'],[0,10,GC.yel]],8,'#ff7fb0'),38,-28,75));
- K.mesh('Piedras',GM.at(GM.ell(17,13,10,7,4,'#c9ced6'),-48,-52,31),GM.at(GM.ell(11,9,7,7,4,'#f3ead8'),-18,-62,30),GM.at(GM.ell(13,10,8,7,4,'#9aa3ad'),56,44,31),GM.at(GM.lathe([[0,0],[10,0,GC.g2],[13,26,GC.g2],[8,40,'#9fd6a0'],[0,43,'#9fd6a0']],6,GC.g2),12,52,28));});
-galDef('atrapasuenos','pared',['Atrapasueños','Atrapasomnis','Dreamcatcher'],'plumas aro sueños colgante pared decoracion',K=>{const R=140,yc=-8.2,t='#3f9d8f',cr='#f3ead8',F=K.RX(90),W=[],Pn=[],pt=a=>[R*Math.cos(a*Math.PI/180),yc,R*Math.sin(a*Math.PI/180)];
- /* aro forrado a dos colores (dorso en la pared), red de hilo, cuentas y tres plumas */
- const H=[...GM.at(GM.paint(GM.torus(R,8,32,6,t,Math.PI/6),(x,y,z)=>(Math.floor((Math.atan2(y,x)/Math.PI*180+360)/22.5)%4===0)?cr:null),0,yc,0,F),...GM.at(GM.torus(13,2.6,12,6,cr),0,yc,R+18,F)];
- for(let i=0;i<8;i++) W.push(...GM.rod(pt(i*45),pt(i*45+135),1.3,3,cr));for(let i=0;i<4;i++) W.push(...GM.rod(pt(i*45+22.5),pt(i*45+202.5),1.3,3,cr));W.push(...GM.at(GM.ell(10,7,10,8,5,'#3fd0e0'),0,yc,0));
- [[-62,150,GC.red],[0,215,GC.yel],[62,150,'#f28a30']].forEach(([x,len,col])=>{const z0=-Math.sqrt(R*R-x*x);Pn.push(...GM.rod([x,yc,z0],[x,yc,z0-len],1.6,4,cr),...GM.at(GM.ell(8.5,8.5,8.5,8,5,GC.wood),x,yc,z0-len*0.3),...GM.at(GM.ell(7,7,7,8,5,col),x,yc,z0-len*0.3-17),
-   ...GM.at(GM.paint(GM.ell(25,3.2,62,10,8,'#f7f9fb'),(px,py,pz)=>pz<-22?col:null),x,yc,z0-len-52),...GM.rod([x,yc-2.7,z0-len-2],[x,yc-2.7,z0-len-106],1.6,4,GC.wood));});
- const dz=-GM.minZ(Pn);K.mesh('Aro',GM.at(H,0,0,dz));K.mesh('Red',GM.at(W,0,0,dz));K.mesh('Plumas',GM.at(Pn,0,0,dz));});
-/* ---------- Muebles ---------- */
-galDef('cama','mob',['Cama','Llit','Bed'],'dormir colchon almohada edredon dormitorio mueble',K=>{const w='#c49a5e',wD='#a67c45',F=K.RX(90),d='#3f9d8f',dD='#35877b',cr='#f3ead8';
- /* cama de 90 × 190: cabecero al fondo (+Y), colchón que entra 1 cm en el bastidor, edredón que vuela 3 cm por los lados y embozo */
- const L=[];for(const [x,y] of [[-468,-956],[408,-956],[-468,900],[408,900]]) L.push(...GM.bx(x,x+60,y,y+60,0,142,wD));
- K.mesh('Bastidor',GM.bx(-478,478,-966,970,140,300,w),L,GM.at(GM.rbox(984,830,44,70,w,1,5),0,1012,535,F),GM.bx(-486,486,-990,-962,150,380,w));
- K.mesh('Colchón',GM.at(GM.rbox(900,1900,200,40,'#f7f9fb',1,4),0,0,290));
- K.mesh('Edredón',GM.at(GM.rbox(960,1356,196,34,d,1,4),0,-292,302),GM.at(GM.pillow(930,1290,76,70,d),0,-300,468),GM.bx(-482,482,300,440,360,503.5,cr));
- K.mesh('Almohada',GM.at(GM.paint(GM.pillow(660,380,130,70,'#f7f9fb'),(x,y,z)=>Math.abs(z-65)<14?'#cfe0f3':null),0,700,482));});
-galDef('escritorio','mob',['Escritorio','Escriptori','Desk'],'mesa estudio trabajo cajones mueble deberes',K=>{const o='#d9b27a',w='#f3f4f6',w2='#dfe4ea',st='#6c7783',D=[];
- /* tablero de roble sobre un costado y una cajonera; cada pieza entra 2 mm en la que toca */
- K.mesh('Tablero',GM.at(GM.rbox(1200,600,30,8,o,1,2),0,0,720));
- K.mesh('Costado y trasera',GM.bx(-580,-554,-282,282,0,722,w),GM.bx(-556,202,248,268,330,721,w));
- for(let i=0;i<3;i++){const z0=[62,292,512][i],z1=[282,502,706][i];D.push(...GM.bx(206,574,-288,-270,z0,z1,w2),...GM.bx(340,440,-300,-286,(z0+z1)/2-7,(z0+z1)/2+7,st));}
- K.mesh('Cajonera',GM.bx(200,580,-272,282,0,722,w),D);});
-galDef('estanteria','mob',['Estantería','Prestatgeria','Bookcase'],'libros estantes baldas libreria mueble',K=>{const w='#f3f4f6',o='#d9b27a',oD='#c49a5e',S=[];
- /* costados, cinco baldas que entran 2 mm en ellos y quedan 4 mm rehundidas, trasera de roble y armario bajo de dos puertas */
- for(const z of [78,420,760,1100,1440]) S.push(...GM.bx(-380,380,-146,148,z,z+22,w));
- K.mesh('Cuerpo',GM.bx(-400,-378,-150,150,0,1795,w),GM.bx(378,400,-150,150,0,1795,w),GM.bx(-410,410,-158,154,1793,1816,w),GM.bx(-377.4,377.4,-130,146,0,80,'#dfe4ea'));
- K.mesh('Baldas',S);K.mesh('Trasera',GM.bx(-382,382,136,145,70,1794,o));
- for(const s of [1,-1]) K.mesh('Puerta',GM.bx(s>0?3:-377,s>0?377:-3,-160,-144,98,422.5,oD),GM.at(GM.cyl(11,18,10,'#39424e'),s*34,-158,262,K.RX(90)));});
-galDef('armario','mob',['Armario','Armari','Wardrobe'],'ropa ropero puertas espejo dormitorio mueble',K=>{const w='#f3f4f6',o='#d9b27a',k='#39424e',mi='#bfe0ee',F=K.RX(90);
- /* dos puertas (la derecha con espejo) y dos cajones; puertas y frentes entran 2 mm en el cuerpo */
- K.mesh('Cuerpo',GM.bx(-500,500,-280,290,80,1962,w),GM.bx(-490,490,-262,282,0,82,k),GM.bx(-512,512,-300,296,1960,1990,w));
- K.mesh('Puerta',GM.bx(-494,-3,-298,-278,426,1946,o),GM.bx(-36,-22,-314,-296,1040,1260,k));
- K.mesh('Puerta con espejo',GM.bx(3,494,-298,-278,426,1946,o),GM.bx(22,36,-314,-296,1040,1260,k),GM.bx(86,440,-301.5,-296,560,1820,mi),GM.prism([[150,-300,620],[230,-300,620],[430,-300,1100],[430,-300,1260]],[0,-2.4,0],'#eaf6fb'),GM.prism([[96,-300,900],[96,-300,1010],[392,-300,1750],[430,-300,1750],[430,-300,1716]],[0,-2.4,0],'#eaf6fb'));
- for(const z of [96,258]) K.mesh('Cajón',GM.bx(-494,494,-298,-278,z,z+152,o),GM.at(GM.cyl(13,18,10,k),-250,-296,z+76,F),GM.at(GM.cyl(13,18,10,k),250,-296,z+76,F));});
-galDef('comoda','mob',['Cómoda con cajones','Còmoda amb calaixos','Chest of drawers'],'cajonera cajones ropa dormitorio mueble',K=>{const w='#f3f4f6',o='#d9b27a',wd=GC.wood,k='#39424e',F=K.RX(90),L=[];
- for(const [x,y] of [[-360,-190],[360,-190],[-360,190],[360,190]]) L.push(...GM.at(GM.box(30,30,153,wd,50,50),x,y,0));
- K.mesh('Cuerpo',GM.bx(-400,400,-225,225,150,820,w),L);K.mesh('Tapa',GM.at(GM.rbox(826,470,28,8,o,1,2),0,-2,818));
- [[-388,388,166,372],[-388,388,382,588],[-388,-5,598,804],[5,388,598,804]].forEach(([x0,x1,z0,z1])=>{const kn=x1-x0>500?[x0+170,x1-170]:[(x0+x1)/2];K.mesh('Cajón',GM.bx(x0,x1,-240,-223,z0,z1,o),...kn.map(x=>GM.at(GM.lathe([[0,0],[7,0],[7,8],[15,12],[15,20],[0,22]],10,k),x,-238,(z0+z1)/2,F)));});});
-galDef('pufpera','mob',['Puf pera','Puf pera','Bean bag'],'puf asiento blando saco sillon gaming',K=>{const a='#ef6a4a',b='#e65f3f',H=845;
- /* saco en forma de pera, caído hacia atrás, con gajos a dos tonos y asa */
- const P=GM.paint(GM.lathe([[0,0],[330,0],[420,50],[455,140],[448,240],[400,340],[322,430],[252,510],[206,590],[186,670],[172,738],[138,798],[80,834],[0,845]],16,a),(x,y,z)=>(Math.floor((Math.atan2(y,x)/Math.PI*180+360+11.25)/22.5)%2&&z>1)?b:null).map(pl=>{const r=pl.map(p=>[p[0],p[1]+150*(p[2]/H)**2,p[2]*(1-0.07*(p[2]/H))]);r.c=pl.c;return r;});
- K.mesh('Puf',P);K.mesh('Asa',GM.tube([[-36,150,770],[-32,150,812],[0,150,828],[32,150,812],[36,150,770]],8,10,'#c94a30'));});
-galDef('litera','mob',['Litera','Llitera','Bunk bed'],'cama literas dormir escalera hermanos dormitorio mueble',K=>{const o='#d9b27a',oD='#c49a5e',mt='#f7f9fb',P=[],E=[];
- /* cuatro postes, dos camas de 90 × 190, barandillas arriba y escalera en el costado derecho; todo ensamblado 2 mm */
- for(const sx of [1,-1]) for(const sy of [1,-1]) P.push(...GM.bx(sx>0?450:-520,sx>0?520:-450,sy>0?950:-1020,sy>0?1020:-950,0,1700,o));K.mesh('Postes',P);
- [[250,'#3f9d8f'],[1130,'#f2a33a']].forEach(([z,dc],i)=>{K.mesh('Cama',GM.bx(458,500,-952,952,z,z+150,oD),GM.bx(-500,-458,-952,952,z,z+150,oD),GM.bx(-452,452,958,1000,z,z+150,oD),GM.bx(-452,452,-1000,-958,z,z+150,oD),GM.bx(-460,460,-960,960,z+80,z+145,'#8a5a3c'));
-  K.mesh('Colchón',GM.at(GM.rbox(900,1900,150,40,mt,1,3),0,0,z+140));K.mesh('Ropa de cama',GM.at(GM.rbox(912,1260,62,30,dc,1,3),0,-306,z+262),GM.bx(-457.5,457.5,330,440,z+270,z+328,'#f3ead8'),GM.at(GM.rbox(620,360,110,60,mt,0.82,4),0,700,z+284));
-  for(const sy of [1,-1]) E.push(...GM.bx(-451,451,sy>0?964:-994,sy>0?994:-964,z+148,z+(i?520:440),o));});
- K.mesh('Testeros',E);K.mesh('Barandillas',GM.bx(-498,-466,-952,952,1480,1620,o),GM.bx(466,498,-440,952,1480,1620,o));
- const Sc=[...GM.bx(498,538,-900,-858,0,1640,oD),...GM.bx(498,538,-522,-480,0,1640,oD)];for(const z of [240,540,840,1140,1440]) Sc.push(...GM.bx(506,534,-860,-520,z,z+34,oD));K.mesh('Escalera',Sc);});
-galDef('hamaca','mob',['Hamaca colgante','Hamaca penjant','Hanging chair'],'silla colgante huevo columpio mimbre nido relax mueble',K=>{const a='#d9b27a',b='#c49a5e',k='#39424e',t='#3f9d8f',zc=930,kz=1.32;
- /* nido de mimbre colgado de su soporte: cuenco de pared gruesa (torno) abierto hacia delante, estirado en altura */
- const sh=GM.sc(GM.at(GM.lathe([[0,0],[100,7,a],[190,24,b],[268,56,a],[330,98,b],[378,150,a],[412,212,b],[432,278,a],[440,344,b],[434,410,a],[428,452,b],[420,464,b],[406,454,'#b98d55'],[414,340,'#b98d55'],[386,222,'#b98d55'],[312,118,'#b98d55'],[180,50,'#b98d55'],[0,30,'#b98d55']],20,a),0,0,0,K.RX(90)),1,1,kz);
- K.mesh('Nido',GM.at(sh,0,230,zc));
- K.mesh('Cojines',GM.at(GM.ell(232,150,78,12,7,t),0,-60,472),GM.at(GM.ell(212,72,236,12,7,'#58b8a9'),0,150,880));
- K.mesh('Soporte',GM.lathe([[0,0],[500,0],[500,12],[468,24],[0,24]],28,k).map(pl=>{const r=pl.map(p=>[p[0],p[1]+150,p[2]]);r.c=pl.c;return r;}),GM.tube(GM.smooth3([[0,560,14],[0,585,420],[0,585,1180],[0,500,1740],[0,300,1962],[0,60,1996],[0,-84,1978]],3),[30,30,30,29,29,29,28,28,28,27,27,27,26,26,26,25,25,25,24],10,k),GM.at(GM.ell(34,34,22,10,5,k),0,-84,1974));
- K.mesh('Cadena',GM.rod([0,-84,1966],[0,-84,1492],5,8,'#aab2bd'),GM.at(GM.cyl(13,96,10,'#aab2bd'),0,-84,1830),GM.at(GM.torus(20,5,12,6,'#aab2bd',Math.PI/6),0,-84,1508,K.RY(90)));});
+/* v0.165.4: los 100 objetos de Interiorismo están en GitHub (fichas_calculo/tema_06_decimales) */
+;
 /* la lista queda agrupada por familias, en el orden de las pestañas (los 40 de la ampliación se definen al final) */
 GAL.sort((a,b)=>GALF.indexOf(a.fam)-GALF.indexOf(b.fam));
 
@@ -22588,7 +21974,7 @@ function doUndoRaw(){UNDO_RAW=1;try{doUndo();}finally{UNDO_RAW=0;}}
    El dado de cada bloque abre su propio generador (antes todos abrían el de la ciudad). */
 Object.assign(L,{gb_soon:['<b>En preparación</b><br>Este bloque todavía no tiene piezas','<b>En preparació</b><br>Aquest bloc encara no té peces','<b>In preparation</b><br>This block has no pieces yet'],gb_soon_t:['En preparación','En preparació','In preparation']});
 gbBlocks=function(){const L2=[],off=[],add=(id,name,n,body)=>L2.push({id,name,n,body});
- if(gbVis('int')) add('int',t('gb_int'),GAL.length,()=>`<input id="galq" class="galq" type="search" placeholder="${t('gal_search')}" value="${GALS.q.replace(/"/g,'&quot;')}" autocomplete="off"><div id="galbody">${galBody()}</div>`);
+ if(gbVis('int')) add('int',t('gb_int'),GAL.length||'',()=>`<input id="galq" class="galq" type="search" placeholder="${t('gal_search')}" value="${GALS.q.replace(/"/g,'&quot;')}" autocomplete="off"><div id="galbody">${galBody()}</div>`);
  if(gbVis('rob')) add('rob',t('gb_rob'),ROBG.idx?ROBG.idx.length:'',()=>gbRobBody());
  if(gbVis('ciu')) add('ciu',t('gb_ciu'),CIUG.idx?CIUG.idx.length:'',()=>gbCiuBody());
  if(gbVis('veh')) add('veh',t('gb_veh'),VEHG.idx?VEHG.idx.length:'',()=>gbVehBody());
@@ -22887,6 +22273,34 @@ Object.assign(L,{s_edges:['Aristas','Arestes','Edges'],
 try{ICON.sEdge=sv(`<path d="${CF.front}" fill="currentColor" fill-opacity=".35" stroke="none"/><path d="${CF.top}" fill="currentColor" fill-opacity=".15" stroke="none"/><path d="${CF.right}" fill="currentColor" fill-opacity=".6" stroke="none"/><path class="i-rs" stroke-width="2.1" d="${CEDGE}"/>`);}catch(e){}
 {const TO=toggleOpt;toggleOpt=function(k){if(k!=='noEdge') return TO.apply(this,arguments);S.noEdge=!S.noEdge;saveS();try{SIL.hk=null;updSil();}catch(e){}try{syncTbState();}catch(e){}D();
  try{toast(t('s_edges')+(S.noEdge?' ✕':' ✓'));}catch(e){}try{R('opt',{k:'noEdge',v:S.noEdge});}catch(e){}};}
+
+/* ===================== v0.165.4: Interiorismo, desde GitHub =====================
+   Los 100 objetos ya no van dentro del programa: el índice, las mallas (10 paquetes) y las miniaturas (2 hojas) están en
+   fichas_calculo/tema_06_decimales, como el resto de galerías. Se cargan al abrir el bloque; cada objeto trae su paquete al insertarlo.
+   La búsqueda, las familias y la ventana grande siguen igual. */
+const INTG={st:'',idx:null,packs:new Map(),pv:false,dir:'tema_06_decimales'};
+function intLoad(){if(INTG.idx||INTG.st==='load'||INTG.st==='err') return Promise.resolve();INTG.st='load';
+ return fetch(GB_BASE+INTG.dir+'/index.json',{cache:'no-cache'}).then(r=>{if(!r.ok) throw 0;return r.json();}).then(j=>{INTG.idx=(j.interiorismo||[]).slice();GAL.length=0;
+  for(const r of INTG.idx) GAL.push({id:r.id,fam:r.fam,n:r.n,k:r.k||'',p:r.p||'p01',s:r.s||[1,0,0],parts:null});
+  try{GAL.sort((a,b)=>GALF.indexOf(a.fam)-GALF.indexOf(b.fam));}catch(e){}INTG.st='';galRefresh();if(INTG.pv){INTG.pv=false;gbBig('int');}}).catch(()=>{INTG.st='err';galRefresh();});}
+async function intParts(g){if(g.parts) return g.parts;let J=INTG.packs.get(g.p);if(!J){const res=await fetch(GB_BASE+INTG.dir+'/'+g.p+'.json');if(!res.ok) throw new Error('paquete '+g.p);J=await res.json();INTG.packs.set(g.p,J);}
+ for(const x of GAL) if(x.p===g.p&&J[x.id]) x.parts=J[x.id];if(!g.parts) throw new Error('objeto '+g.id);return g.parts;}
+const intSp=g=>{const s=g.s||[1,0,0];return `background-color:transparent;background-image:url('${GB_BASE}${INTG.dir}/th${s[0]}.webp');background-repeat:no-repeat;background-size:1000% 500%;background-position:${s[1]/9*100}% ${s[2]/4*100}%`;};
+/* las piezas: copia de lo que vino de GitHub (la orden de insertar no debe tocar el original) */
+{const GP0=galParts;galParts=function(g){if(g&&g.parts) return JSON.parse(JSON.stringify(g.parts));if(g&&g.fn) return GP0(g);throw new Error('Interiorismo: objeto sin cargar');};}
+/* insertar: primero trae su paquete */
+{const GI0=galInsert;galInsert=function(id){const g=GAL.find(x=>x.id===id);if(!g||App.ctx) return;if(g.parts) return GI0(id);
+ try{toast(t('gb_rob_get').replace('{n}',galName(g)));}catch(e){}intParts(g).then(()=>GI0(id)).catch(e=>{console.warn(e);try{toast(t('gb_err'));}catch(x){}});};}
+/* la rejilla del bloque: miniaturas de las hojas de GitHub (antes se dibujaban aquí) */
+galBody=function(){if(!INTG.idx){intLoad();return `<p class="muted tnote">${t(INTG.st==='err'?'gb_err':'gb_loading')}</p>`;}
+ const fams=GALF.filter(f=>GAL.some(g=>g.fam===f)),q=GALS.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),nz=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),L2=GAL.filter(g=>(!GALS.fam||g.fam===GALS.fam)&&(!q||nz(g.n.join(' ')+' '+g.k+' '+t('galf_'+g.fam)).includes(q)));
+ return `<div class="galfam"><button class="${GALS.fam?'':'on'}" data-gal="fam:">${t('gal_all')}</button>${fams.map(f=>`<button class="${GALS.fam===f?'on':''}" data-gal="fam:${f}">${t('galf_'+f)}</button>`).join('')}</div>`+(L2.length?`<div class="galgrid">${L2.map(g=>`<button class="galc" data-gal="ins:${g.id}" data-tip-text="${t('gal_tip').replace('{n}',galName(g)).replace(/"/g,'&quot;')}"><i class="vsp" style="${intSp(g)}"></i><span>${galName(g)}</span></button>`).join('')}</div><p class="muted tnote">${t('gal_count').replace('{n}',L2.length)}</p>`:`<p class="tnone">${t('gal_none')}</p>`);};
+/* ventana grande: mismas hojas */
+{const GL0=gbList;gbList=function(k){if(k==='rob'||k==='ciu'||k==='veh') return GL0(k);if(!INTG.idx) return [];
+ const q=(GALS.q||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),nz=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ return GAL.filter(g=>(!GALS.fam||g.fam===GALS.fam)&&(!q||nz(g.n.join(' ')+' '+g.k+' '+t('galf_'+g.fam)).includes(q))).map(g=>({id:g.id,name:galName(g),sp:intSp(g),img:()=>''}));};}
+{const GB0=gbBig;gbBig=function(kind){if(kind==='int'&&!INTG.idx){if(INTG.st==='err') INTG.st='';INTG.pv=true;intLoad();try{toast(t('gb_loading'));}catch(e){}return;}return GB0.apply(this,arguments);};}
+try{window.__INT={INTG,intLoad,intParts};}catch(e){}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
