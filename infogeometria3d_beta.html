@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.162.9-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.163.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.162.9 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.163.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.162.9', APP='infoGEOMETRIA3D';
+const VERSION='0.163.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2274,7 +2274,7 @@ let lang='es';
 const t=k=>L[k]?L[k][LI[lang]]:k;
 
 /* ============ CONFIGURACIÓN ============ */
-const DEF={ctr:true,topoOp:50,edge:1,edgeC:2,grid:true,axes:true,gizmo:false,theme:'light',faceStyle:'shaded',xray:false,backEdges:false,fov:30,sound:true,lang:'es',iconSet:'clasico',aa:'alto',units:'m',showHidden:false,shadows:true,sunHour:13,sunMonth:6,sunLight:50,sunDark:30,ao:false,shRays:false,penumbra:false,pro:true,lightMode:'manual',lightAz:225,lightAlt:35,shQ:3,lightSrc:'sun'};
+const DEF={ctr:true,topoOp:50,edge:1,edgeC:2,grid:true,axes:true,gizmo:false,theme:'light',faceStyle:'shaded',xray:false,backEdges:false,fov:30,sound:true,lang:'es',iconSet:'clasico',aa:'alto',units:'m',showHidden:false,shadows:true,sunHour:13,sunMonth:6,sunLight:80,sunDark:20,ao:false,shRays:false,penumbra:false,pro:true,lightMode:'manual',lightAz:225,lightAlt:35,shQ:3,lightSrc:'sun'};
 const S=Object.assign({},DEF);
 try{Object.assign(S,JSON.parse(localStorage.getItem('infogeo3d_cfg')||'{}'));}catch(e){}
 /* el campo visual por defecto pasa de 40° a 30° (una sola vez; después manda lo que elija el usuario) */if(!S.fov30){if(+S.fov===40) S.fov=30;S.fov30=1;}
@@ -4159,7 +4159,7 @@ const GFADE={value:new THREE.Vector2(1e9,2e9)};const GRID={};const gridGroup=new
 /* alfombrilla de la rejilla (tema ZBrush): el cuadrado de la rejilla en verde oscuro; fuera, el suelo gris. Se pinta como fondo, justo después del cielo, sin profundidad (como la mantilla) */
 /* el suelo del tema Estudio: un foco que ilumina el suelo alrededor del modelo y se va apagando hacia fuera, hasta fundirse con el suelo del cielo
    (como en el taller pop-up). Así el suelo se lee como un suelo y no como un vacío. El centro y el tamaño los da el modelo */
-const GLOW={c:new THREE.Vector2(0,0),r:3000};if(!S.techV2){S.techV2=1;S.techLine=0;S.techFill=50;}if(+S.techLine>2) S.techLine=2;if(!S.glowV2){S.glowV2=1;S.glowR=20000;S.glowK=100;S.glowSoft=100;S.glowX=0;S.glowY=0;S.glowShow=false;}if(!S.glowV3){S.glowV3=1;S.glowK=100;S.glowSoft=100;}if(!S.glowV4){S.glowV4=1;S.glowR=20000;}
+const GLOW={c:new THREE.Vector2(0,0),r:3000};if(!S.techV2){S.techV2=1;S.techLine=0;S.techFill=50;}if(+S.techLine>2) S.techLine=2;if(!S.glowV2){S.glowV2=1;S.glowR=20000;S.glowK=100;S.glowSoft=100;S.glowX=0;S.glowY=0;S.glowShow=false;}if(!S.glowV3){S.glowV3=1;S.glowK=100;S.glowSoft=100;}if(!S.glowV4){S.glowV4=1;S.glowR=20000;}if(!S.toneV1){S.toneV1=1;S.sunLight=80;S.sunDark=20;}
 const GMAT=(()=>{/* sin «transparent»: así se pinta como fondo, antes que las piezas; la mezcla con el cielo se hace a mano */const mat=new THREE.ShaderMaterial({transparent:false,blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendEquation:THREE.AddEquation,depthTest:false,depthWrite:false,
  uniforms:{uIn:{value:0},uE:{value:1},uK:{value:1},uC:{value:GLOW.c},uR:{value:GLOW.r},uNear:{value:new THREE.Color('#3f5541')},uFar:{value:new THREE.Color('#1c241d')},uOut:{value:new THREE.Color('#0e0e0e')}},
  vertexShader:'varying vec2 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xy;gl_Position=projectionMatrix*viewMatrix*w;}',
@@ -5736,7 +5736,7 @@ const ray=new THREE.Raycaster(),ground=new THREE.Plane(new V3(0,0,1),0);
 function ndcOf(cx,cy){const r=cv.getBoundingClientRect();return new THREE.Vector2((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);}
 function pick(ndc){
  ray.setFromCamera(ndc,Nav.camera);
- const h=pickHits(ray);if(h.length) return {p:h[0].point.clone(),k:'f'};
+ const h=pickHits(ray);{const hc=ctxPickHit(ray);if(hc&&(!h.length||hc.distance<h[0].distance)) return {p:hc.point.clone(),k:'f'};}if(h.length) return {p:h[0].point.clone(),k:'f'};
  const g=new V3();if(ray.ray.intersectPlane(ground,g)&&g.distanceTo(Nav.pos())<Math.max(Nav.dist,Nav.vh)*40&&Math.abs(g.x)<1e6&&Math.abs(g.y)<1e6) return {p:g,k:'g'};
  const pl=new THREE.Plane().setFromNormalAndCoplanarPoint(Nav.fwd(),Nav.target),p=new V3();
  return ray.ray.intersectPlane(pl,p)?{p,k:'v'}:{p:Nav.target.clone(),k:'v'};
@@ -7623,7 +7623,7 @@ cv.addEventListener('pointerup',e=>{
   openCtx(e.clientX,e.clientY);return;}
  if(box&&e.button===0){const b=box;box=null;
   if(b.on){windowSelect(b.x0,b.y0,b.x1,b.y1,b.x1<b.x0,selMode(e));snd();D();}
-  else{const now=performance.now();if(now-clicks.t<420&&Math.hypot(e.clientX-clicks.x,e.clientY-clicks.y)<8) clicks.n++;else clicks.n=1;
+  else{const now=(e.timeStamp>0?e.timeStamp:performance.now());if(now-clicks.t<450&&now>=clicks.t&&Math.hypot(e.clientX-clicks.x,e.clientY-clicks.y)<10) clicks.n++;else clicks.n=1;
    clicks.t=now;clicks.x=e.clientX;clicks.y=e.clientY;clickSelect(e,clicks.n);}}
  if(eraseStroke&&e.button===0){const ids=[...eraseStroke];eraseStroke=null;try{ervClear();}catch(x){}Sel.e.clear();Sel.f.clear();Sel.i.clear();const eids=ids.filter(x=>typeof x==='number');
   if(eraseMods&&eids.length){App.hist.exec('flag',{e:eids,k:eraseMods===1?'soft':eraseMods===2?'hid':'clear'});snd('lo');}else if(ids.length){App.hist.exec('erase',{e:ids.filter(x=>typeof x==='number'),f:[],i:ids.filter(x=>typeof x==='string').map(x=>+x.slice(1))});snd('lo');}else rebuildSel();}
@@ -7787,7 +7787,8 @@ function updateSky(){Nav.persp.updateMatrixWorld();try{const Ld=S.shadows?SUNDIR
 
 /* ============ TECLADO ============ */
 addEventListener('keydown',e=>{
- if(e.target.matches?.('input,select,textarea')) return;
+ if(e.target.matches?.('textarea,select,[contenteditable],input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=color])')) return;
+ if(e.target.matches?.('input[type=range]')&&/^(Arrow|Page|Home|End)/.test(e.key)) return;
  if(Player.on){if(e.key===' '){e.preventDefault();Player.toggle();}else if(e.key==='Escape') Player.close();
   else if(e.key==='ArrowRight') Player.seek(Player.t+2000);else if(e.key==='ArrowLeft') Player.seek(Player.t-2000,true);return;}
  if(!$('#modal').classList.contains('hidden')){if(e.key==='Escape') closeModal();return;}
@@ -8543,7 +8544,7 @@ function enterEdit(iid){{const r0=App.model,i0=r0.ins.get(iid),d0=i0&&r0.defs.ge
  for(const i of em.ins.values()) i.m=MX.r(MX.mul(M,i.m));em.rehash();em.renorm();
  Tools.cur?.start?.();Inf.reset();Sel.e.clear();Sel.f.clear();Sel.i.clear();
  App.ctx={root,iid,def:ins.def,name:d.name,kind:d.kind,M,Minv:MX.inv(M),before:JSON.stringify(stripDefs(em.toJSON())),hist:App.hist,parent:App.ctx||null,rootBefore:App.ctx?null:root.toJSON(),touched:App.ctx?App.ctx.touched:new Set()};
- App.model=em;App.hist=new History(em,(kind,dd)=>{R('ctx_'+kind,{type:dd.type});rebuildModel();updateUndoUI();});
+ App.model=em;App.hist=new History(em,(kind,dd)=>{R('ctx_'+kind,{type:dd.type});rebuildModel();updateUndoUI();try{ctxAskLater();}catch(e){}});
  rebuildModel();updateUndoUI();ctxBadge();R('ui','edit_enter');snd();try{const n=ctxDefUses(ins.def);if(d.kind==='comp'&&n>1) toast(t('g_warn').replace('{n}',gLinked(n-1)));}catch(e){}}
 function exitEdit(){const c=App.ctx;if(!c) return;Tools.cur?.start?.();Inf.reset();
  const em=App.model,_mv=(em.dims||[]).splice(0),now=JSON.stringify(stripDefs(em.toJSON()));App.model=c.root;App.hist=c.hist;App.ctx=c.parent||null;
@@ -8837,19 +8838,21 @@ function drawGhosts(){const m=App.model,defs=m.defs,TH=themeVal,w=view.clientWid
  if(cp.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(cp,3));
   const mm=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color('#7fa6d9'),transparent:true,opacity:.18,depthWrite:false,side:THREE.DoubleSide}));mm.renderOrder=2;MV.group.add(mm);}
  if(ce.length){const g=new LineSegmentsGeometry();g.setPositions(ce);const lm=new LineMaterial({color:new THREE.Color('#5d86bf'),linewidth:1,transparent:true,opacity:.55,depthWrite:false});lm.resolution.set(w,h);const l=new LineSegments2(g,lm);l.renderOrder=2;MV.group.add(l);}}
+/* los puntos de una superficie curva de fuera (la esfera de una cabeza): se pueden coger aunque sus aristas sean suaves */
+function ctxVtx(a,b){if(CTXW.verts.length>30000) return;const K=CTXW.k||(CTXW.k=new Set());for(const p of [a,b]){const k=Math.round(p.x*100)+','+Math.round(p.y*100)+','+Math.round(p.z*100);if(K.has(k)) continue;K.add(k);CTXW.verts.push({p,i:'ctx'});}}
 function ctxRef(a,b){if(CTXW.segs.length>20000) return;CTXW.segs.push({a,b,i:'ctx'});const K=CTXW.k||(CTXW.k=new Set());for(const p of [a,b]){const k=Math.round(p.x*100)+','+Math.round(p.y*100)+','+Math.round(p.z*100);if(K.has(k)) continue;K.add(k);CTXW.verts.push({p,i:'ctx'});}}
-function drawCtx(){const c=App.ctx,GK=S.theme+'|'+(S.ctxHideRest?1:0)+'|'+(S.ctxHideSim?1:0)+'|'+themeVal('faceF')+'|'+themeVal('edge'),GH0=(c.kind!=='comp'&&c._gh&&c._gh.k===GK)?c._gh:null,TH=themeVal,w=view.clientWidth,h=view.clientHeight,cp=GH0?GH0.cp:[],ce=GH0?GH0.ce:[],lp=[],le=[],lb=[];
+function drawCtx(){const c=App.ctx,GK=S.theme+'|'+(facetMode()?'F':'')+(S.topoT?'T':'')+(S.triView?'R':'')+'|'+(S.ctxHideRest?1:0)+'|'+(S.ctxHideSim?1:0)+'|'+themeVal('faceF')+'|'+themeVal('edge'),GH0=(c.kind!=='comp'&&c._gh&&c._gh.k===GK)?c._gh:null,TH=themeVal,w=view.clientWidth,h=view.clientHeight,cp=GH0?GH0.cp:[],ce=GH0?GH0.ce:[],lp=[],le=[],lb=[];
  const cc0=GH0?GH0.cc0:[],CM=GH0?GH0.CM:[],CL=new V3(0.35,-0.45,0.82).normalize(),CW=new THREE.Color(S.theme==='light'?'#ffffff':'#e9eaec'),CF=TH('faceF');
- const addTri=(tris,lk,mt)=>{if(lk?S.ctxHideSim:S.ctxHideRest) return;const A=lk?lp:cp;for(const tri of tris){for(const p of tri) A.push(p.x,p.y,p.z);if(!lk){const c=new THREE.Color((mt&&mt.c)||CF),n=new V3().crossVectors(tri[1].clone().sub(tri[0]),tri[2].clone().sub(tri[0])).normalize(),sh=0.72+0.28*Math.abs(n.dot(CL));c.multiplyScalar(sh).lerp(CW,0.5);for(let k=0;k<3;k++) cc0.push(c.r,c.g,c.b);CM.push(mt||null);}}};
+ const addTri=(tris,lk,mt)=>{if(lk?S.ctxHideSim:S.ctxHideRest) return;const A=lk?lp:cp;for(const tri of tris){for(const p of tri) A.push(p.x,p.y,p.z);if(!lk){const c=new THREE.Color((mt&&mt.c)||CF),n=new V3().crossVectors(tri[1].clone().sub(tri[0]),tri[2].clone().sub(tri[0])).normalize(),sh=0.72+0.28*Math.abs(n.dot(CL));ctxVeil(c.multiplyScalar(sh));for(let k=0;k<3;k++) cc0.push(c.r,c.g,c.b);CM.push(mt||null);}}};
  /* todo lo de fuera, tenue: cada nivel de los grupos en los que se ha entrado, sin el grupo que se está editando dentro de él */
  if(GH0){CTXW.segs=GH0.segs;CTXW.verts=GH0.verts;CTXW.k=GH0.kset;}else{
  for(let cc=c;cc;cc=cc.parent){const R=cc.root;
  if(!S.ctxHideRest) for(const f of R.f.values()) if(!f.hid) addTri(triFace(R,f),false,f.mat);
- for(const e of R.e.values()){if(e.hid||S.ctxHideRest) continue;const a=R.v.get(e.a),b=R.v.get(e.b);if(!(e.faces.size===2&&isSoft(R,e))){ce.push(a.x,a.y,a.z,b.x,b.y,b.z);ctxRef(new V3(a.x,a.y,a.z),new V3(b.x,b.y,b.z));}}
+ for(const e of R.e.values()){if(e.hid||S.ctxHideRest) continue;const a=R.v.get(e.a),b=R.v.get(e.b),sf=e.faces.size===2&&isSoft(R,e);if(!sf||facetMode()){ce.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!sf) ctxRef(new V3(a.x,a.y,a.z),new V3(b.x,b.y,b.z));}if(sf) ctxVtx(new V3(a.x,a.y,a.z),new V3(b.x,b.y,b.z));}
  /* las demás copias del componente que se edita se dibujan con lo que se está editando ahora: los cambios se ven en todas a la vez */
  const live=(App.preview&&App.preview.f&&!LIVE.base)?App.preview:App.model,ed=c.def,
   put=(dm,M,lk)=>{if(lk?S.ctxHideSim:S.ctxHideRest) return;for(const f of dm.f.values()) if(!f.hid) addTri(triFace(dm,f).map(t=>t.map(p=>MX.ap(M,p))),lk,f.mat);
-   for(const e of dm.e.values()){if(e.hid) continue;const a=MX.ap(M,dm.v.get(e.a)),b=MX.ap(M,dm.v.get(e.b));if(lk){if(!(e.faces.size===2&&isSoft(dm,e))) le.push(a.x,a.y,a.z,b.x,b.y,b.z);}else if(!(e.faces.size===2&&isSoft(dm,e))) ce.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!(e.faces.size===2&&isSoft(dm,e))) ctxRef(a,b);}},
+   for(const e of dm.e.values()){if(e.hid) continue;const a=MX.ap(M,dm.v.get(e.a)),b=MX.ap(M,dm.v.get(e.b));if(lk){if(!(e.faces.size===2&&isSoft(dm,e))) le.push(a.x,a.y,a.z,b.x,b.y,b.z);}else if(!(e.faces.size===2&&isSoft(dm,e))||facetMode()) ce.push(a.x,a.y,a.z,b.x,b.y,b.z);if(!(e.faces.size===2&&isSoft(dm,e))) ctxRef(a,b);else ctxVtx(a,b);}},
   walk=(mm,M,top,dep,sub,lk)=>{if(dep>40) return;for(const i of mm.ins.values()){if(i.hid) continue;const d=R.defs.get(i.def);if(!d) continue;const Mi=MX.mul(M,i.m),tp=top??i.id;if(tp===cc.iid) continue;
    if(sub&&i.def===ed){const T=MX.mul(Mi,c.Minv);put(live,T,true);walk(live,T,tp,dep+1,false,true);if(cc===c&&!S.ctxHideSim){try{const bb=live.bounds();if(!bb.isEmpty()) lb.push([bb,T]);}catch(x){}}continue;}
    put(d.model,Mi,lk);walk(d.model,Mi,tp,dep+1,sub,lk);}};
@@ -18130,7 +18133,7 @@ function northLine(){const on=!!S.showNorth||App.tool==='northset';const b=App.m
 /* ============ ILUMINACIÓN: panel compartido (bandeja y desplegable de la barra) ============ */
 function lightHTML(){const LP=lightPos();const hh=Math.floor(S.sunHour),mm=Math.round((S.sunHour-hh)*60),MES=t('p_months').split(','),man=S.lightMode==='manual',q=S.shQ||3;
  const sl=(k,lab,min,max,st,val,txt,dis)=>`<div class="tsl${dis?' dis':''}"><span>${t(lab)}</span><input type="range" data-sun="${k}" min="${min}" max="${max}" step="${st}" value="${val}" ${dis?'disabled':''}><b data-lv="${k}">${txt}</b></div>`;
- const src=S.lightSrc||'sun',SRC=`<div class="trow lsrc">${[['sun','l_src_sun'],['studio','l_src_stu']].map(([k,l])=>`<button class="tbtn${src===k?' on':''}" data-tact="lsrc:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>`;
+ if(!stuAllowed()&&S.lightSrc&&S.lightSrc!=='sun') S.lightSrc='sun';const src=S.lightSrc||'sun',SRC=!stuAllowed()?'':`<div class="trow lsrc">${[['sun','l_src_sun'],['studio','l_src_stu']].map(([k,l])=>`<button class="tbtn${src===k?' on':''}" data-tact="lsrc:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>`;
  let SH=`<label class="tchk" data-tip-text="${t('l_techsh_tip')}"><input type="checkbox" data-tact="tog:techSh" ${S.techSh?'checked':''}>${t('l_techsh')}</label>
  ${S.techSh?sl('techFill','l_tfill',0,100,1,S.techFill!=null?+S.techFill:50,(S.techFill!=null?+S.techFill:50)+' %')+sl('techLine','l_tline',0,2,0.25,S.techLine!=null?+S.techLine:0,(S.techLine!=null?+S.techLine:0)?(S.techLine!=null?+S.techLine:0)+' px':t('l_fogoff')):''}
  <label class="tchk"><input type="checkbox" data-tact="tog:shadows" ${S.shadows?'checked':''}>${t('s_shadows')}</label>
@@ -18164,9 +18167,9 @@ function lightHTML(){const LP=lightPos();const hh=Math.floor(S.sunHour),mm=Math.
  <div class="trow lmood">${[['dia','l_m_day'],['tarde','l_m_after'],['ocaso','l_m_sunset']].map(([k,l])=>`<button class="tbtn${(S.lightMood||(Math.abs((S.lightK||6500)-6500)<1?'dia':''))===k?' on':''}" data-tact="mood:${k}" data-tip-text="${t(l+'_tt')}">${t(l)}</button>`).join('')}</div>
  ${sl('lightK','l_temp',2000,12000,100,S.lightK||6500,(S.lightK||6500)+' K')}
  <div class="tsub">${t('l_tone')}</div>
- ${sl('sunLight','p_light',0,100,1,S.sunLight,S.sunLight,!S.shadows)}${sl('sunDark','p_dark',0,100,1,S.sunDark,S.sunDark,!S.shadows)}
+ ${sl('sunLight','p_light',0,100,1,S.sunLight,S.sunLight,!S.shadows)}${sl('sunDark','p_dark',0,100,1,S.sunDark,S.sunDark,!S.shadows)}<div class="trow"><button class="tbtn" data-tact="tone:reset" data-tip-text="${t('l_tone_rs_tt')}">↺ ${t('l_tone_rs')}</button></div>
 `;
- return SRC+lsec('sh',t('l_sec_sh'),SH,false)+lsec('nat',t('l_sec_nat'),NAT,src==='studio')+lsec('stu',t('l_sec_stu'),focoHTML(),src==='sun');}
+ return SRC+lsec('sh',t('l_sec_sh'),SH,false)+lsec('nat',t('l_sec_nat'),NAT,src==='studio')+(stuAllowed()?lsec('stu',t('l_sec_stu'),focoHTML(),src==='sun'):'');}
 /* panel Entorno: cielo, suelo (con la mantilla) y niebla */
 function envHTML(){
  const sl=(k,lab,min,max,st,val,txt,dis)=>`<div class="tsl${dis?' dis':''}"><span>${t(lab)}</span><input type="range" data-sun="${k}" min="${min}" max="${max}" step="${st}" value="${val}" ${dis?'disabled':''}><b data-lv="${k}">${txt}</b></div>`;
@@ -18329,9 +18332,10 @@ Object.assign(L,{
  l_bump_mat:['Relieve de las texturas','Relleu de les textures','Texture relief']});
 
 function lightAct(v){if(v.startsWith('lfold:')){const k=v.slice(6);S.lfold=S.lfold||{};const def={nat:S.lightSrc==='studio',stu:S.lightSrc!=='studio'&&S.lightSrc!=='both',sh:false}[k];S.lfold[k]=!(k in S.lfold?S.lfold[k]:def);saveS();refreshTray(true);lightRefresh();return;}
- if(v.startsWith('lsrc:')){S.lightSrc=v.slice(5);if(stuOn()) focos();S.lfold=S.lfold||{};delete S.lfold.nat;delete S.lfold.stu;R('opt',{k:'lightSrc',v:S.lightSrc});}
+ if(v.startsWith('lsrc:')){S.lightSrc=stuAllowed()?v.slice(5):'sun';if(stuOn()) focos();S.lfold=S.lfold||{};delete S.lfold.nat;delete S.lfold.stu;R('opt',{k:'lightSrc',v:S.lightSrc});}
  else if(v.startsWith('foco:')) focoAct(v);
  else if(v.startsWith('glow:')) glowAct(v.slice(5));
+ else if(v==='tone:reset'){S.sunLight=80;S.sunDark=20;R('opt',{k:'tone',v:'reset'});}
  else if(v.startsWith('mood:')){const k=v.slice(5),M=MOODS[k];if(M){S.lightK=M.K;S.lightMood=k;if(M.h!=null&&S.lightMode!=='manual') S.sunHour=M.h;R('opt',{k:'lightMood',v:k});}}
  else if(v.startsWith('lq:')){S.shQ=+v.slice(3);R('opt',{k:'shQ',v:S.shQ});}
  else if(v.startsWith('lite:')){S.lite=false;S.liteAuto=false;PF.slow=0;PF.slowN=0;}
@@ -20727,7 +20731,7 @@ setTimeout(async()=>{try{let d0=null;try{d0=await IDB.get(AUTO.k);}catch(e){}let
  if(dd&&!App.hist.u.length){const d=dd;if(d&&d.model&&((d.model.v||[]).length||(d.model.ins||[]).length)){App.model.fromJSON(d.model);try{purgeLoose(App.model);}catch(e){}rebuildModel();updateLight();try{Tween.start(startState());}catch(e){}try{toast(t('toast_auto'));}catch(e){}}}}catch(e){console.warn('auto',e);}},400);
 setTimeout(()=>{try{const ct=document.getElementById('cmdtool');if(ct&&ct.textContent==='›') ct.textContent=t('t_'+App.tool)+' ›';}catch(e){}},600);
 function cmdLog(s){const L=cmdLog.L||(cmdLog.L=[]);s=String(s);if(L[L.length-1]===s) return;L.push(s);if(L.length>80) L.shift();const el=document.getElementById('cmdhist');if(!el) return;el.replaceChildren(...L.slice(-60).map(l=>{const d=document.createElement('div');d.textContent=l;return d;}));el.scrollTop=1e6;}
-function toast(msg){cmdLog('   '+msg);const d=document.createElement('div');d.textContent=msg;$('#toast').appendChild(d);setTimeout(()=>d.remove(),2600);}
+function toast(msg){cmdLog('   '+msg);const box=$('#toast');for(const o of [...box.children]) if(o.textContent===String(msg)) o.remove();while(box.children.length>=3) box.firstChild.remove();const d=document.createElement('div');d.textContent=msg;box.appendChild(d);setTimeout(()=>d.remove(),7800);}
 function setLang(c){lang=c;S.lang=c;saveS();applyLang();try{projBadge();}catch(e){}R('lang',c);}
 /* ===================== Sobre superficie y Tubos =====================
    Sobre superficie: se dibuja encima de una superficie curva o alabeada (las caras unidas por aristas suaves, por ejemplo después de un FFD).
@@ -21713,6 +21717,20 @@ function shFocusFix(FO,fd){if(Nav.ortho||!LSH.b) return null;const cp=Nav.pos(),
  const k=[cp.x,cp.y,cp.z,fw.x*1e3,fw.y*1e3,fw.z*1e3].map(v=>Math.round(v)).join(',');let h0=null;if(k===SHF.k) h0=SHF.r;else{SHF.k=k;try{const rc=new THREE.Raycaster(cp.clone(),fw.clone().normalize());const h=pickHits(rc);h0=h.length?[h[0].point.clone(),h[0].distance]:null;}catch(e){h0=null;}SHF.r=h0;}
  /* lo que se ve de verdad está mucho más lejos que el centro elegido: la zona de sombras se centra ahí */
  if(h0&&fd<h0[1]*0.33) return h0;return null;}
+
+/* ===== v0.163.0 ===== */
+Object.assign(L,{l_tone_rs:['Restaurar','Restaurar','Restore'],l_tone_rs_tt:['Vuelve a la luz y la sombra de partida: luz 80 y sombra 20 (las mismas en el tema claro y en el oscuro)','Torna a la llum i l’ombra de partida: llum 80 i ombra 20 (les mateixes en el tema clar i en el fosc)','Back to the default light and shade: light 80 and shade 20 (same in light and dark themes)']});
+/* la luz de estudio, de momento, solo la ve el profesor */
+function stuAllowed(){try{return PROF.on();}catch(e){return false;}}
+try{if(!stuAllowed()&&S.lightSrc&&S.lightSrc!=='sun'){S.lightSrc='sun';saveS();setTimeout(()=>{try{updateLight();D();}catch(e){}},0);}}catch(e){}
+/* el aviso del cartel «Editando» (líneas sueltas, mallas abiertas…) se rehace al momento cuando cambia lo que hay dentro */
+let CTXQ=0;function ctxAskLater(){if(CTXQ) return;CTXQ=setTimeout(()=>{CTXQ=0;try{if(App.ctx) ctxBadge();}catch(e){}},120);}
+/* los atajos (Ctrl+Z…) no se pierden porque un campo del panel se quedara con el foco: al hacer clic en el visor, el campo lo suelta */
+cv.addEventListener('pointerdown',()=>{try{const a=document.activeElement;if(a&&a!==document.body&&a.id!=='vcb'&&a.matches&&a.matches('input,select,textarea,button,[contenteditable]')) a.blur();}catch(e){}},true);
+/* la rueda y la órbita también se apoyan en lo de fuera del grupo que se edita (si no, al no encontrar nada, apuntaban al suelo del fondo y pasaban de largo) */
+function ctxPickHit(r){try{if(!App.ctx||!MV.ctxPick||!MV.ctxPick.length) return null;const h=r.intersectObjects(MV.ctxPick,false);return h.length?h[0]:null;}catch(e){return null;}}
+/* lo de fuera, tenue pero con su color: una veladura del color del fondo, sin blanquear */
+function ctxVeil(c){const L0=c.r*.3+c.g*.59+c.b*.11,dark=S.theme!=='light';c.lerp(new THREE.Color(L0,L0,L0),0.25).lerp(new THREE.Color(dark?'#30343a':'#d4d7dc'),dark?0.42:0.4);return c;}
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
