@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.165.13-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.165.14-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -412,7 +412,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.165.13 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.165.14 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2108,7 +2108,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.165.13', APP='infoGEOMETRIA3D';
+const VERSION='0.165.14', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8041,9 +8041,9 @@ function mSw(b,sw){const w=document.createElement('span');w.className='msw'+(sw.
 function grpExtra(id,arr){if(id!=='styles') return arr;const i=arr.findIndex(x=>x&&x.k==='s_xray');if(i>=0){arr[i].f=()=>toggleOpt('xray');arr[i].chk=()=>!!S.xray;delete arr[i].kbd;arr[i].sw=XRSW();}const th=arr.find(x=>x&&x.k==='v_hidden');if(th) th.chk=()=>!!S.topoT;/* tres bloques: cómo se ven las caras · qué líneas se ven · lo oculto */{const ORD=['s_wire','s_xray','s_shaded','s_textured',null,'s_back','s_hgeo','v_hidden','s_tri',null,'s_ghosts','s_edges'],by=k=>arr.find(x=>x&&x.k===k),used=new Set(),out=[];for(const k of ORD){if(k===null){if(out.length&&out[out.length-1]!==null) out.push(null);continue;}const it=by(k);if(it){out.push(it);used.add(it);}}const rest=arr.filter(x=>x&&!used.has(x));if(rest.length){out.push(null);out.push(...rest);}while(out.length&&out[out.length-1]===null) out.pop();return exFaces(exLines(out));}}
 
 const MENUS={
- file:()=>[{i:'newf',k:'f_new',f:fileNew},{i:'open',k:'f_open',f:()=>$('#fileModel').click()},{i:'save',k:'f_save',f:saveModel},null,
+ file:()=>[{i:'newf',k:'f_new',f:fileNew},{i:'open',k:'f_open',f:()=>$('#fileModel').click()},{i:'import',k:'f_merge',f:()=>mergeAsk()},{i:'save',k:'f_save',f:saveModel},null,
   {i:'import',k:'m_import',sub:'imp'},{i:'export',k:'m_export',sub:'exp'}],
- imp:()=>[{i:'refimg',k:'t_refimg',f:()=>refImgToggle()},null,{i:'cube',k:'i_model',f:()=>$('#fileModel').click()},{i:'cube',k:'i_mesh',f:()=>{REF.nextModel=true;$('#fileRef').click();}},...(BETA?[]:[{i:'list',k:'i_rec',f:()=>$('#fileRec').click()}]),null,{i:'eye',k:'i_ref',f:()=>{REF.nextModel=false;$('#fileRef').click();}}],
+ imp:()=>[{i:'refimg',k:'t_refimg',f:()=>refImgToggle()},null,{i:'cube',k:'i_model',f:()=>mergeAsk()},{i:'cube',k:'i_mesh',f:()=>{REF.nextModel=true;$('#fileRef').click();}},...(BETA?[]:[{i:'list',k:'i_rec',f:()=>$('#fileRec').click()}]),null,{i:'eye',k:'i_ref',f:()=>{REF.nextModel=false;$('#fileRef').click();}}],
  exp:()=>[{i:'image',k:'e_png',f:exportPNG},{i:'image',k:'e_pdf',f:exportPDF},null,{i:'cube',k:'e_model',f:saveModel},null,{i:'cube',k:'e_stl',f:()=>expPrint('stl')},{i:'cube',k:'e_3mf',f:()=>expPrint('3mf')},{i:'cube',k:'e_obj',f:()=>expPrint('obj')},...(BETA?[]:[{i:'rec',k:'e_rec',f:exportLastRec}])],
  edit:()=>[{i:'undo',k:'undo',f:doUndo,kbd:'Ctrl+Z'},{i:'redo',k:'redo',f:doRedo,kbd:'Ctrl+Y'},null,
   {i:'xcircle',k:'ctx_erase',f:eraseSel,kbd:'Supr'},null,
@@ -8299,7 +8299,7 @@ MENUS.theme=()=>[['light','sun','th_light'],['zbrush','moon','th_zb']].map(([v,i
 function themeBtn(){const b=document.querySelector('#top [data-act="theme"]');if(!b) return;const lt=S.theme==='light';b.innerHTML=sv(lt?'<path d="M19.7 12L22.2 12M17.445 17.445L19.212 19.212M12 19.7L12 22.2M6.555 17.445L4.788 19.212M4.3 12L1.8 12M6.555 6.555L4.788 4.788M12 4.3L12 1.8M17.445 6.555L19.212 4.788" stroke-linecap="round"/><circle cx="12" cy="12" r="4.6"/><path d="M12 7.4A4.6 4.6 0 0 1 12 16.6Z" fill="currentColor" stroke="none"/>':'<path d="M19.7 12L22.2 12M17.445 17.445L19.212 19.212M12 19.7L12 22.2M6.555 17.445L4.788 19.212M4.3 12L1.8 12M6.555 6.555L4.788 4.788M12 4.3L12 1.8M17.445 6.555L19.212 4.788" stroke-linecap="round"/><circle cx="12" cy="12" r="4.6"/><path d="M12 7.4A4.6 4.6 0 0 0 12 16.6Z" fill="currentColor" stroke="none"/>');b.dataset.tipText=lt?'<b>Tema oscuro</b><br>Ahora está el claro. Pulsa para pasar al oscuro: cambia la interfaz, las aristas, el cielo y el suelo.':'<b>Tema claro</b><br>Ahora está el oscuro. Pulsa para pasar al claro: cambia la interfaz, las aristas, el cielo y el suelo.';}
 function setTheme(v){if(!THEMES[v]||S.theme===v) return;S.theme=v;saveS();applyTheme();themeBtn();R('theme',v);}
 setTimeout(()=>{try{themeBtn();}catch(e){}},600);
-MENUS.save=()=>[{i:'save',k:'f_save',f:()=>saveModel()},{i:'open',k:'f_open',f:()=>$('#fileModel').click()},null,{i:'import',k:'m_import',sub:'imp'},{i:'export',k:'m_export',sub:'exp'}];
+MENUS.save=()=>[{i:'save',k:'f_save',f:()=>saveModel()},{i:'open',k:'f_open',f:()=>$('#fileModel').click()},{i:'import',k:'f_merge',f:()=>mergeAsk()},null,{i:'import',k:'m_import',sub:'imp'},{i:'export',k:'m_export',sub:'exp'}];
 MENUS.rec=()=>[{i:'list',k:'recs',f:()=>openRecs()},{i:'import',k:'i_rec',f:()=>$('#fileRec').click()},{i:'export',k:'e_rec',f:()=>exportLastRec()}];
 $$('#menubar .btn').forEach(b=>b.addEventListener('pointerenter',()=>{const m=$('#menu'),nm=b.dataset.act.slice(5),MB=['file','edit','view','camera','draw','tools','window','help'];
  if(m.style.display==='block'&&MB.includes(m.dataset.open)&&m.dataset.open!==nm){openMenu(nm,b);}}));
@@ -20019,7 +20019,7 @@ const LES_LOCK0=[];
 const lesStu=()=>BETA||!!S.lesStudent;
 const lesLk=id=>{if(!BETA&&S.lesLock&&Object.prototype.hasOwnProperty.call(S.lesLock,id)) return !!S.lesLock[id];return LES_LOCK0.includes(id);};
 const lesLkList=()=>{const ids=new Set(LES_LOCK0);for(const k in (S.lesLock||{})){if(S.lesLock[k]) ids.add(k);else ids.delete(k);}return [...ids].sort();};
-function toolLkSync(){try{const off=lesStu()&&lesLk('tool:solids');for(const b of document.querySelectorAll('[data-tbid="solids"]')) b.style.display=off?'none':'';if(off){const p=document.getElementById('solidsPop');if(p) p.style.display='none';if(App.tool==='psolid') setTool('select');}}catch(e){}}
+function toolLkSync(){try{const id='tool:solids',L0=(S.lesLock&&Object.prototype.hasOwnProperty.call(S.lesLock,id)&&PROF.real())?!!S.lesLock[id]:LES_LOCK0.includes(id),off=(lesStu()||!PROF.on())&&L0;for(const b of document.querySelectorAll('[data-tbid="solids"]')) b.style.display=off?'none':'';if(off){const p=document.getElementById('solidsPop');if(p) p.style.display='none';if(App.tool==='psolid') setTool('select');}}catch(e){}}
 setInterval(toolLkSync,1500);setTimeout(toolLkSync,300);
 const lesLkBtn=(id,what)=>{if(lesStu()) return '';const on=lesLk(id);return `<button class="les-lk${on?' on':''}" data-leslk="${id}" data-tip-text="${on?`<b>Bloqueado</b>: los alumnos no ven ${what}.<br>Clic para publicarlo`:`<b>Publicado</b>: los alumnos ven ${what}.<br>Clic para bloquearlo`}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.2" ${on?'fill="currentColor" fill-opacity=".28"':''}/><path d="${on?'M8 10.5V7.5a4 4 0 0 1 8 0v3':'M8 10.5V7.5a4 4 0 0 1 7.6-1.7'}"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg></button>`;};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-leslk]');if(!b) return;e.preventDefault();e.stopPropagation();if(BETA) return;try{snd();}catch(x){}const id=b.dataset.leslk;S.lesLock=S.lesLock||{};S.lesLock[id]=!lesLk(id);saveS();refreshTray(true);toolLkSync();},true);
@@ -22324,6 +22324,28 @@ galBody=function(){if(!INTG.idx){intLoad();return `<p class="muted tnote">${t(IN
  return GAL.filter(g=>(!GALS.fam||g.fam===GALS.fam)&&(!q||nz(g.n.join(' ')+' '+g.k+' '+t('galf_'+g.fam)).includes(q))).map(g=>({id:g.id,name:galName(g),sp:intSp(g),img:()=>''}));};}
 {const GB0=gbBig;gbBig=function(kind){if(kind==='int'&&!INTG.idx){if(INTG.st==='err') INTG.st='';INTG.pv=true;intLoad();try{toast(t('gb_loading'));}catch(e){}return;}return GB0.apply(this,arguments);};}
 try{window.__INT={INTG,intLoad,intParts};}catch(e){}
+
+
+/* ===== v0.165.14 · Combinar modelo (Merge): el archivo entra como UN grupo, en sus mismas coordenadas, y queda seleccionado ===== */
+Object.assign(L,{f_merge:['Combinar modelo (.json)','Combinar model (.json)','Merge model (.json)'],
+ md_f_merge:['<b>Combinar modelo</b><br>Abre otro archivo .json y lo <b>añade</b> al modelo actual, sin borrar nada (como «Merge» en 3ds Max). Entra como un <b>grupo</b>, en su sitio, y queda seleccionado para moverlo. Se deshace con <kbd>Ctrl</kbd>+<kbd>Z</kbd>.','<b>Combinar model</b><br>Obri un altre fitxer .json i l\'<b>afig</b> al model actual, sense esborrar res (com «Merge» en 3ds Max). Entra com un <b>grup</b>, al seu lloc, i queda seleccionat. Es desfà amb <kbd>Ctrl</kbd>+<kbd>Z</kbd>.','<b>Merge model</b><br>Opens another .json file and <b>adds</b> it to the current model without deleting anything (like 3ds Max «Merge»). It comes in as a <b>group</b>, in place, and stays selected. Undo with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.'],
+ md_i_model:['<b>Modelo infoGEOMETRIA³ᴰ</b><br>Añade otro archivo .json al modelo actual como un <b>grupo</b>, sin borrar nada (igual que Archivo › Combinar modelo).','<b>Model infoGEOMETRIA³ᴰ</b><br>Afig un altre fitxer .json al model actual com un <b>grup</b>, sense esborrar res.','<b>infoGEOMETRIA³ᴰ model</b><br>Adds another .json file to the current model as a <b>group</b>, deleting nothing.'],
+ cmd_merge:['Combinar modelo','Combinar model','Merge model'],toast_merged:['Combinado: {n} · queda seleccionado (M para moverlo)','Combinat: {n} · queda seleccionat (M per a moure\'l)','Merged: {n} · selected (M to move it)']});
+const MERGE_ROOT=['lab','work','scenes','mp','mpk','secs','secAct','phys','game','north','geo','cmk','cam'];
+CMDS.merge={key:'cmd_merge',apply:(m,p)=>{const J=JSON.parse(JSON.stringify(p.model));let mxId=0;
+  const ids=o=>{for(const k of ['v','e','f']) for(const r of o[k]||[]) mxId=Math.max(mxId,r[0]);for(const r of o.ins||[]) mxId=Math.max(mxId,r[0],r[1]);};ids(J);for(const r of J.defs||[]){mxId=Math.max(mxId,r[0]);ids(r[3]||{});}
+  const B=m.nid,re=o=>{for(const r of o.ins||[]) r[1]+=B;return o;};
+  for(const r of J.defs||[]){const mm=new Model();mm.fromJSON(re(r[3]||{}));const id=r[0]+B;m.defs.set(id,{id,name:r[1],kind:r[2]||'group',model:mm});}
+  const top={};for(const k in J) if(k!=='defs'&&!MERGE_ROOT.includes(k)) top[k]=J[k];re(top);
+  const nd=B+mxId+1,ni=nd+1,mm=new Model();mm.fromJSON(top);m.defs.set(nd,{id:nd,name:p.name||'Modelo',kind:'group',model:mm});
+  m.ins.set(ni,{id:ni,def:nd,m:MX.I()});m.nid=ni+1;m._lastI=ni;return ni;}};
+function mergeAsk(){$('#fileMerge').click();}
+{const inp=document.createElement('input');inp.type='file';inp.id='fileMerge';inp.accept='.json,application/json';inp.style.display='none';document.body.appendChild(inp);
+ inp.addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;let d=null;try{d=JSON.parse(await f.text());if(d.format!=='INFOGEO3D'||!d.model) throw 0;}catch(_){toast(t('toast_bad'));return;}
+  if(App.ctx){try{exitEdit();}catch(x){}}
+  const name=(fnClean(f.name)||f.name.replace(/\.json$/i,'')).slice(0,60);let ni=null;
+  try{ni=App.hist.exec('merge',{model:d.model,name});}catch(x){console.warn(x);toast(t('toast_bad'));return;}
+  try{rebuildModel();}catch(x){}Sel.clear();const id=App.model._lastI;if(id!=null&&App.model.ins.has(id)) Sel.i.add(id);try{rebuildSel();}catch(x){}snd();toast(t('toast_merged').replace('{n}',name));D();});}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
