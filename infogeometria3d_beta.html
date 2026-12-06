@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.162.8-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.162.9-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -405,7 +405,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.162.8 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.162.9 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2101,7 +2101,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.162.8', APP='infoGEOMETRIA3D';
+const VERSION='0.162.9', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4853,7 +4853,7 @@ var LSH={c:null,R:0,v:null,k:''};
 function pvB0(b,x){return x?b.clone().union(x):b;}
 function fitShadow(){if(!LSH.c||!SUN.castShadow) return;
  /* el suelo que recoge las sombras va un pelo por debajo de z=0: si coincide con una cara apoyada en el suelo, las dos se pelean al orbitar y la sombra parpadea entre clara y oscura */
- CATCH.position.z=0;let xB=null;try{const pv=App.preview;if(pv&&pv.bounds&&pv.f){const pb=pv.bounds();if(!pb.isEmpty()) xB=pb.clone();}}catch(x){}try{if(typeof LIVE!=='undefined'&&LIVE.key&&LIVE.M){if(LSH.lvK!==LIVE.key){LSH.lvK=LIVE.key;LSH.lvB=null;const sb=selBox();if(sb){const o=new THREE.Box3();for(let q=0;q<8;q++) o.expandByPoint(MX.ap(LIVE.M,new V3(q&1?sb.max.x:sb.min.x,q&2?sb.max.y:sb.min.y,q&4?sb.max.z:sb.min.z)));LSH.lvB=o;}}if(LSH.lvB) xB=xB?xB.union(LSH.lvB):LSH.lvB.clone();}}catch(x){}let Lc=LSH.c,R=LSH.R;if(xB&&LSH.b){const b2=LSH.b.clone().union(xB);b2.expandByPoint(new V3(b2.min.x,b2.min.y,0));if(b2.getSize(new V3()).length()*.75>LSH.R*1.02){Lc=b2.getCenter(new V3());R=b2.getSize(new V3()).length()*.75;}}const full=R*1.25;/* zona del mapa algo más ceñida a lo que se mira (antes 1,8): el doble de puntos de sombra por metro y menos dientes de sierra *//* en cónica, la zona es la que se ve alrededor del punto que se mira (no el centro de toda la escena: en una escena grande y repartida eso alejaba el mapa y la sombra salía a escalones o borrosa) *//* lo que se mira de verdad: si el objetivo de la cámara queda fuera de la escena (en el aire, tras acercarse con la rueda), el centro de la sombra es donde el rayo de la vista entra en la escena (con el suelo); así la sombra no desaparece al acercarse */let FO=Nav.target,fd=Nav.dist;try{const b0=LSH.b&&pvB0(LSH.b,xB);if(b0&&!b0.isEmpty()){const bb=b0.clone();bb.min.z=Math.min(bb.min.z,0);const pd=Math.max(1,bb.getSize(new V3()).length()*0.02);bb.expandByScalar(pd);if(!bb.containsPoint(Nav.target)){const bk=Nav.back(),o=Nav.target.clone().addScaledVector(bk,Nav.ortho?Math.max(Nav.dist,bb.getSize(new V3()).length()*2):Nav.dist),hit=new THREE.Ray(o,bk.clone().negate()).intersectBox(bb,new V3());FO=hit||bb.clampPoint(Nav.target,new V3());fd=Math.max(1,FO.distanceTo(o));}}}catch(e){}let view=Nav.ortho?(Nav.vh||Nav.dist)*1.2:fd*Math.max(1,Nav.tanH()*(Nav.aspect||1.4)*2.2);
+ CATCH.position.z=0;let xB=null;try{const pv=App.preview;if(pv&&pv.bounds&&pv.f){const pb=pv.bounds();if(!pb.isEmpty()) xB=pb.clone();}}catch(x){}try{if(typeof LIVE!=='undefined'&&LIVE.key&&LIVE.M){if(LSH.lvK!==LIVE.key){LSH.lvK=LIVE.key;LSH.lvB=null;const sb=selBox();if(sb){const o=new THREE.Box3();for(let q=0;q<8;q++) o.expandByPoint(MX.ap(LIVE.M,new V3(q&1?sb.max.x:sb.min.x,q&2?sb.max.y:sb.min.y,q&4?sb.max.z:sb.min.z)));LSH.lvB=o;}}if(LSH.lvB) xB=xB?xB.union(LSH.lvB):LSH.lvB.clone();}}catch(x){}let Lc=LSH.c,R=LSH.R;if(xB&&LSH.b){const b2=LSH.b.clone().union(xB);b2.expandByPoint(new V3(b2.min.x,b2.min.y,0));if(b2.getSize(new V3()).length()*.75>LSH.R*1.02){Lc=b2.getCenter(new V3());R=b2.getSize(new V3()).length()*.75;}}const full=R*1.25;/* zona del mapa algo más ceñida a lo que se mira (antes 1,8): el doble de puntos de sombra por metro y menos dientes de sierra *//* en cónica, la zona es la que se ve alrededor del punto que se mira (no el centro de toda la escena: en una escena grande y repartida eso alejaba el mapa y la sombra salía a escalones o borrosa) *//* lo que se mira de verdad: si el objetivo de la cámara queda fuera de la escena (en el aire, tras acercarse con la rueda), el centro de la sombra es donde el rayo de la vista entra en la escena (con el suelo); así la sombra no desaparece al acercarse */let FO=Nav.target,fd=Nav.dist;try{const b0=LSH.b&&pvB0(LSH.b,xB);if(b0&&!b0.isEmpty()){const bb=b0.clone();bb.min.z=Math.min(bb.min.z,0);const pd=Math.max(1,bb.getSize(new V3()).length()*0.02);bb.expandByScalar(pd);if(!bb.containsPoint(Nav.target)){const bk=Nav.back(),o=Nav.target.clone().addScaledVector(bk,Nav.ortho?Math.max(Nav.dist,bb.getSize(new V3()).length()*2):Nav.dist),hit=new THREE.Ray(o,bk.clone().negate()).intersectBox(bb,new V3());FO=hit||bb.clampPoint(Nav.target,new V3());fd=Math.max(1,FO.distanceTo(o));}}}catch(e){}try{const r2=shFocusFix(FO,fd);if(r2){FO=r2[0];fd=r2[1];}}catch(e){}let view=Nav.ortho?(Nav.vh||Nav.dist)*1.2:fd*Math.max(1,Nav.tanH()*(Nav.aspect||1.4)*2.2);
  /* tamaños escalonados (para que no parpadee al hacer zoom) y nunca mayor que la escena */
  let Rs=full<=view*4?full:Math.min(full,Math.max(200,Math.pow(1.3,Math.ceil(Math.log(Math.max(1,view*2))/Math.log(1.3)))));
  const ms=SUN.shadow.mapSize.x||2048,tex=2*Rs/ms,v=LSH.v,/* los mismos ejes que usa la cámara de sombras (mira al objetivo con «arriba» = Y): solo así el ajuste a la rejilla coincide con los puntos reales del mapa y la sombra no baila al mover la vista */up=Math.abs(v.y)<0.999?new V3(0,1,0):new V3(0,0,1),ax=new V3().crossVectors(up,v).normalize(),ay=new V3().crossVectors(v,ax).normalize();
@@ -4932,7 +4932,7 @@ const Nav={
  orthoWorld(ndc){return this.target.clone().addScaledVector(this.right(),ndc.x*this.vh/2*this.aspect).addScaledVector(this.up(),ndc.y*this.vh/2);},
  zoomAt(ndc,f,P){
   if(this.ortho){const w1=this.orthoWorld(ndc);this.vh=clamp(this.vh*f,1,5e5);const w2=this.orthoWorld(ndc);this.target.add(w1.sub(w2));}
-  else{if((f<1&&this.dist*f<1)||(f>1&&this.dist*f>3e5)) return;const p=this.pos();
+  else{/* al acercar hacia un punto lejano, el centro de la cámara se iba pegando a ella hasta 1 mm y la rueda ya no acercaba más (y la sombra se calculaba solo alrededor de la cámara): si el centro queda muy por delante del punto, se recoloca en el camino hacia él, sin mover la cámara */if(f<1&&P){try{const p0=this.pos(),fw0=this.fwd(),dP=P.clone().sub(p0).dot(fw0);if(dP>3&&this.dist*f<dP*0.03){const nd=dP*0.35;this.target.copy(p0).addScaledVector(fw0,nd);this.dist=nd;}}catch(e){}}if((f<1&&this.dist*f<1)||(f>1&&this.dist*f>3e5)) return;const p=this.pos();
    const np=P.clone().add(p.sub(P).multiplyScalar(f)), nt=P.clone().add(this.target.clone().sub(P).multiplyScalar(f));
    this.target.copy(nt);this.dist=np.distanceTo(nt);}
   this.update();},
@@ -5699,7 +5699,7 @@ render._i=function(){
  {const w=prWant();if(Math.abs(renderer.getPixelRatio()-w)>1e-3){renderer.setPixelRatio(w);renderer.setSize(view.clientWidth,view.clientHeight,false);}}
  updateSky();renderer.setClearColor((THEMES[S.theme]||THEMES.dark).hor);gridGroup.visible=S.grid;try{const mc=themeVal('mat');GMAT.visible=!!(S.grid&&mc);if(mc){const U=GMAT.material.uniforms;U.uNear.value.set(themeVal('glow')||mc);U.uFar.value.set(mc);U.uOut.value.set(themeVal('gnd'));}}catch(e){}try{updMant();}catch(e){}axesGroup.visible=S.axes;
  renderer.setScissorTest(false);renderer.setViewport(0,0,cv.clientWidth,cv.clientHeight);
- SELV.group.visible=!App.preview;/* la rejilla va un pelo por debajo del suelo (por encima si miras desde abajo): lo dibujado en el suelo la tapa */try{gridGroup.position.z=0;GMAT.position.z=0;}catch(e){}gridLOD();try{focoFrame();glowHandles();}catch(e){}try{l3HFrame();}catch(e){}try{secFrame();}catch(e){}try{tlrFrame();}catch(e){}try{tlrBigSync();}catch(e){}try{gz3Frame();}catch(e){}try{v104Frame();}catch(e){}try{conFrame();}catch(e){}try{phFrame();}catch(e){}AXU.res.value.set(Math.max(1,cv.clientWidth),Math.max(1,cv.clientHeight));if(Nav.ortho) GFADE.value.set(1e9,2e9);else{const vd=viewDepth();GFADE.value.set(vd*2.2,vd*6);}{const q=performance.now();updSil();PF.tS=performance.now()-q;}try{fitShadow();}catch(e){}try{eshCheck();}catch(e){}/* el mapa de sombras solo se rehace si cambia algo que la proyecta (modelo, luz, encuadre de la sombra), no en cada fotograma al orbitar */try{if(renderer.shadowMap){renderer.shadowMap.autoUpdate=false;const sg=window.__mv+'|'+LSH.k+'|'+SUN.castShadow+'|'+SUN.position.x.toFixed(1)+','+SUN.position.y.toFixed(1)+','+SUN.position.z.toFixed(1)+'|'+(App.preview?1:0)+'|'+S.penumbra+'|'+(window.__phT||'')+'|'+((typeof LIVE!=='undefined'&&LIVE.key)||'');if(sg!==PF.sg){PF.sg=sg;renderer.shadowMap.needsUpdate=true;PF.shN++;}}}catch(e){}{const q=performance.now();if(!(S.ao&&!S.lite&&S.faceStyle!=='wire'&&!S.xray&&!REAL.fail&&REAL.render())) renderer.render(scene,Nav.camera);PF.tG=performance.now()-q;try{matFlush();}catch(e){}}
+ SELV.group.visible=!App.preview;/* la rejilla va un pelo por debajo del suelo (por encima si miras desde abajo): lo dibujado en el suelo la tapa */try{gridGroup.position.z=0;GMAT.position.z=0;}catch(e){}gridLOD();try{focoFrame();glowHandles();}catch(e){}try{l3HFrame();}catch(e){}try{secFrame();}catch(e){}try{tlrFrame();}catch(e){}try{tlrBigSync();}catch(e){}try{gz3Frame();}catch(e){}try{v104Frame();}catch(e){}try{conFrame();}catch(e){}try{phFrame();}catch(e){}AXU.res.value.set(Math.max(1,cv.clientWidth),Math.max(1,cv.clientHeight));if(Nav.ortho) GFADE.value.set(1e9,2e9);else{const vd=gridFadeD();GFADE.value.set(vd*2.2,vd*6);}{const q=performance.now();updSil();PF.tS=performance.now()-q;}try{fitShadow();}catch(e){}try{eshCheck();}catch(e){}/* el mapa de sombras solo se rehace si cambia algo que la proyecta (modelo, luz, encuadre de la sombra), no en cada fotograma al orbitar */try{if(renderer.shadowMap){renderer.shadowMap.autoUpdate=false;const sg=window.__mv+'|'+LSH.k+'|'+SUN.castShadow+'|'+SUN.position.x.toFixed(1)+','+SUN.position.y.toFixed(1)+','+SUN.position.z.toFixed(1)+'|'+(App.preview?1:0)+'|'+S.penumbra+'|'+(window.__phT||'')+'|'+((typeof LIVE!=='undefined'&&LIVE.key)||'');if(sg!==PF.sg){PF.sg=sg;renderer.shadowMap.needsUpdate=true;PF.shN++;}}}catch(e){}{const q=performance.now();if(!(S.ao&&!S.lite&&S.faceStyle!=='wire'&&!S.xray&&!REAL.fail&&REAL.render())) renderer.render(scene,Nav.camera);PF.tG=performance.now()-q;try{matFlush();}catch(e){}}
  if(false){GZ.cam.position.copy(new V3(0,0,10).applyQuaternion(Nav.q));GZ.cam.quaternion.copy(Nav.q);
   renderer.autoClear=false;renderer.clearDepth();renderer.setScissorTest(true);
   renderer.setScissor(GZ.margin,GZ.margin,GZ.size,GZ.size);renderer.setViewport(GZ.margin,GZ.margin,GZ.size,GZ.size);
@@ -13744,8 +13744,12 @@ Object.assign(L,{cmd_mpl:['Plano de simetría','Pla de simetria','Mirror plane']
 try{for(const i of [0,1,2]) L.tt_mirror[i]+=[' <b>Plano fijo</b>: sin nada seleccionado, haz clic en un sitio vacío y da la traza; el plano se queda en la escena. Después, coge una pieza y haz clic en el plano: sale su copia reflejada (<kbd>Ctrl</kbd>: sin copia). Para borrarlo, clic en él y <kbd>Supr</kbd>. La copia queda enlazada: si mueves una de las dos, la otra se coloca en su simétrico.',' <b>Pla fix</b>: sense res seleccionat, fes clic en un lloc buit i dona la traça; el pla es queda a l\'escena. Després, agafa una peça i fes clic en el pla: ix la còpia reflectida (<kbd>Ctrl</kbd>: sense còpia). Per a esborrar-lo, clic i <kbd>Supr</kbd>. La còpia queda enllaçada: si en mous una, l\'altra es col·loca en el seu simètric.',' <b>Fixed plane</b>: with nothing selected, click an empty spot and give the trace; the plane stays in the scene. Then pick a piece and click the plane: its mirrored copy appears (<kbd>Ctrl</kbd>: no copy). To delete it, click it and press <kbd>Delete</kbd>. The copy stays linked: move one and the other takes its mirrored place.'][i];}catch(e){}
 try{OPT_X.mirror=[['Clic','x_mpl_new'],['Mayús+clic','x_mpl_sh'],['Intro','x_vert'],['Clic','x_mpl_use'],['Ctrl+clic','x_mpl_mv'],['Supr','x_mpl_del'],['Esc','o_cancel']];}catch(e){}
 const MP={sel:null,hov:null,g:null,key:'',mat:null};
-/* los planos viven en el modelo de arriba; dentro de un grupo en edición no se usan */
-function mpRoot(){return App.ctx?null:App.model;}
+/* los planos viven en el modelo de arriba (en coordenadas del mundo) y se ven y se usan también dentro de los grupos en edición,
+   que se editan en esas mismas coordenadas */
+function mpTop(){let c=App.ctx;if(!c) return App.model;while(c.parent) c=c.parent;return c.root;}
+function mpRoot(){return mpTop();}
+/* crear o borrar un plano: siempre en el modelo de arriba (dentro de un grupo, en su historial) */
+function mpExec(p){if(!App.ctx) return App.hist.exec('mpl',p)!==false;let c=App.ctx;while(c.parent) c=c.parent;const ok=c.hist.exec('mpl',p)!==false;try{if(ok&&c.rootBefore){c.rootBefore.mp=JSON.parse(JSON.stringify(c.root.mp||[]));c.rootBefore.mpk=JSON.parse(JSON.stringify(c.root.mpk||[]));}}catch(e){}return ok;}
 (function(){const P=Model.prototype,_t=P.toJSON,_f=P.fromJSON,_c=P.clear;
  P.clear=function(){_c.call(this);this.mp=[];this.mpk=[];};
  P.toJSON=function(){const o=_t.call(this);if(this.mp&&this.mp.length) o.mp=JSON.parse(JSON.stringify(this.mp));if(this.mpk&&this.mpk.length) o.mpk=JSON.parse(JSON.stringify(this.mpk));return o;};
@@ -13763,10 +13767,10 @@ function mpH(pl,P){const L0=pl.a.distanceTo(pl.b);if(!P) return L0;const u=pl.b.
    Se resuelve dentro de la propia orden de mover (deshacer y rehacer la respetan) */
 function mpMof(q){const n=new V3(...q.n).normalize(),{x,y,z}=n,H=[1-2*x*x,-2*x*y,-2*x*z,0,-2*x*y,1-2*y*y,-2*y*z,0,-2*x*z,-2*y*z,1-2*z*z,0,0,0,0,1];return MX.about(H,new V3(...q.a));}
 const mpEq=(a,b)=>{for(let i=0;i<16;i++) if(Math.abs(a[i]-b[i])>1e-6*(1+Math.abs(a[i]))) return false;return true;};
-function mpLinkSync(m){if(!m||!m.mpk||!m.mpk.length) return;const keep=[];for(const k of m.mpk){const S0=m.ins.get(k.s),D0=m.ins.get(k.d),q=(m.mp||[]).find(x=>x.id===k.pl);if(!S0||!D0||!q) continue;const M=mpMof(q);
+function mpLinkSync(m){if(!m||!m.mpk||!m.mpk.length) return;const keep=[];for(const k of m.mpk){const S0=m.ins.get(k.s),D0=m.ins.get(k.d),q=((mpTop()||m).mp||[]).find(x=>x.id===k.pl);if(!S0||!D0||!q) continue;const M=mpMof(q);
   if(!mpEq(S0.m,k.ms)) D0.m=MX.mul(M,S0.m);else if(!mpEq(D0.m,k.md)) S0.m=MX.mul(M,D0.m);k.ms=S0.m.slice();k.md=D0.m.slice();keep.push(k);}m.mpk=keep;}
 {const _xa=CMDS.xform.apply;CMDS.xform.apply=(m,p)=>{const before=p&&p.mpl!=null?new Set(m.ins.keys()):null;const r=_xa(m,p);
- try{if(before){const q=(m.mp||[]).find(x=>x.id===p.mpl);if(q){const M=mpMof(q);m.mpk=m.mpk||[];for(const [id,I] of m.ins){if(before.has(id)) continue;const src=(p.i||[]).map(i=>m.ins.get(i)).find(S0=>S0&&S0.def===I.def&&mpEq(MX.mul(M,S0.m),I.m));if(src) m.mpk.push({s:src.id,d:id,pl:q.id,ms:src.m.slice(),md:I.m.slice()});}}}
+ try{if(before){const q=((mpTop()||m).mp||[]).find(x=>x.id===p.mpl);if(q){const M=mpMof(q);m.mpk=m.mpk||[];for(const [id,I] of m.ins){if(before.has(id)) continue;const src=(p.i||[]).map(i=>m.ins.get(i)).find(S0=>S0&&S0.def===I.def&&mpEq(MX.mul(M,S0.m),I.m));if(src) m.mpk.push({s:src.id,d:id,pl:q.id,ms:src.m.slice(),md:I.m.slice()});}}}
   mpLinkSync(m);}catch(e){console.warn(e);}return r;};}
 /* ¿el reflejo caería encima de algo que ya está? (una copia simétrica que ya existe, o una pieza que ya es simétrica respecto a ese plano): entonces no se crea, porque serían dos mallas una encima de otra */
 function mpDup(id,Mo){const m=App.model,I=m.ins.get(id);if(!I) return false;const Md=MX.mul(Mo,I.m),near=(A,B)=>A.every((v,k)=>Math.abs(v-B[k])<1e-3*(k>=12?1000:1));
@@ -13776,8 +13780,8 @@ function mpDup(id,Mo){const m=App.model,I=m.ins.get(id);if(!I) return false;cons
 function mpMirror(q,cp){LABFAST.on=false;LIVE.labSel=null;liveClear();if(App.preview&&App.preview._live){App.preview=null;LIVE.key=null;MV.hold=null;}
  let snap=selSnap();if(cp&&snap.i&&snap.i.length){const Mo=mpMof(q),keep=snap.i.filter(id=>!mpDup(id,Mo));if(keep.length<snap.i.length){try{toast(t('mpl_dup'));}catch(e){}if(!keep.length&&!(snap.f&&snap.f.length)&&!(snap.e&&snap.e.length)) return false;snap={...snap,i:keep};}}
  const ok=App.hist.exec('xform',{...snap,ms:[MX.r(mpMof(q))],copy:!!cp,mpl:cp?q.id:null})!==false;try{snd();}catch(e){}rebuildSel();return ok;}
-function mpAdd(pl,P){const m=App.model;let id=1;for(const q of m.mp||[]) id=Math.max(id,q.id+1);const L0=pl.a.distanceTo(pl.b),r=v=>[+v.x.toFixed(3),+v.y.toFixed(3),+v.z.toFixed(3)];
- const ok=App.hist.exec('mpl',{add:{id,a:r(pl.a),b:r(pl.b),n:r(pl.n),h:Math.max(1,Math.round(mpH(pl,P)))}})!==false;if(ok){try{snd();toast(t('mpl_made'));}catch(e){}}return ok;}
+function mpAdd(pl,P){const m=mpTop();let id=1;for(const q of m.mp||[]) id=Math.max(id,q.id+1);const L0=pl.a.distanceTo(pl.b),r=v=>[+v.x.toFixed(3),+v.y.toFixed(3),+v.z.toFixed(3)];
+ const ok=mpExec({add:{id,a:r(pl.a),b:r(pl.b),n:r(pl.n),h:Math.max(1,Math.round(mpH(pl,P)))}});if(ok){try{snd();toast(t('mpl_made'));}catch(e){}}return ok;}
 /* dibujo: paño translúcido, contorno fino y la traza a trazos; seleccionado en el color de acento, sobrevolado más intenso */
 function mpSync(){const m=mpRoot(),list=(m&&m.mp)||[];let acc='#ff9127';try{acc=getComputedStyle(document.body).getPropertyValue('--acc').trim()||acc;}catch(e){}
  const key=JSON.stringify(list)+'|'+MP.sel+'|'+MP.hov+'|'+acc;if(key===MP.key) return;MP.key=key;
@@ -13796,7 +13800,7 @@ setTimeout(()=>{try{const a=render._i;render._i=function(){try{mpSync();}catch(e
 (function(){const T=Tools.list.mirror,o={start:T.start,down:T.down,move:T.move,preview:T.preview,hint:T.hint,enter:T.enter,busy:T.busy};
  T.start=function(){this.mk=false;MP.hov=null;return o.start.apply(this,arguments);};
  T.busy=function(){return !!this.mk||o.busy.apply(this,arguments);};
- T.down=function(e,inf){if(App.ctx||this.wait||this.sl) return o.down.apply(this,arguments);const pts=this.pts||(this.pts=[]),p=(inf||Inf.cur)?.p;
+ T.down=function(e,inf){if(this.wait||this.sl) return o.down.apply(this,arguments);const pts=this.pts||(this.pts=[]),p=(inf||Inf.cur)?.p;
   if(this.mk){if(!p) return null;if(pts.length&&p.distanceTo(pts[pts.length-1])<0.5) return null;
    if(pts.length===2){const P3=this.tilt(inf),pl=this.plane(P3);if(pl&&mpAdd(pl,P3)){this.mk=false;this.pts=[];Inf.anchor=null;Inf.lock=null;setHint();D();}return 'plane';}
    pts.push(p.clone());Inf.anchor=pts.length===1?p.clone():null;Inf.lock=null;setHint();D();return 'pick';}
@@ -13809,25 +13813,28 @@ setTimeout(()=>{try{const a=render._i;render._i=function(){try{mpSync();}catch(e
    if(!p) return null;MP.sel=null;this.mk=true;pts.length=0;pts.push(p.clone());Inf.anchor=p.clone();Inf.lock=null;setHint();D();return 'pick';}
   return o.down.apply(this,arguments);};
  T.enter=function(){if(this.mk){if((this.pts||[]).length>=2){const pl=this.plane(null);if(pl&&mpAdd(pl)){this.mk=false;this.pts=[];Inf.anchor=null;setHint();D();}}return true;}return o.enter.apply(this,arguments);};
- T.move=function(e,inf){const r=o.move.apply(this,arguments);let hv=null;if(!App.ctx&&!this.mk&&!this.wait&&!(this.pts||[]).length&&Sel.size()&&e&&e.clientX!=null){const q=mpHit(e.clientX,e.clientY);hv=q?q.id:null;}if(hv!==MP.hov){MP.hov=hv;this.hc=!!(e&&(e.ctrlKey||e.metaKey));D();}else if(hv!=null) this.hc=!!(e&&(e.ctrlKey||e.metaKey));return r;};
+ T.move=function(e,inf){const r=o.move.apply(this,arguments);let hv=null;if(!this.mk&&!this.wait&&!(this.pts||[]).length&&Sel.size()&&e&&e.clientX!=null){const q=mpHit(e.clientX,e.clientY);hv=q?q.id:null;}if(hv!==MP.hov){MP.hov=hv;this.hc=!!(e&&(e.ctrlKey||e.metaKey));D();}else if(hv!=null) this.hc=!!(e&&(e.ctrlKey||e.metaKey));return r;};
  T.preview=function(){if(this.mk){const pts=this.pts||[],P=pts.length===2?this.tilt():pts.length?Inf.cur?.p:null,pl=this.plane(P);if(!pl) return {polys:[],measure:'',label:t('i_mpl_mk')};
    const L0=pl.a.distanceTo(pl.b),G=mpGeo({a:[pl.a.x,pl.a.y,pl.a.z],b:[pl.b.x,pl.b.y,pl.b.z],n:[pl.n.x,pl.n.y,pl.n.z],h:mpH(pl,pts.length===2?P:null)});
    return {polys:[{pts:[G.at(G.u0,0),G.at(G.u1,0),G.at(G.u1,G.h),G.at(G.u0,G.h)],closed:true,fill:this.FILL,col:this.COL,w:1.4},{pts:[G.at(0,0),G.at(G.L,0)],col:this.COL,w:2.8}],measure:'',label:t('i_mpl_mk')+' · '+t(this.kind==='three'?'i_mir_three':'i_mir_vert')};}
   if(MP.hov!=null&&Sel.size()&&!(this.pts||[]).length&&!this.wait){const m=mpRoot(),q=m&&(m.mp||[]).find(x=>x.id===MP.hov);if(q){const M=this.Mof({n:new V3(...q.n).normalize(),p:new V3(...q.a)});this.copy=!this.hc;return {polys:xfPolys(M),measure:'',label:t(this.hc?'i_mpl_mv':'i_mpl_cp')};}}
   return o.preview.apply(this,arguments);};
- T.hint=function(){const n=(this.pts||[]).length;if(this.mk) return n<=1?'h_mpl2':'h_mpl3';if(!App.ctx&&!Sel.size()&&!this.wait) return 'h_mpl0';if(!App.ctx&&Sel.size()&&!n&&!this.wait&&(App.model.mp||[]).length) return 'h_mpl_use';return o.hint.apply(this,arguments);};})();
+ T.hint=function(){const n=(this.pts||[]).length;if(this.mk) return n<=1?'h_mpl2':'h_mpl3';if(!Sel.size()&&!this.wait) return 'h_mpl0';if(Sel.size()&&!n&&!this.wait&&(mpTop().mp||[]).length) return 'h_mpl_use';return o.hint.apply(this,arguments);};})();
 /* seleccionar un plano con la flecha (clic en el plano donde no hay pieza) y borrarlo con Supr; Esc lo suelta */
 /* con la flecha (o el Gizmo 3D): pieza cogida + clic en un plano = copia reflejada al momento (Ctrl+clic: sin copia); sin nada cogido, el clic selecciona el plano (Supr lo borra) */
 const MPT=['select','gizmo3'];let mpEat=false;
-addEventListener('pointerdown',e=>{if(e.target!==cv||e.button!==0||App.ctx||!MPT.includes(App.tool)){if(e.target===cv&&MP.sel!=null&&App.tool!=='mirror'){MP.sel=null;D();}return;}if(typeof G3!=='undefined'&&G3.drag) return;
+addEventListener('pointerdown',e=>{if(e.target!==cv||e.button!==0||!MPT.includes(App.tool)){if(e.target===cv&&MP.sel!=null&&App.tool!=='mirror'){MP.sel=null;D();}return;}if(typeof G3!=='undefined'&&G3.drag) return;
  let q=mpHit(e.clientX,e.clientY);if(q&&MP.hd>mpMeshD(e.clientX,e.clientY)) q=null;/* una pieza delante del plano: manda la pieza */if(!q){if(MP.sel!=null){MP.sel=null;D();}return;}
  e.preventDefault();e.stopImmediatePropagation();mpEat=true;
  if(Sel.size()&&!Sel.lab){const cp=!(e.ctrlKey||e.metaKey);mpMirror(q,cp);MP.sel=null;MP.hov=null;try{toast(t(cp?'i_mpl_cp':'i_mpl_mv'));}catch(x){}setHint();D();return;}
  MP.sel=q.id;try{toast(t('mpl_sel'));}catch(x){}D();},true);
 for(const ty of ['pointerup','click']) addEventListener(ty,e=>{if(mpEat&&e.target===cv){e.preventDefault();e.stopImmediatePropagation();if(ty==='click') mpEat=false;else setTimeout(()=>{mpEat=false;},60);}},true);
-addEventListener('pointermove',e=>{if(e.target!==cv||App.ctx||!MPT.includes(App.tool)||e.buttons) return;let hv=null;if(Sel.size()&&!Sel.lab){const q=mpHit(e.clientX,e.clientY);hv=q&&MP.hd<=mpMeshD(e.clientX,e.clientY)?q.id:null;}if(hv!==MP.hov){MP.hov=hv;D();}},true);
-addEventListener('keydown',e=>{if(MP.sel==null||e.target.matches?.('input,select,textarea')) return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();e.stopImmediatePropagation();const id=MP.sel;MP.sel=null;if(!App.ctx&&(App.model.mp||[]).some(q=>q.id===id)){App.hist.exec('mpl',{del:id});try{snd('lo');toast(t('mpl_del'));}catch(x){}}D();}else if(e.key==='Escape'){MP.sel=null;D();}},{capture:true});
+addEventListener('pointermove',e=>{if(e.target!==cv||!MPT.includes(App.tool)||e.buttons) return;let hv=null;if(Sel.size()&&!Sel.lab){const q=mpHit(e.clientX,e.clientY);hv=q&&MP.hd<=mpMeshD(e.clientX,e.clientY)?q.id:null;}if(hv!==MP.hov){MP.hov=hv;D();}},true);
+addEventListener('keydown',e=>{if(MP.sel==null||e.target.matches?.('input,select,textarea')) return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();e.stopImmediatePropagation();const id=MP.sel;MP.sel=null;if((mpTop().mp||[]).some(q=>q.id===id)){mpExec({del:id});try{snd('lo');toast(t('mpl_del'));}catch(x){}}D();}else if(e.key==='Escape'){MP.sel=null;D();}},{capture:true});
 window.__MP=MP;
+
+/* v0.162.9: al entrar a editar un grupo, los enlaces de simetría viva que guarda dentro se ponen al día (posición actual) para que nada salte */
+{const _ee=enterEdit;enterEdit=function(){const r=_ee.apply(this,arguments);try{const m=App.model;if(App.ctx&&m&&m.mpk&&m.mpk.length){for(const k of m.mpk){const S0=m.ins.get(k.s),D0=m.ins.get(k.d);if(S0) k.ms=S0.m.slice();if(D0) k.md=D0.m.slice();}App.ctx.before=JSON.stringify(stripDefs(m.toJSON()));}}catch(e){console.warn(e);}return r;};}
 
 /* ===== v0.153.1 · rayos rápidos (árbol de cajas) =====
    Con modelos grandes (un robot con muchas piezas por revolución: 100 000 triángulos o más) cada rayo del cursor probaba todos los triángulos,
@@ -14604,6 +14611,24 @@ function gbLdTick(){const now=gbLdNow();
   /* centrado sobre el área gráfica */try{const r=cv.getBoundingClientRect();el.style.left=(r.left+r.width/2)+'px';el.style.top=(r.top+r.height*0.4)+'px';}catch(e){}}
  if(!GBL.on){GBL.on=true;el.classList.add('on');}}
 setInterval(gbLdTick,120);
+
+/* ===================== galería «Circuito modular» =====================
+   59 piezas de circuito de carreras a tamaño real (mm) en una rejilla de 10 m: pista, salida y boxes, nivel elevado, público y servicios,
+   seguridad y paisaje. Se insertan a 1:10, como la ciudad y el parque; los puertos de cada pieza están en index.json (std explica el convenio). */
+/* el bloque, si gal2.js aún no lo tiene en la lista (sale bloqueado para los alumnos, como los demás bloques nuevos) */
+if(typeof GB_EMPTY!=='undefined'&&!GB_EMPTY.some(b=>b[0]==='cir')){GB_EMPTY.push(['cir',['Circuito modular','Circuit modular','Modular race track']]);if(typeof GB_LOCK0!=='undefined'&&!GB_LOCK0.includes('cir')) GB_LOCK0.push('cir');}
+const CIR_CAT={'Pista':['Pista','Pista','Track'],'Salida y boxes':['Salida y boxes','Eixida i boxes','Start and pits'],'Nivel elevado':['Nivel elevado','Nivell elevat','Elevated level'],
+ 'Público y servicios':['Público y servicios','Públic i serveis','Spectators and services'],'Seguridad':['Seguridad','Seguretat','Safety'],'Paisaje':['Paisaje','Paisatge','Scenery']};
+PKG.cir={dir:'circuitos',jk:'circuitos',sc:0.1,G:{idx:null,st:'',busy:false,pv:false,packs:new Map()},note:'gb_cir_note',tip:'gb_cir_tip',fail:'gb_cir_fail',
+ tipf:r=>`<b>${r.name}</b><br><i>${CIR_CAT[r.cat]?tl(CIR_CAT[r.cat]):(r.cat||'')}</i>${r.cells?' · '+r.cells.join(' × ')+' '+t('gb_cir_cells'):''}${r.real?'<br>'+r.real:''}<br>${t('gb_cir_click')}`};
+Object.assign(L,{gb_cir_note:['Cincuenta y nueve piezas para montar un circuito de carreras en maqueta a <b>escala 1:10</b>, como la ciudad: rectas, curvas de 5, 15 y 25 m, horquilla, chicane, eses, curva peraltada, cruce, túnel y recta urbana; parrilla de salida, semáforos, calle y edificio de boxes, podio y torre de control; nivel elevado con rampa, curvas, paso elevado y rizo; gradas, servicios, seguridad (escapatorias, neumáticos, guardarraíl) y paisaje. Todas encajan en una rejilla de 10 m (1 m en la maqueta): la pista mide 8 m y sale siempre por el centro del lado de la celda.','Cinquanta-nou peces per a muntar un circuit de carreres en maqueta a <b>escala 1:10</b>, com la ciutat: rectes, corbes de 5, 15 i 25 m, forquilla, xicana, esses, corba peraltada, encreuament, túnel i recta urbana; graella d’eixida, semàfors, carrer i edifici de boxes, podi i torre de control; nivell elevat amb rampa, corbes, pas elevat i bucle; grades, serveis, seguretat (escapatòries, pneumàtics, bionda) i paisatge. Totes encaixen en una reixeta de 10 m (1 m en la maqueta): la pista fa 8 m i ix sempre pel centre del costat de la cel·la.','Fifty-nine pieces to build a race track as a <b>1:10 scale</b> model, like the city: straights, 5, 15 and 25 m curves, hairpin, chicane, esses, banked turn, crossing, tunnel and street section; starting grid, start lights, pit lane and pit building, podium and control tower; an elevated level with ramp, curves, flyover and loop; grandstands, services, safety (run-offs, tyre walls, guardrail) and scenery. They all fit a 10 m grid (1 m in the model): the track is 8 m wide and always leaves through the middle of a cell side.'],
+ gb_cir_tip:['<b>{n}</b><br>Clic: la trae de GitHub y la coloca a escala 1:10 en un sitio libre, ya seleccionada','<b>{n}</b><br>Clic: la porta de GitHub i la col·loca a escala 1:10 en un lloc lliure, ja seleccionada','<b>{n}</b><br>Click: fetches it and places it at 1:10 in a free spot, already selected'],
+ gb_cir_click:['Clic: la trae de GitHub y la coloca a escala 1:10 en un sitio libre, ya seleccionada','Clic: la porta de GitHub i la col·loca a escala 1:10 en un lloc lliure, ja seleccionada','Click: fetches it and places it at 1:10 in a free spot, already selected'],
+ gb_cir_cells:['celdas de 10 m','cel·les de 10 m','10 m cells'],
+ gb_cir_fail:['No se ha podido traer la pieza','No s’ha pogut portar la peça','Could not fetch the piece']});
+
+/* cuántas piezas tiene (la cabecera del bloque las cuenta antes de abrirlo) */
+try{if(typeof GB_N!=='undefined') GB_N.cir=59;}catch(e){}
 
 /* ===== v0.160.2: «Optimizar grupo» (barra «Editando grupo»).
    Cada pieza soldada (lo que está unido por aristas) pasa a su propio grupo, un solo nivel por debajo del grupo que se edita.
@@ -18485,9 +18510,9 @@ async function rndRender(){if(RNDJOB) return;const R=RND(),cam=Nav.camera,vw=cv.
  let maxT=4096;try{const gl=renderer.getContext();maxT=Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)||4096,gl.getParameter(gl.MAX_TEXTURE_SIZE)||4096,4096);}catch(e){}
  const tpr=Math.min(2,Math.max(1,(maxT/Math.max(vw,vh))*.9)),tw=vw*tpr,th=vh*tpr,nx=Math.max(1,Math.ceil(SW/tw)),ny=Math.max(1,Math.ceil(SH/th)),TW=SW/nx,TH=SH/ny;
  const job=RNDJOB={stop:false};const big=document.createElement('canvas');big.width=SW;big.height=SH;const bg=big.getContext('2d',{willReadFrequently:true});
- /* ventana con el progreso */openModal(`<h3>${ICON.p_render||''}${t('rn_title')}</h3><div style="position:relative;background:#0b1422;border-radius:10px;overflow:hidden"><canvas id="rnPrev" style="display:block;width:100%;height:auto"></canvas><div id="rnSt" style="position:absolute;left:10px;bottom:8px;color:#fff;font:600 12px system-ui;text-shadow:0 1px 2px #000"></div></div>
+ /* ventana con el progreso */openModal(`<h3>${ICON.p_render||''}${t('rn_title')}</h3><div style="position:relative;background:#0b1422;border-radius:10px;overflow:hidden"><canvas id="rnPrev" style="display:block;width:100%;height:auto"></canvas><div id="rnSt" style="position:absolute;left:10px;bottom:8px;color:#fff;font:600 12px system-ui;text-shadow:0 1px 2px #000"></div>${rzBar()}</div>
   <div class="foot"><button class="pbtn" id="rnSave" disabled>${t('rn_save')}</button><button class="pbtn" id="rnClose">${t('close')}</button></div>`);
- const pv=$('#rnPrev'),pg=pv.getContext('2d');pv.width=Math.min(W,Math.max(1200,Math.round(($('#view').getBoundingClientRect().width)*(devicePixelRatio||1))));pv.height=Math.round(pv.width*H/W);rnBig(W,H);const st=$('#rnSt');$('#rnClose').onclick=()=>{job.stop=true;snd();closeModal();};
+ const pv=$('#rnPrev'),pg=pv.getContext('2d');rnBig(W,H);rzInit(pv,big,W,H);const st=$('#rnSt');$('#rnClose').onclick=()=>{job.stop=true;snd();closeModal();};
  const sv={ao:S.ao,fov:Nav.persp.fov,lite:S.lite};const curv=+R.curv||0;
  try{
   /* curvilínea: se parte de un campo visual amplio (las rectas se curvan al pasar a la imagen esférica o cilíndrica) */
@@ -18498,15 +18523,15 @@ async function rndRender(){if(RNDJOB) return;const R=RND(),cam=Nav.camera,vw=cv.
    cam.setViewOffset(SW,SH,i*TW,j*TH,TW,TH);cam.updateProjectionMatrix();EXPORT_PR=TW/vw;try{if(REAL.comp){REAL.comp.setPixelRatio(EXPORT_PR);REAL.comp.setSize(vw,vh);}}catch(e){}
    render();bg.drawImage(cv,0,0,cv.width,cv.height,i*TW,j*TH,TW,TH);
    if(depth) rndDepthTile(cam,depth,SW,SH,Math.round(i*TW),Math.round(j*TH),Math.round(TW),Math.round(TH));
-   k++;st.textContent=t('rn_tiles').replace('{a}',k).replace('{b}',nx*ny);pg.drawImage(big,0,0,pv.width,pv.height);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));}
+   k++;st.textContent=t('rn_tiles').replace('{a}',k).replace('{b}',nx*ny);RZ.src=big;rzDraw();await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));}
   cam.clearViewOffset();cam.updateProjectionMatrix();
   /* sobremuestreo: se reduce a la resolución pedida */
-  let out=big;if(ss>1){out=document.createElement('canvas');out.width=W;out.height=H;const og=out.getContext('2d');og.imageSmoothingEnabled=true;og.imageSmoothingQuality='high';og.drawImage(big,0,0,W,H);big.width=1;big.height=1;}
+  let out=big;if(ss>1){out=document.createElement('canvas');out.width=W;out.height=H;const og=out.getContext('2d');og.imageSmoothingEnabled=true;og.imageSmoothingQuality='high';og.drawImage(big,0,0,W,H);RZ.src=out;big.width=1;big.height=1;}
   /* profundidad de campo (a la resolución final: con el sobremuestreo se toma una muestra de cada bloque de píxeles) */
-  if(depth){st.textContent=t('rn_dof');await new Promise(r=>setTimeout(r,20));let dp=depth;if(ss>1){dp=new Float32Array(W*H);for(let y=0;y<H;y++) for(let x=0;x<W;x++) dp[y*W+x]=depth[(y*ss)*SW+x*ss];}rndDOF(out,dp,cam,W,H);pg.drawImage(out,0,0,pv.width,pv.height);}
+  if(depth){st.textContent=t('rn_dof');await new Promise(r=>setTimeout(r,20));let dp=depth;if(ss>1){dp=new Float32Array(W*H);for(let y=0;y<H;y++) for(let x=0;x<W;x++) dp[y*W+x]=depth[(y*ss)*SW+x*ss];}rndDOF(out,dp,cam,W,H);RZ.src=out;rzDraw();}
   if(curv){st.textContent=t('rn_curv');await new Promise(r=>setTimeout(r,20));out=rndCurv(out,cam,curv);}
   else if(R.fug){const og=out.getContext('2d');drawFugas(og,cam,W,H,P=>{const v=P.clone().project(cam);if(v.z>1||v.z<-1) return null;return {x:(v.x+1)/2*W,y:(1-v.y)/2*H};},W/vw);}
-  pg.clearRect(0,0,pv.width,pv.height);pg.drawImage(out,0,0,pv.width,pv.height);st.textContent=W+' × '+H+' px';
+  RZ.src=out;rzDraw();st.textContent=W+' × '+H+' px';
   const sb=$('#rnSave');if(sb){sb.disabled=false;sb.onclick=()=>{snd();out.toBlob(b=>{if(b) offerDownload((App.fileName?App.fileName+'_render':'render_infogeometria3d')+'.png',b);},'image/png');};}
  }catch(e){if(e!=='stop'){console.warn(e);toast(t('rn_fail'));}}
  finally{try{cam.clearViewOffset();cam.updateProjectionMatrix();}catch(e){}EXPORT_PR=0;S.ao=sv.ao;S.lite=sv.lite;if(Nav.persp.fov!==sv.fov){const vhh=2*Nav.dist*Nav.tanH();Nav.persp.fov=sv.fov;Nav.dist=vhh/(2*Nav.tanH());Nav.update();}
@@ -21501,8 +21526,8 @@ Object.assign(L,{
  ask_yes:['Sí','Sí','Yes'],ask_no:['No','No','No'],ask_see:['Ver','Veure','Show'],ask_grp:['Agrupar','Agrupar','Group'],
  ask_yes_tt:['Optimiza ahora el grupo: deshace los grupos de dentro de otros y deja cada pieza en su propio grupo (lo mismo que el botón «Optimizar grupo»). Se deshace con Ctrl+Z.','Optimitza ara el grup: desfà els grups de dins d’altres i deixa cada peça en el seu grup (el mateix que el botó «Optimitzar grup»). Es desfà amb Ctrl+Z.','Optimises the group now: undoes groups inside groups and puts each piece in its own group (same as the «Optimise group» button). Ctrl+Z undoes it.'],
  ask_no_tt:['No preguntar más en este grupo (se guarda con el archivo).','No preguntar més en aquest grup (es guarda amb l’arxiu).','Do not ask again for this group (saved with the file).'],
- ask_see_tt:['Selecciona la geometría suelta para que la veas resaltada.','Selecciona la geometria solta perquè la veges ressaltada.','Selects the loose geometry so you can see it highlighted.'],
- ask_grp_tt:['Pone cada pieza suelta (unida) en su propio grupo, junto a los demás subgrupos. Se deshace con Ctrl+Z.','Posa cada peça solta (unida) en el seu propi grup, al costat dels altres subgrups. Es desfà amb Ctrl+Z.','Puts each loose (connected) piece in its own group, next to the other subgroups. Ctrl+Z undoes it.'],
+ ask_see_tt:['Selecciona la geometría suelta (caras y líneas) para que la veas resaltada; si es muy pequeña o no se ve, la encuadra.','Selecciona la geometria solta (cares i línies) perquè la veges ressaltada; si és molt menuda o no es veu, l’enquadra.','Selects the loose geometry (faces and lines) so you can see it highlighted; if it is tiny or off-screen, it frames it.'],
+ ask_grp_tt:['Pone cada pieza suelta (unida) en su propio grupo, junto a los demás subgrupos; las líneas sueltas que se tocan, también en su grupo. Se deshace con Ctrl+Z.','Posa cada peça solta (unida) en el seu propi grup, al costat dels altres subgrups; les línies soltes que es toquen, també en el seu grup. Es desfà amb Ctrl+Z.','Puts each loose (connected) piece in its own group, next to the other subgroups; touching loose lines go into a group too. Ctrl+Z undoes it.'],
  cmd_grploose:['Agrupar lo suelto','Agrupar el solt','Group loose geometry']});
 /* lo que se decide se guarda en la definición del grupo (y en el archivo, como quinto dato de cada definición) */
 {const P=Model.prototype,_t=P.toJSON,_f=P.fromJSON;
@@ -21512,34 +21537,77 @@ const ASKS=new Map();/* también en esta sesión (por si un deshacer devuelve un
 function askGet(c,k){const r=c&&c.root,d=r&&r.defs.get(c.def);return (d&&d.ask&&d.ask[k])||ASKS.get(c.def+'|'+k);}
 function askSet(c,k,v){const r=c&&c.root,d=r&&r.defs.get(c.def);if(d){d.ask={...(d.ask||{}),[k]:v};}ASKS.set(c.def+'|'+k,v);try{autoSave();}catch(e){}}
 function looseComps(m){const seen=new Set(),out=[];for(const f0 of m.f.keys()){if(seen.has(f0)) continue;const comp=[],st=[f0];seen.add(f0);while(st.length){const id=st.pop();comp.push(id);const F=m.f.get(id);if(!F) continue;for(const eid of F.edges){const e=m.e.get(eid);if(!e) continue;for(const g of e.faces) if(!seen.has(g)){seen.add(g);st.push(g);}}}out.push(comp);}return out;}
-CMDS.grploose={key:'cmd_grploose',apply:(m,p)=>{const C=looseComps(m);if(!C.length) throw new Error('grploose');for(const comp of C){const es=new Set();for(const id of comp){const F=m.f.get(id);if(F) for(const e of F.edges) es.add(e);}m.makeGroup({f:comp,e:[...es],kind:'group'});}}};
+CMDS.grploose={key:'cmd_grploose',apply:(m,p)=>{const C=looseComps(m),LE=looseEdgeComps(m);if(!C.length&&!LE.length) throw new Error('grploose');for(const comp of C){const es=new Set();for(const id of comp){const F=m.f.get(id);if(F) for(const e of F.edges) es.add(e);}m.makeGroup({f:comp,e:[...es],kind:'group'});}for(const comp of looseEdgeComps(m)) m.makeGroup({e:comp,kind:'group'});}};
 /* mallas abiertas: piezas a las que les falta alguna cara (no son sólidos cerrados) */
 Object.assign(L,{ask_open1:['Hay <b>1 pieza con la malla abierta</b> (le falta alguna cara): no es un sólido cerrado.','Hi ha <b>1 peça amb la malla oberta</b> (li falta alguna cara): no és un sòlid tancat.','There is <b>1 piece with an open mesh</b> (missing faces): not a closed solid.'],
  ask_loose1:['Hay <b>geometría suelta</b> sin agrupar junto a los subgrupos (1 pieza).','Hi ha <b>geometria solta</b> sense agrupar al costat dels subgrups (1 peça).','There is <b>loose geometry</b> next to the subgroups (1 piece).'],
  ask_open:['Hay <b>{n} piezas con la malla abierta</b> (les falta alguna cara): no son sólidos cerrados.','Hi ha <b>{n} peces amb la malla oberta</b> (els falta alguna cara): no són sòlids tancats.','There are <b>{n} pieces with an open mesh</b> (missing faces): not closed solids.'],
  ask_close:['Cerrar','Tancar','Close'],ask_close_tt:['Tapa los agujeros de esas piezas con caras nuevas (como «Reparar sólido»), del color de la cara de al lado. Se deshace con Ctrl+Z.','Tapa els forats d’aquestes peces amb cares noves (com «Reparar sòlid»), del color de la cara del costat. Es desfà amb Ctrl+Z.','Fills the holes in those pieces with new faces (like «Repair solid»), in the colour of the face next to them. Ctrl+Z undoes it.'],
- ask_see_open_tt:['Selecciona las piezas abiertas para que las veas resaltadas.','Selecciona les peces obertes perquè les veges ressaltades.','Selects the open pieces so you can see them highlighted.'],
- cmd_closeopen:['Cerrar mallas abiertas','Tancar malles obertes','Close open meshes']});
-function openInfo(root,m){const memo=new Map(),own=d=>{let n=0;for(const e of d.model.e.values()) if(e.faces.size===1) n++;return n;};
+ ask_see_open_tt:['Selecciona las piezas abiertas para que las veas resaltadas; si son muy pequeñas o no se ven, las encuadra.','Selecciona les peces obertes perquè les veges ressaltades; si són molt menudes o no es veuen, les enquadra.','Selects the open pieces so you can see them highlighted; if they are tiny or off-screen, it frames them.'],
+ cmd_closeopen:['Cerrar mallas abiertas','Tancar malles obertes','Close open meshes'],
+ ask_fix:['Reparar','Reparar','Repair'],
+ ask_fix_tt:['Primero vuelve a unir las piezas que se partieron (por ejemplo, un ojo separado en dos grupos por colores): si el borde abierto de una encaja con el de otra, las junta en un solo grupo, sin costura y con sus colores. Después cierra con caras nuevas, del color de la cara de al lado, los agujeros que queden. Se deshace con Ctrl+Z.','Primer torna a unir les peces que es van partir (per exemple, un ull separat en dos grups per colors): si la vora oberta d’una encaixa amb la d’una altra, les ajunta en un sol grup, sense costura i amb els seus colors. Després tanca amb cares noves, del color de la cara del costat, els forats que queden. Es desfà amb Ctrl+Z.','First it rejoins pieces that were split (e.g. an eye split into two groups by colour): if the open border of one fits another’s, they are merged into one group, seamless and keeping their colours. Then it closes any remaining holes with new faces in the colour of the neighbouring face. Ctrl+Z undoes it.'],
+ cmd_fixopen:['Reparar mallas abiertas','Reparar malles obertes','Repair open meshes'],
+ fix_done:['Reparado: ya no queda ninguna pieza abierta','Reparat: ja no queda cap peça oberta','Repaired: no open pieces left'],
+ fix_join:['{j} piezas vueltas a unir','{j} peces tornades a unir','{j} pieces rejoined'],
+ fix_left:['Quedan {n} piezas abiertas que no se han podido cerrar solas','Queden {n} peces obertes que no s’han pogut tancar soles','{n} open pieces could not be closed automatically'],
+ ask_looseL:['Hay <b>{k} líneas sueltas</b> sin agrupar junto a los subgrupos.','Hi ha <b>{k} línies soltes</b> sense agrupar al costat dels subgrups.','There are <b>{k} loose lines</b> next to the subgroups.'],
+ ask_looseL1:['Hay <b>1 línea suelta</b> sin agrupar junto a los subgrupos.','Hi ha <b>1 línia solta</b> sense agrupar al costat dels subgrups.','There is <b>1 loose line</b> next to the subgroups.'],
+ ask_looseFL:['Hay <b>geometría suelta</b> sin agrupar junto a los subgrupos ({n} piezas y {k} líneas).','Hi ha <b>geometria solta</b> sense agrupar al costat dels subgrups ({n} peces i {k} línies).','There is <b>loose geometry</b> next to the subgroups ({n} pieces and {k} lines).']});
+/* «Ver»: selecciona y, si queda muy pequeño o fuera de la pantalla, lo encuadra (sin girar la vista) */
+function askFrame(m,sel){try{const P=[];const vs=new Set();for(const id of sel.f||[]){const F=m.f.get(id);if(F) for(const l of F.loops) for(const v of l) vs.add(v);}for(const id of sel.e||[]){const e=m.e.get(id);if(e){vs.add(e.a);vs.add(e.b);}}
+  for(const v of vs){const q=m.v.get(v);if(q) P.push(new V3(q.x,q.y,q.z));}for(const id of sel.i||[]){try{for(const p of m.instPts(id)) P.push(p);}catch(e){}}if(!P.length) return;
+  const b=new THREE.Box3().setFromPoints(P),c=b.getCenter(new V3()),r=Math.max(5,b.getSize(new V3()).length()/2);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,out=false;
+  for(let i=0;i<8;i++){const q=new V3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).project(Nav.camera);if(q.z>1||Math.abs(q.x)>0.95||Math.abs(q.y)>0.95) out=true;x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y);}
+  if(!out&&Math.max(x1-x0,y1-y0)>0.08) return;const th=Nav.tanH(),d=Nav.ortho?Nav.dist:Math.max(20,r/th*1.6);Tween.start({t:c,q:Nav.q.clone(),d,vh:Nav.ortho?Math.max(10,r*3.2):2*d*th});}catch(e){console.warn(e);}}
+/* «Reparar»: 1) junta las piezas partidas (sus bordes abiertos encajan) en un solo grupo; 2) cierra lo que quede abierto */
+CMDS.fixopen={key:'cmd_fixopen',apply:(m,p)=>{const TM=0.05,pieces=[],want=new Set(p.i||[]);
+ /* candidatas: las piezas abiertas y también las láminas de al lado (la otra mitad de un ojo partido por colores suele ser un disco plano) */
+ for(const I of m.ins.values()){const d=m.defs.get(I.def);if(!d||d.model.ins.size) continue;const fl=flatModel(d.model);if(!want.has(I.id)&&!fl) continue;const dm=d.model,E=[];for(const e of dm.e.values()) if(e.faces.size===1) E.push([MX.ap(I.m,dm.v.get(e.a)),MX.ap(I.m,dm.v.get(e.b))]);if(E.length) pieces.push({k:'i',id:I.id,E,fl});}
+ const lfs=new Set((p.f||[]).filter(id=>m.f.has(id)));
+ for(const comp of looseComps(m)){const fl=flatFaces(m,comp);if(!comp.some(id=>lfs.has(id))&&!fl) continue;const es=new Set(),E=[];for(const id of comp) for(const eid of m.f.get(id).edges) es.add(eid);for(const eid of es){const e=m.e.get(eid);if(e&&e.faces.size===1) E.push([m.v.get(e.a),m.v.get(e.b)]);}if(E.length) pieces.push({k:'f',comp,E,fl});}
+ const H=new Map();let nv=0;const vk=q=>{const s1=1/TM,i=Math.round(q.x*s1),j=Math.round(q.y*s1),k=Math.round(q.z*s1);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++){const r=H.get((i+a)+','+(j+b)+','+(k+c));if(r&&Math.hypot(r.x-q.x,r.y-q.y,r.z-q.z)<=TM*1.5) return r.id;}const id=++nv;H.set(i+','+j+','+k,{x:q.x,y:q.y,z:q.z,id});return id;};
+ const EK=new Map();pieces.forEach((P,pi)=>{for(const [a,b] of P.E){const x=vk(a),y=vk(b);if(x===y) continue;const key=x<y?x+'_'+y:y+'_'+x;(EK.get(key)||EK.set(key,new Set()).get(key)).add(pi);}});
+ const par=pieces.map((_,i)=>i),fd=i=>par[i]===i?i:(par[i]=fd(par[i])),pc=new Map();
+ for(const st of EK.values()){if(st.size<2) continue;const L=[...st];for(let a=0;a<L.length;a++) for(let b=a+1;b<L.length;b++){const k=Math.min(L[a],L[b])+'_'+Math.max(L[a],L[b]);pc.set(k,(pc.get(k)||0)+1);}}
+ for(const [k,n] of pc){if(n<2) continue;const [a,b]=k.split('_').map(Number);par[fd(a)]=fd(b);}
+ const cl=new Map();pieces.forEach((P,i)=>{const r=fd(i);(cl.get(r)||cl.set(r,[]).get(r)).push(P);});
+ let joined=0;const made=[];
+ for(const L of cl.values()){if(L.length<2||L.every(P=>P.fl)) continue;const ids=L.filter(P=>P.k==='i').map(P=>P.id);let name=null,best=-1;for(const id of ids){const d=m.defs.get(m.ins.get(id).def);if(d&&d.model.f.size>best){best=d.model.f.size;name=d.name;}}
+  const f0=new Set(m.f.keys());m.explode(ids);const F=[...m.f.keys()].filter(id=>!f0.has(id));for(const P of L) if(P.k==='f') for(const id of P.comp) if(m.f.has(id)) F.push(id);
+  const es=new Set();for(const id of F){const f=m.f.get(id);if(f) for(const e of f.edges) es.add(e);}
+  const iid=m.makeGroup({f:F,e:[...es],kind:'group',name:name||undefined});if(iid!=null){made.push(iid);joined+=L.length;}}
+ const rest=[...(p.i||[]).filter(id=>m.ins.has(id)),...made],lf=(p.f||[]).filter(id=>m.f.has(id));
+ CMDS.closeopen.apply(m,{i:rest,f:lf});m._fixRes={j:joined};}};
+/* una lámina (todas sus caras en un mismo plano, como un disco o una pegatina) no es un sólido roto: no cuenta como malla abierta */
+function flatFaces(m,ids){let n0=null,v0=null;for(const id of ids){const F=m.f.get(id);if(!F||!F.normal) return false;const vid=F.loops&&F.loops[0]&&F.loops[0][0],v=vid!=null?m.v.get(vid):null;if(!v) return false;
+  if(!n0){n0=F.normal.clone?F.normal.clone():new V3(F.normal.x,F.normal.y,F.normal.z);v0=v;continue;}if(Math.abs(n0.dot(F.normal))<0.9995) return false;if(Math.abs(n0.x*(v.x-v0.x)+n0.y*(v.y-v0.y)+n0.z*(v.z-v0.z))>0.05) return false;}return !!n0;}
+function flatModel(mm){return !mm.ins.size&&mm.f.size>0&&flatFaces(mm,[...mm.f.keys()]);}
+/* líneas sueltas (sin caras), en grupos de las que se tocan */
+function looseEdgeComps(m){const E=[...m.e.values()].filter(e=>!e.faces.size);if(!E.length) return [];const byV=new Map();for(const e of E) for(const v of [e.a,e.b]) (byV.get(v)||byV.set(v,[]).get(v)).push(e.id);
+ const seen=new Set(),out=[];for(const e0 of E){if(seen.has(e0.id)) continue;const comp=[],st=[e0.id];seen.add(e0.id);while(st.length){const id=st.pop();comp.push(id);const e=m.e.get(id);for(const v of [e.a,e.b]) for(const o of byV.get(v)||[]) if(!seen.has(o)){seen.add(o);st.push(o);}}out.push(comp);}return out;}
+function openInfo(root,m){const memo=new Map(),own=d=>{if(flatModel(d.model)) return 0;let n=0;for(const e of d.model.e.values()) if(e.faces.size===1) n++;return n;};
  const chk=(did,path)=>{if(memo.has(did)) return memo.get(did);const d=root.defs.get(did);if(!d) return 0;let t=own(d);for(const i of d.model.ins.values()) if(!path.includes(i.def)) t+=chk(i.def,[...path,i.def]);memo.set(did,t);return t;};
- const ins=[];for(const I of m.ins.values()) if(chk(I.def,[I.def])>0) ins.push(I.id);const lf=new Set();for(const e of m.e.values()) if(e.faces.size===1) for(const g of e.faces) lf.add(g);return {ins,lf:[...lf],n:ins.length+(lf.size?looseComps(m).filter(c=>c.some(id=>lf.has(id))).length:0)};}
+ const ins=[];for(const I of m.ins.values()) if(chk(I.def,[I.def])>0) ins.push(I.id);const lf0=new Set();for(const e of m.e.values()) if(e.faces.size===1) for(const g of e.faces) lf0.add(g);
+ const oc=lf0.size?looseComps(m).filter(c=>c.some(id=>lf0.has(id))&&!flatFaces(m,c)):[],lf=[];for(const c of oc) for(const id of c) if(lf0.has(id)) lf.push(id);return {ins,lf,n:ins.length+oc.length};}
 function closeMesh(mm,fids){const pre=new Set(mm.f.keys());try{mm.repairSolid(fids);}catch(e){console.warn(e);}
  for(const F of mm.f.values()){if(pre.has(F.id)||F.mat) continue;for(const eid of F.edges){const e=mm.e.get(eid);if(!e) continue;const g=[...e.faces].map(x=>mm.f.get(x)).find(G=>G&&G!==F&&G.mat);if(g){F.mat=JSON.parse(JSON.stringify(g.mat));break;}}}}
-CMDS.closeopen={key:'cmd_closeopen',apply:(m,p)=>{const done=new Set();const fix=did=>{if(done.has(did)) return;done.add(did);const d=m.defs.get(did);if(!d) return;let o=0;for(const e of d.model.e.values()) if(e.faces.size===1) o++;if(o) closeMesh(d.model,[...d.model.f.keys()]);for(const i of d.model.ins.values()) fix(i.def);};
+CMDS.closeopen={key:'cmd_closeopen',apply:(m,p)=>{const done=new Set();const fix=did=>{if(done.has(did)) return;done.add(did);const d=m.defs.get(did);if(!d||flatModel(d.model)) return;let o=0;for(const e of d.model.e.values()) if(e.faces.size===1) o++;if(o) closeMesh(d.model,[...d.model.f.keys()]);for(const i of d.model.ins.values()) fix(i.def);};
  for(const id of p.i||[]){const I=m.ins.get(id);if(I) fix(I.def);}if(p.f&&p.f.length) closeMesh(m,p.f.filter(id=>m.f.has(id)));}};
 function askRow(c){try{const m=App.model,root=c.root;if(!m||!root) return '';let dep=0;for(const i of m.ins.values()) dep=Math.max(dep,1+gDepth(root,i.def,[c.def,i.def]));const q=s=>String(s).replace(/"/g,'&quot;'),B=(k,lab,tt,main)=>`<button class="ctxhb${main?' on':''}" data-ctxq="${k}" data-tip-text="${q(t(tt))}"><span>${t(lab)}</span></button>`;let h='';
   if(dep>=2&&askGet(c,'opt')!=='no') h+=`<span class="ctxq"><span class="qt">${t('ask_opt').replace('{n}',dep)}</span>${B('opt-yes','ask_yes','ask_yes_tt',1)}${B('opt-no','ask_no','ask_no_tt')}</span>`;
-  if(m.f.size&&m.ins.size&&askGet(c,'loose')!=='no'){const n=looseComps(m).length;h+=`<span class="ctxq"><span class="qt">${n===1?t('ask_loose1'):t('ask_loose').replace('{n}',n)}</span>${B('loose-see','ask_see','ask_see_tt')}${B('loose-grp','ask_grp','ask_grp_tt',1)}${B('loose-no','ask_no','ask_no_tt')}</span>`;}
-  if(askGet(c,'open')!=='no'){const O=openInfo(root,m);if(O.n){h+=`<span class="ctxq"><span class="qt">${O.n===1?t('ask_open1'):t('ask_open').replace('{n}',O.n)}</span>${B('open-see','ask_see','ask_see_open_tt')}${B('open-close','ask_close','ask_close_tt',1)}${B('open-no','ask_no','ask_no_tt')}</span>`;}}
+  const LE=looseEdgeComps(m),nLE=LE.reduce((a,c)=>a+c.length,0);if((m.f.size||nLE)&&m.ins.size&&askGet(c,'loose')!=='no'){const n=m.f.size?looseComps(m).length:0;const qt=!n?(nLE===1?t('ask_looseL1'):t('ask_looseL').replace('{k}',nLE)):nLE?t('ask_looseFL').replace('{n}',n).replace('{k}',nLE):(n===1?t('ask_loose1'):t('ask_loose').replace('{n}',n));h+=`<span class="ctxq"><span class="qt">${qt}</span>${B('loose-see','ask_see','ask_see_tt')}${B('loose-grp','ask_grp','ask_grp_tt',1)}${B('loose-no','ask_no','ask_no_tt')}</span>`;}
+  if(askGet(c,'open')!=='no'){const O=openInfo(root,m);if(O.n){h+=`<span class="ctxq"><span class="qt">${O.n===1?t('ask_open1'):t('ask_open').replace('{n}',O.n)}</span>${B('open-see','ask_see','ask_see_open_tt')}${B('open-fix','ask_fix','ask_fix_tt',1)}${B('open-no','ask_no','ask_no_tt')}</span>`;}}
   return h;}catch(e){console.warn(e);return '';}}
 {const B0=ctxHideBtns;ctxHideBtns=function(c){const h=B0(c),r=askRow(c);return r?h+r:h;};}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-ctxq]');if(!b) return;e.preventDefault();e.stopPropagation();const c=App.ctx;if(!c) return;const k=b.dataset.ctxq;try{snd();}catch(x){}
  if(k==='opt-yes'){try{optGroupRun();}catch(x){console.warn(x);}}else if(k==='opt-no') askSet(c,'opt','no');
  else if(k==='loose-no') askSet(c,'loose','no');
- else if(k==='loose-see'){const m=App.model,es=new Set();for(const F of m.f.values()) for(const id of F.edges) es.add(id);Sel.clear();Sel.apply({f:[...m.f.keys()],e:[...es]},'replace');try{rebuildSel();}catch(x){}D();return;}
+ else if(k==='loose-see'){const m=App.model,es=new Set();for(const F of m.f.values()) for(const id of F.edges) es.add(id);for(const e of m.e.values()) if(!e.faces.size) es.add(e.id);const sel={f:[...m.f.keys()],e:[...es]};Sel.clear();Sel.apply(sel,'replace');try{rebuildSel();}catch(x){}askFrame(m,sel);D();return;}
  else if(k==='loose-grp'){App.hist.exec('grploose',{});Sel.clear();try{rebuildSel();}catch(x){}}
  else if(k==='open-no') askSet(c,'open','no');
- else if(k==='open-see'){const O=openInfo(c.root,App.model);Sel.clear();Sel.apply({i:O.ins,f:O.lf},'replace');try{rebuildSel();}catch(x){}D();return;}
+ else if(k==='open-see'){const O=openInfo(c.root,App.model);Sel.clear();Sel.apply({i:O.ins,f:O.lf},'replace');try{rebuildSel();}catch(x){}askFrame(App.model,{i:O.ins,f:O.lf});D();return;}
+ else if(k==='open-fix'){const O=openInfo(c.root,App.model);const ok=App.hist.exec('fixopen',{i:O.ins,f:O.lf})!==false;Sel.clear();try{rebuildSel();}catch(x){}const r=App.model._fixRes||{j:0};delete App.model._fixRes;const O2=openInfo(c.root,App.model);try{if(ok){const pa=[];if(r.j) pa.push(t('fix_join').replace('{j}',r.j));pa.push(O2.n?t('fix_left').replace('{n}',O2.n):t('fix_done'));toast(pa.join(' · '));}}catch(x){}}
  else if(k==='open-close'){const O=openInfo(c.root,App.model);App.hist.exec('closeopen',{i:O.ins,f:O.lf});Sel.clear();try{rebuildSel();}catch(x){}const O2=openInfo(c.root,App.model);try{toast(O2.n?t('ask_open').replace('{n}',O2.n).replace(/<[^>]+>/g,''):'✓ '+t('cmd_closeopen'));}catch(x){}}
  try{const bd=$('#ctxbadge');if(bd) bd.querySelectorAll('.ctxhw,.ctxq').forEach(x=>x.remove());}catch(x){}ctxBadge();D();},true);
 {const st=document.createElement('style');st.textContent='#ctxbadge .ctxq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;flex-basis:100%;margin-top:5px;padding-top:5px;border-top:1px solid rgba(128,128,128,.35);pointer-events:auto}#ctxbadge .ctxq .qt{font-size:12px;opacity:1;margin-right:2px}#ctxbadge .ctxq,#ctxbadge .ctxq .ctxhb,#ctxbadge .ctxq .ctxhb span{opacity:1}#ctxbadge .ctxhb.on,body.light #ctxbadge .ctxhb.on,#ctxbadge .ctxhb[data-ctxo],body.light #ctxbadge .ctxhb[data-ctxo]{background:color-mix(in srgb,var(--acc) 30%,transparent)!important;border-color:var(--acc)!important;color:#fff!important}';document.head.appendChild(st);}
@@ -21574,6 +21642,77 @@ try{if(S.glowK!=null&&+S.glowK>100) S.glowK=100;if(S.glowK!=null&&+S.glowK<10) S
 function rnBig(W,H){try{const card=$('#mcard'),pv=$('#rnPrev'),v=$('#view').getBoundingClientRect();if(!card||!pv) return;const maxW=Math.max(320,v.width-28),maxH=Math.max(220,v.height-175);let w=maxW,h=w*H/W;if(h>maxH){h=maxH;w=h*W/H;}
  card.style.maxWidth='none';card.style.width=Math.round(w+32)+'px';pv.style.width=Math.round(w)+'px';pv.style.height=Math.round(h)+'px';pv.style.margin='0 auto';
  /* centrado sobre el visor, no sobre la ventana entera */const m=$('#modal');if(m){const cx=v.left+v.width/2-innerWidth/2;card.style.transform=`translateX(${Math.round(cx)}px)`;}}catch(e){console.warn(e);}}
+
+/* ===== v0.162.9: visor con zoom del render (el marco, Guardar PNG y Cerrar no se mueven: solo se acerca y aleja la imagen) ===== */
+Object.assign(L,{rz_in:['Acercar','Apropar','Zoom in'],rz_out:['Alejar','Allunyar','Zoom out'],
+ rz_in_tt:['Acercar la imagen. Teclas: + · rueda hacia delante · pellizcar (móvil).','Apropar la imatge. Tecles: + · roda cap avant · pessigar (mòbil).','Zoom in. Keys: + · wheel forward · pinch (mobile).'],
+ rz_out_tt:['Alejar la imagen. Teclas: − · rueda hacia atrás · pellizcar (móvil).','Allunyar la imatge. Tecles: − · roda cap arrere · pessigar (mòbil).','Zoom out. Keys: − · wheel back · pinch (mobile).'],
+ rz_px_tt:['Píxel real (100 %): cada píxel del render ocupa un píxel de tu pantalla. Tecla: 1.','Píxel real (100 %): cada píxel del render ocupa un píxel de la pantalla. Tecla: 1.','Real pixel (100 %): each render pixel takes one screen pixel. Key: 1.'],
+ rz_fit_tt:['Ajustar: la imagen entera dentro del marco. Tecla: 0 · doble clic con la rueda.','Ajustar: la imatge sencera dins del marc. Tecla: 0 · doble clic amb la roda.','Fit: the whole image inside the frame. Key: 0 · double click with the wheel.'],
+ rz_pct_tt:['Nivel de zoom (100 % = píxel real). Clic: alterna entre ajustar y píxel real.','Nivell de zoom (100 % = píxel real). Clic: alterna entre ajustar i píxel real.','Zoom level (100 % = real pixel). Click: toggles fit / real pixel.'],
+ rz_hint:['Rueda: acercar/alejar · Arrastrar o rueda pulsada: mover · Doble clic rueda: ajustar · Teclas + − 0 1','Roda: apropar/allunyar · Arrossegar o roda premuda: moure · Doble clic roda: ajustar · Tecles + − 0 1','Wheel: zoom · Drag or wheel pressed: pan · Double wheel click: fit · Keys + − 0 1'],
+ rz_hint_t:['Pellizca: acercar/alejar · Arrastra: mover','Pessiga: apropar/allunyar · Arrossega: moure','Pinch: zoom · Drag: pan']});
+const RZ={src:null,W:0,H:0,s:1,fit:1,tx:0,ty:0,pts:new Map(),pin:null,raf:0,lastMid:0};
+const RZ_MAX=32;
+function rzIco(k){const a='fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+ if(k==='in') return `<svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" ${a}/><path d="M15.4 15.4L21 21M7.5 10.5h6M10.5 7.5v6" ${a}/></svg>`;
+ if(k==='out') return `<svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" ${a}/><path d="M15.4 15.4L21 21M7.5 10.5h6" ${a}/></svg>`;
+ if(k==='px') return `<svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 4h6v6H4zM14 14h6v6h-6z" fill="currentColor" opacity=".9"/><path d="M14 4h6v6h-6zM4 14h6v6H4z" ${a} stroke-width="1.6"/></svg>`;
+ return `<svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" ${a}/></svg>`;}
+function rzBar(){const q=s=>String(s).replace(/"/g,'&quot;'),touch=matchMedia('(pointer:coarse)').matches;
+ const b=(k,tt)=>`<button class="rzb" data-rz="${k}" data-tip-text="${q(t(tt))}" aria-label="${q(t(tt))}">${rzIco(k)}</button>`;
+ return `<div id="rzBar">${b('out','rz_out_tt')}<button class="rzb rzp" data-rz="pct" data-tip-text="${q(t('rz_pct_tt'))}">100 %</button>${b('in','rz_in_tt')}<span class="rzs"></span>${b('px','rz_px_tt')}${b('fit','rz_fit_tt')}</div><div id="rzHint">${t(touch?'rz_hint_t':'rz_hint')}</div>`;}
+{const st=document.createElement('style');st.textContent=`#rzBar{position:absolute;top:8px;right:8px;display:flex;align-items:center;gap:4px;padding:4px;border-radius:9px;background:rgba(12,14,18,.72);backdrop-filter:blur(4px);z-index:2}
+#rzBar .rzb{width:32px;height:32px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(255,255,255,.18);border-radius:7px;background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:transform .08s}
+#rzBar .rzb:hover{background:rgba(255,255,255,.16)}#rzBar .rzb:active{transform:scale(.9)}#rzBar .rzb svg{display:block}
+#rzBar .rzp{width:auto;min-width:62px;padding:0 6px;font:600 12px system-ui,sans-serif;font-variant-numeric:tabular-nums}#rzBar .rzs{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 2px}
+#rzHint{position:absolute;right:10px;bottom:8px;color:rgba(255,255,255,.75);font:500 11px system-ui,sans-serif;text-shadow:0 1px 2px #000;pointer-events:none;max-width:60%;text-align:right}
+#rnPrev{touch-action:none;cursor:default}#rnPrev.rzg{cursor:grab}#rnPrev.rzd{cursor:grabbing}
+@media (pointer:coarse){#rzBar .rzb{width:40px;height:40px}#rzBar .rzp{min-width:66px}}`;document.head.appendChild(st);}
+/* el lienzo de la vista previa tiene los píxeles reales de la pantalla: al 100 % se ve cada píxel del render tal cual */
+function rzInit(pv,src,W,H){const r=pv.getBoundingClientRect(),dpr=devicePixelRatio||1;pv.width=Math.max(2,Math.round(r.width*dpr));pv.height=Math.max(2,Math.round(r.height*dpr));
+ RZ.src=src;RZ.W=W;RZ.H=H;RZ.pts.clear();RZ.pin=null;rzFit(true);rzWire(pv);}
+function rzFit(quiet){const pv=$('#rnPrev');if(!pv||!RZ.W) return;RZ.fit=Math.min(pv.width/RZ.W,pv.height/RZ.H);RZ.s=RZ.fit;rzClamp();if(!quiet) rzDraw();}
+function rzClamp(){const pv=$('#rnPrev');if(!pv) return;RZ.s=clamp(RZ.s,RZ.fit,Math.max(RZ.fit,RZ_MAX));const w=RZ.W*RZ.s,h=RZ.H*RZ.s;
+ RZ.tx=w<=pv.width?(pv.width-w)/2:clamp(RZ.tx,pv.width-w,0);RZ.ty=h<=pv.height?(pv.height-h)/2:clamp(RZ.ty,pv.height-h,0);}
+function rzZoom(f,px,py){const pv=$('#rnPrev');if(!pv||!RZ.W) return;if(px==null){px=pv.width/2;py=pv.height/2;}const ix=(px-RZ.tx)/RZ.s,iy=(py-RZ.ty)/RZ.s;
+ RZ.s=clamp(RZ.s*f,RZ.fit,Math.max(RZ.fit,RZ_MAX));RZ.tx=px-ix*RZ.s;RZ.ty=py-iy*RZ.s;rzClamp();rzDraw();}
+function rzSet(s){const pv=$('#rnPrev');if(!pv) return;rzZoom(s/RZ.s);}
+function rzDraw(){if(RZ.raf) return;RZ.raf=requestAnimationFrame(()=>{RZ.raf=0;rzPaint();});}
+function rzPaint(){const pv=$('#rnPrev'),src=RZ.src;if(!pv||!src||src.width<2||!RZ.W) return;const g=pv.getContext('2d'),k=src.width/RZ.W,e=RZ.s/k;
+ g.setTransform(1,0,0,1,0,0);g.fillStyle='#0b1422';g.fillRect(0,0,pv.width,pv.height);
+ /* al acercar, sin suavizado: se ven los píxeles tal cual (para juzgar la calidad); al alejar, suavizado de calidad */
+ g.imageSmoothingEnabled=e<1;g.imageSmoothingQuality='high';g.setTransform(e,0,0,e,RZ.tx,RZ.ty);g.drawImage(src,0,0);g.setTransform(1,0,0,1,0,0);
+ const p=document.querySelector('#rzBar .rzp');if(p) p.textContent=(RZ.s>=10?Math.round(RZ.s*100):RZ.s>=1?Math.round(RZ.s*100):Math.round(RZ.s*1000)/10)+' %';
+ pv.classList.toggle('rzg',RZ.s>RZ.fit*1.001&&!pv.classList.contains('rzd'));
+ const b=document.querySelectorAll('#rzBar .rzb');b.forEach(x=>{const k2=x.dataset.rz;x.disabled=false;x.style.opacity=(k2==='out'&&RZ.s<=RZ.fit*1.001)||(k2==='in'&&RZ.s>=RZ_MAX*0.999)?'.45':'1';});}
+function rzWire(pv){if(pv._rz) return;pv._rz=1;const cp=e=>{const r=pv.getBoundingClientRect();return [(e.clientX-r.left)*pv.width/r.width,(e.clientY-r.top)*pv.height/r.height];};
+ pv.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();const [x,y]=cp(e),dy=e.deltaMode===1?e.deltaY*33:e.deltaMode===2?e.deltaY*400:e.deltaY;rzZoom(Math.pow(1.0018,-clamp(dy,-300,300)),x,y);},{passive:false});
+ pv.addEventListener('mousedown',e=>{if(e.button===1) e.preventDefault();});pv.addEventListener('auxclick',e=>{if(e.button===1) e.preventDefault();});
+ pv.addEventListener('pointerdown',e=>{if(e.button===2) return;e.preventDefault();
+  if(e.button===1){const now=performance.now();if(now-RZ.lastMid<380){RZ.lastMid=0;rzFit();try{snd('lo');}catch(x){}return;}RZ.lastMid=now;}
+  try{pv.setPointerCapture(e.pointerId);}catch(x){}RZ.pts.set(e.pointerId,cp(e));if(RZ.pts.size===2){const [a,b]=[...RZ.pts.values()];RZ.pin={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};}
+  pv.classList.add('rzd');pv.classList.remove('rzg');});
+ pv.addEventListener('pointermove',e=>{if(!RZ.pts.has(e.pointerId)) return;const o=RZ.pts.get(e.pointerId),n=cp(e);RZ.pts.set(e.pointerId,n);
+  if(RZ.pts.size>=2&&RZ.pin){const [a,b]=[...RZ.pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];RZ.tx+=m[0]-RZ.pin.m[0];RZ.ty+=m[1]-RZ.pin.m[1];if(RZ.pin.d>4) rzZoom(d/RZ.pin.d,m[0],m[1]);else{rzClamp();rzDraw();}RZ.pin={d,m};return;}
+  RZ.tx+=n[0]-o[0];RZ.ty+=n[1]-o[1];rzClamp();rzDraw();});
+ const up=e=>{RZ.pts.delete(e.pointerId);if(RZ.pts.size<2) RZ.pin=null;if(!RZ.pts.size){pv.classList.remove('rzd');rzDraw();}};pv.addEventListener('pointerup',up);pv.addEventListener('pointercancel',up);
+ pv.addEventListener('dblclick',e=>{e.preventDefault();});/* el doble clic izquierdo no encuadra (como en el resto del programa) */
+ const bar=$('#rzBar');if(bar) bar.addEventListener('click',e=>{const b=e.target.closest('[data-rz]');if(!b) return;try{snd('lo');}catch(x){}const k=b.dataset.rz;
+  if(k==='in') rzZoom(1.5);else if(k==='out') rzZoom(1/1.5);else if(k==='px') rzSet(1);else if(k==='fit') rzFit();else if(k==='pct'){if(RZ.s>RZ.fit*1.001) rzFit();else rzSet(Math.max(1,RZ.fit*1.5));}});}
+/* teclas mientras está abierta la ventana del render */
+addEventListener('keydown',e=>{const pv=$('#rnPrev');if(!pv||$('#modal').classList.contains('hidden')) return;if(e.ctrlKey||e.metaKey||e.altKey) return;if(e.target.matches?.('input,select,textarea')) return;
+ const k=e.key;let ok=true;if(k==='+'||k==='=') rzZoom(1.5);else if(k==='-'||k==='_') rzZoom(1/1.5);else if(k==='0') rzFit();else if(k==='1') rzSet(1);else ok=false;if(ok){e.preventDefault();e.stopPropagation();}},true);
+/* ===== v0.162.9: la rejilla se desvanece según la altura de la cámara y la distancia al modelo; no depende de si miras por encima o por debajo del horizonte ===== */
+function gridFadeD(){const cp=Nav.pos(),fw=Nav.fwd();let d=Nav.dist;if(SCN&&SCN.c){const dc=SCN.c.clone().sub(cp).dot(fw);if(dc>d) d=dc;}return Math.max(d,Math.min(Math.abs(cp.z)*8,60000));}
+
+/* ===== v0.162.9: la zona de sombras no se encoge alrededor de la cámara si su centro se ha quedado en el aire, pegado a ella:
+   se centra en lo primero que hay delante (o, si no hay nada, a la altura del modelo). Así la sombra no sale cortada ===== */
+const SHF={k:'',r:null};
+function shFocusFix(FO,fd){if(Nav.ortho||!LSH.b) return null;const cp=Nav.pos(),fw=Nav.fwd(),dc=LSH.b.getCenter(new V3()).sub(cp).dot(fw);if(!(dc>0)||fd>=dc*0.5) return null;
+ const k=[cp.x,cp.y,cp.z,fw.x*1e3,fw.y*1e3,fw.z*1e3].map(v=>Math.round(v)).join(',');let h0=null;if(k===SHF.k) h0=SHF.r;else{SHF.k=k;try{const rc=new THREE.Raycaster(cp.clone(),fw.clone().normalize());const h=pickHits(rc);h0=h.length?[h[0].point.clone(),h[0].distance]:null;}catch(e){h0=null;}SHF.r=h0;}
+ /* lo que se ve de verdad está mucho más lejos que el centro elegido: la zona de sombras se centra ahí */
+ if(h0&&fd<h0[1]*0.33) return h0;return null;}
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
