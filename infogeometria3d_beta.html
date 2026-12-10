@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.44-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.45-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.44 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.45 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.44', APP='infoGEOMETRIA3D';
+const VERSION='0.166.45', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -25118,6 +25118,67 @@ const gLkBtn=k=>{const on=gLk(k);return `<span class="phglk${on?' on':''}" role=
 {const _n=lkName;lkName=function(id){if(typeof id==='string'&&id.startsWith('game:')){const k=id.slice(5);return 'Minijuego · '+(k==='arena'?t('ar_t'):t('phg_'+k));}return _n.apply(this,arguments);};}
 /* el candado va dentro de la tarjeta del juego: se atiende antes que el clic de la tarjeta */
 addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-leslk^="game:"]');if(!b||!b.closest('#tray')) return;e.preventDefault();e.stopImmediatePropagation();if(BETA||arStu()) return;try{snd();}catch(x){}const id=b.dataset.leslk;S.lesLock=S.lesLock||{};S.lesLock[id]=!lesLk(id);saveS();refreshTray(true);},true);
+
+/* ===================== v0.166.45 · VENTANA FLOTANTE DE CONTROL DE LOS JUEGOS =====================
+   Una sola ventana, que se arrastra, para controlar lo que está en marcha:
+   · Física (simulación y minijuegos): Simular / Pausa / Seguir, Parar, Conservar, Enderezar (vehículo).
+     Profesor: se ve con el panel Física abierto o con algo en marcha. Alumno: solo con un juego abierto montado o en marcha.
+   · Arena de robots: Pausa, Restaurar, Mando táctil, Teclas, Pantalla completa y Salir (sustituye a sus botones fijos).
+   Recuerda dónde la dejas (una posición para Física y otra para el arena) y tiene «restaurar posición inicial».
+   La fila Simular / Parar sale del panel Física y la barra fija de la simulación (#phctl) deja de verse. */
+Object.assign(L,{
+ gw_ph:['Simulación','Simulació','Simulation'],gw_ar:['Arena de robots','Arena de robots','Robot arena'],
+ gw_drag:['<b>Mover la ventana</b><br>Arrástrala adonde no te estorbe. Recuerda el sitio.','<b>Moure la finestra</b><br>Arrossega-la on no et moleste. Recorda el lloc.','<b>Move the window</b><br>Drag it out of the way. It remembers the spot.'],
+ gw_home:['<b>Restaurar posición inicial</b><br>La ventana vuelve a su sitio de siempre.','<b>Restaurar posició inicial</b><br>La finestra torna al seu lloc de sempre.','<b>Reset position</b><br>The window goes back to its usual place.'],
+ gw_keep:['Conservar','Conservar','Keep'],gw_k_space:['Espacio','Espai','Space'],gw_paused:['En pausa','En pausa','Paused'],gw_run:['En marcha','En marxa','Running']
+});
+(()=>{const st=document.createElement('style');st.textContent=`
+#phctl{display:none!important}#arena .arbtns{display:none!important}#tray .phsim,#tray .phkeep{display:none!important}
+#gwin{position:fixed;z-index:65;display:none;flex-direction:column;gap:5px;padding:6px 7px 7px;background:rgba(36,38,42,.94);border:1px solid #4a4e55;border-radius:13px;box-shadow:0 8px 26px rgba(0,0,0,.42);color:#eceef1;font:12px/1.3 system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#gwin .gwh{display:flex;align-items:center;gap:6px;cursor:grab;min-height:18px}#gwin.drag .gwh{cursor:grabbing}
+#gwin .gwh svg.gr{width:14px;height:14px;flex:none;color:#8d939c}#gwin .gwh b{font-size:12px;letter-spacing:.02em}#gwin .gwh small{flex:1;color:#ff9a3c;font-weight:700;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;padding-left:8px}
+#gwin .gwr{display:flex;gap:5px;align-items:stretch}
+#gwin button{position:relative;min-width:40px;height:40px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 9px;border-radius:10px;border:1px solid #4a4e55;background:#33363c;color:#eceef1;font:700 12.5px system-ui,sans-serif;cursor:pointer;transition:transform .12s,background .12s;white-space:nowrap}
+#gwin button svg{width:18px;height:18px;flex:none;display:block}#gwin button:hover{background:#3d4047}#gwin button:active{transform:scale(.9)}
+#gwin button.pri{background:#ff8a2a;border-color:#ff8a2a;color:#16181c}#gwin button.pri:hover{background:#ff9a45}
+#gwin button.on{background:#ff8a2a;border-color:#ff8a2a;color:#16181c}#gwin button.x:hover{background:#c8463b}#gwin button.ic{padding:0;width:40px}
+#gwin button[disabled]{opacity:.38;cursor:default;transform:none}
+#gwin button kbd{position:absolute;right:2px;bottom:1px;font:700 8.5px/1 system-ui,sans-serif;color:inherit;opacity:.7;background:none;border:0;padding:0}
+#gwin button.tx kbd{position:static;opacity:.75;font-size:10px;padding:2px 4px;border-radius:4px;background:rgba(0,0,0,.18)}
+#gwin .gwsep{width:1px;background:#4a4e55;margin:4px 1px}
+#gwin button.hm{min-width:30px;width:30px;padding:0;background:transparent;border-color:transparent;color:#a9afb8}#gwin button.hm:hover{color:#fff;background:#3d4047}
+`;document.head.appendChild(st);})();
+const GW={el:null,ctx:null,sig:'',drag:null};
+const GW_IC={grip:'<svg class="gr" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="6" r="1.8"/><circle cx="16" cy="6" r="1.8"/><circle cx="8" cy="12" r="1.8"/><circle cx="16" cy="12" r="1.8"/><circle cx="8" cy="18" r="1.8"/><circle cx="16" cy="18" r="1.8"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3" stroke-dasharray="3 3"/><path d="M9 15l6-6M15 13.5V9h-4.5"/></svg>',
+ stop:'<svg viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2.2" fill="#ff6a5e"/></svg>',
+ keep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'};
+function gwCtx(){try{if(AR.on) return 'ar';}catch(e){}try{if(PH.run||PH.starting) return 'ph';if(!phInPanel()) return null;if(!arStu()) return 'ph';const g=App.model.game&&App.model.game.id;return g&&!gLk(g)?'ph':null;}catch(e){return null;}}
+function gwKey(c){return 'infogeo3d_gwin_'+c;}
+function gwPlace(reset){const el=GW.el,c=GW.ctx;if(!el||!c) return;let p=null;if(!reset){try{p=JSON.parse(localStorage.getItem(gwKey(c))||'null');}catch(e){}}const w=el.offsetWidth||300,h=el.offsetHeight||70;
+ if(!p){if(c==='ar'){const nar=innerWidth<760;p={x:innerWidth-w-(nar?8:12),y:nar?64:10};}else{let r={left:0,top:56,width:innerWidth};try{r=cv.getBoundingClientRect();}catch(e){}p={x:Math.max(r.left+8,Math.min(r.left+r.width-w-8,r.left+r.width/2-w/2)),y:r.top+46};}}
+ p.x=Math.max(4,Math.min(innerWidth-w-4,p.x));p.y=Math.max(4,Math.min(innerHeight-h-4,p.y));el.style.left=p.x+'px';el.style.top=p.y+'px';}
+function gwHTML(c){const kb=k=>k?`<kbd>${k}</kbd>`:'',B=(a,ic,cls,tt,k,tx)=>`<button type="button" class="${cls||''}${tx?' tx':' ic'}" data-gw="${a}" data-tip-text="${tt}">${ic}${tx?`<span>${tx}</span>`:''}${kb(k)}</button>`;
+ const head=(ti,st)=>`<div class="gwh" data-tip-text="${t('gw_drag')}">${GW_IC.grip}<b>${ti}</b><small>${st||''}</small></div>`;
+ if(c==='ar'){const p=!!AR.paused;return head(t('gw_ar'),p?t('gw_paused'):'')+`<div class="gwr">${B('pause',p?AR_IC.play:AR_IC.pause,p?'pri':'',t(p?'ar_b_play':'ar_b_pause'),'P')}${B('reset',AR_IC.reset,'',t('ar_b_reset'),'R')}<span class="gwsep"></span>${B('pad',AR_IC.pad,AR.pad?'on':'',t('ar_b_pad'))}${innerWidth<760?'':B('keys',AR_IC.keys,AR.keys?'on':'',t('ar_b_keys'))}${B('full',AR_IC.full,'',t('ar_b_full'))}${B('exit',AR_IC.exit,'x',t('ar_b_exit'),'Esc')}${B('home',GW_IC.home,'hm',t('gw_home'))}</div>`;}
+ const run=!!PH.run,pz=!!PH.paused,n=(PH.recs||[]).length,st=PH.msg||(run?t((pz?'ph_st_pause':'ph_st_run')+(n===1?'1':'')).replace('{n}',n):t('ph_st_idle'));
+ const pl=run&&!pz?B('play',PHI_.pause,'',t('ph_play_tt'),t('gw_k_space'),t('ph_pause')):B('play',PHI_.play,'pri',t('ph_play_tt'),run?t('gw_k_space'):'',run?t('ph_resume'):t('ph_play'));
+ return head(t('gw_ph'),run?(pz?t('gw_paused'):t('gw_run')):'')+`<div class="gwr">${pl}${run&&PH.veh?B('up',GW_IC.up,'',t('ph_up_tt'),'E',t('ph_up')):''}${B('reset',GW_IC.stop,'',`<b>${t('ph_reset')}</b><br>${t('ph_reset_tt')}`,'R',t('ph_reset')).replace('<button',run?'<button':'<button disabled')}${run&&!(PH.gs&&PH.gs.id)?B('keep',GW_IC.keep,'',`<b>${t('ph_keep')}</b><br>${t('ph_keep_tt')}`,'',t('gw_keep')):''}${B('home',GW_IC.home,'hm',t('gw_home'))}</div><div class="gwst" style="color:#a9afb8;font-size:11px;padding:0 2px;max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-tip-text="${String(st).replace(/"/g,'&quot;')}">${st}</div>`;}
+function gwTick(){const c=gwCtx();if(!c){if(GW.el) GW.el.style.display='none';GW.ctx=null;return;}
+ if(!GW.el){const el=document.createElement('div');el.id='gwin';document.body.appendChild(el);GW.el=el;
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-gw]');if(!b||b.disabled) return;e.preventDefault();e.stopPropagation();try{snd();}catch(x){}const a=b.dataset.gw;
+   if(a==='home'){try{localStorage.removeItem(gwKey(GW.ctx));}catch(x){}gwPlace(true);return;}
+   if(GW.ctx==='ar'){arAct(a);}else{if(a==='play') phPlay();else if(a==='reset') phStop(false);else if(a==='keep') phStop(true);else if(a==='up') phUpright();}GW.sig='';setTimeout(gwTick,30);});
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('button')) return;const r=el.getBoundingClientRect();GW.drag={dx:e.clientX-r.left,dy:e.clientY-r.top,id:e.pointerId};el.classList.add('drag');try{el.setPointerCapture(e.pointerId);}catch(x){}e.preventDefault();});
+  el.addEventListener('pointermove',e=>{const d=GW.drag;if(!d||d.id!==e.pointerId) return;const w=el.offsetWidth,h=el.offsetHeight,x=Math.max(4,Math.min(innerWidth-w-4,e.clientX-d.dx)),y=Math.max(4,Math.min(innerHeight-h-4,e.clientY-d.dy));el.style.left=x+'px';el.style.top=y+'px';});
+  const up=e=>{const d=GW.drag;if(!d||d.id!==e.pointerId) return;GW.drag=null;el.classList.remove('drag');try{localStorage.setItem(gwKey(GW.ctx),JSON.stringify({x:parseFloat(el.style.left),y:parseFloat(el.style.top)}));}catch(x){}};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  addEventListener('resize',()=>{if(GW.ctx) gwPlace(false);});}
+ const el=GW.el,first=GW.ctx!==c||el.style.display==='none';let sig=c+'|'+lang+'|'+innerWidth;
+ if(c==='ar') sig+=`|${AR.paused?1:0}${AR.pad?1:0}${AR.keys?1:0}`;else sig+=`|${PH.run?1:0}${PH.paused?1:0}${PH.veh?1:0}${PH.gs&&PH.gs.id||''}|${PH.msg||''}|${(PH.recs||[]).length}`;
+ if(sig!==GW.sig||first){GW.sig=sig;el.innerHTML=gwHTML(c);}
+ if(first){GW.ctx=c;el.style.display='flex';gwPlace(false);}}
+setInterval(gwTick,200);
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
