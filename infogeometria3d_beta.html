@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.41-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.42-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.41 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.42 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.41', APP='infoGEOMETRIA3D';
+const VERSION='0.166.42', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8366,7 +8366,7 @@ function toolOpts(){const T=Tools.cur,tl=App.tool,o=[];if(App.mode!=='edit') ret
  if(tl==='arrp') axes(T.axis,null,t('o_axis'));if(tl==='secplane'){const ln=T.axLock&&T.lockN?T.lockN:null;axes(ln?(Math.abs(ln.x)>.99?'x':Math.abs(ln.y)>.99?'y':Math.abs(ln.z)>.99?'z':null):null,null,t('o_plane'));o.push({k:'↓',l:t('sec_flip'),fn:key('ArrowDown'),tip:t('sec_flip_tt')});info('Mayús',t('o_sec_lock'));}
  if(tl==='xtaper'||tl==='xtwist') xtOpts(T,tl,o);
  if(tl==='arrpath') tog('↓',t('o_follow'),T.follow,key('ArrowDown'),t('o_tt_follow'));
- if(tl==='ffd'&&T.g){axes(T.ax,null,t('o_axis'));}
+ if(tl==='ffd'&&T.g){axes(T.ax,null,t('o_axis'));}if(tl==='ffd'&&T.O&&!T.g){info('Ctrl',t('o_ffd_add'));info(t('o_win'),t('o_ffd_win'));info('Ctrl+Z',t('o_ffd_undo'));info('Enter',t('o_finish'));}
  if(tl==='fillet'||tl==='chamfer'||tl==='offset') info(t('o_dbl'),t('o_repeat'));
  if(tl==='offset') info('Ctrl',t('o_chain'));
  if(tl==='mirror'){info(t('o_space'),t('o_trace'));}
@@ -9669,10 +9669,10 @@ function gzCommit(M,rot,mirror){const T=Tools.list.gizmo3,copy=!!T.copy&&!gzXL()
  if(k1===k0){G3.key=k1;if(!copy||lcp){/* (copia de geometría suelta: lo cogido es la copia, que está en el sitio nuevo) */if(!mirror||lcp) G3.C=MX.ap(M,G3.C);if(rot&&!G3.world) G3.ax=G3.ax.map(v=>MX.dir(M,v).normalize());}G3.bc=null;G3.settle=4;}
  try{setHint();}catch(e){}D();}
 const G3LOCK=o=>o?'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V7.6a3.5 3.5 0 0 1 6.9-.9"/></svg>':'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg>';
-function gz3Frame(){const on=App.tool==='gizmo3'&&App.mode==='edit'&&(Sel.size()>0||!!secGz())&&!(typeof PH!=='undefined'&&PH.run),w=G3.el;if(!on||G3.drag) G3.cfg=false;
+function gz3Frame(){const on=((App.tool==='gizmo3'&&App.mode==='edit'&&(Sel.size()>0||!!secGz()))||!!ffdGz())&&!(typeof PH!=='undefined'&&PH.run),w=G3.el;if(!on||G3.drag) G3.cfg=false;
  if(!on){if(G3.arr) gaEnd(false);if(w&&w.style.display!=='none') w.style.display='none';if(G3.drag&&App.tool!=='gizmo3') G3.drag=null;if(!Sel.size()) G3.key='';return;}
  const el=gzEl(),g=G3.drag;
- if(!g){const k=JSON.stringify(selSnap())+(secGz()?'|sec'+SEC.sel:'');G3.fr++;if(k!==G3.key){G3.key=k;gzReset();}
+ if(!g){const k=JSON.stringify(selSnap())+(secGz()?'|sec'+SEC.sel:'')+(ffdGz()?'|ffd'+[...ffdGz().selP].join(','):'');G3.fr++;if(k!==G3.key){G3.key=k;gzReset();}
   else if(G3.settle>0){if(--G3.settle===0){const c=gzCenter();G3.bc=c?c.clone():null;}}
   else if(G3.fr%10===0){/* la pieza ha cambiado por otra vía (deshacer, otra orden): el gizmo vuelve a su centro */const c=gzCenter();if(c&&G3.bc&&c.distanceTo(G3.bc)>1e-4*(1+c.length())) gzReset();else if(c&&!G3.bc) G3.bc=c.clone();}}
  let C=G3.C,ax=G3.ax;if(!C||!ax){el.style.display='none';return;}
@@ -9765,7 +9765,7 @@ function gzExtCommit(M){const F=gzExtF();if(!F) return;const d=Math.round((M[12]
 if(PROF.on()) try{window.__G3={G3,gzLoose,gzExtF,gzExtOn,gzCommit,gzExtCommit,gzFaceAx};}catch(e){}
 
 /* el gizmo se dibuja con su propio reloj: la escena 3D solo se repinta cuando cambia, y el gizmo (botones, candado, moverlo solo) tiene que responder al instante */
-(function g3Loop(){requestAnimationFrame(g3Loop);try{if(App.tool==='gizmo3'||(G3.el&&G3.el.style.display!=='none')) gz3Frame();}catch(e){}})();
+(function g3Loop(){requestAnimationFrame(g3Loop);try{if(App.tool==='gizmo3'||(G3.el&&G3.el.style.display!=='none')||ffdGz()) gz3Frame();}catch(e){}})();
 
 /* ===== v0.113.0 · matrices desde el gizmo: doble clic en flecha (lineal), plano (rectangular) o aro (polar) ===== */
 function gaMs(A){const out=[];if(A.ty==='pol'){const st=Math.PI*2/A.n;for(let i=1;i<A.n;i++) out.push(MX.about(MX.R(A.ax0[A.k],st*i),A.C0));return out;}
@@ -10093,10 +10093,10 @@ function enFlags(L){const by=(k)=>{const M=new Map();for(const e of L){const v=k
  for(const e of L){e.fl=[];if(e.huella&&H.get(e.huella).size>1) e.fl.push('dup');if((e.cods||[]).some(c=>c!==e.cod)) e.fl.push('cod');if(e.dev&&D.get(e.dev).size>1) e.fl.push('dev');if((e.min||0)<5) e.fl.push('fast');}}
 async function enRead(files){let bad=0;for(const f of files){if(!/\.json$/i.test(f.name)){continue;}try{const d=JSON.parse(await f.text());if(d.format!=='INFOGEO3D'||!d.model||!d.entrega) throw 0;const e=d.entrega;EN_.list=EN_.list.filter(x=>!(x.cod===e.cod&&x.tarea===e.tarea&&x.fecha===e.fecha));EN_.list.push({...e,file:f.name,d});}catch(x){bad++;}}
  enFlags(EN_.list);EN_.list.sort((a,b)=>String(a.tarea).localeCompare(String(b.tarea))||String(a.cod).localeCompare(String(b.cod),undefined,{numeric:true})||String(a.fecha).localeCompare(String(b.fecha)));if(bad) toast(enT('bad').replace('{n}',bad));enInboxDraw();}
-function enInboxDraw(){const o=document.getElementById('enov');if(!o) return;const g=o.querySelector('.grid');if(!g) return;for(const e of EN_.list){const q=enSplit(e.cod);e.grp=q.g;e.nom=q.n;}const ts=[...new Set(EN_.list.map(e=>e.tarea))],gs=[...new Set(EN_.list.map(e=>e.grp).filter(Boolean))].sort(),L=EN_.list.filter(e=>(!EN_.fil||e.tarea===EN_.fil)&&(!EN_GF.v||e.grp===EN_GF.v)).sort((a,b)=>String(a.grp||'~').localeCompare(String(b.grp||'~'),'es')||String(a.nom).localeCompare(String(b.nom),'es',{sensitivity:'base'})||String(a.tarea).localeCompare(String(b.tarea),'es')||String(a.fecha).localeCompare(String(b.fecha)));
+function enInboxDraw(){const o=document.getElementById('enov');if(!o) return;const g=o.querySelector('.grid');if(!g) return;for(const e of EN_.list){const q=enSplit(e.cod);e.grp=q.g;e.nom=q.n;}const ts=[...new Set(EN_.list.map(e=>e.tarea))],gs=[...new Set(EN_.list.map(e=>e.grp).filter(Boolean))].sort(),L=EN_.list.filter(e=>(!EN_.fil||e.tarea===EN_.fil)&&(!EN_GF.v||e.grp===EN_GF.v)).sort(enSortFn());
  {const gsel=o.querySelector('#en_gfil');if(gsel) gsel.innerHTML=`<option value="">${enT('allgrp')}</option>`+gs.map(x=>`<option${EN_GF.v===x?' selected':''}>${enEsc(x)}</option>`).join('');}
  const sel=o.querySelector('#en_fil');sel.innerHTML=`<option value="">${enT('all')}</option>`+ts.map(x=>`<option${EN_.fil===x?' selected':''}>${enEsc(x)}</option>`).join('');o.querySelector('#en_n').textContent=enT('n').replace('{n}',L.length);
- g.innerHTML=L.length?L.map((e,i)=>{const dt=new Date(e.fecha),ds=isNaN(dt)?'':dt.toLocaleDateString()+' '+dt.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});return `<div class="card" data-i="${EN_.list.indexOf(e)}" title="${enT('open')}">${e.thumb?`<img src="${e.thumb}">`:'<img>'}<div class="tx"><div class="cd">${enEsc(e.nom||e.cod)}</div>${e.grp?`<small><b>${enEsc(e.grp)}</b></small>`:''}<small>${enEsc(e.tarea)}</small><small>${ds}</small><small>${e.min||0} ${enT('min')} · ${e.ops||0} ${enT('ops')}</small>${e.fl.length?`<div class="fl">${e.fl.map(f=>`<i style="background:${EN_FC[f]}" title="${enT('f_'+f)}${f==='cod'?': '+enEsc((e.cods||[]).join(', ')):''}"></i>`).join('')}</div>`:''}</div></div>`;}).join(''):`<div class="emp">${enT('drop')}</div>`;}
+ g.innerHTML=L.length?L.map((e,i)=>{const dt=new Date(e.fecha),ds=isNaN(dt)?'':dt.toLocaleDateString()+' '+dt.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});return `<div class="card" data-i="${EN_.list.indexOf(e)}" title="${enT('open')}"><button class="del" data-tip-text="${t('en_del_tt').replace(/"/g,'&quot;')}">${EN_DELIC}</button>${e.thumb?`<img src="${e.thumb}">`:'<img>'}<div class="tx"><div class="cd">${enEsc(e.nom||e.cod)}</div>${e.grp?`<small><b>${enEsc(e.grp)}</b></small>`:''}<small>${enEsc(e.tarea)}</small><small>${ds}</small><small>${e.min||0} ${enT('min')} · ${e.ops||0} ${enT('ops')}</small>${e.fl.length?`<div class="fl">${e.fl.map(f=>`<i style="background:${EN_FC[f]}" title="${enT('f_'+f)}${f==='cod'?': '+enEsc((e.cods||[]).join(', ')):''}"></i>`).join('')}</div>`:''}</div></div>`;}).join(''):`<div class="emp">${enT('drop')}</div>`;}
 function enInbox(){const o=enOpen(`<h2>${EN_IC.inbox}${enT('inbox')}</h2><div class="bar">${enCfg().gas?`<button class="b pri" id="en_gl">${enT('g_load')}</button>`:''}<button class="b${enCfg().gas?'':' pri'}" id="en_dir">${enT('load_dir')}</button><button class="b" id="en_fls">${enT('load_files')}</button><select id="en_fil"></select><select id="en_gfil"></select><span id="en_n"></span><span class="sp"></span><button class="b" id="en_how">${enT('how')}</button><button class="b" id="en_cfg">${enT('cfg')}</button><button class="b" id="en_x">${enT('close')}</button></div>
  <div class="how" id="en_howp" style="display:${EN_.list.length?'none':'block'}"><p>${enT('how1')}</p><p>${enT('how2')}</p><p>${enT('how3')}</p><p>${enT('how4')}</p><p>${enT('how5')}</p></div><div class="grid"></div>
  <div class="lg"><b>${enT('legend')}:</b>${Object.keys(EN_FC).map(f=>`<span><i style="background:${EN_FC[f]}"></i>${enT('f_'+f)}</span>`).join('')}</div><input type="file" id="en_i1" webkitdirectory multiple style="display:none"><input type="file" id="en_i2" accept=".json" multiple style="display:none">`,true);
@@ -24580,6 +24580,117 @@ try{if(!S.ffdDef2){S.ffdDef2=1;if(Array.isArray(S.ffdN)&&S.ffdN.join()==='3,3,3'
 /* v0.166.41 · peralte de −300 % a 300 % (0 en el centro; en negativo, invertido) y su fila siempre a la vista, apagada hasta que la curva tiene barrido */
 Object.assign(L,{tt_spw_bank:['<b>Peralte</b><br>Inclina el barrido en las curvas, como una carretera o un circuito.<br>0 %: plano · 100 %: natural, hacia dentro (el lado de dentro baja y el de fuera sube) · hasta 300 %: exagerado.<br>En negativo, peralte invertido: se inclina hacia fuera.','<b>Peralt</b><br>Inclina l\'escombrat en les corbes, com una carretera o un circuit.<br>0 %: pla · 100 %: natural, cap a dins · fins a 300 %: exagerat.<br>En negatiu, peralt invertit: s\'inclina cap a fora.','<b>Banking</b><br>Tilts the sweep on curves, like a road or a race track.<br>0 %: flat · 100 %: natural, inwards · up to 300 %: exaggerated.<br>Negative: reversed banking, it tilts outwards.'],
  tt_spw_bank_off:['<b>Peralte</b> (apagado)<br>Se enciende cuando la curva tiene un barrido: dibuja un perfil y haz el barrido a lo largo de esta curva.','<b>Peralt</b> (apagat)<br>S\'encén quan la corba té un escombrat: dibuixa un perfil i fes l\'escombrat al llarg d\'esta corba.','<b>Banking</b> (off)<br>It turns on once the curve has a sweep: draw a profile and sweep it along this curve.']});
+
+/* ===================== v0.166.42 · BANDEJA DE ENTREGAS: MINIATURA FIJA, ORDENAR, BORRAR Y DESPLAZAMIENTO =====================
+   · La tarjeta ya no se levanta al pasar el ratón (parecía que la miniatura se ampliaba): solo se marca su borde.
+   · «Ordenar»: por grupo y nombre, por nombre, por fecha (lo último arriba), por tarea o por minutos trabajados. Se recuerda.
+   · Papelera en cada tarjeta: primer clic, la pide confirmar; segundo clic, la borra. Las del buzón de Google van a la papelera
+     de tu Drive (hace falta el buzón 1.4); las cargadas desde carpeta o archivos solo se quitan de la lista.
+   · La rejilla ocupa toda la ventana y se desplaza con la rueda, la barra lateral o el dedo, como un documento. */
+Object.assign(L,{en_sort:['Ordenar','Ordenar','Sort'],en_s_grp:['Por grupo y nombre','Per grup i nom','By group and name'],en_s_nom:['Por nombre','Per nom','By name'],
+ en_s_new:['Lo último primero','L\'últim primer','Newest first'],en_s_old:['Lo primero primero','El primer primer','Oldest first'],en_s_task:['Por tarea','Per tasca','By task'],en_s_min:['Por minutos trabajados','Per minuts treballats','By minutes worked'],
+ en_del_tt:['<b>Borrar esta entrega</b><br>Primer clic: pide confirmar. Segundo clic: la borra.<br>Las del buzón de Google van a la papelera de tu Drive (de ahí se pueden recuperar 30 días).','<b>Esborrar esta entrega</b><br>Primer clic: demana confirmar. Segon clic: l\'esborra.<br>Les del bústia de Google van a la paperera del teu Drive (d\'allí es poden recuperar 30 dies).','<b>Delete this submission</b><br>First click: asks to confirm. Second click: deletes it.<br>Mailbox submissions go to your Drive bin (recoverable for 30 days).'],
+ en_del_ok:['Entrega borrada: {n}','Entrega esborrada: {n}','Submission deleted: {n}'],en_del_q:['¿Borrar?','Esborrar?','Delete?'],
+ en_del_old:['El buzón aún no sabe borrar: pega en Apps Script el buzón 1.4 y vuelve a implementarlo (misma dirección).','La bústia encara no sap esborrar: apega en Apps Script la bústia 1.4 i torna a implementar-la (mateixa adreça).','The mailbox cannot delete yet: paste mailbox 1.4 into Apps Script and redeploy it (same address).'],
+ en_del_err:['No se ha podido borrar ({e})','No s\'ha pogut esborrar ({e})','Could not delete ({e})'],en_sort_tt:['<b>Ordenar</b> las tarjetas de la bandeja.','<b>Ordenar</b> les targetes de la safata.','<b>Sort</b> the cards in the inbox.']});
+const EN_SO=['grp','nom','new','old','task','min'];
+function enSortKey(){try{const v=localStorage.getItem('infogeo3d_ensort');return EN_SO.includes(v)?v:'grp';}catch(e){return 'grp';}}
+function enSortFn(){const k=enSortKey(),cs=(x,y)=>String(x||'~').localeCompare(String(y||'~'),'es',{sensitivity:'base',numeric:true}),nm=(a,b)=>cs(a.nom||a.cod,b.nom||b.cod),fe=(a,b)=>String(a.recibido||a.fecha).localeCompare(String(b.recibido||b.fecha));
+ if(k==='nom') return (a,b)=>nm(a,b)||cs(a.grp,b.grp)||fe(a,b);
+ if(k==='new') return (a,b)=>fe(b,a);
+ if(k==='old') return (a,b)=>fe(a,b);
+ if(k==='task') return (a,b)=>cs(a.tarea,b.tarea)||cs(a.grp,b.grp)||nm(a,b)||fe(a,b);
+ if(k==='min') return (a,b)=>(+b.min||0)-(+a.min||0)||nm(a,b);
+ return (a,b)=>cs(a.grp,b.grp)||nm(a,b)||cs(a.tarea,b.tarea)||fe(a,b);}
+{const st=document.createElement('style');st.textContent=`#enov .card:hover{transform:none!important}
+#enov .card{position:relative;padding:0!important;width:auto!important;max-height:none!important;box-shadow:none!important}#enov .card .del{all:unset;box-sizing:border-box;position:absolute;top:6px;right:6px;height:26px;min-width:26px;padding:0 5px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:rgba(20,22,26,.72);color:#e8eaee;cursor:pointer;opacity:0;transition:opacity .12s,transform .08s,background .12s;font:700 12px/1 system-ui,sans-serif}
+#enov .card:hover .del,#enov .card .del.arm{opacity:1}#enov .card .del:hover{background:rgba(20,22,26,.92)}#enov .card .del:active{transform:scale(.88)}#enov .card .del.arm{background:#c9372c;color:#fff;padding:0 8px}
+#enov .card .del svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:none){#enov .card .del{opacity:.85}}
+#enov .box.wide .grid{min-height:0;grid-auto-rows:max-content;overscroll-behavior:contain;scrollbar-gutter:stable}`;document.head.appendChild(st);}
+const EN_DELIC='<svg viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
+{const I0=enInbox;enInbox=function(){const r=I0.apply(this,arguments);try{const o=document.getElementById('enov');if(!o) return r;
+  const gf=o.querySelector('#en_gfil');if(gf&&!o.querySelector('#en_sort')){const s=document.createElement('select');s.id='en_sort';s.setAttribute('data-tip-text',t('en_sort_tt'));s.innerHTML=EN_SO.map(k=>`<option value="${k}"${enSortKey()===k?' selected':''}>${t('en_sort')}: ${t('en_s_'+k)}</option>`).join('');gf.after(s);
+   s.onchange=()=>{try{localStorage.setItem('infogeo3d_ensort',s.value);}catch(e){}try{snd();}catch(e){}enInboxDraw();};}
+  const g=o.querySelector('.grid');if(g&&!g._del){g._del=1;g.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('.del');if(!b) return;e.stopPropagation();e.preventDefault();const c=b.closest('.card'),it=c&&EN_.list[+c.dataset.i];if(!it) return;
+    if(!b.classList.contains('arm')){for(const x of g.querySelectorAll('.del.arm')){x.classList.remove('arm');x.innerHTML=EN_DELIC;}b.classList.add('arm');b.innerHTML=EN_DELIC+'<span style="margin-left:5px">'+t('en_del_q')+'</span>';try{snd('lo');}catch(x){}clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('arm');b.innerHTML=EN_DELIC;},3500);return;}
+    clearTimeout(b._t);const nm=(it.nom||it.cod||'')+(it.tarea?' · '+it.tarea:'');
+    if(it.gid){b.style.pointerEvents='none';b.style.opacity='.5';let res=null,er='';try{res=await enGas({accion:'borrar',clave:enLS('infogeo3d_gaskey')||'',id:it.gid});if(!res||!res.ok) er=(res&&res.error)||'?';}catch(x){er=(x&&x.name==='AbortError')?'tiempo':'red';}
+     if(er){b.style.pointerEvents='';b.style.opacity='';b.classList.remove('arm');b.innerHTML=EN_DELIC;toast(er==='accion'?t('en_del_old'):t('en_del_err').replace('{e}',er));return;}}
+    EN_.list=EN_.list.filter(x=>x!==it);try{enFlags(EN_.list);}catch(x){}try{snd();}catch(x){}toast(t('en_del_ok').replace('{n}',nm));enInboxDraw();},true);}
+ }catch(e){console.warn('en185',e);}return r;};}
+try{window.__EN={get list(){return EN_.list;},set list(v){EN_.list=v;},draw:()=>enInboxDraw(),open:()=>enInbox(),flags:l=>enFlags(l)};}catch(e){}
+
+/* ===================== v0.166.42 · DEFORMACIÓN LIBRE: SESIÓN, VARIOS PUNTOS Y GIZMO =====================
+   · La jaula ya no salta al soltar: mientras dura la deformación, la pieza se recalcula siempre desde su forma de partida
+     con todos los puntos movidos (en el historial queda un solo paso). Termina con Enter, Esc o al cambiar de herramienta.
+   · Clic en un punto: lo coge (se suelta con otro clic o al dejar de arrastrar) · Ctrl + clic: suma o quita puntos ·
+     arrastrar en vacío: ventana · clic en vacío: no queda ninguno elegido.
+   · Con uno o más puntos elegidos aparece el Gizmo 3D en su centro: los mueve, los gira y los escala a la vez.
+   · Ctrl + Z, dentro de la deformación: deshace el último movimiento de puntos. */
+Object.assign(L,{h_ffd1:['Deformación libre: clic en un punto y muévelo (clic o soltar para dejarlo) · Ctrl+clic: sumar puntos · arrastrar en vacío: ventana · con puntos elegidos, el gizmo los mueve, gira o escala · Ctrl+Z: deshacer el último · Enter: terminar','Deformació lliure: clic en un punt i mou-lo (clic o soltar per a deixar-lo) · Ctrl+clic: sumar punts · arrossegar en buit: finestra · amb punts triats, el gizmo els mou, gira o escala · Ctrl+Z: desfer l\'últim · Enter: acabar','Free-form deform: click a point and move it (click or release to drop) · Ctrl+click: add points · drag on empty space: window · with points picked, the gizmo moves, turns or scales them · Ctrl+Z: undo the last one · Enter: finish'],
+ tt_ffd:['<b>Deformación libre (FFD)</b><br>Una caja de puntos rodea la pieza (2 × 2 × 3 de entrada; en el panel eliges cuántos en cada eje). Mueve un punto y la pieza se deforma con suavidad hacia él.<br>Elige varios puntos (Ctrl + clic o ventana) y muévelos, gíralos o escálalos con el gizmo.','<b>Deformació lliure (FFD)</b><br>Una caixa de punts envolta la peça (2 × 2 × 3 d\'entrada; al panell tries quants en cada eix). Mou un punt i la peça es deforma amb suavitat cap a ell.<br>Tria diversos punts (Ctrl + clic o finestra) i mou-los, gira\'ls o escala\'ls amb el gizmo.','<b>Free-form deform (FFD)</b><br>A box of points surrounds the object (2 × 2 × 3 by default; choose how many per axis in the panel). Move a point and the object follows smoothly.<br>Pick several points (Ctrl + click or window) and move, turn or scale them with the gizmo.'],
+ o_ffd_add:['sumar o quitar puntos','sumar o llevar punts','add or remove points'],o_ffd_win:['elegir puntos','triar punts','pick points'],o_ffd_undo:['deshacer el último punto','desfer l\'últim punt','undo the last point']});
+function ffdIJK(T,id){const n=T.N,k=id%n[2],j=Math.floor(id/n[2])%n[1],i=Math.floor(id/(n[1]*n[2]));return [i,j,k];}
+function ffdGz(){try{const T=Tools.list.ffd;return (App.tool==='ffd'&&App.mode==='edit'&&T.O&&T.selP&&T.selP.size&&!T.g&&!T.wb)?T:null;}catch(e){return null;}}
+function ffdCtr(T){const c=new V3();let k=0;for(const id of T.selP){c.add(T.pt(...ffdIJK(T,id)));k++;}return k?c.multiplyScalar(1/k):null;}
+(function(){const T=Tools.list.ffd,H=()=>App.hist,zeros=()=>T.C.map(()=>[0,0,0]),cp=C=>C.map(c=>c.slice());
+ T.selP=new Set();T.hist=[];T.ses=null;T.O0=null;T.opened=false;T.wb=null;T.dn=null;T.gzDrag=null;
+ const ST0=T.start;T.start=function(){if(this.O&&this.opened){try{this.commitSes();}catch(e){console.warn('ffd',e);}}this.selP=new Set();this.hist=[];this.ses=null;this.O0=null;this.opened=false;this.wb=null;this.dn=null;this.gzDrag=null;return ST0.apply(this,arguments);};
+ const SU0=T.setup;T.setup=function(){const r=SU0.apply(this,arguments);if(r){this.O0=this.O;this.selP=new Set();this.hist=[];this.ses=null;this.opened=false;this.gzDrag=null;}return r;};
+ T.params=function(){return {A:this.O0||this.O,b:[a3(this.B[0]),a3(this.B[1])],n:this.N,C:this.C.map(c=>c.map(v=>Math.round(v*100)/100))};};
+ T.o0ok=function(){const m=App.model,O=this.O0;if(!O) return false;if((O.i||[]).length) return O.i.every(id=>m.ins.has(id));return (O.f||[]).length>0&&O.f.every(id=>m.f.has(id));};
+ T.selO0=function(){const m=App.model,O=this.O0;if(!O) return;try{if((O.i||[]).length) Sel.apply({i:O.i},'replace');else{const E=new Set();for(const id of O.f) for(const x of m.f.get(id).edges) E.add(x);Sel.apply({f:O.f,e:[...E]},'replace');}}catch(e){}};
+ /* la pieza vuelve a su forma de partida (se deshace el paso de esta deformación), para recalcularla con los puntos nuevos */
+ T.reopen=function(){if(this.opened) return;const h=H();if(this.ses&&h.u[h.u.length-1]===this.ses.it){h.undo();h.r.pop();Sel.clear();}this.ses=null;this.O=this.O0;this.opened=true;};
+ T.commitSes=function(){const h=H();if(!this.opened) this.reopen();clearPreview();this._lk='';const p=this.params(),mv=p.C.some(c=>Math.abs(c[0])>0.05||Math.abs(c[1])>0.05||Math.abs(c[2])>0.05);this.opened=false;
+  if(!mv){this.ses=null;this.selO0();return;}
+  let ok=h.exec('ffd',p);if(ok===false&&this.hist.length){this.C=this.hist.pop();const p2=this.params();if(p2.C.some(c=>c.some(v=>Math.abs(v)>0.05))) ok=h.exec('ffd',p2);else{this.ses=null;this.selO0();return;}}
+  if(ok===false){this.ses=null;this.C=zeros();this.selO0();return;}
+  this.ses={it:h.u[h.u.length-1]};const m=App.model,last=m._last;PROU.after();if(!Sel.size()&&last&&last.length&&last.every(id=>m.f.has(id))){const E=new Set();for(const id of last) for(const x of m.f.get(id).edges) E.add(x);Sel.apply({f:last,e:[...E]},'replace');}m._last=null;const O=selObjects()[0];if(O) this.O=O;};
+ /* deshecho o cambiado desde fuera (botón Deshacer, otra orden): la jaula vuelve a la pieza tal como está */
+ T.lost=function(){if(!this.O||this.opened||!this.ses) return;const h=H();if(h.u[h.u.length-1]===this.ses.it) return;this.ses=null;this.hist=[];if(this.o0ok()){this.O=this.O0;this.C=zeros();}else this.start();};
+ T.drop=function(){const id=this.id(...this.g),c=this.C[id],c0=this.c0;this.g=null;this.ax=null;this.dn=null;if(Math.abs(c[0]-c0[0])+Math.abs(c[1]-c0[1])+Math.abs(c[2]-c0[2])<0.05) this.hist.pop();this.commitSes();try{snd();}catch(e){}};
+ const DN0=T.down;T.down=function(e,inf){if(!this.O) return DN0.call(this,e,inf);this.lost();if(!this.O) return DN0.call(this,e,inf);
+  if(this.g){this.drop();return 'next';}
+  const h=this.hot(e);if(!h){this.wb={x0:e.clientX,y0:e.clientY,x1:e.clientX,y1:e.clientY,add:e.ctrlKey||e.metaKey};return null;}
+  const id=this.id(...h);if(e.ctrlKey||e.metaKey){this.selP.has(id)?this.selP.delete(id):this.selP.add(id);try{snd();}catch(x){}D();return null;}
+  this.selP=new Set([id]);this.reopen();this.hist.push(cp(this.C));this.g=h;this.g0=this.pt(...h);this.c0=this.C[id].slice();this.ax=null;this.dn={x:e.clientX,y:e.clientY};try{snd();}catch(x){}
+  PROU.live(this,'ffd',this.params());return 'next';};
+ const MV0=T.move;T.move=function(e){if(this.wb){this.wb.x1=e.clientX;this.wb.y1=e.clientY;D();return;}return MV0.apply(this,arguments);};
+ T.up=function(e){if(this.wb){const w=this.wb;this.wb=null;if(Math.abs(w.x1-w.x0)<4&&Math.abs(w.y1-w.y0)<4){if(!w.add) this.selP=new Set();D();return;}
+   const r=cv.getBoundingClientRect(),xa=Math.min(w.x0,w.x1)-r.left,xb=Math.max(w.x0,w.x1)-r.left,ya=Math.min(w.y0,w.y1)-r.top,yb=Math.max(w.y0,w.y1)-r.top,S2=w.add?new Set(this.selP):new Set(),n=this.N;
+   for(let i=0;i<n[0];i++) for(let j=0;j<n[1];j++) for(let k=0;k<n[2];k++){const s=scr(this.pt(i,j,k));if(s&&s.x>=xa&&s.x<=xb&&s.y>=ya&&s.y<=yb) S2.add(this.id(i,j,k));}
+   this.selP=S2;try{snd();}catch(x){}D();return;}
+  if(this.g&&this.dn&&Math.hypot(e.clientX-this.dn.x,e.clientY-this.dn.y)>6) this.drop();};
+ T.enter=function(){if(!this.O) return false;if(this.wb){this.wb=null;D();return true;}if(this.g){const id=this.id(...this.g);this.C[id]=this.c0;this.g=null;this.dn=null;this.hist.pop();this.commitSes();return true;}this.start();return true;};
+ const PV0=T.preview;T.preview=function(){this.lost();const pv=PV0.apply(this,arguments);if(pv&&pv.grips&&this.selP&&this.selP.size) pv.grips.forEach((gr,ix)=>{if(this.selP.has(ix)) gr.col='#ff9127';});return pv;};
+ T.gzApply=function(M){const d=this.gzDrag;if(!d) return;for(const [id,P0] of d.P0){const P1=MX.ap(M,P0),c0=d.c0.get(id);this.C[id]=[c0[0]+P1.x-P0.x,c0[1]+P1.y-P0.y,c0[2]+P1.z-P0.z];}};
+})();
+/* ventana de selección de puntos */
+{const DO0=drawOverlay;drawOverlay=function(){DO0.apply(this,arguments);try{const T=Tools.list.ffd,w=T.wb;if(App.tool!=='ffd'||!w) return;const g=OV.ctx,r=cv.getBoundingClientRect(),x=Math.min(w.x0,w.x1)-r.left,y=Math.min(w.y0,w.y1)-r.top,W=Math.abs(w.x1-w.x0),Hh=Math.abs(w.y1-w.y0);
+ g.save();g.setLineDash([5,4]);g.lineWidth=1.3;g.strokeStyle='#ff9127';g.fillStyle='rgba(255,145,39,.08)';g.fillRect(x,y,W,Hh);g.strokeRect(x+.5,y+.5,W,Hh);g.restore();}catch(e){}};}
+/* el gizmo sobre los puntos elegidos */
+{const G0=gzCenter;gzCenter=function(){const T=ffdGz();if(T) return ffdCtr(T);return G0.apply(this,arguments);};}
+{const A0=gzAxes;gzAxes=function(){if(ffdGz()) return [AXES.x.clone(),AXES.y.clone(),AXES.z.clone()];return A0.apply(this,arguments);};}
+{const M0=gmDo;gmDo=function(g){if(ffdGz()) return null;return M0.apply(this,arguments);};}
+{const R0=gmRot;gmRot=function(g,a){if(ffdGz()){g.rs=null;return a;}return R0.apply(this,arguments);};}
+{const A1=gaStart;gaStart=function(){if(ffdGz()) return;return A1.apply(this,arguments);};}
+{const D1=gzDrop;gzDrop=function(){if(ffdGz()) return;return D1.apply(this,arguments);};}
+{const C1=gzCommit;gzCommit=function(M){const T=ffdGz();if(!T) return C1.apply(this,arguments);T.gzApply(M);T.gzDrag=null;T.commitSes();G3.bc=null;G3.settle=4;G3.key='';try{snd();}catch(x){}D();};}
+{const F5=gz3Frame;gz3Frame=function(){const T=ffdGz(),g=G3.drag;
+ if(T){if(g&&!T.gzDrag){T.reopen();T.hist.push(T.C.map(c=>c.slice()));const P0=new Map(),c0=new Map();for(const id of T.selP){P0.set(id,T.pt(...ffdIJK(T,id)));c0.set(id,T.C[id].slice());}T.gzDrag={P0,c0};}
+  if(g&&g.M&&g.moved&&!g.solo){g.Md=g.M;T.gzApply(g.M);PROU.live(T,'ffd',T.params());}
+  if(!g&&T.gzDrag){/* se soltó sin mover (o se canceló): todo como estaba */for(const [id,c] of T.gzDrag.c0) T.C[id]=c.slice();T.gzDrag=null;T.hist.pop();T.commitSes();}}
+ else{try{const Tf=Tools.list.ffd;if(Tf.gzDrag&&!G3.drag){for(const [id,c] of Tf.gzDrag.c0) Tf.C[id]=c.slice();Tf.gzDrag=null;Tf.hist.pop();if(Tf.O) Tf.commitSes();}}catch(e){}}
+ const r=F5.apply(this,arguments);try{if(G3.el) G3.el.classList.toggle('ffdgz',!!T);}catch(x){}return r;};}
+{const st=document.createElement('style');st.textContent='#gz3.ffdgz .gzb,#gz3.ffdgz .dml{display:none!important}';document.head.appendChild(st);}
+/* Ctrl + Z (y el botón Deshacer) dentro de la deformación: el último movimiento de puntos */
+function ffdUndo(){try{const T=Tools.list.ffd;if(App.tool!=='ffd'||!T.O) return false;if(T.g||T.wb||G3.drag) return true;T.lost();if(!T.O||!T.hist.length) return false;T.reopen();T.C=T.hist.pop();T.commitSes();try{snd('lo');}catch(x){}D();return true;}catch(x){console.warn('ffdz',x);return false;}}
+{const U0=doUndo;doUndo=function(){if(ffdUndo()) return;return U0.apply(this,arguments);};try{if(typeof ACT!=='undefined'&&ACT.undo){const U1=ACT.undo;ACT.undo=function(){if(ffdUndo()) return;return U1.apply(this,arguments);};}}catch(e){}}
+try{window.__FFD={T:()=>Tools.list.ffd,gz:()=>ffdGz(),ijk:(T,id)=>ffdIJK(T,id)};}catch(e){}
+/* cambiar de herramienta a mitad de un movimiento: la pieza se queda deformada como se veía */
+{const ST1=setTool;setTool=function(name){try{const T=Tools.list.ffd;if(App.tool==='ffd'&&name!=='ffd'&&T.O){if(T.g){const id=T.id(...T.g);T.g=null;T.dn=null;}if(T.wb) T.wb=null;if(T.opened) T.commitSes();}}catch(e){console.warn('ffd',e);}return ST1.apply(this,arguments);};}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
