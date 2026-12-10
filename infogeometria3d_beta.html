@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.45-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.46-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.45 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.46 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.45', APP='infoGEOMETRIA3D';
+const VERSION='0.166.46', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -25179,6 +25179,76 @@ function gwTick(){const c=gwCtx();if(!c){if(GW.el) GW.el.style.display='none';GW
  if(sig!==GW.sig||first){GW.sig=sig;el.innerHTML=gwHTML(c);}
  if(first){GW.ctx=c;el.style.display='flex';gwPlace(false);}}
 setInterval(gwTick,200);
+
+/* ===================== v0.166.46 · ARENA: VER ESQUELETO (RIG) =====================
+   Solo para mirar (no se edita): el robot se vuelve semitransparente y aparece su esqueleto automático encima,
+   con articulaciones, huesos de rombo, rótulos, leyenda de colores y el árbol de jerarquía. Se mueve en directo.
+   Botón de hueso en la ventana flotante del arena y tecla E. */
+Object.assign(L,{
+ sk_b:['<b>Ver esqueleto</b> · E<br>Muestra el rig automático del robot: huesos, articulaciones y jerarquía. Solo se mira, no se toca.','<b>Veure l\'esquelet</b> · E<br>Mostra el rig automàtic del robot: ossos, articulacions i jerarquia. Només es mira, no es toca.','<b>Show skeleton</b> · E<br>Shows the robot\'s automatic rig: bones, joints and hierarchy. View only.'],
+ sk_k:['ver esqueleto','veure l\'esquelet','show skeleton'],
+ sk_t:['Esqueleto (rig)','Esquelet (rig)','Skeleton (rig)'],
+ sk_sub:['Rig automático por piezas · cinemática directa (FK)','Rig automàtic per peces · cinemàtica directa (FK)','Automatic rigid-part rig · forward kinematics (FK)'],
+ sk_root:['Raíz','Arrel','Root'],sk_body:['Cuerpo','Cos','Body'],sk_neck:['Cuello','Coll','Neck'],sk_head:['cabeza','cap','head'],
+ sk_hipL:['Cadera izq.','Maluc esq.','Left hip'],sk_hipR:['Cadera der.','Maluc dret','Right hip'],sk_shL:['Hombro izq.','Muscle esq.','Left shoulder'],sk_shR:['Hombro der.','Muscle dret','Right shoulder'],
+ sk_legL:['pierna izq.','cama esq.','left leg'],sk_legR:['pierna der.','cama dreta','right leg'],sk_armL:['brazo izq.','braç esq.','left arm'],sk_armR:['brazo der.','braç dret','right arm'],sk_torso:['torso','tors','torso'],
+ sk_c_body:['Raíz, cuerpo y clavículas','Arrel, cos i clavícules','Root, body and collarbones'],sk_c_head:['Cuello y cabeza','Coll i cap','Neck and head'],sk_c_arm:['Brazos','Braços','Arms'],sk_c_leg:['Piernas','Cames','Legs'],sk_c_joint:['Articulación (gira aquí)','Articulació (gira ací)','Joint (it turns here)'],
+ sk_tree:['Jerarquía: quién arrastra a quién','Jerarquia: qui arrossega a qui','Hierarchy: who drags whom'],
+ sk_fk:['<b>FK</b>: cada articulación gira y arrastra todo lo que cuelga de ella (el hombro mueve el brazo entero).','<b>FK</b>: cada articulació gira i arrossega tot el que penja d\'ella (el muscle mou el braç sencer).','<b>FK</b>: each joint turns and drags everything hanging from it (the shoulder moves the whole arm).'],
+ sk_ik:['<b>IK</b> (no la usa este rig): mueves el extremo, la mano o el pie, y el programa calcula los ángulos de la cadena.','<b>IK</b> (no la fa servir este rig): mous l\'extrem, la mà o el peu, i el programa calcula els angles de la cadena.','<b>IK</b> (not used by this rig): you move the end, hand or foot, and the program works out the chain\'s angles.'],
+ sk_rigid:['Cada pieza va pegada entera a un hueso, como un robot de juguete (sin Skin).','Cada peça va enganxada sencera a un os, com un robot de joguet (sense Skin).','Each piece is stuck whole to one bone, like a toy robot (no Skin).']
+});
+const SKC={body:0xf2c230,head:0xb48cff,arm:0xff8a2a,leg:0x4f8fe0};
+const SK_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 7v7M12 9l-5 3M12 9l5 3M12 14l-3.5 6M12 14l3.5 6"/><circle cx="7" cy="12" r="1.2" fill="currentColor"/><circle cx="17" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="14" r="1.3" fill="currentColor"/></svg>';
+(()=>{const st=document.createElement('style');st.textContent=`
+#arena .arsk{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#arena .arsk i{position:absolute;transform:translate(-50%,-150%);font:700 10.5px/1 system-ui,sans-serif;font-style:normal;color:#fff;background:rgba(22,24,28,.78);border:1px solid rgba(255,255,255,.22);padding:3px 6px;border-radius:6px;white-space:nowrap}
+#arena .arskc{position:absolute;left:12px;top:70px;width:262px;background:rgba(36,38,42,.9);border:1px solid #4a4e55;border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.4;pointer-events:auto}
+#arena .arskc b.t{display:block;font-size:13.5px}#arena .arskc small{display:block;color:#ff9a3c;font-weight:700;font-size:11px;margin-bottom:6px}
+#arena .arskc .lg{display:flex;align-items:center;gap:7px;padding:1px 0}#arena .arskc .lg u{width:11px;height:11px;border-radius:3px;flex:none}#arena .arskc .lg u.j{border-radius:50%;background:#fff}
+#arena .arskc details{margin-top:6px}#arena .arskc summary{cursor:pointer;font-weight:700;color:#c4c9d0}
+#arena .arskc pre{margin:4px 0;font:11.5px/1.45 ui-monospace,Consolas,monospace;color:#e3e6ea;white-space:pre}
+#arena .arskc p{margin:5px 0 0;color:#c4c9d0}
+@media (max-width:760px){#arena .arskc{top:auto;bottom:12px;left:8px;width:220px;font-size:11px}#arena .arskc details{display:none}}`;document.head.appendChild(st);})();
+function skBone(a,b,col,H){const d=new THREE.Vector3().subVectors(b,a),Lb=d.length();if(Lb<1e-4) return null;const w=Math.min(0.085*Lb,0.042*H),y=0.2*Lb,P=[0,0,0, w,y,0, 0,y,w, -w,y,0, 0,y,-w, 0,Lb,0],F=[0,1,2, 0,2,3, 0,3,4, 0,4,1, 5,2,1, 5,3,2, 5,4,3, 5,1,4],pos=[];for(const i of F) pos.push(P[i*3],P[i*3+1],P[i*3+2]);
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.9,depthTest:false,depthWrite:false}));m.renderOrder=30;
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x15171a,transparent:true,opacity:0.8,depthTest:false}));e.renderOrder=31;m.add(e);m.position.copy(a);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return m;}
+function skJoint(p,H){const m=new THREE.Mesh(new THREE.SphereGeometry(0.038*H,16,12),new THREE.MeshBasicMaterial({color:0xffffff,depthTest:false,depthWrite:false}));m.renderOrder=32;m.position.copy(p);return m;}
+function skBox(parts){const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(const p of parts) for(let a=0;a<3;a++){mn[a]=Math.min(mn[a],p.mn[a]);mx[a]=Math.max(mx[a],p.mx[a]);}return {mn,mx,c:[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2]};}
+function skBuild(){const R=AR.rob;if(!R) return;skRemove();const V=THREE.Vector3,H=R.H,objs=[],labs=[],add=(par,o)=>{if(o){par.add(o);objs.push(o);}return o;},lab=(par,p,k)=>labs.push({par,p:p.clone(),k});
+ const hipZ=R.legs?R.legs[0].len:0.3*H,hy=R.legs?(R.legs[0].g.position.y+R.legs[1].g.position.y)/2:0,rootP=new V(0,hy,hipZ);
+ add(R.root,skJoint(rootP,H));lab(R.root,rootP,'sk_root');
+ /* piernas */
+ if(R.legs) for(const l of R.legs){const hip=new V(l.g.position.x,l.g.position.y,l.len),bx=skBox(R.parts.filter(p=>p.role==='leg'&&p.side===l.s));add(R.root,skBone(rootP,hip,SKC.body,H));
+  const foot=new V(bx.c[0]-hip.x,bx.c[1]-hip.y,0.02-hip.z);add(l.g,skBone(new V(),foot,SKC.leg,H));add(l.g,skJoint(new V(),H));lab(l.g,new V(),l.s<0?'sk_hipL':'sk_hipR');}
+ /* columna hasta el cuello */
+ const neckZ=R.head?R.head.g.position.z:Math.min(0.88*H,Math.max(...R.parts.filter(p=>p.role==='torso').map(p=>p.mx[2]),0.6*H)),neckP=new V(R.head?R.head.g.position.x:0,R.head?R.head.g.position.y:hy,neckZ);
+ add(R.body,skBone(rootP,neckP,SKC.body,H));add(R.body,skJoint(neckP,H));lab(R.body,neckP,'sk_neck');
+ if(R.head){const bx=skBox(R.parts.filter(p=>p.role==='head'));add(R.head.g,skBone(new V(),new V(bx.c[0]-neckP.x,bx.c[1]-neckP.y,bx.mx[2]-neckP.z),SKC.head,H));}
+ /* brazos */
+ for(const a of R.arms){const sh=new V(a.piv[0],a.piv[1],a.piv[2]),bx=skBox(R.parts.filter(p=>p.role==='arm'&&p.side===a.s)),ex=bx.mx[1]-bx.mn[1],ez=bx.mx[2]-bx.mn[2],end=ex>ez*1.1?new V(bx.c[0],bx.mx[1],bx.c[2]):new V(bx.c[0],bx.c[1],bx.mn[2]);
+  const sp=new V(0,sh.y,Math.min(sh.z,neckZ));add(R.body,skBone(sp,sh,SKC.body,H));add(a.g,skBone(new V(),end.sub(sh),SKC.arm,H));add(a.g,skJoint(new V(),H));lab(a.g,new V(),a.s<0?'sk_shL':'sk_shR');}
+ R.sk={objs,labs};
+ /* transparencia del robot */
+ R.mat.transparent=true;R.mat.opacity=0.32;R.mat.depthWrite=false;R.mat.needsUpdate=true;R.root.traverse(o=>{if(o.isLineSegments&&!objs.some(x=>x===o||x.children.includes(o))){o.userData.op0=o.material.opacity;o.material.opacity=0.15;}});
+ /* rótulos y tarjeta */
+ const ov=document.createElement('div');ov.className='arsk';ov.innerHTML=labs.map(l=>`<i>${t(l.k)}</i>`).join('');AR.el.appendChild(ov);R.sk.ov=ov;
+ const hx=c=>'#'+c.toString(16).padStart(6,'0'),tree=[t('sk_root')];if(R.legs){tree.push(' ├ '+t('sk_hipL')+' → '+t('sk_legL'),' ├ '+t('sk_hipR')+' → '+t('sk_legR'));}
+ tree.push(' └ '+t('sk_body')+' ('+t('sk_torso')+')');const sub=[];if(R.head) sub.push(t('sk_neck')+' → '+t('sk_head'));for(const a of R.arms) sub.push((a.s<0?t('sk_shL'):t('sk_shR'))+' → '+(a.s<0?t('sk_armL'):t('sk_armR')));sub.forEach((x,i)=>tree.push('    '+(i===sub.length-1?'└ ':'├ ')+x));
+ const card=document.createElement('div');card.className='arskc';card.innerHTML=`<b class="t">${t('sk_t')}</b><small>${t('sk_sub')}</small>`+[['body','sk_c_body'],['head','sk_c_head'],['arm','sk_c_arm'],['leg','sk_c_leg']].filter(([k])=>k==='body'||(k==='head'&&R.head)||(k==='arm'&&R.arms.length)||(k==='leg'&&R.legs)).map(([k,s])=>`<div class="lg"><u style="background:${hx(SKC[k])}"></u>${t(s)}</div>`).join('')+`<div class="lg"><u class="j"></u>${t('sk_c_joint')}</div><details open><summary>${t('sk_tree')}</summary><pre>${tree.join('\n')}</pre></details><p>${t('sk_rigid')}</p><p>${t('sk_fk')}</p><p>${t('sk_ik')}</p>`;AR.el.appendChild(card);R.sk.card=card;
+ cancelAnimationFrame(AR.skRaf);const loop=()=>{if(!AR.on||!AR.bones||!AR.rob||!AR.rob.sk) return;AR.skRaf=requestAnimationFrame(loop);skFrame();};loop();}
+function skFrame(){const R=AR.rob,sk=R.sk;if(!sk) return;const vis=!R.broken;for(const o of sk.objs) o.visible=vis;sk.ov.style.display=vis?'':'none';if(!vis) return;R.root.updateMatrixWorld(true);const w=AR.cv.clientWidth,h=AR.cv.clientHeight,els=sk.ov.children;
+ sk.labs.forEach((l,i)=>{const p=l.p.clone();l.par.localToWorld(p);p.project(AR.cam);const e=els[i];if(p.z>1||p.z<-1){e.style.display='none';return;}e.style.display='';e.style.left=((p.x+1)/2*w)+'px';e.style.top=((1-p.y)/2*h)+'px';});}
+function skRemove(){const R=AR.rob;cancelAnimationFrame(AR.skRaf);if(!R||!R.sk) return;for(const o of R.sk.objs){if(o.parent) o.parent.remove(o);o.traverse(x=>{if(x.geometry) x.geometry.dispose();if(x.material) x.material.dispose();});}
+ if(R.sk.ov) R.sk.ov.remove();if(R.sk.card) R.sk.card.remove();R.mat.transparent=false;R.mat.opacity=1;R.mat.depthWrite=true;R.mat.needsUpdate=true;R.root.traverse(o=>{if(o.isLineSegments&&o.userData.op0!=null){o.material.opacity=o.userData.op0;delete o.userData.op0;}});R.sk=null;}
+function skToggle(){if(!AR.on||!AR.rob) return;AR.bones=!AR.bones;if(AR.bones){AR.cd0=AR.cd;AR.cd=Math.min(AR.cd,4.4);skBuild();}else{skRemove();if(AR.cd0) AR.cd=Math.max(AR.cd,AR.cd0);AR.cd0=null;}try{GW.sig='';gwTick();}catch(e){}}
+/* enganches: botón en la ventana flotante, tecla E, tarjeta de teclas y limpieza al salir */
+{const _a=arAct;arAct=function(a){if(a==='bones'){skToggle();return;}return _a.apply(this,arguments);};}
+{const _h=gwHTML;gwHTML=function(c){let h=_h.apply(this,arguments);if(c==='ar'){const b=`<button type="button" class="ic${AR.bones?' on':''}" data-gw="bones" data-tip-text="${t('sk_b')}">${SK_IC}<kbd>E</kbd></button>`;h=h.replace('<span class="gwsep"></span>',b+'<span class="gwsep"></span>');}return h;};}
+{const _t=gwTick;gwTick=function(){const k=(AR.on&&AR.bones)?1:0;if(GW._sk!==k){GW._sk=k;GW.sig='';}return _t.apply(this,arguments);};}
+addEventListener('keydown',e=>{if(!AR.on||e.ctrlKey||e.metaKey||e.altKey||(e.key!=='e'&&e.key!=='E')) return;e.preventDefault();e.stopImmediatePropagation();if(!e.repeat) skToggle();},true);
+{const _b=arBuildUI;arBuildUI=function(){const r=_b.apply(this,arguments);try{const d=AR.el.querySelector('.ardni'),x=d&&d.querySelector('kbd[data-k="pause"]');const row=document.createElement('div');row.innerHTML=`<kbd class="k" data-k="bones" data-tip-text="${t('ar_k_tt')}">E</kbd><span>${t('sk_k')}</span>`;if(x) x.parentNode.before(row);else if(d) d.appendChild(row);}catch(e){}return r;};}
+{const _x=arExit;arExit=function(){try{skRemove();}catch(e){}AR.bones=false;return _x.apply(this,arguments);};}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
