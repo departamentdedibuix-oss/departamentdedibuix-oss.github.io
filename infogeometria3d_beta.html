@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.51-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.52-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.51 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.52 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.51', APP='infoGEOMETRIA3D';
+const VERSION='0.166.52', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -24941,7 +24941,7 @@ function arBuildRobot(parts,noSet){const all=parts.flatMap(p=>p.T),bb=arBox(all)
  /* materiales y mallas */
  /* acabado «plástico lacado» (solo el robot): color vivo, brillo blanco nítido y reflejo suave del cielo */let envL=null;try{envL=envCube(64,false);}catch(e){}
  const mat=new THREE.MeshStandardMaterial({vertexColors:true,flatShading:false,roughness:0.2,metalness:0,envMap:envL||null,envMapIntensity:0.75,emissive:0x000000}),lmt=new THREE.LineBasicMaterial({color:0x0b0c0e,transparent:true,opacity:0.82});
- const olMat=new THREE.ShaderMaterial({uniforms:{t:{value:0.011*H}},vertexShader:'attribute vec3 onrm;uniform float t;void main(){vec3 p=position+normalize(onrm)*t;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',fragmentShader:'void main(){gl_FragColor=vec4(0.035,0.038,0.045,1.0);}',side:THREE.BackSide});R0ol=olMat;
+ const olMat=new THREE.ShaderMaterial({uniforms:{t:{value:0.0055*H}},vertexShader:'attribute vec3 onrm;uniform float t;void main(){vec3 p=position+normalize(onrm)*t;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',fragmentShader:'void main(){gl_FragColor=vec4(0.035,0.038,0.045,1.0);}',side:THREE.BackSide});R0ol=olMat;
  const mk=(p,piv)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p.pos,3));g.setAttribute('color',new THREE.BufferAttribute(p.col,3));g.setAttribute('normal',new THREE.BufferAttribute(arNormals(p.pos),3));g.computeBoundingBox();const me=new THREE.Mesh(g,mat);me.castShadow=true;me.receiveShadow=true;try{const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),lmt);me.add(e);}catch(x){}try{const og=new THREE.BufferGeometry();og.setAttribute('position',g.attributes.position);og.setAttribute('onrm',new THREE.BufferAttribute(arSoftN(p.pos),3));const ol=new THREE.Mesh(og,olMat);ol.userData.ol=true;me.add(ol);}catch(x){}me.position.set(-piv[0],-piv[1],-piv[2]);p.mesh=me;return me;};
  const root=new THREE.Group(),body=new THREE.Group();root.add(body);const pivG=(par,piv)=>{const g=new THREE.Group();g.position.set(piv[0],piv[1],piv[2]);par.add(g);return g;};
  const R={olMat:R0ol,root,body,mat,H,W:Wd,D:Dp,hx:Math.max(0.25,Wd/2),hy:Math.max(0.25,Dp/2),legs:null,arms:[],head:null,parts:P,ph:0,rc:0,turn:0};
