@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.42-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.43-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.42 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.43 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.42', APP='infoGEOMETRIA3D';
+const VERSION='0.166.43', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -24691,6 +24691,384 @@ function ffdUndo(){try{const T=Tools.list.ffd;if(App.tool!=='ffd'||!T.O) return 
 try{window.__FFD={T:()=>Tools.list.ffd,gz:()=>ffdGz(),ijk:(T,id)=>ffdIJK(T,id)};}catch(e){}
 /* cambiar de herramienta a mitad de un movimiento: la pieza se queda deformada como se veía */
 {const ST1=setTool;setTool=function(name){try{const T=Tools.list.ffd;if(App.tool==='ffd'&&name!=='ffd'&&T.O){if(T.g){const id=T.id(...T.g);T.g=null;T.dn=null;}if(T.wb) T.wb=null;if(T.opened) T.commitSes();}}catch(e){console.warn('ffd',e);}return ST1.apply(this,arguments);};}
+
+/* ===================== v0.166.43 · ARENA DE ROBOTS · FASE 1: CAMPO DE PRUEBAS =====================
+   Módulo aparte: no cambia nada de lo que ya existe. Solo se engancha por fuera:
+   · una tarjeta destacada encima de los juegos del panel Física (envoltura de phGamesHTML);
+   · su propia ventana a pantalla completa, con su propio dibujo 3D y su propio mundo de física (Ammo).
+   El robot se copia del modelo (no se toca). Si hay piezas sueltas que tocan al robot, se ofrecen unir
+   en un grupo (un paso normal del historial: Ctrl+Z lo deshace). */
+Object.assign(L,{
+ ar_t:['Arena de robots','Arena de robots','Robot arena'],
+ ar_sub:['Fase 1 · Campo de pruebas','Fase 1 · Camp de proves','Stage 1 · Training ground'],
+ ar_d:['Lleva tu robot al campo de pruebas: camina, apunta y dispara a las dianas, derriba las torres de bloques y desactiva las dos torretas. El programa le pone solo el esqueleto: piernas, brazos y cabeza.','Porta el teu robot al camp de proves: camina, apunta i dispara a les dianes, derroca les torres de blocs i desactiva les dues torretes. El programa li posa sol l\'esquelet: cames, braços i cap.','Take your robot to the training ground: walk, aim and shoot the targets, knock down the block towers and disable the two turrets. The program rigs it on its own: legs, arms and head.'],
+ ar_pick:['Robot: el que tengas seleccionado o, si no hay nada, el conjunto más grande de la escena. Tu modelo no se toca.','Robot: el que tingues seleccionat o, si no hi ha res, el conjunt més gran de l\'escena. El teu model no es toca.','Robot: the one you have selected or, if nothing is, the largest set in the scene. Your model is not changed.'],
+ ar_go:['Entrar al arena','Entrar a l\'arena','Enter the arena'],
+ ar_go_tt:['<b>Entrar al arena</b><br>Tu robot sale al campo de pruebas. El arena trabaja con una copia: tu modelo no cambia.','<b>Entrar a l\'arena</b><br>El teu robot ix al camp de proves. L\'arena treballa amb una còpia: el teu model no canvia.','<b>Enter the arena</b><br>Your robot steps onto the training ground. The arena works on a copy: your model does not change.'],
+ ar_k_short:['W A S D o flechas: andar · ratón: apuntar · clic o Espacio: disparar','W A S D o fletxes: caminar · ratolí: apuntar · clic o Espai: disparar','W A S D or arrows: walk · mouse: aim · click or Space: shoot'],
+ ar_j_t:['Piezas sueltas del robot','Peces soltes del robot','Loose robot pieces'],
+ ar_j_d:['En naranja, {n} piezas que tocan al robot pero no están unidas a él. Si las unes, quedan en un grupo con el robot (Ctrl+Z lo deshace).','En taronja, {n} peces que toquen el robot però no estan unides a ell. Si les uneixes, queden en un grup amb el robot (Ctrl+Z ho desfà).','In orange, {n} pieces that touch the robot but are not joined to it. If you join them, they go into one group with the robot (Ctrl+Z undoes it).'],
+ ar_j_near:['Cerca, pero sin tocar. Márcalas si también son del robot:','A prop, però sense tocar. Marca-les si també són del robot:','Close, but not touching. Tick them if they belong to the robot too:'],
+ ar_j_ok:['Unir y entrar','Unir i entrar','Join and enter'],
+ ar_j_ok_tt:['Agrupa el robot con las piezas naranjas (y las marcadas) y entra al arena. Se deshace con Ctrl+Z.','Agrupa el robot amb les peces taronges (i les marcades) i entra a l\'arena. Es desfà amb Ctrl+Z.','Groups the robot with the orange pieces (and the ticked ones) and enters the arena. Ctrl+Z undoes it.'],
+ ar_j_try:['Solo probar','Només provar','Just try'],
+ ar_j_try_tt:['Entra al arena con esas piezas, pero sin cambiar tu modelo.','Entra a l\'arena amb eixes peces, però sense canviar el teu model.','Enters the arena with those pieces, without changing your model.'],
+ ar_j_no:['Cancelar','Cancel·lar','Cancel'],ar_j_no_tt:['Vuelve sin hacer nada.','Torna sense fer res.','Go back without doing anything.'],
+ ar_none:['No hay ningún robot en la escena: modela o inserta uno y vuelve a probar.','No hi ha cap robot en l\'escena: modela o insereix-ne un i torna a provar.','There is no robot in the scene: model or insert one and try again.'],
+ ar_rig:['Esqueleto automático: {s}','Esquelet automàtic: {s}','Automatic rig: {s}'],
+ ar_rig_l:['2 piernas','2 cames','2 legs'],ar_rig_a:['{n} brazos','{n} braços','{n} arms'],ar_rig_a1:['1 brazo','1 braç','1 arm'],ar_rig_h:['cabeza','cap','head'],ar_rig_g:['sin piernas: se desliza','sense cames: llisca','no legs: it glides'],
+ ar_hud_tg:['Dianas','Dianes','Targets'],ar_hud_tu:['Torretas','Torretes','Turrets'],ar_hud_bk:['Bloques','Blocs','Blocks'],ar_hud_sh:['Disparos','Trets','Shots'],ar_hud_ar:['Blindaje','Blindatge','Armour'],
+ ar_b_reset:['<b>Restaurar posición inicial</b> · R<br>El robot vuelve a la salida y el campo se monta de nuevo.','<b>Restaurar posició inicial</b> · R<br>El robot torna a l\'eixida i el camp es munta de nou.','<b>Reset to start</b> · R<br>The robot goes back to the start and the field is rebuilt.'],
+ ar_b_pause:['<b>Pausa</b> · P','<b>Pausa</b> · P','<b>Pause</b> · P'],ar_b_play:['<b>Seguir</b> · P','<b>Continuar</b> · P','<b>Resume</b> · P'],
+ ar_b_full:['<b>Pantalla completa</b>','<b>Pantalla completa</b>','<b>Full screen</b>'],
+ ar_b_pad:['<b>Mando táctil</b><br>Muestra u oculta el joystick y el botón de disparo.','<b>Comandament tàctil</b><br>Mostra o amaga el joystick i el botó de disparar.','<b>Touch pad</b><br>Shows or hides the joystick and the fire button.'],
+ ar_b_keys:['<b>Teclas</b><br>Muestra u oculta la tarjeta de teclas.','<b>Tecles</b><br>Mostra o amaga la targeta de tecles.','<b>Keys</b><br>Shows or hides the key card.'],
+ ar_b_exit:['<b>Salir del arena</b> · Esc<br>Vuelves al programa tal como estaba.','<b>Eixir de l\'arena</b> · Esc<br>Tornes al programa tal com estava.','<b>Leave the arena</b> · Esc<br>Back to the program as it was.'],
+ ar_b_fire:['<b>Disparar</b><br>Mantén pulsado para disparar seguido. Apunta solo a lo que tengas delante.','<b>Disparar</b><br>Mantín premut per a disparar seguit. Apunta sol al que tingues davant.','<b>Fire</b><br>Hold for rapid fire. It aims at whatever is in front of you.'],
+ ar_b_joy:['<b>Andar</b><br>Arrastra el círculo hacia donde quieras ir.','<b>Caminar</b><br>Arrossega el cercle cap a on vulgues anar.','<b>Walk</b><br>Drag the circle towards where you want to go.'],
+ ar_k_move:['andar','caminar','walk'],ar_k_aim:['apuntar','apuntar','aim'],ar_k_fire:['disparar','disparar','shoot'],ar_k_zoom:['acercar o alejar','acostar o allunyar','zoom in or out'],ar_k_orbit:['girar la cámara','girar la càmera','turn the camera'],ar_k_frame:['encuadrar','enquadrar','reframe'],ar_k_pause:['pausa','pausa','pause'],ar_k_reset:['restaurar','restaurar','reset'],ar_k_exit:['salir','eixir','leave'],
+ ar_l_mouse:['ratón','ratolí','mouse'],ar_l_click:['clic','clic','click'],ar_l_space:['Espacio','Espai','Space'],ar_l_wheel:['rueda','roda','wheel'],ar_l_mid:['rueda pulsada','roda premuda','wheel held'],ar_l_mid2:['doble clic con la rueda','doble clic amb la roda','double click with the wheel'],ar_l_arrows:['flechas','fletxes','arrows'],
+ ar_k_tt:['Pulsa la tecla para usarla','Prem la tecla per a usar-la','Press the key to use it'],
+ ar_win:['¡Campo superado!','Camp superat!','Field cleared!'],ar_lose:['Robot fuera de combate','Robot fora de combat','Robot knocked out'],
+ ar_again:['Otra vez','Una altra vegada','Again'],ar_exit:['Salir','Eixir','Leave'],ar_acc:['Puntería','Punteria','Accuracy'],ar_time:['Tiempo','Temps','Time'],ar_paused:['En pausa','En pausa','Paused'],
+ ar_again_tt:['Vuelve a montar el campo de pruebas.','Torna a muntar el camp de proves.','Rebuilds the training ground.'],
+ ar_fail:['No se ha podido abrir el arena en este ordenador.','No s\'ha pogut obrir l\'arena en este ordinador.','The arena could not be opened on this computer.'],
+ cmd_argrp:['Unir piezas del robot','Unir peces del robot','Join robot pieces']
+});
+const AR={on:false,pad:null,keys:true};
+const AR_IC={
+ reset:'<svg viewBox="0 0 24 24"><path d="M5.5 12a6.5 6.5 0 1 0 2-4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 4.5v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ pause:'<svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>',
+ play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
+ full:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ pad:'<svg viewBox="0 0 24 24"><circle cx="8" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="14" r="2" fill="currentColor"/><circle cx="18" cy="11" r="3" fill="currentColor"/></svg>',
+ keys:'<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10h1.6M10 10h1.6M14 10h1.6M18 10h.1M7.5 14h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ exit:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+ fire:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+/* dibujo de la tarjeta: suelo con cuadrícula, robot de bloques disparando, diana y torre */
+const AR_TH=(()=>{const O='#ff8a2a',B='#4f8fe0',Wt='#eef1f4',D='#2a2d33',G='#6b717b';let gl='';for(let i=0;i<9;i++) gl+=`<path d="M${-40+i*40} 96L${20+i*30} 52" stroke="#4a4f57" stroke-width="1"/>`;for(let j=0;j<4;j++){const y=56+j*12;gl+=`<path d="M0 ${y}H280" stroke="#4a4f57" stroke-width="1"/>`;}
+ return `<svg viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="arsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f46"/><stop offset="1" stop-color="#2b2e33"/></linearGradient><radialGradient id="arglow"><stop offset="0" stop-color="#ffd28a"/><stop offset=".45" stop-color="${O}" stop-opacity=".8"/><stop offset="1" stop-color="${O}" stop-opacity="0"/></radialGradient></defs>
+ <rect width="280" height="96" fill="url(#arsky)"/><path d="M0 52H280V96H0z" fill="#363a40"/>${gl}
+ <g><rect x="206" y="30" width="16" height="16" rx="1.5" fill="${O}"/><rect x="222" y="30" width="16" height="16" rx="1.5" fill="${B}"/><rect x="214" y="14" width="16" height="16" rx="1.5" fill="#d9b382"/><rect x="206" y="46" width="16" height="16" rx="1.5" fill="#d9b382"/><rect x="222" y="46" width="16" height="16" rx="1.5" fill="${O}"/></g>
+ <g transform="translate(160 30)"><rect x="-2" y="14" width="4" height="22" fill="${G}"/><circle r="15" fill="${Wt}"/><circle r="10.5" fill="#d8443a"/><circle r="6" fill="${Wt}"/><circle r="2.6" fill="#d8443a"/></g>
+ <path d="M80 41L148 31" stroke="${O}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 6" opacity=".9"/><circle cx="133" cy="33" r="9" fill="url(#arglow)"/><circle cx="133" cy="33" r="3.4" fill="#fff4dc"/>
+ <g transform="translate(46 8)"><rect x="10" y="44" width="9" height="26" rx="2" fill="${G}"/><rect x="25" y="44" width="9" height="26" rx="2" fill="${G}"/><rect x="7" y="68" width="14" height="6" rx="2" fill="${D}"/><rect x="23" y="68" width="14" height="6" rx="2" fill="${D}"/><rect x="4" y="18" width="36" height="28" rx="4" fill="${B}"/><rect x="11" y="24" width="22" height="10" rx="2" fill="#2d5ea3"/><rect x="13" y="4" width="18" height="14" rx="3" fill="${Wt}"/><rect x="16" y="8.500" width="12" height="4.500" rx="2" fill="${O}"/><rect x="-4" y="20" width="9" height="22" rx="3" fill="${Wt}"/><rect x="38" y="22" width="22" height="9" rx="3" fill="${Wt}"/><rect x="56" y="24" width="8" height="5" rx="1.500" fill="${D}"/></g>
+ </svg>`;})();
+/* ---------- tarjeta destacada, la primera de los juegos ---------- */
+function arCardHTML(){return `<div class="arcard"><div class="arth">${AR_TH}</div><div class="arcb"><div class="arhd"><b>${t('ar_t')}</b><small>${t('ar_sub')}</small></div><p>${t('ar_d')}</p><p class="labdni arpk">${t('ar_pick')}</p><p class="labdni phdni">${t('ar_k_short')}</p><button type="button" class="tbtn argo" data-arena="go" data-tip-text="${t('ar_go_tt')}">${PHI_.play}<span>${t('ar_go')}</span></button></div></div>`;}
+{const _pgh=phGamesHTML;phGamesHTML=function(){return arCardHTML()+_pgh.apply(this,arguments);};}
+(()=>{const st=document.createElement('style');st.textContent=`
+.arcard{border:1.5px solid var(--acc);border-radius:14px;overflow:hidden;margin:4px 0 12px;background:color-mix(in srgb,var(--acc) 6%,var(--panel));box-shadow:0 4px 16px rgba(0,0,0,.22)}
+.arth svg{display:block;width:100%;height:auto;aspect-ratio:280/96}
+.arcb{padding:8px 10px 10px;font-size:12px;line-height:1.45}.arcb p{margin:5px 0}.arhd b{display:block;font-size:15px;line-height:1.2}.arhd small{color:var(--acc);font-weight:700;font-size:11px;letter-spacing:.02em}
+.arcb .argo{width:100%;justify-content:center;gap:7px;margin-top:6px;min-height:36px;font-weight:700;font-size:13px;background:var(--acc);border-color:var(--acc);color:#16181c;display:flex;align-items:center;transition:transform .12s,filter .12s}
+.arcb .argo:hover{filter:brightness(1.08)}.arcb .argo:active{transform:scale(.96)}.arcb .argo svg{flex:none}
+#arena{position:fixed;inset:0;z-index:60;background:#2a2c30;user-select:none;-webkit-user-select:none;touch-action:none;font-family:system-ui,sans-serif;color:#eceef1;overflow:hidden}
+#arena canvas.arcv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+#arena .artop{position:absolute;left:0;right:0;top:0;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;pointer-events:none}
+#arena .artitle{pointer-events:auto;background:rgba(36,38,42,.86);border:1px solid #4a4e55;border-radius:12px;padding:6px 12px;line-height:1.25}
+#arena .artitle b{display:block;font-size:14px}#arena .artitle small{color:#ff9a3c;font-size:11px;font-weight:700}
+#arena .arhud{flex:1;display:flex;justify-content:center;pointer-events:none}
+#arena .arhudi{display:flex;gap:4px;background:rgba(36,38,42,.86);border:1px solid #4a4e55;border-radius:12px;padding:4px;pointer-events:auto}
+#arena .arhudi div{padding:3px 10px;border-radius:8px;text-align:center;min-width:58px}#arena .arhudi small{display:block;font-size:10px;color:#a9afb8;text-transform:uppercase;letter-spacing:.04em}
+#arena .arhudi b{font-size:16px;font-variant-numeric:tabular-nums}#arena .arhudi .hp b{color:#ff9a3c;letter-spacing:1px}
+#arena .arbtns{display:flex;gap:6px;pointer-events:auto}
+#arena .arbtn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:10px;border:1px solid #4a4e55;background:rgba(36,38,42,.9);color:#eceef1;cursor:pointer;transition:transform .12s,background .12s}
+#arena .arbtn svg{width:20px;height:20px;display:block}#arena .arbtn:hover{background:#3a3d43}#arena .arbtn:active{transform:scale(.9)}#arena .arbtn.on{background:#ff8a2a;color:#16181c;border-color:#ff8a2a}
+#arena .arbtn.x:hover{background:#c8463b}
+#arena .ardni{position:absolute;left:12px;bottom:12px;background:rgba(36,38,42,.88);border:1px solid #4a4e55;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.3;max-width:330px}
+#arena .ardni div{display:flex;gap:8px;align-items:center;padding:2px 0}#arena .ardni kbd{font:600 11px/1 system-ui,sans-serif;min-width:20px;padding:4px 6px;border-radius:6px;background:#43474e;border:1px solid #5b6068;border-bottom-width:2px;color:#fff;text-align:center;white-space:nowrap}
+#arena .ardni kbd.k{cursor:pointer}#arena .ardni kbd.k:hover{background:#ff8a2a;color:#16181c;border-color:#ff8a2a}#arena .ardni span{color:#c4c9d0}
+#arena .arjoy{position:absolute;left:22px;bottom:22px;width:132px;height:132px;border-radius:50%;background:rgba(36,38,42,.55);border:2px solid rgba(255,255,255,.22);touch-action:none}
+#arena .arjoy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(236,238,241,.9);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#arena .arfire{position:absolute;right:26px;bottom:30px;width:92px;height:92px;border-radius:50%;border:2px solid #ffb066;background:rgba(255,138,42,.88);color:#16181c;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .1s}
+#arena .arfire svg{width:44px;height:44px}#arena .arfire.dn{transform:scale(.9)}
+#arena .arcardx{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);background:rgba(34,36,40,.95);border:1.5px solid #ff8a2a;border-radius:16px;padding:18px 26px 16px;text-align:center;min-width:280px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#arena .arcardx h3{margin:0 0 6px;font-size:21px}#arena .arcardx p{margin:3px 0;color:#c4c9d0;font-size:13px}#arena .arcardx .row2{display:flex;gap:8px;justify-content:center;margin-top:12px}
+#arena .arcardx button{min-height:38px;padding:0 16px;border-radius:10px;border:1px solid #4a4e55;background:#3a3d43;color:#eceef1;font:700 13px system-ui,sans-serif;cursor:pointer;transition:transform .12s}
+#arena .arcardx button.pri{background:#ff8a2a;border-color:#ff8a2a;color:#16181c}#arena .arcardx button:active{transform:scale(.94)}
+#arena .arpause{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;color:#fff;pointer-events:none}
+#arena .arpause svg{width:46px;height:46px}
+#arena .armsg{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(36,38,42,.9);border:1px solid #4a4e55;border-radius:10px;padding:6px 12px;font-size:12.5px;transition:opacity .5s;pointer-events:none;white-space:nowrap}
+#arjoin{position:fixed;z-index:70;right:300px;bottom:24px;width:340px;max-width:calc(100vw - 24px);background:var(--panel);color:var(--txt);border:1.5px solid #ff8a2a;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.45;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+#arjoin h4{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:8px}#arjoin h4 i{width:12px;height:12px;border-radius:3px;background:#ff8a2a;display:inline-block}
+#arjoin p{margin:4px 0}#arjoin .near{max-height:150px;overflow:auto;margin:4px 0;border:1px solid var(--line);border-radius:8px;padding:2px 6px}
+#arjoin label{display:flex;gap:7px;align-items:center;padding:3px 0;cursor:pointer}#arjoin .row2{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+#arjoin button{flex:1;min-height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font:700 12.5px inherit;font-family:inherit;cursor:pointer;transition:transform .12s}
+#arjoin button.pri{background:#ff8a2a;border-color:#ff8a2a;color:#16181c}#arjoin button:active{transform:scale(.94)}
+@media (max-width:760px){#arjoin{right:12px;left:12px;width:auto;bottom:12px}#arena .artitle{display:none}#arena .artop{flex-wrap:wrap;padding:8px}#arena .arbtns{margin-left:auto;order:1}#arena .arhud{order:2;flex-basis:100%}#arena .arbtn[data-b="keys"]{display:none}#arena .arhudi div{min-width:44px;padding:2px 6px}#arena .arhudi b{font-size:14px}#arena .arbtn{width:38px;height:38px}#arena .ardni{display:none}}
+`;document.head.appendChild(st);})();
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-arena]');if(!b) return;e.preventDefault();e.stopPropagation();snd();if(b.dataset.arena==='go') arenaGo();},true);
+
+/* ---------- el robot: qué piezas son ---------- */
+function arTris(ins,M){return phTris(ins,[],null,M);}
+function arBox(T){const mn=[1e18,1e18,1e18],mx=[-1e18,-1e18,-1e18];for(const tr of T) for(const p of tr){if(p.x<mn[0]) mn[0]=p.x;if(p.y<mn[1]) mn[1]=p.y;if(p.z<mn[2]) mn[2]=p.z;if(p.x>mx[0]) mx[0]=p.x;if(p.y>mx[1]) mx[1]=p.y;if(p.z>mx[2]) mx[2]=p.z;}return {mn,mx};}
+function arPick(){const m=App.model,gm=new Set((m.game&&m.game.ids)||[]),B=new Map();
+ for(const i of m.ins.values()){if(i.hid||gm.has(i.id)) continue;let T;try{T=arTris(i);}catch(e){continue;}if(!T.length) continue;const b=arBox(T);b.T=T;b.id=i.id;b.d=[b.mx[0]-b.mn[0],b.mx[1]-b.mn[1],b.mx[2]-b.mn[2]];b.vol=Math.max(1,b.d[0])*Math.max(1,b.d[1])*Math.max(1,b.d[2]);B.set(i.id,b);}
+ if(!B.size) return null;const flat=b=>b.d[2]<0.04*Math.max(b.d[0],b.d[1]);
+ let seeds=[...Sel.i].filter(id=>B.has(id));if(!seeds.length){let best=null;for(const b of B.values()) if(!flat(b)&&(!best||b.vol>best.vol)) best=b;if(!best) return null;seeds=[best.id];}
+ const C=new Set(seeds),U=()=>{const mn=[1e18,1e18,1e18],mx=[-1e18,-1e18,-1e18];for(const id of C){const b=B.get(id);for(let k=0;k<3;k++){mn[k]=Math.min(mn[k],b.mn[k]);mx[k]=Math.max(mx[k],b.mx[k]);}}return {mn,mx};};
+ const big=b=>{const u=U(),ua=(u.mx[0]-u.mn[0])*(u.mx[1]-u.mn[1]);return flat(b)&&b.d[0]*b.d[1]>2.5*ua;};
+ const gap=(a,b)=>{let g=0;for(let k=0;k<3;k++){const d=Math.max(a.mn[k]-b.mx[k],b.mn[k]-a.mx[k],0);g=Math.max(g,d);}return g;};
+ let grow=true;while(grow){grow=false;const u=U(),tol=Math.max(2,0.006*Math.hypot(u.mx[0]-u.mn[0],u.mx[1]-u.mn[1],u.mx[2]-u.mn[2]));for(const b of B.values()){if(C.has(b.id)||big(b)) continue;for(const id of C){if(gap(b,B.get(id))<=tol){C.add(b.id);grow=true;break;}}}}
+ const u=U(),hz=u.mx[2]-u.mn[2],near=[];for(const b of B.values()){if(C.has(b.id)||big(b)) continue;const g=gap(b,u);if(g<=Math.max(30,0.12*hz)&&b.vol<4*((u.mx[0]-u.mn[0])*(u.mx[1]-u.mn[1])*Math.max(1,hz))) near.push(b.id);}
+ return {B,seeds,join:[...C].filter(id=>!seeds.includes(id)),near,parts:[...C]};}
+function arName(id){try{const m=App.model,d=m.defs.get(m.ins.get(id).def);return (d&&d.name)||('#'+id);}catch(e){return '#'+id;}}
+/* resaltado naranja en la vista del programa (se quita al cerrar) */
+function arHi(list){arHiOff();const g=new THREE.Group();g.renderOrder=50;for(const [T,op] of list){if(!T.length) continue;const P=new Float32Array(T.length*9);let k=0;for(const tr of T) for(const p of tr){P[k++]=p.x;P[k++]=p.y;P[k++]=p.z;}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(P,3));const mt=new THREE.MeshBasicMaterial({color:0xff8a2a,transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8});const me=new THREE.Mesh(geo,mt);me.renderOrder=50;g.add(me);}scene.add(g);AR.hi=g;try{D();}catch(e){}}
+function arHiOff(){if(!AR.hi) return;scene.remove(AR.hi);AR.hi.traverse(o=>{if(o.geometry) o.geometry.dispose();if(o.material) o.material.dispose();});AR.hi=null;try{D();}catch(e){}}
+function arenaGo(){if(AR.on) return;if(App.ctx){toast(t('toast_ctx1'));return;}try{if(typeof PH!=='undefined'&&PH.run) phStop(false);}catch(e){}
+ const P=arPick();if(!P){toast(t('ar_none'));return;}
+ if(!P.join.length&&!P.near.length){arStart(P.parts);return;}arAsk(P);}
+function arAsk(P){const old=document.getElementById('arjoin');if(old) old.remove();const near=new Set(),d=document.createElement('div');d.id='arjoin';
+ const paint=()=>arHi([[P.join.flatMap(id=>P.B.get(id).T),0.62],[[...near].flatMap(id=>P.B.get(id).T),0.62]]);
+ d.innerHTML=`<h4><i></i>${t('ar_j_t')}</h4>${P.join.length?`<p>${t('ar_j_d').replace('{n}',P.join.length)}</p>`:''}${P.near.length?`<p>${t('ar_j_near')}</p><div class="near">${P.near.map(id=>`<label><input type="checkbox" data-id="${id}"> ${String(arName(id)).replace(/[<>&]/g,'')}</label>`).join('')}</div>`:''}<div class="row2"><button class="pri" data-a="ok" data-tip-text="${t('ar_j_ok_tt')}">${t('ar_j_ok')}</button><button data-a="try" data-tip-text="${t('ar_j_try_tt')}">${t('ar_j_try')}</button><button data-a="no" data-tip-text="${t('ar_j_no_tt')}">${t('ar_j_no')}</button></div>`;
+ document.body.appendChild(d);paint();
+ d.addEventListener('change',e=>{const c=e.target.closest('input[data-id]');if(!c) return;const id=+c.dataset.id;if(c.checked) near.add(id);else near.delete(id);paint();});
+ d.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b) return;snd();const a=b.dataset.a;arHiOff();d.remove();if(a==='no') return;const parts=[...P.parts,...near];
+  if(a==='try'){arStart(parts);return;}
+  /* unir: un paso normal de agrupar, con Ctrl+Z */
+  try{Sel.clear();for(const id of parts) Sel.i.add(id);const before=new Set(App.model.ins.keys());makeGroup('group');const nw=[...App.model.ins.keys()].find(k=>!before.has(k));arStart(nw!=null?[nw]:parts);}catch(err){console.warn(err);arStart(parts);}});}
+
+/* piezas del robot: si es un solo grupo con grupos dentro, se baja un nivel (hasta que haya varias piezas) */
+function arParts(ids){const m=App.model;let L0=ids.map(id=>({ins:m.ins.get(id),M:m.ins.get(id).m})).filter(o=>o.ins);
+ for(let k=0;k<4&&L0.length===1;k++){const o=L0[0],d=m.defs.get(o.ins.def);if(!d) break;const sub=[...d.model.ins.values()].filter(i=>!i.hid);if(sub.length<2) break;const own=[...d.model.f.values()].filter(f=>!f.hid);L0=sub.map(i=>({ins:i,M:MX.mul(o.M,i.m)}));if(own.length) L0.push({own:d.model,M:o.M});}
+ const out=[];for(const o of L0){let T=[];if(o.own){for(const f of o.own.f.values()){if(f.hid) continue;const col=f.mat&&f.mat.c||null;for(const tr of triFace(o.own,f)){const tt=tr.map(p=>MX.ap(o.M,p));if(col) tt.col=col;T.push(tt);}}}else T=arTris(o.ins,o.M);if(T.length) out.push({T,name:o.ins?arName(o.ins.id):''});}
+ return out;}
+/* ---------- arranque ---------- */
+async function arStart(ids){if(AR.on) return;let A;try{A=await phLoad();}catch(e){console.warn(e);toast(t('ar_fail'));return;}
+ const parts=arParts(ids);if(!parts.length){toast(t('ar_none'));return;}
+ try{arBuildUI();arBuildRobot(parts);arBuildWorld(A);}catch(e){console.error(e);arExit();toast(t('ar_fail'));return;}
+ AR.on=true;AR.last=performance.now();AR.raf=requestAnimationFrame(arLoop);arMsg(arRigTxt(),4200);}
+function arRigTxt(){const R=AR.rob,s=[];if(R.legs) s.push(t('ar_rig_l'));else s.push(t('ar_rig_g'));const na=R.arms.length;if(na) s.push(na===1?t('ar_rig_a1'):t('ar_rig_a').replace('{n}',na));if(R.head) s.push(t('ar_rig_h'));return t('ar_rig').replace('{s}',s.join(' · '));}
+
+/* ---------- ventana del arena ---------- */
+function arBuildUI(){const o=document.createElement('div');o.id='arena';const coarse=matchMedia('(pointer:coarse)').matches;AR.pad=AR.pad==null?coarse:AR.pad;
+ const kb=(k,lab,txt,act)=>`<div><kbd${act?` class="k" data-k="${act}" data-tip-text="${t('ar_k_tt')}"`:''}>${k}</kbd>${lab?`<kbd>${lab}</kbd>`:''}<span>${txt}</span></div>`;
+ o.innerHTML=`<canvas class="arcv"></canvas><div class="artop"><div class="artitle"><b>${t('ar_t')}</b><small>${t('ar_sub')}</small></div><div class="arhud"><div class="arhudi"></div></div><div class="arbtns">
+ <button class="arbtn" data-b="reset" data-tip-text="${t('ar_b_reset')}">${AR_IC.reset}</button><button class="arbtn" data-b="pause" data-tip-text="${t('ar_b_pause')}">${AR_IC.pause}</button><button class="arbtn${AR.pad?' on':''}" data-b="pad" data-tip-text="${t('ar_b_pad')}">${AR_IC.pad}</button><button class="arbtn${AR.keys?' on':''}" data-b="keys" data-tip-text="${t('ar_b_keys')}">${AR_IC.keys}</button><button class="arbtn" data-b="full" data-tip-text="${t('ar_b_full')}">${AR_IC.full}</button><button class="arbtn x" data-b="exit" data-tip-text="${t('ar_b_exit')}">${AR_IC.exit}</button></div></div>
+ <div class="ardni">${kb('W A S D',t('ar_l_arrows'),t('ar_k_move'))}${kb(t('ar_l_mouse'),'',t('ar_k_aim'))}${kb(t('ar_l_click'),t('ar_l_space'),t('ar_k_fire'),'fire')}${kb(t('ar_l_wheel'),'',t('ar_k_zoom'))}${kb(t('ar_l_mid'),'',t('ar_k_orbit'))}${kb(t('ar_l_mid2'),'',t('ar_k_frame'),'frame')}${kb('P','',t('ar_k_pause'),'pause')}${kb('R','',t('ar_k_reset'),'reset')}${kb('Esc','',t('ar_k_exit'),'exit')}</div>
+ <div class="arjoy" data-tip-text="${t('ar_b_joy')}"><i></i></div><div class="arfire" data-tip-text="${t('ar_b_fire')}">${AR_IC.fire}</div><div class="armsg" style="opacity:0"></div>`;
+ document.body.appendChild(o);AR.el=o;AR.cv=o.querySelector('canvas');AR.hud=o.querySelector('.arhudi');arPadShow();o.querySelector('.ardni').style.display=AR.keys?'':'none';
+ const R=new THREE.WebGLRenderer({canvas:AR.cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;AR.R=R;
+ AR.sc=new THREE.Scene();AR.sc.background=new THREE.Color(0x2a2c30);AR.sc.fog=new THREE.Fog(0x2a2c30,38,80);AR.cam=new THREE.PerspectiveCamera(42,1,0.05,400);AR.cam.up.set(0,0,1);
+ AR.cy=0.42;AR.cp=0.55;AR.cd=6.2;arResize();AR.onR=()=>arResize();addEventListener('resize',AR.onR);
+ o.addEventListener('click',e=>{const b=e.target.closest('[data-b],[data-k]');if(!b) return;const a=b.dataset.b||b.dataset.k;snd();arAct(a);});
+ arInput();}
+function arPadShow(){if(!AR.el) return;AR.el.querySelector('.arjoy').style.display=AR.pad?'':'none';AR.el.querySelector('.arfire').style.display=AR.pad?'':'none';const b=AR.el.querySelector('[data-b="pad"]');if(b) b.classList.toggle('on',!!AR.pad);}
+function arAct(a){if(a==='exit') arExit();else if(a==='reset'){arReset();}else if(a==='pause') arPause(!AR.paused);else if(a==='full'){try{if(document.fullscreenElement) document.exitFullscreen();else AR.el.requestFullscreen();}catch(e){}}
+ else if(a==='pad'){AR.pad=!AR.pad;arPadShow();}else if(a==='keys'){AR.keys=!AR.keys;AR.el.querySelector('.ardni').style.display=AR.keys?'':'none';AR.el.querySelector('[data-b="keys"]').classList.toggle('on',AR.keys);}
+ else if(a==='fire') arFire(true);else if(a==='frame'){AR.cy=0.42;AR.cp=0.55;AR.cd=6.2;}else if(a==='again'){arReset();}}
+function arPause(on){if(AR.over&&!on) return;AR.paused=on;const b=AR.el.querySelector('[data-b="pause"]');b.innerHTML=on?AR_IC.play:AR_IC.pause;b.dataset.tipText=t(on?'ar_b_play':'ar_b_pause');let p=AR.el.querySelector('.arpause');if(on&&!AR.over){if(!p){p=document.createElement('div');p.className='arpause';AR.el.appendChild(p);}p.innerHTML=AR_IC.pause;}else if(p) p.remove();}
+function arResize(){if(!AR.R) return;const w=AR.el.clientWidth||innerWidth,h=AR.el.clientHeight||innerHeight;AR.R.setSize(w,h,false);AR.cam.aspect=w/h;AR.cam.updateProjectionMatrix();}
+function arMsg(txt,ms){const m=AR.el&&AR.el.querySelector('.armsg');if(!m) return;m.textContent=txt;m.style.opacity=1;clearTimeout(AR.msgT);AR.msgT=setTimeout(()=>{m.style.opacity=0;},ms||2500);}
+function arHud(){const s=AR.st;if(!s||!AR.hud) return;const hp='■'.repeat(Math.max(0,s.hp))+'<span style="opacity:.25">'+'■'.repeat(Math.max(0,6-s.hp))+'</span>';
+ const k=`${s.tg}/${s.ntg}|${s.tu}/${s.ntu}|${s.bk}|${s.sh}|${s.hp}`;if(k===AR.hk) return;AR.hk=k;
+ AR.hud.innerHTML=`<div><small>${t('ar_hud_tg')}</small><b>${s.tg} / ${s.ntg}</b></div><div><small>${t('ar_hud_tu')}</small><b>${s.tu} / ${s.ntu}</b></div><div><small>${t('ar_hud_bk')}</small><b>${s.bk}</b></div><div><small>${t('ar_hud_sh')}</small><b>${s.sh}</b></div><div class="hp"><small>${t('ar_hud_ar')}</small><b>${hp}</b></div>`;}
+function arExit(){AR.on=false;cancelAnimationFrame(AR.raf);try{if(document.fullscreenElement) document.exitFullscreen();}catch(e){}removeEventListener('resize',AR.onR);if(AR.offIn) AR.offIn();try{arClearWorld();}catch(e){}
+ try{AR.sc&&AR.sc.traverse(o=>{if(o.geometry) o.geometry.dispose();if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(m.map) m.map.dispose();m.dispose();}}});}catch(e){}
+ try{AR.R&&AR.R.dispose();AR.R&&AR.R.forceContextLoss&&AR.R.forceContextLoss();}catch(e){}if(AR.el) AR.el.remove();Object.assign(AR,{el:null,R:null,sc:null,rob:null,st:null,W:null,paused:false,over:false,hk:''});try{phThrust(false);}catch(e){}}
+
+/* ---------- entrada: teclado, ratón, táctil ---------- */
+function arInput(){const K=AR.K={},cv=AR.cv,o=AR.el;AR.mouse=null;AR.fireHeld=false;AR.joy=[0,0];
+ const kd=e=>{if(!AR.on) return;const k=e.key;const map={w:'f',W:'f',ArrowUp:'f',s:'b',S:'b',ArrowDown:'b',a:'l',A:'l',ArrowLeft:'l',d:'r',D:'r',ArrowRight:'r'};
+  if(map[k]){K[map[k]]=true;}else if(k===' '){if(!e.repeat) arFire(true);AR.fireHeld=true;}else if(k==='Escape') arExit();else if(k==='p'||k==='P') arPause(!AR.paused);else if((k==='r'||k==='R')&&!e.ctrlKey&&!e.metaKey) arReset();else if(e.ctrlKey||e.metaKey||e.altKey||k.startsWith('F')) return;
+  e.preventDefault();e.stopImmediatePropagation();};
+ const ku=e=>{if(!AR.on) return;const k=e.key;const map={w:'f',W:'f',ArrowUp:'f',s:'b',S:'b',ArrowDown:'b',a:'l',A:'l',ArrowLeft:'l',d:'r',D:'r',ArrowRight:'r'};if(map[k]) K[map[k]]=false;if(k===' ') AR.fireHeld=false;e.stopImmediatePropagation();};
+ const blur=()=>{for(const k in K) K[k]=false;AR.fireHeld=false;};
+ addEventListener('keydown',kd,true);addEventListener('keyup',ku,true);addEventListener('blur',blur);
+ let lastMid=0,orb=null;
+ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();if(e.pointerType!=='touch'){AR.autoAim=false;}if(e.pointerType!=='touch') AR.mouse=[(e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)];if(orb){AR.cy-=(e.clientX-orb[0])*0.006;AR.cp=Math.max(0.2,Math.min(1.35,AR.cp+(e.clientY-orb[1])*0.004));orb=[e.clientX,e.clientY];}});
+ cv.addEventListener('pointerdown',e=>{if(e.button===1){e.preventDefault();const n=performance.now();if(n-lastMid<350){arAct('frame');orb=null;}else{orb=[e.clientX,e.clientY];try{cv.setPointerCapture(e.pointerId);}catch(x){}}lastMid=n;return;}
+  if(e.button!==0) return;const r=cv.getBoundingClientRect();AR.mouse=[(e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)];AR.autoAim=false;if(e.pointerType==='touch'){clearTimeout(AR.tAimT);AR.tAimT=setTimeout(()=>{AR.mouse=null;},900);}arFire(true);AR.fireHeld=e.pointerType!=='touch';});
+ const up=e=>{if(e.button===1) orb=null;if(e.button===0||e.pointerType==='touch') AR.fireHeld=false;};addEventListener('pointerup',up);
+ cv.addEventListener('auxclick',e=>e.preventDefault());cv.addEventListener('contextmenu',e=>e.preventDefault());
+ cv.addEventListener('wheel',e=>{e.preventDefault();AR.cd=Math.max(3.2,Math.min(22,AR.cd*Math.pow(1.0015,e.deltaY)));},{passive:false});
+ /* joystick */
+ const J=o.querySelector('.arjoy'),Ji=J.querySelector('i');let jid=null;const jmv=e=>{const r=J.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R0=r.width/2-14;let dx=e.clientX-cx,dy=e.clientY-cy;const L0=Math.hypot(dx,dy);if(L0>R0){dx*=R0/L0;dy*=R0/L0;}Ji.style.transform=`translate(${dx}px,${dy}px)`;AR.joy=[dx/R0,-dy/R0];};
+ J.addEventListener('pointerdown',e=>{jid=e.pointerId;try{J.setPointerCapture(jid);}catch(x){}jmv(e);e.preventDefault();});J.addEventListener('pointermove',e=>{if(e.pointerId===jid) jmv(e);});
+ const jup=e=>{if(e.pointerId!==jid) return;jid=null;AR.joy=[0,0];Ji.style.transform='';};J.addEventListener('pointerup',jup);J.addEventListener('pointercancel',jup);
+ const F=o.querySelector('.arfire');F.addEventListener('pointerdown',e=>{e.preventDefault();F.classList.add('dn');AR.autoAim=true;arFire(true);AR.fireHeld=true;});const fup=()=>{F.classList.remove('dn');AR.fireHeld=false;};F.addEventListener('pointerup',fup);F.addEventListener('pointerleave',fup);F.addEventListener('pointercancel',fup);
+ const vis=()=>{if(document.hidden&&AR.on&&!AR.paused) arPause(true);};document.addEventListener('visibilitychange',vis);
+ AR.offIn=()=>{removeEventListener('keydown',kd,true);removeEventListener('keyup',ku,true);removeEventListener('blur',blur);removeEventListener('pointerup',up);document.removeEventListener('visibilitychange',vis);};}
+
+/* ---------- robot: copia, esqueleto automático y animación ---------- */
+function arBuildRobot(parts){const all=parts.flatMap(p=>p.T),bb=arBox(all),dx=bb.mx[0]-bb.mn[0],dy=bb.mx[1]-bb.mn[1],H0=bb.mx[2]-bb.mn[2],k=2/Math.max(H0,0.45*Math.max(dx,dy),1e-6),cx=(bb.mn[0]+bb.mx[0])/2,cy=(bb.mn[1]+bb.mx[1])/2,z0=bb.mn[2];
+ const H=H0*k,Wd=dx*k,Dp=dy*k,P=parts.map(p=>{const n=p.T.length*3,pos=new Float32Array(n*3),col=new Float32Array(n*3);let i=0;const c0=new THREE.Color();const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+  for(const tr of p.T){let c=tr.col;if(typeof c!=='string'||c[0]!=='#') c='#cfd3d8';c0.set(c);for(const q of tr){const x=(q.x-cx)*k,y=(q.y-cy)*k,z=(q.z-z0)*k;pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z;col[i*3]=c0.r;col[i*3+1]=c0.g;col[i*3+2]=c0.b;i++;if(x<mn[0]) mn[0]=x;if(y<mn[1]) mn[1]=y;if(z<mn[2]) mn[2]=z;if(x>mx[0]) mx[0]=x;if(y>mx[1]) mx[1]=y;if(z>mx[2]) mx[2]=z;}}
+  return {pos,col,mn,mx,c:[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2],name:p.name};});
+ /* clasificación por posición */
+ for(const p of P){const zc=p.c[2],xc=p.c[0],w=p.mx[0]-p.mn[0];p.role='torso';
+  if(zc<0.36*H&&p.mn[2]<0.24*H&&Math.abs(xc)>0.05*Wd) p.role='leg';
+  else if(zc>0.3*H&&zc<0.92*H&&Math.abs(xc)>0.24*Wd&&w<0.62*Wd) p.role='arm';
+  else if(zc>0.76*H&&Math.abs(xc)<0.2*Wd&&p.mn[2]>0.62*H) p.role='head';
+  p.side=xc<0?-1:1;}
+ let legs=[-1,1].map(s=>P.filter(p=>p.role==='leg'&&p.side===s));if(!legs[0].length||!legs[1].length){for(const p of P) if(p.role==='leg') p.role='torso';legs=null;}
+ const arms=[-1,1].map(s=>P.filter(p=>p.role==='arm'&&p.side===s)).filter(a=>a.length),head=P.filter(p=>p.role==='head');
+ /* materiales y mallas */
+ const mat=new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:0.62,metalness:0.08,emissive:0x000000}),lmt=new THREE.LineBasicMaterial({color:0x15171a,transparent:true,opacity:0.45});
+ const mk=(p,piv)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p.pos,3));g.setAttribute('color',new THREE.BufferAttribute(p.col,3));g.computeVertexNormals();g.computeBoundingBox();const me=new THREE.Mesh(g,mat);me.castShadow=true;me.receiveShadow=true;try{const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),lmt);me.add(e);}catch(x){}me.position.set(-piv[0],-piv[1],-piv[2]);p.mesh=me;return me;};
+ const root=new THREE.Group(),body=new THREE.Group();root.add(body);const pivG=(par,piv)=>{const g=new THREE.Group();g.position.set(piv[0],piv[1],piv[2]);par.add(g);return g;};
+ const R={root,body,mat,H,W:Wd,D:Dp,hx:Math.max(0.25,Wd/2),hy:Math.max(0.25,Dp/2),legs:null,arms:[],head:null,parts:P,ph:0,rc:0,turn:0};
+ for(const p of P) if(p.role==='torso') body.add(mk(p,[0,0,0]));
+ if(legs){R.legs=legs.map((L1,i)=>{const s=i?1:-1,mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(const p of L1) for(let a=0;a<3;a++){mn[a]=Math.min(mn[a],p.mn[a]);mx[a]=Math.max(mx[a],p.mx[a]);}const piv=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,Math.min(mx[2],0.55*H)],g=pivG(root,piv);for(const p of L1) g.add(mk(p,piv));return {g,s,len:piv[2]};});}
+ for(const A1 of arms){const s=A1[0].side,mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(const p of A1) for(let a=0;a<3;a++){mn[a]=Math.min(mn[a],p.mn[a]);mx[a]=Math.max(mx[a],p.mx[a]);}
+  const inner=s<0?mx[0]:mn[0],piv=[inner,(mn[1]+mx[1])/2,mx[2]-0.18*(mx[2]-mn[2])],g=pivG(body,piv);for(const p of A1) g.add(mk(p,piv));
+  /* boca de disparo: los vértices más adelantados del brazo (el frente es +Y, como en el alzado) */
+  let sx=0,sz=0,n=0;const ylim=mx[1]-0.1*(mx[1]-mn[1]);for(const p of A1) for(let i=0;i<p.pos.length;i+=3) if(p.pos[i+1]>=ylim){sx+=p.pos[i];sz+=p.pos[i+2];n++;}
+  R.arms.push({g,s,mz:[n?sx/n:(mn[0]+mx[0])/2,mx[1]+0.06,n?sz/n:(mn[2]+mx[2])/2],piv});}
+ if(head.length){const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(const p of head) for(let a=0;a<3;a++){mn[a]=Math.min(mn[a],p.mn[a]);mx[a]=Math.max(mx[a],p.mx[a]);}const piv=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,mn[2]],g=pivG(body,piv);for(const p of head) g.add(mk(p,piv));R.head={g};}
+ if(!R.arms.length){let sx=0,sz=0,n=0;const ymx=Math.max(...P.map(p=>p.mx[1])),ylim=ymx-0.08*Dp;for(const p of P) for(let i=0;i<p.pos.length;i+=3) if(p.pos[i+1]>=ylim&&p.pos[i+2]>0.35*H){sx+=p.pos[i];sz+=p.pos[i+2];n++;}R.chest=[n?sx/n:0,ymx+0.06,n?sz/n:0.62*H];}
+ R.ai=0;AR.rob=R;return R;}
+
+/* ---------- mundo de física propio ---------- */
+const AR_FLOOR=1,AR_ROB=2,AR_SHOT=4,AR_EB=8,AR_OBJ=16,AR_ALL=0xffff;
+function arBuildWorld(A){AR.A=A;const cfg=new A.btDefaultCollisionConfiguration(),disp=new A.btCollisionDispatcher(cfg),bp=new A.btDbvtBroadphase(),sol=new A.btSequentialImpulseConstraintSolver(),W=new A.btDiscreteDynamicsWorld(disp,bp,sol,cfg);
+ W.setGravity(new A.btVector3(0,0,-9.8));AR.Wo={cfg,disp,bp,sol};AR.W=W;AR.tr=new A.btTransform();AR.v3=new A.btVector3(0,0,0);AR.q4=new A.btQuaternion(0,0,0,1);
+ const sc=AR.sc;/* luces */
+ sc.add(new THREE.HemisphereLight(0xe9eef4,0x41454c,1.2));const sun=new THREE.DirectionalLight(0xfff0dc,1.85);sun.position.set(9,-7,16);sun.castShadow=true;const sm=matchMedia('(pointer:coarse)').matches?1024:2048;sun.shadow.mapSize.set(sm,sm);Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:60});sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.02;sc.add(sun);sc.add(sun.target);AR.sun=sun;
+ /* suelo con cuadrícula */
+ const cvs=document.createElement('canvas');cvs.width=cvs.height=512;const c=cvs.getContext('2d');c.fillStyle='#3b3e44';c.fillRect(0,0,512,512);c.strokeStyle='#474b52';c.lineWidth=2;for(let i=0;i<=8;i++){c.beginPath();c.moveTo(i*64,0);c.lineTo(i*64,512);c.stroke();c.beginPath();c.moveTo(0,i*64);c.lineTo(512,i*64);c.stroke();}c.strokeStyle='#565b63';c.lineWidth=4;c.strokeRect(0,0,512,512);
+ const tx=new THREE.CanvasTexture(cvs);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(12,12);try{tx.anisotropy=AR.R.capabilities.getMaxAnisotropy();}catch(e){}if('colorSpace' in tx) tx.colorSpace=THREE.SRGBColorSpace;
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(48,48),new THREE.MeshStandardMaterial({map:tx,roughness:0.95}));fl.receiveShadow=true;sc.add(fl);
+ const out=new THREE.Mesh(new THREE.PlaneGeometry(220,220),new THREE.MeshStandardMaterial({color:0x303337,roughness:1}));out.position.z=-0.02;out.receiveShadow=true;sc.add(out);
+ AR.sc.add(AR.rob.root);AR.rob.root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ /* retícula de puntería */
+ const rt=new THREE.Mesh(new THREE.RingGeometry(0.26,0.36,40),new THREE.MeshBasicMaterial({color:0xff9a3c,transparent:true,opacity:0.9,depthWrite:false}));rt.renderOrder=5;const rt2=new THREE.Mesh(new THREE.CircleGeometry(0.06,16),rt.material);rt.add(rt2);sc.add(rt);AR.ret=rt;
+ /* brillo de los disparos */
+ const gc=document.createElement('canvas');gc.width=gc.height=64;const g2=gc.getContext('2d'),gr=g2.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,244,214,1)');gr.addColorStop(0.35,'rgba(255,160,60,.85)');gr.addColorStop(1,'rgba(255,120,30,0)');g2.fillStyle=gr;g2.fillRect(0,0,64,64);AR.glow=new THREE.CanvasTexture(gc);
+ arPopulate();}
+function arClearWorld(){const A=AR.A,W=AR.W;if(!A||!W) return;for(const o of (AR.bodies||[])){try{W.removeRigidBody(o.b);A.destroy(o.b);A.destroy(o.ms);A.destroy(o.sh);}catch(e){}}AR.bodies=[];
+ if(AR.dyn) for(const o of AR.dyn){if(o.obj&&o.obj.parent) o.obj.parent.remove(o.obj);}AR.dyn=[];
+ try{A.destroy(W);A.destroy(AR.Wo.sol);A.destroy(AR.Wo.bp);A.destroy(AR.Wo.disp);A.destroy(AR.Wo.cfg);A.destroy(AR.tr);A.destroy(AR.v3);A.destroy(AR.q4);}catch(e){}AR.W=null;}
+function arBody(sh,mass,pos,q,grp,mask,ui){const A=AR.A,tr=new A.btTransform();tr.setIdentity();tr.setOrigin(new A.btVector3(pos.x,pos.y,pos.z));if(q) tr.setRotation(new A.btQuaternion(q.x,q.y,q.z,q.w));const ms=new A.btDefaultMotionState(tr),li=new A.btVector3(0,0,0);if(mass>0) sh.calculateLocalInertia(mass,li);
+ const ci=new A.btRigidBodyConstructionInfo(mass,ms,sh,li),b=new A.btRigidBody(ci);A.destroy(ci);A.destroy(li);A.destroy(tr);AR.W.addRigidBody(b,grp,mask);b.setUserIndex(ui||0);const o={b,ms,sh};AR.bodies.push(o);return o;}
+function arRemove(o){const A=AR.A;try{AR.W.removeRigidBody(o.b);A.destroy(o.b);A.destroy(o.ms);A.destroy(o.sh);}catch(e){}const i=AR.bodies.indexOf(o);if(i>=0) AR.bodies.splice(i,1);}
+function arV(x,y,z){const v=AR.v3;v.setValue(x,y,z);return v;}
+/* objetos del campo */
+function arPopulate(){const A=AR.A,sc=AR.sc,R=AR.rob,V=THREE.Vector3;AR.bodies=AR.bodies||[];AR.dyn=[];AR.shots=[];AR.fx=[];AR.uid=10;
+ const reg=(obj,o,kind,ex)=>{const d={obj,o,kind,...ex};o.b.setUserIndex(AR.uid);d.ui=AR.uid++;AR.dyn.push(d);return d;};
+ const fixBox=(sx,sy,sz,x,y,z,col)=>{const me=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),new THREE.MeshStandardMaterial({color:col,roughness:0.8}));me.position.set(x,y,z);me.castShadow=me.receiveShadow=true;sc.add(me);arBody(new A.btBoxShape(new A.btVector3(sx/2,sy/2,sz/2)),0,{x,y,z},null,AR_FLOOR,AR_ALL);return me;};
+ /* suelo y vallas */
+ arBody(new A.btBoxShape(new A.btVector3(60,60,0.5)),0,{x:0,y:0,z:-0.5},null,AR_FLOOR,AR_ALL);
+ const S2=24;for(const s of [-1,1]){fixBox(0.5,48.5,0.9,s*S2,0,0.45,0x5a5f67);fixBox(48.5,0.5,0.9,0,s*S2,0.45,0x5a5f67);}
+ /* parapetos fijos */
+ for(const [x,y] of [[-7,6],[7,6],[0,-2.5]]) fixBox(2.2,0.6,0.7,x,y,0.35,0x6b717b);
+ /* dianas: tablero sobre poste */
+ const tc=document.createElement('canvas');tc.width=tc.height=256;const c=tc.getContext('2d');[['#f3f1ea',128],['#d8443a',104],['#f3f1ea',78],['#d8443a',52],['#f3f1ea',28],['#d8443a',12]].forEach(([col,r])=>{c.fillStyle=col;c.beginPath();c.arc(128,128,r,0,7);c.fill();});const ttx=new THREE.CanvasTexture(tc);if('colorSpace' in ttx) ttx.colorSpace=THREE.SRGBColorSpace;
+ const TG=[[-10,-6],[-4,-12],[4,-12],[10,-6],[-15,3],[15,3]];AR.tgs=[];
+ for(const [x,y] of TG){const ang=Math.atan2(x-0,-(y-9)),q=new THREE.Quaternion().setFromAxisAngle(new V(0,0,1),ang);
+  const post=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.09,1.1,12),new THREE.MeshStandardMaterial({color:0x7a8089,roughness:0.6}));post.rotation.x=Math.PI/2;post.position.set(x,y,0.55);post.castShadow=true;sc.add(post);arBody(new A.btCylinderShapeZ(new A.btVector3(0.08,0.08,0.55)),0,{x,y,z:0.55},null,AR_FLOOR,AR_ALL);
+  const bm=[new THREE.MeshStandardMaterial({color:0xb9bec5,roughness:0.7}),new THREE.MeshStandardMaterial({map:ttx,roughness:0.55})];const brd=new THREE.Mesh(new THREE.BoxGeometry(1.15,0.1,1.15),[bm[0],bm[0],bm[1],bm[1],bm[0],bm[0]]);brd.castShadow=brd.receiveShadow=true;sc.add(brd);
+  const o=arBody(new A.btBoxShape(new A.btVector3(0.575,0.05,0.575)),0.6,{x,y,z:1.1+0.575},q,AR_OBJ,AR_ALL);o.b.setFriction(0.7);
+  AR.tgs.push(reg(brd,o,'tg',{hit:false,mats:bm}));}
+ /* torres de bloques */
+ const COLS=[0xff8a2a,0x4f8fe0,0xd9b382,0xeef1f4,0xc9a06a],bs=0.55;let ci=0;AR.blocks=[];const blk=(x,y,z)=>{const me=new THREE.Mesh(new THREE.BoxGeometry(bs*0.98,bs*0.98,bs*0.98),new THREE.MeshStandardMaterial({color:COLS[ci++%COLS.length],roughness:0.7}));me.castShadow=me.receiveShadow=true;sc.add(me);
+  const o=arBody(new A.btBoxShape(new A.btVector3(bs/2,bs/2,bs/2)),0.8,{x,y,z},null,AR_OBJ,AR_ALL);o.b.setFriction(0.8);AR.blocks.push(reg(me,o,'bk',{z0:z,x0:x,y0:y}));};
+ for(const [tx0,ty0,lv] of [[-6,-1,5],[6,-1,5]]) for(let l=0;l<lv;l++) for(let i=0;i<2;i++) for(let j=0;j<2;j++) blk(tx0+(i-0.5)*bs,ty0+(j-0.5)*bs,bs/2+l*bs);
+ for(let l=0;l<4;l++) for(let i=0;i<4-l;i++) blk(-((4-l-1)*bs)/2+i*bs,-8,bs/2+l*bs);
+ /* torretas */
+ AR.tus=[];for(const [x,y] of [[-13,-16],[13,-16]]){const base=new THREE.Mesh(new THREE.CylinderGeometry(0.75,0.9,0.8,20),new THREE.MeshStandardMaterial({color:0x5a5f67,roughness:0.6}));base.rotation.x=Math.PI/2;base.position.set(x,y,0.4);base.castShadow=base.receiveShadow=true;sc.add(base);arBody(new A.btCylinderShapeZ(new A.btVector3(0.85,0.85,0.4)),0,{x,y,z:0.4},null,AR_FLOOR,AR_ALL);
+  const hd=new THREE.Group(),hb=new THREE.Mesh(new THREE.SphereGeometry(0.55,20,14),new THREE.MeshStandardMaterial({color:0xd8443a,roughness:0.5})),gun=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.13,0.9,12),new THREE.MeshStandardMaterial({color:0x2a2d33,roughness:0.5}));gun.position.set(0,0.62,0.02);hd.add(hb,gun);hb.castShadow=gun.castShadow=true;hd.position.set(x,y,1.2);sc.add(hd);
+  const o=arBody(new A.btSphereShape(0.55),0,{x,y,z:1.2},null,AR_OBJ,AR_ALL);AR.tus.push(reg(hd,o,'tu',{hp:3,cool:3+Math.random()*1.5,dead:false,mat:hb.material,fix:true}));}
+ /* robot: caja cinemática (choques por aproximación) */
+ const rb=arBody(new A.btBoxShape(new A.btVector3(R.hx,R.hy,R.H/2)),0,{x:0,y:9,z:R.H/2},null,AR_ROB,AR_ALL^AR_SHOT);rb.b.setCollisionFlags(rb.b.getCollisionFlags()|2);rb.b.forceActivationState(4);rb.b.setUserIndex(1);R.kb=rb;
+ R.pos=new V(0,9,0);R.yaw=Math.PI;R.vel=new V();R.root.position.copy(R.pos);R.root.rotation.set(0,0,Math.PI);R.body.position.set(0,0,0);R.body.rotation.set(0,0,0);R.ph=0;R.rc=0;R.hitT=0;R.mat.emissive.setHex(0);
+ for(const l of (R.legs||[])) l.g.rotation.set(0,0,0);for(const a of R.arms) a.g.rotation.set(0,0,0);if(R.head) R.head.g.rotation.set(0,0,0);
+ AR.st={tg:0,ntg:AR.tgs.length,tu:0,ntu:AR.tus.length,bk:0,sh:0,hits:0,hp:6,t0:performance.now(),cool:0};AR.over=false;AR.hk='';arHud();}
+function arReset(){const R=AR.rob;if(!R) return;const card=AR.el.querySelector('.arcardx');if(card) card.remove();
+ /* el robot vuelve a montarse si se había roto */
+ if(R.broken){for(const p of R.broken){p.mesh.parent&&p.mesh.parent.remove(p.mesh);p.home.add(p.mesh);p.mesh.position.copy(p.hp);p.mesh.quaternion.set(0,0,0,1);if(p.holder&&p.holder.parent) p.holder.parent.remove(p.holder);}R.broken=null;}
+ /* quitar todo lo del campo menos luces, suelo, retícula y robot */
+ const keep=new Set([R.root,AR.sun,AR.sun.target,AR.ret]);for(const o of [...AR.sc.children]){if(keep.has(o)||o.isLight||(o.isMesh&&o.geometry&&o.geometry.type==='PlaneGeometry')) continue;AR.sc.remove(o);o.traverse(x=>{if(x.geometry) x.geometry.dispose();});}
+ for(const o of [...AR.bodies]) arRemove(o);AR.bodies=[];arPopulate();if(AR.paused) arPause(false);snd();}
+
+/* ---------- disparos ---------- */
+function arAim(){const R=AR.rob,cam=AR.cam;let p=null;
+ if(AR.mouse&&!AR.autoAim){const rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2(AR.mouse[0],AR.mouse[1]),cam);const h=R.H*0.55,pl=new THREE.Plane(new THREE.Vector3(0,0,1),-h),pt=new THREE.Vector3();if(rc.ray.intersectPlane(pl,pt)) p=pt;
+  /* si el rayo toca una diana o torreta, se apunta a ella */
+  const objs=[...AR.tgs.filter(d=>!d.hit).map(d=>d.obj),...AR.tus.filter(d=>!d.dead).map(d=>d.obj)];const hit=rc.intersectObjects(objs,true)[0];if(hit) p=hit.point.clone();}
+ if(!p){/* puntería automática: lo más cercano que tenga delante */const f=new THREE.Vector3(-Math.sin(R.yaw),Math.cos(R.yaw),0);let best=null,bs=1e9;for(const d of [...AR.tgs.filter(d=>!d.hit),...AR.tus.filter(d=>!d.dead)]){const v=d.obj.position.clone().sub(R.pos);v.z=0;const L1=v.length();if(L1>26) continue;const c=v.normalize().dot(f);if(c<0.55) continue;const sco=L1*(2-c);if(sco<bs){bs=sco;best=d;}}
+  p=best?best.obj.position.clone():R.pos.clone().add(f.multiplyScalar(12)).setZ(R.H*0.55);}
+ return p;}
+function arMuzzle(){const R=AR.rob;R.root.updateMatrixWorld(true);if(R.arms.length){R.ai=(R.ai+1)%R.arms.length;const a=R.arms[R.ai];a.kick=1;const v=new THREE.Vector3(a.mz[0]-a.piv[0],a.mz[1]-a.piv[1],a.mz[2]-a.piv[2]);return a.g.localToWorld(v);}return R.body.localToWorld(new THREE.Vector3(...R.chest));}
+function arFire(force){if(!AR.on||AR.paused||AR.over||!AR.st) return;const R=AR.rob,s=AR.st,now=performance.now()/1000;if(now<s.cool) return;s.cool=now+0.2;
+ const aim=arAim();AR.aimP=aim;const mz=arMuzzle(),fw=new THREE.Vector3(-Math.sin(R.yaw),Math.cos(R.yaw),0);let dir=aim.clone().sub(mz);const hd=dir.clone().setZ(0);if(hd.lengthSq()<1e-6||hd.normalize().dot(fw)<0.8){dir=fw.clone();dir.z=(aim.z-mz.z)/Math.max(4,aim.clone().sub(mz).setZ(0).length());}dir.normalize();
+ arShot(mz,dir,26,AR_SHOT,AR_FLOOR|AR_OBJ,'p');s.sh++;R.rc=1;AR.lastShot=now;try{phSfx('shot',0.8);}catch(e){}arHud();}
+function arShot(p,dir,sp,grp,mask,who){const A=AR.A,r=who==='p'?0.1:0.16,me=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),new THREE.MeshBasicMaterial({color:who==='p'?0xffe2b0:0xff5a3a}));const sp2=new THREE.Sprite(new THREE.SpriteMaterial({map:AR.glow,color:who==='p'?0xffffff:0xff6a4a,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));sp2.scale.set(r*6,r*6,1);me.add(sp2);me.position.copy(p);AR.sc.add(me);
+ const o=arBody(new A.btSphereShape(r),who==='p'?0.35:0.5,p,null,grp,mask);o.b.setGravity(arV(0,0,who==='p'?-1.2:-0.6));o.b.setLinearVelocity(arV(dir.x*sp,dir.y*sp,dir.z*sp));o.b.setCcdMotionThreshold(r*0.5);o.b.setCcdSweptSphereRadius(r*0.8);o.b.setUserIndex(who==='p'?2:3);o.b.forceActivationState(4);
+ AR.shots.push({obj:me,o,who,t:0,done:false});arFx(p,who==='p'?0.9:0.7,0.09);}
+function arFx(p,sz,life,col){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:AR.glow,color:col||0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));s.position.copy(p);s.scale.set(sz,sz,1);AR.sc.add(s);AR.fx.push({s,t:0,life,sz});}
+
+/* ---------- bucle ---------- */
+function arLoop(now){if(!AR.on) return;AR.raf=requestAnimationFrame(arLoop);let dt=Math.min(0.05,(now-AR.last)/1000);AR.last=now;if(AR.paused) dt=0;try{arStep(dt);}catch(e){console.error(e);}try{AR.R.render(AR.sc,AR.cam);}catch(e){}}
+function arStep(dt){const R=AR.rob,A=AR.A,s=AR.st,W=AR.W,K=AR.K||{};if(!R||!W) return;const V=THREE.Vector3;
+ /* entrada → movimiento relativo a la cámara */
+ let ix=(K.r?1:0)-(K.l?1:0)+AR.joy[0],iy=(K.f?1:0)-(K.b?1:0)+AR.joy[1];const il=Math.hypot(ix,iy);if(il>1){ix/=il;iy/=il;}
+ const cf=new V(-Math.sin(AR.cy),-Math.cos(AR.cy),0),cr=new V(-cf.y,cf.x,0).multiplyScalar(-1),alive=!AR.over&&!R.broken;
+ const want=alive?cf.clone().multiplyScalar(iy).add(cr.clone().multiplyScalar(ix)).multiplyScalar(3.4):new V();if(dt>0) R.vel.lerp(want,1-Math.exp(-dt*10));
+ if(dt>0&&alive){R.pos.addScaledVector(R.vel,dt);const lim=24-0.3-Math.max(R.hx,R.hy);R.pos.x=Math.max(-lim,Math.min(lim,R.pos.x));R.pos.y=Math.max(-lim,Math.min(lim,R.pos.y));}
+ /* hacia dónde mira: al punto de mira (ratón) o hacia donde anda (táctil) */
+ if(AR.mouse&&!AR.autoAim){const ap=arAim();AR.aimP=ap;}else if(R.vel.length()>0.4){AR.aimP=R.pos.clone().add(R.vel.clone().normalize().multiplyScalar(6)).setZ(R.H*0.55);}
+ if(AR.aimP&&alive&&dt>0){const d=AR.aimP.clone().sub(R.pos);if(d.x*d.x+d.y*d.y>0.04){const tg=Math.atan2(-d.x,d.y);let df=tg-R.yaw;while(df>Math.PI) df-=2*Math.PI;while(df<-Math.PI) df+=2*Math.PI;const mxr=9*dt;R.turn=df;R.yaw+=Math.max(-mxr,Math.min(mxr,df));}}
+ if(AR.fireHeld&&alive) arFire(false);
+ /* animación procedimental */
+ const sp=R.vel.length(),amp=Math.min(1,sp/3.4),tt=performance.now()/1000;if(dt>0){R.ph+=dt*(4+5*amp)*(amp>0.05?1:0);R.rc=Math.max(0,R.rc-dt*6);R.hitT=Math.max(0,R.hitT-dt);}
+ const sw=Math.sin(R.ph)*amp,bob=R.legs?Math.abs(Math.cos(R.ph))*0.045*R.H*amp:0.02*R.H*amp*Math.sin(R.ph*2),idle=Math.sin(tt*2.4)*0.008*R.H*(1-amp);
+ R.root.position.set(R.pos.x,R.pos.y,0);R.root.rotation.set(0,0,R.yaw);R.body.position.set(0,-R.rc*0.05*R.H,bob+idle);
+ R.body.rotation.set(R.rc*0.06+(R.hitT>0?Math.sin(tt*60)*0.05*R.hitT:0),R.legs?Math.sin(R.ph)*0.035*amp:Math.sin(R.ph)*0.06*amp,R.hitT>0?Math.sin(tt*47)*0.06*R.hitT:0);
+ if(!R.legs) R.body.position.z+=0.0;if(R.legs) for(const l of R.legs){const a=l.s<0?sw:-sw;l.g.rotation.set(a*0.5,0,0);l.g.position.z=l.len+Math.max(0,(l.s<0?1:-1)*Math.sin(R.ph))*0.02*R.H*amp;}
+ const shooting=performance.now()/1000-(AR.lastShot||-9)<0.7;
+ for(const a of R.arms){a.kick=Math.max(0,(a.kick||0)-dt*7);const swing=shooting?0:(a.s<0?-sw:sw)*0.32;const tgt=a.kick*0.18+swing+Math.sin(tt*2.4+a.s)*0.02*(1-amp);a.cur=(a.cur||0)+(tgt-(a.cur||0))*Math.min(1,dt*14||1);a.g.rotation.set(a.cur,0,Math.sin(tt*1.7)*0.01);a.g.position.y=a.piv[1]-a.kick*0.06*R.H;}
+ if(R.head) R.head.g.rotation.set(Math.sin(tt*2.4)*0.02,0,Math.max(-0.35,Math.min(0.35,R.turn*0.5)));
+ R.mat.emissive.setRGB(R.hitT*1.4,R.hitT*0.25,R.hitT*0.15);
+ /* pasos (sonido grave suave) */
+ if(R.legs&&amp>0.3){const st=Math.floor(R.ph/Math.PI);if(st!==R.lastStep){R.lastStep=st;arStepSnd(amp);}}
+ /* física */
+ if(dt>0){const tr=AR.tr;tr.setIdentity();tr.setOrigin(arV(R.pos.x,R.pos.y,R.H/2));const q=new THREE.Quaternion().setFromAxisAngle(new V(0,0,1),R.yaw),Q=AR.q4;Q.setValue(q.x,q.y,q.z,q.w);tr.setRotation(Q);if(!R.broken){R.kb.ms.setWorldTransform(tr);const rr=Math.max(R.hx,R.hy)+0.9;for(const d of AR.dyn) if(!d.fix){const p=d.obj.position;if(Math.abs(p.x-R.pos.x)<rr&&Math.abs(p.y-R.pos.y)<rr) d.o.b.activate();}}W.stepSimulation(dt,5,1/120);arContacts();}
+ const ttr=AR.tr,sy=d=>{d.o.ms.getWorldTransform(ttr);const p=ttr.getOrigin(),r=ttr.getRotation();d.obj.position.set(p.x(),p.y(),p.z());d.obj.quaternion.set(r.x(),r.y(),r.z(),r.w());};
+ for(const d of AR.dyn) if(!d.fix||d.loose) sy(d);for(const sh of AR.shots) if(!sh.done) sy(sh);
+ /* disparos: vida y limpieza */
+ for(const sh of AR.shots){sh.t+=dt;if(!sh.done&&(sh.t>2.6||sh.obj.position.z<-1)){sh.done=true;}if(sh.done&&!sh.gone){sh.gone=true;AR.sc.remove(sh.obj);sh.obj.geometry.dispose();arRemove(sh.o);}}AR.shots=AR.shots.filter(x=>!x.gone);
+ for(const f of AR.fx){f.t+=dt;const k=f.t/f.life;f.s.material.opacity=Math.max(0,1-k);f.s.scale.setScalar(f.sz*(1+k*1.5));if(k>=1){AR.sc.remove(f.s);f.s.material.dispose();f.gone=true;}}AR.fx=AR.fx.filter(f=>!f.gone);
+ /* bloques derribados */
+ if(dt>0){let n=0;for(const b of AR.blocks){const p=b.obj.position;if(b.down||p.z<b.z0-0.28||Math.hypot(p.x-b.x0,p.y-b.y0)>0.5||Math.abs(b.obj.quaternion.x)>0.25||Math.abs(b.obj.quaternion.y)>0.25){b.down=true;n++;}}s.bk=n;}
+ /* torretas: apuntan y disparan despacio */
+ if(dt>0&&alive) for(const u of AR.tus){if(u.dead) continue;const d=R.pos.clone().setZ(R.H*0.5).sub(u.obj.position),L1=Math.hypot(d.x,d.y);u.obj.rotation.z=Math.atan2(d.y,d.x)-Math.PI/2;u.cool-=dt;if(L1<17&&u.cool<=0){u.cool=2.4+Math.random()*1.2;const mz=u.obj.localToWorld(new V(0,1.15,0.02)),dir=R.pos.clone().setZ(R.H*0.5).add(R.vel.clone().multiplyScalar(0.6)).sub(mz).normalize();arShot(mz,dir,8.5,AR_EB,AR_FLOOR|AR_ROB|AR_OBJ,'e');try{phSfx('shot',0.45);}catch(e){}}u.mat.emissive&&u.mat.emissive.setRGB(Math.max(0,(u.flash||0)),0.1*(u.flash||0),0);u.flash=Math.max(0,(u.flash||0)-dt*4);}
+ /* robot roto: piezas siguen su cuerpo */
+ if(R.broken) for(const p of R.broken){p.o.ms.getWorldTransform(ttr);const q=ttr.getOrigin(),r=ttr.getRotation();p.holder.position.set(q.x(),q.y(),q.z());p.holder.quaternion.set(r.x(),r.y(),r.z(),r.w());}
+ /* cámara que sigue */
+ const cdE=AR.cd*(AR.cam.aspect<1?1.45:1),ctr=R.pos.clone().setZ(R.H*0.45),hd=Math.cos(AR.cp)*cdE,cam=AR.cam,goal=new V(ctr.x+Math.sin(AR.cy)*hd,ctr.y+Math.cos(AR.cy)*hd,ctr.z+Math.sin(AR.cp)*cdE);if(!AR.camP) AR.camP=goal.clone();AR.camP.lerp(goal,dt>0?1-Math.exp(-dt*8):1);cam.position.copy(AR.camP);
+ if(R.hitT>0) cam.position.add(new V((Math.random()-0.5)*0.12*R.hitT,(Math.random()-0.5)*0.12*R.hitT,0));cam.lookAt(ctr);
+ AR.sun.position.set(ctr.x+9,ctr.y-7,16);AR.sun.target.position.set(ctr.x,ctr.y,0);
+ if(AR.aimP&&alive){AR.ret.visible=true;AR.ret.position.set(AR.aimP.x,AR.aimP.y,0.03);AR.ret.rotation.z+=dt*1.5;}else AR.ret.visible=false;
+ arHud();
+ if(!AR.over&&s.tg>=s.ntg&&s.tu>=s.ntu) arEnd(true);}
+function arStepSnd(a){const ac=typeof phAC==='function'?phAC():null;if(!ac) return;try{const t0=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(95,t0);o.frequency.exponentialRampToValueAtTime(55,t0+0.09);f.type='lowpass';f.frequency.value=320;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.06*a,t0+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.12);o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+0.14);}catch(e){}}
+/* contactos: quién ha tocado a quién */
+function arContacts(){const A=AR.A,disp=AR.Wo.disp,n=disp.getNumManifolds();if(!n) return;const ev=[],byU=new Map();for(const d of AR.dyn) byU.set(d.ui,d);const shotOf=b=>AR.shots.find(s=>!s.done&&s.o.b.getUserIndex()===b.getUserIndex()&&A.getPointer(s.o.b)===A.getPointer(b));
+ for(let i=0;i<n;i++){const mf=disp.getManifoldByIndexInternal(i);if(!mf.getNumContacts()) continue;let ok=false;for(let j=0;j<mf.getNumContacts();j++) if(mf.getContactPoint(j).getDistance()<0.02){ok=true;break;}if(!ok) continue;
+  const b0=A.castObject(mf.getBody0(),A.btRigidBody),b1=A.castObject(mf.getBody1(),A.btRigidBody);for(const [a,b] of [[b0,b1],[b1,b0]]){const ua=a.getUserIndex(),ub=b.getUserIndex();
+   if(ua===2){const sh=shotOf(a);if(!sh) continue;const d=byU.get(ub);if(d) ev.push(()=>arHitObj(d,sh));else if(!sh.bounced){sh.bounced=true;arFx(sh.obj.position.clone(),0.6,0.14);}}
+   else if(ua===3){const sh=shotOf(a);if(!sh) continue;if(ub===1&&!sh.done){sh.done=true;ev.push(()=>{if(!AR.over&&!AR.rob.broken) arRobHit(sh);});}else if(!sh.bounced){sh.bounced=true;sh.t=Math.max(sh.t,2.1);arFx(sh.obj.position.clone(),0.7,0.16,0xff7a5a);}}}}
+ /* lo que quita o pone cuerpos se hace después de recorrer los contactos */
+ for(const f of ev) f();}
+function arHitObj(d,sh){const s=AR.st;if(sh.used&&sh.used.has(d.ui)) return;(sh.used=sh.used||new Set()).add(d.ui);arFx(sh.obj.position.clone(),1.1,0.18);
+ if(d.kind==='tg'&&!d.hit){d.hit=true;s.tg++;s.hits++;d.mats[1].color.setHex(0x7d838c);d.mats[0].color.setHex(0x6b717b);try{phSfx('hit');}catch(e){}arHud();}
+ else if(d.kind==='tu'&&!d.dead){u_hit(d);s.hits++;}else if(d.kind==='bk'){s.hits+=0;}
+ function u_hit(u){u.hp--;u.flash=1;try{phSfx('hit',0.8);}catch(e){}if(u.hp<=0){u.dead=true;s.tu++;arHud();/* la cabeza sale volando */const A=AR.A;arRemove(u.o);const o=arBody(new A.btSphereShape(0.55),1.2,u.obj.position,null,AR_OBJ,AR_ALL);o.b.setUserIndex(u.ui);u.o=o;u.loose=true;o.b.setLinearVelocity(arV((Math.random()-0.5)*3,(Math.random()-0.5)*3,6));o.b.setAngularVelocity(arV(Math.random()*6,Math.random()*6,0));u.mat.color.setHex(0x55595f);arFx(u.obj.position.clone(),2.4,0.35);}}}
+function arRobHit(sh){const R=AR.rob,s=AR.st;s.hp=Math.max(0,s.hp-1);R.hitT=0.45;arFx(sh.obj.position.clone(),1.3,0.22,0xff7a5a);try{phSfx('hit',1.1);}catch(e){}arHud();if(s.hp<=0) arBreak();}
+/* el robot se rompe en sus piezas */
+function arBreak(){const R=AR.rob,A=AR.A;R.root.updateMatrixWorld(true);R.broken=[];const V=THREE.Vector3;
+ for(const p of R.parts){const me=p.mesh;if(!me) continue;const bb=me.geometry.boundingBox,c=bb.getCenter(new V()),sz=bb.getSize(new V()),wc=c.clone().applyMatrix4(me.matrixWorld),wq=new THREE.Quaternion();me.getWorldQuaternion(wq);
+  const holder=new THREE.Group();holder.position.copy(wc);holder.quaternion.copy(wq);AR.sc.add(holder);const home=me.parent,hp=me.position.clone();holder.add(me);me.position.set(-c.x,-c.y,-c.z);me.quaternion.set(0,0,0,1);
+  const o=arBody(new A.btBoxShape(new A.btVector3(Math.max(0.04,sz.x/2),Math.max(0.04,sz.y/2),Math.max(0.04,sz.z/2))),Math.max(0.2,sz.x*sz.y*sz.z*2),wc,wq,AR_OBJ,AR_ALL^AR_SHOT^AR_EB);
+  const out=wc.clone().sub(R.pos).setZ(0).normalize();o.b.setLinearVelocity(arV(out.x*(2+Math.random()*3),out.y*(2+Math.random()*3),3+Math.random()*4));o.b.setAngularVelocity(arV((Math.random()-0.5)*8,(Math.random()-0.5)*8,(Math.random()-0.5)*8));o.b.forceActivationState(1);
+  R.broken.push({mesh:me,holder,home,hp,o});}
+ arRemove(R.kb);R.kb={ms:{setWorldTransform(){}}};arFx(R.pos.clone().setZ(R.H*0.5),3.2,0.45,0xff7a5a);setTimeout(()=>{if(AR.on&&R.broken) arEnd(false);},1600);}
+function arEnd(win){if(AR.over) return;AR.over=true;const s=AR.st,secs=Math.round((performance.now()-s.t0)/1000),acc=s.sh?Math.round(100*Math.min(1,s.hits/s.sh)):0;try{phSfx(win?'win':'fail');}catch(e){}
+ const d=document.createElement('div');d.className='arcardx';d.innerHTML=`<h3>${t(win?'ar_win':'ar_lose')}</h3><p>${t('ar_hud_tg')}: ${s.tg} / ${s.ntg} · ${t('ar_hud_tu')}: ${s.tu} / ${s.ntu} · ${t('ar_hud_bk')}: ${s.bk}</p><p>${t('ar_time')}: ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')} · ${t('ar_acc')}: ${acc} %</p><div class="row2"><button class="pri" data-b="again" data-tip-text="${t('ar_again_tt')}">${t('ar_again')}</button><button data-b="exit" data-tip-text="${t('ar_b_exit')}">${t('ar_exit')}</button></div>`;AR.el.appendChild(d);}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
