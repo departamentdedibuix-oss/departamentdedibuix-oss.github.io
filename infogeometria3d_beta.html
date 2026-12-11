@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.57-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.58-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.57 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.58 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.57', APP='infoGEOMETRIA3D';
+const VERSION='0.166.58', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -26069,6 +26069,88 @@ async function enxDelete(db){if(ENX.busy||!ENX.sel.size) return;
  if(old) toast(t('en_del_old'));else if(errs.length) toast(t('enx_del_part').replace('{a}',ok.length).replace('{n}',n).replace('{e}',errs[0]));else{try{snd();}catch(x){}toast(t('enx_del_ok').replace('{n}',ok.length));}
  if(!ENX.sel.size) ENX.on=false;enInboxDraw();enxUi();}
 try{if(window.__EN) window.__EN.enx=ENX;}catch(e){}
+
+/* ===================== v0.166.58 · ENTREGAS: CARPETAS POR CURSO Y GRUPO, Y BUZÓN AL ENTRAR =====================
+   · Grupos: 2.º ESO (A a E), 3.º ESO (A a D) y Bachillerato (1.º y 2.º), todos activos. Sin grupo no se puede entregar.
+   · La bandeja se navega como un explorador de carpetas: primero los cursos, dentro los grupos y dentro las entregas,
+     con una ruta arriba para volver. Cada carpeta dice cuántas entregas tiene (con el filtro de tarea puesto).
+   · Al abrir la bandeja se cargan solas las entregas del buzón (si ya está la clave guardada); el botón sigue para actualizar. */
+Object.assign(L,{
+ enf_root:['Entregas','Lliuraments','Submissions'],enf_2:['2.º ESO','2n ESO','2.º ESO'],enf_3:['3.º ESO','3r ESO','3.º ESO'],enf_b:['Bachillerato','Batxillerat','Bachillerato'],
+ enf_none:['Sin grupo','Sense grup','No class'],enf_empty:['Aún no hay entregas en esta carpeta','Encara no hi ha lliuraments en aquesta carpeta','No submissions in this folder yet'],
+ enf_open_tt:['Abrir la carpeta','Obrir la carpeta','Open the folder'],enf_up_tt:['Volver a esta carpeta','Tornar a aquesta carpeta','Back to this folder'],
+ enf_n1:['1 entrega','1 lliurament','1 submission'],enf_auto:['Leyendo el buzón…','Llegint la bústia…','Reading the mailbox…']});
+const ENF={lv:null,g:null,auto:0};
+const ENF_LV=[{id:'2',k:'enf_2',G:['2.º A','2.º B','2.º C','2.º D','2.º E']},{id:'3',k:'enf_3',G:['3.º A','3.º B','3.º C','3.º D']},{id:'b',k:'enf_b',G:['1.º Bach','2.º Bach']}];
+const ENF_ALL=ENF_LV.flatMap(l=>l.G);
+/* los grupos los da el programa (todos activos); entregas.json puede seguir poniendo los suyos */
+{const _c=enCfg;enCfg=function(){const c=_c.apply(this,arguments)||{};if(Array.isArray(c.grupos)&&c.grupos.length) return c;return {...c,grupos:ENF_ALL.slice(),activos:ENF_ALL.slice()};};}
+/* el desplegable del alumno, por cursos */
+enGrpSel=function(){const last=enLS('infogeo3d_grp')||'',{G,A}=enGrps(),opt=g=>`<option value="${enEsc(g)}"${A.includes(g)?'':' disabled'}${A.includes(g)&&g===last?' selected':''}>${enEsc(g)}</option>`,used=new Set();
+ let h=`<select id="en_grp"><option value="">${enT('grp_ph')}</option>`;for(const l of ENF_LV){const gs=l.G.filter(g=>G.includes(g));if(!gs.length) continue;gs.forEach(g=>used.add(g));h+=`<optgroup label="${enEsc(t(l.k))}">${gs.map(opt).join('')}</optgroup>`;}
+ const rest=G.filter(g=>!used.has(g));if(rest.length) h+=rest.map(opt).join('');return h+'</select>';};
+const enfLv=g=>{const l=ENF_LV.find(x=>x.G.includes(g));return l?l.id:(g?'x':'');};
+(()=>{const st=document.createElement('style');st.textContent=`
+#enov .encr{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0 0 10px;font-size:15px}
+#enov .encr button{all:unset;cursor:pointer;padding:3px 8px;border-radius:7px;font-weight:600;opacity:.85}
+#enov .encr button:hover{background:rgba(255,255,255,.07);opacity:1}
+#enov .encr button.cur{opacity:1;cursor:default;background:none}
+#enov .encr .gt{opacity:.45}
+#enov .encr svg{width:17px;height:17px;vertical-align:-3px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#enov .grid .fold{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 10px 14px;border-radius:12px;border:1px solid var(--enl);background:var(--eni);cursor:pointer;transition:transform .1s,border-color .12s;min-height:150px;text-align:center}
+#enov .grid .fold:hover{border-color:var(--ena)}
+#enov .grid .fold:active{transform:scale(.97)}
+#enov .grid .fold svg{width:84px;height:68px}
+#enov .grid .fold b{font-size:17px}
+#enov .grid .fold small{opacity:.75}
+#enov .grid .fold.empty{opacity:.55}
+#enov .grid .fold.empty:hover{opacity:.8}
+#enov .grid .femp{grid-column:1/-1;opacity:.65;padding:30px;text-align:center}
+#enov #en_gfil{display:none}`;document.head.appendChild(st);})();
+const ENF_FOLD=n=>`<svg viewBox="0 0 84 68"><path d="M4 12a6 6 0 0 1 6-6h20l7 7h37a6 6 0 0 1 6 6v5H4z" fill="#d9822b"/><path d="M4 22h76v38a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="${n?'#ff9a3c':'#b8732e'}"/><path d="M4 22h76" stroke="rgba(0,0,0,.18)" stroke-width="2"/>${n?`<text x="42" y="51" text-anchor="middle" font-size="20" font-weight="700" fill="#2a1606" font-family="system-ui,sans-serif">${n}</text>`:''}</svg>`;
+const ENF_HOME='<svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5M5 9.5V20h14V9.5"/></svg>';
+function enfList(){return EN_.list.filter(e=>!EN_.fil||e.tarea===EN_.fil);}
+/* dibujo: en una carpeta de grupo, las tarjetas de siempre filtradas por ese grupo; más arriba, carpetas */
+{const _d=enInboxDraw;enInboxDraw=function(){const none=ENF.g==='__none';EN_GF.v=(ENF.g&&!none)?ENF.g:'';const r=_d.apply(this,arguments);try{enfDraw(none);}catch(e){console.warn('enf',e);}return r;};}
+function enfDraw(none){const o=document.getElementById('enov');if(!o) return;const g=o.querySelector('.grid');if(!g) return;
+ for(const e of EN_.list){if(e.grp==null){const q=enSplit(e.cod);e.grp=q.g;e.nom=q.n;}}
+ if(!ENF.hid&&EN_.list.length){ENF.hid=1;const hp=o.querySelector('#en_howp');if(hp) hp.style.display='none';}
+ let cr=o.querySelector('.encr');if(!cr){cr=document.createElement('div');cr.className='encr';g.before(cr);}
+ const L0=enfList(),cnt=f=>L0.filter(f).length,lvName=id=>{const l=ENF_LV.find(x=>x.id===id);return l?t(l.k):t('enf_none');};
+ const crumbs=[['',ENF_HOME+t('enf_root')]];if(ENF.lv) crumbs.push(['lv',lvName(ENF.lv)]);if(ENF.g&&!none) crumbs.push(['g',enEsc(ENF.g)]);
+ cr.innerHTML=crumbs.map((c,i)=>`${i?'<span class="gt">›</span>':''}<button type="button" data-cr="${c[0]}" class="${i===crumbs.length-1?'cur':''}" data-tip-text="${t('enf_up_tt')}">${c[1]}</button>`).join('');
+ cr.onclick=e=>{const b=e.target.closest('[data-cr]');if(!b||b.classList.contains('cur')) return;try{snd();}catch(x){}const k=b.dataset.cr;if(!k){ENF.lv=null;ENF.g=null;}else if(k==='lv'){ENF.g=null;}enfExitSel();enInboxDraw();};
+ const sb=o.querySelector('#enx_sel');if(sb) sb.style.display=ENF.g?'':'none';
+ if(none){for(const c of [...g.querySelectorAll('.card')]){const it=EN_.list[+c.dataset.i];if(it&&ENF_ALL.includes(it.grp)) c.remove();}const nn=o.querySelector('#en_n');if(nn) nn.textContent=enT('n').replace('{n}',g.querySelectorAll('.card').length);}
+ if(ENF.g){if(!g.querySelector('.card')) g.innerHTML=`<div class="femp">${t('enf_empty')}</div>`;return;}
+ let tiles;if(!ENF.lv){tiles=ENF_LV.map(l=>({k:'lv:'+l.id,name:t(l.k),n:cnt(e=>l.G.includes(e.grp))}));const nx=cnt(e=>!ENF_ALL.includes(e.grp));if(nx) tiles.push({k:'none',name:t('enf_none'),n:nx});}
+ else{const l=ENF_LV.find(x=>x.id===ENF.lv);tiles=(l?l.G:[]).map(gr=>({k:'g:'+gr,name:gr,n:cnt(e=>e.grp===gr)}));}
+ g.innerHTML=tiles.map(x=>`<div class="fold${x.n?'':' empty'}" data-fd="${enEsc(x.k)}" data-tip-text="${t('enf_open_tt')}">${ENF_FOLD(x.n)}<b>${enEsc(x.name)}</b><small>${x.n===1?t('enf_n1'):enT('n').replace('{n}',x.n)}</small></div>`).join('');
+ const nn=o.querySelector('#en_n');if(nn) nn.textContent=enT('n').replace('{n}',L0.length);}
+function enfExitSel(){try{if(window.__EN&&window.__EN.enx){const X=window.__EN.enx;X.on=false;X.sel.clear();}}catch(e){}}
+/* clic en una carpeta */
+{const _ib=enInbox;enInbox=function(){const r=_ib.apply(this,arguments);try{enfHook();}catch(e){console.warn('enf',e);}return r;};}
+function enfHook(){const o=document.getElementById('enov');if(!o) return;ENF.hid=0;const g=o.querySelector('.grid');if(g&&!g._enf){g._enf=1;g.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('.fold');if(!f) return;e.stopPropagation();try{snd();}catch(x){}const k=f.dataset.fd;if(k==='none'){ENF.lv='x';ENF.g='__none';}else if(k.startsWith('lv:')){ENF.lv=k.slice(3);ENF.g=null;}else if(k.startsWith('g:')){ENF.g=k.slice(2);}enfExitSel();enInboxDraw();},true);}
+ enInboxDraw();
+ /* buzón al entrar: si ya hay clave guardada, se cargan solas (y no más de una vez cada pocos segundos) */
+ try{const c=enCfg();if(c.gas&&enLS('infogeo3d_gaskey')&&Date.now()-ENF.auto>4000){ENF.auto=Date.now();setTimeout(()=>{if(document.getElementById('enov')) enGasList(false);},120);}}catch(e){}}
+
+/* ===================== v0.166.58 · GUARDAR CON LA VENTANA DEL SISTEMA («Guardar como» de Windows) =====================
+   Cuando el navegador lo permite (Chrome/Edge con el programa abierto en su propia pestaña), guardar y exportar abren la
+   ventana de Windows para elegir carpeta y nombre. Recuerda la última carpeta. Si no se puede (dentro del blog, Firefox, móvil),
+   todo sigue como antes. Cancelar la ventana no descarga nada. */
+Object.assign(L,{svp_ok:['Guardado: {f}','Desat: {f}','Saved: {f}']});
+const SVP=(()=>{let ok=typeof window.showSaveFilePicker==='function';if(ok&&window.top!==window){try{void window.top.location.href;}catch(e){ok=false;}}return {ok};})();
+const SVP_MIME={json:'application/json',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',pdf:'application/pdf',svg:'image/svg+xml',txt:'text/plain',dxf:'application/dxf',obj:'model/obj',stl:'model/stl',mtl:'text/plain',zip:'application/zip',gif:'image/gif',webm:'video/webm',mp4:'video/mp4',glb:'model/gltf-binary',gltf:'model/gltf+json',csv:'text/csv'};
+async function svpSave(filename,data){const ext=(String(filename).match(/\.([a-z0-9]+)$/i)||[])[1];const e=ext?ext.toLowerCase():'';
+ const mime=SVP_MIME[e]||(data instanceof Blob&&data.type)||'application/octet-stream';
+ const opts={suggestedName:filename,id:'infogeo3d_'+(e||'f')};if(e) opts.types=[{description:e.toUpperCase(),accept:{[mime]:['.'+e]}}];
+ const h=await window.showSaveFilePicker(opts);const w=await h.createWritable();await w.write(data instanceof Blob?data:new Blob([data],{type:mime}));await w.close();return h;}
+{const _od=offerDownload;offerDownload=async function(filename,data){if(SVP.ok){try{await svpSave(filename,data);return;}catch(e){if(e&&e.name==='AbortError') return;console.warn('svp',e);}}return _od.call(this,filename,data);};}
+/* guardar el modelo: con la ventana del sistema el nombre se elige allí (sin la ventanita de antes) */
+{const _sm=saveModel;saveModel=async function(after){if(!SVP.ok) return _sm.apply(this,arguments);
+ let h;try{h=await svpSave((App.fileName||'modelo')+'.json',modelFile());}catch(e){if(e&&e.name==='AbortError') return;console.warn('svp',e);SVP.ok=false;try{return _sm.apply(this,arguments);}finally{SVP.ok=true;}}
+ App.fileName=String(h.name||'modelo').replace(/\.json$/i,'');App._savedLen=App.hist.u.length;try{toast(t('svp_ok').replace('{f}',h.name));}catch(e){}if(typeof after==='function') after();};}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
