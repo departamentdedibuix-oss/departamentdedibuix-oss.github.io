@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.82-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.83-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.82 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.83 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.82', APP='infoGEOMETRIA3D';
+const VERSION='0.166.83', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -25641,7 +25641,7 @@ function wkStart(){if(WK.on) return;if(App.ctx){toast(t('toast_ctx1'));return;}t
  toast(t('wk_on'));WK.raf=requestAnimationFrame(wkLoop);try{GW.sig='';gwTick();}catch(e){}}
 function wkLoop(now){if(!WK.on) return;WK.raf=requestAnimationFrame(wkLoop);const dt=Math.min(0.05,(now-WK.last)/1000);WK.last=now;const R=WK.R,K=WK.K,V=THREE.Vector3;
  if(WK.pm&&App.preview!==WK.pm){App.preview=WK.pm;rebuildModel();}
- let ix=(K.r?1:0)-(K.l?1:0),iy=(K.f?1:0)-(K.b?1:0);const il=Math.hypot(ix,iy);if(il>1){ix/=il;iy/=il;}
+ let ix=(K.r?1:0)-(K.l?1:0)+((WK.joy&&WK.joy[0])||0),iy=(K.f?1:0)-(K.b?1:0)+((WK.joy&&WK.joy[1])||0);const il=Math.hypot(ix,iy);if(il>1){ix/=il;iy/=il;}
  /* adelante = hacia donde mira la cámara, en el suelo */let f=new V();try{Nav.camera.getWorldDirection(f);}catch(e){f.set(0,1,0);}f.z=0;if(f.lengthSq()<1e-6) f.set(0,1,0);f.normalize();const r=new V(f.y,-f.x,0);
  const spd=K.run?6.2:3.4,want=f.clone().multiplyScalar(iy).addScaledVector(r,ix).multiplyScalar(spd);R.vel.lerp(want,1-Math.exp(-dt*10));R.pos.addScaledVector(R.vel,dt);
  /* choques por aproximación con las demás piezas */const rr=Math.max(R.hx,R.hy)*0.8;for(const b of WK.ob){const cx=Math.max(b.x0,Math.min(b.x1,R.pos.x)),cy=Math.max(b.y0,Math.min(b.y1,R.pos.y)),ex=R.pos.x-cx,ey=R.pos.y-cy,d=Math.hypot(ex,ey);if(d<rr&&d>1e-6){R.pos.x=cx+ex/d*rr;R.pos.y=cy+ey/d*rr;}}
@@ -27432,6 +27432,45 @@ addEventListener('keyup',e=>{if(WK.on&&e.key===' '){e.preventDefault();e.stopImm
 addEventListener('pointerdown',e=>{if(!WK.on||e.button!==0||e.target!==cv) return;e.preventDefault();e.stopImmediatePropagation();wkFire(e);},true);
 addEventListener('pointerup',e=>{if(!WK.on||e.button!==0||e.target!==cv) return;e.stopImmediatePropagation();},true);
 addEventListener('click',e=>{if(!WK.on||e.button!==0||e.target!==cv) return;e.stopImmediatePropagation();},true);
+
+/* ===================== v0.166.83 · CAMINAR: MANDO TÁCTIL EN PANTALLA =====================
+   Como en el arena: joystick abajo a la izquierda (andar), botón de disparo y botón de salto abajo a la derecha.
+   Se enciende y apaga con el botón del mando en la ventana Simulación; se recuerda. Para pizarras digitales y pantallas táctiles. */
+Object.assign(L,{
+ wk_pad_tt:['<b>Mando táctil</b><br>Joystick para andar y botones de disparar y saltar en la pantalla, para pizarras digitales y pantallas táctiles.','<b>Comandament tàctil</b><br>Joystick per a caminar i botons de disparar i botar a la pantalla, per a pissarres digitals i pantalles tàctils.','<b>Touch pad</b><br>Joystick to walk and fire and jump buttons on screen, for interactive whiteboards and touch screens.'],
+ wk_joy:['<b>Joystick</b>: arrastra para andar (más lejos del centro, más rápido)','<b>Joystick</b>: arrossega per a caminar (més lluny del centre, més ràpid)','<b>Joystick</b>: drag to walk (further from the centre, faster)'],
+ wk_fire:['<b>Disparar</b> hacia delante (mantén pulsado para seguir disparando)','<b>Disparar</b> cap avant (mantín premut per a continuar disparant)','<b>Fire</b> forward (hold to keep firing)'],
+ wk_jump:['<b>Saltar</b>','<b>Botar</b>','<b>Jump</b>']
+});
+(()=>{const st=document.createElement('style');st.textContent=`
+#wkpad{position:fixed;pointer-events:none;z-index:61}
+#wkpad .arjoy{position:absolute;left:22px;bottom:22px;width:132px;height:132px;border-radius:50%;background:rgba(36,38,42,.55);border:2px solid rgba(255,255,255,.22);touch-action:none;pointer-events:auto}
+#wkpad .arjoy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(236,238,241,.9);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#wkpad .arfire{position:absolute;right:26px;bottom:30px;width:92px;height:92px;border-radius:50%;border:2px solid #ffb066;background:rgba(255,138,42,.88);color:#16181c;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .1s;pointer-events:auto}
+#wkpad .arfire svg{width:44px;height:44px}
+#wkpad .arjump{position:absolute;right:134px;bottom:36px;width:70px;height:70px;border-radius:50%;border:2px solid #8d939c;background:rgba(58,61,67,.9);color:#eceef1;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .1s;pointer-events:auto}
+#wkpad .arjump svg{width:32px;height:32px}
+#wkpad .arfire.dn,#wkpad .arjump.dn{transform:scale(.9)}`;document.head.appendChild(st);})();
+function wkPadPlace(){const el=WK.padEl;if(!el) return;let r={left:0,top:0,right:innerWidth,bottom:innerHeight};try{r=cv.getBoundingClientRect();}catch(e){}let R0=r.right,B0=r.bottom;
+ /* solo la parte del visor que se ve: sin el panel de la derecha ni la barra de abajo */
+ try{for(const id of ['tray','sbar','vtb']){const x=document.getElementById(id);if(!x||!x.offsetParent) continue;const q=x.getBoundingClientRect();if(q.width>40&&q.left>r.left+200&&q.left<R0) R0=q.left;}}catch(e){}
+ try{const h=document.getElementById('hint');const q=h&&(h.closest('#hintbar,.hintbar,#stbar,footer')||h.parentElement||h).getBoundingClientRect();if(q&&q.top>r.top+200&&q.top<B0) B0=q.top-6;}catch(e){}
+ el.style.left=r.left+'px';el.style.top=r.top+'px';el.style.width=Math.max(200,R0-r.left)+'px';el.style.height=Math.max(200,B0-r.top)+'px';}
+function wkPadOff(){WK.joy=[0,0];WK.fireHeld=false;const el=document.getElementById('wkpad');if(el) el.remove();WK.padEl=null;}
+function wkPadOn(){wkPadOff();if(!WK.on) return;const o=document.createElement('div');o.id='wkpad';
+ o.innerHTML=`<div class="arjoy" data-tip-text="${t('wk_joy')}"><i></i></div><div class="arfire" data-tip-text="${t('wk_fire')}">${AR_IC.fire}</div><div class="arjump" data-tip-text="${t('wk_jump')}">${AR_IC.jump}</div>`;document.body.appendChild(o);WK.padEl=o;wkPadPlace();WK.joy=[0,0];
+ const J=o.querySelector('.arjoy'),Ji=J.querySelector('i');let jid=null;const jmv=e=>{const r=J.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R0=r.width/2-14;let dx=e.clientX-cx,dy=e.clientY-cy;const L0=Math.hypot(dx,dy);if(L0>R0){dx*=R0/L0;dy*=R0/L0;}Ji.style.transform=`translate(${dx}px,${dy}px)`;WK.joy=[dx/R0,-dy/R0];};
+ J.addEventListener('pointerdown',e=>{jid=e.pointerId;try{J.setPointerCapture(jid);}catch(x){}jmv(e);e.preventDefault();e.stopPropagation();});J.addEventListener('pointermove',e=>{if(e.pointerId===jid) jmv(e);});
+ const jup=e=>{if(e.pointerId!==jid) return;jid=null;WK.joy=[0,0];Ji.style.transform='';};J.addEventListener('pointerup',jup);J.addEventListener('pointercancel',jup);
+ const Jb=o.querySelector('.arjump');Jb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();Jb.classList.add('dn');wkJump();});const jb0=()=>Jb.classList.remove('dn');Jb.addEventListener('pointerup',jb0);Jb.addEventListener('pointerleave',jb0);Jb.addEventListener('pointercancel',jb0);
+ const F=o.querySelector('.arfire');F.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();F.classList.add('dn');WK.fireHeld=true;wkFire(null);});const fup=()=>{F.classList.remove('dn');WK.fireHeld=false;};F.addEventListener('pointerup',fup);F.addEventListener('pointerleave',fup);F.addEventListener('pointercancel',fup);}
+function wkPadToggle(){S.wkPad=!S.wkPad;try{saveS();}catch(e){}try{snd();}catch(e){}if(S.wkPad) wkPadOn();else wkPadOff();try{GW.sig='';gwTick();}catch(e){}}
+{const _s=wkStart;wkStart=function(){const r=_s.apply(this,arguments);WK.joy=[0,0];if(WK.on&&S.wkPad) wkPadOn();return r;};}
+{const _x=wkStop;wkStop=function(){wkPadOff();return _x.apply(this,arguments);};}
+{const _l=wkLoop;wkLoop=function(now){if(WK.on){if(WK.padEl) wkPadPlace();if(WK.fireHeld) wkFire(null);}return _l.apply(this,arguments);};}
+{const _h=gwHTML;gwHTML=function(c){let h=_h.apply(this,arguments);if(c==='ph'&&WK.on){const b=`<button type="button" class="ic${S.wkPad?' on':''}" data-gw="wkpad" data-tip-text="${t('wk_pad_tt')}">${AR_IC.pad}</button>`;h=h.replace('<button type="button" class="hm',b+'<button type="button" class="hm');}return h;};}
+{const _t=gwTick;gwTick=function(){const k=(WK.on&&S.wkPad)?1:0;if(GW._wpd!==k){GW._wpd=k;GW.sig='';}return _t.apply(this,arguments);};}
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#gwin [data-gw="wkpad"]');if(!b) return;e.preventDefault();e.stopImmediatePropagation();wkPadToggle();},true);
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
