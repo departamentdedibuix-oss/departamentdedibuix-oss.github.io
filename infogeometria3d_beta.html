@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.74-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.75-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.74 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.75 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.74', APP='infoGEOMETRIA3D';
+const VERSION='0.166.75', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -7294,7 +7294,7 @@ function makeEdgeRound(kind){return {vcbKey:'vcb_dist',lastD:null,
  cap(){if(this.verts||!(this.d>this.maxD)) return false;this.d=this.maxD;return true;},
  down(e,inf){if(!this.on){this.cx=e.clientX;this.cy=e.clientY;this.t0=performance.now();if(!Sel.e.size&&!Sel.f.size){const vv=this.vertAt(inf);if(vv){this.verts=[vv];this.on=true;this.sx=inf.mx;this.sy=inf.my;this.P0=inf.p.clone();return 'start';}const h=(typeof frEdgeAt==='function'?frEdgeAt:pickEntity)(e.clientX,e.clientY);if(!h||h.t!=='e'){toast(t('toast_roundedge'));return null;}const he=App.model.e.get(h.id);
     /* una línea suelta: se coge toda la polilínea a la que pertenece */
-    if(he&&!he.faces.size){const ch=Tools.list.revolve.chainOf(h.id,new Set());Sel.apply({e:ch&&ch.ids&&ch.ids.length?ch.ids:[h.id]},'replace');}else{/* una arista de un círculo o de un arco: se coge la curva entera (redondear un solo tramo dejaba una muesca) */let ids=[h.id];try{const c=curveOfEdge(h.id);if(c&&c.edges&&c.edges.length) ids=[...c.edges];}catch(x){}Sel.apply({e:ids},'replace');}}
+    if(he&&!he.faces.size){const ch=Tools.list.revolve.chainOf(h.id,new Set());Sel.apply({e:ch&&ch.ids&&ch.ids.length?ch.ids:[h.id]},'replace');}else{/* una arista de un círculo o de un arco: se coge la curva entera (redondear un solo tramo dejaba una muesca) */let ids=(typeof frChainIds==='function')?frChainIds(h.id,!!e.shiftKey):[h.id];Sel.apply({e:ids},'replace');}}
    if(!this.edges().length&&!(this.lines&&this.lines.length)){toast(t('toast_roundedge'));return null;}this.on=true;this.sx=inf.mx;this.sy=inf.my;this.P0=inf.p.clone();return 'start';}
   if(performance.now()-this.t0<330&&Math.hypot(e.clientX-this.cx,e.clientY-this.cy)<8){if(this.lastD==null) return null;this.d=this.lastD;this.commit();return 'repeat';}
   this.commit();return 'end';},
@@ -27194,7 +27194,19 @@ function frEdgeAt(cx,cy){let h=null;try{h=pickEntity(cx,cy);}catch(e){}const m=A
  try{const r=cv.getBoundingClientRect(),mx=cx-r.left,my=cy-r.top;let best=null,bd=12;for(const E of m.e.values()){if(!E.faces.size||E.hid||isSoft(m,E)) continue;const A=m.pos(E.a),B=m.pos(E.b),a=scr(A),b=scr(B);if(!a||!b) continue;const d=segDist2D(mx,my,a,b);if(d<bd){const M=A.clone().add(B).multiplyScalar(0.5);if(occluded(M)&&occluded(A)&&occluded(B)) continue;bd=d;best=E.id;}}if(best!=null) return {t:'e',id:best};}catch(e){}
  /* las líneas de topología (aristas suavizadas) no se cogen nunca con Redondear ni Chaflán */if(h&&h.t==='e'){const E=m.e.get(h.id);if(E&&E.faces.size&&isSoft(m,E)) return null;}
  return h;}
-function frTargetIds(h){const m=App.model,he=m.e.get(h.id);if(!he) return [];if(!he.faces.size){try{const ch=Tools.list.revolve.chainOf(h.id,new Set());return ch&&ch.ids&&ch.ids.length?ch.ids:[h.id];}catch(e){return [h.id];}}let ids=[h.id];try{const c=curveOfEdge(h.id);if(c&&c.edges&&c.edges.length) ids=[...c.edges];}catch(e){}return ids;}
+function frTargetIds(h,single){const m=App.model,he=m.e.get(h.id);if(!he) return [];if(!he.faces.size){try{const ch=Tools.list.revolve.chainOf(h.id,new Set());return ch&&ch.ids&&ch.ids.length?ch.ids:[h.id];}catch(e){return [h.id];}}return frChainIds(h.id,single);}
+/* v0.166.75 · cadena tangente: desde la arista (o la curva entera, si es un tramo de círculo o arco) se sigue por las aristas vivas
+   que continúan sin esquina (menos de 16°: una recta que entra tangente en un redondeo). Se corta en una esquina viva o donde se juntan
+   tres aristas vivas (la esquina de un cubo). Con Mayús: solo esa arista o esa curva, como antes */
+function frChainIds(id,single){const m=App.model;let ids=[id];try{const c=curveOfEdge(id);if(c&&c.edges&&c.edges.length) ids=[...c.edges];}catch(e){}if(single) return ids;
+ const IN=new Set(ids),hard=E=>E&&E.faces.size===2&&!E.hid&&!isSoft(m,E),COS=Math.cos(16*Math.PI/180);
+ const deg=()=>{const d=new Map();for(const x of IN){const E=m.e.get(x);if(!E) continue;for(const v of [E.a,E.b]) d.set(v,(d.get(v)||0)+1);}return d;};
+ for(let it=0;it<400;it++){const d=deg();let grew=false;for(const [v,n] of d){if(n!==1) continue;let ein=null;for(const x of m.v.get(v)?.edges||[]) if(IN.has(x)){ein=m.e.get(x);break;}if(!ein) continue;
+   const cand=[...(m.v.get(v)?.edges||[])].filter(x=>!IN.has(x)).map(x=>m.e.get(x)).filter(hard);if(cand.length!==1) continue;const c=cand[0];
+   const P=m.pos(v),A=m.pos(ein.a===v?ein.b:ein.a),B=m.pos(c.a===v?c.b:c.a),d1=P.clone().sub(A),d2=B.clone().sub(P);if(d1.lengthSq()<1e-12||d2.lengthSq()<1e-12) continue;if(d1.normalize().dot(d2.normalize())<COS) continue;
+   let add=[c.id];try{const cc=curveOfEdge(c.id);if(cc&&cc.edges&&cc.edges.length) add=[...cc.edges];}catch(e){}for(const x of add) IN.add(x);grew=true;}
+  if(!grew) break;}
+ return [...IN];}
 /* el dibujo azul del paso del ratón */
 const FRH={g:new THREE.Group(),key:'',x:0,y:0,pend:false};scene.add(FRH.g);
 function frClear(){if(!FRH.key) return;FRH.key='';for(const c of [...FRH.g.children]){FRH.g.remove(c);try{c.geometry.dispose();}catch(e){}}D();}
@@ -27202,11 +27214,14 @@ function frShow(key,ep){if(key===FRH.key) return;frClear();FRH.key=key;if(!ep.le
 function frHover(){FRH.pend=false;const T=Tools.cur;if(!(App.tool==='fillet'||App.tool==='chamfer')||App.mode!=='edit'||!T||T.on||Sel.e.size||Sel.f.size||Sel.i.size){frClear();return;}
  const m=App.model;let vv=null;try{if(Inf.cur) vv=T.vertAt(Inf.cur);}catch(e){}
  if(vv){let vid=null;for(const [id,v] of m.v){if(Math.abs(v.x-vv[0])<1e-9&&Math.abs(v.y-vv[1])<1e-9&&Math.abs(v.z-vv[2])<1e-9){vid=id;break;}}if(vid!=null){const ep=[];for(const id of m.v.get(vid).edges){const E=m.e.get(id);if(!E||isSoft(m,E)) continue;const A=m.pos(E.a),B=m.pos(E.b);ep.push(A.x,A.y,A.z,B.x,B.y,B.z);}frShow('v'+vid+'|'+(window.__mv||0),ep);return;}}
- const h=frEdgeAt(FRH.x,FRH.y);if(!h||h.t!=='e'){frClear();return;}const ids=frTargetIds(h),ep=[];for(const id of ids){const E=m.e.get(id);if(!E) continue;const A=m.pos(E.a),B=m.pos(E.b);ep.push(A.x,A.y,A.z,B.x,B.y,B.z);}frShow('e'+ids.slice(0,3).join(',')+'#'+ids.length+'|'+(window.__mv||0),ep);}
-cv.addEventListener('pointermove',e=>{if(!(App.tool==='fillet'||App.tool==='chamfer')){if(FRH.key) frClear();return;}if(e.buttons) {if(FRH.key) frClear();return;}FRH.x=e.clientX;FRH.y=e.clientY;if(!FRH.pend){FRH.pend=true;requestAnimationFrame(()=>{try{frHover();}catch(x){console.warn(x);}});}});
+ const h=frEdgeAt(FRH.x,FRH.y);if(!h||h.t!=='e'){frClear();return;}const ids=frTargetIds(h,FRH.sh),ep=[];for(const id of ids){const E=m.e.get(id);if(!E) continue;const A=m.pos(E.a),B=m.pos(E.b);ep.push(A.x,A.y,A.z,B.x,B.y,B.z);}frShow('e'+ids.slice(0,3).join(',')+'#'+ids.length+'|'+(window.__mv||0),ep);}
+cv.addEventListener('pointermove',e=>{if(!(App.tool==='fillet'||App.tool==='chamfer')){if(FRH.key) frClear();return;}if(e.buttons) {if(FRH.key) frClear();return;}FRH.x=e.clientX;FRH.y=e.clientY;FRH.sh=e.shiftKey;if(!FRH.pend){FRH.pend=true;requestAnimationFrame(()=>{try{frHover();}catch(x){console.warn(x);}});}});
 cv.addEventListener('pointerleave',()=>frClear());
 addEventListener('pointerdown',()=>{if(FRH.key) frClear();},true);
 (function frLoop(){requestAnimationFrame(frLoop);if(FRH.key&&(!(App.tool==='fillet'||App.tool==='chamfer')||(Tools.cur&&Tools.cur.on)||Sel.e.size||Sel.f.size)) frClear();})();
+/* DNI: Mayús = solo esa arista o curva (sin seguir la cadena tangente) */
+Object.assign(L,{x_fr_sh:['al pasar o al hacer clic: solo esa arista o curva, sin seguir la cadena tangente','en passar o en fer clic: només eixa aresta o corba, sense seguir la cadena tangent','on hover or click: only that edge or curve, without following the tangent chain']});
+try{for(const k of ['fillet','chamfer']){OPT_X[k]=OPT_X[k]||[];if(!OPT_X[k].some(x=>x[1]==='x_fr_sh')) OPT_X[k].push(['Mayús','x_fr_sh']);}}catch(e){}
 
 /* v0.166.72 · Teclado y ratón: al pasar por una tecla, leyenda junto al cursor con el nombre de la herramienta y,
    cuando la letra sale de una palabra inglesa, esa palabra entre paréntesis (E = Borrar (Erase)). Si no, solo el nombre. */
