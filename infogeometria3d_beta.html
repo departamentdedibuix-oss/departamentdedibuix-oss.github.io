@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.63-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.64-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.63 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.64 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.63', APP='infoGEOMETRIA3D';
+const VERSION='0.166.64', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -7267,7 +7267,7 @@ function cornerUI(){let el=document.getElementById('cornerOpt');const on=App.too
  el.replaceChildren(mk(false,App.tool==='fillet'?'opt_c_sph':'opt_c_tri'),mk(true,'opt_c_sharp'));}
 function makeEdgeRound(kind){return {vcbKey:'vcb_dist',lastD:null,
  start(){this.on=false;this.d=0;this.lk=-1;this.verts=null;clearPreview();Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return this.on;},
- vertAt(inf){if(kind!=='chamfer'||inf.mx==null) return null;const m=App.model;let best=null,bd=9;for(const [id,v] of m.v){const q=scr(m.pos(id));if(!q) continue;const dd=Math.hypot(q.x-inf.mx,q.y-inf.my);if(dd<bd&&!occluded(m.pos(id))){bd=dd;best=[v.x,v.y,v.z];}}return best;},
+ vertAt(inf){if(inf.mx==null) return null;const m=App.model;let best=null,bd=9;for(const [id,v] of m.v){if(kind!=='chamfer'&&v.edges.size<5) continue;const q=scr(m.pos(id));if(!q) continue;const dd=Math.hypot(q.x-inf.mx,q.y-inf.my);if(dd<bd&&!occluded(m.pos(id))){bd=dd;best=[v.x,v.y,v.z];}}return best;},
  P(){const ed=this.verts?[]:this.edges();if(this.lines&&this.lines.length) return {kind,verts:this.lines.map(c=>arr3(c.V)),d:this.d,lines:1};return {kind,edges:ed,verts:this.verts||[],d:this.d,corner:kind==='fillet'||!S.cornerSharp,atMax:!this.verts&&isFinite(this.maxD)&&this.d>=this.maxD-1e-6};},
  cmd(){return this.lines&&this.lines.length?'roundlines':'round';},
  edges(){const m=App.model,E=new Set(Sel.e);for(const fid of Sel.f){const F=m.f.get(fid);if(F) F.edges.forEach(x=>E.add(x));}const L=[...E].map(id=>m.e.get(id)).filter(e=>e&&e.faces.size===2&&!isSoft(m,e));
@@ -26706,6 +26706,115 @@ function enfUpTile(){return `<div class="fold up" data-fd="__up" data-tip-text="
 function enfUp(){if(!ENF.lv&&!ENF.g) return false;try{snd();}catch(x){}if(ENF.g==='__none'){ENF.g=null;ENF.lv=null;}else if(ENF.g){ENF.g=null;}else ENF.lv=null;try{enfExitSel();}catch(x){}enInboxDraw();return true;}
 document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('#enov .fold.up');if(!f) return;e.stopPropagation();e.preventDefault();enfUp();},true);
 addEventListener('keydown',e=>{if(e.key!=='Backspace'||!document.getElementById('enov')) return;const a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT'||a.isContentEditable)) return;if(enfUp()){e.preventDefault();e.stopPropagation();}},true);
+
+/* ===================== v0.166.64 · REDONDEO Y CHAFLÁN: BUCLES CERRADOS CUALQUIERA Y PUNTAS DE CONO =====================
+   · Si la pieza no es de revolución pura (cilindro cortado en oblicuo, cono atravesado por un cilindro…), cada bucle cerrado
+     de aristas elegido se redondea vértice a vértice: en cada punto se mira cómo llegan las dos superficies y se pone el arco
+     tangente a las dos (o el corte del chaflán). Sirve hacia fuera y hacia dentro.
+   · La punta de un cono (o de una pirámide de muchas caras) se redondea con un casquete esférico tangente, o se corta en chaflán. */
+const lpV=p=>new V3(p.x,p.y,p.z);
+function lpOpen(m){let c=0;for(const e of m.e.values()) if(e.faces.size===1||e.faces.size>2) c++;return c;}
+function lpHasDir(F,a,b){for(const l of F.loops){const n=l.length;for(let i=0;i<n;i++) if(l[i]===a&&l[(i+1)%n]===b) return true;}return false;}
+function lpCen(m,F){const c=new V3();const l=F.loops[0];for(const v of l) c.add(lpV(m.pos(v)));return c.multiplyScalar(1/l.length);}
+function lpKillEdge(m,eid,v0){const e=m.e.get(eid);if(!e||e.faces.size) return;m.e.delete(eid);m.ek.delete(m._ekey(e.a,e.b));for(const vid of [e.a,e.b]){const V=m.v.get(vid);if(V) V.edges.delete(eid);}const V=m.v.get(v0);if(V&&!V.edges.size){m.v.delete(v0);m.vh.delete(m._hk(V.x,V.y,V.z));}}
+function lpEdgeFlags(e){return {soft:!!e.soft,hard:!!e.hard};}
+/* caras alrededor de un vértice, separadas en grupos por las aristas «cortantes» (las elegidas) */
+function lpGroups(m,v,cut){const V=m.v.get(v);if(!V) return null;const fs=new Set();for(const eid of V.edges){const e=m.e.get(eid);if(e) for(const f of e.faces) fs.add(f);}
+ const par=new Map([...fs].map(f=>[f,f])),fd=f=>{while(par.get(f)!==f){par.set(f,par.get(par.get(f)));f=par.get(f);}return f;};
+ for(const eid of V.edges){if(cut.has(eid)) continue;const e=m.e.get(eid);if(!e) continue;const L=[...e.faces];for(let i=1;i<L.length;i++) par.set(fd(L[i]),fd(L[0]));}
+ const G=new Map();for(const f of fs){const r=fd(f);if(!G.has(r)) G.set(r,[]);G.get(r).push(f);}return [...G.values()];}
+function lpRound(m,p){const d=Math.abs(+p.d||0);if(d<0.05||p.lines||!p.edges||!p.edges.length) return null;const kind=p.kind==='chamfer'?'chamfer':'fillet';
+ const E=[];for(const [pa,pb] of p.edges){const a=m._vfind(...pa),b=m._vfind(...pb);if(a==null||b==null) continue;const id=m.ek.get(m._ekey(a,b));const e=id!=null&&m.e.get(id);if(e&&e.faces.size===2) E.push(e);}
+ if(E.length<2) return null;const cut=new Set(E.map(e=>e.id));
+ const adj=new Map();for(const e of E) for(const [x,y] of [[e.a,e.b],[e.b,e.a]]){if(!adj.has(x)) adj.set(x,[]);adj.get(x).push(y);}
+ for(const l of adj.values()) if(l.length>2) return null;
+ /* cadenas abiertas: se intenta cerrarlas siguiendo la arista que mejor continúa (donde las dos superficies casi se confunden, la arista sale suave) */
+ const P3=id=>lpV(m.pos(id)),isH=e=>{try{return !isSoft(m,e);}catch(x){return !e.soft;}};
+ {const add=[],cut2=new Set(cut),adj2=new Map([...adj].map(([k,v])=>[k,v.slice()]));let guard=0,okAll=true;for(const [v0,l] of [...adj2]){if(l.length!==1) continue;let prev=l[0],cur=v0,closed=false;const path=[];for(let st=0;st<24&&guard++<2000;st++){const dIn=P3(cur).sub(P3(prev)).normalize();let best=null,bd=0.6;for(const eid of m.v.get(cur).edges){const e=m.e.get(eid);if(!e||e.faces.size!==2||cut2.has(eid)) continue;const w=e.a===cur?e.b:e.a;if(w===prev) continue;const dd=P3(w).sub(P3(cur)).normalize().dot(dIn);if(dd>bd){bd=dd;best=e;}}
+   if(!best||isH(best)) break;path.push(best);cut2.add(best.id);const w=best.a===cur?best.b:best.a;for(const [x,y] of [[cur,w],[w,cur]]){if(!adj2.has(x)) adj2.set(x,[]);adj2.get(x).push(y);}if(adj2.get(w).length>1){closed=adj2.get(w).length===2;break;}prev=cur;cur=w;}
+  if(closed) add.push(...path);else{for(const e of path){cut2.delete(e.id);}okAll=false;}}
+  if(okAll&&add.length){for(const e of add){cut.add(e.id);E.push(e);for(const [x,y] of [[e.a,e.b],[e.b,e.a]]){if(!adj.has(x)) adj.set(x,[]);adj.get(x).push(y);}}}}
+ for(const l of adj.values()) if(l.length>2) return null;
+ /* bucles (cerrados) y cadenas (abiertas, de punta a punta) */const seen=new Set(),LO=[];
+ const walk=(v0,closedOK)=>{const L=[v0];seen.add(v0);let prev=null,cur=v0;for(;;){const nx=adj.get(cur).find(x=>x!==prev&&(!seen.has(x)||(closedOK&&x===v0&&L.length>2)));if(nx==null) return {L,open:true};if(nx===v0) return {L,open:false};L.push(nx);seen.add(nx);prev=cur;cur=nx;if(L.length>200000) return null;}};
+ for(const [v0,l] of adj) if(l.length===1&&!seen.has(v0)){const r=walk(v0,false);if(!r||r.L.length<2) return null;LO.push(r);}
+ for(const v0 of adj.keys()) if(!seen.has(v0)){const r=walk(v0,true);if(!r||r.L.length<3||r.open) return null;LO.push(r);}
+ const onLoop=new Map();LO.forEach((R,li)=>R.L.forEach((v,j)=>onLoop.set(v,[li,j])));
+ const bb=new THREE.Box3();for(const v of m.v.values()) bb.expandByPoint(lpV(v));const scl=bb.max.distanceTo(bb.min)||1;
+ const D=[];let maxD=Infinity,phiMax=0;
+ for(const R of LO){const L=R.L,n=L.length,op=R.open,ne=op?n-1:n,ek=(a,b)=>m.e.get(m.ek.get(m._ekey(a,b))),li=LO.indexOf(R);
+  const Af=[];for(let j=0;j<ne;j++){const e=ek(L[j],L[(j+1)%n]);const fs=[...e.faces].map(f=>m.f.get(f));const a=fs.find(F=>lpHasDir(F,L[j],L[(j+1)%n])),b=fs.find(F=>F!==a);if(!a||!b||lpHasDir(b,L[j],L[(j+1)%n])) return null;Af.push([a.id,b.id]);}
+  const DL=[];for(let j=0;j<n;j++){const v=L[j],end=op&&(j===0||j===n-1);const ja=op?(j===n-1?n-2:j):j,jb=op?(j===0?0:j-1):(j-1+n)%n;const P=lpV(m.pos(v));
+   if(end){/* punta de la cadena: acaba contra la cara de al lado (la que corta las otras dos aristas duras) */const hc=new Set(cut);for(const eid of m.v.get(v).edges){const e=m.e.get(eid);if(e&&e.faces.size===2&&isH(e)) hc.add(eid);}const G=lpGroups(m,v,hc);if(!G||G.length!==3) return null;
+    const gA=G.find(g=>g.includes(Af[ja][0])),gB=G.find(g=>g.includes(Af[ja][1])),gS=G.find(g=>g!==gA&&g!==gB);if(!gA||!gB||!gS||gA===gB||gS.length!==1) return null;
+    const shared=(g1,g2)=>{const s1=new Set(g1),s2=new Set(g2);for(const eid of m.v.get(v).edges){const e=m.e.get(eid);const fs=[...e.faces];if(fs.some(f=>s1.has(f))&&fs.some(f=>s2.has(f))) return e.a===v?e.b:e.a;}return null;};
+    const wA=shared(gA,gS),wB=shared(gB,gS);if(wA==null||wB==null) return null;const dA=P3(wA).sub(P),dB=P3(wB).sub(P),lA=dA.length(),lB=dB.length();dA.normalize();dB.normalize();const th=Math.acos(Math.max(-1,Math.min(1,dA.dot(dB))));if(th<0.05||th>Math.PI-2e-3) return null;
+    const tA=lA*(onLoop.has(wA)?0.5:0.97),tB=lB*(onLoop.has(wB)?0.5:0.97),tm=Math.min(tA,tB);maxD=Math.min(maxD,kind==='chamfer'?tm:tm*Math.tan(th/2));phiMax=Math.max(phiMax,Math.PI-th);
+    DL.push({v,P,A:{g:gA,dir:dA},B:{g:gB,dir:dB},S:{g:gS,wA,wB},th,flat:false});continue;}
+   const G=lpGroups(m,v,cut);if(!G||G.length!==2) return null;const gA=G.find(g=>g.includes(Af[ja][0])),gB=G.find(g=>g!==gA);if(!gA||!gB||!gA.includes(Af[jb][0])||!gB.includes(Af[ja][1])) return null;
+   const T=lpV(m.pos(L[op?j+1:(j+1)%n])).sub(lpV(m.pos(L[op?j-1:(j-1+n)%n]))).normalize();
+   const side=g=>{const nn=new V3(),cc=new V3();for(const fid of g){const F=m.f.get(fid);nn.add(m.normalOf(F.loops[0]));cc.add(lpCen(m,F).sub(P));}nn.normalize();let dir=new V3().crossVectors(nn,T);if(dir.lengthSq()<1e-12) return null;dir.normalize();const cp=cc.clone().addScaledVector(T,-cc.dot(T));if(dir.dot(cp)<0) dir.negate();return {g,dir,n:nn};};
+   const A=side(gA),B=side(gB);if(!A||!B) return null;const th=Math.acos(Math.max(-1,Math.min(1,A.dir.dot(B.dir))));if(th<0.05) return null;
+   const lim=s=>{let mn=Infinity;const vs=new Set(),gs=new Set(s.g);for(const eid of m.v.get(v).edges){const e=m.e.get(eid);if(!e||cut.has(eid)||![...e.faces].some(f=>gs.has(f))) continue;vs.add(e.a===v?e.b:e.a);}
+    if(!vs.size){const pa=P3(L[(j-1+n)%n]),pb=P3(L[(j+1)%n]),ab=pa.distanceTo(pb),a1=pa.distanceTo(P),b1=pb.distanceTo(P),cr=new V3().crossVectors(pa.clone().sub(P),pb.clone().sub(P)).length();const Rc=cr>1e-12?a1*b1*ab/(2*cr):Infinity;
+     for(const fid of s.g){const F=m.f.get(fid),c=lpCen(m,F);let dm=Infinity;for(const w of F.loops[0]) dm=Math.min(dm,P3(w).distanceTo(c));mn=Math.min(mn,0.9*dm,0.9*Rc);}return mn;}
+    for(const w of vs){const ol=onLoop.get(w);const q=P3(w).sub(P),pr=q.dot(s.dir);if(pr<=scl*1e-7) continue;mn=Math.min(mn,pr*(ol?0.5:0.97));}return mn;};
+   const tA=lim(A),tB=lim(B),tm=Math.min(tA,tB);const flat=th>Math.PI-2e-3;maxD=Math.min(maxD,kind==='chamfer'||flat?tm:tm*Math.tan(th/2));phiMax=Math.max(phiMax,Math.PI-th);
+   DL.push({v,P,A,B,th,flat});}
+  D.push({L,DL,Af,op,ne});}
+ if(!isFinite(maxD)||maxD<=0) return {none:true};if(d>maxD) return {max:maxD};
+ const sn=m.toJSON(),o0=lpOpen(m);
+ try{const ns=kind==='chamfer'?1:Math.max(3,Math.ceil(phiMax/(Math.PI/12)));
+  for(const Lp of D) for(const q of Lp.DL){const t=(kind==='chamfer'||q.flat)?d:d/Math.tan(q.th/2);const a=q.P.clone().addScaledVector(q.A.dir,t),b=q.P.clone().addScaledVector(q.B.dir,t);q.rows=[];
+   if(kind==='chamfer'||q.flat){for(let k=0;k<=ns;k++) q.rows.push(a.clone().lerp(b,k/ns));}
+   else{const bis=q.A.dir.clone().add(q.B.dir).normalize(),C=q.P.clone().addScaledVector(bis,d/Math.sin(q.th/2)),ua=a.clone().sub(C).normalize(),ub=b.clone().sub(C).normalize(),om=Math.acos(Math.max(-1,Math.min(1,ua.dot(ub))));
+    for(let k=0;k<=ns;k++){const tq=k/ns;let w;if(om<1e-6) w=ua.clone();else w=ua.clone().multiplyScalar(Math.sin((1-tq)*om)/Math.sin(om)).addScaledVector(ub,Math.sin(tq*om)/Math.sin(om));q.rows.push(C.clone().addScaledVector(w,d));}}
+   q.ids=q.rows.map(r=>m.vertex(r.x,r.y,r.z));}
+  /* caras tocadas: el vértice pasa a su punto de tangencia (y en la cara del final de una cadena, al perfil entero) */const sub=new Map(),side=new Map();const put=(f,v,x)=>{if(!sub.has(f)) sub.set(f,new Map());sub.get(f).set(v,x);};
+  for(const Lp of D) for(const q of Lp.DL){for(const f of q.A.g) put(f,q.v,[q.ids[0]]);for(const f of q.B.g) put(f,q.v,[q.ids[ns]]);if(q.S){const f=q.S.g[0];put(f,q.v,{wA:q.S.wA,wB:q.S.wB,ids:q.ids});}}
+  const saved=[],flags=new Map(),fk=(a,b)=>m._ekey(a,b),oflag=(a,b)=>{const e=m.e.get(m.ek.get(fk(a,b)));return e?(cut.has(e.id)?(kind==='chamfer'?{hard:true}:{soft:true}):lpEdgeFlags(e)):null;};
+  for(const [fid,mp] of sub){const F=m.f.get(fid);if(!F) continue;const pr={};for(const k in F) if(!['id','loops','edges','normal'].includes(k)) pr[k]=F[k];
+   const nl=F.loops.map(l=>{const o=[];const n=l.length;for(let i=0;i<n;i++){const v=l[i];if(!mp.has(v)){o.push(v);continue;}const r=mp.get(v);if(Array.isArray(r)){o.push(r[0]);continue;}const prv=l[(i-1+n)%n];const seq=prv===r.wA?r.ids:r.ids.slice().reverse();o.push(...seq);}return o;});
+   for(const l of F.loops){const n=l.length;for(let i=0;i<n;i++){const a=l[i],b=l[(i+1)%n];if(!mp.has(a)&&!mp.has(b)) continue;const fl=oflag(a,b);if(!fl) continue;const ma=mp.get(a),mb=mp.get(b);const na=ma?(Array.isArray(ma)?ma[0]:(b===ma.wA?ma.ids[0]:ma.ids[ma.ids.length-1])):a,nb=mb?(Array.isArray(mb)?mb[0]:(a===mb.wA?mb.ids[0]:mb.ids[mb.ids.length-1])):b;flags.set(fk(na,nb),fl);}}
+   saved.push({id:fid,pr,nl});}
+  for(const s of saved) m.removeFace(s.id);
+  for(const Lp of D) for(const q of Lp.DL){const V=m.v.get(q.v);if(!V) continue;for(const eid of [...V.edges]) lpKillEdge(m,eid,q.v);}
+  for(const s of saved){const id=m.face(s.nl);Object.assign(m.f.get(id),s.pr);}
+  const soft=[],hard=[];for(const Lp of D){const n=Lp.L.length,DL=Lp.DL;for(let j=0;j<Lp.ne;j++){const q=DL[j],r=DL[(j+1)%n];const sv=saved.find(x=>x.id===Lp.Af[j][0]);const mt=sv?sv.pr:{};
+   for(let k=0;k<ns;k++){const lp=[q.ids[k],r.ids[k],r.ids[k+1],q.ids[k+1]];if(new Set(lp).size<3) continue;const id=m.face([lp]);if(mt.mat) m.f.get(id).mat={...mt.mat};}
+   for(let k=0;k<=ns;k++){const e=m.e.get(m.ek.get(m._ekey(q.ids[k],r.ids[k])));if(!e) continue;if(k===0||k===ns) (kind==='chamfer'?hard:soft).push(e);else soft.push(e);}}
+   for(const q of DL) for(let k=0;k<ns;k++){const e=m.e.get(m.ek.get(m._ekey(q.ids[k],q.ids[k+1])));if(e) (q.S?hard:soft).push(e);}}
+  for(const [k,fl] of flags){const e=m.e.get(m.ek.get(k));if(!e) continue;delete e.soft;delete e.hard;if(fl.soft) e.soft=true;if(fl.hard) e.hard=true;}
+  for(const e of soft){e.soft=true;delete e.hard;}for(const e of hard){e.hard=true;delete e.soft;}
+  try{m.orientClosed();}catch(e){}
+  if(lpOpen(m)>o0) throw new Error('open');
+  return {ok:1};}catch(e){m.fromJSON(sn);return null;}}
+/* ---------- punta de cono: casquete esférico tangente (o corte plano); puede pasar por encima de varios anillos ---------- */
+function apRound(m,p){const d=Math.abs(+p.d||0);if(d<0.05||!p.verts||!p.verts.length) return null;const kind=p.kind==='chamfer'?'chamfer':'fillet';let did=0;const sn=m.toJSON(),o0=lpOpen(m);
+ try{for(const pv of p.verts){const v=m._vfind(...pv);if(v==null) continue;const V=m.v.get(v);if(!V||V.edges.size<5){if(did) continue;m.fromJSON(sn);return null;}
+  const fs=new Set();for(const eid of V.edges) for(const f of m.e.get(eid).faces) fs.add(f);
+  const nb=F=>{for(const l of F.loops){const i=l.indexOf(v);if(i<0) continue;const n=l.length;return [l[(i-1+n)%n],l[(i+1)%n]];}return null;};const nx=new Map();for(const f of fs){const q=nb(m.f.get(f));if(!q){m.fromJSON(sn);return null;}nx.set(q[1],q[0]);}
+  const W=[];let s0=[...nx.keys()][0],c=s0;do{W.push(c);c=nx.get(c);if(c==null||W.length>fs.size+1){m.fromJSON(sn);return null;}}while(c!==s0);if(W.length!==fs.size||W.length<5){m.fromJSON(sn);return null;}
+  const P=lpV(m.pos(v)),n=W.length,U=W.map(w=>lpV(m.pos(w)).sub(P).normalize());const ax=new V3();U.forEach(u=>ax.add(u));if(ax.length()<1e-6){m.fromJSON(sn);return null;}ax.normalize();
+  const al=U.map(u=>Math.acos(Math.max(-1,Math.min(1,u.dot(ax)))));if(Math.max(...al)>Math.PI/2-0.03){m.fromJSON(sn);return null;}const alm=al.reduce((a,b)=>a+b,0)/n;
+  /* cada generatriz, recta, hasta donde llegue */const CH=W.map((w,i)=>{const ch=[w];let prev=v,cur=w;for(let k=0;k<200;k++){const dir=lpV(m.pos(cur)).sub(lpV(m.pos(prev))).normalize();let best=null,bd=0.995;for(const eid of m.v.get(cur).edges){const e=m.e.get(eid);const x=e.a===cur?e.b:e.a;if(x===prev) continue;const dd=lpV(m.pos(x)).sub(lpV(m.pos(cur))).normalize().dot(dir);if(dd>bd){bd=dd;best=x;}}if(best==null) break;ch.push(best);prev=cur;cur=best;}return ch;});
+  const K=Math.min(...CH.map(c=>c.length)),dist=(i,k)=>lpV(m.pos(CH[i][k])).distanceTo(P);
+  const t=kind==='chamfer'?d:d*Math.cos(alm)/Math.sin(alm);let kk=-1;for(let k=0;k<K;k++){let ok=true;for(let i=0;i<n;i++) if(dist(i,k)<=t*1.03+1e-6){ok=false;break;}if(ok){kk=k;break;}}
+  if(kk<0){let mn=Infinity;for(let i=0;i<n;i++) mn=Math.min(mn,dist(i,K-1)/1.03);m.fromJSON(sn);return {max:kind==='chamfer'?mn*0.97:mn*0.97*Math.tan(alm)};}
+  /* fuera las caras entre la punta y el anillo kk */const inner=new Set([v]);for(let i=0;i<n;i++) for(let k=0;k<kk;k++) inner.add(CH[i][k]);const kill=new Set();for(const u of inner) for(const eid of m.v.get(u).edges) for(const f of m.e.get(eid).faces) kill.add(f);
+  let mat=null;for(const f of kill){const F=m.f.get(f);if(F&&F.mat&&!mat) mat={...F.mat};}
+  /* puntos nuevos */const C=P.clone().addScaledVector(ax,d/Math.sin(alm)),Tp=C.clone().addScaledVector(ax,-d),ns=kind==='chamfer'?1:Math.max(3,Math.ceil((Math.PI/2-alm)/(Math.PI/12)));
+  const rows=W.map((w,i)=>{const a=P.clone().addScaledVector(U[i],t);if(kind==='chamfer') return [a];const ua=a.clone().sub(C).normalize(),ub=ax.clone().negate(),om=Math.acos(Math.max(-1,Math.min(1,ua.dot(ub))));const R=[];for(let k=0;k<ns;k++){const tq=k/ns;const w2=om<1e-6?ua.clone():ua.clone().multiplyScalar(Math.sin((1-tq)*om)/Math.sin(om)).addScaledVector(ub,Math.sin(tq*om)/Math.sin(om));R.push(C.clone().addScaledVector(w2,d));}return R;});
+  for(const f of kill) m.removeFace(f);for(const u of inner){const VV=m.v.get(u);if(!VV) continue;for(const eid of [...VV.edges]) lpKillEdge(m,eid,u);}
+  const ids=rows.map(R=>R.map(q=>m.vertex(q.x,q.y,q.z)));const top=kind==='chamfer'?null:m.vertex(Tp.x,Tp.y,Tp.z);const ring=CH.map(c=>c[kk]);
+  const mk=lp=>{if(new Set(lp).size<3) return;const id=m.face([lp]);if(mat) m.f.get(id).mat={...mat};};const soft=[];const se=(a,b)=>{const e=m.e.get(m.ek.get(m._ekey(a,b)));if(e) soft.push(e);};
+  for(let i=0;i<n;i++){const i2=(i+1)%n;mk([ring[i],ring[i2],ids[i2][0],ids[i][0]]);se(ring[i],ids[i][0]);}
+  if(kind==='chamfer'){mk(W.map((w,i)=>ids[i][0]).reverse());}
+  else{for(let i=0;i<n;i++){const i2=(i+1)%n;for(let k=0;k<ns;k++){const a=ids[i][k],b=ids[i2][k],c2=k+1<ns?ids[i2][k+1]:top,d2=k+1<ns?ids[i][k+1]:top;mk(c2===d2?[a,b,c2]:[a,b,c2,d2]);se(a,b);se(a,d2);}}}
+  for(const e of soft){e.soft=true;delete e.hard;}
+  did++;}
+  try{m.orientClosed();}catch(e){}if(lpOpen(m)>o0) throw new Error('open');return did?{ok:1}:null;}catch(e){m.fromJSON(sn);return null;}}
+{const _rv=rvRound;rvRound=function(m,p){if(p&&p.edges&&p.edges.length){const r=_rv(m,p);if(r) return r;return lpRound(m,p);}if(p&&p.verts&&p.verts.length&&!p.lines) return apRound(m,p);return null;};}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
