@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.58-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.59-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.58 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.59 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -643,7 +643,7 @@ body.light #infogeo .ver3{fill:#2563a8}
 
 
   <button class="btn" data-act="menu:file" data-rec="menu_file" data-tip="mn_file"><span data-ico="open"></span></button>
-  <button class="btn" id="bUndo" data-act="undo" data-rec="undo" data-tip="tt_undo"><span data-ico="undo"></span></button><button class="btn" id="bRedo" data-act="redo" data-rec="redo" data-tip="tt_redo"><span data-ico="redo"></span></button>
+  <button class="btn" id="bShot" data-act="shot" data-rec="shot" data-tip="tt_shot"><span data-ico="p_render"></span></button>   <button class="btn" id="bUndo" data-act="undo" data-rec="undo" data-tip="tt_undo"><span data-ico="undo"></span></button><button class="btn" id="bRedo" data-act="redo" data-rec="redo" data-tip="tt_redo"><span data-ico="redo"></span></button>
   <nav id="menubar" style="display:none"></nav>
   <div class="sep"></div>
   <div id="topg"></div>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.58', APP='infoGEOMETRIA3D';
+const VERSION='0.166.59', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -26151,6 +26151,196 @@ async function svpSave(filename,data){const ext=(String(filename).match(/\.([a-z
 {const _sm=saveModel;saveModel=async function(after){if(!SVP.ok) return _sm.apply(this,arguments);
  let h;try{h=await svpSave((App.fileName||'modelo')+'.json',modelFile());}catch(e){if(e&&e.name==='AbortError') return;console.warn('svp',e);SVP.ok=false;try{return _sm.apply(this,arguments);}finally{SVP.ok=true;}}
  App.fileName=String(h.name||'modelo').replace(/\.json$/i,'');App._savedLen=App.hist.u.length;try{toast(t('svp_ok').replace('{f}',h.name));}catch(e){}if(typeof after==='function') after();};}
+
+/* ===================== v0.166.59 · NOTA AUTOMÁTICA DEL ROBOT =====================
+   Se lee la geometría del archivo entregado (no cómo se hizo): se separan los cuerpos, se reconoce el tipo de cada uno
+   (caja, prisma de extrusión, cuerpo de revolución, esfera, pirámide o tronco, forma libre), se mide la simetría,
+   el color, el número de piezas y si todo está montado (sin piezas despegadas y apoyado en el suelo).
+   La referencia (el 10) es el robot del profesor. Criterios y pesos en RB_CR; versión de los criterios en RB_V (si cambian,
+   las notas guardadas se recalculan). */
+const RB_V=3;
+const RB_REF={n:40};/* piezas del robot de referencia (se ajusta al calibrar) */
+function rbSolids(d){const Mo=new (App.model.constructor)();Mo.fromJSON(d.model);const out=[];
+ const add=(m,Mx)=>{if(!m.f||!m.f.size) return;const par=new Map(),fd=x=>{let r=x;while(par.get(r)!==r) r=par.get(r);let y=x;while(par.get(y)!==r){const n=par.get(y);par.set(y,r);y=n;}return r;};
+  for(const f of m.f.values()){const L=f.loops&&f.loops[0];if(!L||L.length<3) continue;for(const v of L) if(!par.has(v)) par.set(v,v);const r0=fd(L[0]);for(const v of L){const r=fd(v);if(r!==r0) par.set(r,r0);}}
+  const G=new Map();for(const f of m.f.values()){const L=f.loops&&f.loops[0];if(!L||L.length<3) continue;const k=fd(L[0]);if(!G.has(k)) G.set(k,[]);G.get(k).push(f);}
+  for(const fs of G.values()){const vs=new Set(),P=[],cols=new Set(),F=[];let soft=0,ne=0;
+   for(const f of fs){const W=f.loops[0].map(id=>{const v=m.v.get(id);return v?MX.ap(Mx,v):null;}).filter(Boolean);if(W.length<3) continue;
+    let nx=0,ny=0,nz=0;for(let i=0;i<W.length;i++){const a=W[i],b=W[(i+1)%W.length];nx+=(a.y-b.y)*(a.z+b.z);ny+=(a.z-b.z)*(a.x+b.x);nz+=(a.x-b.x)*(a.y+b.y);}const A=Math.hypot(nx,ny,nz)/2;if(A<1e-9) continue;
+    F.push({n:[nx/(2*A),ny/(2*A),nz/(2*A)],a:A,k:W.length});if(f.mat&&(f.mat.c||f.mat.t||f.mat.m)) cols.add(String(f.mat.c||f.mat.t||f.mat.m).toLowerCase());
+    for(const id of f.loops[0]) if(!vs.has(id)){vs.add(id);const v=m.v.get(id);if(v) P.push(MX.ap(Mx,v));}
+    if(f.edges) for(const eid of f.edges){const e=m.e.get(eid);if(!e) continue;ne++;try{if(isSoft(m,e)) soft++;}catch(x){}}}
+   if(F.length<3||P.length<4) continue;let x0=1e18,y0=1e18,z0=1e18,x1=-1e18,y1=-1e18,z1=-1e18;for(const p of P){if(p.x<x0)x0=p.x;if(p.y<y0)y0=p.y;if(p.z<z0)z0=p.z;if(p.x>x1)x1=p.x;if(p.y>y1)y1=p.y;if(p.z>z1)z1=p.z;}
+   out.push({P,F,cols,soft:ne?soft/ne:0,bb:[x0,y0,z0,x1,y1,z1],dg:Math.hypot(x1-x0,y1-y0,z1-z0)});}};
+ const I=MX.I();add(Mo,I);Mo.walk(Mo,I,null,(m,Mx)=>add(m,Mx));return out;}
+/* tipo de cuerpo */
+function rbRev(S){const P=S.P,n=P.length;if(n<10) return null;const tol=Math.max(0.05,S.dg*0.004);
+ let cx=0,cy=0,cz=0;for(const p of P){cx+=p.x;cy+=p.y;cz+=p.z;}cx/=n;cy/=n;cz/=n;
+ const ax=[[1,0,0],[0,1,0],[0,0,1]];const big=S.F.slice().sort((a,b)=>b.a-a.a).slice(0,4);for(const f of big) ax.push(f.n);
+ for(const a of ax){const L=Math.hypot(a[0],a[1],a[2]);if(L<1e-6) continue;const u=[a[0]/L,a[1]/L,a[2]/L];
+  const H=P.map(p=>[p.x*u[0]+p.y*u[1]+p.z*u[2],p]).sort((p,q)=>p[0]-q[0]);const Cs=[];let cur=[H[0]];for(let i=1;i<H.length;i++){if(H[i][0]-H[i-1][0]>tol){Cs.push(cur);cur=[];}cur.push(H[i]);}Cs.push(cur);
+  let cov=0,rings=0,cen=null,ok=true;
+  for(const C of Cs){if(C.length===1){cov+=1;continue;}/* polo o vértice en el eje */
+   if(C.length<6) continue;let mx=0,my=0,mz=0;for(const [,p] of C){mx+=p.x;my+=p.y;mz+=p.z;}mx/=C.length;my/=C.length;mz/=C.length;
+   /* base del plano del anillo: los otros dos ejes del mundo si el eje es uno de ellos (así vale también un anillo elíptico: cuerpo de revolución escalado) */
+   const e1=Math.abs(u[0])<0.9?[1,0,0]:[0,1,0];let b1=[e1[0]-u[0]*(e1[0]*u[0]+e1[1]*u[1]+e1[2]*u[2]),e1[1]-u[1]*(e1[0]*u[0]+e1[1]*u[1]+e1[2]*u[2]),e1[2]-u[2]*(e1[0]*u[0]+e1[1]*u[1]+e1[2]*u[2])];const bl=Math.hypot(...b1);b1=b1.map(x=>x/bl);const b2=[u[1]*b1[2]-u[2]*b1[1],u[2]*b1[0]-u[0]*b1[2],u[0]*b1[1]-u[1]*b1[0]];
+   const UV=C.map(([,p])=>{const dx=p.x-mx,dy=p.y-my,dz=p.z-mz;return [dx*b1[0]+dy*b1[1]+dz*b1[2],dx*b2[0]+dy*b2[1]+dz*b2[2]];});
+   let su=0,sv=0;for(const [a,b] of UV){su+=a*a;sv+=b*b;}su=Math.sqrt(su/UV.length)||1;sv=Math.sqrt(sv/UV.length)||1;const ar=Math.max(su,sv)/Math.min(su,sv);
+   const R=UV.map(([a,b])=>ar<1.02?Math.hypot(a,b):Math.hypot(a/su,b/sv)*Math.max(su,sv));
+   const c2=[mx-u[0]*(mx*u[0]+my*u[1]+mz*u[2]),my-u[1]*(mx*u[0]+my*u[1]+mz*u[2]),mz-u[2]*(mx*u[0]+my*u[1]+mz*u[2])];
+   if(!cen) cen=c2;else if(Math.hypot(c2[0]-cen[0],c2[1]-cen[1],c2[2]-cen[2])>Math.max(tol*2,S.dg*0.01)){ok=false;break;}
+   cov+=C.length;rings++;}
+  if(ok&&rings>=1&&cov>=0.92*n){
+   /* esfera: todos los puntos a la misma distancia del centro */
+   const ds=P.map(p=>Math.hypot(p.x-cx,p.y-cy,p.z-cz)),md=ds.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(ds.reduce((a,b)=>a+(b-md)*(b-md),0)/n);
+   return (rings>=3&&md>0&&sd/md<0.03)?'esf':'rev';}}
+ return null;}
+function rbKind(S){const r=rbRev(S);if(r) return r;const F=S.F;
+ /* caja: 6 caras rectangulares en 3 direcciones perpendiculares */
+ if(F.length===6&&F.every(f=>f.k===4)){const D=[];for(const f of F){if(!D.some(d=>Math.abs(d[0]*f.n[0]+d[1]*f.n[1]+d[2]*f.n[2])>0.999)) D.push(f.n);}
+  if(D.length===3&&Math.abs(D[0][0]*D[1][0]+D[0][1]*D[1][1]+D[0][2]*D[1][2])<0.01&&Math.abs(D[0][0]*D[2][0]+D[0][1]*D[2][1]+D[0][2]*D[2][2])<0.01&&Math.abs(D[1][0]*D[2][0]+D[1][1]*D[2][1]+D[1][2]*D[2][2])<0.01) return 'caja';}
+ /* prisma de extrusión: dos tapas paralelas iguales y todo lo demás paralelo a la dirección de extrusión */
+ const big=F.slice().sort((a,b)=>b.a-a.a);
+ for(const T of big.slice(0,6)){const d=T.n,B=F.filter(f=>f!==T&&f.n[0]*d[0]+f.n[1]*d[1]+f.n[2]*d[2]<-0.999&&Math.abs(f.a-T.a)<T.a*0.02);if(!B.length) continue;
+  const lat=F.filter(f=>f!==T&&!B.includes(f));if(lat.length<3) continue;let la=0,lp=0,np=0;for(const f of lat){la+=f.a;if(Math.abs(f.n[0]*d[0]+f.n[1]*d[1]+f.n[2]*d[2])<0.02){lp+=f.a;np++;}}
+  /* con chaflanes o redondeos en las aristas también cuenta (casi toda la superficie lateral sigue la extrusión) */
+  if(lp>=0.8*la){if(T.k===4&&np===4) return 'caja';return 'ext';}}
+ /* pirámide o tronco: una base grande y caras laterales que convergen */
+ for(const T of big.slice(0,3)){const d=T.n,lat=F.filter(f=>f!==T&&f.n[0]*d[0]+f.n[1]*d[1]+f.n[2]*d[2]>-0.999);const conv=lat.filter(f=>{const c=f.n[0]*d[0]+f.n[1]*d[1]+f.n[2]*d[2];return c<-0.02&&c>-0.999;});
+  if(F.length<=24&&conv.length>=3&&conv.length>=lat.length-1) return 'pir';}
+ return 'lib';}
+/* simetría respecto a un plano vertical (x = c o y = c), por pares de puntos */
+function rbSym(Sol,bb,dg){const pts=[];const seen=new Set(),q=Math.max(0.05,dg*0.0005);for(const S of Sol) for(const p of S.P){const k=Math.round(p.x/q)+','+Math.round(p.y/q)+','+Math.round(p.z/q);if(seen.has(k)) continue;seen.add(k);pts.push(p);}
+ const tol=Math.max(1.5,dg*0.006),cell=tol,G=new Map(),key=(x,y,z)=>Math.floor(x/cell)+','+Math.floor(y/cell)+','+Math.floor(z/cell);
+ for(const p of pts){const k=key(p.x,p.y,p.z);if(!G.has(k)) G.set(k,[]);G.get(k).push(p);}
+ const near=(x,y,z)=>{const i=Math.floor(x/cell),j=Math.floor(y/cell),k=Math.floor(z/cell);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++){const L=G.get((i+a)+','+(j+b)+','+(k+c));if(L) for(const p of L) if(Math.abs(p.x-x)<=tol&&Math.abs(p.y-y)<=tol&&Math.abs(p.z-z)<=tol) return true;}return false;};
+ let best=0,ax='x';const N=pts.length,step=Math.max(1,Math.floor(N/6000));
+ for(const [a,c] of [['x',(bb[0]+bb[3])/2],['y',(bb[1]+bb[4])/2]]){let ok=0,t=0;for(let i=0;i<N;i+=step){const p=pts[i];t++;if(a==='x'?near(2*c-p.x,p.y,p.z):near(p.x,2*c-p.y,p.z)) ok++;}const s=t?ok/t:0;if(s>best){best=s;ax=a;}}
+ return {s:best,ax};}
+/* análisis completo y nota */
+function rbAnalyze(d){const Sall=rbSolids(d);if(!Sall.length) return {nota:0,n:0,it:[],vacio:true};
+ let gb=[1e18,1e18,1e18,-1e18,-1e18,-1e18];for(const S of Sall) for(let i=0;i<3;i++){gb[i]=Math.min(gb[i],S.bb[i]);gb[i+3]=Math.max(gb[i+3],S.bb[i+3]);}
+ /* grupos de cuerpos que se tocan */
+ const N=Sall.length,par=[...Array(N).keys()],fd=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x];}return x;};
+ const tc=S=>Math.max(1,S.dg*0.02);
+ for(let i=0;i<N;i++) for(let j=i+1;j<N;j++){const A=Sall[i].bb,B=Sall[j].bb,t=Math.max(tc(Sall[i]),tc(Sall[j]));if(A[0]-t<=B[3]&&B[0]-t<=A[3]&&A[1]-t<=B[4]&&B[1]-t<=A[4]&&A[2]-t<=B[5]&&B[2]-t<=A[5]){const a=fd(i),b=fd(j);if(a!==b) par[a]=b;}}
+ const C=new Map();for(let i=0;i<N;i++){const r=fd(i);if(!C.has(r)) C.set(r,[]);C.get(r).push(i);}
+ const vol=S=>Math.max(1,(S.bb[3]-S.bb[0]))*Math.max(1,(S.bb[4]-S.bb[1]))*Math.max(1,(S.bb[5]-S.bb[2]));
+ let main=null,mv=-1;for(const L of C.values()){const v=L.reduce((a,i)=>a+vol(Sall[i]),0);if(v>mv){mv=v;main=L;}}
+ const Sm=main.map(i=>Sall[i]);let bb=[1e18,1e18,1e18,-1e18,-1e18,-1e18];for(const S of Sm) for(let i=0;i<3;i++){bb[i]=Math.min(bb[i],S.bb[i]);bb[i+3]=Math.max(bb[i+3],S.bb[i+3]);}
+ const dg=Math.hypot(bb[3]-bb[0],bb[4]-bb[1],bb[5]-bb[2]),Hh=bb[5]-bb[2];
+ /* piezas despegadas: cuerpos de otros grupos dentro de la zona del robot */
+ const ex=dg*0.15;let flo=0,apart=0;for(const L of C.values()){if(L===main) continue;for(const i of L){const B=Sall[i].bb,cx=(B[0]+B[3])/2,cy=(B[1]+B[4])/2,cz=(B[2]+B[5])/2;if(cx>bb[0]-ex&&cx<bb[3]+ex&&cy>bb[1]-ex&&cy<bb[4]+ex&&cz>bb[2]-ex&&cz<bb[5]+ex) flo++;else apart++;}}
+ const K={caja:0,ext:0,rev:0,esf:0,pir:0,lib:0};for(const S of Sm) K[rbKind(S)]++;
+ const n=Sm.length+flo,cols=new Set();for(const S of Sm) for(const c of S.cols) cols.add(c);const pin=Sm.filter(S=>S.cols.size).length;
+ const sy=rbSym(Sm,bb,dg),cf=Math.min(1,n/6);
+ const it=[];const add=(k,p,mx,x)=>it.push({k,p:Math.round(p*100)/100,mx,x});
+ add('base',0.5,0.5,{n});
+ /* variedad de cuerpos (4) */
+ add('rev',K.rev?1.5:0,1.5,{n:K.rev});add('ext',K.ext?1:0,1,{n:K.ext});add('esf',K.esf?0.5:0,0.5,{n:K.esf});add('pir',K.pir?0.5:0,0.5,{n:K.pir});add('caja',(K.caja||K.lib)?0.5:0,0.5,{n:K.caja,l:K.lib});
+ /* detalle: número de piezas respecto al robot de referencia (2) */
+ add('det',2*Math.pow(Math.min(1,n/RB_REF.n),0.6),2,{n,r:RB_REF.n});
+ /* simetría (1,5) */
+ const sp=sy.s>=0.97?1.5:Math.max(0,(sy.s-0.5)/0.47*1.5);add('sym',sp*cf,1.5,{s:Math.round(sy.s*100)});
+ /* color (1) */
+ const cp=!cols.size?0:cols.size===1?0.4:cols.size===2?0.7:1;add('col',cp,1,{c:cols.size,p:Math.round(pin/Math.max(1,Sm.length)*100)});
+ /* montaje (1): sin piezas despegadas y apoyado en el suelo */
+ const suelo=Math.abs(bb[2])<=Math.max(5,Hh*0.03);const mp=Math.max(0,(suelo?1:0.6)-Math.min(0.6,flo*0.2));add('mon',mp*cf,1,{f:flo,s:suelo});
+ let tot=it.reduce((a,b)=>a+b.p,0);if(n<3) tot=Math.min(tot,1);tot=Math.max(1,Math.min(10,Math.round(tot*2)/2));
+ return {nota:tot,n,K,sym:sy,cols:cols.size,flo,apart,it,suelo,v:RB_V};}
+/* ===================== v0.166.59 · CAPTURA RÁPIDA, PROFUNDIDAD DE CAMPO, AVISOS EN LAS TARJETAS Y NOTA EN LA BANDEJA ===================== */
+Object.assign(L,{
+ tt_shot:['Captura de la vista: guarda en una imagen de 2560 px lo que hay en pantalla y te pregunta dónde guardarla','Captura de la vista: desa en una imatge de 2560 px el que hi ha en pantalla i et pregunta on desar-la','View capture: saves what is on screen as a 2560 px image and asks where to save it'],
+ shot_ok:['Captura guardada: {f}','Captura desada: {f}','Capture saved: {f}'],
+ rb_nota:['Nota','Nota','Grade'],rb_calc:['Calculando nota…','Calculant nota…','Grading…'],rb_why:['por qué','per què','why'],rb_tt:['Nota automática del robot: pulsa para ver por qué','Nota automàtica del robot: prem per veure per què','Automatic robot grade: click to see why'],
+ rb_title:['Nota automática','Nota automàtica','Automatic grade'],rb_note:['La calcula el programa mirando la geometría del archivo. El 10 es el robot de referencia del profesor. Es orientativa: la última palabra es tuya.','La calcula el programa mirant la geometria de l\'arxiu. El 10 és el robot de referència del professor. És orientativa: l\'última paraula és teua.','Worked out by the program from the file\'s geometry. The 10 is the teacher\'s reference robot. It is a guide: you have the last word.'],
+ rb_falta:['Le falta','Li falta','Missing'],rb_bien:['Lo mejor','El millor','Best'],rb_err:['No se pudo calcular','No s\'ha pogut calcular','Could not grade'],rb_close:['Cerrar','Tancar','Close'],
+ rbk_base:['Hay robot','Hi ha robot','There is a robot'],rbk_rev:['Cuerpos de revolución','Cossos de revolució','Solids of revolution'],rbk_ext:['Cuerpos de extrusión','Cossos d\'extrusió','Extruded solids'],rbk_esf:['Esferas','Esferes','Spheres'],rbk_pir:['Pirámides o troncos','Piràmides o troncs','Pyramids or frustums'],rbk_caja:['Cajas','Caixes','Boxes'],rbk_det:['Detalle (número de piezas)','Detall (nombre de peces)','Detail (number of parts)'],rbk_sym:['Simetría','Simetria','Symmetry'],rbk_col:['Color','Color','Colour'],rbk_mon:['Montaje','Muntatge','Assembly'],
+ rbx_n:['{n} piezas','{n} peces','{n} parts'],rbx_none:['ninguno','cap','none'],rbx_some:['{n}','{n}','{n}'],rbx_det:['{n} piezas (el de referencia tiene {r})','{n} peces (el de referència en té {r})','{n} parts (the reference has {r})'],
+ rbx_sym:['el {s} % tiene su pareja al otro lado','el {s} % té la seua parella a l\'altre costat','{s} % have their pair on the other side'],rbx_col0:['sin pintar','sense pintar','not painted'],rbx_col:['{c} colores','{c} colors','{c} colours'],rbx_col1:['1 color','1 color','1 colour'],
+ rbx_mon_ok:['todo unido y apoyado en el suelo','tot unit i recolzat a terra','all joined and standing on the floor'],rbx_flo:['{f} piezas despegadas','{f} peces despegades','{f} loose parts'],rbx_flo1:['1 pieza despegada','1 peça despegada','1 loose part'],rbx_suelo:['no toca el suelo','no toca a terra','not on the floor'],
+ rbx_few:['Con menos de 3 piezas no es un robot: nota máxima 1','Amb menys de 3 peces no és un robot: nota màxima 1','Fewer than 3 parts is not a robot: highest grade 1']});
+/* la profundidad de campo empieza siempre desactivada (se elige cada vez en el panel de render) */
+try{if(S.rnd&&S.rnd.dof&&S.rnd.dof!=='no'){S.rnd.dof='no';saveS();}}catch(e){}
+/* ---------- captura rápida: lo que hay en pantalla, 2560 px de lado largo, con la ventana «Guardar como» ---------- */
+async function quickShot(){try{snd();}catch(e){}const fn=(App.fileName?App.fileName+'_captura':'captura_infogeometria3d')+'.png';let h=null;
+ if(SVP.ok){try{h=await window.showSaveFilePicker({suggestedName:fn,id:'infogeo3d_png',types:[{description:'PNG',accept:{'image/png':['.png']}}]});}catch(e){if(e&&e.name==='AbortError') return;h=null;}}
+ const w=view.clientWidth,hh=view.clientHeight,Lg=Math.max(1,w,hh);let pr=2560/Lg;
+ try{const gl=renderer.getContext(),vd=gl.getParameter(gl.MAX_VIEWPORT_DIMS),mx=Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)||8192,gl.getParameter(gl.MAX_TEXTURE_SIZE)||8192,vd?Math.min(vd[0],vd[1]):8192,8192);pr=Math.min(pr,mx/Lg);}catch(e){}
+ pr=Math.max(pr,renderer.getPixelRatio());const old=renderer.getPixelRatio();EXPORT_PR=pr;try{if(REAL.comp){REAL.comp.setPixelRatio(pr);REAL.comp.setSize(w,hh);}}catch(e){}render();
+ const done=()=>{EXPORT_PR=0;try{if(REAL.comp){REAL.comp.setPixelRatio(old);REAL.comp.setSize(w,hh);}}catch(e){}render();D();};
+ cv.toBlob(async b=>{done();if(!b){toast(t('toast_dlno'));return;}
+  if(h){try{const wr=await h.createWritable();await wr.write(b);await wr.close();toast(t('shot_ok').replace('{f}',h.name));return;}catch(e){console.warn('shot',e);}}
+  offerDownload(fn,b);},'image/png');}
+try{ACT.shot=quickShot;}catch(e){}
+/* ---------- bandeja: contorno del color del aviso y pareja resaltada al pasar por encima ---------- */
+(()=>{const st=document.createElement('style');st.textContent=`
+@media (max-width:520px){#bShot{display:none!important}}
+#enov .card{position:relative}
+#enov .card.fwarn{border-width:2px}
+#enov .card.fmate{transform:translateY(-3px);filter:brightness(1.12)}
+#enov .rbn{position:absolute;left:8px;top:8px;min-width:44px;padding:4px 9px;border-radius:10px;background:rgba(24,26,30,.86);color:#fff;font:700 19px system-ui,sans-serif;text-align:center;border:2px solid #ff9127;cursor:pointer;z-index:2;transition:transform .1s}
+#enov .rbn:hover{transform:scale(1.07)}#enov .rbn:active{transform:scale(.94)}
+#enov .rbn.calc{font-size:12px;font-weight:600;border-color:#6b6f78;opacity:.85;cursor:default}
+#enov .rbw{all:unset;cursor:pointer;font-size:12px;font-weight:600;color:var(--ena);margin-top:3px;display:inline-block}
+#enov .rbw:hover{text-decoration:underline}
+#rbpop{position:fixed;z-index:100001;width:min(430px,94vw);max-height:84vh;overflow:auto;background:var(--enb,#2b2d31);color:var(--enf,#eceef1);border:1px solid var(--enl,#4a4d54);border-radius:14px;padding:14px 16px;box-shadow:0 14px 44px rgba(0,0,0,.45);font:14px system-ui,sans-serif}
+#rbpop h3{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:10px}#rbpop h3 b{font-size:26px;color:#ff9127}
+#rbpop .rw{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:6px 0;border-top:1px solid rgba(127,127,127,.22)}
+#rbpop .rw span{font-weight:600}#rbpop .rw em{font-style:normal;font-weight:700;text-align:right}#rbpop .rw small{grid-column:1/-1;opacity:.72}
+#rbpop .rw.z em{color:#ff6b5e}#rbpop .rw.f em{color:#ff9127}
+#rbpop .bar{height:5px;border-radius:3px;background:rgba(127,127,127,.25);grid-column:1/-1;overflow:hidden}#rbpop .bar i{display:block;height:100%;background:#ff9127}
+#rbpop p{margin:8px 0 0;font-size:12.5px;opacity:.8}#rbpop .sm{margin:6px 0 4px;font-size:13.5px}
+#rbpop .x{all:unset;cursor:pointer;margin-top:10px;padding:7px 14px;border-radius:8px;border:1px solid var(--enl,#4a4d54);font-weight:600;display:inline-block}#rbpop .x:hover{border-color:#ff9127}`;document.head.appendChild(st);})();
+const RB_FLAG=['dup','cod','dev'];
+function rbCards(){const o=document.getElementById('enov');if(!o) return;const g=o.querySelector('.grid');if(!g) return;
+ for(const c of g.querySelectorAll('.card')){const it=EN_.list[+c.dataset.i];if(!it) continue;const f=RB_FLAG.find(x=>(it.fl||[]).includes(x));
+  if(f){c.classList.add('fwarn');c.style.borderColor=EN_FC[f];c.style.boxShadow=`0 0 0 1px ${EN_FC[f]},0 0 14px ${EN_FC[f]}55`;}
+  rbBadge(c,it);}
+ if(!g._rbh){g._rbh=1;g.addEventListener('mouseover',e=>{const c=e.target.closest&&e.target.closest('.card');if(c===g._rbc) return;g._rbc=c;for(const x of g.querySelectorAll('.fmate')) x.classList.remove('fmate');if(!c) return;const it=EN_.list[+c.dataset.i];if(!it||!(it.fl||[]).some(x=>x!=='fast')) return;
+   for(const x of g.querySelectorAll('.card')){if(x===c) continue;const jt=EN_.list[+x.dataset.i];if(!jt||jt.cod===it.cod) continue;if((it.huella&&jt.huella===it.huella)||(it.dev&&jt.dev===it.dev)||(it.cods||[]).includes(jt.cod)||(jt.cods||[]).includes(it.cod)) x.classList.add('fmate');}});
+  g.addEventListener('mouseleave',()=>{g._rbc=null;for(const x of g.querySelectorAll('.fmate')) x.classList.remove('fmate');});
+  g.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.rbn,.rbw');if(!b) return;e.stopPropagation();e.preventDefault();const c=b.closest('.card'),it=c&&EN_.list[+c.dataset.i];if(!it) return;const r=rbGet(it);if(r&&!r.err){try{snd();}catch(x){}rbPop(r,it,b);}},true);}}
+/* ---------- nota: se calcula una vez por entrega y se guarda ---------- */
+const RBQ={q:[],run:0,mem:new Map()};
+const rbKey=it=>String(it.gid||((it.huella||'')+'|'+(it.cod||'')+'|'+(it.fecha||'')));
+const rbIs=it=>/robot/i.test(String(it.tarea||''));
+function rbStore(){try{return JSON.parse(localStorage.getItem('infogeo3d_notas')||'{}')||{};}catch(e){return {};}}
+function rbGet(it){const k=rbKey(it);if(RBQ.mem.has(k)) return RBQ.mem.get(k);const s=rbStore()[k];if(s&&s.v===RB_V){RBQ.mem.set(k,s);return s;}return null;}
+function rbPut(it,r){const k=rbKey(it);RBQ.mem.set(k,r);if(r.err) return;try{const s=rbStore();s[k]=r;const ks=Object.keys(s);if(ks.length>600) for(const x of ks.slice(0,ks.length-600)) delete s[x];localStorage.setItem('infogeo3d_notas',JSON.stringify(s));}catch(e){}}
+const rbFmt=x=>String(Math.round(x*100)/100).replace('.',',');
+function rbBadge(c,it){if(!rbIs(it)) return;const r=rbGet(it);let b=c.querySelector('.rbn');if(!b){b=document.createElement('b');b.className='rbn';c.appendChild(b);}
+ const tx=c.querySelector('.tx');let w=c.querySelector('.rbw');
+ if(!r){b.className='rbn calc';b.textContent=t('rb_calc');b.removeAttribute('data-tip-text');if(w) w.remove();rbQueue(it);return;}
+ if(r.err){b.className='rbn calc';b.textContent=t('rb_err');return;}
+ b.className='rbn';b.textContent=rbFmt(r.nota);b.setAttribute('data-tip-text',t('rb_tt'));
+ if(!w&&tx){w=document.createElement('button');w.type='button';w.className='rbw';tx.appendChild(w);}if(w){w.textContent=t('rb_nota')+' '+rbFmt(r.nota)+' · '+t('rb_why');w.setAttribute('data-tip-text',t('rb_tt'));}}
+function rbQueue(it){const k=rbKey(it);if(RBQ.q.some(x=>rbKey(x)===k)||RBQ.mem.has(k)) return;RBQ.q.push(it);rbPump();}
+function rbPump(){while(RBQ.run<3&&RBQ.q.length){const it=RBQ.q.shift();RBQ.run++;rbDo(it).finally(()=>{RBQ.run--;rbPump();});}}
+async function rbDo(it){const k=rbKey(it);let r;try{if(!it.d&&it.gid){const x=await enGas({accion:'leer',clave:enLS('infogeo3d_gaskey')||'',id:it.gid});if(x&&x.ok) it.d=x.archivo;}
+  if(!it.d) throw new Error('sin archivo');await new Promise(z=>setTimeout(z,0));const a=rbAnalyze(it.d);r={v:RB_V,nota:a.nota,n:a.n,it:a.it,s:Math.round((a.sym&&a.sym.s||0)*100),flo:a.flo,few:a.n<3};}
+ catch(e){console.warn('nota',e);r={err:1};}
+ rbPut(it,r);const o=document.getElementById('enov');if(!o) return;for(const c of o.querySelectorAll('.grid .card')){const jt=EN_.list[+c.dataset.i];if(jt&&rbKey(jt)===k) rbBadge(c,jt);}}
+function rbExpl(x){const k=x.k,X=x.x||{};
+ if(k==='base') return t('rbx_n').replace('{n}',X.n);
+ if(['rev','ext','esf','pir'].includes(k)) return X.n?String(X.n):t('rbx_none');
+ if(k==='caja') return (X.n||X.l)?String((X.n||0)+(X.l||0)):t('rbx_none');
+ if(k==='det') return t('rbx_det').replace('{n}',X.n).replace('{r}',X.r);
+ if(k==='sym') return t('rbx_sym').replace('{s}',X.s);
+ if(k==='col') return !X.c?t('rbx_col0'):X.c===1?t('rbx_col1'):t('rbx_col').replace('{c}',X.c);
+ if(k==='mon'){const a=[];if(X.f) a.push(X.f===1?t('rbx_flo1'):t('rbx_flo').replace('{f}',X.f));if(!X.s) a.push(t('rbx_suelo'));return a.length?a.join(' · '):t('rbx_mon_ok');}
+ return '';}
+function rbPop(r,it,anchor){document.getElementById('rbpop')?.remove();const p=document.createElement('div');p.id='rbpop';const o=document.getElementById('enov');if(o) p.style.cssText=o.style.cssText.split(';').filter(x=>/^--/.test(x.trim())).join(';');
+ const falta=r.it.filter(x=>x.p<x.mx*0.5&&x.k!=='base').map(x=>t('rbk_'+x.k)),bien=r.it.filter(x=>x.p>=x.mx&&x.k!=='base'&&x.mx>=1).map(x=>t('rbk_'+x.k));
+ p.innerHTML=`<h3><b>${rbFmt(r.nota)}</b><span>${t('rb_title')} · ${enEsc(it.nom||it.cod)}</span></h3>${bien.length?`<div class="sm"><b>${t('rb_bien')}:</b> ${bien.join(', ')}</div>`:''}${falta.length?`<div class="sm"><b>${t('rb_falta')}:</b> ${falta.join(', ')}</div>`:''}${r.few?`<div class="sm"><b>${t('rbx_few')}</b></div>`:''}`+
+  r.it.map(x=>`<div class="rw ${x.p<=0?'z':x.p<x.mx?'f':''}"><span>${t('rbk_'+x.k)}</span><em>${rbFmt(x.p)} / ${rbFmt(x.mx)}</em><small>${enEsc(rbExpl(x))}</small><div class="bar"><i style="width:${Math.round(100*x.p/x.mx)}%"></i></div></div>`).join('')+
+  `<p>${t('rb_note')}</p><button type="button" class="x">${t('rb_close')}</button>`;
+ document.body.appendChild(p);const R0=anchor.getBoundingClientRect(),W=p.offsetWidth,H=p.offsetHeight;let x=R0.left,y=R0.bottom+6;if(x+W>innerWidth-8) x=innerWidth-8-W;if(y+H>innerHeight-8) y=Math.max(8,R0.top-H-6);p.style.left=Math.max(8,x)+'px';p.style.top=Math.max(8,y)+'px';
+ const cl=()=>{p.remove();removeEventListener('pointerdown',out,true);removeEventListener('keydown',ke,true);},out=e=>{if(!p.contains(e.target)) cl();},ke=e=>{if(e.key==='Escape'){e.stopPropagation();cl();}};
+ p.querySelector('.x').onclick=()=>{try{snd();}catch(x){}cl();};setTimeout(()=>{addEventListener('pointerdown',out,true);addEventListener('keydown',ke,true);},0);}
+/* se engancha al dibujo de la bandeja (después de las carpetas) */
+{const _d=enInboxDraw;enInboxDraw=function(){const r=_d.apply(this,arguments);try{rbCards();}catch(e){console.warn('rb',e);}return r;};}
+{const _c=enClose;enClose=function(){document.getElementById('rbpop')?.remove();return _c.apply(this,arguments);};}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
