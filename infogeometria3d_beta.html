@@ -27122,6 +27122,31 @@ body #keycast b{min-width:76px;height:76px;padding:0 24px;border-radius:18px;bor
 body #keycast i{font-size:28px}
 @media (max-width:640px){body #keycast{gap:9px}body #keycast b{min-width:57px;height:57px;padding:0 18px;border-radius:14px;border-width:2px;border-bottom-width:8px;font-size:24px}body #keycast i{font-size:21px}}`;document.head.appendChild(st);})();
 
+/* v0.166.67 · Gizmo 3D sin nada seleccionado: cartel naranja bajo el rótulo de la proyección
+   («Selecciona la pieza…»), porque el alumno pulsa W y no sabe que primero tiene que elegir la pieza.
+   No toca el gizmo: solo mira si la herramienta está activa y la selección vacía. Late al aparecer y cada vez que se insiste. */
+Object.assign(L,{gzn_t:['Selecciona la pieza que quieres transformar','Selecciona la peça que vols transformar','Select the part you want to transform'],
+ gzn_s:['clic en la pieza · ventana para varias · luego mueve, gira o escala','clic en la peça · finestra per a diverses · després mou, gira o escala','click the part · window for several · then move, rotate or scale']});
+(()=>{const st=document.createElement('style');st.textContent=`
+#gznote{position:absolute;left:12px;z-index:4;display:none;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:12px;background:#ff9127;color:#1a1a1a;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;max-width:calc(100% - 24px)}
+#gznote .gi{flex:none;width:34px;height:34px;border-radius:9px;background:#1a1a1a;box-shadow:inset 0 -3px 0 #000;display:flex;align-items:center;justify-content:center}
+#gznote .gi svg{width:24px;height:24px;color:#e9eaee}
+#gznote kbd{flex:none;min-width:28px;height:28px;padding:0 6px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:#1a1a1a;color:#ff9127;font:800 15px system-ui,sans-serif;border-bottom:3px solid #000}
+#gznote b{display:block;font:800 15px system-ui,sans-serif;line-height:1.2}#gznote small{display:block;font:600 12px system-ui,sans-serif;opacity:.78;margin-top:2px}
+#gznote.pulse{animation:gznp .5s ease-out}@keyframes gznp{0%{transform:scale(1)}30%{transform:scale(1.07)}60%{transform:scale(.98)}100%{transform:scale(1)}}
+@media (max-width:640px){#gznote{padding:6px 10px 6px 7px;gap:7px}#gznote .gi{width:28px;height:28px}#gznote .gi svg{width:20px;height:20px}#gznote small{display:none}#gznote b{font-size:13.5px}#gznote kbd{display:none}}`;document.head.appendChild(st);})();
+const GZN={el:null,on:false,lang:''};
+function gznWant(){try{if(App.tool!=='gizmo3'||App.mode!=='edit'||App.preview) return false;if(document.body.classList.contains('qvon')) return false;if(Sel.size()) return false;if(typeof secGz==='function'&&secGz()) return false;if(typeof ffdGz==='function'&&ffdGz()) return false;return true;}catch(e){return false;}}
+function gznPulse(){const el=GZN.el;if(!el||!GZN.on) return;el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse');}
+function gznPlace(){const el=GZN.el;if(!el) return;let y=10;try{const v=$('#view').getBoundingClientRect();for(const id of ['projbadge','viewbadge']){const b=document.getElementById(id);if(!b||!b.offsetParent) continue;const cs=getComputedStyle(b);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<0.05) continue;const r=b.getBoundingClientRect();if(r.left-v.left<200) y=Math.max(y,r.bottom-v.top+8);}}catch(e){}el.style.top=y+'px';}
+(function gznLoop(){requestAnimationFrame(gznLoop);try{const w=gznWant();if(w===GZN.on&&(!w||GZN.lang===S.lang)) return;GZN.on=w;
+ if(!GZN.el){const d=document.createElement('div');d.id='gznote';($('#view')||document.body).appendChild(d);GZN.el=d;}
+ const el=GZN.el;if(!w){el.style.display='none';return;}GZN.lang=S.lang;el.innerHTML=`<span class="gi">${ICON.t_gizmo3||''}</span><kbd>W</kbd><span><b>${t('gzn_t')}</b><small>${t('gzn_s')}</small></span>`;el.style.display='flex';gznPlace();gznPulse();}catch(e){}})();
+/* si insiste sin elegir nada (W otra vez o clic en el vacío), el cartel vuelve a latir */
+addEventListener('keydown',e=>{if(GZN.on&&(e.key==='w'||e.key==='W')&&!e.repeat) setTimeout(gznPulse,0);});
+addEventListener('pointerup',e=>{if(GZN.on&&e.target===cv) setTimeout(()=>{if(GZN.on){gznPlace();gznPulse();}},30);});
+addEventListener('resize',()=>{if(GZN.on) gznPlace();});
+
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
