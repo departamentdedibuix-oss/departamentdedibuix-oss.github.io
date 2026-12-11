@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.56-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.57-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.56 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.57 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.56', APP='infoGEOMETRIA3D';
+const VERSION='0.166.57', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -2969,7 +2969,7 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
   if(closed&&N>=6){const C=W.reduce((a,p)=>a.add(p),new V3()).multiplyScalar(1/N),R=W.reduce((a,p)=>a+p.distanceTo(C),0)/N,nn=new V3();for(let i=0;i<N;i++){const a=W[i],b=W[(i+1)%N];nn.x+=(a.y-b.y)*(a.z+b.z);nn.y+=(a.z-b.z)*(a.x+b.x);nn.z+=(a.x-b.x)*(a.y+b.y);}
    if(R>1e-6&&nn.length()>1e-9&&W.every(p=>Math.abs(p.distanceTo(C)-R)<R*0.01+0.05)){nn.normalize();AX={C:C.clone(),n:nn.clone()};for(const p of prof){const dv=p.clone().sub(C),h=dv.dot(nn),rad=dv.addScaledVector(nn,-h).length();if(rad<Math.max(1,R*0.015)) p.copy(C).addScaledVector(nn,h);}
     /* perfil que cruza el eje (un círculo entero para hacer una esfera): al dar la vuelta completa cubriría dos veces la misma superficie. Se gira solo la mitad de un lado del eje */
-    {const pn=f.normal,sd=new V3().crossVectors(pn,nn);if(sd.length()>0.9&&Math.abs(prof[0].clone().sub(C).dot(pn))<Math.max(0.5,R*0.002)){sd.normalize();const S0=prof.map(p=>p.clone().sub(C).dot(sd)),tol=Math.max(0.5,R*0.002);
+    {const pn=f.normal,sd=new V3().crossVectors(pn,nn);if(sd.length()>0.9&&Math.abs(prof[0].clone().sub(C).dot(pn))<Math.max(1,R*0.02)){sd.normalize();const S0=prof.map(p=>p.clone().sub(C).dot(sd)),tol=Math.max(0.5,R*0.002);
       if(Math.max(...S0)>tol&&Math.min(...S0)<-tol){const clip=sg=>{const o=[];for(let i=0;i<prof.length;i++){const j=(i+1)%prof.length,a=prof[i],b=prof[j],da=sg*S0[i],db=sg*S0[j];if(da>=-1e-9) o.push(Math.abs(da)<=tol*1e-3?a.clone().addScaledVector(sd,-S0[i]):a.clone());if((da>tol*1e-3&&db<-tol*1e-3)||(da<-tol*1e-3&&db>tol*1e-3)) o.push(a.clone().lerp(b,da/(da-db)));}return o;},
         ar=l=>{const q=new V3();for(let i=1;i<l.length-1;i++) q.add(new V3().crossVectors(l[i].clone().sub(l[0]),l[i+1].clone().sub(l[0])));return q.length();},
         P1=clip(1),P2=clip(-1),K=ar(P1)>=ar(P2)?P1:P2;if(K.length>=3){prof.length=0;for(const p of K) prof.push(p);cutAx=true;}}}}
@@ -2982,7 +2982,7 @@ MX.nrm=(m,n)=>{const a=m[0],b=m[4],c=m[8],d=m[1],e=m[5],f=m[9],g=m[2],h=m[6],i=m
   for(let k=0;k<segs;k++){const j=(k+1)%N;if(closed&&j===0) break;ring=ring.map(p=>hit(p,T[k],W[j],miter(j)));rings.push(ring);}
   /* revolución parcial (camino = arco): el perfil gira de verdad alrededor del eje, y las dos caras finales quedan en planos radiales */
   if(rev&&!closed){const C=new V3(rev.c[0],rev.c[1],rev.c[2]),ax=new V3(rev.n[0],rev.n[1],rev.n[2]).normalize(),rad=p=>{const d=p.clone().sub(C);return d.addScaledVector(ax,-d.dot(ax));},sang=(u,v)=>Math.atan2(ax.dot(new V3().crossVectors(u,v)),u.dot(v));
-   const TH=[0];for(let k=1;k<N;k++) TH.push(TH[k-1]+sang(rad(W[k-1]),rad(W[k])));
+   /* perfil que cruza el eje (un círculo entero para la esfera) en una vuelta parcial: gira solo la mitad del lado donde empieza el giro; si no, las dos mitades se pisan al pasar de 180° */{const pn=f.normal,sd=new V3().crossVectors(pn,ax),R0=rad(W[0]).length();if(sd.length()>0.9&&R0>1e-6&&Math.abs(prof[0].clone().sub(C).dot(pn))<Math.max(1,R0*0.02)){sd.normalize();const S0=prof.map(p=>p.clone().sub(C).dot(sd)),tol=Math.max(0.5,R0*0.002);if(Math.max(...S0)>tol&&Math.min(...S0)<-tol){const clip=sg=>{const o=[];for(let i=0;i<prof.length;i++){const j=(i+1)%prof.length,a=prof[i],b=prof[j],da=sg*S0[i],db=sg*S0[j];if(da>=-1e-9) o.push(Math.abs(da)<=tol*1e-3?a.clone().addScaledVector(sd,-S0[i]):a.clone());if((da>tol*1e-3&&db<-tol*1e-3)||(da<-tol*1e-3&&db>tol*1e-3)) o.push(a.clone().lerp(b,da/(da-db)));}return o;},ar=l=>{const q=new V3();for(let i=1;i<l.length-1;i++) q.add(new V3().crossVectors(l[i].clone().sub(l[0]),l[i+1].clone().sub(l[0])));return q.length();},w=sd.dot(rad(W[0])),P1=clip(1),P2=clip(-1),K=Math.abs(w)>R0*0.2?(w>0?P1:P2):(ar(P1)>=ar(P2)?P1:P2);if(K.length>=3){prof.length=0;for(const p of K) prof.push(p);}}}}const TH=[0];for(let k=1;k<N;k++) TH.push(TH[k-1]+sang(rad(W[k-1]),rad(W[k])));
    let far=prof[0],fd=-1;for(const p of prof){const r2=rad(p).length();if(r2>fd){fd=r2;far=p;}}const th0=fd>1e-6?sang(rad(W[0]),rad(far)):0;
    const rot=(p,a)=>{const d=p.clone().sub(C),c=Math.cos(a),s2=Math.sin(a);return C.clone().add(d.clone().multiplyScalar(c)).add(new V3().crossVectors(ax,d).multiplyScalar(s2)).addScaledVector(ax,ax.dot(d)*(1-c));};
    AX={C:C.clone(),n:ax.clone()};for(const p of prof){const d=p.clone().sub(C),h=d.dot(ax);if(d.addScaledVector(ax,-h).length()<Math.max(1,fd*0.015)) p.copy(C).addScaledVector(ax,h);}
@@ -17980,12 +17980,12 @@ Object.assign(L,{tt_keys:['<b>Teclado y ratón</b><br>Qué herramienta activa ca
  kb_mm:['<b>Rueda</b> · girar: zoom · pulsada: orbitar · doble clic: encuadrar · Mayús + pulsada: desplazar','<b>Roda</b> · girar: zoom · polsada: orbitar · doble clic: enquadrar · Maj + polsada: desplaçar','<b>Wheel</b> · roll: zoom · drag: orbit · double-click: fit · Shift + drag: pan'],
  kb_mr:['<b>Derecho</b> · terminar la orden · menú · sostenido: desplazar','<b>Dret</b> · acabar l\'orde · menú · sostingut: desplaçar','<b>Right</b> · finish · menu · hold: pan'],
  kb_combos:['Combinaciones','Combinacions','Combinations'],kb_fit:['Encuadrar todo','Enquadrar-ho tot','Zoom to fit'],c_about:['Acerca de…','Quant a…','About…'],
- t_cutpl:['Plano de corte','Pla de tall','Cutting plane']});
+ t_cutpl:['Plano de corte','Pla de tall','Cutting plane'],kb_cvx:['Copiar · pegar · cortar','Copiar · apegar · retallar','Copy · paste · cut']});
 function openKeys(){const ic=n=>ICON[n]||'',K={
   '1':['vIso','v_iso'],'2':['vFront','v_front'],'3':['vTop','v_top'],'4':['vLeft','v_left'],'5':['vRight','v_right'],'6':['vBack','v_back'],'7':['vBottom','v_bottom'],
   q:['rotate','t_rotate'],e:['eraser','t_eraser'],r:['t_rect','t_rect'],t:['sTopo','kb_sty'],o:['sHGeo','s_hgeo'],k:['sEdge','s_edges'],p:['extrude','t_extrude'],
   a:['t_arc','t_arc'],s:['scale','t_scale'],d:['dim','t_dim'],f:['offset','t_offset'],g:['comp','ctx_comp'],u:['group','ctx_group'],h:['pan','t_pan'],l:['t_line','t_line'],
-  z:['zoom','t_zoom'],c:['t_circle','t_circle'],v:['revolve','t_revolve'],b:['paint','t_paint'],n:['t_polygon','t_polygon'],m:['move','t_move'],y:['t_mirror','t_mirror']};
+  z:['zoom','t_zoom'],c:['t_circle','t_circle'],v:['revolve','t_revolve'],b:['paint','t_paint'],n:['t_polygon','t_polygon'],m:['move','t_move'],y:['t_mirror','t_mirror'],w:['t_gizmo3','t_gizmo3']};
  const key=(lab,o={})=>{const d=K[String(lab).toLowerCase()],name=o.n||(d?t(d[1]):''),icon=o.i!==undefined?o.i:(d?ic(d[0]):'');return `<div class="kk${icon||o.n?' on':''}${o.cls?' '+o.cls:''}" style="${o.w?'flex:'+o.w+' 1 0':''}" data-n="${(name||'').replace(/"/g,'&quot;')}" data-k="${String(o.cap||lab).replace(/"/g,'&quot;')}"><i>${lab}</i>${icon?'<span>'+icon+'</span>':(o.txt?'<em>'+o.txt+'</em>':'')}</div>`;};
  const row=a=>`<div class="kr">${a.join('')}</div>`,L1='1234567890'.split(''),L2='QWERTYUIOP'.split(''),L3='ASDFGHJKLÑ'.split(''),L4='ZXCVBNM'.split('');
  const arrow=(g,col,n)=>`<div class="kk on ar" data-n="${t(n)}" data-k="${g}"><b style="color:${col}">${g}</b></div>`;
@@ -18002,7 +18002,7 @@ function openKeys(){const ic=n=>ICON[n]||'',K={
  <div class="kcap" id="kbCap">${t('kb_hover')}</div>
  <div class="kbot"><div class="kmw">${mouse}<div class="kml"><b class="kh">${t('kb_mouse')}</b><p><i style="background:var(--acc)"></i>${t('kb_ml')}</p><p><i style="background:var(--txt)"></i>${t('kb_mm')}</p><p><i style="background:#e23b2e"></i>${t('kb_mr')}</p></div></div>
   <div class="kcm"><b class="kh">${t('kb_combos')}</b>
-   ${[['Ctrl + Z','undo','undo'],['Ctrl + Y','redo','redo'],['Ctrl + A','select','ctx_selall'],['Ctrl + '+t('kb_shift')+' + I','invert','ctx_invert'],[t('kb_shift')+' + Z','fit','kb_fit']].map(([k,i,n])=>`<p><kbd>${k}</kbd><span class="kci">${ic(i)}</span>${t(n)}</p>`).join('')}
+   ${[['Ctrl + Z','undo','undo'],['Ctrl + Y','redo','redo'],['Ctrl + C · V · X','copy','kb_cvx'],['Ctrl + A','select','ctx_selall'],['Ctrl + '+t('kb_shift')+' + I','invert','ctx_invert'],[t('kb_shift')+' + Z','fit','kb_fit']].map(([k,i,n])=>`<p><kbd>${k}</kbd><span class="kci">${ic(i)}</span>${t(n)}</p>`).join('')}
    <p class="muted" style="margin-top:6px">${t('kb_nums')}</p></div></div>
  <div class="foot"><button class="pbtn" id="kClose">${t('close')}</button></div>`);
  kbFit();$('#kClose').onclick=()=>{snd();closeModal();};{const kg=$('#kGizmo');if(kg){kg.onclick=()=>{snd();closeModal();setTimeout(gzmOpen,60);};kg.onmouseenter=()=>{kg.style.transform='scale(1.06)';};kg.onmouseleave=()=>{kg.style.transform='';};kg.onpointerdown=()=>{kg.style.transform='scale(.93)';};kg.onpointerup=()=>{kg.style.transform='';};}}
