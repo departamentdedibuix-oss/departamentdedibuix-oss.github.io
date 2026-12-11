@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.60-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.61-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.60 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.61 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.60', APP='infoGEOMETRIA3D';
+const VERSION='0.166.61', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -26403,6 +26403,59 @@ function phFinMat(){const f=gFin(),key=f+'|'+S.theme+'|'+(f==='tra'?gOp():'');if
  PH._fm=m;PH._fmk=key;return m;}
 {const _pp=phProxy;phProxy=function(T,c,col){const o=_pp.apply(this,arguments);if(col) return o;try{const mesh=o.children[0],m=phFinMat();if(m&&mesh&&mesh.isMesh){const n=mesh.geometry.attributes.position.count;mesh.geometry.setAttribute('kf',new THREE.Float32BufferAttribute(new Float32Array(n).fill(1),1));mesh.geometry.setAttribute('cv',new THREE.Float32BufferAttribute(new Float32Array(n),1));mesh.material=m;}}catch(e){console.warn('phFin',e);}return o;};}
 {const _ps=phStop;phStop=function(){PH._fm=null;PH._fmk='';return _ps.apply(this,arguments);};}
+
+/* ===================== v0.166.61 · BANDEJA: LISTA DE NOTAS DEL GRUPO EN PDF =====================
+   Dentro de la carpeta de un grupo, «Notas en PDF» descarga (con la ventana «Guardar como» si se puede) una hoja A4 con todos
+   los alumnos que han entregado, ordenados por el APELLIDO, con su nota automática, el tiempo de trabajo y la fecha.
+   Si un alumno ha entregado varias veces la misma tarea, cuenta la última. PDF propio, sin bibliotecas (Helvetica, WinAnsi). */
+Object.assign(L,{enp_b:['Notas en PDF','Notes en PDF','Grades as PDF'],enp_tt:['Descarga en PDF, para imprimir, la lista de los alumnos de este grupo que han entregado, ordenados por el apellido, con su nota, el tiempo de trabajo y la fecha de entrega (con el filtro de tarea que tengas puesto).','Descarrega en PDF, per a imprimir, la llista dels alumnes d\'aquest grup que han lliurat, ordenats pel cognom, amb la nota, el temps de treball i la data de lliurament (amb el filtre de tasca que tingues posat).','Downloads a printable PDF with this class\'s students who have handed in, sorted by surname, with their grade, working time and date (using the current task filter).'],
+ enp_wait:['Calculando las notas… {i}/{n}','Calculant les notes… {i}/{n}','Grading… {i}/{n}'],enp_title:['Calificaciones','Qualificacions','Grades'],enp_task:['Tarea','Tasca','Task'],enp_all:['todas','totes','all'],
+ enp_c_n:['Nº','Núm.','No.'],enp_c_name:['Apellidos, nombre','Cognoms, nom','Surname, name'],enp_c_g:['Nota','Nota','Grade'],enp_c_t:['Tiempo','Temps','Time'],enp_c_d:['Entregado','Lliurat','Handed in'],
+ enp_avg:['Entregas: {n} · Nota media: {m}','Lliuraments: {n} · Nota mitjana: {m}','Submissions: {n} · Average grade: {m}'],enp_note:['Nota automática orientativa calculada por infoGEOMETRIA 3D (el 10 es el robot de referencia del profesor). El tiempo es informativo y no cuenta para la nota.','Nota automàtica orientativa calculada per infoGEOMETRIA 3D (el 10 és el robot de referència del professor). El temps és informatiu i no compta per a la nota.','Indicative automatic grade worked out by infoGEOMETRIA 3D (the 10 is the teacher\'s reference robot). Time is for information only and is not graded.'],
+ enp_page:['Página {a} de {b}','Pàgina {a} de {b}','Page {a} of {b}'],enp_none:['No hay entregas en este grupo','No hi ha lliuraments en aquest grup','No submissions in this class'],enp_ok:['PDF listo: {n} alumnos','PDF llest: {n} alumnes','PDF ready: {n} students']});
+/* apellido: lo que va después del nombre; para ordenar no cuentan las partículas (de, del, la…) */
+const ENP_PART=new Set(['de','del','la','las','los','el','y','i','da','dos','van','von','di']);
+function enpSplit(full){const w=String(full||'').trim().replace(/\s+/g,' ').split(' ').filter(Boolean);if(!w.length) return {nom:'',ape:'',key:''};if(w.length===1) return {nom:w[0],ape:'',key:w[0]};
+ const nom=w[0],ape=w.slice(1).join(' ');let k=w.slice(1);while(k.length>1&&ENP_PART.has(k[0].toLowerCase())) k=k.slice(1);return {nom,ape,key:k.join(' ')+' '+nom};}
+const enpNorm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const enpCap=s=>s.split(' ').map((w,i)=>i>0&&ENP_PART.has(w.toLowerCase())?w.toLowerCase():w.replace(/(^|-)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase())).join(' ');
+/* PDF mínimo con texto: Helvetica y Helvetica-Bold, A4 vertical */
+function enpPDF(pages){const W=595.28,H=841.89,enc=s=>{let o='';for(const ch of String(s)){let c=ch.codePointAt(0);if(c===0x2014) c=0x97;else if(c===0x2013) c=0x96;else if(c===0x2026) c=0x85;else if(c===0x2019) c=0x92;else if(c===0x00B3||c===0x00B2) {}else if(c>255) c=63;const x=String.fromCharCode(c);o+=(x==='('||x===')'||x==='\\')?'\\'+x:x;}return o;};
+ const objs=[];const add=s=>{objs.push(s);return objs.length;};const fR=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),fB=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ const pagesId=objs.length+1;objs.push(null);const kids=[];
+ for(const ops of pages){let cs='';for(const o of ops){if(o.t==='text'){const c=o.c||[0.1,0.1,0.12];cs+=`BT /${o.b?'F2':'F1'} ${o.s} Tf ${c.join(' ')} rg ${o.x.toFixed(2)} ${(H-o.y).toFixed(2)} Td (${enc(o.v)}) Tj ET\n`;}
+   else if(o.t==='rect'){cs+=`${o.c.join(' ')} rg ${o.x.toFixed(2)} ${(H-o.y-o.h).toFixed(2)} ${o.w.toFixed(2)} ${o.h.toFixed(2)} re f\n`;}
+   else if(o.t==='line'){cs+=`${(o.c||[0.75,0.76,0.78]).join(' ')} RG ${o.lw||0.6} w ${o.x1.toFixed(2)} ${(H-o.y1).toFixed(2)} m ${o.x2.toFixed(2)} ${(H-o.y2).toFixed(2)} l S\n`;}}
+  const cid=add(`<< /Length ${cs.length} >>\nstream\n${cs}endstream`);kids.push(add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${fR} 0 R /F2 ${fB} 0 R >> >> /Contents ${cid} 0 R >>`));}
+ objs[pagesId-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;const cat=add(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
+ let out='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';const off=[];objs.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`;});const xr=out.length;
+ out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R >>\nstartxref\n${xr}\n%%EOF\n`;
+ const b=new Uint8Array(out.length);for(let i=0;i<out.length;i++) b[i]=out.charCodeAt(i)&255;return new Blob([b],{type:'application/pdf'});}
+const enpDate=d=>{const z=n=>String(n).padStart(2,'0');return z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+' '+z(d.getHours())+':'+z(d.getMinutes());};
+const enpW=(s,sz,b)=>{let w=0;for(const ch of String(s)){const c=ch.toLowerCase();w+=(/[mw]/.test(c)?0.83:/[il.,;:'|!·]/.test(c)?0.28:/[ft]/.test(c)?0.36:/[A-Z]/.test(ch)?0.68:/[0-9]/.test(c)?0.56:/ /.test(c)?0.28:0.54)*(b?1.06:1);}return w*sz;};
+const enpFit=(s,sz,max,b)=>{s=String(s);if(enpW(s,sz,b)<=max) return s;while(s.length>1&&enpW(s+'…',sz,b)>max) s=s.slice(0,-1);return s+'…';};
+async function enpMake(){const g=ENF.g;if(!g||g==='__none') return;try{snd();}catch(e){}
+ let L0=EN_.list.filter(e=>e.grp===g&&(!EN_.fil||e.tarea===EN_.fil));if(!L0.length){toast(t('enp_none'));return;}
+ /* la última entrega de cada alumno y tarea */const by=new Map();for(const e of L0){const k=enpNorm(e.nom||e.cod)+'|'+e.tarea;const o=by.get(k);if(!o||String(e.fecha)>String(o.fecha)) by.set(k,e);}L0=[...by.values()];
+ /* notas que falten */const need=L0.filter(e=>rbIs(e)&&!rbGet(e));for(let i=0;i<need.length;i++){toast(t('enp_wait').replace('{i}',i+1).replace('{n}',need.length));try{await rbDo(need[i]);}catch(x){}}
+ const tasks=[...new Set(L0.map(e=>e.tarea))],multi=tasks.length>1;
+ const rows=L0.map(e=>{const sp=enpSplit(enpCap(e.nom||e.cod||''));const r=rbIs(e)?rbGet(e):null;const dt=new Date(e.fecha);return {e,sp,k:enpNorm(sp.key),name:sp.ape?sp.ape+', '+sp.nom:sp.nom,nota:r&&!r.err?r.nota:null,min:e.min||0,dt:isNaN(dt)?'':enpDate(dt)};})
+  .sort((a,b)=>a.k.localeCompare(b.k,'es')||String(a.e.tarea).localeCompare(String(b.e.tarea)));
+ const M=46,PW=595.28-2*M,cols=multi?[[t('enp_c_n'),26],[t('enp_c_name'),180],[t('enp_task'),76],[t('enp_c_g'),44],[t('enp_c_t'),52],[t('enp_c_d'),PW-26-180-76-44-52]]:[[t('enp_c_n'),30],[t('enp_c_name'),232],[t('enp_c_g'),56],[t('enp_c_t'),62],[t('enp_c_d'),PW-30-232-56-62]];
+ const RH=19,top0=118,per=Math.floor((841.89-top0-80)/RH),np=Math.max(1,Math.ceil(rows.length/per)),pages=[],today=enpDate(new Date()).slice(0,10),fmt=x=>String(Math.round(x*100)/100).replace('.',',');
+ const notas=rows.map(r=>r.nota).filter(x=>x!=null),avg=notas.length?notas.reduce((a,b)=>a+b,0)/notas.length:null;
+ for(let p=0;p<np;p++){const O=[];O.push({t:'rect',x:M,y:40,w:PW,h:3,c:[1,0.57,0.15]});
+  O.push({t:'text',x:M,y:70,s:20,b:1,v:t('enp_title')+' · '+g});O.push({t:'text',x:M,y:90,s:10.5,c:[0.35,0.36,0.4],v:t('enp_task')+': '+(EN_.fil||(multi?t('enp_all'):tasks[0]||''))+'   ·   '+today});
+  let x=M,y=top0;O.push({t:'rect',x:M,y:y-13,w:PW,h:RH,c:[0.93,0.94,0.95]});for(const [h,w] of cols){O.push({t:'text',x:x+5,y:y,s:9.5,b:1,c:[0.2,0.21,0.24],v:h});x+=w;}y+=RH;
+  rows.slice(p*per,(p+1)*per).forEach((r,i)=>{const n=p*per+i+1;if(i%2) O.push({t:'rect',x:M,y:y-13,w:PW,h:RH,c:[0.975,0.977,0.98]});let x2=M;const cells=multi?[String(n),r.name,r.e.tarea,r.nota!=null?fmt(r.nota):'—',r.min+' min',r.dt]:[String(n),r.name,r.nota!=null?fmt(r.nota):'—',r.min+' min',r.dt];
+   cells.forEach((v,ci)=>{const w=cols[ci][1],isG=cols[ci][0]===t('enp_c_g');O.push({t:'text',x:x2+5,y:y,s:isG?11:10,b:isG||ci===1?1:0,c:isG?[0.75,0.36,0.03]:[0.12,0.13,0.15],v:enpFit(v,isG?11:10,w-8,isG||ci===1)});x2+=w;});
+   O.push({t:'line',x1:M,y1:y+6,x2:M+PW,y2:y+6,c:[0.88,0.89,0.9],lw:0.4});y+=RH;});
+  if(p===np-1){y+=8;O.push({t:'text',x:M,y:y,s:10.5,b:1,v:t('enp_avg').replace('{n}',rows.length).replace('{m}',avg!=null?fmt(Math.round(avg*100)/100):'—')});}
+  {const nt=t('enp_note'),cut=nt.indexOf('. ');O.push({t:'text',x:M,y:796,s:8,c:[0.45,0.46,0.5],v:cut>0?nt.slice(0,cut+1):nt});if(cut>0) O.push({t:'text',x:M,y:807,s:8,c:[0.45,0.46,0.5],v:nt.slice(cut+2)});}O.push({t:'text',x:M+PW-62,y:822,s:8,c:[0.45,0.46,0.5],v:t('enp_page').replace('{a}',p+1).replace('{b}',np)});pages.push(O);}
+ const blob=enpPDF(pages),fn=('Notas_'+g+'_'+(EN_.fil||(multi?'todas':tasks[0]))+'_'+new Date().toISOString().slice(0,10)).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[º°.]/g,'').replace(/[^A-Za-z0-9_-]+/g,'_').replace(/_+/g,'_')+'.pdf';
+ try{await offerDownload(fn,blob);toast(t('enp_ok').replace('{n}',rows.length));}catch(e){toast(t('toast_dlno'));}}
+/* el botón, al lado de «Seleccionar», solo dentro de la carpeta de un grupo */
+{const _d=enInboxDraw;enInboxDraw=function(){const r=_d.apply(this,arguments);try{const o=document.getElementById('enov'),r2=o&&o.querySelector('.bar.r2');if(r2){let b=r2.querySelector('#enp_b');if(!b){b=document.createElement('button');b.className='b';b.id='enp_b';b.textContent=t('enp_b');b.setAttribute('data-tip-text',t('enp_tt'));b.onclick=()=>enpMake();const sb=r2.querySelector('#enx_sel');if(sb) sb.before(b);else r2.appendChild(b);}b.style.display=(ENF.g&&ENF.g!=='__none')?'':'none';}}catch(e){console.warn('enp',e);}return r;};}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
