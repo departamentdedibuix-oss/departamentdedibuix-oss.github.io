@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.80-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.81-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.80 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.81 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.80', APP='infoGEOMETRIA3D';
+const VERSION='0.166.81', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -27339,6 +27339,99 @@ function rdTaper(m,touched,ES,d){const F=[...touched].filter(([v,T])=>T&&T.fth).
  const Lt=4*d;for(const [v,T] of touched){if(!T||T.k!==2||!T.GA) continue;const s=dist.get(v);if(s==null||s>=Lt) continue;const f=s/Lt,V=T.V,done=new Set();
   for(const q of [...T.GA,...T.GB]){if(done.has(q)) continue;done.add(q);q.sub(V).multiplyScalar(f).add(V);}}
  return true;}
+
+/* ===================== v0.166.81 · CAMINAR EN EL VISOR: SE VE IGUAL, SALTA, DISPARA, ESQUELETO Y PIERNAS RECTAS =====================
+   · El robot que camina se dibuja con el mismo motor del visor (mismos colores, luz, acabados y contornos): cada grupo que se
+     mueve (cuerpo, piernas, brazos, cabeza) se construye como el modelo y se cuelga de su articulación.
+   · Espacio: saltar (como en el juego) · clic en el visor: disparar hacia donde haces clic · E: ver esqueleto (como en el
+     Campo de pruebas) · al parar después de girar, da unos pasitos cortos y se queda recto.
+   · No toca el modelo ni el arena: solo el modo Caminar. */
+Object.assign(L,{
+ wk_b_tt:['<b>Caminar</b><br>Tu robot anda por tu escena con su esqueleto automático y la cámara libre. W A S D o flechas: andar · Mayús: correr · Espacio: saltar · clic en el visor: disparar · E: ver esqueleto · Esc: parar. Tu modelo no cambia.','<b>Caminar</b><br>El teu robot camina per la teua escena amb el seu esquelet automàtic i la càmera lliure. W A S D o fletxes: caminar · Majúscules: córrer · Espai: botar · clic al visor: disparar · E: veure l\'esquelet · Esc: parar. El teu model no canvia.','<b>Walk</b><br>Your robot walks around your scene with its automatic rig and the free camera. W A S D or arrows: walk · Shift: run · Space: jump · click in the view: shoot · E: show skeleton · Esc: stop. Your model does not change.'],
+ wk_on:['Caminando: W A S D o flechas · Mayús corre · Espacio salta · clic dispara · E esqueleto · Esc para','Caminant: W A S D o fletxes · Majúscules corre · Espai bota · clic dispara · E esquelet · Esc para','Walking: W A S D or arrows · Shift runs · Space jumps · click shoots · E skeleton · Esc stops'],
+ wk_sk_tt:['<b>Ver esqueleto</b> · E<br>Muestra el rig automático del robot mientras camina: huesos, articulaciones y jerarquía. Solo se mira, no se toca.','<b>Veure l\'esquelet</b> · E<br>Mostra el rig automàtic del robot mentre camina: ossos, articulacions i jerarquia. Només es mira, no es toca.','<b>Show skeleton</b> · E<br>Shows the robot\'s automatic rig while it walks: bones, joints and hierarchy. View only.']
+});
+/* --- las piezas del robot, en el mismo orden que arParts (para saber qué instancia es cada pieza) --- */
+function wkSrc(ids){const m=App.model;let L0=ids.map(id=>({ins:m.ins.get(id),M:m.ins.get(id)&&m.ins.get(id).m})).filter(o=>o.ins);
+ for(let k=0;k<4&&L0.length===1;k++){const o=L0[0],d=m.defs.get(o.ins.def);if(!d) break;const sub=[...d.model.ins.values()].filter(i=>!i.hid);if(sub.length<2) break;const own=[...d.model.f.values()].filter(f=>!f.hid);L0=sub.map(i=>({ins:i,M:MX.mul(o.M,i.m)}));if(own.length) L0.push({own:d.model,M:o.M});}
+ const out=[];for(const o of L0){let n=0;if(o.own){for(const f of o.own.f.values()) if(!f.hid) n++;}else{try{n=arTrisW(o.ins,o.M,[],m).length;}catch(e){n=0;}}if(n) out.push(o);}return out;}
+/* --- el aspecto del visor: cada grupo móvil se construye con el mismo motor que el modelo --- */
+function wkLook(){const R=WK.R,W=WK.wrap;if(!R||!W||!WK.ids) return false;const src=wkSrc(WK.ids);if(src.length!==R.parts.length) return false;
+ const groups=new Map();R.parts.forEach((p,i)=>{const g=p.mesh&&p.mesh.parent;if(!g) return;if(!groups.has(g)) groups.set(g,{piv:p.mesh.position.clone(),items:[],meshes:[]});const G=groups.get(g);G.items.push(src[i]);G.meshes.push(p.mesh);});
+ const k=WK.k,cx=W.position.x,cy=W.position.y,z0=W.position.z,keep=App.preview,conts=[];
+ try{for(const [g,G] of groups){const pm=new Model();pm.defs=new Map(App.model.defs);pm.nid=(App.model.nid||1000)+10;
+   for(const it of G.items){if(it.own){const mm=new Model();mm.fromJSON(it.own.toJSON());mm.ins.clear();const did=pm.nid++;pm.defs.set(did,{id:did,name:'',kind:'group',model:mm});const iid=pm.nid++;pm.ins.set(iid,{id:iid,def:did,m:it.M});}
+    else{const iid=pm.nid++;pm.ins.set(iid,{id:iid,def:it.ins.def,m:it.M});}}
+   App.preview=pm;rebuildModel();const kids=[...MV.group.children];if(!kids.length) continue;for(const c of kids) MV.group.remove(c);
+   const cont=new THREE.Group();cont.position.copy(G.piv);const inn=new THREE.Group();inn.scale.setScalar(k);inn.position.set(-cx*k,-cy*k,-z0*k);const mid=new THREE.Group();mid.matrixAutoUpdate=false;MV.group.updateMatrix();mid.matrix.copy(MV.group.matrix);
+   for(const c of kids){c.userData.wkLook=true;mid.add(c);}inn.add(mid);cont.add(inn);g.add(cont);conts.push({cont,meshes:G.meshes});}}
+ catch(e){console.warn('wkLook',e);for(const c of conts){if(c.cont.parent) c.cont.parent.remove(c.cont);}App.preview=keep;rebuildModel();return false;}
+ App.preview=keep;rebuildModel();for(const c of conts) for(const me of c.meshes) me.visible=false;WK.look=conts;return true;}
+function wkLookShow(on){for(const c of (WK.look||[])){c.cont.visible=on;for(const me of c.meshes) me.visible=!on;}}
+/* --- arranque y parada --- */
+{const _s=wkStart;wkStart=function(){const P0=(()=>{try{return arPick();}catch(e){return null;}})();const r=_s.apply(this,arguments);if(!WK.on||!WK.R) return r;const R=WK.R;
+  R.wk=true;R.ai=R.ai||0;R.z=0;R.vz=0;R.gnd=true;WK.ids=P0?P0.parts.slice():null;WK.shots=[];WK.bones=false;WK.cool=0;
+  try{if(!wkLook()) WK.look=null;}catch(e){console.warn(e);WK.look=null;}try{D();}catch(e){}return r;};}
+{const _x=wkStop;wkStop=function(){try{wkSkOff();}catch(e){}try{for(const s of (WK.shots||[])) wkShotKill(s);}catch(e){}WK.shots=[];WK.look=null;WK.bones=false;return _x.apply(this,arguments);};}
+/* --- salto, disparos y pasitos: antes de cada fotograma del caminar --- */
+{const _l=wkLoop;wkLoop=function(now){if(!WK.on) return _l.apply(this,arguments);const dt=Math.min(0.05,Math.max(0,(now-WK.last)/1000)),R=WK.R;
+  if(R){if(R.gnd===false){R.vz-=AR_G*dt;R.z+=R.vz*dt;if(R.z<=0){const v=-R.vz;R.z=0;R.vz=0;R.gnd=true;if(v>3){R.land=Math.min(1,v/9);try{arStepSnd(Math.min(1.6,v/6));}catch(e){}}}}else{R.z=0;}}
+  wkShotsStep(dt);return _l.apply(this,arguments);};}
+function wkJump(){const R=WK.R;if(!R||R.gnd===false) return;R.vz=AR_JV;R.gnd=false;try{arJumpSnd(1);}catch(e){}}
+/* al parar después de girar: las piernas vuelven poco a poco a ponerse rectas bajo el cuerpo (solo al caminar en el visor) */
+{const _g=arLegs;arLegs=function(R,dt,sp){const o=_g.apply(this,arguments);if(!R||!R.wk||!R.legs||!(dt>0)||sp>0.3) return o;const df=arAng(R.yaw-R.legYaw);
+  if(Math.abs(df)>0.03&&Math.abs(df)<=1.0){const mx=3*dt,st=Math.max(-mx,Math.min(mx,df));R.legYaw=arAng(R.legYaw+st);o.dph+=Math.abs(st)*1.6;o.A=Math.max(o.A||0,0.22);}
+  else if(Math.abs(df)<=0.03&&Math.abs(Math.sin(R.ph))>0.02){/* termina el paso a medias: la fase vuelve al centro */const tg=Math.round(R.ph/Math.PI)*Math.PI,d=tg-R.ph,mx=4*dt;o.dph+=Math.max(-mx,Math.min(mx,d));o.A=Math.max(o.A||0,0.22);}
+  return o;};}
+/* --- disparar: hacia el punto del suelo (a la altura del cañón) bajo el ratón --- */
+function wkAimLocal(ev,mzW){try{const r=cv.getBoundingClientRect(),nd=new THREE.Vector2((ev.clientX-r.left)/r.width*2-1,-((ev.clientY-r.top)/r.height)*2+1),rc=new THREE.Raycaster();rc.setFromCamera(nd,Nav.camera);
+  const pl=new THREE.Plane(new THREE.Vector3(0,0,1),-mzW.z),hit=new THREE.Vector3();if(rc.ray.intersectPlane(pl,hit)) return WK.wrap.worldToLocal(hit.clone());}catch(e){}return null;}
+function wkFire(ev){const R=WK.R;if(!R) return;const now=performance.now()/1000;if(now<(WK.cool||0)) return;WK.cool=now+0.2;
+ /* el robot se gira hacia el punto antes de disparar */
+ let mzW=null;try{R.root.updateMatrixWorld(true);mzW=R.body.localToWorld(new THREE.Vector3(0,0,R.H*0.6));}catch(e){}const aim=mzW?wkAimLocal(ev,mzW):null;
+ if(aim){const dx=aim.x-R.pos.x,dy=aim.y-R.pos.y;if(Math.hypot(dx,dy)>0.3){R.yaw=Math.atan2(-dx,dy);R.root.rotation.z=R.legYaw!=null?R.legYaw:R.yaw;R.body.rotation.z=R.legYaw!=null?arAng(R.yaw-R.legYaw):0;}}
+ let mz;try{mz=WK.wrap.worldToLocal(arMuzzle(R));}catch(e){return;}const fw=new THREE.Vector3(-Math.sin(R.yaw),Math.cos(R.yaw),0);let dir=aim?aim.clone().sub(mz):fw.clone();const hd=dir.clone().setZ(0);
+ if(hd.lengthSq()<1e-6||hd.normalize().dot(fw)<-0.2) dir=fw.clone();dir.normalize();
+ const g=new THREE.Group(),core=new THREE.Mesh(new THREE.SphereGeometry(0.1,14,10),new THREE.MeshBasicMaterial({color:0xffe2b0})),halo=new THREE.Mesh(new THREE.SphereGeometry(0.24,14,10),new THREE.MeshBasicMaterial({color:0xffb050,transparent:true,opacity:0.35,depthWrite:false,blending:THREE.AdditiveBlending}));g.add(core,halo);g.position.copy(mz);WK.wrap.add(g);
+ WK.shots.push({g,v:dir.multiplyScalar(36),t:0,dead:false});R.rc=1;R.lastShot=now;try{phSfx('shot',0.8);}catch(e){}wkFlash(mz,0.5,0.12,0xffd090);}
+function wkFlash(p,sz,life,col){const m=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),new THREE.MeshBasicMaterial({color:col||0xffffff,transparent:true,opacity:0.8,depthWrite:false,blending:THREE.AdditiveBlending}));m.position.copy(p);m.scale.setScalar(sz*0.3);WK.wrap.add(m);WK.shots.push({fx:true,g:m,t:0,life,sz});}
+function wkShotKill(s){if(s.g&&s.g.parent) s.g.parent.remove(s.g);s.g&&s.g.traverse(o=>{if(o.geometry) o.geometry.dispose();if(o.material) o.material.dispose();});s.dead=true;}
+function wkShotsStep(dt){const L1=WK.shots||[];if(!L1.length) return;for(const s of L1){if(s.dead) continue;s.t+=dt;
+  if(s.fx){const u=s.t/s.life;if(u>=1){wkShotKill(s);continue;}s.g.scale.setScalar(s.sz*(0.3+0.7*u));s.g.material.opacity=0.8*(1-u);continue;}
+  s.v.z-=1.2*dt;const p=s.g.position;p.addScaledVector(s.v,dt);let hit=p.z<=0;if(!hit) for(const b of (WK.ob||[])){if(p.x>b.x0&&p.x<b.x1&&p.y>b.y0&&p.y<b.y1&&p.z<2.2){hit=true;break;}}
+  if(hit||s.t>2.5||p.length()>200){if(hit){if(p.z<0) p.z=0.02;wkFlash(p.clone(),0.9,0.25,0xffc070);try{phSfx('hit',0.5);}catch(e){}}wkShotKill(s);}}
+ WK.shots=L1.filter(s=>!s.dead);}
+/* --- esqueleto: el mismo del Campo de pruebas, sobre el visor --- */
+(()=>{const st=document.createElement('style');st.textContent=`
+#wksk{position:fixed;pointer-events:none;overflow:hidden;z-index:60}
+#wksk .arsk{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#wksk .arsk i{position:absolute;transform:translate(-50%,-150%);font:700 10.5px/1 system-ui,sans-serif;font-style:normal;color:#fff;background:rgba(22,24,28,.78);border:1px solid rgba(255,255,255,.22);padding:3px 6px;border-radius:6px;white-space:nowrap}
+#wksk .arskc{position:absolute;right:12px;top:56px;width:262px;max-height:calc(100% - 80px);overflow:auto;background:rgba(36,38,42,.9);border:1px solid #4a4e55;border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.4;pointer-events:auto;color:#eceef1}
+#wksk .arskc b.t{display:block;font-size:13.5px}#wksk .arskc small{display:block;color:#ff9a3c;font-weight:700;font-size:11px;margin-bottom:6px}
+#wksk .arskc .lg{display:flex;align-items:center;gap:7px;padding:1px 0}#wksk .arskc .lg u{width:11px;height:11px;border-radius:3px;flex:none}#wksk .arskc .lg u.j{border-radius:50%;background:#fff}
+#wksk .arskc details{margin-top:6px}#wksk .arskc summary{cursor:pointer;font-weight:700;color:#c4c9d0}
+#wksk .arskc pre{margin:4px 0;font:11.5px/1.45 ui-monospace,Consolas,monospace;color:#e3e6ea;white-space:pre}
+#wksk .arskc p{margin:5px 0 0;color:#c4c9d0}`;document.head.appendChild(st);})();
+function wkSkSwap(fn){const k={rob:AR.rob,el:AR.el};AR.rob=WK.R;AR.el=WK.skEl;try{fn();}finally{AR.rob=k.rob;AR.el=k.el;}}
+function wkSkOn(){if(!WK.on||!WK.R) return;let el=document.getElementById('wksk');if(!el){el=document.createElement('div');el.id='wksk';document.body.appendChild(el);}WK.skEl=el;wkSkPlace();
+ wkLookShow(false);wkSkSwap(()=>skBuild());WK.bones=true;cancelAnimationFrame(WK.skRaf);const loop=()=>{if(!WK.on||!WK.bones) return;WK.skRaf=requestAnimationFrame(loop);wkSkFrame();};loop();}
+function wkSkOff(){cancelAnimationFrame(WK.skRaf);if(WK.R&&WK.R.sk) wkSkSwap(()=>skRemove());wkLookShow(true);WK.bones=false;const el=document.getElementById('wksk');if(el) el.remove();WK.skEl=null;}
+function wkSkPlace(){const el=WK.skEl;if(!el) return;let r={left:0,top:0,width:innerWidth,height:innerHeight};try{r=cv.getBoundingClientRect();}catch(e){}el.style.left=r.left+'px';el.style.top=r.top+'px';el.style.width=r.width+'px';el.style.height=r.height+'px';}
+function wkSkFrame(){const R=WK.R,sk=R&&R.sk;if(!sk) return;wkSkPlace();R.root.updateMatrixWorld(true);const w=WK.skEl.clientWidth,h=WK.skEl.clientHeight,els=sk.ov.children;
+ sk.labs.forEach((l,i)=>{const p=l.p.clone();l.par.localToWorld(p);p.project(Nav.camera);const e=els[i];if(!e) return;if(p.z>1||p.z<-1){e.style.display='none';return;}e.style.display='';e.style.left=((p.x+1)/2*w)+'px';e.style.top=((1-p.y)/2*h)+'px';});}
+function wkSkToggle(){if(!WK.on) return;try{snd();}catch(e){}if(WK.bones) wkSkOff();else wkSkOn();try{GW.sig='';gwTick();}catch(e){}}
+/* --- botón en la ventana flotante, teclas y clic --- */
+{const _h=gwHTML;gwHTML=function(c){let h=_h.apply(this,arguments);if(c==='ph'&&WK.on){const b=`<button type="button" class="ic${WK.bones?' on':''}" data-gw="wkbones" data-tip-text="${t('wk_sk_tt')}">${SK_IC}<kbd>E</kbd></button>`;h=h.replace('<button type="button" class="hm',b+'<button type="button" class="hm');}return h;};}
+{const _t=gwTick;gwTick=function(){const k=(WK.on&&WK.bones)?1:0;if(GW._wsk!==k){GW._wsk=k;GW.sig='';}return _t.apply(this,arguments);};}
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#gwin [data-gw="wkbones"]');if(!b) return;e.preventDefault();e.stopImmediatePropagation();wkSkToggle();},true);
+addEventListener('keydown',e=>{if(!WK.on||e.ctrlKey||e.metaKey||e.altKey) return;if(e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')) return;
+ if(e.key===' '){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat) wkJump();}
+ else if(e.key==='e'||e.key==='E'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat) wkSkToggle();}},true);
+addEventListener('keyup',e=>{if(WK.on&&e.key===' '){e.preventDefault();e.stopImmediatePropagation();}},true);
+/* clic izquierdo en el visor mientras camina: dispara (no selecciona ni dibuja) */
+addEventListener('pointerdown',e=>{if(!WK.on||e.button!==0||e.target!==cv) return;e.preventDefault();e.stopImmediatePropagation();wkFire(e);},true);
+addEventListener('pointerup',e=>{if(!WK.on||e.button!==0||e.target!==cv) return;e.stopImmediatePropagation();},true);
+addEventListener('click',e=>{if(!WK.on||e.button!==0||e.target!==cv) return;e.stopImmediatePropagation();},true);
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
