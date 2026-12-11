@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.76-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.77-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.76 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.77 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.76', APP='infoGEOMETRIA3D';
+const VERSION='0.166.77', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8229,7 +8229,7 @@ const TB_DEF=[
  /* — izquierda, desplegables con el botón PRO — */
  /* — PRO: por lo que hace cada herramienta. Todas con su botón; solo los sólidos rápidos van juntos en uno — */
  {id:'psurf',key:'sec_surf',side:'p',items:[{tool:'loft',i:'t_loft',k:'t_loft',tt:'tt_loft'},{tool:'skin',i:'t_skin',k:'t_skin',tt:'tt_skin'},{tool:'struct',i:'t_struct',k:'t_struct',tt:'tt_struct'},{tool:'terrain',i:'terrain',k:'t_terrain',tt:'tt_terrain'}]},
- {id:'pedge',key:'sec_edges',side:'p',items:[{tool:'soften',i:'t_soften',k:'t_soften',tt:'tt_soften'},{tool:'subdiv',i:'subdiv',k:'t_subdiv',tt:'tt_subdiv'}]},
+ {id:'pedge',key:'sec_edges',side:'p',items:[{tool:'soften',i:'t_soften',k:'t_soften',tt:'tt_soften'},{tool:'subdiv',i:'subdiv',k:'t_subdiv',tt:'tt_subdiv'},{tool:'mold',i:'t_mold',k:'t_mold',tt:'tt_mold'}]},
  {id:'pdef',key:'sec_deform',side:'p',items:[{tool:'ffd',i:'ffd',k:'t_ffd',tt:'tt_ffd',wide:1},{tool:'bend',i:'t_bend',k:'t_bend',tt:'tt_bend'},{tool:'twist',i:'t_twist',k:'t_twist',tt:'tt_twist'},{tool:'taper',i:'t_taper',k:'t_taper',tt:'tt_taper'},{tool:'shear',i:'t_shear',k:'t_shear',tt:'tt_shear'}]},
  {id:'ponsurf',key:'sec_onsurf',side:'p',items:[{id:'onsurf',i:'sline',k:'sec_onsurf',tt:'tt_onsurf',dd:1,solo:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="onsurf"]');if(b) surfPop(b);}}]},
  {id:'bool',key:'sec_solids',side:'p',items:[{id:'solids',i:'pBox',k:'sec_prim',tt:'tt_solids',dd:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="solids"]');if(b) solidsPop(b);}},{tool:'bool',i:'t_bool',k:'t_bool',tt:'tt_bool'},{tool:'shell',i:'bShell',k:'b_shell',tt:'tt_shell'},{tool:'thick',i:'thick',k:'t_thick',tt:'tt_thick'}]},
@@ -14878,7 +14878,8 @@ Model.prototype._roundDirect=function(p,d){
  let mxA=0;for(const q of pre){const al=PI-Math.acos(clamp(q.w1.dot(q.w2),-1,1));if(al>mxA) mxA=al;}
  const NS=Math.max(4,2*Math.round(mxA/(PI/8)));
  for(const q of pre){const {eid,e,F1,F2,a,t,n1,n2,w1,w2,conc}=q;let Q,out,td;
-  if(cham){td=d;Q=[w1.clone().multiplyScalar(d),w2.clone().multiplyScalar(d)];out=[n1.clone().add(n2).normalize()];}
+  if(p.prof){/* v0.166.77 · Moldura */if(conc) return false;td=d;const R=(typeof moldQ==='function')?moldQ(p.prof,w1,w2,d):null;if(!R) return false;Q=R.Q;out=R.out;}
+  else if(cham){td=d;Q=[w1.clone().multiplyScalar(d),w2.clone().multiplyScalar(d)];out=[n1.clone().add(n2).normalize()];}
   else{const bis=w1.clone().add(w2).normalize(),half=Math.acos(clamp(w1.dot(w2),-1,1))/2,C=bis.clone().multiplyScalar(d/Math.sin(half));td=C.dot(w1);
    const u0=w1.clone().multiplyScalar(td).sub(C).multiplyScalar(1/d),u1=w2.clone().multiplyScalar(td).sub(C).multiplyScalar(1/d),al=Math.acos(clamp(u0.dot(u1),-1,1));if(al<1e-3) return false;
    const n=NS,U=[];for(let k=0;k<=n;k++){const s=k/n;U.push(u0.clone().multiplyScalar(Math.sin((1-s)*al)/Math.sin(al)).addScaledVector(u1,Math.sin(s*al)/Math.sin(al)));}
@@ -14899,6 +14900,7 @@ Model.prototype._roundDirect=function(p,d){
    touched.set(vid,{k:2,V,E:E.map(e=>e.id),nM:dA.clone().sub(dB).normalize(),straight:true,XA,XB});continue;}
   if(E.length<3) return false;
   const info={k,V,E:E.map(e=>e.id)};
+  if(p.prof&&k>=3) return false;
   if(k===1){if(E.length!==3) return false;touched.set(vid,info);continue;}
   /* dos aristas tratadas: el perfil se corta en el plano que pasa entre las dos (el meridiano en una pieza de revolución); las demás aristas tienen que estar en ese plano */
   if(k===2){const [A,B]=S,nM0=dirTo(vid,A).sub(dirTo(vid,B));if(nM0.length()<1e-6) return false;const nM=nM0.normalize(),XA=ES.get(A.id),XB=ES.get(B.id);
@@ -27189,6 +27191,7 @@ addEventListener('blur',()=>{for(const el of KBP.keys.values()) el.classList.rem
    · Si el clic no cae justo en la arista, se busca la arista viva más cercana (12 px).
    · Al pasar por encima, sin nada seleccionado, se ilumina en azul lo que se va a redondear o achaflanar,
      como si se hubiera seleccionado antes con la flecha. Solo es un dibujo: no toca la selección. */
+function frTool(){return App.tool==='fillet'||App.tool==='chamfer'||App.tool==='mold';}
 function frMixed(m,v){let so=0,ha=0;for(const id of v.edges){const E=m.e.get(id);if(!E||!E.faces.size) continue;if(isSoft(m,E)) so++;else ha++;}return so>0&&ha>0;}
 function frEdgeAt(cx,cy){let h=null;try{h=pickEntity(cx,cy);}catch(e){}const m=App.model;if(h&&h.t==='e'){const E=m.e.get(h.id);if(E&&(!E.faces.size||!isSoft(m,E))) return h;}
  try{const r=cv.getBoundingClientRect(),mx=cx-r.left,my=cy-r.top;let best=null,bd=12;for(const E of m.e.values()){if(!E.faces.size||E.hid||isSoft(m,E)) continue;const A=m.pos(E.a),B=m.pos(E.b),a=scr(A),b=scr(B);if(!a||!b) continue;const d=segDist2D(mx,my,a,b);if(d<bd){const M=A.clone().add(B).multiplyScalar(0.5);if(occluded(M)&&occluded(A)&&occluded(B)) continue;bd=d;best=E.id;}}if(best!=null) return {t:'e',id:best};}catch(e){}
@@ -27211,14 +27214,14 @@ function frChainIds(id,single){const m=App.model;let ids=[id];try{const c=curveO
 const FRH={g:new THREE.Group(),key:'',x:0,y:0,pend:false};scene.add(FRH.g);
 function frClear(){if(!FRH.key) return;FRH.key='';for(const c of [...FRH.g.children]){FRH.g.remove(c);try{c.geometry.dispose();}catch(e){}}D();}
 function frShow(key,ep){if(key===FRH.key) return;frClear();FRH.key=key;if(!ep.length) return;const g=new LineSegmentsGeometry();g.setPositions(ep);const l=new LineSegments2(g,SELV.mat);l.renderOrder=5;FRH.g.add(l);D();}
-function frHover(){FRH.pend=false;const T=Tools.cur;if(!(App.tool==='fillet'||App.tool==='chamfer')||App.mode!=='edit'||!T||T.on||Sel.e.size||Sel.f.size||Sel.i.size){frClear();return;}
+function frHover(){FRH.pend=false;const T=Tools.cur;if(!frTool()||App.mode!=='edit'||!T||T.on||Sel.e.size||Sel.f.size||Sel.i.size){frClear();return;}
  const m=App.model;let vv=null;try{if(Inf.cur) vv=T.vertAt(Inf.cur);}catch(e){}
  if(vv){let vid=null;for(const [id,v] of m.v){if(Math.abs(v.x-vv[0])<1e-9&&Math.abs(v.y-vv[1])<1e-9&&Math.abs(v.z-vv[2])<1e-9){vid=id;break;}}if(vid!=null){const ep=[];for(const id of m.v.get(vid).edges){const E=m.e.get(id);if(!E||isSoft(m,E)) continue;const A=m.pos(E.a),B=m.pos(E.b);ep.push(A.x,A.y,A.z,B.x,B.y,B.z);}frShow('v'+vid+'|'+(window.__mv||0),ep);return;}}
  const h=frEdgeAt(FRH.x,FRH.y);if(!h||h.t!=='e'){frClear();return;}const ids=frTargetIds(h,FRH.sh),ep=[];for(const id of ids){const E=m.e.get(id);if(!E) continue;const A=m.pos(E.a),B=m.pos(E.b);ep.push(A.x,A.y,A.z,B.x,B.y,B.z);}frShow('e'+ids.slice(0,3).join(',')+'#'+ids.length+'|'+(window.__mv||0),ep);}
-cv.addEventListener('pointermove',e=>{if(!(App.tool==='fillet'||App.tool==='chamfer')){if(FRH.key) frClear();return;}if(e.buttons) {if(FRH.key) frClear();return;}FRH.x=e.clientX;FRH.y=e.clientY;FRH.sh=e.shiftKey;if(!FRH.pend){FRH.pend=true;requestAnimationFrame(()=>{try{frHover();}catch(x){console.warn(x);}});}});
+cv.addEventListener('pointermove',e=>{if(!frTool()){if(FRH.key) frClear();return;}if(e.buttons) {if(FRH.key) frClear();return;}FRH.x=e.clientX;FRH.y=e.clientY;FRH.sh=e.shiftKey;if(!FRH.pend){FRH.pend=true;requestAnimationFrame(()=>{try{frHover();}catch(x){console.warn(x);}});}});
 cv.addEventListener('pointerleave',()=>frClear());
 addEventListener('pointerdown',()=>{if(FRH.key) frClear();},true);
-(function frLoop(){requestAnimationFrame(frLoop);if(FRH.key&&(!(App.tool==='fillet'||App.tool==='chamfer')||(Tools.cur&&Tools.cur.on)||Sel.e.size||Sel.f.size)) frClear();})();
+(function frLoop(){requestAnimationFrame(frLoop);if(FRH.key&&(!frTool()||(Tools.cur&&Tools.cur.on)||Sel.e.size||Sel.f.size)) frClear();})();
 /* DNI: Mayús = solo esa arista o curva (sin seguir la cadena tangente) */
 Object.assign(L,{x_fr_sh:['al pasar o al hacer clic: solo esa arista o curva, sin seguir la cadena tangente','en passar o en fer clic: només eixa aresta o corba, sense seguir la cadena tangent','on hover or click: only that edge or curve, without following the tangent chain']});
 try{for(const k of ['fillet','chamfer']){OPT_X[k]=OPT_X[k]||[];if(!OPT_X[k].some(x=>x[1]==='x_fr_sh')) OPT_X[k].push(['Mayús','x_fr_sh']);}}catch(e){}
@@ -27231,6 +27234,56 @@ function kbTips(c){for(const el of c.querySelectorAll('.kk')){const n=el.dataset
 addEventListener('pointerover',e=>{const c=e.target&&e.target.closest&&e.target.closest('#mcard.kbcard');if(c) try{kbTips(c);}catch(x){}},true);
 /* la leyenda va por encima de las ventanas (antes quedaba debajo del panel de teclado y no se veía) */
 (()=>{const st=document.createElement('style');st.textContent='#tip{z-index:9500}';document.head.appendChild(st);})();
+
+/* ===================== v0.166.77 · MOLDURA (Pro): tubo, bocel y media caña sobre una arista o una cadena =====================
+   Misma construcción directa que el chaflán (las dos caras se recortan a la distancia «r» de la arista), pero el corte
+   se cambia por un perfil curvo:
+   · Tubo: arco de radio r con centro en la arista, por fuera (un tubo redondo pegado a la arista, 270° en una esquina recta).
+   · Bocel: media circunferencia sobre la cuerda del corte, hacia fuera (moldura convexa).
+   · Media caña: arco de radio r con centro en la arista, por dentro (canal cóncavo).
+   Sirve para aristas convexas sueltas o en cadena (también las curvas, tramo a tramo). Las esquinas donde se juntan tres aristas tratadas no se hacen. */
+Object.assign(L,{t_mold:['Moldura','Motlura','Moulding'],cmd_mold:['Moldura','Motlura','Moulding'],
+ tt_mold:['<b>Moldura</b> <kbd>Pro</kbd><br>Pega un <b>tubo</b>, un <b>bocel</b> o una <b>media caña</b> a lo largo de una arista o de una cadena de aristas (la cadena tangente se coge sola). Clic en la arista, mueve el ratón para el radio y clic, o escríbelo. <kbd>Tab</kbd>: cambiar de perfil.','<b>Motlura</b> <kbd>Pro</kbd><br>Apega un <b>tub</b>, un <b>bocell</b> o una <b>mitja canya</b> al llarg d\'una aresta o d\'una cadena d\'arestes (la cadena tangent s\'agafa sola). Clic en l\'aresta, mou el ratolí per al radi i clic, o escriu-lo. <kbd>Tab</kbd>: canviar de perfil.','<b>Moulding</b> <kbd>Pro</kbd><br>Adds a <b>tube</b>, a <b>bead</b> or a <b>cove</b> along an edge or a chain of edges (the tangent chain is picked by itself). Click the edge, move the mouse for the radius and click, or type it. <kbd>Tab</kbd>: change profile.'],
+ h_mold1:['Moldura ({p}): clic en una arista de un sólido (o selecciona varias antes) · Tab: cambiar de perfil','Motlura ({p}): clic en una aresta d\'un sòlid (o selecciona\'n diverses abans) · Tab: canviar de perfil','Moulding ({p}): click an edge of a solid (or select several first) · Tab: change profile'],
+ h_mold2:['Moldura ({p}): arrastra para el radio y clic, o escríbelo · Tab: cambiar de perfil','Motlura ({p}): arrossega per al radi i clic, o escriu-lo · Tab: canviar de perfil','Moulding ({p}): drag for the radius and click, or type it · Tab: change profile'],
+ mold_tubo:['Tubo','Tub','Tube'],mold_bocel:['Bocel','Bocell','Bead'],mold_cana:['Media caña','Mitja canya','Cove'],
+ mold_tt_tubo:['<b>Tubo</b>: un tubo redondo pegado a lo largo de la arista','<b>Tub</b>: un tub redó apegat al llarg de l\'aresta','<b>Tube</b>: a round tube along the edge'],
+ mold_tt_bocel:['<b>Bocel</b>: moldura convexa (media circunferencia) que sale de la esquina','<b>Bocell</b>: motlura convexa (mitja circumferència) que ix de la cantonada','<b>Bead</b>: convex half-round moulding on the corner'],
+ mold_tt_cana:['<b>Media caña</b>: canal cóncavo que se mete en la pieza','<b>Mitja canya</b>: canal còncau que es fica en la peça','<b>Cove</b>: concave channel cut into the piece'],
+ x_mold_tab:['cambiar de perfil: tubo → bocel → media caña','canviar de perfil: tub → bocell → mitja canya','change profile: tube → bead → cove'],
+ toast_mold:['Esa moldura no se puede hacer aquí (prueba con un radio menor o con otra arista)','Eixa motlura no es pot fer ací (prova amb un radi menor o amb una altra aresta)','That moulding cannot be made here (try a smaller radius or another edge)']});
+Object.assign(ICON,{t_mold:'<svg viewBox="-0.8 0.8 24 24" data-c="1"><path d="M2.5 7.5h9.6M16.6 12v9.5" fill="none" stroke-width="2"/><path d="M12.1 7.5h4.5v4.5" fill="none" stroke-dasharray="1.5 1.9" stroke-width="1"/><circle class="i-b" cx="16.6" cy="7.5" r="4.5" fill="none" stroke-width="2.6"/><circle class="i-rs" cx="16.6" cy="7.5" r="1.1" stroke-width="1.4"/></svg>'});
+const MOLD_P=['tubo','bocel','cana'];
+function moldProf(){const p=S.moldProf;return MOLD_P.includes(p)?p:'tubo';}
+/* perfil: puntos desde el lado de la cara 1 (w1·r) hasta el de la cara 2 (w2·r), relativos a la arista, y la normal de cada tramo */
+function moldQ(kind,w1,w2,d){const e1=w1.clone().normalize(),e2=w2.clone().addScaledVector(e1,-w2.dot(e1));if(e2.length()<1e-6) return null;e2.normalize();
+ const al=Math.atan2(w2.dot(e2),w2.dot(e1));if(!(al>1e-3)) return null;const dir=th=>e1.clone().multiplyScalar(Math.cos(th)).addScaledVector(e2,Math.sin(th));const Q=[],out=[];
+ if(kind==='cana'||kind==='tubo'){const N=kind==='tubo'?24:8,a0=0,a1=kind==='tubo'?al-2*Math.PI:al;for(let k=0;k<=N;k++) Q.push(dir(a0+(a1-a0)*k/N).multiplyScalar(d));
+  for(let k=0;k<N;k++){const m=dir(a0+(a1-a0)*(k+.5)/N);out.push(kind==='tubo'?m:m.negate());}return {Q,out};}
+ /* bocel: media circunferencia sobre la cuerda, hacia fuera */
+ const A=e1.clone().multiplyScalar(d),B=w2.clone().normalize().multiplyScalar(d),M=A.clone().add(B).multiplyScalar(.5),rho=A.distanceTo(B)/2;if(rho<1e-6) return null;
+ const u=A.clone().sub(M).normalize(),o=M.clone().negate();o.addScaledVector(u,-o.dot(u));if(o.length()<1e-9) return null;o.normalize();const N=12;
+ for(let k=0;k<=N;k++){const ph=Math.PI*k/N;Q.push(M.clone().addScaledVector(u,rho*Math.cos(ph)).addScaledVector(o,rho*Math.sin(ph)));}
+ for(let k=0;k<N;k++){const ph=Math.PI*(k+.5)/N;out.push(u.clone().multiplyScalar(Math.cos(ph)).addScaledVector(o,Math.sin(ph)));}return {Q,out};}
+try{CMDS.mold={key:'cmd_mold',apply:(m,p)=>{const d=Math.abs(+p.d||0);if(d<0.05||!MOLD_P.includes(p.prof)) throw new Error('mold');const r=m._roundDirect({kind:'fillet',edges:p.edges,verts:[],d,corner:true,prof:p.prof},d);if(r!==true) throw new Error('mold');}};History.CHECK.add('mold');}catch(e){console.warn('mold',e);}
+/* la herramienta: la del chaflán (mismo corte y mismo tope de radio) con el perfil elegido */
+{const T=makeEdgeRound('chamfer'),P0=T.P,E0=T.edges,C0=T.commit;
+ T.vertAt=function(){return null;};
+ T.cmd=function(){return 'mold';};
+ T.edges=function(){const r=E0.apply(this,arguments);this.lines=null;return r;};
+ T.P=function(){const p=P0.call(this);return {edges:p.edges||[],d:p.d,prof:moldProf()};};
+ T.commit=function(){const pp=this.P();if(this.d>=0.1&&pp.edges.length){let ok=true;try{const pm=new Model();pm.fromJSON(liveJSON());pm.defs=App.model.defs;CMDS.mold.apply(pm,pp);}catch(e){ok=false;}if(!ok){clearPreview();this.on=false;try{toast(t('toast_mold'));snd('lo');}catch(x){}this.start();return;}}return C0.apply(this,arguments);};
+ T.hint=function(){return this.on?'h_mold2':'h_mold1';};
+ Object.defineProperty(T,'vcbKey',{value:'vcb_rad',writable:true});
+ Tools.list.mold=T;}
+PRO_TOOLS.push('mold');
+/* perfiles en el DNI de la herramienta (pulsables) y Tab para cambiar */
+function moldSet(p){S.moldProf=p;try{saveS();}catch(e){}const T=Tools.list.mold;try{snd();}catch(e){}if(T&&T.on&&T.d>=1){T.lk=-1;try{previewCmd(T.cmd(),T.P());}catch(e){}}try{setHint();}catch(e){}try{el_k_reset();updOpts();}catch(e){}D();}
+{const TO=toolOpts;toolOpts=function(){const o=TO.apply(this,arguments);if(App.tool==='mold'&&App.mode==='edit'){o.push({sep:t('t_mold')});for(const p of MOLD_P) o.push({k:'Tab',l:t('mold_'+p),on:moldProf()===p,fn:()=>moldSet(p),tip:t('mold_tt_'+p)});}return o;};}
+addEventListener('keydown',e=>{if(App.tool!=='mold'||e.key!=='Tab'||e.ctrlKey||e.altKey||e.metaKey) return;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.id!=='vcbIn') return;e.preventDefault();e.stopImmediatePropagation();const i=MOLD_P.indexOf(moldProf());moldSet(MOLD_P[(i+(e.shiftKey?MOLD_P.length-1:1))%MOLD_P.length]);},true);
+try{OPT_X.mold=[['Tab','x_mold_tab'],['Mayús','x_fr_sh'],['Esc','o_cancel']];}catch(e){}
+/* la pista con el perfil: {p} se cambia por su nombre */
+{const sh=setHint;setHint=function(){const r=sh.apply(this,arguments);try{if(App.tool==='mold'){const el=document.getElementById('hint');if(el&&el.textContent.includes('{p}')) el.textContent=el.textContent.replace('{p}',t('mold_'+moldProf()));}}catch(e){}return r;};}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
