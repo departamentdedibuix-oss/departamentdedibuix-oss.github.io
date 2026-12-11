@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.55-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.56-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.55 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.56 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.55', APP='infoGEOMETRIA3D';
+const VERSION='0.166.56', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -25949,6 +25949,126 @@ arTourNext=async function(){AR.rpause=true;arkaMusStop();const T=AR.tour,lb=ARKA
  const rows=[[t('arc_r_arm'),'+'+lb.arm,lb.arm]];if(lb.perf) rows.push([t('arc_r_perf'),'+'+lb.perf,lb.perf]);rows.push([t('arc_r_ko'),ARKA.kos]);
  const d=arkaCard(`${t('arc_fightn').replace('{n}',T.i+1)} · ${t('arc_clear')}`,t('ar_heal').replace('{n}',heal),rows,true,{final:false,html:`<button class="pri" data-tn data-tip-text="${t('ar_next_tt')}">${t('ar_next')}</button><button data-b="exit" data-tip-text="${t('ar_b_exit')}">${t('ar_exit')}</button>`});
  d.querySelector('[data-tn]').addEventListener('click',async()=>{snd();d.remove();T.i++;await arTourGo();});};
+
+/* ===================== v0.166.56 · ENTREGAS: BANDEJA MÁS CLARA Y BORRAR VARIAS A LA VEZ =====================
+   · Dos filas: arriba las acciones (Cargar del buzón, Abrir archivos… | Estadística, Cómo funciona, Configurar, Cerrar);
+     abajo los filtros (tarea, grupo, orden, cuántas) y la selección.
+   · «Cargar carpeta» y «Cargar archivos» pasan a un solo botón «Abrir archivos…» (una carpeta entera se puede arrastrar igual).
+   · «Seleccionar»: casillas en las tarjetas, «Todas» y «Borrar (n)»; las entregas del buzón se borran a la vez, no de una en una.
+   · «Cómo funciona» explica ya el buzón de Google; el enlace de Dropbox queda como alternativa opcional en Configurar. */
+Object.assign(L,{
+ enx_open:['Abrir archivos…','Obrir arxius…','Open files…'],
+ enx_open_tt:['<b>Abrir archivos</b><br>Abre entregas guardadas en el ordenador (archivos .json), una o varias a la vez.<br>También puedes arrastrar aquí los archivos o una carpeta entera.','<b>Obrir arxius</b><br>Obri entregues guardades a l’ordinador (arxius .json), una o diverses alhora.<br>També pots arrossegar ací els arxius o una carpeta sencera.','<b>Open files</b><br>Opens submissions saved on the computer (.json files), one or several at once.<br>You can also drag the files or a whole folder here.'],
+ enx_load_tt:['<b>Cargar del buzón</b><br>Trae las entregas que han llegado a tu buzón de Google. La primera vez te pide la clave.','<b>Carregar de la bústia</b><br>Porta les entregues que han arribat a la teua bústia de Google. La primera vegada et demana la clau.','<b>Load from mailbox</b><br>Brings the submissions that reached your Google mailbox. The first time it asks for the key.'],
+ enx_how_tt:['<b>Cómo funciona</b><br>Muestra u oculta la explicación de las entregas.','<b>Com funciona</b><br>Mostra o amaga l’explicació de les entregues.','<b>How it works</b><br>Shows or hides the explanation.'],
+ enx_cfg_tt:['<b>Configurar buzón</b><br>Dirección del buzón de Google y lista de tareas.','<b>Configurar bústia</b><br>Adreça de la bústia de Google i llista de tasques.','<b>Set up mailbox</b><br>Google mailbox address and task list.'],
+ enx_x_tt:['<b>Cerrar</b> la bandeja · Esc','<b>Tancar</b> la safata · Esc','<b>Close</b> the inbox · Esc'],
+ enx_fil_tt:['<b>Tarea</b><br>Enseña solo las entregas de una tarea.','<b>Tasca</b><br>Mostra només les entregues d’una tasca.','<b>Task</b><br>Shows only the submissions of one task.'],
+ enx_gfil_tt:['<b>Grupo</b><br>Enseña solo las entregas de un grupo.','<b>Grup</b><br>Mostra només les entregues d’un grup.','<b>Class</b><br>Shows only the submissions of one class.'],
+ enx_sel:['Seleccionar','Seleccionar','Select'],enx_sel_off:['Terminar','Acabar','Done'],
+ enx_sel_tt:['<b>Seleccionar</b><br>Marca varias entregas con un clic en cada tarjeta y bórralas de una vez.','<b>Seleccionar</b><br>Marca diverses entregues amb un clic en cada targeta i esborra-les d’una vegada.','<b>Select</b><br>Tick several submissions with a click on each card and delete them at once.'],
+ enx_all:['Todas','Totes','All'],enx_none:['Ninguna','Cap','None'],
+ enx_all_tt:['<b>Todas</b><br>Marca todas las entregas que se ven ahora (con los filtros puestos). Si ya están todas, las desmarca.','<b>Totes</b><br>Marca totes les entregues que es veuen ara (amb els filtres posats). Si ja estan totes, les desmarca.','<b>All</b><br>Ticks every submission shown now (with the filters on). If all are ticked, unticks them.'],
+ enx_del:['Borrar ({n})','Esborrar ({n})','Delete ({n})'],enx_del_q:['¿Borrar {n}?','Esborrar {n}?','Delete {n}?'],
+ enx_del_tt:['<b>Borrar las marcadas</b><br>Primer clic: pide confirmar. Segundo clic: las borra todas a la vez.<br>Las del buzón van a la papelera de tu Drive (se pueden recuperar 30 días).','<b>Esborrar les marcades</b><br>Primer clic: demana confirmar. Segon clic: les esborra totes alhora.<br>Les de la bústia van a la paperera del teu Drive (es poden recuperar 30 dies).','<b>Delete the ticked ones</b><br>First click: asks to confirm. Second click: deletes them all at once.<br>Mailbox ones go to your Drive bin (recoverable for 30 days).'],
+ enx_deling:['Borrando {a} de {n}…','Esborrant {a} de {n}…','Deleting {a} of {n}…'],
+ enx_del_ok:['{n} entregas borradas','{n} entregues esborrades','{n} submissions deleted'],
+ enx_del_part:['Borradas {a} de {n}; las demás no se han podido borrar ({e})','Esborrades {a} de {n}; les altres no s’han pogut esborrar ({e})','Deleted {a} of {n}; the rest could not be deleted ({e})'],
+ enx_pick:['Marca las entregas que quieras borrar','Marca les entregues que vulgues esborrar','Tick the submissions you want to delete']
+});
+Object.assign(EN_T.es,{
+ how1:'<b>1. El alumno</b> pulsa el avión de papel de la barra de arriba, elige su grupo, escribe su nombre, elige la tarea y pulsa «Entregar». El trabajo llega solo a tu buzón de Google, con su miniatura.',
+ how2:'<b>2. Tú</b> pulsas «Cargar del buzón» (la primera vez te pide la clave). Verás la miniatura, el nombre, el grupo, la hora, los minutos trabajados y los avisos de copia. Un clic en la tarjeta abre el trabajo.',
+ how3:'<b>3. Borrar:</b> la papelera de cada tarjeta borra esa entrega. Con «Seleccionar» marcas varias y las borras de una vez. Van a la papelera de tu Drive y se pueden recuperar durante 30 días.',
+ how4:'<b>4. Sin internet:</b> si un alumno te pasa su archivo .json, ábrelo con «Abrir archivos…» o arrástralo aquí (también una carpeta entera).',
+ how5:'<b>Configurar buzón</b> guarda la dirección del buzón de Google y la lista de tareas. Se descarga <b>entregas.json</b>: pídele a Claude que lo suba a GitHub para que les salga a todos los alumnos.',
+ drop:'Pulsa «Cargar del buzón», o suelta aquí archivos de entregas o una carpeta entera',
+ cfg_url:'Enlace de Dropbox (opcional: solo si no usas el buzón de Google)'});
+Object.assign(EN_T.va,{
+ how1:'<b>1. L’alumne</b> prem l’avió de paper de la barra de dalt, tria el seu grup, escriu el seu nom, tria la tasca i prem «Lliurar». El treball arriba sol a la teua bústia de Google, amb la seua miniatura.',
+ how2:'<b>2. Tu</b> prems «Carregar de la bústia» (la primera vegada et demana la clau). Veuràs la miniatura, el nom, el grup, l’hora, els minuts treballats i els avisos de còpia. Un clic en la targeta obri el treball.',
+ how3:'<b>3. Esborrar:</b> la paperera de cada targeta esborra eixa entrega. Amb «Seleccionar» en marques diverses i les esborres d’una vegada. Van a la paperera del teu Drive i es poden recuperar durant 30 dies.',
+ how4:'<b>4. Sense internet:</b> si un alumne et passa el seu arxiu .json, obri’l amb «Obrir arxius…» o arrossega’l ací (també una carpeta sencera).',
+ how5:'<b>Configurar bústia</b> guarda l’adreça de la bústia de Google i la llista de tasques. Es descarrega <b>entregas.json</b>: demana a Claude que el puge a GitHub perquè isca a tots els alumnes.',
+ drop:'Prem «Carregar de la bústia», o deixa ací arxius d’entregues o una carpeta sencera',
+ cfg_url:'Enllaç de Dropbox (opcional: només si no uses la bústia de Google)'});
+Object.assign(EN_T.en,{
+ how1:'<b>1. The student</b> presses the paper plane on the top bar, picks their class, types their name, picks the task and presses «Submit». The work reaches your Google mailbox on its own, with its thumbnail.',
+ how2:'<b>2. You</b> press «Load from mailbox» (the first time it asks for the key). You will see the thumbnail, name, class, time, minutes worked and the copy warnings. A click on the card opens the work.',
+ how3:'<b>3. Deleting:</b> the bin on each card deletes that submission. With «Select» you tick several and delete them at once. They go to your Drive bin and can be recovered for 30 days.',
+ how4:'<b>4. Without internet:</b> if a student gives you their .json file, open it with «Open files…» or drag it here (a whole folder works too).',
+ how5:'<b>Set up mailbox</b> saves the Google mailbox address and the task list. It downloads <b>entregas.json</b>: ask Claude to upload it to GitHub so every student gets it.',
+ drop:'Press «Load from mailbox», or drop submission files or a whole folder here',
+ cfg_url:'Dropbox link (optional: only if you do not use the Google mailbox)'});
+(()=>{const st=document.createElement('style');st.textContent=`
+#enov .bar.r1{margin-bottom:6px}
+#enov .bar.r2{margin-bottom:12px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid var(--enl)}
+#enov .bar.r2 .fic{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;opacity:.7}
+#enov .bar.r2 .fic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#enov .bar.r2 #en_n{opacity:.8;margin-left:2px}
+#enov .bar .vsep{width:1px;align-self:stretch;margin:2px 2px;background:var(--enl)}
+#enov .bar .b.on{background:var(--ena);color:#fff;border-color:var(--ena)}
+#enov .bar #enx_del{background:#c9372c;border-color:#c9372c;color:#fff}
+#enov .bar #enx_del:disabled{opacity:.45;cursor:default}
+#enov .bar #enx_del.arm{background:#e0442f;box-shadow:0 0 0 2px rgba(224,68,47,.35)}
+#enov .grid.selm .card{cursor:pointer}
+#enov .grid.selm .card .del{display:none!important}
+#enov .card .ck{position:absolute;top:7px;left:7px;width:24px;height:24px;border-radius:7px;border:2px solid rgba(235,238,242,.9);background:rgba(20,22,26,.62);display:none;align-items:center;justify-content:center;z-index:2;box-sizing:border-box}
+#enov .grid.selm .card .ck{display:flex}
+#enov .card .ck svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+#enov .card.sel{border-color:var(--ena);box-shadow:0 0 0 2px var(--ena) inset!important}
+#enov .card.sel .ck{background:var(--ena);border-color:var(--ena)}
+#enov .card.sel .ck svg{opacity:1}
+#enov .card.sel img{filter:brightness(.85)}
+@media (max-width:760px){#enov .bar.r2{padding:5px}#enov .bar .vsep{display:none}}`;document.head.appendChild(st);})();
+const ENX={on:false,sel:new Set(),busy:false};
+const ENX_FIC='<svg viewBox="0 0 24 24"><path d="M3.5 5h17l-6.5 7.5V19l-4 1.5v-8z"/></svg>',ENX_CK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const enxTip=(el,k)=>{if(el) el.setAttribute('data-tip-text',t(k));};
+/* la bandeja en dos filas */
+{const _ib=enInbox;enInbox=function(){const r=_ib.apply(this,arguments);try{enxBars();}catch(e){console.warn('enx',e);}return r;};}
+function enxBars(){const o=document.getElementById('enov');if(!o) return;const bar=o.querySelector('.bar');if(!bar||bar.classList.contains('r1')) return;const $=s=>o.querySelector(s);
+ ENX.on=false;ENX.sel.clear();
+ const r2=document.createElement('div');r2.className='bar r2';
+ /* fila 1: acciones */
+ const gl=$('#en_gl'),dir=$('#en_dir'),fls=$('#en_fls');
+ const op=document.createElement('button');op.className='b'+(gl?'':' pri');op.id='enx_open';op.textContent=t('enx_open');enxTip(op,'enx_open_tt');op.onclick=()=>{try{snd();}catch(e){}const i=$('#en_i2');if(i) i.click();};
+ if(fls) fls.replaceWith(op);else bar.insertBefore(op,bar.firstChild);if(dir) dir.remove();
+ enxTip(gl,'enx_load_tt');enxTip($('#en_how'),'enx_how_tt');enxTip($('#en_cfg'),'enx_cfg_tt');enxTip($('#en_x'),'enx_x_tt');enxTip($('#en_fil'),'enx_fil_tt');enxTip($('#en_gfil'),'enx_gfil_tt');
+ const fic=document.createElement('span');fic.className='fic';fic.innerHTML=ENX_FIC;r2.appendChild(fic);
+ for(const id of ['#en_fil','#en_gfil','#en_sort','#en_n']){const el=$(id);if(el) r2.appendChild(el);}
+ const sp=document.createElement('span');sp.className='sp';r2.appendChild(sp);
+ const sb=document.createElement('button');sb.className='b';sb.id='enx_sel';sb.textContent=t('enx_sel');enxTip(sb,'enx_sel_tt');
+ const ab=document.createElement('button');ab.className='b';ab.id='enx_all';ab.textContent=t('enx_all');enxTip(ab,'enx_all_tt');ab.style.display='none';
+ const db=document.createElement('button');db.className='b';db.id='enx_del';enxTip(db,'enx_del_tt');db.style.display='none';
+ r2.append(sb,ab,db);bar.after(r2);bar.classList.add('r1');
+ /* separador entre las acciones de cargar y las de la bandeja */
+ const st=$('#en_st')||$('#en_how');if(st){const v=document.createElement('span');v.className='vsep';const s0=bar.querySelector('.sp');if(s0) s0.after(v);}
+ sb.onclick=()=>{try{snd();}catch(e){}ENX.on=!ENX.on;if(!ENX.on) ENX.sel.clear();else toast(t('enx_pick'));enxUi();};
+ ab.onclick=()=>{try{snd();}catch(e){}const vis=enxVisible();const all=vis.length&&vis.every(x=>ENX.sel.has(x));if(all) for(const x of vis) ENX.sel.delete(x);else for(const x of vis) ENX.sel.add(x);enxUi();};
+ db.onclick=()=>enxDelete(db);
+ /* clic en una tarjeta con la selección puesta: marcar o desmarcar (no abre el trabajo) */
+ const g=$('.grid');if(g&&!g._enx){g._enx=1;g.addEventListener('click',e=>{if(!ENX.on) return;const c=e.target.closest&&e.target.closest('.card');if(!c) return;e.stopPropagation();e.preventDefault();const it=EN_.list[+c.dataset.i];if(!it) return;if(ENX.sel.has(it)) ENX.sel.delete(it);else ENX.sel.add(it);try{snd('lo');}catch(x){}enxUi();},true);}
+ enxUi();}
+function enxVisible(){const o=document.getElementById('enov');if(!o) return [];return [...o.querySelectorAll('.grid .card')].map(c=>EN_.list[+c.dataset.i]).filter(Boolean);}
+function enxUi(){const o=document.getElementById('enov');if(!o) return;const g=o.querySelector('.grid'),sb=o.querySelector('#enx_sel'),ab=o.querySelector('#enx_all'),db=o.querySelector('#enx_del');if(!g||!sb) return;
+ for(const x of [...ENX.sel]) if(!EN_.list.includes(x)) ENX.sel.delete(x);
+ g.classList.toggle('selm',ENX.on);sb.textContent=t(ENX.on?'enx_sel_off':'enx_sel');sb.classList.toggle('on',ENX.on);
+ ab.style.display=db.style.display=ENX.on?'':'none';
+ const vis=enxVisible();ab.textContent=t(vis.length&&vis.every(x=>ENX.sel.has(x))?'enx_none':'enx_all');
+ if(!db.classList.contains('arm')) db.textContent=t('enx_del').replace('{n}',ENX.sel.size);db.disabled=!ENX.sel.size||ENX.busy;
+ for(const c of g.querySelectorAll('.card')){if(!c.querySelector('.ck')){const k=document.createElement('span');k.className='ck';k.innerHTML=ENX_CK;c.prepend(k);}c.classList.toggle('sel',ENX.on&&ENX.sel.has(EN_.list[+c.dataset.i]));}}
+{const _d=enInboxDraw;enInboxDraw=function(){const r=_d.apply(this,arguments);try{enxUi();}catch(e){}return r;};}
+/* borrar las marcadas: las del buzón, cuatro peticiones a la vez; las abiertas desde archivo solo se quitan de la bandeja */
+async function enxDelete(db){if(ENX.busy||!ENX.sel.size) return;
+ if(!db.classList.contains('arm')){db.classList.add('arm');db.textContent=t('enx_del_q').replace('{n}',ENX.sel.size);try{snd('lo');}catch(x){}clearTimeout(db._t);db._t=setTimeout(()=>{db.classList.remove('arm');enxUi();},3500);return;}
+ clearTimeout(db._t);db.classList.remove('arm');ENX.busy=true;const items=[...ENX.sel],n=items.length,ok=[],errs=[];let done=0,old=false;db.disabled=true;
+ const key=enLS('infogeo3d_gaskey')||'';const show=()=>{db.textContent=t('enx_deling').replace('{a}',done).replace('{n}',n);};show();
+ const one=async it=>{if(it.gid){let er='';try{const res=await enGas({accion:'borrar',clave:key,id:it.gid});if(!res||!res.ok) er=(res&&res.error)||'?';}catch(x){er=(x&&x.name==='AbortError')?'tiempo':'red';}if(er){if(er==='accion') old=true;errs.push(er);}else ok.push(it);}else ok.push(it);done++;show();};
+ const q=items.slice(),work=[];for(let w=0;w<4;w++) work.push((async()=>{while(q.length){await one(q.shift());}})());await Promise.all(work);
+ EN_.list=EN_.list.filter(x=>!ok.includes(x));for(const x of ok) ENX.sel.delete(x);try{enFlags(EN_.list);}catch(x){}ENX.busy=false;
+ if(old) toast(t('en_del_old'));else if(errs.length) toast(t('enx_del_part').replace('{a}',ok.length).replace('{n}',n).replace('{e}',errs[0]));else{try{snd();}catch(x){}toast(t('enx_del_ok').replace('{n}',ok.length));}
+ if(!ENX.sel.size) ENX.on=false;enInboxDraw();enxUi();}
+try{if(window.__EN) window.__EN.enx=ENX;}catch(e){}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
