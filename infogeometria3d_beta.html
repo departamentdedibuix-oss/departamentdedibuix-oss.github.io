@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.81-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.82-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.81 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.82 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.81', APP='infoGEOMETRIA3D';
+const VERSION='0.166.82', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -25435,7 +25435,7 @@ Object.assign(L,{
  ar_rival:['Rival','Rival','Rival'],ar_lvl:['Nivel','Nivell','Level']
 });
 const AR2={pick:null,lib:new Map()};
-const arOkList=()=>{const s=new Set(ARENA_OK0);try{const o=S.arOk||{};for(const k in o){if(o[k]) s.add(k);else s.delete(k);}}catch(e){}return s;};
+const arOkList=()=>new Set(ARENA_OK0);/* v0.166.82: solo la lista publicada */
 async function arRobIdx(){if(ROBG.idx) return ROBG.idx;const j=await (await fetch(GB_BASE+'tema_08_potencias/index.json',{cache:'no-cache'})).json();ROBG.idx=(j.robots||j).slice().sort((a,b)=>a.name.localeCompare(b.name,'es'));return ROBG.idx;}
 /* piezas de un robot de la galería, montado en un modelo aparte (no se mete en la escena del alumno) */
 async function arRivalParts(rid){if(AR2.lib.has(rid)) return AR2.lib.get(rid);const idx=await arRobIdx(),r=idx.find(x=>x.id===rid);if(!r) throw new Error('robot');await gbFromPack('tema_08_potencias',r,rid);
@@ -25481,8 +25481,8 @@ async function arDuelSetup(){const P=AR.rob;P.stats=arStats(P);AR.duel=null;AR.t
  if(AR.mode==='tour'){const sh=pool.slice().sort(()=>Math.random()-0.5),pick=[];for(let i=0;i<10;i++) pick.push(sh[i%sh.length].id);AR.tour={i:0,ids:pick,pts:0,diff:[0.3,0.42,0.52,0.62],res:[]};return await arTourLoad();}
  return await new Promise(res=>{const ov=document.createElement('div');ov.className='arpk';AR.el.appendChild(ov);let all=false;
   const draw=()=>{const ok2=arOkList(),L1=(all&&prof?idx:idx.filter(r=>ok2.has(r.id)));const list=L1.length?L1:pool;
-   ov.innerHTML=`<div class="arpkb"><h3>${t('ar_pick_t')}</h3><p class="d">${t('ar_pick_d')}</p><div class="arpkg"><button class="arpkc" data-rid="*"><i class="vsp" style="background:#2b2e33;display:flex;align-items:center;justify-content:center;font:900 34px system-ui;color:#ff8a2a">?</i>${t('ar_pick_rand')}</button>${list.map(r=>{const on=ok2.has(r.id);return `<button class="arpkc${on?'':' no'}" data-rid="${r.id}"><i class="vsp" style="${gbSp('tema_08_potencias',r)}"></i>${String(r.name).replace(/[<>&]/g,'')}${prof?`<span class="ok${on?' on':''}" data-ok="${r.id}" data-tip-text="${t(on?'ar_pick_ok':'ar_pick_no')}">${on?'✓':'+'}</span>`:''}</button>`;}).join('')}</div>
-   <div class="arpkbar">${prof?`<label><input type="checkbox" data-all ${all?'checked':''}> ${t('ar_pick_all')}</label><button class="bt" data-copy data-tip-text="${t('ar_pick_copy_tt')}">${t('ar_pick_copy')}</button>`:'<span style="margin-right:auto"></span>'}<button class="bt" data-back data-tip-text="${t('ar_back_tt')}">${t('ar_back')}</button></div></div>`;};
+   ov.innerHTML=`<div class="arpkb"><h3>${t('ar_pick_t')}</h3><p class="d">${t('ar_pick_d')}</p><div class="arpkg"><button class="arpkc" data-rid="*"><i class="vsp" style="background:#2b2e33;display:flex;align-items:center;justify-content:center;font:900 34px system-ui;color:#ff8a2a">?</i>${t('ar_pick_rand')}</button>${list.map(r=>{const on=ok2.has(r.id);return `<button class="arpkc${on?'':' no'}" data-rid="${r.id}"><i class="vsp" style="${gbSp('tema_08_potencias',r)}"></i>${String(r.name).replace(/[<>&]/g,'')}</button>`;}).join('')}</div>
+   <div class="arpkbar"><span style="margin-right:auto"></span><button class="bt" data-back data-tip-text="${t('ar_back_tt')}">${t('ar_back')}</button></div></div>`;};
   draw();
   ov.addEventListener('change',e=>{if(e.target.matches('[data-all]')){all=e.target.checked;draw();}});
   ov.addEventListener('click',async e=>{const okb=e.target.closest('[data-ok]');if(okb){e.stopPropagation();snd();const id=okb.dataset.ok;S.arOk=S.arOk||{};S.arOk[id]=!arOkList().has(id);try{saveS();}catch(x){}draw();return;}
