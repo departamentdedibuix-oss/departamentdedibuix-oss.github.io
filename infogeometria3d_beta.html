@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.68-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.69-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.68 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.69 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.68', APP='infoGEOMETRIA3D';
+const VERSION='0.166.69', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -7662,7 +7662,7 @@ cv.addEventListener('pointerup',e=>{
  if(box&&e.button===0){const b=box;box=null;
   if(b.on){windowSelect(b.x0,b.y0,b.x1,b.y1,b.x1<b.x0,selMode(e));snd();D();}
   else{const now=(e.timeStamp>0?e.timeStamp:performance.now());if(now-clicks.t<450&&now>=clicks.t&&Math.hypot(e.clientX-clicks.x,e.clientY-clicks.y)<10) clicks.n++;else clicks.n=1;
-   clicks.t=now;clicks.x=e.clientX;clicks.y=e.clientY;clickSelect(e,clicks.n);}}
+   clicks.t=now;clicks.x=e.clientX;clicks.y=e.clientY;clickSelect(e,App.tool==='gizmo3'?1:clicks.n);}}
  if(eraseStroke&&e.button===0){const ids=[...eraseStroke];eraseStroke=null;try{ervClear();}catch(x){}Sel.e.clear();Sel.f.clear();Sel.i.clear();const eids=ids.filter(x=>typeof x==='number');
   if(eraseMods&&eids.length){App.hist.exec('flag',{e:eids,k:eraseMods===1?'soft':eraseMods===2?'hid':'clear'});snd('lo');}else if(ids.length){App.hist.exec('erase',{e:ids.filter(x=>typeof x==='number'),f:[],i:ids.filter(x=>typeof x==='string').map(x=>+x.slice(1))});snd('lo');}else rebuildSel();}
  if(tap&&tap.id===e.pointerId){tap=null;toolDown(e);}
@@ -9611,7 +9611,7 @@ const g3Mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h
 function G3LIT(eye){const r=Nav.right(),up=new V3().crossVectors(r,eye).normalize();if(up.dot(new V3(0,0,1))<0&&false) up.negate();return eye.clone().multiplyScalar(0.55).addScaledVector(up,-0.62).addScaledVector(r,-0.56).normalize();}
 /* contorno convexo de unos puntos en pantalla */
 function g3Hull(P){const p=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0) lo.pop();lo.push(q);}for(let i=p.length-1;i>=0;i--){const q=p[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0) up.pop();up.push(q);}lo.pop();up.pop();return lo.concat(up);}
-addEventListener('dblclick',e=>{if(App.tool!=='gizmo3'||e.target!==cv||e.button!==0) return;if(typeof G3!=='undefined'&&(G3.drag||G3.arr)) return;let h=null;try{h=pickEntity(e.clientX,e.clientY);}catch(x){}if(h&&h.t==='i'){e.preventDefault();e.stopImmediatePropagation();try{enterEdit(h.id);snd();}catch(x){console.warn(x);}D();}else if(!h&&App.ctx){e.preventDefault();e.stopImmediatePropagation();try{exitEdit();}catch(x){}D();}},true);
+addEventListener('dblclick',e=>{if(App.tool==='gizmo3'&&e.target===cv){e.preventDefault();return;}/* v0.166.69: con el gizmo, el doble clic en la pieza no entra en grupos */if(App.tool!=='gizmo3'||e.target!==cv||e.button!==0) return;if(typeof G3!=='undefined'&&(G3.drag||G3.arr)) return;let h=null;try{h=pickEntity(e.clientX,e.clientY);}catch(x){}if(h&&h.t==='i'){e.preventDefault();e.stopImmediatePropagation();try{enterEdit(h.id);snd();}catch(x){console.warn(x);}D();}else if(!h&&App.ctx){e.preventDefault();e.stopImmediatePropagation();try{exitEdit();}catch(x){}D();}},true);
 addEventListener('pointerdown',e=>{if(G3.cfg&&!(e.target.closest&&e.target.closest('#gz3 .gzb'))){G3.cfg=false;try{D();}catch(x){}}},true);
 function gzEl(){if(G3.el) return G3.el;const w=document.createElement('div');w.id='gz3';document.body.appendChild(w);G3.el=w;
  const st=document.createElement('style');st.textContent=`#gz3{position:fixed;left:0;top:0;width:0;height:0;z-index:23;pointer-events:none;-webkit-user-select:none;user-select:none}#gz3 svg{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:visible;pointer-events:none}
@@ -9716,7 +9716,7 @@ Tools.list.gizmo3={vcbKey:'measures',noVcb:1,copyable:1,copy:false,
  start(){/* ejes de la escena: apagado por defecto; se recuerda lo último que eligió el usuario */try{const w=S.gzWorld===true;if(G3.world!==w){G3.world=w;G3.key='';}}catch(e){}if(G3.drag){try{G3.el.classList.remove('drag');}catch(e){}G3.drag=null;try{liveEnd();}catch(e){}}this.copy=false;this.ext=false;Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return !!G3.drag;},
  /* clic fuera del gizmo: coge la pieza que hay debajo (lo suelto, entero: todo lo que está unido) */
  down(e,inf){Inf.cur=null;if(e.altKey&&Sel.i.size&&!Sel.e.size&&!Sel.f.size){const h=pickEntity(e.clientX,e.clientY);if(h&&h.t==='i'&&!Sel.i.has(h.id)){const b=bodyBox(h),B=selBox();if(b&&B){const d=b.b.getCenter(new V3()).sub(B.getCenter(new V3()));gzCommit(MX.T(d.x,d.y,d.z));try{snd();toast(t('gm_cc'));}catch(x){}D();}return null;}/* v0.166.0: el destino es geometría suelta: ni se alinea ni se coge esa cara; se avisa */if(h&&(h.t==='e'||h.t==='f')){try{snd('lo');toast(t('gz_ac_loose'));}catch(x){}D();return null;}}if(e.altKey&&(Sel.e.size||Sel.f.size)){const h=pickEntity(e.clientX,e.clientY);if(h&&!((h.t==='e'&&Sel.e.has(h.id))||(h.t==='f'&&Sel.f.has(h.id))||(h.t==='i'&&Sel.i.has(h.id)))){try{snd('lo');toast(t('gz_ac_src'));}catch(x){}D();return null;}}const ctl=e.ctrlKey||e.metaKey,p0=selSnap(),prev=(e.shiftKey||ctl)?p0:null;Sel.e.clear();Sel.f.clear();Sel.i.clear();Sel.lab=false;const h=pickEntity(e.clientX,e.clientY);
-  if(h&&(h.t==='e'||h.t==='f')){/* geometría suelta: un clic coge solo esa cara o arista; si ya formaba parte de lo cogido se respeta; otro clic en ella sola coge todo el cuerpo */const k=h.t,had=(p0[k]||[]).includes(h.id),n0=(p0.e||[]).length+(p0.f||[]).length+(p0.i||[]).length;if(had&&n0>1&&!prev) Sel.apply({e:p0.e||[],f:p0.f||[],i:p0.i||[]},'replace');else if(had&&!prev){try{const c=connectedOf(h);Sel.apply({e:c.e||[],f:c.f||[],i:c.i||[]},'replace');}catch(x){Sel.apply({e:k==='e'?[h.id]:[],f:k==='f'?[h.id]:[],i:[]},'replace');}}else Sel.apply({e:k==='e'?[h.id]:[],f:k==='f'?[h.id]:[],i:[]},'replace');}else if(h&&h.t!=='i'){try{const c=connectedOf(h);Sel.apply({e:c.e||[],f:c.f||[],i:c.i||[]},'replace');}catch(x){ensureSel(e);}}else if(!ensureSel(e)) rebuildSel();
+  if(h&&(h.t==='e'||h.t==='f')){/* geometría suelta: un clic coge solo esa cara o arista; si ya formaba parte de lo cogido se respeta; otro clic en ella sola coge todo el cuerpo */const k=h.t,had=(p0[k]||[]).includes(h.id),n0=(p0.e||[]).length+(p0.f||[]).length+(p0.i||[]).length;if(had&&n0>1&&!prev) Sel.apply({e:p0.e||[],f:p0.f||[],i:p0.i||[]},'replace');else if(had&&!prev&&!(typeof GZA!=='undefined'&&GZA.k&&GZA.k.n>=2)){/* v0.166.69: solo un clic pausado coge el cuerpo; el doble clic no */try{const c=connectedOf(h);Sel.apply({e:c.e||[],f:c.f||[],i:c.i||[]},'replace');}catch(x){Sel.apply({e:k==='e'?[h.id]:[],f:k==='f'?[h.id]:[],i:[]},'replace');}}else Sel.apply({e:k==='e'?[h.id]:[],f:k==='f'?[h.id]:[],i:[]},'replace');}else if(h&&h.t!=='i'){try{const c=connectedOf(h);Sel.apply({e:c.e||[],f:c.f||[],i:c.i||[]},'replace');}catch(x){ensureSel(e);}}else if(!ensureSel(e)) rebuildSel();
   if(prev){const cur=selSnap(),inP=k=>(cur[k]||[]).every(id=>(prev[k]||[]).includes(id)),n=(cur.e||[]).length+(cur.f||[]).length+(cur.i||[]).length;
    if(ctl&&n&&inP('e')&&inP('f')&&inP('i')){/* Ctrl sobre una pieza ya cogida: la suelta */Sel.apply(prev,'replace');for(const k of ['e','f','i']) for(const id of cur[k]||[]) Sel[k].delete(id);try{rebuildSel();}catch(x){}}else Sel.apply(prev,'add');}return null;},
  move(){Inf.cur=null;},
@@ -22974,7 +22974,7 @@ Object.assign(L,{
  gz_ac_off:['Centrar: cancelado','Centrar: cancel·lat','Centre: cancelled'],
  x_gz_acen:['(o su botón en la barrita del gizmo) en otra pieza: centro con centro','(o el seu botó en la barreta del gizmo) en una altra peça: centre amb centre','(or its button on the gizmo bar) on another piece: centre to centre'],
  x_gz_dbl:['fuera del gizmo, como en Seleccionar: doble = cara y aristas (en un grupo, entrar) · triple = todo lo conectado','fora del gizmo, com en Seleccionar: doble = cara i arestes (en un grup, entrar) · triple = tot el connectat','off the gizmo, as in Select: double = face and edges (on a group, enter) · triple = everything connected']});
-try{OPT_X.gizmo3=OPT_X.gizmo3||[];if(!OPT_X.gizmo3.some(x=>x[1]==='x_gz_acen')) OPT_X.gizmo3.push(['Alt + clic','x_gz_acen']);if(!OPT_X.gizmo3.some(x=>x[1]==='x_gz_dbl')) OPT_X.gizmo3.push([(t('o_dbl')&&t('o_dbl')!=='o_dbl')?t('o_dbl'):'Doble / triple clic','x_gz_dbl']);}catch(e){}
+try{OPT_X.gizmo3=OPT_X.gizmo3||[];if(!OPT_X.gizmo3.some(x=>x[1]==='x_gz_acen')) OPT_X.gizmo3.push(['Alt + clic','x_gz_acen']);if(false) OPT_X.gizmo3.push([(t('o_dbl')&&t('o_dbl')!=='o_dbl')?t('o_dbl'):'Doble / triple clic','x_gz_dbl']);}catch(e){}
 {const st=document.createElement('style');st.textContent='#gz3.thru g[data-h]{pointer-events:none!important}body.gz-acen #cv{cursor:url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M3 2v17l4.6-4.4 3 7 2.7-1.2-3-6.9h6.3z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><rect x="18" y="18" width="12" height="12" fill="none" stroke="#111" stroke-width="3.6"/><rect x="18" y="18" width="12" height="12" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="21.6" y="21.6" width="4.8" height="4.8" fill="#fff" stroke="#111" stroke-width="0.9"/></svg>')+'") 3 2,crosshair!important}';document.head.appendChild(st);}
 const GZA={on:false,box:null,hot:null,raf:0,k:{t:0,x:0,y:0,n:0},thT:0};window.__GZA=GZA;
 const GZI={ext:'<svg viewBox="0 0 24 24"><path d="M4 19l4.5-3.2h11.500L15.500 19z"/><path d="M12 14.500V4.600"/><path d="M8.600 8L12 4.400 15.400 8"/></svg>',cp:'<svg viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11.500" height="11.500" rx="1.600"/><path d="M5 15.500V6.500A1.500 1.500 0 0 1 6.500 5h9"/><path d="M14.250 11.500v5.500M11.500 14.250H17" stroke-width="1.600"/></svg>'};
@@ -22991,10 +22991,10 @@ function gzaGo(e){Inf.cur=null;const h=pickEntity(e.clientX,e.clientY);gzaSet(fa
 {const T=Tools.list.gizmo3,D0=T.down;
  T.down=function(e,inf){
   /* un clic fuera del gizmo: durante un instante los tiradores no cogen clics, para que el doble y el triple clic lleguen a la pieza aunque el gizmo aparezca debajo del cursor */
-  try{const el=document.getElementById('gz3');if(el){el.classList.add('thru');clearTimeout(GZA.thT);GZA.thT=setTimeout(()=>el.classList.remove('thru'),420);}}catch(x){}
+  /* v0.166.69: sin doble ni triple clic fuera del gizmo, los tiradores no se apagan tras un clic */
   if(GZA.on){gzaGo(e);GZA.k.n=0;return null;}
   const K=GZA.k,now=(e.timeStamp>0?e.timeStamp:performance.now());if(now-K.t<450&&now>=K.t&&Math.hypot(e.clientX-K.x,e.clientY-K.y)<10) K.n++;else K.n=1;K.t=now;K.x=e.clientX;K.y=e.clientY;
-  if(K.n>=2&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){Inf.cur=null;try{clickSelect(e,Math.min(3,K.n));}catch(x){console.warn(x);}try{rebuildSel();}catch(x){}try{setHint();}catch(x){}D();return null;}
+  /* v0.166.69: el doble y el triple clic ya no seleccionan con el gizmo: cada clic es un clic */
   return D0.apply(this,arguments);};
  const S0=T.start;T.start=function(){gzaSet(false);GZA.k.n=0;return S0.apply(this,arguments);};}
 /* los dos botones nuevos de la barrita */
@@ -26506,11 +26506,11 @@ Object.assign(L,{kb_grp:['Agrupar / desagrupar','Agrupar / desagrupar','Group / 
  uch_f:['Redondear','Arrodonir','Fillet'],uch_c:['Achaflanar','Xamfranar','Chamfer'],uch_t:['¿Qué quieres hacer?','Què vols fer?','What do you want to do?'],uch_f_tt:['<b>Redondear</b> (U y luego R)<br>Las aristas quedan curvas, como un canto pulido.','<b>Arrodonir</b> (U i després R)<br>Les arestes queden corbes, com un cantell polit.','<b>Fillet</b> (U then R)<br>Edges become curved, like a polished edge.'],
  uch_c_tt:['<b>Achaflanar</b> (U y luego C)<br>Las aristas se cortan en bisel, con una cara plana.','<b>Xamfranar</b> (U i després C)<br>Les arestes es tallen en bisell, amb una cara plana.','<b>Chamfer</b> (U then C)<br>Edges are cut at a bevel, with a flat face.'],uch_x_tt:['Cerrar (Esc)','Tancar (Esc)','Close (Esc)']});
 const UCH={x:innerWidth/2,y:innerHeight/2,el:null};addEventListener('pointermove',e=>{UCH.x=e.clientX;UCH.y=e.clientY;},{passive:true,capture:true});
-(()=>{const st=document.createElement('style');st.textContent=`#uch{position:fixed;z-index:9000;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:13px system-ui,sans-serif;user-select:none;animation:uchIn .12s ease-out}
+(()=>{const st=document.createElement('style');st.textContent=`#uch{position:fixed;z-index:9000;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:13px system-ui,sans-serif;user-select:none;animation:uchIn .12s ease-out}
 @keyframes uchIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
-#uch .uh{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:700}#uch .uh span{flex:1}#uch .ux{all:unset;cursor:pointer;width:24px;height:24px;display:grid;place-items:center;border-radius:6px;opacity:.7}#uch .ux:hover{opacity:1;background:var(--hb,rgba(127,127,127,.15))}
-#uch .ur{display:flex;gap:8px}#uch button.uo{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;width:104px;padding:10px 6px 8px;border:1px solid var(--line);border-radius:10px;transition:transform .08s,border-color .12s}
-#uch button.uo:hover{border-color:var(--acc)}#uch button.uo:active{transform:scale(.94)}#uch button.uo svg{width:34px;height:34px}#uch button.uo b{font-size:13px}#uch button.uo kbd{min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;font:800 13px system-ui;color:var(--txt);background:var(--bg,rgba(127,127,127,.12));border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px}`;document.head.appendChild(st);})();
+#uch .uh{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-weight:700;font-size:12.5px}#uch .uh span{flex:1}#uch .ux{all:unset;cursor:pointer;width:24px;height:24px;display:grid;place-items:center;border-radius:6px;opacity:.7}#uch .ux:hover{opacity:1;background:var(--hb,rgba(127,127,127,.15))}
+#uch .ur{display:flex;gap:8px}#uch button.uo{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;padding:8px 4px 6px;border:1px solid var(--line);border-radius:10px;transition:transform .08s,border-color .12s}
+#uch button.uo:hover{border-color:var(--acc)}#uch button.uo:active{transform:scale(.94)}#uch button.uo svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}#uch button.uo b{font-size:12.5px}#uch button.uo kbd{min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;font:800 13px system-ui;color:var(--txt);background:var(--bg,rgba(127,127,127,.12));border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px}`;document.head.appendChild(st);})();
 function uchClose(){if(UCH.el){UCH.el.remove();UCH.el=null;removeEventListener('pointerdown',UCH.out,true);removeEventListener('keydown',UCH.key,true);}}
 function uchPick(k){uchClose();try{snd();}catch(e){}setTool(k);}
 function uchOpen(){if(UCH.el){uchClose();return;}try{snd();}catch(e){}const el=document.createElement('div');el.id='uch';
