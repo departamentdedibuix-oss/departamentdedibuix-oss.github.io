@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.79-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.80-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.79 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.80 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.79', APP='infoGEOMETRIA3D';
+const VERSION='0.166.80', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -14879,7 +14879,7 @@ Model.prototype._roundDirect=function(p,d){
  const NS=Math.max(4,2*Math.round(mxA/(PI/8)));
  for(const q of pre){const {eid,e,F1,F2,a,t,n1,n2,w1,w2,conc}=q;let Q,out,td;
   if(p.prof){/* v0.166.77 · Moldura */if(conc) return false;td=d;const R=(typeof moldQ==='function')?moldQ(p.prof,w1,w2,d):null;if(!R) return false;Q=R.Q;out=R.out;}
-  else if(cham){td=d;Q=[w1.clone().multiplyScalar(d),w2.clone().multiplyScalar(d)];out=[n1.clone().add(n2).normalize()];}
+  else if(cham){td=d;if(p.ext){/* v0.166.79: chaflán de cuerda (el corte del redondeo del mismo radio): en ángulo recto es igual, y donde las caras se hacen tangentes se afina solo */const hb=Math.acos(clamp(w1.dot(w2),-1,1))/2;if(hb>1e-3) td=d/Math.tan(hb);}Q=[w1.clone().multiplyScalar(td),w2.clone().multiplyScalar(td)];out=[n1.clone().add(n2).normalize()];}
   else{const bis=w1.clone().add(w2).normalize(),half=Math.acos(clamp(w1.dot(w2),-1,1))/2,C=bis.clone().multiplyScalar(d/Math.sin(half));td=C.dot(w1);
    const u0=w1.clone().multiplyScalar(td).sub(C).multiplyScalar(1/d),u1=w2.clone().multiplyScalar(td).sub(C).multiplyScalar(1/d),al=Math.acos(clamp(u0.dot(u1),-1,1));if(al<1e-3) return false;
    const n=NS,U=[];for(let k=0;k<=n;k++){const s=k/n;U.push(u0.clone().multiplyScalar(Math.sin((1-s)*al)/Math.sin(al)).addScaledVector(u1,Math.sin(s*al)/Math.sin(al)));}
@@ -14901,10 +14901,10 @@ Model.prototype._roundDirect=function(p,d){
   if(E.length<3) return false;
   const info={k,V,E:E.map(e=>e.id)};
   if(p.prof&&k>=3) return false;
-  if(k===1){if(E.length!==3) return false;touched.set(vid,info);continue;}
+  if(k===1){if(p.ext&&(E.length!==3||U.some(e=>e.soft||isSoft(this,e)))){info.fth=true;touched.set(vid,info);continue;}if(E.length!==3) return false;touched.set(vid,info);continue;}
   /* dos aristas tratadas: el perfil se corta en el plano que pasa entre las dos (el meridiano en una pieza de revolución); las demás aristas tienen que estar en ese plano */
   if(k===2){const [A,B]=S,nM0=dirTo(vid,A).sub(dirTo(vid,B));if(nM0.length()<1e-6) return false;const nM=nM0.normalize(),XA=ES.get(A.id),XB=ES.get(B.id);
-   const smU=e=>{if(e.faces.size!==2) return false;const [f,g]=[...e.faces].map(x=>this.f.get(x));return f.normal.dot(g.normal)>0.999;};if(U.some(e=>Math.abs(dirTo(vid,e).dot(nM))>0.02&&!smU(e))||Math.abs(XA.td-XB.td)>Math.max(1e-3,0.02*d)||XA.Q.length!==XB.Q.length) return false;info.nM=nM;info.XA=XA;info.XB=XB;touched.set(vid,info);continue;}
+   const smU=e=>{if(e.faces.size!==2) return false;const [f,g]=[...e.faces].map(x=>this.f.get(x));return f.normal.dot(g.normal)>0.999;};if(U.some(e=>Math.abs(dirTo(vid,e).dot(nM))>0.02&&!smU(e))||Math.abs(XA.td-XB.td)>Math.max(1e-3,0.02*d)||XA.Q.length!==XB.Q.length){/* v0.166.79 */const R=(p.ext&&typeof rdRail==='function')?rdRail(this,vid,V,A,B,XA,XB,U,d,tl,isect,dirTo):null;if(!R) return false;info.rail=R;}info.nM=nM;info.XA=XA;info.XB=XB;touched.set(vid,info);continue;}
   if(cham&&k===E.length&&k>=3){const FF=[...new Set(E.flatMap(e=>[...e.faces]))];if(FF.length!==k) return false;const cf=new Map();
    for(const fid of FF){const XS=S.filter(e=>e.faces.has(fid)).map(e=>ES.get(e.id));if(XS.length!==2) return false;const C=isect(tl(XS[0],fid),tl(XS[1],fid));if(!C||C.distanceTo(V)>d*40) return false;cf.set(fid,C);}
    const allCv=S.every(e=>!ES.get(e.id).conc),allCc=S.every(e=>ES.get(e.id).conc);if(!allCv&&!allCc) return false;info.cf=cf;info.FF=FF;info.sg=allCc?1:-1;touched.set(vid,info);continue;}
@@ -14931,16 +14931,16 @@ Model.prototype._roundDirect=function(p,d){
  const endP=(X,vid)=>{const T=touched.get(vid);if(!T) return null;if(T.mix){const M=T.mix;if(X===M.Xk) return [M.P1a,M.nK];if(X===M.Xa) return [M.P1a,M.e1];if(X===M.Xb) return [M.P2b,M.e2];return null;}
   if(T.Cc) return [T.Cc,X.t];if(T.k===2) return [T.V,T.nM];
   const f3=[...new Set(T.E.flatMap(id=>[...this.e.get(id).faces]))].find(id=>id!==X.F1&&id!==X.F2);if(f3==null) return null;return [T.V,this.f.get(f3).normal];};
- for(const [vid,T] of touched){if(T.k!==2) continue;const [XA,XB]=T.E.filter(id=>ES.has(id)).map(id=>ES.get(id)),GA=gens(XA,T.V,T.nM),GB=gens(XB,T.V,T.nM);if(GA.some(g=>!g)||GB.some(g=>!g)) return false;
+ for(const [vid,T] of touched){if(T.k!==2) continue;if(T.rail){/* v0.166.79 */const R=T.rail,GA=gens(T.XA,T.V,T.nM),GB=gens(T.XB,T.V,T.nM);if(GA.some(g=>!g)||GB.some(g=>!g)) return false;const n=GA.length-1,GBo=R.rev?GB.slice().reverse():GB,G=GA.map((g,i)=>g.clone().add(GBo[i]).multiplyScalar(.5)),d0=R.q1.clone().sub(G[0]),dn=R.q2.clone().sub(G[n]);for(let i=0;i<=n;i++){const s=i/n;G[i].addScaledVector(d0,1-s).addScaledVector(dn,s);}T.GA=G;T.GB=R.rev?G.slice().reverse():G;continue;}const [XA,XB]=T.E.filter(id=>ES.has(id)).map(id=>ES.get(id)),GA=gens(XA,T.V,T.nM),GB=gens(XB,T.V,T.nM);if(GA.some(g=>!g)||GB.some(g=>!g)) return false;
   const n=GA.length-1,tg=Math.max(1e-3,0.03*d),same=GA.every((g,i)=>g.distanceTo(GB[i])<tg),rev=!same&&GA.every((g,i)=>g.distanceTo(GB[n-i])<tg);if(!same&&!rev) return false;
   const G=GA.map((g,i)=>g.clone().add(GB[same?i:n-i]).multiplyScalar(0.5));T.GA=G;T.GB=same?G:G.slice().reverse();}
- const tArc=M=>{const n=M.Xk.Q.length-1,o=[];for(let j=0;j<=n;j++){const s=j/n;o.push(M.P1t.clone().multiplyScalar((1-s)*(1-s)).addScaledVector(M.Xc,2*s*(1-s)).addScaledVector(M.P2t,s*s));}return o;};
+ if(p.ext&&typeof rdTaper==='function'&&!rdTaper(this,touched,ES,d)) return false;const tArc=M=>{const n=M.Xk.Q.length-1,o=[];for(let j=0;j<=n;j++){const s=j/n;o.push(M.P1t.clone().multiplyScalar((1-s)*(1-s)).addScaledVector(M.Xc,2*s*(1-s)).addScaledVector(M.P2t,s*s));}return o;};
  /* 1) caras planas: nuevo contorno */
  const FS=new Set();for(const vid of touched.keys()) for(const eid of this.v.get(vid).edges) for(const fid of this.e.get(eid).faces) FS.add(fid);
  const use=new Map(),flats=[];
  for(const fid of FS){const F=this.f.get(fid),NL=[];
   for(const L of F.loops){const nl=[],N=L.length;
-   for(let i=0;i<N;i++){const v=L[i],pv=L[(i-1+N)%N],nx=L[(i+1)%N],T=touched.get(v);if(!T){nl.push(v);continue;}
+   for(let i=0;i<N;i++){const v=L[i],pv=L[(i-1+N)%N],nx=L[(i+1)%N],T=touched.get(v);if(!T||T.fth){nl.push(v);continue;}
     const ein=this.ek.get(this._ekey(pv,v)),eout=this.ek.get(this._ekey(v,nx)),e3=T.E.find(x=>x!==ein&&x!==eout);if(ein==null||eout==null) return false;
     const V=T.V,dIn=this.pos(pv).sub(V).normalize(),dOut=this.pos(nx).sub(V).normalize();
     if(T.cf){const C=T.cf.get(fid);if(!C) return false;nl.push(C.clone());continue;}
@@ -14968,11 +14968,11 @@ Model.prototype._roundDirect=function(p,d){
   if(L.length<3||nn.dot(fl.n)<-1e-3) return false;if(nn.dot(fl.n)<1e-3) fl.skip=true;}
  /* 2) tiras y esquinas, calculadas antes de tocar el modelo */
  const strips=[],pats=[];
- for(const X of ES.values()){const ends=[X.e.a,X.e.b].map(vid=>{const T=touched.get(vid);if(T&&T.k===2&&T.GA){if(X===T.XA) return T.GA.map(q=>q.clone());if(X===T.XB) return T.GB.map(q=>q.clone());}if(T&&T.cf){const C1=T.cf.get(X.F1),C2=T.cf.get(X.F2);if(C1&&C2) return [C1.clone(),C2.clone()];}const P=endP(X,vid);return P?gens(X,P[0],P[1]):null;});
+ for(const X of ES.values()){const ends=[X.e.a,X.e.b].map(vid=>{const T=touched.get(vid);if(T&&T.fth) return X.Q.map(()=>T.V.clone());if(T&&T.k===2&&T.GA){if(X===T.XA) return T.GA.map(q=>q.clone());if(X===T.XB) return T.GB.map(q=>q.clone());}if(T&&T.cf){const C1=T.cf.get(X.F1),C2=T.cf.get(X.F2);if(C1&&C2) return [C1.clone(),C2.clone()];}const P=endP(X,vid);return P?gens(X,P[0],P[1]):null;});
   if(ends.some(g=>!g||g.some(q=>!q))) return false;const [A,B]=ends;
   /* la tira no puede darse la vuelta (los dos extremos se cruzan): el radio no cabe en esa arista */
   for(let k=0;k<A.length;k++) if(B[k].clone().sub(A[k]).dot(X.t)<-1e-6*Math.max(1,X.len)) return false;
-  for(let k=0;k<X.Q.length-1;k++) strips.push({q:[A[k],A[k+1],B[k+1],B[k]],o:X.out[k],X});}
+  const vr=[X.e.a,X.e.b].some(v=>{const T=touched.get(v);return T&&T.rail;});for(let k=0;k<X.Q.length-1;k++){if(vr) strips.push({q:[A[k],A[k+1],B[k+1]],o:X.out[k],X,dg:[A[k],B[k+1]]},{q:[A[k],B[k+1],B[k]],o:X.out[k],X});else strips.push({q:[A[k],A[k+1],B[k+1],B[k]],o:X.out[k],X});}}
  /* casquete en cuadrantes: un trozo de esfera de N lados (todos con el mismo número de tramos) se parte en N cuadriláteros que se juntan en el centro */
  const nquad=(sides,Cc,r,sg)=>{const n=sides.length,m=sides[0].length-1;if(m<2||m%2||sides.some(s=>s.length-1!==m)) return null;const h=m/2,dir=q=>q.clone().sub(Cc).normalize(),cd=new V3();for(const s of sides) for(const q of s) cd.add(dir(q));if(cd.length()<1e-9) return null;cd.normalize();
   const nl=(a,b,t)=>a.clone().multiplyScalar(1-t).addScaledVector(b,t).normalize(),sp=sides.map(s=>{const M=dir(s[h]),L=[];for(let j=0;j<=h;j++) L.push(nl(M,cd,j/h));return L;}),out=[];
@@ -15011,7 +15011,7 @@ Model.prototype._roundDirect=function(p,d){
  for(const S of strips) if(S.X){S.m1=fmat(S.X.F1);S.m2=fmat(S.X.F2);}
  for(const fl of flats){fl.mat=fmat(fl.fid);this.removeFace(fl.fid);}
  for(const fl of flats){if(fl.skip) continue;const loops=fl.NL.map(l=>{let ids=l.map(vid);return ids.filter((x,i)=>x!==ids[(i+1)%ids.length]);}).filter(l=>new Set(l).size>=3);if(!loops.length) continue;const id=this.face(loops);if(id!=null){made.push(id);if(fl.hid) this.f.get(id).hid=true;if(fl.mat) this.f.get(id).mat={...fl.mat};}}
- for(const S of strips){const id=mk(S.q,S.o),mt=smat(S.m1,S.m2)?S.m1:(S.m1||S.m2);if(id!=null&&mt&&this.f.get(id)) this.f.get(id).mat={...mt};}
+ for(const S of strips){const id=mk(S.q,S.o),mt=smat(S.m1,S.m2)?S.m1:(S.m1||S.m2);if(id!=null&&mt&&this.f.get(id)) this.f.get(id).mat={...mt};if(S.dg){const e=this.e.get(this.ek.get(this._ekey(vid(S.dg[0]),vid(S.dg[1]))));if(e){e.soft=true;e.diag=true;}}}
  const patIds=[];for(const S of pats){{const id=mk(S.q,S.o);if(id!=null) patIds.push(id);}if(S.dg){const e=this.e.get(this.ek.get(this._ekey(vid(S.dg[0]),vid(S.dg[1]))));if(e){e.soft=true;e.diag=true;}}}
  for(let it=0;it<4;it++){let ch=false;for(const id of patIds){const F=this.f.get(id);if(!F||F.mat) continue;const cnt=new Map();for(const eid of F.edges){const e=this.e.get(eid);if(!e) continue;for(const g of e.faces){if(g===id) continue;const G=this.f.get(g);if(G&&G.mat){const k=JSON.stringify(G.mat);cnt.set(k,(cnt.get(k)||0)+1);}}}if(cnt.size){const k=[...cnt].sort((x,y)=>y[1]-x[1])[0][0];F.mat=JSON.parse(k);ch=true;}}if(!ch) break;}
  for(const v0 of touched.keys()){const v=this.v.get(v0);if(!v) continue;for(const eid of [...v.edges]){const e=this.e.get(eid);if(e&&!e.faces.size&&!preLoose.has(eid)) this.removeEdge(eid);}}
@@ -26608,9 +26608,10 @@ function rvRound(m,p){const d=Math.abs(+p.d||0);if(d<0.05||!p.edges||!p.edges.le
   let keep=null;if(!err&&sig(m)!==s0){if(opn(m)>o0||r===false){keep=m.toJSON();}else{if(dgn(m)<=d0g){for(const a of TQ) try{toast.apply(null,a);}catch(x){}return r;}keep=m.toJSON();}}
   m.fromJSON(sn);let rv=null;try{rv=rvRound(m,p);}catch(e){console.warn('rv',e);m.fromJSON(sn);rv=null;}
   if(rv&&rv.ok) return;if(rv&&rv.max!=null&&rv.max>=0.05){let r2=null;try{r2=rvRound(m,{...p,d:rv.max*0.98});}catch(e){r2=null;}if(r2&&r2.ok){rvToast(t('rv_max').replace('{d}',rvFmt(rv.max)));return;}m.fromJSON(sn);}
+  /* v0.166.79 */if(typeof rdExt==='function'){m.fromJSON(sn);if(rdExt(m,p,o0,opn)) return;m.fromJSON(sn);}
   if(keep){m.fromJSON(keep);for(const a of TQ) try{toast.apply(null,a);}catch(x){}return r;}
   /* tampoco: se prueba con radios menores, solo para decir cuál cabe (no en la vista previa) */const dd=Math.abs(+p.d||0);let best=0;
-  if(!m._noGC&&dd>0.1){for(const f of [0.7,0.5,0.35,0.25,0.15,0.08,0.04]){const T1=toast;toast=()=>{};let ok2=false;try{m.fromJSON(sn);const q=A0(m,{...p,d:dd*f});ok2=q!==false&&sig(m)!==s0&&opn(m)<=o0;}catch(x){}finally{toast=T1;}if(ok2){best=dd*f;break;}}m.fromJSON(sn);}
+  if(!m._noGC&&dd>0.1){for(const f of [0.7,0.5,0.35,0.25,0.15,0.08,0.04]){const T1=toast;toast=()=>{};let ok2=false;try{m.fromJSON(sn);const q=A0(m,{...p,d:dd*f});ok2=q!==false&&sig(m)!==s0&&opn(m)<=o0;}catch(x){}finally{toast=T1;}if(ok2){best=dd*f;break;}}m.fromJSON(sn);}/* v0.166.79 */if(!best&&!m._noGC&&dd>0.1&&typeof rdExt==='function'){for(const f of [0.7,0.5,0.35,0.25,0.15,0.08,0.04]){m.fromJSON(sn);let ok3=false;try{ok3=rdExt(m,{...p,d:dd*f},o0,opn);}catch(x){}if(ok3){best=dd*f;break;}}m.fromJSON(sn);}
   for(const a of TQ) try{toast.apply(null,a);}catch(x){}
   if(best>0) rvToast(t('rv_max').replace('{d}',rvFmt(best)));else if(!TQ.length) rvToast(t('rv_none'));
   if(err) throw err;return r===undefined?false:r;};}
@@ -27304,6 +27305,40 @@ function moldChOpen(){if(UCH.el){uchClose();return;}try{snd();}catch(e){}const e
 (()=>{const st=document.createElement('style');st.textContent='#uch.mch button.uo{width:84px}#uch.mch button.uo svg{width:38px;height:38px}#uch.mch button.uo.cur{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}';document.head.appendChild(st);})();
 /* el botón de Moldura (barra o menú) abre la ventanita en vez de entrar directamente; con la herramienta puesta, la vuelve a abrir para cambiar de perfil */
 {const ST=setTool;setTool=function(name){if(name==='mold'&&!MCH.go){const ev=window.event;if(ev&&/^(click|pointerup|pointerdown|mouseup|touchend)$/.test(ev.type)&&ev.target&&ev.target.closest&&ev.target.closest('[data-tool="mold"]')){moldChOpen();return;}}return ST.apply(this,arguments);};}
+
+/* ===================== v0.166.79 · REDONDEO Y CHAFLÁN SOBRE CURVAS ALABEADAS (intersecciones de cilindros y conos) =====================
+   En una arista que es la intersección de dos superficies curvas (cilindro con cilindro, cilindro con cono…) el ángulo entre las
+   dos caras cambia de un punto a otro, y en cada vértice llega una generatriz suave que no está en el plano de inglete. Antes eso
+   se rechazaba. Ahora, solo en esos vértices (donde antes se rendía), se hace el empalme «por raíles»:
+   · cada lado del redondeo apoya en la generatriz que llega al vértice: el punto es el cruce de los dos raíles con ella (media de los dos);
+   · si los dos tramos comparten cara por un lado, el punto es el cruce de sus dos raíles en esa cara;
+   · el perfil del vértice es la media de los dos perfiles, corregida para que empiece y acabe en esos dos puntos.
+   Las tiras de esos tramos se parten en triángulos (no son planas) con la diagonal suave. Todo lo que ya funcionaba no pasa por aquí: es el último intento (p.ext), cuando ya ha fallado todo lo demás.
+   · Extremos de la cadena donde la curva sigue como arista suave (las dos superficies se hacen tangentes) o se cruza con otra:
+     el redondeo se va afinando hasta cero en ese vértice, que no se mueve. */
+function rdRail(m,vid,V,A,B,XA,XB,U,d,tl,isect,dirTo){
+ if(XA.Q.length!==XB.Q.length||XA.conc!==XB.conc) return null;
+ if(U.some(e=>!(e.soft||isSoft(m,e)))) return null;
+ const around=(f0)=>{let e=A,f=f0;const us=[];for(let st=0;st<32;st++){const F=m.f.get(f);if(!F) return null;let nx=null;
+   for(const L of F.loops){const N=L.length;for(let j=0;j<N;j++) if(L[j]===vid){const a=m.ek.get(m._ekey(L[(j-1+N)%N],vid)),b=m.ek.get(m._ekey(vid,L[(j+1)%N]));if(a===e.id) nx=b;else if(b===e.id) nx=a;}}
+   if(nx==null) return null;const E2=m.e.get(nx);if(E2===B) return {f,us};if(E2===A||!U.includes(E2)) return null;us.push(E2);const g=[...E2.faces].find(x=>x!==f);if(g==null) return null;e=E2;f=g;}return null;};
+ const s1=around(XA.F1),s2=around(XA.F2);if(!s1||!s2||s1.us.length+s2.us.length!==U.length) return null;
+ const rev=XB.F1!==s1.f;if(rev&&XB.F2!==s1.f) return null;if(s2.f!==(rev?XB.F1:XB.F2)) return null;
+ const side=(s,fA)=>{const rA=tl(XA,fA),rB=tl(XB,s.f);let q=null;
+  if(!s.us.length){if(fA!==s.f) return null;q=isect(rA,rB);if(!q){const pr=r=>r.P.clone().addScaledVector(r.t,V.clone().sub(r.P).dot(r.t));q=pr(rA).add(pr(rB)).multiplyScalar(.5);}}
+  else{if(s.us.length>1) return null;const Ue=s.us[0],Ul={P:V.clone(),t:dirTo(vid,Ue)},qa=isect(Ul,rA),qb=isect(Ul,rB);if(!qa||!qb) return null;q=qa.add(qb).multiplyScalar(.5);
+   const L=q.clone().sub(V).dot(Ul.t),len=m.pos(Ue.a).distanceTo(m.pos(Ue.b));if(!(L>1e-6)||L>len-1e-6) return null;}
+  if(!q||!isFinite(q.x)||q.distanceTo(V)>d*40) return null;return q;};
+ const q1=side(s1,XA.F1),q2=side(s2,XA.F2);if(!q1||!q2) return null;
+ return {q1,q2,rev};}
+function rdExt(m,p,o0,opn){const d=Math.abs(+p.d||0);if(d<0.05||!p.edges||!p.edges.length||(p.verts&&p.verts.length)||p.lines) return false;let ok=false;try{ok=m._roundDirect({...p,ext:true},d)===true;}catch(e){ok=false;}return ok&&opn(m)<=o0;}
+/* afinado: cerca de un extremo que se afina a cero, la sección se va encogiendo hacia su vértice a lo largo de unas 4 veces el radio */
+function rdTaper(m,touched,ES,d){const F=[...touched].filter(([v,T])=>T&&T.fth).map(([v])=>v);if(!F.length) return true;
+ const adj=new Map();for(const X of ES.values()){const a=X.e.a,b=X.e.b,l=m.pos(a).distanceTo(m.pos(b));for(const [u,w] of [[a,b],[b,a]]){if(!adj.has(u)) adj.set(u,[]);adj.get(u).push([w,l]);}}
+ const dist=new Map(F.map(v=>[v,0])),todo=[...F];while(todo.length){todo.sort((x,y)=>dist.get(y)-dist.get(x));const u=todo.pop(),du=dist.get(u);for(const [w,l] of adj.get(u)||[]){const nd=du+l;if(nd<(dist.has(w)?dist.get(w):Infinity)){dist.set(w,nd);todo.push(w);}}}
+ const Lt=4*d;for(const [v,T] of touched){if(!T||T.k!==2||!T.GA) continue;const s=dist.get(v);if(s==null||s>=Lt) continue;const f=s/Lt,V=T.V,done=new Set();
+  for(const q of [...T.GA,...T.GB]){if(done.has(q)) continue;done.add(q);q.sub(V).multiplyScalar(f).add(V);}}
+ return true;}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
