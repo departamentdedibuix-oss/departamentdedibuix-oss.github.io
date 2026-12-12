@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.86-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.87-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.86 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.87 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.86', APP='infoGEOMETRIA3D';
+const VERSION='0.166.87', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -27958,6 +27958,93 @@ function mwVecEvents(svg){let mid=null,lastMid=0;
  svg.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();if(!MW.tf) return;const r=svg.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,f=Math.exp(-e.deltaY*0.0015),z0=MW.zoom,z1=Math.max(0.3,Math.min(12,z0*f)),k=z1/z0;
   MW.pan=[(x-MW.tf.W/2)-(x-MW.tf.W/2-MW.pan[0])*k,(y-MW.tf.H/2-8)-(y-MW.tf.H/2-8-MW.pan[1])*k];MW.zoom=z1;mwDraw();},{passive:false});
  svg.addEventListener('contextmenu',e=>e.preventDefault());}
+
+/* ===================== v0.166.87 · CUATRO VISTAS: LA 3D SE NAVEGA COMO EL VISOR · LÍNEAS Y CRUCE ARRASTRABLES =====================
+   La vista 3D usa la misma navegación que el visor normal: girar alrededor de lo que hay bajo el cursor (o de lo elegido),
+   acercar hacia el cursor, desplazar a la velocidad del punto que tocas, botón derecho para desplazar y doble clic con la rueda para encuadrar.
+   Las dos líneas que separan las vistas y su cruce se arrastran para dar más sitio a una vista (doble clic: vuelven a la mitad). */
+Object.assign(L,{
+ qv_k_mid:['girar (alrededor de lo que hay bajo el cursor)','girar (al voltant del que hi ha sota el cursor)','orbit (around what is under the cursor)'],
+ qv_k_right:['desplazar','desplaçar','pan'],qv_right:['botón derecho','botó dret','right button'],
+ qv_k_split:['tamaño de las vistas · doble clic: a la mitad','grandària de les vistes · doble clic: a la meitat','size of the views · double-click: back to half'],
+ qv_split:['arrastrar las líneas o el cruce','arrossegar les línies o el creuament','drag the lines or the crossing'],
+ qv_sv_tt:['<b>Línea vertical</b><br>Arrástrala a izquierda o derecha para dar más sitio a unas vistas u otras.<br><kbd>doble clic</kbd> vuelve a la mitad','<b>Línia vertical</b><br>Arrossega-la a esquerra o dreta per a donar més lloc a unes vistes o altres.<br><kbd>doble clic</kbd> torna a la meitat','<b>Vertical line</b><br>Drag it left or right to give more room to some views.<br><kbd>double-click</kbd> back to half'],
+ qv_sh_tt:['<b>Línea horizontal</b><br>Arrástrala arriba o abajo para dar más sitio a unas vistas u otras.<br><kbd>doble clic</kbd> vuelve a la mitad','<b>Línia horitzontal</b><br>Arrossega-la amunt o avall per a donar més lloc a unes vistes o altres.<br><kbd>doble clic</kbd> torna a la meitat','<b>Horizontal line</b><br>Drag it up or down to give more room to some views.<br><kbd>double-click</kbd> back to half'],
+ qv_sc_tt:['<b>Cruce de las vistas</b><br>Arrástralo en cualquier dirección: mueve las dos líneas a la vez.<br><kbd>doble clic</kbd> las cuatro vistas iguales','<b>Creuament de les vistes</b><br>Arrossega’l en qualsevol direcció: mou les dues línies alhora.<br><kbd>doble clic</kbd> les quatre vistes iguals','<b>Views crossing</b><br>Drag it in any direction: moves both lines at once.<br><kbd>double-click</kbd> four equal views'],
+ qv_rest_tt:['<b>Restaurar</b><br>Las cuatro vistas vuelven a ser iguales y alzado, planta y perfil se encajan: mismo zoom y alineados.','<b>Restaurar</b><br>Les quatre vistes tornen a ser iguals i alçat, planta i perfil s’encaixen: mateix zoom i alineats.','<b>Restore</b><br>The four views become equal again and front, top and side line up: same zoom, aligned.']});
+QV.sx=0.5;QV.sy=0.5;try{if(Array.isArray(S.qvSplit)&&S.qvSplit.length===2){QV.sx=+S.qvSplit[0]||0.5;QV.sy=+S.qvSplit[1]||0.5;}}catch(e){}
+const QV_LIM=[0.12,0.88];
+qvRects=function(){const A=QV.area||qvArea();if(QV.mob) return [0,1,2,3].map(()=>({...A}));const sx=Math.max(QV_LIM[0],Math.min(QV_LIM[1],QV.sx)),sy=Math.max(QV_LIM[0],Math.min(QV_LIM[1],QV.sy)),pw=Math.round(A.w*sx),ph=Math.round(A.h*sy);
+ return [0,1,2,3].map(i=>({x:A.x+(i%2)*pw,y:A.y+(i>>1)*ph,w:i%2?A.w-pw:pw,h:i>>1?A.h-ph:ph}));};
+/* encuadrar una vista con su propio recuadro (antes usaba siempre el de la primera) */
+qvFit=function(k){const b=qvBox(),c=b.getCenter(new V3()),sz=b.getSize(new V3()),i=QV.P.findIndex(P=>P.k===k),r=qvRects()[Math.max(0,i)],a=Math.max(0.2,r.w/Math.max(1,r.h));const q=qvQ(k),R=new V3(1,0,0).applyQuaternion(q),U=new V3(0,1,0).applyQuaternion(q);
+ const w=Math.abs(R.x)*sz.x+Math.abs(R.y)*sz.y+Math.abs(R.z)*sz.z,h=Math.abs(U.x)*sz.x+Math.abs(U.y)*sz.y+Math.abs(U.z)*sz.z;QV.st[k]={t:c.clone(),vh:1.35*Math.max(h,w/a,1)};D();};
+{const a0=qvAlign;qvAlign=function(){QV.sx=QV.sy=0.5;try{S.qvSplit=[0.5,0.5];saveS();}catch(e){}QV.area=qvArea();return a0.apply(this,arguments);};}
+/* ---- la vista 3D, con la navegación del visor: mientras dura cada gesto, el visor «cree» que su lienzo es el recuadro de la 3D ---- */
+function qv3With(r,fn){const H=cv.clientHeight||1,r0=cv.getBoundingClientRect(),ar=Nav.aspect,k=Nav.ortho?(r.h/H)*1.6:1;
+ const rect={left:r0.left+r.x,top:r0.top+r.y,width:r.w,height:r.h,right:r0.left+r.x+r.w,bottom:r0.top+r.y+r.h,x:r0.left+r.x,y:r0.top+r.y,toJSON(){return this;}};
+ Object.defineProperty(cv,'clientHeight',{get:()=>r.h,configurable:true});Object.defineProperty(cv,'clientWidth',{get:()=>r.w,configurable:true});cv.getBoundingClientRect=()=>rect;
+ Nav.aspect=r.w/Math.max(1,r.h);Nav.vh*=k;let out;try{Nav.update();out=fn(k);}finally{Nav.vh/=k;delete cv.clientHeight;delete cv.clientWidth;delete cv.getBoundingClientRect;Nav.aspect=ar;Nav.update();}return out;}
+function qv3Rect(){return qvRects()[QV.P.findIndex(P=>P.k==='3d')];}
+function qv3Fit(){const r=qv3Rect();Tween.a=null;const fs=qv3With(r,k=>{const s=fitState(Nav.q.clone());if(s&&s.vh) s.vh/=k;return s;});if(fs) Tween.start(fs);try{R('fit','qv');}catch(e){}try{App.view='free';updateViewUI();}catch(e){}D();}
+G_fit=qv3Fit;
+/* ---- líneas y cruce arrastrables ---- */
+const QV_CUR=(()=>{const enc=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;const W=(p)=>`<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='#fff' stroke='#16181c' stroke-width='3' stroke-linejoin='round' paint-order='stroke'>${p}</g><g fill='#fff'>${p}</g></svg>`;
+ const h='<path d="M3 16l7-7v4h12V9l7 7-7 7v-4H10v4z"/>',v='<path d="M16 3l7 7h-4v12h4l-7 7-7-7h4V10H9z"/>',m='<path d="M16 2l5.5 5.5h-3.5v6.5h6.5V10.5L30 16l-5.5 5.5V18h-6.5v6.5h3.5L16 30l-5.5-5.5H14V18H7.5v3.5L2 16l5.5-5.5V14H14V7.5h-3.5z"/>';
+ return {h:enc(W(h))+' 16 16, ew-resize',v:enc(W(v))+' 16 16, ns-resize',m:enc(W(m))+' 16 16, move'};})();
+(()=>{const st=document.createElement('style');st.textContent=`
+#qv .qsv,#qv .qsh{position:absolute;z-index:3;touch-action:none}
+#qv .qsv{width:12px;margin-left:-6px;cursor:${QV_CUR.h}}#qv .qsh{height:12px;margin-top:-6px;cursor:${QV_CUR.v}}
+#qv .qsv::after,#qv .qsh::after{content:'';position:absolute;background:rgba(255,145,39,0);transition:background .12s}
+#qv .qsv::after{left:5px;width:2px;top:0;bottom:0}#qv .qsh::after{top:5px;height:2px;left:0;right:0}
+#qv .qsv:hover::after,#qv .qsh:hover::after,#qv .qsv.on::after,#qv .qsh.on::after{background:rgba(255,145,39,.95)}
+#qv .qsc{position:absolute;z-index:4;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;cursor:${QV_CUR.m};touch-action:none;display:flex;align-items:center;justify-content:center}
+#qv .qsc i{width:10px;height:10px;border-radius:50%;background:#e9eaee;box-shadow:0 0 0 2px #16181c;transition:transform .12s,background .12s}
+#qv .qsc:hover i,#qv .qsc.on i{background:#ff9127;transform:scale(1.35)}
+#qv.mob .qsv,#qv.mob .qsh,#qv.mob .qsc{display:none}
+#qv.splitting,#qv.splitting *{user-select:none}`;document.head.appendChild(st);})();
+function qvSplitPlace(){const el=QV.el;if(!el) return;let sv=el.querySelector('.qsv'),sh=el.querySelector('.qsh'),sc=el.querySelector('.qsc');
+ if(!sv){sv=document.createElement('div');sv.className='qsv';sv.dataset.qs='v';sv.dataset.tipText=t('qv_sv_tt');sh=document.createElement('div');sh.className='qsh';sh.dataset.qs='h';sh.dataset.tipText=t('qv_sh_tt');sc=document.createElement('div');sc.className='qsc';sc.dataset.qs='c';sc.dataset.tipText=t('qv_sc_tt');sc.innerHTML='<i></i>';el.append(sv,sh,sc);}
+ const A=QV.area||qvArea(),rs=qvRects(),x=rs[1].x,y=rs[2].y;Object.assign(sv.style,{left:x+'px',top:A.y+'px',height:A.h+'px'});Object.assign(sh.style,{top:y+'px',left:A.x+'px',width:A.w+'px'});Object.assign(sc.style,{left:x+'px',top:y+'px'});
+ /* la barra de botones, centrada abajo en la vista 3D */const bar=el.querySelector('.qbar'),r3=qv3Rect();if(bar&&!QV.mob&&r3){bar.style.left=(r3.x+r3.w/2)+'px';bar.style.top=(r3.y+r3.h-26)+'px';}
+ /* la chuleta: abajo a la izquierda de la planta; si la planta se queda estrecha o baja, arriba a la izquierda de la 3D */const dn=el.querySelector('.qdni'),r2=rs[2],cH=cv.clientHeight;if(dn&&!QV.mob&&r3){dn.style.display='';dn.style.top='';dn.style.bottom='';const w=dn.offsetWidth,h=dn.offsetHeight;
+  if(r2.w>=w+16&&r2.h>=h+40){dn.style.left=(r2.x+8)+'px';dn.style.top='';dn.style.bottom=(cH-(r2.y+r2.h)+8)+'px';dn.style.display='';}
+  else if(bar&&r3.w>=Math.max(w,bar.offsetWidth+130)+16&&r3.h>=h+90){/* abajo a la izquierda de la 3D, y la barra sube arriba a la derecha para no tapar nada */dn.style.left=(r3.x+8)+'px';dn.style.top='';dn.style.bottom=(cH-(r3.y+r3.h)+8)+'px';bar.style.left=(r3.x+r3.w-bar.offsetWidth/2-8)+'px';bar.style.top=(r3.y+22)+'px';}
+  else dn.style.display='none';}}
+{const l0=qvLayout;qvLayout=function(){const o=l0.apply(this,arguments);try{qvSplitPlace();}catch(e){}return o;};}
+function qvSplitDown(e,el){const h=e.target.closest('[data-qs]');if(!h) return false;e.preventDefault();e.stopPropagation();const now=performance.now(),kd=h.dataset.qs;
+ if(QV.sDbl&&QV.sDbl.k===kd&&now-QV.sDbl.t<380){QV.sDbl=null;if(kd!=='h') QV.sx=0.5;if(kd!=='v') QV.sy=0.5;try{S.qvSplit=[QV.sx,QV.sy];saveS();}catch(x){}try{snd();}catch(x){}qvLayout();D();return true;}
+ QV.sDbl={k:kd,t:now};QV.split={k:kd,h};h.classList.add('on');el.classList.add('splitting');try{el.setPointerCapture(e.pointerId);}catch(x){}return true;}
+function qvSplitMove(e){const s=QV.split;if(!s) return false;const A=QV.area||qvArea(),r0=cv.getBoundingClientRect(),x=e.clientX-r0.left,y=e.clientY-r0.top,cl=v=>Math.max(QV_LIM[0],Math.min(QV_LIM[1],v));
+ if(s.k!=='h') QV.sx=cl((x-A.x)/Math.max(1,A.w));if(s.k!=='v') QV.sy=cl((y-A.y)/Math.max(1,A.h));qvLayout();D();return true;}
+function qvSplitUp(){const s=QV.split;if(!s) return false;QV.split=null;s.h.classList.remove('on');QV.el&&QV.el.classList.remove('splitting');try{S.qvSplit=[QV.sx,QV.sy];saveS();}catch(x){}return true;}
+/* ---- ratón y dedos ---- */
+qvEvents=function(el){
+ el.addEventListener('click',e=>{const m=e.target.closest('[data-qmax]');if(m){e.stopPropagation();try{snd();}catch(x){}qvMaxi(+m.dataset.qmax);return;}
+  const a=e.target.closest('[data-qa]');if(a){e.stopPropagation();try{snd();}catch(x){}a.classList.remove('pop');void a.offsetWidth;a.classList.add('pop');if(a.dataset.qa==='rest') qvAlign();else if(a.dataset.qa==='exit') qvToggle(false);else if(a.dataset.qa==='pt'){try{ptOpen();}catch(x){console.warn(x);}}return;}
+  const tb=e.target.closest('[data-qt]');if(tb){e.stopPropagation();try{snd();}catch(x){}QV.single=+tb.dataset.qt;qvLayout();D();}});
+ el.addEventListener('contextmenu',e=>e.preventDefault());
+ el.addEventListener('pointerdown',e=>{if(e.target.closest('button')) return;if(qvSplitDown(e,el)) return;const r0=cv.getBoundingClientRect(),x=e.clientX-r0.left,y=e.clientY-r0.top,i=qvPane(x,y),P=QV.P[i],r=qvRects()[i];
+  QV.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId);}catch(x2){}e.preventDefault();Tween.a=null;
+  if(e.button===1){const n=performance.now();if(n-QV.mid<380&&QV.midI===i){QV.mid=0;if(P.k==='3d') qv3Fit();else qvFit(P.k);return;}QV.mid=n;QV.midI=i;}
+  const d={i,x:e.clientX,y:e.clientY,btn:e.button,sh:e.shiftKey,pin:null,touch:e.pointerType==='touch'};
+  if(P.k==='3d'){/* como en el visor: girar alrededor de lo que hay bajo el cursor (o de lo elegido) y desplazar a la velocidad de ese punto */
+   qv3With(r,()=>{const ndc=ndcOf(e.clientX,e.clientY),pk=pick(ndc);d.ppivot=pk.k==='f'?pk.p.clone():navPick(ndc).p;d.opivot=pk.k==='f'?pk.p.clone():orbitPivot(pk.k==='v'?Nav.target.clone():pk.p);});}
+  QV.drag=d;el.classList.add('dragging');});
+ el.addEventListener('pointermove',e=>{if(qvSplitMove(e)) return;if(!QV.ptr.has(e.pointerId)) return;const prev=QV.ptr.get(e.pointerId);QV.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});const d=QV.drag;if(!d) return;const P=QV.P[d.i],r=qvRects()[d.i];
+  if(QV.ptr.size===2){/* dos dedos: pellizco para acercar y arrastre para desplazar */const [A,B]=[...QV.ptr.values()],dist=Math.hypot(A.x-B.x,A.y-B.y),cx=(A.x+B.x)/2,cy=(A.y+B.y)/2;if(d.pin){const f=d.pin.d/Math.max(1,dist),r0=cv.getBoundingClientRect(),nx=((cx-r0.left-r.x)/r.w)*2-1,ny=1-((cy-r0.top-r.y)/r.h)*2;
+     if(P.k==='3d'){try{qv3With(r,()=>{const ndc=ndcOf(cx,cy),pp=navPick(ndc).p;Nav.zoomAt(ndc,f,pp);Nav.pan(cx-d.pin.cx,cy-d.pin.cy,pp);});}catch(x){}try{App.view='free';}catch(x){}D();}else{qvZoom(P.k,nx,ny,f,r);qvPan(P.k,cx-d.pin.cx,cy-d.pin.cy,r.h);}}d.pin={d:dist,cx,cy};return;}
+  const dx=e.clientX-prev.x,dy=e.clientY-prev.y;if(!dx&&!dy) return;
+  if(P.k==='3d'){const pan=d.btn===2||e.shiftKey;try{qv3With(r,()=>{if(pan) Nav.pan(dx,dy,d.ppivot);else Nav.orbit(dx,dy,d.opivot);});}catch(x){}try{App.view='free';}catch(x){}D();}
+  else qvPan(P.k,dx,dy,r.h);});
+ const up=e=>{if(qvSplitUp()) {QV.ptr.delete(e.pointerId);return;}QV.ptr.delete(e.pointerId);if(!QV.ptr.size){QV.drag=null;el.classList.remove('dragging');}else if(QV.drag) QV.drag.pin=null;};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ const WP={p:null,t:0,x:0,y:0};
+ el.addEventListener('wheel',e=>{e.preventDefault();const r0=cv.getBoundingClientRect(),x=e.clientX-r0.left,y=e.clientY-r0.top,i=qvPane(x,y),r=qvRects()[i],nx=((x-r.x)/r.w)*2-1,ny=1-((y-r.y)/r.h)*2;
+  const dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);Tween.a=null;
+  if(QV.P[i].k==='3d'){/* como el visor: acerca hacia lo que hay bajo el cursor */try{qv3With(r,()=>{const ndc=ndcOf(e.clientX,e.clientY),now=performance.now();if(!WP.p||now-WP.t>250||Math.hypot(e.clientX-WP.x,e.clientY-WP.y)>6){WP.p=navPick(ndc).p;WP.x=e.clientX;WP.y=e.clientY;}WP.t=now;Nav.zoomAt(ndc,Math.exp(Math.max(-300,Math.min(300,dy))*.0012),WP.p);});}catch(x2){console.warn(x2);}try{App.view='free';}catch(x){}D();}
+  else qvZoom(QV.P[i].k,nx,ny,Math.exp(Math.max(-1,Math.min(1,dy*0.0015))),r);},{passive:false});};
+/* la chuleta de teclas: con el botón derecho y las líneas */
+{const b0=qvBuild;qvBuild=function(){const o=b0.apply(this,arguments);try{const dn=QV.el&&QV.el.querySelector('.qdni');if(dn&&!dn.querySelector('[data-qk="split"]')){const sp=document.createElement('span');sp.innerHTML=`<kbd>${t('qv_right')}</kbd>${t('qv_k_right')}`;const s2=document.createElement('span');s2.dataset.qk='split';s2.innerHTML=`<kbd>${t('qv_split')}</kbd>${t('qv_k_split')}`;const ref=dn.children[3];dn.insertBefore(sp,ref||null);dn.appendChild(s2);}}catch(e){}try{qvSplitPlace();}catch(e){}return o;};}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
