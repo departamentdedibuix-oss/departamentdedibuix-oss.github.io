@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.88-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.89-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.88 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.89 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.88', APP='infoGEOMETRIA3D';
+const VERSION='0.166.89', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -27984,7 +27984,7 @@ qvFit=function(k){const b=qvBox(),c=b.getCenter(new V3()),sz=b.getSize(new V3())
 function qv3With(r,fn){const H=cv.clientHeight||1,r0=cv.getBoundingClientRect(),ar=Nav.aspect,k=Nav.ortho?(r.h/H)*1.6:1;
  const rect={left:r0.left+r.x,top:r0.top+r.y,width:r.w,height:r.h,right:r0.left+r.x+r.w,bottom:r0.top+r.y+r.h,x:r0.left+r.x,y:r0.top+r.y,toJSON(){return this;}};
  Object.defineProperty(cv,'clientHeight',{get:()=>r.h,configurable:true});Object.defineProperty(cv,'clientWidth',{get:()=>r.w,configurable:true});cv.getBoundingClientRect=()=>rect;
- Nav.aspect=r.w/Math.max(1,r.h);Nav.vh*=k;let out;try{Nav.update();out=fn(k);}finally{Nav.vh/=k;delete cv.clientHeight;delete cv.clientWidth;delete cv.getBoundingClientRect;Nav.aspect=ar;Nav.update();}return out;}
+ Nav.aspect=r.w/Math.max(1,r.h);Nav.vh*=k;const NU=()=>{const d0=dirty;let c0;try{c0=Rec.camDirty;}catch(e){}Nav.update();dirty=d0;try{Rec.camDirty=c0;}catch(e){}};let out;try{NU();out=fn(k);}finally{Nav.vh/=k;delete cv.clientHeight;delete cv.clientWidth;delete cv.getBoundingClientRect;Nav.aspect=ar;NU();}return out;}
 function qv3Rect(){return qvRects()[QV.P.findIndex(P=>P.k==='3d')];}
 function qv3Fit(){const r=qv3Rect();Tween.a=null;const fs=qv3With(r,k=>{const s=fitState(Nav.q.clone());if(s&&s.vh) s.vh/=k;return s;});if(fs) Tween.start(fs);try{R('fit','qv');}catch(e){}try{App.view='free';updateViewUI();}catch(e){}D();}
 G_fit=qv3Fit;
@@ -28029,27 +28029,129 @@ qvEvents=function(el){
   const a=e.target.closest('[data-qa]');if(a){e.stopPropagation();try{snd();}catch(x){}a.classList.remove('pop');void a.offsetWidth;a.classList.add('pop');if(a.dataset.qa==='rest') qvAlign();else if(a.dataset.qa==='exit') qvToggle(false);else if(a.dataset.qa==='pt'){try{ptOpen();}catch(x){console.warn(x);}}return;}
   const tb=e.target.closest('[data-qt]');if(tb){e.stopPropagation();try{snd();}catch(x){}QV.single=+tb.dataset.qt;qvLayout();D();}});
  el.addEventListener('contextmenu',e=>e.preventDefault());
- el.addEventListener('pointerdown',e=>{if(e.target.closest('button')) return;if(qvSplitDown(e,el)) return;const r0=cv.getBoundingClientRect(),x=e.clientX-r0.left,y=e.clientY-r0.top,i=qvPane(x,y),P=QV.P[i],r=qvRects()[i];
+ el.addEventListener('dblclick',e=>{if(e.target.closest('button,[data-qs]')) return;const r0=cv.getBoundingClientRect(),i=qvPane(e.clientX-r0.left,e.clientY-r0.top);if(App.mode==='edit') qvFwd(e,'dblclick',i);});
+ el.addEventListener('pointerleave',e=>{if(!QV.fwd&&!QV.ptr.size){try{qvWith(QV.act,()=>{QV.fwdNow=true;try{cv.dispatchEvent(new PointerEvent('pointerleave',{pointerId:e.pointerId,pointerType:e.pointerType}));}finally{QV.fwdNow=false;}});}catch(x){}D();}});
+ el.addEventListener('pointerdown',e=>{if(e.target.closest('button')) return;if(qvSplitDown(e,el)) return;const r0=cv.getBoundingClientRect(),x=e.clientX-r0.left,y=e.clientY-r0.top,i0=qvPane(x,y),i=(typeof qvBusy==='function'&&qvBusy()&&QV.act!=null&&e.button===0)?QV.act:i0,P=QV.P[i],r=qvRects()[i];
+  /* trabajar en la vista: el evento pasa al visor */if(typeof qvFwdWants==='function'&&qvFwdWants(e,i)){e.preventDefault();QV.fwd={id:e.pointerId,i};qvFwd(e,'pointerdown',i);return;}
   QV.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId);}catch(x2){}e.preventDefault();Tween.a=null;
   if(e.button===1){const n=performance.now();if(n-QV.mid<380&&QV.midI===i){QV.mid=0;if(P.k==='3d') qv3Fit();else qvFit(P.k);return;}QV.mid=n;QV.midI=i;}
   const d={i,x:e.clientX,y:e.clientY,btn:e.button,sh:e.shiftKey,pin:null,touch:e.pointerType==='touch'};
   if(P.k==='3d'){/* como en el visor: girar alrededor de lo que hay bajo el cursor (o de lo elegido) y desplazar a la velocidad de ese punto */
    qv3With(r,()=>{const ndc=ndcOf(e.clientX,e.clientY),pk=pick(ndc);d.ppivot=pk.k==='f'?pk.p.clone():navPick(ndc).p;d.opivot=pk.k==='f'?pk.p.clone():orbitPivot(pk.k==='v'?Nav.target.clone():pk.p);});}
   QV.drag=d;el.classList.add('dragging');});
- el.addEventListener('pointermove',e=>{if(qvSplitMove(e)) return;if(!QV.ptr.has(e.pointerId)) return;const prev=QV.ptr.get(e.pointerId);QV.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});const d=QV.drag;if(!d) return;const P=QV.P[d.i],r=qvRects()[d.i];
+ el.addEventListener('pointermove',e=>{if(qvSplitMove(e)) return;
+  if(QV.fwd&&QV.fwd.id===e.pointerId){qvFwd(e,'pointermove',QV.fwd.i);return;}
+  if(!QV.ptr.has(e.pointerId)){/* el ratón pasa por encima: el visor lo sigue en la vista donde está (puntería, marcas, gizmo) */if(e.pointerType!=='touch'&&!e.buttons&&App.mode==='edit'&&!e.target.closest('button,[data-qs],.qbar,.qdni')){const r0=cv.getBoundingClientRect(),i=(qvBusy()&&QV.act!=null)?QV.act:qvPane(e.clientX-r0.left,e.clientY-r0.top);qvFwd(e,'pointermove',i);}return;}const prev=QV.ptr.get(e.pointerId);QV.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});const d=QV.drag;if(!d) return;const P=QV.P[d.i],r=qvRects()[d.i];
   if(QV.ptr.size===2){/* dos dedos: pellizco para acercar y arrastre para desplazar */const [A,B]=[...QV.ptr.values()],dist=Math.hypot(A.x-B.x,A.y-B.y),cx=(A.x+B.x)/2,cy=(A.y+B.y)/2;if(d.pin){const f=d.pin.d/Math.max(1,dist),r0=cv.getBoundingClientRect(),nx=((cx-r0.left-r.x)/r.w)*2-1,ny=1-((cy-r0.top-r.y)/r.h)*2;
      if(P.k==='3d'){try{qv3With(r,()=>{const ndc=ndcOf(cx,cy),pp=navPick(ndc).p;Nav.zoomAt(ndc,f,pp);Nav.pan(cx-d.pin.cx,cy-d.pin.cy,pp);});}catch(x){}try{App.view='free';}catch(x){}D();}else{qvZoom(P.k,nx,ny,f,r);qvPan(P.k,cx-d.pin.cx,cy-d.pin.cy,r.h);}}d.pin={d:dist,cx,cy};return;}
   const dx=e.clientX-prev.x,dy=e.clientY-prev.y;if(!dx&&!dy) return;
   if(P.k==='3d'){const pan=d.btn===2||e.shiftKey;try{qv3With(r,()=>{if(pan) Nav.pan(dx,dy,d.ppivot);else Nav.orbit(dx,dy,d.opivot);});}catch(x){}try{App.view='free';}catch(x){}D();}
   else qvPan(P.k,dx,dy,r.h);});
- const up=e=>{if(qvSplitUp()) {QV.ptr.delete(e.pointerId);return;}QV.ptr.delete(e.pointerId);if(!QV.ptr.size){QV.drag=null;el.classList.remove('dragging');}else if(QV.drag) QV.drag.pin=null;};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ const up=e=>{if(qvSplitUp()) {QV.ptr.delete(e.pointerId);return;}if(QV.fwd&&QV.fwd.id===e.pointerId){const f=QV.fwd;QV.fwd=null;qvFwd(e,e.type,f.i);return;}QV.ptr.delete(e.pointerId);if(!QV.ptr.size){QV.drag=null;el.classList.remove('dragging');}else if(QV.drag) QV.drag.pin=null;};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
  const WP={p:null,t:0,x:0,y:0};
  el.addEventListener('wheel',e=>{e.preventDefault();const r0=cv.getBoundingClientRect(),x=e.clientX-r0.left,y=e.clientY-r0.top,i=qvPane(x,y),r=qvRects()[i],nx=((x-r.x)/r.w)*2-1,ny=1-((y-r.y)/r.h)*2;
   const dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);Tween.a=null;
+  if(QV.P[i].k==='3d'&&e.pointerType!=='touch'){/* el visor de siempre */qvFwd(e,'wheel',i);return;}
   if(QV.P[i].k==='3d'){/* como el visor: acerca hacia lo que hay bajo el cursor */try{qv3With(r,()=>{const ndc=ndcOf(e.clientX,e.clientY),now=performance.now();if(!WP.p||now-WP.t>250||Math.hypot(e.clientX-WP.x,e.clientY-WP.y)>6){WP.p=navPick(ndc).p;WP.x=e.clientX;WP.y=e.clientY;}WP.t=now;Nav.zoomAt(ndc,Math.exp(Math.max(-300,Math.min(300,dy))*.0012),WP.p);});}catch(x2){console.warn(x2);}try{App.view='free';}catch(x){}D();}
   else qvZoom(QV.P[i].k,nx,ny,Math.exp(Math.max(-1,Math.min(1,dy*0.0015))),r);},{passive:false});};
 /* la chuleta de teclas: con el botón derecho y las líneas */
 {const b0=qvBuild;qvBuild=function(){const o=b0.apply(this,arguments);try{const dn=QV.el&&QV.el.querySelector('.qdni');if(dn&&!dn.querySelector('[data-qk="split"]')){const sp=document.createElement('span');sp.innerHTML=`<kbd>${t('qv_right')}</kbd>${t('qv_k_right')}`;const s2=document.createElement('span');s2.dataset.qk='split';s2.innerHTML=`<kbd>${t('qv_split')}</kbd>${t('qv_k_split')}`;const ref=dn.children[3];dn.insertBefore(sp,ref||null);dn.appendChild(s2);}}catch(e){}try{qvSplitPlace();}catch(e){}return o;};}
+
+/* ===================== v0.166.89 · CUATRO VISTAS: SE TRABAJA EN CUALQUIERA DE ELLAS =====================
+   Con las cuatro vistas activas se puede elegir, mover y usar todas las herramientas en cualquiera de ellas:
+   el visor «cree» por un momento que su lienzo es el recuadro de esa vista y que su cámara es la de esa vista.
+   · Visor en perspectiva: es el visor de siempre en pequeño (ratón, rueda, botón derecho, todo igual).
+   · Alzado, planta y perfil: el botón izquierdo trabaja (elegir, ventana, mover, gizmo…) en el plano de la vista
+     (alzado XZ, perfil YZ, planta XY); rueda y botón derecho siguen desplazando y acercando esa vista.
+   El gizmo, las marcas y la ventana de selección se dibujan en la vista donde está el ratón. */
+Object.assign(L,{qv_l_front:['Alzado','Alçat','Front'],qv_l_top:['Planta','Planta','Top'],qv_l_left:['Perfil izquierdo','Perfil esquerre','Left side'],
+ qv_l_p:['Visor en perspectiva','Visor en perspectiva','Perspective view'],qv_l_o:['Visor en paralela','Visor en paral·lela','Parallel view'],
+ qv_k_left:['elegir y trabajar, como en el visor','triar i treballar, com en el visor','select and work, as in the viewer']});
+qvLab=function(i){const P=QV.P[i];if(P.k==='3d') return t(Nav.ortho?'qv_l_o':'qv_l_p');return t('qv_l_'+P.k);};
+QV.act=3;
+/* poner la cámara de una vista un momento no es un cambio: no pide repintar ni lo apunta la grabación */
+function qvNU(){const d0=dirty;let c0;try{c0=Rec.camDirty;}catch(e){}Nav.update();dirty=d0;try{Rec.camDirty=c0;}catch(e){}}
+/* el visor trabaja un momento dentro de una de las cuatro vistas */
+function qvWith(i,fn){const P=QV.P[i];if(!P) return fn();const r=qvRects()[i];if(P.k==='3d') return qv3With(r,fn);
+ const st=QV.st&&QV.st[P.k];if(!st) return fn();
+ const sv={t:Nav.target.clone(),q:Nav.q.clone(),d:Nav.dist,vh:Nav.vh,o:Nav.ortho,a:Nav.aspect,ve:Nav._ve,veo:Nav._veOut,va:Nav._va,vao:Nav._vaOut,view:App.view,lock:QV.lock};
+ const r0=cv.getBoundingClientRect(),rect={left:r0.left+r.x,top:r0.top+r.y,width:r.w,height:r.h,right:r0.left+r.x+r.w,bottom:r0.top+r.y+r.h,x:r0.left+r.x,y:r0.top+r.y,toJSON(){return this;}};
+ Object.defineProperty(cv,'clientHeight',{get:()=>r.h,configurable:true});Object.defineProperty(cv,'clientWidth',{get:()=>r.w,configurable:true});cv.getBoundingClientRect=()=>rect;
+ const q=qvQ(P.k);Nav.ortho=true;Nav.q.copy(q);Nav.target.copy(st.t);Nav.vh=st.vh;Nav.dist=Math.max(sv.d,st.vh*3,1000);Nav.aspect=r.w/Math.max(1,r.h);App.view=P.k;QV.lock=P.k;QV.inPane=P.k;
+ let out;try{qvNU();out=fn();}finally{/* si la orden ha movido la vista (encuadrar…), la vista se queda así */try{if(Nav.q.angleTo(q)<1e-6&&isFinite(Nav.vh)){st.t.copy(Nav.target);st.vh=Nav.vh;}}catch(x){}
+  Nav.target.copy(sv.t);Nav.q.copy(sv.q);Nav.dist=sv.d;Nav.vh=sv.vh;Nav.ortho=sv.o;Nav._ve=sv.ve;Nav._veOut=sv.veo;Nav._va=sv.va;Nav._vaOut=sv.vao;App.view=sv.view;QV.lock=sv.lock;QV.inPane=null;
+  delete cv.clientHeight;delete cv.clientWidth;delete cv.getBoundingClientRect;Nav.aspect=sv.a;qvNU();}
+ return out;}
+/* pasar al visor un evento del ratón, como si hubiera ocurrido en él, dentro de la vista i */
+function qvFwd(e,type,i){const init={bubbles:true,cancelable:true,composed:true,clientX:e.clientX,clientY:e.clientY,screenX:e.screenX,screenY:e.screenY,button:e.button,buttons:e.buttons,shiftKey:e.shiftKey,ctrlKey:e.ctrlKey,altKey:e.altKey,metaKey:e.metaKey,detail:e.detail};
+ let ev;if(type==='wheel') ev=new WheelEvent('wheel',{...init,deltaX:e.deltaX,deltaY:e.deltaY,deltaMode:e.deltaMode});else if(type==='dblclick') ev=new MouseEvent('dblclick',init);
+ else ev=new PointerEvent(type,{...init,pointerId:e.pointerId,pointerType:e.pointerType||'mouse',isPrimary:e.isPrimary!==false,width:e.width||1,height:e.height||1,pressure:e.pressure||(e.buttons?0.5:0)});
+ QV.act=i;let ok;qvWith(i,()=>{QV.fwdNow=true;try{ok=cv.dispatchEvent(ev);}finally{QV.fwdNow=false;}});
+ /* el visor pide para sí el puntero: se devuelve a las cuatro vistas, que son las que reparten */if(type==='pointerdown'){try{QV.el&&QV.el.setPointerCapture(e.pointerId);}catch(x){}}
+ if(QV.el&&!QV.split){const c=cv.style.cursor||'';if(QV.el.style.cursor!==c) QV.el.style.cursor=c;}D();return ok;}
+/* ¿pasa este evento al visor? perspectiva: todo; alzado, planta y perfil: el botón izquierdo (la rueda y el derecho, desplazar y acercar esa vista) */
+function qvFwdWants(e,i){const P=QV.P[i];if(!P||e.pointerType==='touch') return false;if(App.mode!=='edit') return false;return P.k==='3d'||e.button===0;}
+/* una orden a medias (mover, línea…) se queda en su vista aunque el ratón pase a otra */
+function qvBusy(){try{const T=Tools.cur;return !!(T&&typeof T.busy==='function'&&T.busy());}catch(e){return false;}}
+/* lo que se dibuja encima (ventana de selección, marcas, cotas, puntería): en la vista donde se trabaja */
+{const d0=drawOverlay;drawOverlay=function(){if(!QV.on) return d0.apply(this,arguments);const g=OV.ctx;try{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,OV.el.width,OV.el.height);}catch(e){}
+  const i=QV.act;if(i==null||!QV.P[i]||QV.mob&&i!==QV.single) return;const r=qvRects()[i],dpr=OV.d||1;
+  const st0=g.setTransform,cr0=g.clearRect;g.setTransform=function(a,b,c,d,ex,f){return st0.call(this,a,b,c,d,(ex||0)+r.x*a,(f||0)+r.y*d);};g.clearRect=function(){};
+  g.save();try{st0.call(g,1,0,0,1,0,0);g.beginPath();g.rect(r.x*dpr,r.y*dpr,r.w*dpr,r.h*dpr);g.clip();
+   qvWith(i,()=>{QV.on=false;try{d0.apply(this,arguments);}finally{QV.on=true;}});}catch(e){console.warn('qv ov',e);}finally{g.setTransform=st0;g.clearRect=cr0;g.restore();try{st0.call(g,1,0,0,1,0,0);}catch(e){}}};}
+/* el gizmo: en la vista donde se trabaja; en alzado, planta y perfil solo lo que vive en su plano */
+{const f0=gz3Frame;gz3Frame=function(){if(!QV.on||QV.act==null) return f0.apply(this,arguments);const i=QV.act;let o;qvWith(i,()=>{o=f0.apply(this,arguments);});try{qvGzClip(i);}catch(e){}return o;};}
+function qvGzClip(i){const el=G3.el;if(!el) return;const r=qvRects()[i],r0=cv.getBoundingClientRect();el.style.clipPath=QV.on?`polygon(${r0.left+r.x}px ${r0.top+r.y}px,${r0.left+r.x+r.w}px ${r0.top+r.y}px,${r0.left+r.x+r.w}px ${r0.top+r.y+r.h}px,${r0.left+r.x}px ${r0.top+r.y+r.h}px)`:'';}
+{const tg0=qvToggle;qvToggle=function(on,keep){const o=tg0.apply(this,arguments);if(!QV.on){try{if(G3.el) G3.el.style.clipPath='';}catch(e){}QV.act=3;try{const g=OV.ctx;g.setTransform(1,0,0,1,0,0);}catch(e){}}return o;};}
+/* el gizmo vive en su propia capa (encima de las cuatro vistas): sus eventos también se hacen dentro de la vista donde se trabaja */
+function qvWrapL(fn){if(typeof fn!=='function') return fn;return function(e){if(QV.on&&QV.inPane==null&&QV.act!=null&&QV.P[QV.act]){let o;qvWith(QV.act,()=>{o=fn.call(this,e);});return o;}return fn.call(this,e);};}
+{const ge0=gzEl;gzEl=function(){if(G3.el) return ge0.apply(this,arguments);const cr=document.createElement;let first=true;
+  document.createElement=function(tag,...a){const el=cr.call(document,tag,...a);if(first&&String(tag).toLowerCase()==='div'){first=false;const ae=el.addEventListener;el.addEventListener=function(type,fn,opt){return ae.call(this,type,qvWrapL(fn),opt);};}return el;};
+  try{return ge0.apply(this,arguments);}finally{document.createElement=cr;}};}
+/* la vista donde se trabaja: su marco naranja, un poco más grueso */
+function qvActMark(){const el=QV.el;if(!el) return;el.querySelectorAll('.qp').forEach((p,i)=>p.classList.toggle('act',i===QV.act));}
+{const l0=qvLayout;qvLayout=function(){const o=l0.apply(this,arguments);try{qvActMark();}catch(e){}return o;};}
+{const f0=qvFwd;qvFwd=function(e,type,i){const was=QV.act,o=f0.apply(this,arguments);if(QV.act!==was) try{qvActMark();}catch(x){}return o;};}
+(()=>{const st=document.createElement('style');st.textContent=`body.qvon #gz3{z-index:41}
+#qv .qp:hover{border-color:rgba(160,164,172,.45)}
+#qv .qp.act{border:2px solid #ff9127}
+#qv.mob .qp.act{border-width:1px;border-color:rgba(160,164,172,.45)}`;document.head.appendChild(st);})();
+/* alzado, planta y perfil: con una orden en marcha (mover, línea, rectángulo…), el punto se queda en el plano de la vista que pasa por el primer punto (alzado XZ, perfil YZ, planta XY) */
+{const i0=infer;infer=function(){const r=i0.apply(this,arguments);try{if(r&&r.p&&QV.inPane&&Inf.anchor){const n=new V3(0,0,1).applyQuaternion(qvQ(QV.inPane)),d=r.p.clone().sub(Inf.anchor).dot(n);if(Math.abs(d)>1e-6) return {...r,p:r.p.clone().addScaledVector(n,-d)};}}catch(e){}return r;};}
+/* el gizmo en alzado, planta y perfil: solo lo que vive en el plano de la vista (en alzado: mover en X y Z, girar alrededor de Y, el plano XZ) */
+{const c0=qvGzClip;qvGzClip=function(i){c0.apply(this,arguments);const el=G3.el;if(!el) return;const P=QV.P[i],ax=G3.ax,ortho=QV.on&&P&&P.k!=='3d'&&ax;
+  const n=ortho?new V3(0,0,1).applyQuaternion(qvQ(P.k)):null;
+  el.querySelectorAll('g[data-h]').forEach(g=>{const h=g.dataset.h,ty=h[0],k=+h.slice(1);let hide=false;
+   if(ortho&&!isNaN(k)&&ax[k]){const al=Math.abs(ax[k].dot(n))>0.9;if((ty==='m'||ty==='s')&&al) hide=true;else if((ty==='r'||ty==='p')&&!al) hide=true;}
+   if(hide){if(g.style.display!=='none'){g.style.display='none';g.dataset.qvh='1';}}else if(g.dataset.qvh){delete g.dataset.qvh;g.style.display='';G3.gk='';}});};}
+/* la botonera, arriba, junto a «Ampliar»: en la vista en perspectiva, también Restaurar y Salir (X). «Plano taller» está en Exportar */
+Object.assign(L,{qv_rest_tt:['<b>Restaurar</b><br>Las cuatro vistas vuelven a ser iguales y alzado, planta y perfil se encajan: mismo zoom y alineados.<br><kbd>doble clic en el cruce</kbd> solo iguala los tamaños','<b>Restaurar</b><br>Les quatre vistes tornen a ser iguals i alçat, planta i perfil s’encaixen: mateix zoom i alineats.<br><kbd>doble clic en el creuament</kbd> només iguala les grandàries','<b>Restore</b><br>The four views become equal again and front, top and side line up: same zoom, aligned.<br><kbd>double-click on the crossing</kbd> only evens the sizes'],
+ qv_go:['<b>Cuatro vistas</b> <kbd>X</kbd><br>Alzado, planta, perfil y el visor en perspectiva a la vez; se trabaja en cualquiera de ellas.','<b>Quatre vistes</b> <kbd>X</kbd><br>Alçat, planta, perfil i el visor en perspectiva alhora; es treballa en qualsevol d’elles.','<b>Four views</b> <kbd>X</kbd><br>Front, top, side and the perspective view at once; you can work in any of them.']});
+{const b0=qvBuild;qvBuild=function(){const o=b0.apply(this,arguments);try{const el=QV.el;el.querySelectorAll('.qp').forEach((p,i)=>{const m=p.querySelector('.qm');if(!m||m.parentElement.classList.contains('qbt')) return;const w=document.createElement('div');w.className='qbt';m.before(w);w.appendChild(m);
+   if(QV.P[i].k==='3d'){w.insertAdjacentHTML('beforeend',`<button type="button" class="qm" data-qa="rest" data-tip-text="${t('qv_rest_tt')}">${ICON.restore||''}</button><button type="button" class="qm" data-qa="exit" data-tip-text="${t('qv_exit_tt')}">${ICON.close||''}</button>`);}});}catch(e){console.warn(e);}return o;};}
+(()=>{const st=document.createElement('style');st.textContent=`#qv .qp .qbt{position:absolute;left:var(--ql,120px);top:3px;display:flex;gap:4px}
+#qv .qp .qbt .qm{position:relative;left:auto;top:auto}
+#qv .qp .qbt .qm.pop{animation:qvpop .18s}@keyframes qvpop{50%{transform:scale(.86)}}
+#qv:not(.mob) .qbar{display:none}#qv .qbar [data-qa="pt"]{display:none}#qv.mob .qbt{display:none}
+#qvgo{position:fixed;z-index:21;width:28px;height:28px;border-radius:8px;display:none;align-items:center;justify-content:center;background:rgba(30,31,35,.72);color:#e9eaee;cursor:pointer;border:0;padding:0;transition:transform .08s,background .12s}
+#qvgo:hover{background:#ff9127;color:#1a1a1a}#qvgo:active{transform:scale(.88)}#qvgo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.light #qvgo{background:rgba(255,255,255,.85);color:#1d2530}body.light #qvgo:hover{background:#ff9127}`;document.head.appendChild(st);})();
+/* en el visor normal, un botón para entrar en las cuatro vistas (lo mismo que la X) */
+function qvGoPlace(){let b=document.getElementById('qvgo');if(!b){b=document.createElement('button');b.id='qvgo';b.type='button';b.innerHTML=ICON.vQuad||'';b.dataset.tipText=t('qv_go');
+  b.addEventListener('click',e=>{e.stopPropagation();try{snd();}catch(x){}qvToggle(true);});for(const n of ['pointerdown','mousedown','wheel']) b.addEventListener(n,e=>e.stopPropagation());document.body.appendChild(b);}
+ const show=!QV.on&&App.mode==='edit'&&!document.getElementById('arena')&&!document.body.classList.contains('playing')&&cv.clientWidth>200;
+ if(!show){if(b.style.display!=='none') b.style.display='none';return;}
+ const r0=cv.getBoundingClientRect(),A=qvArea(),dg=document.getElementById('diagRow');let x=r0.left+A.x+A.w-28-12,y=r0.top+A.y+10;
+ if(dg&&dg.offsetParent){const d=dg.getBoundingClientRect();if(d.width>0&&d.top<r0.top+60){x=d.left-28-8;y=d.top+1;}}
+ b.style.left=Math.round(x)+'px';b.style.top=Math.round(y)+'px';if(b.style.display!=='flex') b.style.display='flex';}
+setInterval(()=>{try{qvGoPlace();}catch(e){}},300);
+/* ejes de alzado, planta y perfil: un pelín más pequeños y finos, con las letras más separadas de las flechas */
+qvGizmo=function(k){const q=qvQ(k),R=new V3(1,0,0).applyQuaternion(q),U=new V3(0,1,0).applyQuaternion(q),AX=[['X',new V3(1,0,0),'#e5534b'],['Y',new V3(0,1,0),'#4caf50'],['Z',new V3(0,0,1),'#3d8bfd']];let o='';
+ for(const [n,v,c] of AX){const sx=v.dot(R),sy=v.dot(U);if(Math.hypot(sx,sy)<0.5) continue;const L1=16,x2=32+sx*L1,y2=32-sy*L1,ang=Math.atan2(-sy,sx),hx=x2+Math.cos(ang)*5,hy=y2+Math.sin(ang)*5,pa=ang+2.6,pb=ang-2.6;
+  /* la letra, más allá de la punta: a los lados, separada en horizontal; arriba y abajo, separada en vertical (abajo un poco más, porque la letra cuelga de su línea base) */
+  const tx=32+sx*(L1+16),ty=32-sy*(L1+16)+(sy<-0.5?9:sy>0.5?-1:4);
+  o+=`<path d="M32 32L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><path d="M${hx.toFixed(1)} ${hy.toFixed(1)}L${(hx+Math.cos(pa)*7).toFixed(1)} ${(hy+Math.sin(pa)*7).toFixed(1)}L${(hx+Math.cos(pb)*7).toFixed(1)} ${(hy+Math.sin(pb)*7).toFixed(1)}Z" fill="${c}"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="${c}" font-family="system-ui,sans-serif" font-size="11" font-weight="500" text-anchor="middle">${n}</text>`;}
+ return `<svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="2.6" fill="#e9eaee"/>${o}</svg>`;};
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
