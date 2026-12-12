@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.91-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.92-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.91 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.92 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.91', APP='infoGEOMETRIA3D';
+const VERSION='0.166.92', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -27984,7 +27984,7 @@ qvFit=function(k){const b=qvBox(),c=b.getCenter(new V3()),sz=b.getSize(new V3())
 function qv3With(r,fn){const H=cv.clientHeight||1,r0=cv.getBoundingClientRect(),ar=Nav.aspect,k=Nav.ortho?(r.h/H)*1.6:1;
  const rect={left:r0.left+r.x,top:r0.top+r.y,width:r.w,height:r.h,right:r0.left+r.x+r.w,bottom:r0.top+r.y+r.h,x:r0.left+r.x,y:r0.top+r.y,toJSON(){return this;}};
  Object.defineProperty(cv,'clientHeight',{get:()=>r.h,configurable:true});Object.defineProperty(cv,'clientWidth',{get:()=>r.w,configurable:true});cv.getBoundingClientRect=()=>rect;
- Nav.aspect=r.w/Math.max(1,r.h);Nav.vh*=k;const NU=()=>{const d0=dirty;let c0;try{c0=Rec.camDirty;}catch(e){}Nav.update();dirty=d0;try{Rec.camDirty=c0;}catch(e){}};let out;try{NU();out=fn(k);}finally{Nav.vh/=k;delete cv.clientHeight;delete cv.clientWidth;delete cv.getBoundingClientRect;Nav.aspect=ar;NU();}return out;}
+ Nav.aspect=r.w/Math.max(1,r.h);Nav.vh*=k;const NU=()=>{try{SCRC=false;}catch(e){}const d0=dirty;let c0;try{c0=Rec.camDirty;}catch(e){}Nav.update();try{Nav.persp.updateMatrixWorld();Nav.orthoCam.updateMatrixWorld();}catch(e){}dirty=d0;try{Rec.camDirty=c0;}catch(e){}};let out;try{NU();out=fn(k);}finally{Nav.vh/=k;delete cv.clientHeight;delete cv.clientWidth;delete cv.getBoundingClientRect;Nav.aspect=ar;NU();}return out;}
 function qv3Rect(){return qvRects()[QV.P.findIndex(P=>P.k==='3d')];}
 function qv3Fit(){const r=qv3Rect();Tween.a=null;const fs=qv3With(r,k=>{const s=fitState(Nav.q.clone());if(s&&s.vh) s.vh/=k;return s;});if(fs) Tween.start(fs);try{R('fit','qv');}catch(e){}try{App.view='free';updateViewUI();}catch(e){}D();}
 G_fit=qv3Fit;
@@ -28032,7 +28032,8 @@ qvEvents=function(el){
  el.addEventListener('dblclick',e=>{if(e.target.closest('button,[data-qs]')) return;const r0=cv.getBoundingClientRect(),i=qvPane(e.clientX-r0.left,e.clientY-r0.top);if(App.mode==='edit') qvFwd(e,'dblclick',i);});
  el.addEventListener('pointerleave',e=>{if(!QV.fwd&&!QV.ptr.size){try{qvWith(QV.act,()=>{QV.fwdNow=true;try{cv.dispatchEvent(new PointerEvent('pointerleave',{pointerId:e.pointerId,pointerType:e.pointerType}));}finally{QV.fwdNow=false;}});}catch(x){}D();}});
  el.addEventListener('pointerdown',e=>{if(e.target.closest('button')) return;if(qvSplitDown(e,el)) return;const r0=cv.getBoundingClientRect(),x=e.clientX-r0.left,y=e.clientY-r0.top,i0=qvPane(x,y),i=(typeof qvBusy==='function'&&qvBusy()&&QV.act!=null&&e.button===0)?QV.act:i0,P=QV.P[i],r=qvRects()[i];
-  /* trabajar en la vista: el evento pasa al visor */if(typeof qvFwdWants==='function'&&qvFwdWants(e,i)){e.preventDefault();QV.fwd={id:e.pointerId,i};qvFwd(e,'pointerdown',i);return;}
+  /* la vista se activa al pulsar en ella (con cualquier botón), como en 3ds Max; con una orden a medias se queda en la suya */if(!(typeof qvBusy==='function'&&qvBusy()&&QV.act!=null)&&QV.act!==i0){QV.act=i0;QV.hoverOut=false;try{qvActMark();}catch(x){}D();}
+  /* trabajar en la vista: el evento pasa al visor (antes, el ratón «pasa» por ese punto, para que la herramienta sepa qué hay debajo) */if(typeof qvFwdWants==='function'&&qvFwdWants(e,i)){e.preventDefault();if(QV.lastHov!==i){try{qvFwd({clientX:e.clientX,clientY:e.clientY,screenX:e.screenX,screenY:e.screenY,button:-1,buttons:0,shiftKey:e.shiftKey,ctrlKey:e.ctrlKey,altKey:e.altKey,metaKey:e.metaKey,detail:0,pointerId:e.pointerId,pointerType:e.pointerType,isPrimary:true},'pointermove',i);}catch(x){}}QV.fwd={id:e.pointerId,i};qvFwd(e,'pointerdown',i);return;}
   QV.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId);}catch(x2){}e.preventDefault();Tween.a=null;
   if(e.button===1){const n=performance.now();if(n-QV.mid<380&&QV.midI===i){QV.mid=0;if(P.k==='3d') qv3Fit();else qvFit(P.k);return;}QV.mid=n;QV.midI=i;}
   const d={i,x:e.clientX,y:e.clientY,btn:e.button,sh:e.shiftKey,pin:null,touch:e.pointerType==='touch'};
@@ -28041,7 +28042,9 @@ qvEvents=function(el){
   QV.drag=d;el.classList.add('dragging');});
  el.addEventListener('pointermove',e=>{if(qvSplitMove(e)) return;
   if(QV.fwd&&QV.fwd.id===e.pointerId){qvFwd(e,'pointermove',QV.fwd.i);return;}
-  if(!QV.ptr.has(e.pointerId)){/* el ratón pasa por encima: el visor lo sigue en la vista donde está (puntería, marcas, gizmo) */if(e.pointerType!=='touch'&&!e.buttons&&App.mode==='edit'&&!e.target.closest('button,[data-qs],.qbar,.qdni')){const r0=cv.getBoundingClientRect(),i=(qvBusy()&&QV.act!=null)?QV.act:qvPane(e.clientX-r0.left,e.clientY-r0.top);qvFwd(e,'pointermove',i);}return;}const prev=QV.ptr.get(e.pointerId);QV.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});const d=QV.drag;if(!d) return;const P=QV.P[d.i],r=qvRects()[d.i];
+  if(!QV.ptr.has(e.pointerId)){/* el ratón pasa por encima: el visor lo sigue en la vista donde está (puntería, marcas, gizmo) */if(e.pointerType!=='touch'&&!e.buttons&&App.mode==='edit'&&!e.target.closest('button,[data-qs],.qbar,.qdni')){const r0=cv.getBoundingClientRect(),ip=qvPane(e.clientX-r0.left,e.clientY-r0.top),i=QV.act!=null?QV.act:ip;
+   /* solo trabaja la vista activa: fuera de ella el ratón no hace nada hasta que se pulse (se quita la vista previa una vez) */if(ip!==i&&!qvBusy()){QV.lastHov=null;if(!QV.hoverOut){QV.hoverOut=true;try{qvWith(i,()=>{QV.fwdNow=true;try{cv.dispatchEvent(new PointerEvent('pointerleave',{pointerId:e.pointerId,pointerType:e.pointerType}));}finally{QV.fwdNow=false;}});}catch(x){}D();}el.style.cursor='';return;}
+   QV.hoverOut=false;QV.lastHov=i;qvFwd(e,'pointermove',i);}return;}const prev=QV.ptr.get(e.pointerId);QV.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});const d=QV.drag;if(!d) return;const P=QV.P[d.i],r=qvRects()[d.i];
   if(QV.ptr.size===2){/* dos dedos: pellizco para acercar y arrastre para desplazar */const [A,B]=[...QV.ptr.values()],dist=Math.hypot(A.x-B.x,A.y-B.y),cx=(A.x+B.x)/2,cy=(A.y+B.y)/2;if(d.pin){const f=d.pin.d/Math.max(1,dist),r0=cv.getBoundingClientRect(),nx=((cx-r0.left-r.x)/r.w)*2-1,ny=1-((cy-r0.top-r.y)/r.h)*2;
      if(P.k==='3d'){try{qv3With(r,()=>{const ndc=ndcOf(cx,cy),pp=navPick(ndc).p;Nav.zoomAt(ndc,f,pp);Nav.pan(cx-d.pin.cx,cy-d.pin.cy,pp);});}catch(x){}try{App.view='free';}catch(x){}D();}else{qvZoom(P.k,nx,ny,f,r);qvPan(P.k,cx-d.pin.cx,cy-d.pin.cy,r.h);}}d.pin={d:dist,cx,cy};return;}
   const dx=e.clientX-prev.x,dy=e.clientY-prev.y;if(!dx&&!dy) return;
@@ -28070,7 +28073,7 @@ Object.assign(L,{qv_l_front:['Alzado','Alçat','Front'],qv_l_top:['Planta','Plan
 qvLab=function(i){const P=QV.P[i];if(P.k==='3d') return t(Nav.ortho?'qv_l_o':'qv_l_p');return t('qv_l_'+P.k);};
 QV.act=3;
 /* poner la cámara de una vista un momento no es un cambio: no pide repintar ni lo apunta la grabación */
-function qvNU(){const d0=dirty;let c0;try{c0=Rec.camDirty;}catch(e){}Nav.update();dirty=d0;try{Rec.camDirty=c0;}catch(e){}}
+function qvNU(){/* scr() guarda el tamaño del lienzo durante un instante: al cambiar de vista hay que olvidarlo */try{SCRC=false;}catch(e){}const d0=dirty;let c0;try{c0=Rec.camDirty;}catch(e){}Nav.update();/* las matrices de la cámara al día: scr() y los rayos las leen directamente (con las cuatro vistas, esta cámara no se dibuja y se quedaban viejas) */try{Nav.persp.updateMatrixWorld();Nav.orthoCam.updateMatrixWorld();}catch(e){}dirty=d0;try{Rec.camDirty=c0;}catch(e){}}
 /* el visor trabaja un momento dentro de una de las cuatro vistas */
 function qvWith(i,fn){const P=QV.P[i];if(!P) return fn();const r=qvRects()[i];if(P.k==='3d') return qv3With(r,fn);
  const st=QV.st&&QV.st[P.k];if(!st) return fn();
@@ -28078,7 +28081,7 @@ function qvWith(i,fn){const P=QV.P[i];if(!P) return fn();const r=qvRects()[i];if
  const r0=cv.getBoundingClientRect(),rect={left:r0.left+r.x,top:r0.top+r.y,width:r.w,height:r.h,right:r0.left+r.x+r.w,bottom:r0.top+r.y+r.h,x:r0.left+r.x,y:r0.top+r.y,toJSON(){return this;}};
  Object.defineProperty(cv,'clientHeight',{get:()=>r.h,configurable:true});Object.defineProperty(cv,'clientWidth',{get:()=>r.w,configurable:true});cv.getBoundingClientRect=()=>rect;
  const q=qvQ(P.k);Nav.ortho=true;Nav.q.copy(q);Nav.target.copy(st.t);Nav.vh=st.vh;Nav.dist=Math.max(sv.d,st.vh*3,1000);Nav.aspect=r.w/Math.max(1,r.h);App.view=P.k;QV.lock=P.k;QV.inPane=P.k;
- let out;try{qvNU();out=fn();}finally{/* si la orden ha movido la vista (encuadrar…), la vista se queda así */try{if(Nav.q.angleTo(q)<1e-6&&isFinite(Nav.vh)){st.t.copy(Nav.target);st.vh=Nav.vh;}}catch(x){}
+ let out;try{qvNU();out=fn();}finally{/* lo que haga el visor por dentro no mueve la vista: alzado, planta y perfil solo se mueven con la rueda y el botón derecho */
   Nav.target.copy(sv.t);Nav.q.copy(sv.q);Nav.dist=sv.d;Nav.vh=sv.vh;Nav.ortho=sv.o;Nav._ve=sv.ve;Nav._veOut=sv.veo;Nav._va=sv.va;Nav._vaOut=sv.vao;App.view=sv.view;QV.lock=sv.lock;QV.inPane=null;
   delete cv.clientHeight;delete cv.clientWidth;delete cv.getBoundingClientRect;Nav.aspect=sv.a;qvNU();}
  return out;}
@@ -28086,7 +28089,7 @@ function qvWith(i,fn){const P=QV.P[i];if(!P) return fn();const r=qvRects()[i];if
 function qvFwd(e,type,i){const init={bubbles:true,cancelable:true,composed:true,clientX:e.clientX,clientY:e.clientY,screenX:e.screenX,screenY:e.screenY,button:e.button,buttons:e.buttons,shiftKey:e.shiftKey,ctrlKey:e.ctrlKey,altKey:e.altKey,metaKey:e.metaKey,detail:e.detail};
  let ev;if(type==='wheel') ev=new WheelEvent('wheel',{...init,deltaX:e.deltaX,deltaY:e.deltaY,deltaMode:e.deltaMode});else if(type==='dblclick') ev=new MouseEvent('dblclick',init);
  else ev=new PointerEvent(type,{...init,pointerId:e.pointerId,pointerType:e.pointerType||'mouse',isPrimary:e.isPrimary!==false,width:e.width||1,height:e.height||1,pressure:e.pressure||(e.buttons?0.5:0)});
- QV.act=i;let ok;qvWith(i,()=>{QV.fwdNow=true;try{ok=cv.dispatchEvent(ev);}finally{QV.fwdNow=false;}});
+ if(type==='pointerdown'||type==='dblclick') QV.act=i;let ok;qvWith(i,()=>{QV.fwdNow=true;try{ok=cv.dispatchEvent(ev);}finally{QV.fwdNow=false;}});
  /* el visor pide para sí el puntero: se devuelve a las cuatro vistas, que son las que reparten */if(type==='pointerdown'){try{QV.el&&QV.el.setPointerCapture(e.pointerId);}catch(x){}}
  if(QV.el&&!QV.split){const c=cv.style.cursor||'';if(QV.el.style.cursor!==c) QV.el.style.cursor=c;}D();return ok;}
 /* ¿pasa este evento al visor? perspectiva: todo; alzado, planta y perfil: el botón izquierdo (la rueda y el derecho, desplazar y acercar esa vista) */
@@ -28196,6 +28199,126 @@ function proR(){try{const l=document.getElementById('ltb'),p=document.getElement
 {const mp0=mwPlace;mwPlace=function(){const o=mp0.apply(this,arguments);try{const el=MW.el,pr=proR();if(el&&pr){const l=parseFloat(el.style.left)||0;if(l<pr+10){const w=parseFloat(el.style.width)||0,d=pr+10-l;el.style.left=(pr+10)+'px';if(w) el.style.width=Math.max(560,w-d)+'px';}}}catch(e){}return o;};}
 /* al abrir o cerrar la barra pro con la mesa abierta, se recoloca */
 {const sp0=setPro;setPro=function(){const o=sp0.apply(this,arguments);setTimeout(()=>{try{if(MW.el&&MW.el.style.display!=='none'){mwPlace();mwDraw();}}catch(e){}try{polyChip();}catch(e){}},260);return o;};}
+
+/* ===================== v0.166.92 · MECANIZADO: PIEZAS SUMADAS SIN GRIETAS =====================
+   Antes, las piezas que se suman para imprimirlas juntas se fundían en una sola malla (unión booleana), y en las zonas
+   donde se tocaban cara con cara quedaban aristas mal cosidas (grietas). Ahora cada pieza sumada conserva sus volúmenes
+   tal cual, cerrados, uno dentro de otro donde se meten (el programa de impresión los imprime como uno solo, igual que hace
+   con cualquier modelo de varias piezas solapadas). Los recortes de las uniones (encajes, contacto plano, acercar) se hacen
+   volumen a volumen, solo entre los que se tocan: más limpio y más rápido. */
+async function mwRun2(st,prog){const W=[],s=st.s,csg=(op,a,b)=>{const r=CSG[op](a,b);if(!r) throw new Error('csg');return r;};
+ const P=st.P.map(p=>({...p,S:p.shells.map(T=>({G:T.map(t=>t.map(q=>q.slice()))}))}));
+ const TR=G=>MCG.polysTris(G),VOL=G=>Math.abs(MCG.vol(TR(G))),ALL=X=>X.S.flatMap(sh=>TR(sh.G));
+ const BB=G=>{let b=[1e18,1e18,1e18,-1e18,-1e18,-1e18];for(const q of G) for(const v of q) for(let k=0;k<3;k++){if(v[k]<b[k])b[k]=v[k];if(v[k]>b[k+3])b[k+3]=v[k];}return b;};
+ const OV=(a,b,m)=>a[0]<=b[3]+m&&b[0]<=a[3]+m&&a[1]<=b[4]+m&&b[1]<=a[4]+m&&a[2]<=b[5]+m&&b[2]<=a[5]+m;
+ /* a un volumen se le quitan, uno a uno, los volúmenes de la lista que lo tocan */
+ const subAll=(G,LS,m)=>{let g=G;for(const h of LS){if(!g.length) break;if(!h.length||!OV(BB(g),BB(h),m||0)) continue;g=csg('subtract',TR(g),TR(h));}return g;};
+ let i=0;
+ for(const j of st.J){prog&&prog(++i,st.J.length);await new Promise(r=>setTimeout(r,0));if(j.open||j.opt==='pegar'||j.opt==='dejar') continue;
+  const M=P[j.m],H=P[j.m===j.a?j.b:j.a];
+  try{
+   if(j.opt==='acer'){const r=j.r,pa=j.m===j.a?r.pa:r.pb,pb=j.m===j.a?r.pb:r.pa;let dir=pa&&pb?MCG.sub(pb,pa):null;const dl=dir?MCG.len(dir):0;
+    if(!dir||dl<1e-6){const c=MCG.cen(ALL(M))||[0,0,0];dir=pb?MCG.sub(pb,c):[0,0,-1];}dir=MCG.nrm(dir);const mv=MCG.mul(dir,dl+st.near/s);
+    for(const sh of M.S) sh.G=sh.G.map(t=>t.map(p=>MCG.add(p,mv)));M.PL=M.PL.map(q=>({...q,d:q.d+MCG.dot(q.n,mv)}));
+    const HS=H.S.map(h=>h.G);for(const sh of M.S){const r2=subAll(sh.G,HS);if(VOL(r2)>1e-3) sh.G=r2;}continue;}
+   if(j.opt==='plano'){const HS=H.S.map(h=>h.G),nG=M.S.map(sh=>subAll(sh.G,HS));let tot=0;for(const g of nG) tot+=VOL(g);
+    if(tot>1e-3*Math.max(1e-6,M.vol)) M.S.forEach((sh,k)=>{sh.G=nG[k];});else{const MS=M.S.map(m=>m.G);for(const sh of H.S) sh.G=subAll(sh.G,MS);}continue;}
+   if(j.opt==='enc'){const Cs=[];for(const m of M.S) for(const h of H.S){if(!m.G.length||!h.G.length||!OV(BB(m.G),BB(h.G),0)) continue;const c=csg('intersect',TR(m.G),TR(h.G));if(c.length) Cs.push(...c);}
+    const TC=TR(Cs);if(Cs.length===0||MCG.vol(TC)<1e-3){const HS=H.S.map(h=>h.G);for(const sh of M.S) sh.G=subAll(sh.G,HS);continue;}
+    const TM=ALL(M),TH=ALL(H);let ax=null;{const cC=MCG.cen(TC),cM=MCG.cen(TM),cH=MCG.cen(TH);if(cC&&cM&&MCG.len(MCG.sub(cC,cM))>1e-6) ax=MCG.nrm(MCG.sub(cC,cM));else if(cH&&cM&&MCG.len(MCG.sub(cH,cM))>1e-6) ax=MCG.nrm(MCG.sub(cH,cM));else ax=[0,0,1];}
+    let s0=1e18,s1=-1e18;for(const t of TC) for(const p of t){const x=MCG.dot(p,ax);s0=Math.min(s0,x);s1=Math.max(s1,x);}const dep=Math.min(st.dep/s,s1-s0),cut=s0+dep;
+    if(cut<s1-1e-6){/* lo que entra más allá de la profundidad se quita */const bbU=MCG.bb(TM.concat(TH)),c=[(bbU[0]+bbU[3])/2,(bbU[1]+bbU[4])/2,(bbU[2]+bbU[5])/2],Rr=Math.hypot(bbU[3]-bbU[0],bbU[4]-bbU[1],bbU[5]-bbU[2])+1;
+     const up=Math.abs(ax[2])<.9?[0,0,1]:[1,0,0],u=MCG.nrm(MCG.crs(up,ax)),v=MCG.crs(ax,u),o=MCG.add(c,MCG.mul(ax,cut-MCG.dot(c,ax))),Pt=(a,b,h)=>MCG.add(MCG.add(MCG.add(o,MCG.mul(u,a*Rr)),MCG.mul(v,b*Rr)),MCG.mul(ax,h*2*Rr));
+     const q0=[Pt(-1,-1,0),Pt(1,-1,0),Pt(1,1,0),Pt(-1,1,0)],q1=[Pt(-1,-1,1),Pt(1,-1,1),Pt(1,1,1),Pt(-1,1,1)],BX=TR([[q0[0],q0[3],q0[2],q0[1]],[q1[0],q1[1],q1[2],q1[3]],[q0[0],q0[1],q1[1],q1[0]],[q0[1],q0[2],q1[2],q1[1]],[q0[2],q0[3],q1[3],q1[2]],[q0[3],q0[0],q1[0],q1[3]]]);
+     const Ks=[];for(const h of H.S){if(!h.G.length) continue;const k=csg('intersect',TR(h.G),BX);if(k.length) Ks.push(k);}
+     for(const sh of M.S){let g=sh.G;for(const k of Ks){if(!g.length||!OV(BB(g),BB(k),0)) continue;const r2=csg('subtract',TR(g),TR(k));if(VOL(r2)>1e-3) g=r2;}sh.G=g;}}
+    /* el agujero de la que recibe: lo que entra, con holgura */
+    for(const m of M.S) for(const h of H.S){if(!m.G.length||!h.G.length||!OV(BB(m.G),BB(h.G),st.hol/s)) continue;const PEG=csg('intersect',TR(m.G),TR(h.G));if(PEG.length&&VOL(PEG)>1e-6){const hl=st.hol/s;let HOLE=null;
+     /* el hueco con holgura: el volumen que entra, agrandado por ejes desde el centro de lo que entra lo justo para dejar la holgura en cada lado, y recortado a esa zona (sale una malla limpia, sin los pliegues de engordar) */
+     const mk=(jit)=>{const b=BB(PEG),c=[(b[0]+b[3])/2+jit*0.37*hl,(b[1]+b[4])/2-jit*0.23*hl,(b[2]+b[5])/2+jit*0.11*hl],k=[0,1,2].map(a=>1+2*hl*(1+jit*0.29)/Math.max(1e-6,b[a+3]-b[a]));
+      const SG=m.G.map(q=>q.map(v=>[c[0]+(v[0]-c[0])*k[0],c[1]+(v[1]-c[1])*k[1],c[2]+(v[2]-c[2])*k[2]]));const e=2*hl,x0=b[0]-e,y0=b[1]-e,z0=b[2]-e,x1=b[3]+e,y1=b[4]+e,z1=b[5]+e;
+      const BXh=TR([[[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[x1,y0,z0]],[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],[[x1,y1,z0],[x0,y1,z0],[x0,y1,z1],[x1,y1,z1]],[[x0,y1,z0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1]]]);
+      const H2=csg('intersect',TR(SG),BXh);return H2.length&&VOL(H2)>=VOL(PEG)*0.98?H2:null;};
+     /* si el agujero deja aristas mal cosidas, se prueba moviéndolo una pizca (menos de un tercio de la holgura): suele bastar para que no coincida justo con una arista de la otra pieza */
+     const badOf=G=>{try{return mcBuild1({p:{mat:null}},G,G.map(()=>null)).bad;}catch(e){return 1e9;}};
+     let best=null;for(const jit of [0,1,-1,2,-2,0.5,-0.5,3,1.5,-1.5]){let Hh=null;try{Hh=mk(jit);}catch(e){Hh=null;}if(!Hh) continue;let G2=null;try{G2=csg('subtract',TR(h.G),TR(Hh));}catch(e){continue;}const bd=badOf(G2);if(!best||bd<best.bd) best={G:G2,bd};if(!bd) break;}
+     if(best) h.G=best.G;else{HOLE=MCG.offset(PEG.map(p=>MCG.tris(p)).flat(),hl);h.G=csg('subtract',TR(h.G),MCG.polysTris(HOLE));}}}
+    continue;}
+  }catch(e){console.warn('mc2',e);W.push(t('mc_fail').replace('{a}',M.label).replace('{b}',H.label));}}
+ return {P:P.map(p=>({...p,G:p.S.flatMap(sh=>sh.G)})),W};}
+mwCompute=async function(prog){const st=MEC.st;const Gs=mwGroups(st),Js=mwJoints(st),gi=new Map(Gs.map((G,k)=>[G.gid,k]));const s=mwS(st);
+ const P2=[];for(let k=0;k<Gs.length;k++){const G=Gs[k];prog&&prog('u',k+1,Gs.length);await new Promise(r=>setTimeout(r,0));const mem=G.parts.map(i=>st.P[i]);
+  /* cada volumen, cerrado y hacia fuera */const shells=mem.map(p=>{const T=p.T.map(t=>t.map(q=>q.slice()));if(MCG.vol(T)<0) for(const t of T){const x=t[1];t[1]=t[2];t[2]=x;}return T;});
+  const T=shells.flat(),v=mem.reduce((a,p)=>a+Math.abs(p.vol||0),0),big=mem.slice().sort((a,b)=>b.vol-a.vol)[0];
+  P2.push({id:k,name:t('mw_part').replace('{n}',G.n),label:t('mw_part').replace('{n}',G.n),T,shells,TM:T.map(()=>null),mat:big.mat,col:big.col,vol:v,closed:mem.every(p=>p.closed),bb:MCG.bb(T),PL:mem.flatMap(p=>p.PL),gid:G.gid,n:G.n});}
+ const J2=[];for(const J of Js){const a=gi.get(J.ga),b=gi.get(J.gb);if(a==null||b==null) continue;const m=gi.get(J.m);const rep=J.rep;
+  const r={...rep.r};if(rep.r.pa&&rep.r.pb){const swap=st.g[rep.a]!==J.ga;if(swap){r.pa=rep.r.pb;r.pb=rep.r.pa;}}
+  J2.push({a,b,m,opt:J.opt,ty:J.ty,open:J.open,r,ext:+J.ext||0});}
+ /* alargar: la cara de la que entra que mira a la otra se estira hacia dentro (en todos sus volúmenes) */
+ for(const j of J2){if(!(j.ext>0)||!['enc','plano'].includes(j.opt)) continue;const M=P2[j.m],Hh=P2[j.m===j.a?j.b:j.a];
+  const cM=MCG.cen(M.T)||[0,0,0];let tgt=null;{const a=M.bb,b=Hh.bb;const ov=[Math.max(a[0],b[0]),Math.max(a[1],b[1]),Math.max(a[2],b[2]),Math.min(a[3],b[3]),Math.min(a[4],b[4]),Math.min(a[5],b[5])];
+   if(ov[3]>=ov[0]-1&&ov[4]>=ov[1]-1&&ov[5]>=ov[2]-1) tgt=[(ov[0]+ov[3])/2,(ov[1]+ov[4])/2,(ov[2]+ov[5])/2];}
+  if(!tgt) tgt=MCG.cen(Hh.T)||[0,0,0];let ax=MCG.sub(tgt,cM);if(MCG.len(ax)<1e-6) ax=MCG.sub(MCG.cen(Hh.T)||[0,0,1],cM);if(MCG.len(ax)<1e-6) continue;
+  const A=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];let bd=-2,axn=null;const an=MCG.nrm(ax);for(const e of A){const d=MCG.dot(e,an);if(d>bd){bd=d;axn=e;}}if(bd<0.7) axn=an;
+  let mx=-1e18,mn=1e18;for(const t of M.T) for(const q of t){const x=MCG.dot(q,axn);if(x>mx)mx=x;if(x<mn)mn=x;}const band=Math.max(1e-3,(mx-mn)*0.02),mv=MCG.mul(axn,j.ext/s);
+  M.shells=M.shells.map(T=>T.map(t=>t.map(q=>MCG.dot(q,axn)>=mx-band?MCG.add(q,mv):q)));M.T=M.shells.flat();M.bb=MCG.bb(M.T);}
+ const st2={P:P2,J:J2,s,hol:st.hol,dep:st.dep,near:st.near};
+ const R=await mwRun2(st2,(i,n)=>prog&&prog('c',i,n));
+ /* cada polígono recuerda de qué volumen es: al coser, cada volumen se cose aparte (sin pegarse a los demás) */
+ const out=[];for(const p of R.P){const polys=[],sid=[];(p.S||[]).forEach((sh,k)=>{for(const q of sh.G) if(q.length>=3){polys.push(q);sid.push(k);}});if(!polys.length) continue;const TT=MCG.polysTris(polys);if(MCG.area(TT)<1e-6) continue;p.sid=sid;p.polys0=polys;out.push({p,polys,T:TT,cand:mwCands(polys,TT),ci:0});}
+ return {items:out,W:R.W,s};};
+/* coser una pieza de impresión: volumen a volumen, y después se juntan en un solo modelo sin soldar unos con otros */
+function mwJoinModels(list){const o={v:[],e:[],f:[],fm:[],fh:[],nid:1};let off=0;
+ for(const pm of list){const J=pm.toJSON();let mx=0;const R=x=>x+off;
+  for(const r of J.v||[]){o.v.push([R(r[0]),r[1],r[2],r[3]]);mx=Math.max(mx,r[0]);}
+  for(const r of J.e||[]){const q=r.slice();q[0]=R(r[0]);q[1]=R(r[1]);q[2]=R(r[2]);o.e.push(q);mx=Math.max(mx,r[0]);}
+  for(const r of J.f||[]){o.f.push([R(r[0]),r[1].map(l=>l.map(R))]);mx=Math.max(mx,r[0]);}
+  for(const r of J.fm||[]) o.fm.push([R(r[0]),r[1]]);for(const id of J.fh||[]) o.fh.push(R(id));
+  off+=Math.max(mx,(J.nid||1))+1;}
+ o.nid=off+1;if(!o.fm.length) delete o.fm;if(!o.fh.length) delete o.fh;const m=new Model();m._noGC=true;m.fromJSON(o);return m;}
+/* coser un volumen: se prueban soldaduras cada vez mayores; si aun así queda alguna arista suelta, se cose sin separar por colores y después cada cara recupera el color del polígono del que sale */
+function mwMatsBack(pm,G,M){if(!M.some(Boolean)) return;const C=G.map(q=>{let x=0,y=0,z=0;for(const v of q){x+=v[0];y+=v[1];z+=v[2];}const n=MCG.nrm(MCG.newell(q));return [x/q.length,y/q.length,z/q.length,n];});
+ for(const F of pm.f.values()){const L=F.loops[0];if(!L||!L.length) continue;let x=0,y=0,z=0;for(const id of L){const v=pm.v.get(id);x+=v.x;y+=v.y;z+=v.z;}x/=L.length;y/=L.length;z/=L.length;const n=F.normal||pm.normalOf(L);
+  let bi=-1,bd=1e30;for(let i=0;i<C.length;i++){const c=C[i];if(n&&c[3]&&(n.x*c[3][0]+n.y*c[3][1]+n.z*c[3][2])<0.9) continue;const d=(c[0]-x)**2+(c[1]-y)**2+(c[2]-z)**2;if(d<bd){bd=d;bi=i;}}
+  if(bi>=0&&M[bi]) F.mat=JSON.parse(JSON.stringify(M[bi]));}}
+function mwShellBuild(it,W){let best=null;const tries=[null,2e-6,2e-5,6e-5,1.5e-4,3e-4,6e-4,1.2e-3,2.5e-3];
+ for(const nomat of [false,true]){for(const tf of tries){let G=it.G,M=it.mats;if(tf){try{const G2=mcTJ(it.G,tf),K=[];G2.forEach((q,i)=>{if(q&&q.length>=3) K.push(i);});G=K.map(i=>G2[i]);M=K.map(i=>it.mats[i]);}catch(e){continue;}}
+   let r;if(nomat){r=mcBuild1(it,G,G.map(()=>null));try{r.pm.renorm();}catch(e){}try{mwMatsBack(r.pm,G,M);}catch(e){console.warn(e);}}else r=mcBuild1(it,G,M);
+   if(!best||r.bad<best.bad) best=r;if(!best.bad) break;}if(best&&!best.bad) break;}
+ if(best.bad) W.push(t('mc_crack').replace('{a}',it.p.label));return best.pm;}
+{mwBuildBest=function(it,W){const sid=it.p&&it.p.sid;if(!sid||sid.length!==it.G.length) return mwShellBuild(it,W);
+  const ks=[...new Set(sid)];if(ks.length<2) return mwShellBuild(it,W);const bb0=mwShellBuild;const W2=[],pms=[];
+  for(const k of ks){const ix=[];sid.forEach((v,i)=>{if(v===k) ix.push(i);});pms.push(bb0({...it,G:ix.map(i=>it.G[i]),mats:ix.map(i=>it.mats[i])},W2));}
+  if(W2.length) W.push(t('mc_crack').replace('{a}',it.p.label));return mwJoinModels(pms);};}
+
+/* se cose en las coordenadas originales de la pieza (sin el giro de la bandeja, que mete pequeños errores) y después se coloca en la bandeja */
+function mwRigid(A,B){/* A: puntos de origen, B: los mismos ya colocados → función que coloca */const n=A.length;if(n<3) return null;let i0=0,i1=0,d1=-1;for(let i=0;i<n;i++){const d=(A[i][0]-A[0][0])**2+(A[i][1]-A[0][1])**2+(A[i][2]-A[0][2])**2;if(d>d1){d1=d;i1=i;}}
+ let i2=0,ar=-1;const u=MCG.sub(A[i1],A[i0]);for(let i=0;i<n;i++){const a=MCG.len(MCG.crs(u,MCG.sub(A[i],A[i0])));if(a>ar){ar=a;i2=i;}}if(!(d1>1e-12)||!(ar>1e-9)) return null;
+ const fr=(P0,P1,P2)=>{const e1=MCG.nrm(MCG.sub(P1,P0)),w=MCG.sub(P2,P0),e2=MCG.nrm(MCG.sub(w,MCG.mul(e1,MCG.dot(w,e1)))),e3=MCG.crs(e1,e2);return [e1,e2,e3];};
+ const F=fr(A[i0],A[i1],A[i2]),G=fr(B[i0],B[i1],B[i2]),a0=A[i0],b0=B[i0];
+ return v=>{const d=MCG.sub(v,a0),c=[MCG.dot(d,F[0]),MCG.dot(d,F[1]),MCG.dot(d,F[2])];return [b0[0]+c[0]*G[0][0]+c[1]*G[1][0]+c[2]*G[2][0],b0[1]+c[0]*G[0][1]+c[1]*G[1][1]+c[2]*G[2][1],b0[2]+c[0]*G[0][2]+c[1]*G[1][2]+c[2]*G[2][2]];};}
+{const bt=mwBuildBest;mwBuildBest=function(it,W){const P0=it.p&&it.p.polys0;if(!P0||P0.length!==it.G.length) return bt.apply(this,arguments);
+  const A=[],B=[];for(let i=0;i<P0.length&&A.length<4000;i+=Math.max(1,Math.floor(P0.length/400))){const q=P0[i],r=it.G[i];if(!q||!r||q.length!==r.length) continue;for(let k=0;k<q.length;k++){A.push(q[k]);B.push(r[k]);}}
+  const f=mwRigid(A,B);if(!f) return bt.apply(this,arguments);
+  /* comprobar que de verdad es un movimiento rígido */let err=0;for(let k=0;k<A.length;k+=7){const w=f(A[k]);err=Math.max(err,Math.abs(w[0]-B[k][0])+Math.abs(w[1]-B[k][1])+Math.abs(w[2]-B[k][2]));}if(!(err<1e-4)) return bt.apply(this,arguments);
+  const pm=bt({...it,G:P0},W);for(const v of pm.v.values()){const w=f([v.x,v.y,v.z]);v.x=w[0];v.y=w[1];v.z=w[2];}try{pm.rehash();}catch(e){}try{pm.renorm();}catch(e){}return pm;};}
+/* las superficies curvas (esferas, cilindros) salen lisas, como en la pieza original: las aristas entre caras casi alineadas (menos de 35°) se suavizan; las esquinas de verdad se quedan marcadas */
+{const bs=mwBuildBest;mwBuildBest=function(){const pm=bs.apply(this,arguments);try{const c=Math.cos(35*Math.PI/180);for(const e of pm.e.values()){if(e.faces.size!==2) continue;const [a,b]=[...e.faces].map(id=>pm.f.get(id));if(!a||!b||!a.normal||!b.normal) continue;const d=a.normal.dot(b.normal);if(d>c&&d<0.99999) e.soft=true;}}catch(e){}return pm;};}
+
+/* ===================== v0.166.92 · GIZMO: NUNCA SE QUEDA PLANO =====================
+   El gizmo en 3D se dibuja en su propio lienzo WebGL. El navegador solo deja tener unos pocos lienzos WebGL a la vez
+   (una página con muchas apps metidas, como el blog, se pasa enseguida) y cuando se pasa, «apaga» el más antiguo:
+   el gizmo perdía su lienzo y se quedaba en el aspecto plano hasta recargar la página. Ahora, si lo pierde, se hace
+   uno nuevo y vuelve a verse en 3D al momento; y si algún dibujo falla, lo vuelve a intentar en vez de rendirse. */
+function gz3dFresh(){const old=GZ3D.cv;if(!old) return;const c=document.createElement('canvas');c.className=old.className;c.style.cssText=old.style.cssText;
+ c.addEventListener('webglcontextlost',e=>{e.preventDefault();GZ3D.gl=null;GZ3D.key='';GZ3D.lost=true;});
+ old.replaceWith(c);GZ3D.cv=c;GZ3D.gl=null;GZ3D.key='';GZ3D.lost=false;}
+{const i0=gz3dInit;gz3dInit=function(){try{if(GZ3D.gl&&GZ3D.gl.isContextLost&&GZ3D.gl.isContextLost()){GZ3D.gl=null;GZ3D.lost=true;}}catch(e){}
+  if(!GZ3D.gl&&GZ3D.cv&&GZ3D.lost){try{gz3dFresh();}catch(e){}}
+  /* el lienzo original: también avisa cuando se pierde */if(GZ3D.cv&&!GZ3D.cv._lw){GZ3D.cv._lw=1;GZ3D.cv.addEventListener('webglcontextlost',()=>{GZ3D.lost=true;});}
+  try{return i0.apply(this,arguments);}catch(e){/* un lienzo perdido a medias: se rehace y se prueba otra vez */try{gz3dFresh();return i0.apply(this,arguments);}catch(e2){throw e2;}}};}
+/* si se ha rendido (por un fallo o por un lienzo perdido), vuelve a probar cada poco */
+setInterval(()=>{try{if(GZ3D.bad){GZ3D.bad=false;GZ3D.key='';if(GZ3D.gl&&GZ3D.gl.isContextLost&&GZ3D.gl.isContextLost()){GZ3D.gl=null;GZ3D.lost=true;}G3.gk='';}}catch(e){}},1500);
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
