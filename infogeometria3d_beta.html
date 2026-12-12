@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.92-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.93-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.92 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.93 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.92', APP='infoGEOMETRIA3D';
+const VERSION='0.166.93', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3562,11 +3562,11 @@ const CSG=(()=>{const EPS=1e-3;
   if(!F) return;const L=F.loops[0].map(v=>this.pos(v)),pts=[];
   for(let i=0;i<L.length;i++){const a=L[i],b=L[(i+1)%L.length],da=n.dot(a)-h,db=n.dot(b)-h;if(Math.abs(da)<=1e-4) pts.push(a.clone());else if(da*db<0&&Math.abs(db)>1e-4) pts.push(a.clone().lerp(b,da/(da-db)));}
   if(pts.length<2) return;const dir=pts[1].clone().sub(pts[0]);pts.sort((p,q)=>p.dot(dir)-q.dot(dir));
-  for(let i=0;i+1<pts.length;i+=2){if(pts[i].distanceTo(pts[i+1])<0.5) continue;const nb=new Set(this.v.keys());this.addPolyline([[pts[i].x,pts[i].y,pts[i].z],[pts[i+1].x,pts[i+1].y,pts[i+1].z]],false,null,true);for(const k of this.v.keys()) if(!nb.has(k)) VS.add(k);}
+  const f0=new Set(this.f.keys());for(let i=0;i+1<pts.length;i+=2){if(pts[i].distanceTo(pts[i+1])<0.5) continue;const nb=new Set(this.v.keys());this.addPolyline([[pts[i].x,pts[i].y,pts[i].z],[pts[i+1].x,pts[i+1].y,pts[i+1].z]],false,null,true);for(const k of this.v.keys()) if(!nb.has(k)) VS.add(k);}/* los trozos nuevos de la cara cortada conservan su color y material */for(const NF of this.f.values()){if(f0.has(NF.id)) continue;for(const k of Object.keys(F)){if(['id','loops','edges','normal'].includes(k)) continue;if(NF[k]===undefined||(k==='mat'&&NF.mat==null)) NF[k]=F[k];}}
   if(this.f.has(F.id)) return;}};
  P.deformObj=function(p){const O=this._prepObj(p);if(!O.faces.length) return;const ax=AXES[p.axis||'z'].clone(),VS=new Set();for(const id of O.faces) for(const l of this.f.get(id).loops) l.forEach(v=>VS.add(v));
   const others=['x','y','z'].filter(a=>a!==(p.axis||'z'));let U=AXES[others[0]].clone(),W=AXES[others[1]].clone();if(p.bto===others[1]) [U,W]=[W,U];
-  let h0=1e18,h1=-1e18;const cen=new V3();for(const v of VS){const q=this.pos(v),h=q.dot(ax);h0=Math.min(h0,h);h1=Math.max(h1,h);cen.add(q);}cen.multiplyScalar(1/VS.size);
+  let h0=1e18,h1=-1e18;const cen=new V3();for(const v of VS){const q=this.pos(v),h=q.dot(ax);h0=Math.min(h0,h);h1=Math.max(h1,h);cen.add(q);}cen.multiplyScalar(1/VS.size);if(p._g){h0=p._g.h0;h1=p._g.h1;cen.copy(p._g.cen);}
   const L=h1-h0;if(L<1) return;const N=p.kind==='shear'?1:clamp(p.n||16,2,64);for(let k=1;k<N;k++) this._slice(VS,ax,h0+L*k/N);
   const cu=cen.dot(U),cw=cen.dot(W),val=p.val||0,bul=p.bulge||0,sg=p.dir||1;
   /* las líneas de corte (acordeón) quedan como geometría oculta: solo se ven con O */
@@ -3583,7 +3583,7 @@ const CSG=(()=>{const EPS=1e-3;
   for(const F of fs){if(F.loops.length>1) continue;const Lp=F.loops[0].map(v=>this.pos(v)),n=this.normalOf(F.loops[0]),d=n.dot(Lp[0]);if(Lp.every(q=>Math.abs(n.dot(q)-d)<0.05)) continue;
    const up=Math.abs(n.z)<.9?new V3(0,0,1):new V3(1,0,0),uu=new V3().crossVectors(up,n).normalize(),ww=new V3().crossVectors(n,uu);
    const tri=THREE.ShapeUtils.triangulateShape(Lp.map(q=>new THREE.Vector2(q.dot(uu),q.dot(ww))),[]);const ids=F.loops[0].slice(),oldE=new Set(F.edges);this.removeFace(F.id);
-   for(const [a,b,c] of tri){const A=Lp[a],B=Lp[b],C=Lp[c];const flip=new V3().subVectors(B,A).cross(new V3().subVectors(C,A)).dot(n)<0;const fid=this.face([flip?[ids[a],ids[c],ids[b]]:[ids[a],ids[b],ids[c]]]);
+   for(const [a,b,c] of tri){const A=Lp[a],B=Lp[b],C=Lp[c];const flip=new V3().subVectors(B,A).cross(new V3().subVectors(C,A)).dot(n)<0;const fid=this.face([flip?[ids[a],ids[c],ids[b]]:[ids[a],ids[b],ids[c]]]);{const NF=this.f.get(fid);if(NF) for(const k of Object.keys(F)){if(['id','loops','edges','normal'].includes(k)) continue;if(NF[k]===undefined||(k==='mat'&&NF.mat==null)) NF[k]=F[k];}}
     for(const eid of this.f.get(fid).edges) if(!oldE.has(eid)){const e=this.e.get(eid);if(e){e.soft=true;e.diag=true;}}}}
   this.renorm();this._preF=new Set();this._last=this._comp(fs.filter(F=>this.f.has(F.id)).map(F=>F.id).concat([...this.f.keys()].filter(id=>this.f.get(id).loops[0].every(v=>VS.has(v)))));
   if(O.fromIns&&this._last.length){const es=new Set();for(const id of this._last) for(const e of this.f.get(id).edges) es.add(e);this._lastI=this.makeGroup({f:this._last,e:[...es],kind:'group'});}};
@@ -9651,14 +9651,14 @@ function gzEl(){if(G3.el) return G3.el;const w=document.createElement('div');w.i
  w.addEventListener('pointermove',e=>{const g=G3.drag;if(!g||e.pointerId!==g.id) return;e.preventDefault();if(!g.moved&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<3) return;g.moved=true;let M=null,txt='';const C0=g.C0,ray=gzRay(e);
   if(g.ty==='m'){const p=closestOnLine(C0,g.ax0[g.k],ray.origin,ray.direction),d=p.sub(g.p0);g.snap=gmDo(g,d);M=MX.T(d.x,d.y,d.z);txt=fmtL(d.length());}
   else if(g.ty==='p'){const n=g.ax0[g.k],dn=ray.direction.dot(n);if(Math.abs(dn)<1e-4) return;const d=ray.origin.clone().addScaledVector(ray.direction,C0.clone().sub(ray.origin).dot(n)/dn).sub(g.p0);g.snap=gmDo(g,d);M=MX.T(d.x,d.y,d.z);txt=fmtL(d.length());}
-  else if(g.ty==='r'){let a=((e.clientX-g.x)*g.tgx+(e.clientY-g.y)*g.tgy)/g.Rpx;if(e.shiftKey){const st=Math.PI/12;a=Math.round(a/st)*st;g.rs=null;}else a=gmRot(g,a);M=MX.about(MX.R(g.ax0[g.k],a),C0);g.ang=a;const dg=a*180/Math.PI;txt=(e.shiftKey?dg.toFixed(0):dg.toFixed(1))+'°';}
+  else if(g.ty==='r'){let a=gzRotAng(g,e);if(e.shiftKey){const st=Math.PI/12;a=Math.round(a/st)*st;g.rs=null;}else a=gmRot(g,a);M=MX.about(MX.R(g.ax0[g.k],a),C0);g.ang=a;const dg=a*180/Math.PI;txt=(e.shiftKey?dg.toFixed(0):dg.toFixed(1))+'°';}
   else if(g.ty==='s'){if(g.solo) return;const f=Math.max(0.02,((e.clientX-g.cx)*g.dx+(e.clientY-g.cy)*g.dy)/g.d0);M=gzScaleM(g.ax0[g.k],f,C0);txt='×'+f.toFixed(2);}
   else{if(g.solo) return;const f=Math.max(0.02,Math.pow(2,-(e.clientY-g.y)/110));M=MX.about(MX.S(f,f,f),C0);txt='×'+f.toFixed(2);}
   if(!M||!M.every(x=>isFinite(x))) return;g.M=M;g.txt=txt;
   if(g.solo){/* candado abierto: solo se lleva el gizmo */if(g.ty==='r') G3.ax=g.ax0.map(v=>MX.dir(M,v).normalize());else G3.C=MX.ap(M,C0);return;}
   if(!g.raf){g.raf=requestAnimationFrame(()=>{g.raf=0;if(G3.drag===g) D();});}});
  const up=e=>{const g=G3.drag;if(!g||(e.pointerId!=null&&e.pointerId!==g.id)) return;G3.drag=null;w.classList.remove('drag');try{g.h.releasePointerCapture(g.id);}catch(x){}
-  if(g.moved) G3.mvT=performance.now();if(g.solo||!g.M||!g.moved||e.type==='pointercancel'){try{Tools.list.gizmo3.copy=!!g.copy0;}catch(x){}if(!g.solo){try{liveEnd();}catch(x){}}D();return;}if(g.ext){try{liveEnd();}catch(x){}gzExtCommit(g.M);return;}gzCommit(g.M,g.ty==='r');};
+  if(g.moved) G3.mvT=performance.now();if(g.solo||!g.M||!g.moved||e.type==='pointercancel'){try{Tools.list.gizmo3.copy=!!g.copy0;}catch(x){}if(!g.solo){try{liveEnd();}catch(x){}}D();return;}if(g.ext){try{liveEnd();}catch(x){}gzExtCommit(g.M);return;}G3.lastG={ty:g.ty,k:g.k,ax:g.ax0&&g.ax0[g.k]?g.ax0[g.k].clone():null,C:g.C0?g.C0.clone():null,M:g.M.slice(),ang:g.ang||0,copy:!!Tools.list.gizmo3.copy,sel:selSnap()};gzCommit(g.M,g.ty==='r');G3.lastG.u=App.hist.u.length;};
  w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
  w.addEventListener('dblclick',e=>{if(!G3.C||G3.arr||G3.drop||performance.now()-(G3.mvT||0)<500) return;if(gzXL()&&e.target.closest('[data-h]')){e.preventDefault();e.stopPropagation();try{toast(t('gz_loose_dc'));}catch(x){}return;}if(e.target.closest('[data-h="u"]')){e.preventDefault();e.stopPropagation();gzDrop();return;}{const ha=e.target.closest('[data-h^="m"],[data-h^="p"],[data-h^="r"]');if(ha&&!ha.classList.contains('deg')){e.preventDefault();e.stopPropagation();if(S.gzArr!==true){try{toast(t('gz_arr_hint'));}catch(x){}return;}gaStart({m:'lin',p:'rect',r:'pol'}[ha.dataset.h[0]],+ha.dataset.h[1],e);return;}}const h=e.target.closest('[data-h^="s"]');if(!h||!G3.C) return;e.preventDefault();e.stopPropagation();const k=+h.dataset.h[1];gzCommit(gzScaleM(G3.ax[k],-1,G3.C),false,true);toast(t('gz_mirror').replace('{a}',G3N[k]));});
  w.addEventListener('click',e=>{const b=e.target.closest('[data-gz]');if(!b) return;e.stopPropagation();const a=b.dataset.gz;try{snd();}catch(x){}
@@ -17039,11 +17039,11 @@ Tools.list.struct={vcbKey:'vcb_struct',o:{pk:'c',d:0,n:12,nd:'clean',bd:0,rm:tru
     s:'<svg viewBox="0 0 16 16" width="14" height="14" style="vertical-align:-2px;margin-right:4px"><rect x="2.6" y="2.6" width="10.8" height="10.8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
     f:'<svg viewBox="0 0 16 16" width="14" height="14" style="vertical-align:-2px;margin-right:4px"><path d="M8 1.8l1.8 4.1 4.4.4-3.3 2.9 1 4.3L8 11.2l-3.9 2.3 1-4.3-3.3-2.9 4.4-.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'};
   const mk=this.mkNow(),nF=this.hasF()?this.src.F.length:0;
-  let h='<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:1px"><b style="font-size:14px">'+t('st_title')+'</b><span style="color:var(--mut)">'+(mk!=='pan'?I.tubes+' '+t('st_tubes')+' · '+I.nodes+' '+t('st_nodes2'):'')+(mk==='both'?' · ':'')+(mk!=='tub'?nF+' '+t('st_npan'):'')+'</span></div>';
+  let h='<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:1px"><b style="font-size:14px">'+t('stru_title')+'</b><span style="color:var(--mut)">'+(mk!=='pan'?I.tubes+' '+t('st_tubes')+' · '+I.nodes+' '+t('st_nodes2'):'')+(mk==='both'?' · ':'')+(mk!=='tub'?nF+' '+t('st_npan'):'')+'</span></div>';
   /* con caras seleccionadas: tubos (sus aristas), paneles (las caras) o los dos */
   if(nF) h+=row(t('st_mk'),B('mk','tub',t('st_mk_t'),mk==='tub',t('tt_st_mk_t'))+B('mk','pan',t('st_mk_p'),mk==='pan',t('tt_st_mk_p'))+B('mk','both',t('st_mk_b'),mk==='both',t('tt_st_mk_b')));
   if(mk!=='pan'){
-  h+=row(t('st_prof'),B('pk','c',ic.c+t('st_circ'),o.pk==='c',t('tt_st_circ'))+B('pk','s',ic.s+t('st_sq'),o.pk==='s',t('tt_st_sq'))+B('pk','f',ic.f+t('st_face'),o.pk==='f',t('tt_st_face')));
+  h+=row(t('stru_prof'),B('pk','c',ic.c+t('st_circ'),o.pk==='c',t('tt_st_circ'))+B('pk','s',ic.s+t('st_sq'),o.pk==='s',t('tt_st_sq'))+B('pk','f',ic.f+t('st_face'),o.pk==='f',t('tt_st_face')));
   if(o.pk==='c'){h+=row(t('st_d'),IN('d',fmtL(o.d),t('tt_st_d')));h+=row(t('st_n'),[6,8,12,16,24].map(n=>B('n',n,String(n),o.n===n,t('tt_st_n'))).join(''));}
   else if(o.pk==='s') h+=row(t('st_side'),IN('d',fmtL(o.d),t('tt_st_side')));
   else h+=row('',this.fpts?'<span>'+t('st_facesz')+' '+fmtL(this.fsz[0])+' × '+fmtL(this.fsz[1])+'</span>'+B('pf',1,t('st_other'),false,t('tt_st_other')):'<span style="color:'+ST_COL+'">'+t('h_struct2')+'</span>');
@@ -17400,7 +17400,7 @@ Object.assign(L,{h_loft1:['Solevado: clic en la primera sección (una cara o su 
    else{const n0=F.loops[0].length,to2=q=>new THREE.Vector2(q.dot(uu),q.dot(ww));try{const Q=Lp.map(q=>[q.dot(uu),q.dot(ww)]);tri=HL.length===1?triRing(Q,n0):(!HL.length&&n0>=5&&n0<=160?triPoly(Q):null);}catch(x){tri=null;}if(!tri) tri=THREE.ShapeUtils.triangulateShape(Lp.slice(0,n0).map(to2),HL.map(h=>h.map(to2)));}
    const ids=[].concat(...F.loops),oldE=new Set(F.edges);this.removeFace(F.id);
    for(const [a,b,c] of tri){const A=Lp[a],B=Lp[b],C=Lp[c];if(new V3().subVectors(B,A).cross(new V3().subVectors(C,A)).length()<1e-6) continue;const flip=(holed||Lp.length!==4)&&new V3().subVectors(B,A).cross(new V3().subVectors(C,A)).dot(n)<0;
-    const fid=this.face([flip?[ids[a],ids[c],ids[b]]:[ids[a],ids[b],ids[c]]]);for(const eid of this.f.get(fid).edges) if(!oldE.has(eid)){const e=this.e.get(eid);if(e){e.soft=true;e.diag=true;}}}}};
+    const fid=this.face([flip?[ids[a],ids[c],ids[b]]:[ids[a],ids[b],ids[c]]]);{const NF=this.f.get(fid);if(NF) for(const k of Object.keys(F)){if(['id','loops','edges','normal'].includes(k)) continue;if(NF[k]===undefined||(k==='mat'&&NF.mat==null)) NF[k]=F[k];}}for(const eid of this.f.get(fid).edges) if(!oldE.has(eid)){const e=this.e.get(eid);if(e){e.soft=true;e.diag=true;}}}}};
  const keepId=(m,old)=>{const ni=m._lastI;if(ni==null||old==null||ni===old||m.ins.has(old)||!m.ins.has(ni)) return;const I=m.ins.get(ni);m.ins.delete(ni);I.id=old;m.ins.set(old,I);m._lastI=old;};
  const regroup=(m,O,VS,old)=>{m.renorm();if(O.fromIns&&!m._noGC){const fs=[...m.f.values()].filter(F=>F.loops[0].every(v=>VS.has(v))).map(F=>F.id);if(fs.length){const es=new Set();for(const id of fs) for(const e of m.f.get(id).edges) es.add(e);m._lastI=m.makeGroup({f:fs,e:[...es],kind:'group'});keepId(m,old);}}};
  const oldIns=A=>A&&A.i&&A.i.length===1?A.i[0]:null;
@@ -20763,9 +20763,9 @@ function crSample(P,closed,k){const n=P.length,out=[],g=i=>closed?P[((i%n)+n)%n]
 function onsDense(S,P,closed){if(!P.length) return [];const out=[P[0].clone()],n=P.length;for(let i=0;i<(closed?n:n-1);i++){const A=P[i],B=P[(i+1)%n];for(const q of meshPath(S,A,B)) if(q.distanceTo(out[out.length-1])>0.3) out.push(q.clone());}/* el último, siempre el punto pedido */if(!closed&&n>1){const L0=P[n-1];if(out[out.length-1].distanceTo(L0)>1e-6){if(out.length>1&&out[out.length-1].distanceTo(L0)<=0.3) out[out.length-1]=L0.clone();else out.push(L0.clone());}}
  if(closed&&out.length>2&&out[out.length-1].distanceTo(out[0])<1e-3) out.pop();return out;}
 function onsCommit(S,P,closed){const pts=onsDense(S,P,closed);if(pts.length<(closed?3:2)){toast(t('toast_ons_bad'));return false;}
- let r=App.hist.exec('meshcut',{pts:pts.map(arr3),f:[...S.faces],open:closed?0:1});
+ App.model._mcFail=false;let r=App.hist.exec('meshcut',{pts:pts.map(arr3),f:[...S.faces],open:closed?0:1});if(r!==false&&App.model._mcFail){/* el corte no hizo nada (cara plana): se quita ese paso vacío y se dibuja como en una cara normal */App.model._mcFail=false;try{App.hist.u.pop();}catch(e){}r=false;}
  /* todo dentro de una sola cara plana: es un dibujo normal sobre esa cara */
- if(r===false&&closed) r=App.hist.exec('edges',{pts:pts.map(arr3),closed:true,eye:Nav.pos().toArray().map(r1)});
+ if(r===false&&closed) r=App.hist.exec('edges',{pts:onsSimp(Array.isArray(P)&&P.length>=3?P:pts).map(arr3),closed:true,eye:Nav.pos().toArray().map(r1)});
  if(r===false){toast(t('toast_ons_bad'));return false;}snd();return true;}
 /* dónde cae el cursor: en la superficie elegida (o, si se sale, el punto de ella más cercano) */
 function onsHit(e,S){const h=faceAt(e);if(h&&typeof h.tag==='number'&&h.p&&(!S||S.faces.has(h.tag))) return {p:h.p.clone(),f:h.tag};
@@ -26957,7 +26957,7 @@ function qvToggle(on,keepMax){if(on==null) on=!QV.on;if(on===QV.on) return;
  else{QV.on=false;document.body.classList.remove('qvon');if(!keepMax){QV.max=null;QV.nav3=null;}const el=document.getElementById('qv');if(el) el.remove();QV.el=null;}
  try{R('ui','quad:'+(on?1:0));}catch(e){}D();try{syncTbState();}catch(e){}}
 addEventListener('resize',()=>{if(QV.on){qvLayout();D();}});
-addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if(k!=='x'&&!(k==='escape'&&QV.on)) return;if(e.ctrlKey||e.metaKey||e.altKey) return;const a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT'||a.isContentEditable)) return;
+addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if(k!=='x') return;if(e.ctrlKey||e.metaKey||e.altKey) return;const a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT'||a.isContentEditable)) return;
  if(k==='x'){try{if(typeof VCB!=='undefined'&&VCB.buf) return;const T=Tools.list[App.tool];if(T&&T.last&&T.last.copy&&!QV.on) return;}catch(x){}}
  if(document.getElementById('arena')||document.querySelector('.modal-open,#ptdlg')) return;
  e.preventDefault();e.stopImmediatePropagation();try{snd();}catch(x){}qvToggle(k==='escape'?false:undefined);},true);
@@ -28319,6 +28319,85 @@ function gz3dFresh(){const old=GZ3D.cv;if(!old) return;const c=document.createEl
   try{return i0.apply(this,arguments);}catch(e){/* un lienzo perdido a medias: se rehace y se prueba otra vez */try{gz3dFresh();return i0.apply(this,arguments);}catch(e2){throw e2;}}};}
 /* si se ha rendido (por un fallo o por un lienzo perdido), vuelve a probar cada poco */
 setInterval(()=>{try{if(GZ3D.bad){GZ3D.bad=false;GZ3D.key='';if(GZ3D.gl&&GZ3D.gl.isContextLost&&GZ3D.gl.isContextLost()){GZ3D.gl=null;GZ3D.lost=true;}G3.gk='';}}catch(e){}},1500);
+
+/* ===================== v0.166.93 · DEFORMAR (TORSIÓN, ESTRECHAR, INCLINAR, CURVAR) UN GRUPO CON GRUPOS DENTRO =====================
+   Antes, sobre un grupo con grupos dentro (el robot) no se deformaba nada y además se deshacía el grupo exterior.
+   Ahora se deforma todo el conjunto como una sola pieza y se conserva la estructura: cada grupo de dentro se hace único
+   (para no tocar sus copias de fuera) y su geometría se deforma en su sitio, con la caja de todo el conjunto. */
+(function(){const P=Model.prototype,d0=P.deformObj;
+ const hasNested=(m,did,seen)=>{const d=m.defs.get(did);if(!d) return false;if(d.model.ins.size) return true;return false;};
+ /* copia única de una definición (para no deformar otras copias que la usen) */
+ const uniqDef=(m,did)=>{const d=m.defs.get(did);if(!d) return did;if(m.defUses(did)<=1) return did;const mm=new Model();mm.fromJSON(JSON.parse(JSON.stringify(d.model.toJSON())));const nid=m.nid++;m.defs.set(nid,{...d,id:nid,model:mm});return nid;};
+ /* recorre el árbol: hace únicas las definiciones y apunta cada modelo con su matriz de mundo */
+ const walk=(m,inst,W,out)=>{inst.def=uniqDef(m,inst.def);const d=m.defs.get(inst.def);if(!d) return;const Wm=MX.mul(W,inst.m);if(d.model.f.size) out.push({model:d.model,W:Wm});for(const j of d.model.ins.values()) walk(m,j,Wm,out);};
+ const xf=(mdl,M)=>{for(const v of mdl.v.values()){const q=MX.ap(M,v);v.x=q.x;v.y=q.y;v.z=q.z;}mdl.rehash();mdl.renorm();};
+ P.deformObj=function(p){const ids=(p.i||[]).filter(id=>this.ins.has(id));if(!ids.length||!ids.some(id=>hasNested(this,this.ins.get(id).def))||(p.f&&p.f.length)) return d0.call(this,p);
+  const L=[];for(const id of ids) walk(this,this.ins.get(id),MX.I(),L);if(!L.length) return;
+  /* la caja de todo el conjunto, en el mundo */const ax=AXES[p.axis||'z'],others=['x','y','z'].filter(a=>a!==(p.axis||'z'));let h0=1e18,h1=-1e18;const cen=new V3();let n=0;
+  for(const it of L) for(const v of it.model.v.values()){const q=MX.ap(it.W,v),h=ax.x*q.x+ax.y*q.y+ax.z*q.z;h0=Math.min(h0,h);h1=Math.max(h1,h);cen.x+=q.x;cen.y+=q.y;cen.z+=q.z;n++;}if(!n) return;cen.multiplyScalar(1/n);
+  for(const it of L){const Wi=MX.inv(it.W);xf(it.model,it.W);try{it.model.deformObj({...p,i:[],f:[...it.model.f.keys()],e:[],_g:{h0,h1,cen:cen.clone()}});}catch(e){console.warn('deform anidado',e);}xf(it.model,Wi);it.model._lastI=null;}
+  try{for(const d of this.defs.values()) d.ver=(d.ver||0)+1;}catch(e){}this._lastI=ids[0];};})();
+
+/* ===================== v0.166.93 · DIBUJAR «SOBRE SUPERFICIE» EN UNA CARA PLANA =====================
+   Rectángulo, Círculo y Equidistancia «sobre superficie» en una cara plana no dibujaban nada y dejaban puntos sueltos:
+   el corte por la malla no hacía nada pero tampoco avisaba. Ahora, si el corte no crea ninguna línea, deshace sus puntos
+   sueltos y lo dice, y la herramienta dibuja como en una cara normal. */
+(function(){const P=Model.prototype,mc0=P.meshCut;if(!mc0) return;
+ P.meshCut=function(p){const v0=new Set(this.v.keys()),ne0=this.e.size;const r=mc0.apply(this,arguments);
+  if(this.e.size===ne0){/* no ha cortado nada: fuera los puntos sueltos que haya dejado */for(const id of [...this.v.keys()]){if(v0.has(id)) continue;let used=false;for(const e of this.e.values()) if(e.a===id||e.b===id){used=true;break;}if(!used) this.v.delete(id);}try{this.rehash();}catch(e){}this._mcFail=true;return false;}
+  return r;};})();
+/* Equidistancia sobre superficie en una zona plana: es la equidistancia normal de esa cara */
+{const so=Tools.list.soffset,d0=so.down;so.down=function(e){if(this.f==null){let F=null;if(Sel.f.size>1&&connectedFaces([...Sel.f])) F=[...Sel.f];else{const h=faceAt(e);if(h&&typeof h.tag==='number') F=onsRegion(h.tag);}
+  if(F&&F.length){const m=App.model,f0=m.f.get(F[0]);if(f0){const n=f0.normal,d=n.dot(m.pos(f0.loops[0][0]));const flat=F.every(id=>{const f=m.f.get(id);return f&&f.normal.dot(n)>0.99999&&f.loops.every(l=>l.every(v=>Math.abs(n.dot(m.pos(v))-d)<0.01));});
+   if(flat) return Tools.list.offset.down.call(this,e);}}}return d0.apply(this,arguments);};}
+/* en una cara plana, los puntos seguidos en línea recta sobran (un rectángulo son 4 esquinas, no 160 puntos) */
+function onsSimp(P){const Q=P.map(q=>q.clone?q.clone():new V3(q[0],q[1],q[2]));if(Q.length<4) return Q;let ch=true,g=0;while(ch&&g++<20){ch=false;for(let i=0;i<Q.length&&Q.length>3;i++){const a=Q[(i-1+Q.length)%Q.length],b=Q[i],c=Q[(i+1)%Q.length],u=b.clone().sub(a),w=c.clone().sub(b),lu=u.length(),lw=w.length();const dt=u.dot(w);if(lu<1e-6||lw<1e-6||(dt>0&&u.clone().cross(w).length()/(lu*lw)<5e-3)){Q.splice(i,1);i--;ch=true;}}}return Q;}
+
+/* ===================== v0.166.93 · CAZA DE FALLOS: GIZMO, CUATRO VISTAS, CARTELES, ESTRUCTURA ===================== */
+Object.assign(L,{stru_title:['Estructura','Estructura','Structure'],stru_prof:['Perfil','Perfil','Profile'],
+ gz_vcb_first:['Arrastra primero un tirador del gizmo y después escribe la medida exacta (distancia, grados o veces)','Arrossega primer un tirador del gizmo i després escriu la mesura exacta (distància, graus o vegades)','Drag a gizmo handle first, then type the exact value (distance, degrees or times)'],
+ gz_vcb_plane:['En un plano hay dos medidas: arrastra una flecha para escribir la distancia','En un pla hi ha dues mesures: arrossega una fletxa per a escriure la distància','A plane has two values: drag an arrow to type the distance']});
+/* ---- el giro sigue al ratón alrededor del aro (si el aro se ve de canto, vale el arrastre recto, como antes) ---- */
+function gzRotAng(g,e){const lin=((e.clientX-g.x)*g.tgx+(e.clientY-g.y)*g.tgy)/g.Rpx;
+ try{if(g._rs==null){const rx=g.x-g.cx,ry=g.y-g.cy,tl=Math.hypot(g.tgx,g.tgy),rl=Math.hypot(rx,ry),cr=(rx*g.tgy-ry*g.tgx)/((tl*rl)||1);
+   g._rs=(rl<8||Math.abs(cr)<0.3)?0:(cr>0?1:-1);g._pa=Math.atan2(ry,rx);g._acc=0;}
+  if(!g._rs) return lin;const rx=e.clientX-g.cx,ry=e.clientY-g.cy;if(Math.hypot(rx,ry)<6) return g._acc*g._rs;
+  const a1=Math.atan2(ry,rx);let d=a1-g._pa;while(d>Math.PI) d-=2*Math.PI;while(d<-Math.PI) d+=2*Math.PI;g._acc+=d;g._pa=a1;return g._acc*g._rs;}catch(x){return lin;}}
+/* ---- el gizmo no sale de su visor (ni tapa ni roba clics al panel de la derecha, ni a otra de las cuatro vistas) ---- */
+function gzClipRect(){if(QV.on&&QV.act!=null&&QV.P[QV.act]){const r0=cv.getBoundingClientRect(),r=qvRects()[QV.act];return {l:r0.left+r.x,t:r0.top+r.y,r:r0.left+r.x+r.w,b:r0.top+r.y+r.h};}
+ const r=cv.getBoundingClientRect();let L=r.left,T=r.top,Rr=r.right,B=r.bottom;
+ for(const id of ['tray','ltbpro']){const e=document.getElementById(id);if(!e||!e.offsetParent&&getComputedStyle(e).position!=='fixed') continue;const q=e.getBoundingClientRect();if(q.width<2||q.height<2) continue;if(getComputedStyle(e).visibility==='hidden') continue;
+  if(id==='tray'&&q.left<Rr&&q.right>Rr-2) Rr=Math.min(Rr,q.left);if(id==='ltbpro'&&q.right>L&&q.left<L+2) L=Math.max(L,q.right);}
+ return {l:L,t:T,r:Rr,b:B};}
+function gzClipApply(){const el=G3.el;if(!el) return;const c=gzClipRect();el.style.clipPath='';
+ for(const n of [el.querySelector('svg'),GZ3D.cv]){if(!n) continue;const b=n.getBoundingClientRect();if(b.width<1||b.height<1) continue;
+  const sx=b.width/(n.offsetWidth||b.width)||1,sy=b.height/(n.offsetHeight||b.height)||1;
+  const ins=`inset(${Math.max(0,(c.t-b.top)/sy)}px ${Math.max(0,(b.right-c.r)/sx)}px ${Math.max(0,(b.bottom-c.b)/sy)}px ${Math.max(0,(c.l-b.left)/sx)}px)`;if(n.style.clipPath!==ins) n.style.clipPath=ins;}}
+{const f0=gz3Frame;gz3Frame=function(){const o=f0.apply(this,arguments);try{gzClipApply();}catch(e){}return o;};}
+/* ---- «Medidas» con el gizmo: después de arrastrar un tirador se puede escribir la medida exacta ---- */
+{const T=Tools.list.gizmo3;T.noVcb=0;T.vcb=function(txt){const Lg=G3.lastG;if(!Lg||App.hist.u.length!==Lg.u){toast(t('gz_vcb_first'));return true;}
+  let M=null;const num=parseFloat(String(txt).trim().replace(',','.').replace(/[°º×x]/gi,''));
+  if(Lg.ty==='m'){const p=parseVCB(txt);if(p.bad||!p.nums.length) return false;const d=new V3(Lg.M[12],Lg.M[13],Lg.M[14]),sg=d.dot(Lg.ax)<0?-1:1,w=Lg.ax.clone().multiplyScalar(sg*Math.abs(p.nums[0]));M=MX.T(w.x,w.y,w.z);}
+  else if(Lg.ty==='r'){if(!isFinite(num)) return false;const a=(Lg.ang<0?-1:1)*Math.abs(num)*Math.PI/180;M=MX.about(MX.R(Lg.ax,a),Lg.C);}
+  else if(Lg.ty==='s'){if(!(num>0)) return false;M=gzScaleM(Lg.ax,num,Lg.C);}
+  else if(Lg.ty==='p'){toast(t('gz_vcb_plane'));return true;}
+  else{if(!(num>0)) return false;M=MX.about(MX.S(num,num,num),Lg.C);}
+  try{App.hist.undo();}catch(e){return false;}try{Sel.apply(Lg.sel,'replace');}catch(e){}G3.key='';try{gzReset();}catch(e){}
+  T.copy=Lg.copy;gzCommit(M,Lg.ty==='r');Lg.M=M;Lg.u=App.hist.u.length;if(Lg.ty==='r') Lg.ang=Lg.ang<0?-Math.abs(num):Math.abs(num);D();return true;};}
+/* ---- al salir de las cuatro vistas no se queda colgado el aviso de enganche («Punto final») ---- */
+{const tg=qvToggle;qvToggle=function(on){const o=tg.apply(this,arguments);if(!QV.on){try{Inf.cur=null;Inf.reset&&Inf.reset();}catch(e){}D();}return o;};}
+/* ---- Estructura: Esc cancela de verdad (antes el panel volvía a abrirse con lo que seguía elegido) ---- */
+addEventListener('keydown',e=>{if(e.key!=='Escape'||App.tool!=='struct') return;const T=Tools.list.struct;try{if(typeof VCB!=='undefined'&&VCB.buf) return;}catch(x){}if(!T||!T.busy()) return;
+ const a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')) return;e.preventDefault();e.stopImmediatePropagation();try{Sel.clear();}catch(x){}T.src=null;T.info=null;try{T.panel(false);}catch(x){}try{rebuildSel();}catch(x){}setHint();D();},true);
+/* ---- el cartel de la proyección (arriba a la derecha) nunca tapa otro cartel: si algo ocupa su sitio, baja ---- */
+function pbAvoid(){const view=document.getElementById('view'),pb=document.getElementById('projbadge'),vb=document.getElementById('viewbadge');if(!view||!pb) return;
+ const base=10;pb.style.setProperty('top',base+'px','important');if(vb) vb.style.setProperty('top',(base+28)+'px','important');if(!pb.offsetParent||getComputedStyle(pb).display==='none') return;
+ const vr=view.getBoundingClientRect(),W=innerWidth,H=innerHeight;let push=0;
+ for(let pass=0;pass<3;pass++){const r=pb.getBoundingClientRect();let mb=0;
+  for(const e of [...document.body.children,...view.children]){if(e===pb||e===vb||e===view||e.id==='cv'||e.id==='mid'||e.contains(pb)||e.id==='gz3'||e.id==='qv'||e.id==='tray'||e.id==='ltb') continue;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<0.05||(cs.position!=='absolute'&&cs.position!=='fixed')||cs.pointerEvents==='none'&&!e.textContent.trim()) continue;
+   const q=e.getBoundingClientRect();if(q.width<4||q.height<4||q.width>W*0.6&&q.height>H*0.6) continue;if(q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top&&q.top<vr.top+H*0.4) mb=Math.max(mb,q.bottom);}
+  if(!mb) break;push=mb-vr.top+6;pb.style.setProperty('top',push+'px','important');if(vb) vb.style.setProperty('top',(push+28)+'px','important');}}
+setInterval(()=>{try{pbAvoid();}catch(e){}},300);
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
