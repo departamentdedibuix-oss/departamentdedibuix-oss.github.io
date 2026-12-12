@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.93-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.94-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.93 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.94 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.93', APP='infoGEOMETRIA3D';
+const VERSION='0.166.94', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -16211,7 +16211,7 @@ const PANEL={
   const _L=LAB(),_lon=!!(_L&&_L.on&&_L.O);
   return `<div class="vfix"><div class="tsub">${t('projection')}</div>
   <div class="trow"><button class="tbtn sq conb${Nav.ortho?'':' on'}" data-tact="proj:0" data-tip-text="${t('tt_conic')}">${ICON.vConic}<span>${t('p_conic')}</span></button><button class="tbtn sq conb${Nav.ortho&&!OBL.m?' on':''}" data-tact="proj:1" data-tip-text="${t('tt_cyl')}">${ICON.ortho}<span>${t('p_cyl')}</span></button></div></div>
-  ${vsec('vis',1,t('views'),V.some(x=>x[0]===App.view)?t('v_'+App.view):'',false,`<div class="tgrid g3">${V.map(([v,i,k])=>`<button class="tbtn sq${App.view===v?' on':''}"${v==='iso'?' style="grid-column:1/-1"':''} data-tact="view:${v}" data-tip-text="<b>${t('v_'+v)}</b> <kbd>${k}</kbd>">${ICON[i]}<span>${t('v_'+v)}</span></button>`).join('')}<button class="tbtn sq${typeof QV!=='undefined'&&QV.on?' on':''}" style="grid-column:1/-1" data-tact="quad" data-tip-text="${t('tt_vquad')}">${ICON.vQuad}<span>${t('v_quad')}</span></button></div>`)}
+  ${vsec('vis',1,t('views'),V.some(x=>x[0]===App.view)?t('v_'+App.view):'',false,`<div class="tgrid g3">${V.map(([v,i,k])=>`<button class="tbtn sq${App.view===v?' on':''}"${v==='iso'?' style="grid-column:1/-1"':''} data-tact="view:${v}" data-tip-text="<b>${t('v_'+v)}</b> <kbd>${k}</kbd>">${ICON[i]}<span>${t('v_'+v)}</span></button>`).join('')}<button class="tbtn sq${qvIsOn()?' on':''}" style="grid-column:1/-1" data-tact="quad" data-tip-text="${t('tt_vquad')}">${ICON.vQuad}<span>${t('v_quad')}</span></button></div>`)}
   ${vsec('sis',1,t('p_sis'),'',!!(OBL.m||(CON.on&&CON.m)||_lon),vsec('die',2,t('p_die'),_lon?t('die_on'):'',_lon,`<div class="trow" style="align-items:center"><span class="diesub">${t('die_sub')}</span><button class="tbtn" style="flex:none;padding:3px 10px;font-size:12px" data-tact="lab:monge" data-tip-text="${t('tt_monge')}">ⓘ Monge</button></div>${LAB_SVG}${(()=>{const L=LAB(),on=!!(L&&L.on&&L.O),placing=App.tool==='labplace';
    const ck=(k,lab)=>`<label class="tchk"><input type="checkbox" data-tact="lab:${k}" ${labV(L||{},k)?'checked':''}>${t(lab)}</label>`;
    return `<div class="trow"><button class="tbtn${on||placing?' on':''}" data-tact="lab:on" data-tip-text="${t('tt_lab_on')}">${t(on?'lab_off':'lab_on')}</button>${on?`<button class="tbtn" data-tact="lab:place" data-tip-text="${t('tt_lab_place')}">${t('lab_place')}</button>`:(!placing&&L&&L.O?`<button class="tbtn" data-tact="lab:restore" data-tip-text="${t('tt_lab_restore')}">${t('lab_restore')}</button>`:'')}</div>`+(placing?`<p class="muted tnote">${t('lab_note0')}</p>`:'')+(on?`
@@ -20728,8 +20728,8 @@ const tipEl=$('#tip');let tipTm=null;
 document.addEventListener('pointerover',e=>{const el=e.target.closest('[data-tip],[data-tip-text]');clearTimeout(tipTm);tipEl.style.opacity=0;
  if(!el||e.pointerType==='touch') return;
  tipTm=setTimeout(()=>{tipEl.innerHTML=el.dataset.tipText||t(el.dataset.tip);const r=el.getBoundingClientRect();tipEl.style.opacity=1;
-  let x=r.left,y=r.bottom+8;const w=tipEl.offsetWidth,h=tipEl.offsetHeight;if(x+w>innerWidth-6) x=innerWidth-w-6;if(y+h>innerHeight-6) y=r.top-h-8;
-  if(el.closest('#tray')){x=r.left-w-10;y=r.top;}if(el.closest('#ltb')){x=r.right+10;y=r.top;}{const dd=el.closest('.dropdown,.secmenu');if(dd){const R2=dd.getBoundingClientRect();x=R2.right+8;y=r.top-4;if(x+w>innerWidth-6) x=R2.left-w-8;if(y+h>innerHeight-6) y=innerHeight-h-6;}}tipEl.style.left=Math.max(6,x)+'px';tipEl.style.top=Math.max(6,y)+'px';},450);});
+  let x=r.left,y=r.bottom+8;tipEl.style.maxWidth='';const w=tipEl.offsetWidth,h=tipEl.offsetHeight;if(x+w>innerWidth-6) x=innerWidth-w-6;if(y+h>innerHeight-6) y=r.top-h-8;
+  if(el.closest('#tray')){x=r.left-w-10;y=r.top;}if(el.closest('#ltb')||el.closest('#ltbpro')){let R=0;try{const lb=document.getElementById('ltb');if(lb){const q=lb.getBoundingClientRect();R=q.right;}const pr=typeof proR==='function'?proR():0;if(pr>R) R=pr;}catch(_){}if(!R) R=r.right;x=R+8;let h2=tipEl.offsetHeight;if(h2>innerHeight-12){tipEl.style.maxWidth=Math.min(480,innerWidth-x-8)+'px';h2=tipEl.offsetHeight;}y=r.top;if(y+h2>innerHeight-6) y=innerHeight-h2-6;}{const dd=el.closest('.dropdown,.secmenu');if(dd){const R2=dd.getBoundingClientRect();x=R2.right+8;y=r.top-4;if(x+w>innerWidth-6) x=R2.left-w-8;if(y+h>innerHeight-6) y=innerHeight-h-6;}}tipEl.style.left=Math.max(6,x)+'px';tipEl.style.top=Math.max(6,y)+'px';},450);});
 document.addEventListener('pointerdown',()=>{clearTimeout(tipTm);tipEl.style.opacity=0;});
 let gzTipShown=false;
 cv.addEventListener('pointermove',e=>{const g=gizmoHit(e.clientX,e.clientY);
@@ -26958,7 +26958,7 @@ function qvToggle(on,keepMax){if(on==null) on=!QV.on;if(on===QV.on) return;
  try{R('ui','quad:'+(on?1:0));}catch(e){}D();try{syncTbState();}catch(e){}}
 addEventListener('resize',()=>{if(QV.on){qvLayout();D();}});
 addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if(k!=='x') return;if(e.ctrlKey||e.metaKey||e.altKey) return;const a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT'||a.isContentEditable)) return;
- if(k==='x'){try{if(typeof VCB!=='undefined'&&VCB.buf) return;const T=Tools.list[App.tool];if(T&&T.last&&T.last.copy&&!QV.on) return;}catch(x){}}
+ if(k==='x'){try{if(typeof VCB!=='undefined'&&VCB.buf) return;const T=Tools.list[App.tool];if(T&&T.last&&T.last.copy) return;}catch(x){}}
  if(document.getElementById('arena')||document.querySelector('.modal-open,#ptdlg')) return;
  e.preventDefault();e.stopImmediatePropagation();try{snd();}catch(x){}qvToggle(k==='escape'?false:undefined);},true);
 
@@ -28329,14 +28329,15 @@ setInterval(()=>{try{if(GZ3D.bad){GZ3D.bad=false;GZ3D.key='';if(GZ3D.gl&&GZ3D.gl
  /* copia única de una definición (para no deformar otras copias que la usen) */
  const uniqDef=(m,did)=>{const d=m.defs.get(did);if(!d) return did;if(m.defUses(did)<=1) return did;const mm=new Model();mm.fromJSON(JSON.parse(JSON.stringify(d.model.toJSON())));const nid=m.nid++;m.defs.set(nid,{...d,id:nid,model:mm});return nid;};
  /* recorre el árbol: hace únicas las definiciones y apunta cada modelo con su matriz de mundo */
- const walk=(m,inst,W,out)=>{inst.def=uniqDef(m,inst.def);const d=m.defs.get(inst.def);if(!d) return;const Wm=MX.mul(W,inst.m);if(d.model.f.size) out.push({model:d.model,W:Wm});for(const j of d.model.ins.values()) walk(m,j,Wm,out);};
+ const walk=(m,inst,W,out)=>{inst.def=uniqDef(m,inst.def);if(m._pvCopy&&!m._pvCopy.has(inst.def)){const d0=m.defs.get(inst.def);if(d0){const mm=new Model();mm.fromJSON(JSON.parse(JSON.stringify(d0.model.toJSON())));m.defs.set(inst.def,{...d0,model:mm});m._pvCopy.add(inst.def);}}const d=m.defs.get(inst.def);if(!d) return;const Wm=MX.mul(W,inst.m);if(d.model.f.size) out.push({model:d.model,W:Wm});for(const j of d.model.ins.values()) walk(m,j,Wm,out);};
  const xf=(mdl,M)=>{for(const v of mdl.v.values()){const q=MX.ap(M,v);v.x=q.x;v.y=q.y;v.z=q.z;}mdl.rehash();mdl.renorm();};
  P.deformObj=function(p){const ids=(p.i||[]).filter(id=>this.ins.has(id));if(!ids.length||!ids.some(id=>hasNested(this,this.ins.get(id).def))||(p.f&&p.f.length)) return d0.call(this,p);
+  if(this!==App.model&&(this.defs===App.model.defs||this._noGC||this._live)){this.defs=new Map(this.defs);this._pvCopy=new Set();}
   const L=[];for(const id of ids) walk(this,this.ins.get(id),MX.I(),L);if(!L.length) return;
   /* la caja de todo el conjunto, en el mundo */const ax=AXES[p.axis||'z'],others=['x','y','z'].filter(a=>a!==(p.axis||'z'));let h0=1e18,h1=-1e18;const cen=new V3();let n=0;
   for(const it of L) for(const v of it.model.v.values()){const q=MX.ap(it.W,v),h=ax.x*q.x+ax.y*q.y+ax.z*q.z;h0=Math.min(h0,h);h1=Math.max(h1,h);cen.x+=q.x;cen.y+=q.y;cen.z+=q.z;n++;}if(!n) return;cen.multiplyScalar(1/n);
   for(const it of L){const Wi=MX.inv(it.W);xf(it.model,it.W);try{it.model.deformObj({...p,i:[],f:[...it.model.f.keys()],e:[],_g:{h0,h1,cen:cen.clone()}});}catch(e){console.warn('deform anidado',e);}xf(it.model,Wi);it.model._lastI=null;}
-  try{for(const d of this.defs.values()) d.ver=(d.ver||0)+1;}catch(e){}this._lastI=ids[0];};})();
+  try{if(this._pvCopy){for(const k of this._pvCopy){const d=this.defs.get(k);if(d) d.ver=(d.ver||0)+1;}this._pvCopy=null;}else for(const d of this.defs.values()) d.ver=(d.ver||0)+1;}catch(e){}this._lastI=ids[0];};})();
 
 /* ===================== v0.166.93 · DIBUJAR «SOBRE SUPERFICIE» EN UNA CARA PLANA =====================
    Rectángulo, Círculo y Equidistancia «sobre superficie» en una cara plana no dibujaban nada y dejaban puntos sueltos:
@@ -28377,8 +28378,8 @@ function gzClipApply(){const el=G3.el;if(!el) return;const c=gzClipRect();el.sty
 /* ---- «Medidas» con el gizmo: después de arrastrar un tirador se puede escribir la medida exacta ---- */
 {const T=Tools.list.gizmo3;T.noVcb=0;T.vcb=function(txt){const Lg=G3.lastG;if(!Lg||App.hist.u.length!==Lg.u){toast(t('gz_vcb_first'));return true;}
   let M=null;const num=parseFloat(String(txt).trim().replace(',','.').replace(/[°º×x]/gi,''));
-  if(Lg.ty==='m'){const p=parseVCB(txt);if(p.bad||!p.nums.length) return false;const d=new V3(Lg.M[12],Lg.M[13],Lg.M[14]),sg=d.dot(Lg.ax)<0?-1:1,w=Lg.ax.clone().multiplyScalar(sg*Math.abs(p.nums[0]));M=MX.T(w.x,w.y,w.z);}
-  else if(Lg.ty==='r'){if(!isFinite(num)) return false;const a=(Lg.ang<0?-1:1)*Math.abs(num)*Math.PI/180;M=MX.about(MX.R(Lg.ax,a),Lg.C);}
+  if(Lg.ty==='m'){const p=parseVCB(txt);if(p.bad||!p.nums.length) return false;const d=new V3(Lg.M[12],Lg.M[13],Lg.M[14]),sg=(d.dot(Lg.ax)<0?-1:1)*(p.nums[0]<0?-1:1),w=Lg.ax.clone().multiplyScalar(sg*Math.abs(p.nums[0]));M=MX.T(w.x,w.y,w.z);}
+  else if(Lg.ty==='r'){if(!isFinite(num)) return false;const a=(Lg.ang<0?-1:1)*(num<0?-1:1)*Math.abs(num)*Math.PI/180;M=MX.about(MX.R(Lg.ax,a),Lg.C);}
   else if(Lg.ty==='s'){if(!(num>0)) return false;M=gzScaleM(Lg.ax,num,Lg.C);}
   else if(Lg.ty==='p'){toast(t('gz_vcb_plane'));return true;}
   else{if(!(num>0)) return false;M=MX.about(MX.S(num,num,num),Lg.C);}
@@ -28399,6 +28400,16 @@ function pbAvoid(){const view=document.getElementById('view'),pb=document.getEle
   if(!mb) break;push=mb-vr.top+6;pb.style.setProperty('top',push+'px','important');if(vb) vb.style.setProperty('top',(push+28)+'px','important');}}
 setInterval(()=>{try{pbAvoid();}catch(e){}},300);
 
+/* ===================== v0.166.94 · DEFORMAR: SOLO PIEZAS SUELTAS O GRUPOS SENCILLOS =====================
+   Torsión, Estrechar, Curvar e Inclinar no actúan sobre un grupo que lleva otros grupos dentro: se avisa y no se toca nada. */
+Object.assign(L,{toast_def_nested:['Este grupo tiene otros grupos dentro y no se puede deformar. Desagrúpalo (o entra en él con doble clic) y deforma las piezas por separado.','Aquest grup té altres grups dins i no es pot deformar. Desagrupa\'l (o entra-hi amb doble clic) i deforma les peces per separat.','This group contains other groups and can\'t be deformed. Ungroup it (or double-click to enter it) and deform the parts separately.']});
+function defNestedSel(){try{const m=App.model;for(const id of Sel.i){const ins=m.ins.get(id);if(!ins) continue;const d=(m.defs||App.root&&App.root.defs||new Map()).get(ins.def);if(d&&d.model&&d.model.ins&&d.model.ins.size) return true;}}catch(e){}return false;}
+for(const k of ['twist','taper','bend','shear']){const T=Tools.list[k];if(!T) continue;const d0=T.down,v0=T.vcb;
+ T.down=function(e){if(!this.on&&Sel.size()&&defNestedSel()){toast(t('toast_def_nested'));try{snd('lo');}catch(x){}return null;}
+  const r=d0.apply(this,arguments);if(r==='start'&&defNestedSel()){this.on=false;try{this.start();}catch(x){}clearPreview();toast(t('toast_def_nested'));try{snd('lo');}catch(x){}setHint();D();return null;}return r;};
+ if(v0) T.vcb=function(txt){if(Sel.size()&&defNestedSel()){toast(t('toast_def_nested'));try{snd('lo');}catch(x){}return true;}return v0.apply(this,arguments);};}
+
+function qvIsOn(){try{return !!QV.on;}catch(e){return false;}}
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
