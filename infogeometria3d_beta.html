@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.90-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.91-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.90 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.91 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.90', APP='infoGEOMETRIA3D';
+const VERSION='0.166.91', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -9905,7 +9905,7 @@ function blPanel(){const w=blEl(),n=BL.O.length,op=BL.op,tip=s=>String(s).replac
   else h+=`<div class="row"><i class="sw o"></i><span class="mut">${t('bl_orig')} · ${t('bl_n').replace('{n}',n)}</span></div>`;
   h+=BL.ok?`<div class="mut">${t('bl_prev')}</div>`:`<div class="bad">${t('bl_bad')}</div>`;}
  h+=`</div><div class="ft"><button data-bl="x">${t('bl_cancel')}</button><button class="ap${BL.ok&&n>=2?'':' dis'}" data-bl="ap" data-tip-text="${t('bl_apply')} · Intro">${t('bl_apply')}</button></div>`;
- w.innerHTML=h;w.style.display='block';if(BL.x==null){const r=cv.getBoundingClientRect();BL.x=r.left+14;BL.y=r.top+48;}w.style.left=BL.x+'px';w.style.top=BL.y+'px';}
+ w.innerHTML=h;w.style.display='block';if(BL.x==null){const r=cv.getBoundingClientRect();BL.x=Math.max(r.left,proR())+14;BL.y=r.top+48;}else if(proR()&&BL.x<proR()+4){BL.x=proR()+14;}w.style.left=BL.x+'px';w.style.top=BL.y+'px';}
 Tools.list.bool={vcbKey:'measures',noVcb:1,start(){Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return false;},
  down(e,inf){Inf.cur=null;const pv=App.preview;if(pv){App.preview=null;rebuildModel();}let h=null;try{h=pickEntity(e.clientX,e.clientY);}catch(x){}
   if(h){let o=null;if(h.t==='i') o={i:[h.id],f:[],e:[]};else{try{const c=connectedOf(h);Sel.apply({e:c.e||[],f:c.f||[]},'replace');groupLoose();if(Sel.i.size) o={i:[[...Sel.i][0]],f:[],e:[]};}catch(x){console.warn(x);}}
@@ -16465,7 +16465,7 @@ function polyChip(){let el=$('#polyN');if(polyChip.last!==App.tool){polyChip.las
  const N=Tools.list.polygon.N,pg=Array.from({length:Math.min(N,24)},(_,i)=>{const a=-Math.PI/2+2*Math.PI*i/Math.min(N,24);return (12+8.6*Math.cos(a)).toFixed(2)+' '+(12+8.6*Math.sin(a)).toFixed(2);}).join('L');
  const h=`<button class="btn" data-pn="-1" data-tip-text="${t('poly_less')}"><svg viewBox="0 0 24 24"><path d="M6 12h12" stroke-width="2.4"/></svg></button><span class="pn" data-tip-text="${t('poly_tip')}"><svg viewBox="0 0 24 24"><path class="i-f i-b" stroke-width="1.6" d="M${pg}z"/></svg><b>${N}</b><small>${t('poly_sides')}</small></span><button class="btn" data-pn="1" data-tip-text="${t('poly_more')}"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12" stroke-width="2.4"/></svg></button><button class="btn pnok" data-pnok="1" data-tip-text="${t('poly_ok')}" style="margin-left:4px;color:#fff;background:#2f6fd0;border-radius:9px"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
  if(el._h!==h){el.innerHTML=h;el._h=h;}el.style.display='flex';
- {const b=[...document.querySelectorAll('#ltb [data-tool="polygon"]')].find(x=>x.offsetParent!==null);if(b){const r=b.getBoundingClientRect();el.style.position='fixed';el.style.transform='none';el.style.left=Math.round(r.right+10)+'px';el.style.top=Math.round(r.top+r.height/2-el.offsetHeight/2)+'px';el.style.zIndex=60;}else{el.style.position='fixed';const rv=$('#view').getBoundingClientRect();el.style.transform='translateX(-50%)';el.style.left=Math.round(rv.left+rv.width/2)+'px';el.style.top=Math.round(rv.top+10)+'px';el.style.zIndex=60;}}}
+ {const b=[...document.querySelectorAll('#ltb [data-tool="polygon"]')].find(x=>x.offsetParent!==null);if(b){const r=b.getBoundingClientRect();el.style.position='fixed';el.style.transform='none';el.style.left=Math.round(Math.max(r.right,proR())+10)+'px';el.style.top=Math.round(r.top+r.height/2-el.offsetHeight/2)+'px';el.style.zIndex=60;}else{el.style.position='fixed';const rv=$('#view').getBoundingClientRect();el.style.transform='translateX(-50%)';el.style.left=Math.round(rv.left+rv.width/2)+'px';el.style.top=Math.round(rv.top+10)+'px';el.style.zIndex=60;}}}
 {const _sh=setHint;setHint=function(){const r=_sh.apply(this,arguments);try{polyChip();}catch(e){}return r;};}
 
 /* ============ ANOTAR (rótulo con flecha) y TEXTO 3D ============ */
@@ -27143,7 +27143,7 @@ Object.assign(L,{gzn_t:['Selecciona la pieza que quieres transformar','Seleccion
 const GZN={el:null,on:false,lang:''};
 function gznWant(){try{if(App.tool!=='gizmo3'||App.mode!=='edit'||App.preview) return false;if(document.body.classList.contains('qvon')) return false;if(Sel.size()) return false;if(typeof secGz==='function'&&secGz()) return false;if(typeof ffdGz==='function'&&ffdGz()) return false;return true;}catch(e){return false;}}
 function gznPulse(){const el=GZN.el;if(!el||!GZN.on) return;el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse');}
-function gznPlace(){const el=GZN.el;if(!el) return;let y=10;try{const v=$('#view').getBoundingClientRect();for(const id of ['projbadge','viewbadge']){const b=document.getElementById(id);if(!b||!b.offsetParent) continue;const cs=getComputedStyle(b);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<0.05) continue;const r=b.getBoundingClientRect();if(r.left-v.left<200) y=Math.max(y,r.bottom-v.top+8);}}catch(e){}el.style.top=y+'px';}
+function gznPlace(){const el=GZN.el;if(!el) return;let y=10;try{const v=$('#view').getBoundingClientRect();for(const id of ['projbadge','viewbadge','qvgo','sctabs']){const b=document.getElementById(id);if(!b||!b.offsetParent) continue;const cs=getComputedStyle(b);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<0.05) continue;const r=b.getBoundingClientRect();if(r.left-v.left<200) y=Math.max(y,r.bottom-v.top+8);}}catch(e){}el.style.top=y+'px';}
 (function gznLoop(){requestAnimationFrame(gznLoop);try{const w=gznWant();if(w===GZN.on&&(!w||GZN.lang===S.lang)) return;GZN.on=w;
  if(!GZN.el){const d=document.createElement('div');d.id='gznote';($('#view')||document.body).appendChild(d);GZN.el=d;}
  const el=GZN.el;if(!w){el.style.display='none';return;}GZN.lang=S.lang;el.innerHTML=`<span class="gi">${ICON.t_gizmo3||''}</span><kbd>W</kbd><span><b>${t('gzn_t')}</b><small>${t('gzn_s')}</small></span>`;el.style.display='flex';gznPlace();gznPulse();}catch(e){}})();
@@ -28128,7 +28128,7 @@ function qvActMark(){const el=QV.el;if(!el) return;el.querySelectorAll('.qp').fo
 Object.assign(L,{qv_rest_tt:['<b>Restaurar</b><br>Las cuatro vistas vuelven a ser iguales y alzado, planta y perfil se encajan: mismo zoom y alineados.<br><kbd>doble clic en el cruce</kbd> solo iguala los tamaños','<b>Restaurar</b><br>Les quatre vistes tornen a ser iguals i alçat, planta i perfil s’encaixen: mateix zoom i alineats.<br><kbd>doble clic en el creuament</kbd> només iguala les grandàries','<b>Restore</b><br>The four views become equal again and front, top and side line up: same zoom, aligned.<br><kbd>double-click on the crossing</kbd> only evens the sizes'],
  qv_go:['<b>Cuatro vistas</b> <kbd>X</kbd><br>Alzado, planta, perfil y el visor en perspectiva a la vez; se trabaja en cualquiera de ellas.','<b>Quatre vistes</b> <kbd>X</kbd><br>Alçat, planta, perfil i el visor en perspectiva alhora; es treballa en qualsevol d’elles.','<b>Four views</b> <kbd>X</kbd><br>Front, top, side and the perspective view at once; you can work in any of them.']});
 {const b0=qvBuild;qvBuild=function(){const o=b0.apply(this,arguments);try{const el=QV.el;el.querySelectorAll('.qp').forEach((p,i)=>{const m=p.querySelector('.qm');if(!m||m.parentElement.classList.contains('qbt')) return;const w=document.createElement('div');w.className='qbt';m.before(w);w.appendChild(m);
-   if(QV.P[i].k==='3d'){w.insertAdjacentHTML('beforeend',`<button type="button" class="qm" data-qa="rest" data-tip-text="${t('qv_rest_tt')}">${ICON.restore||''}</button><button type="button" class="qm" data-qa="exit" data-tip-text="${t('qv_exit_tt')}">${ICON.close||''}</button>`);}});}catch(e){console.warn(e);}return o;};}
+   {w.insertAdjacentHTML('beforeend',`<button type="button" class="qm" data-qa="rest" data-tip-text="${t('qv_rest_tt')}">${ICON.restore||''}</button><button type="button" class="qm" data-qa="exit" data-tip-text="${t('qv_exit_tt')}">${ICON.close||''}</button>`);}});}catch(e){console.warn(e);}return o;};}
 (()=>{const st=document.createElement('style');st.textContent=`#qv .qp .qbt{position:absolute;left:var(--ql,120px);top:3px;display:flex;gap:4px}
 #qv .qp .qbt .qm{position:relative;left:auto;top:auto}
 #qv .qp .qbt .qm.pop{animation:qvpop .18s}@keyframes qvpop{50%{transform:scale(.86)}}
@@ -28136,15 +28136,6 @@ Object.assign(L,{qv_rest_tt:['<b>Restaurar</b><br>Las cuatro vistas vuelven a se
 #qvgo{position:fixed;z-index:21;width:28px;height:28px;border-radius:8px;display:none;align-items:center;justify-content:center;background:rgba(30,31,35,.72);color:#e9eaee;cursor:pointer;border:0;padding:0;transition:transform .08s,background .12s}
 #qvgo:hover{background:#ff9127;color:#1a1a1a}#qvgo:active{transform:scale(.88)}#qvgo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 body.light #qvgo{background:rgba(255,255,255,.85);color:#1d2530}body.light #qvgo:hover{background:#ff9127}`;document.head.appendChild(st);})();
-/* en el visor normal, un botón para entrar en las cuatro vistas (lo mismo que la X) */
-function qvGoPlace(){let b=document.getElementById('qvgo');if(!b){b=document.createElement('button');b.id='qvgo';b.type='button';b.innerHTML=ICON.vQuad||'';b.dataset.tipText=t('qv_go');
-  b.addEventListener('click',e=>{e.stopPropagation();try{snd();}catch(x){}qvToggle(true);});for(const n of ['pointerdown','mousedown','wheel']) b.addEventListener(n,e=>e.stopPropagation());document.body.appendChild(b);}
- const show=!QV.on&&App.mode==='edit'&&!document.getElementById('arena')&&!document.body.classList.contains('playing')&&cv.clientWidth>200;
- if(!show){if(b.style.display!=='none') b.style.display='none';return;}
- const r0=cv.getBoundingClientRect(),A=qvArea(),dg=document.getElementById('diagRow');let x=r0.left+A.x+A.w-28-12,y=r0.top+A.y+10;
- if(dg&&dg.offsetParent){const d=dg.getBoundingClientRect();if(d.width>0&&d.top<r0.top+60){x=d.left-28-8;y=d.top+1;}}
- b.style.left=Math.round(x)+'px';b.style.top=Math.round(y)+'px';if(b.style.display!=='flex') b.style.display='flex';}
-setInterval(()=>{try{qvGoPlace();}catch(e){}},300);
 /* ejes de alzado, planta y perfil: un pelín más pequeños y finos, con las letras más separadas de las flechas */
 qvGizmo=function(k){const q=qvQ(k),R=new V3(1,0,0).applyQuaternion(q),U=new V3(0,1,0).applyQuaternion(q),AX=[['X',new V3(1,0,0),'#e5534b'],['Y',new V3(0,1,0),'#4caf50'],['Z',new V3(0,0,1),'#3d8bfd']];let o='';
  for(const [n,v,c] of AX){const sx=v.dot(R),sy=v.dot(U);if(Math.hypot(sx,sy)<0.5) continue;const L1=16,x2=32+sx*L1,y2=32-sy*L1,ang=Math.atan2(-sy,sx),hx=x2+Math.cos(ang)*5,hy=y2+Math.sin(ang)*5,pa=ang+2.6,pb=ang-2.6;
@@ -28154,6 +28145,57 @@ qvGizmo=function(k){const q=qvQ(k),R=new V3(1,0,0).applyQuaternion(q),U=new V3(0
  return `<svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="2.6" fill="#e9eaee"/>${o}</svg>`;};
 /* la chuleta de ratón de las cuatro vistas ya no sale: se navega igual que en el visor */
 (()=>{const st=document.createElement('style');st.textContent='#qv .qdni{display:none!important}';document.head.appendChild(st);})();
+
+/* ===================== v0.166.91 · BARRA PRO SIN TAPAR AVISOS · ICONO DE CUATRO VISTAS ARRIBA A LA IZQUIERDA · CABECERAS DE LAS VISTAS =====================
+   · Con la barra pro abierta, los avisos de arriba a la izquierda (el del gizmo W, las pestañas de escenas, el registro de órdenes) se apartan a su derecha, como ya hacían el cartel de proyección y la barra de estado.
+   · El icono de las cuatro vistas va arriba a la izquierda del visor (con la vista ampliada desde las cuatro, vuelve a ellas); las escenas, a su derecha.
+   · En las cuatro vistas: el nombre de cada vista, centrado arriba; a la izquierda, siempre, Ampliar, Restaurar y Salir (en las cuatro). */
+function qvGoPlace(){const view=document.getElementById('view');if(!view) return;let b=document.getElementById('qvgo');
+ if(!b){b=document.createElement('button');b.id='qvgo';b.type='button';b.innerHTML=ICON.vQuad||'';b.dataset.tipText=t('qv_go');
+  b.addEventListener('click',e=>{e.stopPropagation();try{snd();}catch(x){}b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');qvToggle(true);});for(const n of ['pointerdown','mousedown','pointerup','wheel','dblclick']) b.addEventListener(n,e=>e.stopPropagation());view.appendChild(b);}
+ const show=!QV.on&&App.mode==='edit'&&!document.getElementById('arena')&&!document.body.classList.contains('playing');
+ view.classList.toggle('hasqvgo',show);const d=show?'flex':'none';if(b.style.display!==d) b.style.display=d;}
+setInterval(()=>{try{qvGoPlace();}catch(e){}},250);setTimeout(()=>{try{qvGoPlace();}catch(e){}},50);
+(()=>{const st=document.createElement('style');st.textContent=`
+#view>#qvgo{position:absolute;left:12px;top:8px;z-index:6;width:28px;height:28px;border-radius:8px;display:none;align-items:center;justify-content:center;background:rgba(30,31,35,.72);color:#e9eaee;cursor:pointer;border:0;padding:0;transition:left .22s cubic-bezier(.3,.7,.3,1),background .12s}
+#view>#qvgo:hover{background:#ff9127;color:#1a1a1a}#view>#qvgo.pop{animation:qvpop .18s}#view>#qvgo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.light #view>#qvgo{background:rgba(255,255,255,.88);color:#1d2530;box-shadow:0 0 0 1px #c9d4e4}body.light #view>#qvgo:hover{background:#ff9127}
+/* lo de arriba a la izquierda, a la derecha del icono */
+#view.hasqvgo>#sctabs,#view.hasqvgo>#projbadge,#view.hasqvgo>#viewbadge{left:48px}
+#view>#sctabs,#view>#gznote,#view>#cmdlog{transition:left .22s cubic-bezier(.3,.7,.3,1)}
+/* barra pro abierta: nada se queda debajo */
+#mid:has(#ltb.pro)>#view>#qvgo{left:calc(12px + 98px*var(--uiz))}
+#mid:has(#ltb.pro)>#view>#gznote,#mid:has(#ltb.pro)>#view>#sctabs{left:calc(12px + 98px*var(--uiz))}
+#mid:has(#ltb.pro)>#view>#cmdlog{left:calc(8px + 98px*var(--uiz))}
+#mid:has(#ltb.pro)>#view.hasqvgo>#sctabs,#mid:has(#ltb.pro)>#view.hasqvgo>#projbadge,#mid:has(#ltb.pro)>#view.hasqvgo>#viewbadge{left:calc(48px + 98px*var(--uiz))}
+/* cabeceras de las cuatro vistas: el nombre centrado; los botones a la izquierda */
+#qv .qp .ql{left:50%;transform:translateX(-50%);top:9px;white-space:nowrap}
+#qv .qp .qbt{left:6px;top:4px}`;document.head.appendChild(st);})();
+/* ---- la barra pro abierta no tapa nada: además de los avisos conocidos, cualquier cartel del visor que quede debajo se aparta a su derecha ---- */
+const PROSH={skip:new Set(['cv','veil','ov','refwin','tlrvw','status','qvgo','projbadge','viewbadge','keycast','tlrleg','gznote','sctabs','cmdlog','diagRow','fpsMeter','inflegend'])};
+function proGuard(){const ltb=document.getElementById('ltb'),view=document.getElementById('view');if(!ltb||!view) return;const on=ltb.classList.contains('pro');
+ const kids=view.children;if(!on){for(const e of view.querySelectorAll(':scope>.proshift')) e.classList.remove('proshift');return;}
+ const pp=document.getElementById('ltbpro');if(!pp) return;const pr=pp.getBoundingClientRect(),x0=pr.left,x1=pr.right,vr=view.getBoundingClientRect(),sh=x1-x0;if(!(sh>10)) return;
+ for(const e of kids){if(!e.id&&!e.className) continue;if(PROSH.skip.has(e.id)) continue;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||(cs.position!=='absolute'&&cs.position!=='fixed')) continue;
+  const r=e.getBoundingClientRect();if(r.width<4||r.height<4) {e.classList.remove('proshift');continue;}if(r.width>vr.width*0.6) continue;
+  const left=e.classList.contains('proshift')?r.left-sh:r.left;const cover=left<x1-2&&left+r.width>x0+2&&r.bottom>vr.top&&r.top<vr.bottom;e.classList.toggle('proshift',cover);}}
+setInterval(()=>{try{proGuard();}catch(e){}},300);
+(()=>{const st=document.createElement('style');st.textContent=`
+#view>.proshift{translate:calc(98px*var(--uiz)) 0;transition:translate .22s cubic-bezier(.3,.7,.3,1)}
+#mid:has(#ltb.pro)>#view>#secpanel,#mid:has(#ltb.pro)>#view>#mecpanel{left:calc(12px + 98px*var(--uiz))}
+#mid:has(#ltb.pro)>#view>#aerleg{left:calc(58px + 98px*var(--uiz))}
+body:has(#ltb.pro) #tutCard:not([style*="left:"]){left:calc(96px + 98px*var(--uiz))}
+/* el cartel de la proyección (y el de la vista) pasan arriba a la derecha; los medidores del profesor, abajo a la derecha */
+#mid>#view>#projbadge,#mid>#view>#viewbadge{left:auto!important;right:12px;transition:right .22s cubic-bezier(.3,.7,.3,1),opacity .3s}
+#mid>#view>#projbadge{top:10px!important}#mid>#view>#viewbadge{top:38px!important}
+#mid>#view>#diagRow,#mid>#view>#fpsMeter{top:auto!important;right:auto!important;left:12px!important;transition:left .22s cubic-bezier(.3,.7,.3,1)}#mid>#view>#diagRow{bottom:64px!important}#mid>#view>#fpsMeter{bottom:98px!important}
+#mid:has(#ltb.pro)>#view>#diagRow,#mid:has(#ltb.pro)>#view>#fpsMeter{left:calc(12px + 98px*var(--uiz))!important}
+@media (min-width:761px){#mid:has(#tray.open)>#view>#diagRow,#mid:has(#tray.open)>#view>#fpsMeter{right:auto!important}#mid>#view>#projbadge,#mid>#view>#viewbadge{right:calc(60px*var(--uiz) + 12px)}#mid:has(#tray.open)>#view>#projbadge,#mid:has(#tray.open)>#view>#viewbadge{right:calc(60px*var(--uiz) + 288px)}}`;document.head.appendChild(st);})();
+/* ventanas y desplegables fuera del visor (número de lados del polígono, booleana, mesa de mecanizado): se colocan a la derecha de la barra pro si está abierta */
+function proR(){try{const l=document.getElementById('ltb'),p=document.getElementById('ltbpro');if(l&&p&&l.classList.contains('pro')){const r=p.getBoundingClientRect();if(r.width>10) return r.right;}}catch(e){}return 0;}
+{const mp0=mwPlace;mwPlace=function(){const o=mp0.apply(this,arguments);try{const el=MW.el,pr=proR();if(el&&pr){const l=parseFloat(el.style.left)||0;if(l<pr+10){const w=parseFloat(el.style.width)||0,d=pr+10-l;el.style.left=(pr+10)+'px';if(w) el.style.width=Math.max(560,w-d)+'px';}}}catch(e){}return o;};}
+/* al abrir o cerrar la barra pro con la mesa abierta, se recoloca */
+{const sp0=setPro;setPro=function(){const o=sp0.apply(this,arguments);setTimeout(()=>{try{if(MW.el&&MW.el.style.display!=='none'){mwPlace();mwDraw();}}catch(e){}try{polyChip();}catch(e){}},260);return o;};}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
