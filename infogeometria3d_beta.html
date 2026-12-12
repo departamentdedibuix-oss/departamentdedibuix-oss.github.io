@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.85-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.86-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.85 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.86 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.85', APP='infoGEOMETRIA3D';
+const VERSION='0.166.86', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -27872,6 +27872,92 @@ mcPanel=function(){return mwRender();};
 {const _c=mcClose;mcClose=function(){if(MW.el) MW.el.style.display='none';MW.sel.clear();MW.selJ=null;return _c.apply(this,arguments);};}
 {const _o=mcOpen;mcOpen=async function(iid){if(MEC.prm){MEC.prm.H=MEC.prm.H||150;}const r=await _o.apply(this,arguments);return r;};}
 
+
+/* ===================== v0.166.86 · MESA DE MECANIZADO: ESQUEMA VECTORIAL (RÁPIDO) =====================
+   Los pasos 1 y 2 ya no dibujan miles de triángulos en cada movimiento: cada pieza es una silueta plana vectorial
+   (su contorno en alzado o perfil, con sus huecos), que se calcula una vez por vista. Elegir, apartar y agrupar
+   solo mueve trazos. El paso 3 (bandeja) sigue igual. */
+const MWV={key:'',parts:null,svg:null};
+/* silueta de una pieza: los triángulos proyectados se pintan en una rejilla y se saca su contorno (cuadrados que marchan) */
+function mwSil(tris2,cell){let x0=1e18,y0=1e18,x1=-1e18,y1=-1e18;for(const t of tris2) for(const p of t){if(p[0]<x0)x0=p[0];if(p[1]<y0)y0=p[1];if(p[0]>x1)x1=p[0];if(p[1]>y1)y1=p[1];}
+ if(!(x1>x0)||!(y1>y0)) return {d:'',bb:[x0,y0,x1,y1]};let c=cell;const mx=220;if((x1-x0)/c>mx) c=(x1-x0)/mx;if((y1-y0)/c>mx) c=(y1-y0)/mx;
+ const W=Math.ceil((x1-x0)/c)+3,H=Math.ceil((y1-y0)/c)+3,ox=x0-c,oy=y0-c,G=new Uint8Array(W*H);
+ for(const t of tris2){const a=t[0],b=t[1],d=t[2];const minx=Math.max(0,Math.floor((Math.min(a[0],b[0],d[0])-ox)/c)),maxx=Math.min(W-1,Math.ceil((Math.max(a[0],b[0],d[0])-ox)/c)),miny=Math.max(0,Math.floor((Math.min(a[1],b[1],d[1])-oy)/c)),maxy=Math.min(H-1,Math.ceil((Math.max(a[1],b[1],d[1])-oy)/c));
+  const ar=(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]);if(Math.abs(ar)<1e-18){continue;}const tol=-1e-9*Math.abs(ar);
+  for(let j=miny;j<=maxy;j++){const py=oy+j*c;for(let i=minx;i<=maxx;i++){const px=ox+i*c;const w0=((b[0]-px)*(d[1]-py)-(b[1]-py)*(d[0]-px))*Math.sign(ar),w1=((d[0]-px)*(a[1]-py)-(d[1]-py)*(a[0]-px))*Math.sign(ar),w2=((a[0]-px)*(b[1]-py)-(a[1]-py)*(b[0]-px))*Math.sign(ar);
+   if(w0>=tol&&w1>=tol&&w2>=tol) G[j*W+i]=1;}}
+  /* también los vértices (piezas muy finas) */for(const p of t){const i=Math.round((p[0]-ox)/c),j=Math.round((p[1]-oy)/c);if(i>=0&&j>=0&&i<W&&j<H) G[j*W+i]=1;}}
+ /* cuadrados que marchan: segmentos entre puntos medios de los lados */
+ const seg=new Map(),key=(x,y)=>x+','+y,add=(a,b)=>{const ka=key(a[0],a[1]);if(!seg.has(ka)) seg.set(ka,[]);seg.get(ka).push(b);};
+ const at=(i,j)=>(i<0||j<0||i>=W||j>=H)?0:G[j*W+i];
+ for(let j=-1;j<H;j++) for(let i=-1;i<W;i++){const v=at(i,j)|(at(i+1,j)<<1)|(at(i+1,j+1)<<2)|(at(i,j+1)<<3);if(v===0||v===15) continue;
+  /* puntos medios en coordenadas dobles: abajo (2i+1,2j) derecha (2i+2,2j+1) arriba (2i+1,2j+2) izquierda (2i,2j+1) */
+  const B=[2*i+1,2*j],R=[2*i+2,2*j+1],T=[2*i+1,2*j+2],Lf=[2*i,2*j+1];
+  const S={1:[[Lf,B]],2:[[B,R]],3:[[Lf,R]],4:[[R,T]],5:[[Lf,T],[R,B]],6:[[B,T]],7:[[Lf,T]],8:[[T,Lf]],9:[[T,B]],10:[[T,R],[B,Lf]],11:[[T,R]],12:[[R,Lf]],13:[[R,B]],14:[[B,Lf]]}[v];for(const [a,b] of S) add(a,b);}
+ /* unir segmentos en lazos */
+ const loops=[];for(const [k0,arr] of seg){while(arr.length){const first=k0.split(',').map(Number);let cur=arr.pop();const L=[first];let guard=0;
+   while(guard++<200000){L.push(cur);const kk=key(cur[0],cur[1]);if(kk===k0) break;const nx=seg.get(kk);if(!nx||!nx.length) break;cur=nx.pop();}
+   if(L.length>3) loops.push(L);}}
+ /* simplificar (Douglas-Peucker) y pasar a coordenadas reales */
+ const dp=(P,eps)=>{if(P.length<3) return P;const keep=new Uint8Array(P.length);keep[0]=keep[P.length-1]=1;const st=[[0,P.length-1]];while(st.length){const [a,b]=st.pop();let md=-1,mi=-1;const ax=P[a][0],ay=P[a][1],bx=P[b][0],by=P[b][1],dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy||1e-12;
+   for(let k=a+1;k<b;k++){const t2=((P[k][0]-ax)*dx+(P[k][1]-ay)*dy)/L2,qx=ax+t2*dx,qy=ay+t2*dy,dd=(P[k][0]-qx)**2+(P[k][1]-qy)**2;if(dd>md){md=dd;mi=k;}}if(md>eps*eps){keep[mi]=1;st.push([a,mi],[mi,b]);}}return P.filter((p,i)=>keep[i]);};
+ let d='';for(const L0 of loops){const P=dp(L0,1.1);if(P.length<3) continue;d+='M'+P.map(p=>(ox+p[0]/2*c).toFixed(2)+' '+(oy+p[1]/2*c).toFixed(2)).join('L')+'Z';}
+ return {d,bb:[x0,y0,x1,y1]};}
+/* siluetas de todas las piezas para la vista actual (sin desplazamientos: se aplican luego como traslación) */
+function mwVecParts(st){const key=MW.view+'|'+MW.flip+'|'+st.P.length;if(MWV.key===key&&MWV.parts&&MWV.st===st) return MWV.parts;const pr=mwProj(st);
+ let gb=[1e18,1e18,-1e18,-1e18];const pre=st.P.map(p=>{const T2=p.T.map(t=>t.map(a=>pr(a)));let dz=0;for(const t of T2){dz+=(t[0][2]+t[1][2]+t[2][2])/3;for(const q of t){if(q[0]<gb[0])gb[0]=q[0];if(q[1]<gb[1])gb[1]=q[1];if(q[0]>gb[2])gb[2]=q[0];if(q[1]>gb[3])gb[3]=q[1];}}return {T2,depth:T2.length?dz/T2.length:0};});
+ const cell=Math.max(gb[2]-gb[0],gb[3]-gb[1])/420||1;
+ MWV.parts=pre.map((q,i)=>{const s=mwSil(q.T2,cell);return {i,d:s.d,bb:s.bb,depth:q.depth};});MWV.key=key;MWV.st=st;MWV.gb=gb;return MWV.parts;}
+/* desplazamiento proyectado de una pieza de impresión */
+function mwOff2(st,gid){const pr=mwProj(st),o=mwOff(st,gid),a=pr(o),z=pr([0,0,0]);return [a[0]-z[0],a[1]-z[1]];}
+const _mwDrawCanvas=mwDraw;
+mwDraw=function(){const st=MEC.st;if(!st||!MW.el||MW.el.style.display==='none') return;const cvw=MW.el.querySelector('.cvw');let svg=MWV.svg;
+ if(!svg||!svg.isConnected){svg=MWV.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','mwsvg');cvw.insertBefore(svg,cvw.querySelector('.vb'));mwVecEvents(svg);}
+ if(MW.tab===3||!(st.an>=1)){svg.style.display='none';MW.cv.style.display='';return _mwDrawCanvas();}
+ svg.style.display='';MW.cv.style.display='none';const W=cvw.clientWidth,H=cvw.clientHeight;if(W<10||H<10) return;
+ const P=mwVecParts(st),gm=mwGOf(st);
+ /* encuadre con lo que se ve (incluidos los desplazamientos) */
+ let b=[1e18,1e18,-1e18,-1e18];for(const p of P){const g=st.g[p.i];if(st.hid.has(g)||!p.d) continue;const o=mwOff2(st,g);b=[Math.min(b[0],p.bb[0]+o[0]),Math.min(b[1],p.bb[1]+o[1]),Math.max(b[2],p.bb[2]+o[0]),Math.max(b[3],p.bb[3]+o[1])];}
+ if(!(b[2]>b[0])) b=MWV.gb.slice();const key=MW.view+MW.flip;if(MW.frameKey!==key){MW.frameKey=key;MW.zoom=1;MW.pan=[0,0];MW.fb=null;}
+ if(!MW.drag||!MW.fb) MW.fb=b;const fb=MW.fb;
+ const sc0=Math.min((W-80)/Math.max(1e-6,fb[2]-fb[0]),(H-90)/Math.max(1e-6,fb[3]-fb[1])),sc=sc0*MW.zoom,cx=(fb[0]+fb[2])/2,cy=(fb[1]+fb[3])/2;
+ const X=u=>W/2+(u-cx)*sc+MW.pan[0],Y=v=>H/2-(v-cy)*sc+MW.pan[1]+8;MW.tf={X:u=>X(u),Y:v=>Y(v),sc,cx,cy,W,H,dpr:1};
+ const order=P.filter(p=>p.d&&!st.hid.has(st.g[p.i])).sort((a,b2)=>b2.depth-a.depth);
+ let h=`<defs><pattern id="mwgrid" width="24" height="24" patternUnits="userSpaceOnUse" x="${MW.pan[0]%24}" y="${MW.pan[1]%24}"><path d="M24 0H0V24" fill="none" stroke="rgba(255,255,255,.05)"/></pattern></defs><rect width="100%" height="100%" fill="#26282c"/><rect width="100%" height="100%" fill="url(#mwgrid)"/>`;
+ h+=`<g transform="translate(${W/2+MW.pan[0]-cx*sc} ${H/2+MW.pan[1]+8+cy*sc}) scale(${sc} ${-sc})">`;
+ for(const p of order){const g=st.g[p.i],G=gm.get(g),o=mwOff2(st,g),on=MW.sel.has(p.i),part=st.P[p.i];
+  h+=`<path data-i="${p.i}" class="pt${on?' on':''}" transform="translate(${o[0]} ${o[1]})" d="${p.d}" fill="${mwQ(part.col||'#c9c2b6')}" stroke="${on?'#ff8a2a':G.col}" fill-rule="evenodd"/>`;}
+ h+=`</g><g class="ov">`;
+ /* uniones */
+ MW.jpts=[];const pr=mwProj(st);for(const J of mwJoints(st)){if(st.hid.has(J.ga)||st.hid.has(J.gb)) continue;const pa=pr(MCG.add(J.c,mwOff(st,J.ga))),pb=pr(MCG.add(J.c,mwOff(st,J.gb)));
+  const ax=X(pa[0]),ay=Y(pa[1]),bx=X(pb[0]),by=Y(pb[1]),mx=(ax+bx)/2,my=(ay+by)/2,on=MW.selJ===J.k;
+  if(Math.hypot(bx-ax,by-ay)>2) h+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${on?'#ff8a2a':'rgba(236,238,241,.75)'}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  h+=`<g class="jp" data-j="${J.k}"><circle cx="${mx}" cy="${my}" r="${on?9:7}" fill="${on?'#ff8a2a':'rgba(30,32,36,.9)'}" stroke="${J.opt==='dejar'?'#e0b020':on?'#fff':'#eceef1'}" stroke-width="2"/><text x="${mx}" y="${my+0.5}" fill="${on?'#16181c':'#eceef1'}">${{enc:'⊂',plano:'▬',pegar:'●',acer:'→',dejar:'!'}[J.opt]||'·'}</text></g>`;MW.jpts.push({k:J.k,x:mx,y:my});}
+ /* número de cada pieza de impresión */
+ for(const G of gm.values()){if(st.hid.has(G.gid)) continue;let sx=0,sy=0,n=0;const o=mwOff(st,G.gid);for(const i of G.parts){const p=st.P[i],q=pr([(p.bb[0]+p.bb[3])/2+o[0],(p.bb[1]+p.bb[4])/2+o[1],(p.bb[2]+p.bb[5])/2+o[2]]);sx+=q[0]*p.vol;sy+=q[1]*p.vol;n+=p.vol;}if(!n) continue;
+  h+=`<g class="nb"><circle cx="${X(sx/n)}" cy="${Y(sy/n)}" r="9" fill="${G.col}" stroke="#16181c" stroke-width="1.4"/><text x="${X(sx/n)}" y="${Y(sy/n)+0.5}">${G.n}</text></g>`;}
+ h+=`</g>`;svg.setAttribute('width',W);svg.setAttribute('height',H);svg.innerHTML=h;};
+(()=>{const st=document.createElement('style');st.textContent=`#mwb .mwsvg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none}
+#mwb .mwsvg .pt{vector-effect:non-scaling-stroke;stroke-width:1.6;stroke-linejoin:round;cursor:pointer;fill-opacity:.92}
+#mwb .mwsvg .pt:hover{fill-opacity:1;filter:brightness(1.12)}#mwb .mwsvg .pt.on{stroke-width:3;filter:brightness(1.18) drop-shadow(0 0 4px rgba(255,138,42,.7))}
+#mwb .mwsvg .ov text{font:800 10.5px system-ui;text-anchor:middle;dominant-baseline:central;pointer-events:none}#mwb .mwsvg .nb text{fill:#16181c}#mwb .mwsvg .nb{pointer-events:none}
+#mwb .mwsvg .jp{cursor:pointer}#mwb .mwsvg .jp text{font-size:10px}`;document.head.appendChild(st);})();
+/* ratón sobre el esquema vectorial */
+function mwVecEvents(svg){let mid=null,lastMid=0;
+ svg.addEventListener('pointerdown',e=>{const st=MEC.st;if(!st) return;e.preventDefault();e.stopPropagation();
+  if(e.button===1){const now=performance.now();if(now-lastMid<350){MW.zoom=1;MW.pan=[0,0];MW.fb=null;mwDraw();lastMid=0;return;}lastMid=now;mid={x:e.clientX,y:e.clientY,p:MW.pan.slice()};try{svg.setPointerCapture(e.pointerId);}catch(x){}svg.style.cursor='grabbing';return;}
+  if(e.button!==0) return;const jp=e.target.closest&&e.target.closest('.jp');if(jp){MW.selJ=jp.dataset.j;if(MW.tab!==2) MW.tab=2;try{snd();}catch(x){}mwRender();return;}
+  const pe=e.target.closest&&e.target.closest('[data-i]');if(!pe){if(!e.shiftKey) MW.sel.clear();mwRender();return;}const id=+pe.dataset.i;
+  if(e.shiftKey){MW.sel.has(id)?MW.sel.delete(id):MW.sel.add(id);try{snd();}catch(x){}mwRender();return;}if(!MW.sel.has(id)){MW.sel.clear();MW.sel.add(id);try{snd();}catch(x){}}
+  const gids=new Set([...MW.sel].map(i=>st.g[i]));MW.drag={x:e.clientX,y:e.clientY,gids,o0:new Map([...gids].map(g=>[g,mwOff(st,g).slice()])),moved:false};try{svg.setPointerCapture(e.pointerId);}catch(x){}mwRender();});
+ svg.addEventListener('pointermove',e=>{if(mid){MW.pan=[mid.p[0]+e.clientX-mid.x,mid.p[1]+e.clientY-mid.y];mwDraw();return;}const d=MW.drag,st=MEC.st;if(!d||!st||!MW.tf) return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.moved&&Math.hypot(dx,dy)<4) return;d.moved=true;svg.style.cursor='move';
+  const du=dx/MW.tf.sc,dv=-dy/MW.tf.sc,f=MW.flip?-1:1;for(const g of d.gids){const o=d.o0.get(g).slice();if(MW.view==='front'){o[0]+=du*f;o[2]+=dv;}else{o[1]+=du*f;o[2]+=dv;}st.off.set(g,o);}
+  /* solo se mueven los trazos de las piezas arrastradas y las marcas */for(const el of svg.querySelectorAll('[data-i]')){const g=st.g[+el.dataset.i];if(d.gids.has(g)){const o=mwOff2(st,g);el.setAttribute('transform',`translate(${o[0]} ${o[1]})`);}}
+  if(!d.raf) d.raf=requestAnimationFrame(()=>{d.raf=0;if(MW.drag) mwDraw();});});
+ const up=()=>{if(mid){mid=null;svg.style.cursor='';}if(MW.drag){const mv=MW.drag.moved;MW.drag=null;svg.style.cursor='';if(mv){MW.fb=null;mwDraw();}}};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+ svg.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();if(!MW.tf) return;const r=svg.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,f=Math.exp(-e.deltaY*0.0015),z0=MW.zoom,z1=Math.max(0.3,Math.min(12,z0*f)),k=z1/z0;
+  MW.pan=[(x-MW.tf.W/2)-(x-MW.tf.W/2-MW.pan[0])*k,(y-MW.tf.H/2-8)-(y-MW.tf.H/2-8-MW.pan[1])*k];MW.zoom=z1;mwDraw();},{passive:false});
+ svg.addEventListener('contextmenu',e=>e.preventDefault());}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
