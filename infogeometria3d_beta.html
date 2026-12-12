@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.84-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.85-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.84 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.85 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.84', APP='infoGEOMETRIA3D';
+const VERSION='0.166.85', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -27523,6 +27523,355 @@ saveModel=async function(after){let blob;try{blob=await igModelPng();}catch(e){c
  askName(t('sv_title'),App.fileName||'modelo',async n=>{App.fileName=n;await offerDownload(n+'.png',blob);fin(null);});};
 /* abrir y añadir: aceptan .png además de .json */
 try{for(const id of ['fileModel','fileMerge']){const el=document.getElementById(id);if(el) el.accept='.png,.json,image/png,application/json';}}catch(e){}
+
+/* ===================== v0.166.85 · MESA DE MECANIZADO =====================
+   El mecanizado pasa a una ventana grande y visual, con tres pasos:
+   1 · Piezas: esquema del grupo en alzado o perfil. Clic en una pieza (Mayús para añadir) · «Unir en una pieza» (se suman al
+       imprimir) · «Separar» · ocultar · y arrastrar para apartarlas como en una mesa de trabajo y ver cómo encaja cada cosa.
+   2 · Uniones entre piezas de impresión: encaje (resta, ⇄ cuál entra), contacto plano, pegar, acercar y «alargar X mm»
+       (la cara que toca se estira hacia dentro de la otra pieza antes de restar).
+   3 · Bandeja a tamaño real (1:1): cada pieza se apoya sola en la cara que menos soporte necesita (los huecos quedan hacia
+       arriba); en rojo, lo que necesitaría soporte. ◀ ▶ cambia la cara de apoyo de la pieza elegida.
+   El motor de antes (análisis, recortes, encajes con holgura, cosido de mallas) se usa tal cual por debajo. */
+Object.assign(L,{
+ mw_t1:['1 · Piezas','1 · Peces','1 · Parts'],mw_t2:['2 · Uniones','2 · Unions','2 · Joints'],mw_t3:['3 · Bandeja','3 · Safata','3 · Tray'],
+ mw_t1_tt:['Agrupa lo que se imprime de una vez: elige piezas en el esquema y únelas.','Agrupa el que s’imprimeix d’una vegada: tria peces en l’esquema i uneix-les.','Group what is printed in one go: pick parts in the drawing and join them.'],
+ mw_t2_tt:['Cómo se une cada pieza de impresión con las demás: encaje, contacto plano, pegar…','Com s’uneix cada peça d’impressió amb les altres: encaix, contacte pla, apegar…','How each print part meets the others: fit, flat contact, glue…'],
+ mw_t3_tt:['Las piezas recortadas, orientadas para imprimir a tamaño real.','Les peces retallades, orientades per a imprimir a mida real.','The cut parts, oriented for printing at real size.'],
+ mw_front:['Alzado','Alçat','Front'],mw_side:['Perfil','Perfil','Side'],mw_flip:['Por detrás','Per darrere','From behind'],
+ mw_front_tt:['Ver el esquema de frente (alzado)','Veure l’esquema de front (alçat)','Show the drawing from the front'],mw_side_tt:['Ver el esquema de lado (perfil)','Veure l’esquema de costat (perfil)','Show the drawing from the side'],
+ mw_flip_tt:['Ver el esquema desde el otro lado (por detrás)','Veure l’esquema des de l’altre costat (per darrere)','Show the drawing from the other side (behind)'],
+ mw_help1:['Clic: elegir pieza · Mayús+clic: añadir · arrastrar: apartar · rueda: zoom · rueda pulsada: mover · doble clic con la rueda: encuadrar','Clic: triar peça · Majúscules+clic: afegir · arrossegar: apartar · roda: zoom · roda premuda: moure · doble clic amb la roda: enquadrar','Click: pick part · Shift+click: add · drag: move aside · wheel: zoom · wheel button: pan · double wheel click: frame'],
+ mw_join:['Unir en una pieza','Unir en una peça','Join into one part'],mw_join_tt:['<b>Unir en una pieza</b> · U<br>Las piezas elegidas se imprimen juntas: se suman en un solo sólido (por ejemplo pierna, rodilla y pie).','<b>Unir en una peça</b> · U<br>Les peces triades s’imprimeixen juntes: se sumen en un sol sòlid (per exemple cama, genoll i peu).','<b>Join into one part</b> · U<br>The chosen parts are printed together: added into a single solid (for example leg, knee and foot).'],
+ mw_split:['Separar','Separar','Split'],mw_split_tt:['<b>Separar</b> · S<br>Las piezas elegidas vuelven a imprimirse cada una por su cuenta.','<b>Separar</b> · S<br>Les peces triades tornen a imprimir-se cadascuna per separat.','<b>Split</b> · S<br>The chosen parts go back to being printed on their own.'],
+ mw_hide:['Ocultar','Amagar','Hide'],mw_hide_tt:['<b>Ocultar</b> · H<br>Esconde en el esquema la pieza de impresión elegida, para llegar a lo que hay detrás.','<b>Amagar</b> · H<br>Amaga en l’esquema la peça d’impressió triada, per a arribar al que hi ha darrere.','<b>Hide</b> · H<br>Hides the chosen print part in the drawing, to reach what is behind it.'],
+ mw_showall:['Mostrar todo','Mostrar-ho tot','Show all'],mw_showall_tt:['Vuelve a mostrar todas las piezas ocultas','Torna a mostrar totes les peces amagades','Shows all hidden parts again'],
+ mw_reset:['Restaurar posición','Restaurar posició','Reset position'],mw_reset_tt:['<b>Restaurar posición</b> · R<br>Vuelve a montar todas las piezas en su sitio (deshace lo que has apartado).','<b>Restaurar posició</b> · R<br>Torna a muntar totes les peces al seu lloc (desfà el que has apartat).','<b>Reset position</b> · R<br>Puts every part back in place (undoes what you moved aside).'],
+ mw_explode:['Despiece','Esbós','Explode'],mw_explode_tt:['<b>Despiece</b> · E<br>Aparta cada pieza de impresión del centro para ver cómo encaja todo.','<b>Esbós</b> · E<br>Aparta cada peça d’impressió del centre per a veure com encaixa tot.','<b>Explode</b> · E<br>Moves every print part away from the centre to see how everything fits.'],
+ mw_part:['Pieza {n}','Peça {n}','Part {n}'],mw_parts:['Piezas de impresión','Peces d’impressió','Print parts'],mw_eye_tt:['Mostrar u ocultar esta pieza en el esquema','Mostrar o amagar aquesta peça en l’esquema','Show or hide this part in the drawing'],
+ mw_row_tt:['Clic: elegir todas las piezas de esta pieza de impresión','Clic: triar totes les peces d’aquesta peça d’impressió','Click: pick all the parts of this print part'],
+ mw_none:['Elige una pieza en el esquema','Tria una peça en l’esquema','Pick a part in the drawing'],mw_seln:['{n} elegidas','{n} triades','{n} picked'],
+ mw_nojoint:['Las piezas de impresión no se tocan entre sí','Les peces d’impressió no es toquen entre si','The print parts do not touch each other'],
+ mw_ext:['Alargar','Allargar','Extend'],mw_ext_tt:['<b>Alargar</b><br>La cara de la pieza que entra se estira estos milímetros hacia dentro de la otra antes de recortar, para que encaje (por ejemplo, el cuello dentro del torso). 0 = no se alarga.','<b>Allargar</b><br>La cara de la peça que entra s’estira aquests mil·límetres cap a dins de l’altra abans de retallar, perquè encaixe (per exemple, el coll dins del tors). 0 = no s’allarga.','<b>Extend</b><br>The face of the entering part is stretched this many millimetres into the other before cutting, so it fits (for example, the neck into the torso). 0 = not extended.'],
+ mw_noext:['No se meten: sube «Alargar» para que haya encaje','No es fiquen: puja «Allargar» perquè hi haja encaix','They do not overlap: raise «Extend» so there is a fit'],
+ mw_pc:['La imprimirás al','La imprimiràs al','You will print it at'],mw_pc_tt:['La bandeja sale a tamaño real (1:1). Si al imprimir la vas a escalar, pon aquí el tanto por ciento: así la holgura y la profundidad salen bien en la pieza impresa.','La safata ix a mida real (1:1). Si en imprimir l’has d’escalar, posa ací el tant per cent: així la folgança i la profunditat ixen bé en la peça impresa.','The tray comes out at real size (1:1). If you will scale it when printing, enter the percentage here so the clearance and depth come out right on the printed part.'],
+ mw_calc:['Calcular piezas','Calcular peces','Work out parts'],mw_calc_tt:['Recorta y encaja las piezas con las uniones elegidas y las orienta para imprimir. Puede tardar unos segundos.','Retalla i encaixa les peces amb les unions triades i les orienta per a imprimir. Pot tardar uns segons.','Cuts and fits the parts with the chosen joints and orients them for printing. It may take a few seconds.'],
+ mw_recalc:['Volver a calcular','Tornar a calcular','Work out again'],
+ mw_make:['Crear bandeja en la escena','Crear safata en l’escena','Make tray in the scene'],mw_make_tt:['Pone la bandeja (tamaño real, piezas orientadas) como un grupo nuevo al lado del modelo. El original no se toca.','Posa la safata (mida real, peces orientades) com un grup nou al costat del model. L’original no es toca.','Puts the tray (real size, oriented parts) as a new group beside the model. The original is not touched.'],
+ mw_base:['Cara de apoyo','Cara de suport','Resting face'],mw_base_tt:['◀ ▶ Cambia la cara sobre la que se apoya la pieza elegida en la cama. La primera es la que menos soporte necesita.','◀ ▶ Canvia la cara sobre la qual es recolza la peça triada en el llit. La primera és la que menys suport necessita.','◀ ▶ Changes the face the chosen part rests on. The first one needs the least support.'],
+ mw_sup:['Soporte','Suport','Support'],mw_sup_tt:['Superficie que mira hacia abajo más de 45°: en rojo en el dibujo. Cuanto menos, mejor detalle y menos material de soporte.','Superfície que mira cap avall més de 45°: en roig en el dibuix. Com menys, millor detall i menys material de suport.','Surface facing down more than 45°: red in the drawing. The less, the better detail and the less support material.'],
+ mw_pick3:['Clic en una pieza para cambiar su cara de apoyo','Clic en una peça per a canviar la seua cara de suport','Click a part to change its resting face'],
+ mw_legend_sup:['necesita soporte','necessita suport','needs support'],mw_legend_sel:['elegida','triada','picked'],mw_legend_grp:['contorno: pieza de impresión','contorn: peça d’impressió','outline: print part'],
+ mw_busy:['Calculando… {i}/{n}','Calculant… {i}/{n}','Working… {i}/{n}'],mw_union:['Sumando piezas… {i}/{n}','Sumant peces… {i}/{n}','Adding parts… {i}/{n}'],
+ mw_stale:['Has cambiado piezas o uniones: vuelve a calcular','Has canviat peces o unions: torna a calcular','You changed parts or joints: work out again'],
+ mw_k_u:['unir','unir','join'],mw_k_s:['separar','separar','split'],mw_k_h:['ocultar','amagar','hide'],mw_k_r:['restaurar','restaurar','reset'],mw_k_e:['despiece','esbós','explode'],mw_k_v:['alzado / perfil','alçat / perfil','front / side'],mw_k_esc:['cerrar','tancar','close'],mw_k_arr:['cara de apoyo','cara de suport','resting face']
+});
+
+/* ---------- estado ---------- */
+const MW={el:null,cv:null,hc:null,view:'front',flip:false,zoom:1,pan:[0,0],sel:new Set(),selJ:null,tab:1,drag:null,pick3:null,frameKey:''};
+const MW_COL=['#ff8a2a','#4aa3ff','#e0559a','#b07cff','#ffd23a','#33c3c8','#ff5a5a','#8fb0ff','#f2a3ff','#ffb27a','#7ad1ff','#d6c26a'];
+function mwInit(st){if(st._mw) return;st._mw=true;st.g=st.P.map((p,i)=>i);st.off=new Map();st.hid=new Set();st.GJ=new Map();st.pc=st.pc||100;st.res=null;st.stale=false;MW.sel.clear();MW.selJ=null;MW.tab=1;MW.zoom=1;MW.pan=[0,0];MW.frameKey='';MW.pick3=null;}
+const mwS=st=>Math.max(0.01,(st.pc||100)/100);
+/* pieces of impresión: grupos en orden de aparición */
+function mwGroups(st){const order=[],seen=new Map();st.g.forEach((g,i)=>{if(!seen.has(g)){seen.set(g,order.length);order.push({gid:g,parts:[]});}order[seen.get(g)].parts.push(i);});
+ order.forEach((G,k)=>{G.n=k+1;G.col=MW_COL[k%MW_COL.length];G.vol=G.parts.reduce((a,i)=>a+st.P[i].vol,0);});return order;}
+function mwGOf(st){const m=new Map();for(const G of mwGroups(st)) m.set(G.gid,G);return m;}
+/* uniones entre piezas de impresión (se juntan las de sus piezas) */
+function mwJoints(st){const gm=mwGOf(st),out=new Map();
+ for(const j of (st.J||[])){const ga=st.g[j.a],gb=st.g[j.b];if(ga===gb) continue;const lo=Math.min(ga,gb),hi=Math.max(ga,gb),k=lo+'-'+hi;let J=out.get(k);
+  if(!J){J={k,ga:lo,gb:hi,list:[],ty:'sep',open:false};out.set(k,J);}J.list.push(j);if(j.open) J.open=true;const rk={pen:3,con:2,tan:1,sep:0};if(rk[j.ty]>rk[J.ty]) J.ty=j.ty;}
+ for(const J of out.values()){const old=st.GJ.get(J.k);const A=gm.get(J.ga),B=gm.get(J.gb);
+  if(old){J.opt=old.opt;J.m=old.m;J.ext=old.ext;}else{J.opt=J.open?'pegar':J.ty==='pen'?'enc':J.ty==='con'?'pegar':'acer';J.m=(A&&B&&A.vol<=B.vol)?J.ga:J.gb;J.ext=0;st.GJ.set(J.k,{opt:J.opt,m:J.m,ext:J.ext});}
+  if(J.m!==J.ga&&J.m!==J.gb) J.m=J.ga;
+  /* punto de contacto (para el dibujo) */let best=null,bw=-1;for(const j of J.list){const w=j.r.vol*10+j.r.area+(j.r.d<Infinity?0.001:0);if(w>bw){bw=w;best=j;}}J.rep=best;
+  const pa=st.P[best.a],pb=st.P[best.b];let c;if(best.r.pa&&best.r.pb&&!best.r.vol&&!(best.r.area>1e-3)) c=MCG.mul(MCG.add(best.r.pa,best.r.pb),0.5);
+  else{const a=pa.bb,b=pb.bb;c=[(Math.max(a[0],b[0])+Math.min(a[3],b[3]))/2,(Math.max(a[1],b[1])+Math.min(a[4],b[4]))/2,(Math.max(a[2],b[2])+Math.min(a[5],b[5]))/2];}J.c=c;}
+ return [...out.values()];}
+function mwJSet(st,J,o){const g=st.GJ.get(J.k)||{};Object.assign(g,o);st.GJ.set(J.k,g);Object.assign(J,o);st.stale=true;}
+/* ---------- proyección del esquema ---------- */
+function mwProj(st){const v=MW.view,f=MW.flip;return v==='front'?(p=>[f?-p[0]:p[0],p[2],f?-p[1]:p[1]]):(p=>[f?-p[1]:p[1],p[2],f?p[0]:-p[0]]);}
+function mwOff(st,gid){return st.off.get(gid)||[0,0,0];}
+function mwScene(st){const pr=mwProj(st),tris=[],gm=mwGOf(st);let b=[1e18,1e18,-1e18,-1e18];
+ const vd=MW.view==='front'?(MW.flip?[0,1,0]:[0,-1,0]):(MW.flip?[-1,0,0]:[1,0,0]);/* hacia el que mira */
+ const lf=MW.view==='front'?(MW.flip?[1,0,0]:[-1,0,0]):(MW.flip?[0,1,0]:[0,-1,0]),LD=MCG.nrm([vd[0]*0.75+lf[0]*0.45,vd[1]*0.75+lf[1]*0.45,0.5]);
+ st.P.forEach((p,i)=>{const gid=st.g[i];if(st.hid.has(gid)) return;const o=mwOff(st,gid);
+  p.T.forEach((t,k)=>{const q=t.map(a=>pr([a[0]+o[0],a[1]+o[1],a[2]+o[2]]));const nn=MCG.newell(t),L=MCG.len(nn);if(L<1e-12) return;const n=MCG.mul(nn,1/L);
+   const lam=Math.max(0,MCG.dot(n,LD));const fac=MCG.dot(n,vd);
+   const mat=p.TM&&p.TM[k];tris.push({q,d:(q[0][2]+q[1][2]+q[2][2])/3,i,gid,c:(mat&&mat.c)||p.col,l:0.42+0.58*lam,back:fac<0});for(const a of q){if(a[0]<b[0])b[0]=a[0];if(a[1]<b[1])b[1]=a[1];if(a[0]>b[2])b[2]=a[0];if(a[1]>b[3])b[3]=a[1];}});});
+ tris.sort((x,y)=>y.d-x.d);return {tris,b,gm,pr};}
+function mwShade(hex,l){const c=parseInt(String(hex||'#c9c2b6').replace('#','').padEnd(6,'0').slice(0,6),16)||0xc9c2b6;let r=(c>>16)&255,g=(c>>8)&255,b=c&255;
+ const k=Math.min(1.25,l);r=Math.min(255,Math.round(r*k));g=Math.min(255,Math.round(g*k));b=Math.min(255,Math.round(b*k));return `rgb(${r},${g},${b})`;}
+/* ---------- dibujo ---------- */
+function mwDraw(){const st=MEC.st,cv2=MW.cv;if(!st||!cv2||!MW.el||MW.el.style.display==='none') return;const dpr=Math.min(2,devicePixelRatio||1),W=cv2.clientWidth,H=cv2.clientHeight;if(W<10||H<10) return;
+ if(cv2.width!==Math.round(W*dpr)||cv2.height!==Math.round(H*dpr)){cv2.width=Math.round(W*dpr);cv2.height=Math.round(H*dpr);}
+ const g=cv2.getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle=getComputedStyle(MW.el).getPropertyValue('--mwbg')||'#26282c';g.fillRect(0,0,cv2.width,cv2.height);
+ /* cuadrícula de mesa de trabajo */g.strokeStyle='rgba(255,255,255,.045)';g.lineWidth=1;const gs=24*dpr;for(let x=(MW.pan[0]*dpr)%gs;x<cv2.width;x+=gs){g.beginPath();g.moveTo(x,0);g.lineTo(x,cv2.height);g.stroke();}for(let y=(MW.pan[1]*dpr)%gs;y<cv2.height;y+=gs){g.beginPath();g.moveTo(0,y);g.lineTo(cv2.width,y);g.stroke();}
+ if(MW.tab===3&&st.res){mwDraw3(g,dpr,W,H);return;}
+ if(!(st.an>=1)){g.fillStyle='#c4c9d0';g.font=`${14*dpr}px system-ui`;g.textAlign='center';g.fillText(t('mc_an').replace('{p}',Math.round((st.an||0)*100)),cv2.width/2,cv2.height/2);return;}
+ const S=mwScene(st);MW.S=S;const b=S.b;if(!(b[2]>b[0])) return;
+ const key=MW.view+MW.flip;if(MW.frameKey!==key){MW.frameKey=key;MW.zoom=1;MW.pan=[0,0];}
+ const sc0=Math.min((W-60)/(b[2]-b[0]),(H-60)/(b[3]-b[1])),sc=sc0*MW.zoom,cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
+ const X=u=>(W/2+(u-cx)*sc+MW.pan[0])*dpr,Y=v=>(H/2-(v-cy)*sc+MW.pan[1])*dpr;MW.tf={X,Y,sc,cx,cy,W,H,dpr};
+ /* sombra suave en la mesa */
+ const hc=MW.hc||(MW.hc=document.createElement('canvas'));hc.width=cv2.width;hc.height=cv2.height;const hg=hc.getContext('2d',{willReadFrequently:true});hg.clearRect(0,0,hc.width,hc.height);hg.imageSmoothingEnabled=false;
+ g.lineJoin='round';
+ for(const tr of S.tris){const q=tr.q;g.beginPath();g.moveTo(X(q[0][0]),Y(q[0][1]));g.lineTo(X(q[1][0]),Y(q[1][1]));g.lineTo(X(q[2][0]),Y(q[2][1]));g.closePath();const col=mwShade(tr.c,tr.back?tr.l*0.8:tr.l);g.fillStyle=col;g.strokeStyle=col;g.lineWidth=0.8;g.fill();g.stroke();
+  const hcN=mwIdCol(tr.i+1);hg.fillStyle=hcN;hg.strokeStyle=hcN;hg.lineWidth=1.3;hg.beginPath();hg.moveTo(X(q[0][0]),Y(q[0][1]));hg.lineTo(X(q[1][0]),Y(q[1][1]));hg.lineTo(X(q[2][0]),Y(q[2][1]));hg.closePath();hg.fill();hg.stroke();}
+ /* contornos: el de cada pieza de impresión en su color, y lo elegido en naranja */
+ const D0=hg.getImageData(0,0,hc.width,hc.height).data,w=hc.width,h=hc.height,ov=g.getImageData(0,0,w,h),O=ov.data;const NP=st.P.length,idAt=(x,y)=>{const k=(y*w+x)*4,al=D0[k+3];if(al<12) return 0;if(al<235) return -1;const v=mwIdOf(D0[k],D0[k+1],D0[k+2]);return v>=1&&v<=NP?v:-1;};
+ const gcol=new Map();for(const G of S.gm.values()){const c=parseInt(G.col.slice(1),16);gcol.set(G.gid,[(c>>16)&255,(c>>8)&255,c&255]);}
+ const gid=id=>id?st.g[id-1]:-1,sel=MW.sel;
+ for(let y=1;y<h-1;y++) for(let x=1;x<w-1;x++){const id=idAt(x,y);if(id<=0) continue;const G=gid(id),k=(y*w+x)*4;let edgeG=false,edgeS=false;const isS=sel.has(id-1);
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){let n=idAt(x+dx,y+dy);if(n<0){const x2=x+2*dx,y2=y+2*dy;if(x2<0||y2<0||x2>=w||y2>=h) continue;n=idAt(x2,y2);if(n<0) continue;}if(gid(n)!==G) edgeG=true;if(isS&&!sel.has(n-1)) edgeS=true;}
+  if(isS){O[k]=Math.round(O[k]*0.62+255*0.38);O[k+1]=Math.round(O[k+1]*0.62+138*0.38);O[k+2]=Math.round(O[k+2]*0.62+42*0.38);}
+  if(edgeS||edgeG){const c=edgeS?[255,138,42]:(gcol.get(G)||[255,255,255]);const th=Math.max(1,Math.round(dpr*(edgeS?1.5:1)));for(let oy=0;oy<=th;oy++) for(let ox=0;ox<=th;ox++){const kk=((y+oy)*w+(x+ox))*4;if(kk>=O.length) continue;O[kk]=c[0];O[kk+1]=c[1];O[kk+2]=c[2];O[kk+3]=255;}}}
+ g.putImageData(ov,0,0);MW.hitData={D:D0,w,h};
+ /* uniones: punto en el contacto (y línea si las piezas están apartadas) */
+ MW.jpts=[];const Js=mwJoints(st);for(const J of Js){if(st.hid.has(J.ga)||st.hid.has(J.gb)) continue;const oa=mwOff(st,J.ga),ob=mwOff(st,J.gb),pa=S.pr(MCG.add(J.c,oa)),pb=S.pr(MCG.add(J.c,ob));
+  const ax=X(pa[0]),ay=Y(pa[1]),bx=X(pb[0]),by=Y(pb[1]),mx=(ax+bx)/2,my=(ay+by)/2,on=MW.selJ===J.k;
+  if(Math.hypot(bx-ax,by-ay)>2){g.setLineDash([5*dpr,4*dpr]);g.strokeStyle=on?'#ff8a2a':'rgba(236,238,241,.75)';g.lineWidth=1.6*dpr;g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke();g.setLineDash([]);}
+  const r=(on?9:7)*dpr;g.beginPath();g.arc(mx,my,r,0,Math.PI*2);g.fillStyle=on?'#ff8a2a':'rgba(30,32,36,.88)';g.fill();g.lineWidth=2*dpr;g.strokeStyle=J.opt==='dejar'?'#e0b020':(on?'#fff':'#eceef1');g.stroke();
+  g.fillStyle=on?'#16181c':'#eceef1';g.font=`700 ${10*dpr}px system-ui`;g.textAlign='center';g.textBaseline='middle';g.fillText({enc:'⊂',plano:'▬',pegar:'●',acer:'→',dejar:'!'}[J.opt]||'·',mx,my+0.5*dpr);MW.jpts.push({k:J.k,x:mx/dpr,y:my/dpr});}
+ /* número de cada pieza de impresión */
+ for(const G of S.gm.values()){if(st.hid.has(G.gid)) continue;let sx=0,sy=0,n=0;const o=mwOff(st,G.gid);for(const i of G.parts){const p=st.P[i],c=[(p.bb[0]+p.bb[3])/2+o[0],(p.bb[1]+p.bb[4])/2+o[1],(p.bb[2]+p.bb[5])/2+o[2]];const q=S.pr(c);sx+=q[0]*p.vol;sy+=q[1]*p.vol;n+=p.vol;}
+  if(!n) continue;const x=X(sx/n),y=Y(sy/n),r=9*dpr;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=G.col;g.globalAlpha=0.92;g.fill();g.globalAlpha=1;g.lineWidth=1.4*dpr;g.strokeStyle='#16181c';g.stroke();
+  g.fillStyle='#16181c';g.font=`800 ${10.5*dpr}px system-ui`;g.textAlign='center';g.textBaseline='middle';g.fillText(String(G.n),x,y+0.5*dpr);}
+}
+function mwHit(x,y){const H=MW.hitData,dpr=MW.tf?MW.tf.dpr:1;if(!H) return -1;const px=Math.round(x*dpr),py=Math.round(y*dpr);if(px<0||py<0||px>=H.w||py>=H.h) return -1;const k=(py*H.w+px)*4;if(H.D[k+3]<200) return -1;const id=mwIdOf(H.D[k],H.D[k+1],H.D[k+2]);return id>0&&id<=MEC.st.P.length?id-1:-1;}
+/* código de color de cada pieza en el mapa de clics: con comprobación, para que las mezclas del suavizado no den otra pieza */
+function mwIdCol(id){return `rgb(${20+(id%47)*5},${20+Math.floor(id/47)*5},${40+(id*97+31)%200})`;}
+function mwIdOf(r,g,b){const a=Math.round((r-20)/5),c=Math.round((g-20)/5);if(Math.abs(r-20-a*5)>1||Math.abs(g-20-c*5)>1||a<0||a>46||c<0) return -1;const id=c*47+a;return Math.abs(b-(40+(id*97+31)%200))<=1?id:-1;}
+
+/* ---------- cálculo: suma de cada pieza de impresión, alargar, recortes (motor de antes) y orientación ---------- */
+async function mwCompute(prog){const st=MEC.st;const Gs=mwGroups(st),Js=mwJoints(st),gi=new Map(Gs.map((G,k)=>[G.gid,k]));const s=mwS(st);
+ const P2=[];for(let k=0;k<Gs.length;k++){const G=Gs[k];prog&&prog('u',k+1,Gs.length);await new Promise(r=>setTimeout(r,0));const mem=G.parts.map(i=>st.P[i]);
+  let T=mem[0].T.map(t=>t.map(q=>q.slice())),closed=mem.every(p=>p.closed);
+  for(let q=1;q<mem.length;q++){let U=mem[q].T;
+   let ok=false;if(closed){try{const r=CSG.union(T,U);if(r&&r.length){const T2=MCG.polysTris(r);if(MCG.vol(T2)>0.5*(MCG.vol(T)+MCG.vol(U))*0.5){T=T2;ok=true;}}}catch(e){console.warn('mw union',e);}}if(!ok) T=T.concat(U.map(t=>t.map(q2=>q2.slice())));}
+  let v=MCG.vol(T);if(v<0){for(const t of T){const x=t[1];t[1]=t[2];t[2]=x;}v=-v;}const big=mem.slice().sort((a,b)=>b.vol-a.vol)[0];
+  P2.push({id:k,name:t('mw_part').replace('{n}',G.n),label:t('mw_part').replace('{n}',G.n),T,TM:T.map(()=>null),mat:big.mat,col:big.col,vol:v,closed,bb:MCG.bb(T),PL:mem.flatMap(p=>p.PL),gid:G.gid,n:G.n});}
+ /* uniones entre piezas de impresión, para el motor */
+ const J2=[];for(const J of Js){const a=gi.get(J.ga),b=gi.get(J.gb);if(a==null||b==null) continue;const m=gi.get(J.m);const rep=J.rep;
+  const r={...rep.r};if(rep.r.pa&&rep.r.pb){const swap=st.g[rep.a]!==J.ga;if(swap){r.pa=rep.r.pb;r.pb=rep.r.pa;}}
+  J2.push({a,b,m,opt:J.opt,ty:J.ty,open:J.open,r,ext:+J.ext||0});}
+ /* alargar: la cara de la que entra que mira a la otra se estira hacia dentro */
+ for(const j of J2){if(!(j.ext>0)||!['enc','plano'].includes(j.opt)) continue;const M=P2[j.m],Hh=P2[j.m===j.a?j.b:j.a];
+  const cM=MCG.cen(M.T)||[0,0,0];let tgt=null;{const a=M.bb,b=Hh.bb;const ov=[Math.max(a[0],b[0]),Math.max(a[1],b[1]),Math.max(a[2],b[2]),Math.min(a[3],b[3]),Math.min(a[4],b[4]),Math.min(a[5],b[5])];
+   if(ov[3]>=ov[0]-1&&ov[4]>=ov[1]-1&&ov[5]>=ov[2]-1) tgt=[(ov[0]+ov[3])/2,(ov[1]+ov[4])/2,(ov[2]+ov[5])/2];}
+  if(!tgt) tgt=MCG.cen(Hh.T)||[0,0,0];let ax=MCG.sub(tgt,cM);if(MCG.len(ax)<1e-6) ax=MCG.sub(MCG.cen(Hh.T)||[0,0,1],cM);if(MCG.len(ax)<1e-6) continue;
+  /* el eje principal más cercano (las uniones de un robot casi siempre van en X, Y o Z) */const A=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];let bd=-2,axn=null;const an=MCG.nrm(ax);for(const e of A){const d=MCG.dot(e,an);if(d>bd){bd=d;axn=e;}}if(bd<0.7) axn=an;
+  let mx=-1e18,mn=1e18;for(const t of M.T) for(const q of t){const x=MCG.dot(q,axn);if(x>mx)mx=x;if(x<mn)mn=x;}const band=Math.max(1e-3,(mx-mn)*0.02),mv=MCG.mul(axn,j.ext/s);
+  M.T=M.T.map(t=>t.map(q=>MCG.dot(q,axn)>=mx-band?MCG.add(q,mv):q));M.bb=MCG.bb(M.T);M.vol=Math.abs(MCG.vol(M.T));}
+ const st2={P:P2,J:J2,s,hol:st.hol,dep:st.dep,near:st.near};
+ const R=await mcRun(st2,(i,n)=>prog&&prog('c',i,n));
+ /* orientaciones para imprimir de cada pieza recortada */
+ const out=[];for(const p of R.P){const polys=(p.G||[]).filter(q=>q.length>=3);if(!polys.length) continue;const TT=MCG.polysTris(polys);if(MCG.area(TT)<1e-6) continue;out.push({p,polys,T:TT,cand:mwCands(polys,TT),ci:0});}
+ return {items:out,W:R.W,s};}
+/* candidatas a cara de apoyo, de la que menos soporte necesita a la que más */
+function mwCands(polys,TT){const PL=[];for(const q of polys){const nn=MCG.newell(q),L=MCG.len(nn);if(L<1e-12) continue;const n=MCG.mul(nn,1/L),d=MCG.dot(n,q[0]),a=L/2;let e=PL.find(x=>MCG.dot(x.n,n)>0.9995&&Math.abs(x.d-d)<0.05);if(!e) PL.push(e={n,d,a:0});e.a+=a;}
+ PL.sort((x,y)=>y.a-x.a);const V=[];for(const q of polys) for(const v of q) V.push(v);const C=[];
+ for(const c of PL.slice(0,14)){const tol=Math.max(0.05,0.002*Math.sqrt(c.a));if(V.every(v=>MCG.dot(c.n,v)<=c.d+tol)) C.push({n:c.n,flat:c.a});}
+ for(const n of [[0,0,-1],[0,0,1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]]) if(!C.some(c=>MCG.dot(c.n,n)>0.985)) C.push({n,flat:0});
+ const tot=MCG.area(TT);for(const c of C){/* soporte: lo que mira hacia abajo más de 45° (sin contar lo que apoya en la cama) */const q=new THREE.Quaternion().setFromUnitVectors(new V3(...c.n),new V3(0,0,-1));c.q=q;
+  let zmin=1e18;const R3=TT.map(t=>t.map(v=>{const w=new V3(v[0],v[1],v[2]).applyQuaternion(q);if(w.z<zmin) zmin=w.z;return [w.x,w.y,w.z];}));let sup=0,bed=0,zmax=-1e18;
+  for(const t of R3){const nn=MCG.newell(t),L=MCG.len(nn);if(L<1e-12) continue;const a=L/2,nz=nn[2]/L,zc=(t[0][2]+t[1][2]+t[2][2])/3;for(const v of t) if(v[2]>zmax) zmax=v[2];
+   if(nz<-0.999&&zc<zmin+0.05) bed+=a;else if(nz<-0.7071) sup+=a*(-nz);}
+  c.sup=sup;c.bed=bed;c.h=zmax-zmin;c.score=sup+0.02*c.h*Math.sqrt(tot)-0.35*bed;}
+ C.sort((a,b)=>a.score-b.score);return C;}
+/* dibujo del paso 3: cada pieza en su postura de impresión, en perspectiva caballera suave, con el soporte en rojo */
+function mwDraw3(g,dpr,W,H){const st=MEC.st,res=st.res,items=res.items;if(!items.length) return;const az=-0.6,el=0.55,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+ const prj=p=>{const x=p[0]*ca-p[1]*sa,y=p[0]*sa+p[1]*ca;return [x,p[2]*ce+y*se,-y*ce+p[2]*se];};const LD=MCG.nrm([-0.4,-0.6,0.7]);
+ const cells=[];let maxD=0;for(const it of items){const c=it.cand[it.ci]||it.cand[0];const q=c.q;let zmin=1e18;const R3=it.T.map(t=>t.map(v=>{const w=new V3(v[0],v[1],v[2]).applyQuaternion(q);return [w.x,w.y,w.z];}));for(const t of R3) for(const v of t) if(v[2]<zmin) zmin=v[2];
+  const bb=MCG.bb(R3),cx=(bb[0]+bb[3])/2,cy=(bb[1]+bb[4])/2;const TT=R3.map(t=>t.map(v=>[v[0]-cx,v[1]-cy,v[2]-zmin]));const D=Math.max(bb[3]-bb[0],bb[4]-bb[1],bb[5]-bb[2]);maxD=Math.max(maxD,D);cells.push({it,TT,D,c});}
+ const T0=46,B0=44,HH=Math.max(60,H-T0-B0),n=cells.length,cols=Math.max(1,Math.ceil(Math.sqrt(n*W/Math.max(1,HH)))),rows=Math.ceil(n/cols),cw=W/cols,ch=HH/rows;MW.cells=[];
+ cells.forEach((C,k)=>{const col=k%cols,row=Math.floor(k/cols),ox=col*cw,oy=T0+row*ch,sc=Math.min(cw,ch)*0.62/Math.max(1e-6,C.D),cx=ox+cw/2,cy=oy+ch*0.6;const on=MW.pick3===k;
+  if(on){g.fillStyle='rgba(255,138,42,.10)';g.fillRect((ox+3)*dpr,(oy+3)*dpr,(cw-6)*dpr,(ch-6)*dpr);g.strokeStyle='#ff8a2a';g.lineWidth=2*dpr;g.strokeRect((ox+3)*dpr,(oy+3)*dpr,(cw-6)*dpr,(ch-6)*dpr);}
+  /* cama */const bedR=C.D*0.62;g.fillStyle='rgba(255,255,255,.06)';g.beginPath();for(let i=0;i<4;i++){const a=[[-1,-1],[1,-1],[1,1],[-1,1]][i],p=prj([a[0]*bedR,a[1]*bedR,0]);const X=(cx+p[0]*sc)*dpr,Y=(cy-p[1]*sc)*dpr;i?g.lineTo(X,Y):g.moveTo(X,Y);}g.closePath();g.fill();
+  const T2=C.TT.map(t=>{const nn=MCG.newell(t),L=MCG.len(nn);const nrm=L>1e-12?MCG.mul(nn,1/L):[0,0,1];const q=t.map(prj);return {q,d:(q[0][2]+q[1][2]+q[2][2])/3,n:nrm,zc:(t[0][2]+t[1][2]+t[2][2])/3};}).sort((a,b)=>b.d-a.d);
+  const base=C.it.p.mat&&C.it.p.mat.c||C.it.p.col||'#c9c2b6';
+  for(const tr of T2){const lam=0.4+0.6*Math.max(0,MCG.dot(tr.n,LD));const sup=tr.n[2]<-0.7071&&!(tr.n[2]<-0.999&&tr.zc<0.05);let col=mwShade(base,lam);if(sup) col=mwShade('#ff4a3a',0.55+0.45*lam);
+   g.beginPath();tr.q.forEach((p,i)=>{const X=(cx+p[0]*sc)*dpr,Y=(cy-p[1]*sc)*dpr;i?g.lineTo(X,Y):g.moveTo(X,Y);});g.closePath();g.fillStyle=col;g.strokeStyle=col;g.lineWidth=0.7;g.fill();g.stroke();}
+  g.fillStyle=on?'#ff8a2a':'#c4c9d0';g.font=`700 ${11*dpr}px system-ui`;g.textAlign='center';g.textBaseline='alphabetic';g.fillText(C.it.p.label+(C.it.cand.length>1?`  ·  ${C.it.ci+1}/${C.it.cand.length}`:''),cx*dpr,(oy+ch-10)*dpr);
+  MW.cells.push({k,x0:ox,y0:oy,x1:ox+cw,y1:oy+ch});});}
+/* la bandeja en la escena, a tamaño real, con la postura elegida de cada pieza */
+async function mwMakeTray(){const st=MEC.st;if(!st||!st.res||st.busy) return;const res=st.res,s=res.s,gap=5/s,BW=st.bw/s,BD=st.bd/s,W=[];const items=[];
+ for(const it of res.items){const c=it.cand[it.ci]||it.cand[0],q=c.q;const tr=v=>{const w=new V3(v[0],v[1],v[2]).applyQuaternion(q);return [w.x,w.y,w.z];};const G2=it.polys.map(p=>p.map(tr));
+  let b2=[1e18,1e18,1e18,-1e18,-1e18,-1e18];for(const p of G2) for(const v of p) for(let k=0;k<3;k++){b2[k]=Math.min(b2[k],v[k]);b2[k+3]=Math.max(b2[k+3],v[k]);}
+  items.push({p:it.p,G:G2,mats:it.polys.map(p=>mcMatOf(it.p,p)),bb:b2,w:b2[3]-b2[0],d:b2[4]-b2[1]});}
+ items.sort((a,b)=>b.d-a.d||b.w-a.w);let bed=0,x=gap,y=gap,row=0,nb=1;
+ for(const it of items){if(it.w>BW-2*gap||it.d>BD-2*gap) W.push(t('mc_big').replace('{a}',it.p.label));if(x+it.w>BW-gap&&x>gap){x=gap;y+=row+gap;row=0;}if(y+it.d>BD-gap&&y>gap){bed++;nb++;x=gap;y=gap;row=0;}
+  const ox=bed*(BW+30/s)+x-it.bb[0],oy=y-it.bb[1],oz=-it.bb[2];it.G=it.G.map(p=>p.map(v=>[v[0]+ox,v[1]+oy,v[2]+oz]));x+=it.w+gap;row=Math.max(row,it.d);}
+ st.busy=t('mc_sew').replace('{i}',0).replace('{n}',items.length);mwRender();const pieces=[];
+ try{for(let k=0;k<items.length;k++){st.busy=t('mc_sew').replace('{i}',k+1).replace('{n}',items.length);mwRender();await new Promise(r=>setTimeout(r,0));const pm=mwBuildBest(items[k],W);try{pm.rehash();}catch(e){}try{pm.renorm();}catch(e){for(const F of pm.f.values()) F.normal=pm.normalOf(F.loops[0]);}pieces.push({name:items[k].p.label,json:pm.toJSON()});}
+  const m=App.model,bm=m.bounds();let bx=bm.max.x;try{const B=new THREE.Box3().setFromObject(MV.group);if(!B.isEmpty()) bx=Math.max(bx,B.max.x);}catch(e){}const at=[Math.round(bx+Math.max(120,BW*0.15)),Math.round(isFinite(bm.min.y)?bm.min.y:0),0];
+  const ok=App.hist.exec('mecan',{name:t('mc_tray_name')+' · '+st.name,pieces,beds:nb,bw:BW,bd:BD,at});st.tray={W:res.W.concat(W),iid:m._lastI};st.busy=null;mwRender();
+  if(ok!==false&&m._lastI!=null){try{Sel.clear();Sel.apply({i:[m._lastI]},'replace');rebuildSel();}catch(x){}toast(t('mc_done').replace('{n}',pieces.length).replace('{b}',nb).replace(' · escala 1:{s}','').replace(' · scale 1:{s}','').replace('{s}','1'));try{snd();}catch(x){}}}
+ catch(e){console.warn(e);st.busy=null;mwRender();toast('⚠ '+e.message);}}
+/* como mcBuildBest, pero probando también soldaduras algo mayores (las piezas sumadas dejan más uniones en T) */
+function mwBuildBest(it,W){let best=null;const tries=[null,2e-6,2e-5,6e-5,1.5e-4,3e-4];
+ for(const tf of tries){let G=it.G,M=it.mats;if(tf){try{const G2=mcTJ(it.G,tf),K=[];G2.forEach((q,i)=>{if(q&&q.length>=3) K.push(i);});G=K.map(i=>G2[i]);M=K.map(i=>it.mats[i]);}catch(e){console.warn('mw tj',e);continue;}}
+  const r=mcBuild1(it,G,M);if(!best||r.bad<best.bad) best=r;if(!best.bad) break;}
+ if(best.bad) W.push(t('mc_crack').replace('{a}',it.p.label));return best.pm;}
+
+const MW_EYE1='<svg viewBox="0 0 24 24" width="16" height="16"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>',MW_EYE0='<svg viewBox="0 0 24 24" width="16" height="16"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" opacity=".5"/><path d="M4 20L20 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+/* ---------- ventana ---------- */
+(()=>{const st=document.createElement('style');st.textContent=`
+#mwb{position:fixed;z-index:860;display:none;flex-direction:column;background:var(--panel,#2b2d31);border:1px solid var(--line,#444);border-radius:14px;box-shadow:0 14px 50px rgba(0,0,0,.55);color:var(--txt,#eceef1);font:13px system-ui,sans-serif;overflow:hidden;user-select:none;--mwbg:#26282c}
+#mwb .mwh{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line,#444)}
+#mwb .mwh b.t{font-size:15px}#mwb .mwh .nm{color:var(--mut,#9aa0a8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+#mwb .tabs{display:flex;gap:4px;margin-left:12px}#mwb .sp{flex:1}
+#mwb button{border:1px solid var(--line,#4a4e55);background:transparent;color:inherit;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;transition:transform .08s,background .12s;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+#mwb button:hover{background:rgba(255,255,255,.06)}#mwb button:active{transform:scale(.93)}#mwb button.on{background:color-mix(in srgb,var(--acc,#ff8a2a) 26%,transparent);border-color:var(--acc,#ff8a2a)}
+#mwb button.go{background:#ff8a2a;border-color:#ff8a2a;color:#16181c;font-weight:700}#mwb button:disabled{opacity:.45;cursor:default}
+#mwb button kbd{font:600 10px/1 ui-monospace,Consolas,monospace;padding:2px 4px;border-radius:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+#mwb .mwm{flex:1;display:flex;min-height:0}#mwb .cvw{flex:1;position:relative;min-width:0}#mwb canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:default}
+#mwb .vb{position:absolute;left:10px;top:10px;display:flex;gap:4px;background:rgba(30,32,36,.82);padding:4px;border-radius:10px;border:1px solid rgba(255,255,255,.1)}
+#mwb .lg{position:absolute;left:10px;bottom:10px;background:rgba(30,32,36,.82);padding:5px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.1);font-size:11.5px;display:flex;gap:12px;align-items:center;pointer-events:none}
+#mwb .lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#mwb .hp{position:absolute;right:10px;top:10px;max-width:46%;background:rgba(30,32,36,.82);padding:5px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.1);font-size:11.5px;color:#c4c9d0;pointer-events:none;text-align:right}
+#mwb .sd{width:340px;flex:none;border-left:1px solid var(--line,#444);display:flex;flex-direction:column;min-height:0}
+#mwb .sdi{flex:1;overflow:auto;padding:10px}#mwb .sdf{border-top:1px solid var(--line,#444);padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px}
+#mwb .sec{margin-bottom:10px}#mwb .sec>.st{font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}#mwb .sec>.st small{font-weight:400;color:var(--mut,#9aa0a8)}
+#mwb .btns{display:flex;flex-wrap:wrap;gap:5px}
+#mwb .gr{border:1px solid var(--line,#4a4e55);border-radius:9px;padding:6px 7px;margin-bottom:5px;cursor:pointer}#mwb .gr.on{border-color:#ff8a2a;background:rgba(255,138,42,.08)}#mwb .gr.off{opacity:.5}
+#mwb .gr .gh{display:flex;align-items:center;gap:6px}#mwb .gr .num{width:20px;height:20px;border-radius:50%;color:#16181c;font:800 11px/20px system-ui;text-align:center;flex:none}
+#mwb .gr .nm2{font-weight:700;flex:1}#mwb .gr .eye{padding:2px 6px;border:none}#mwb .gr .ps{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+#mwb .chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:1px 6px;border-radius:9px;background:rgba(255,255,255,.07)}#mwb .chip i{width:9px;height:9px;border-radius:2px;border:1px solid #0006;display:inline-block}#mwb .chip.on{background:rgba(255,138,42,.28)}
+#mwb .jr{border:1px solid var(--line,#4a4e55);border-radius:9px;padding:6px 7px;margin-bottom:6px}#mwb .jr.on{border-color:#ff8a2a;background:rgba(255,138,42,.08)}
+#mwb .jt{display:flex;align-items:center;gap:5px;cursor:pointer;flex-wrap:wrap}#mwb .jt .ty{margin-left:auto;font-size:11px;padding:1px 7px;border-radius:9px;background:#8883}#mwb .jt .ty.pen{background:#ff7a1a33}
+#mwb .jo{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}#mwb .jo button{padding:3px 7px;font-size:12px}#mwb .mwr{color:var(--mut,#9aa0a8);font-size:11.5px;margin-top:4px}
+#mwb .warn{color:#e0b020;font-size:11.5px;margin-top:3px}#mwb label.f{display:flex;align-items:center;gap:6px;margin:3px 0}#mwb label.f span{flex:1;color:var(--mut,#9aa0a8)}
+#mwb input{background:rgba(0,0,0,.25);border:1px solid var(--line,#4a4e55);color:inherit;border-radius:6px;padding:3px 6px;font:inherit;text-align:right;width:56px}
+#mwb .busy{color:#ffb066;padding:6px 0}#mwb .dni{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--mut,#9aa0a8);padding:6px 10px;border-top:1px solid var(--line,#444)}
+#mwb .dni kbd{font:600 10px/1 ui-monospace,Consolas,monospace;padding:2px 4px;border-radius:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#eceef1;margin-right:3px;cursor:pointer}
+#mwb .ori{display:flex;align-items:center;gap:6px}#mwb .ori b{min-width:60px;text-align:center}`;document.head.appendChild(st);})();
+function mwPlace(){const el=MW.el;if(!el) return;let r={left:0,top:0,width:innerWidth,height:innerHeight};try{r=cv.getBoundingClientRect();}catch(e){}
+ let R0=r.left+r.width;try{const tr=document.getElementById('tray');if(tr&&tr.offsetParent){const q=tr.getBoundingClientRect();if(q.left>r.left+300&&q.left<R0) R0=q.left;}}catch(e){}
+ const m=10;el.style.left=(r.left+m)+'px';el.style.top=(r.top+m)+'px';el.style.width=Math.max(640,R0-r.left-2*m)+'px';el.style.height=Math.max(420,r.height-2*m-50)+'px';}
+const mwQ=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const mwF=x=>(Math.round(x*100)/100).toString().replace('.',',');
+function mwRender(){const st=MEC.st;let el=MW.el;if(!st){if(el) el.style.display='none';return;}mwInit(st);
+ if(st.s!==mwS(st)){st.s=mwS(st);try{mcClassify(st);}catch(e){}}
+ if(!el){el=MW.el=document.createElement('div');el.id='mwb';document.body.appendChild(el);el.innerHTML=`<div class="mwh"></div><div class="mwm"><div class="cvw"><canvas></canvas><div class="vb"></div><div class="lg"></div><div class="hp"></div></div><div class="sd"><div class="sdi"></div><div class="sdf"></div></div></div><div class="dni"></div>`;
+  MW.cv=el.querySelector('canvas');mwEvents(el);}
+ el.style.display='flex';mwPlace();const gm=mwGOf(st),Gs=[...gm.values()];
+ /* cabecera */
+ el.querySelector('.mwh').innerHTML=`<b class="t">${t('mc_title')}</b><span class="nm">· ${mwQ(st.name)}</span><div class="tabs">${[1,2,3].map(k=>`<button data-w="tab" data-v="${k}" class="${MW.tab===k?'on':''}" data-tip-text="${mwQ(t('mw_t'+k+'_tt'))}">${t('mw_t'+k)}</button>`).join('')}</div><span class="sp"></span><button data-w="x" data-tip-text="${mwQ(t('mc_close_tt'))} · Esc">✕</button>`;
+ /* vistas */
+ el.querySelector('.vb').innerHTML=MW.tab===3?'':`<button data-w="view" data-v="front" class="${MW.view==='front'?'on':''}" data-tip-text="${mwQ(t('mw_front_tt'))} · V">${t('mw_front')}</button><button data-w="view" data-v="side" class="${MW.view==='side'?'on':''}" data-tip-text="${mwQ(t('mw_side_tt'))} · V">${t('mw_side')}</button><button data-w="flip" class="${MW.flip?'on':''}" data-tip-text="${mwQ(t('mw_flip_tt'))}">⟲ ${t('mw_flip')}</button>`;
+ el.querySelector('.lg').innerHTML=MW.tab===3?`<span><i style="background:#ff4a3a"></i>${t('mw_legend_sup')}</span><span><i style="background:#ff8a2a"></i>${t('mw_legend_sel')}</span>`:`<span><i style="background:#ff8a2a"></i>${t('mw_legend_sel')}</span><span><i style="background:transparent;border:2px solid #4aa3ff"></i>${t('mw_legend_grp')}</span>`;
+ el.querySelector('.hp').textContent=MW.tab===3?t('mw_pick3'):t('mw_help1');
+ /* panel lateral */
+ let h='';const sd=el.querySelector('.sdi'),sf=el.querySelector('.sdf');
+ if(!(st.an>=1)){h=`<div class="busy">${t('mc_an').replace('{p}',Math.round((st.an||0)*100))}</div>`;sd.innerHTML=h;sf.innerHTML='';mwDni();mwDraw();return;}
+ if(MW.tab===1){const n=MW.sel.size;
+  h+=`<div class="sec"><div class="st">${n?t('mw_seln').replace('{n}',n):t('mw_none')}</div><div class="btns">
+   <button data-w="join" ${n<2?'disabled':''} data-tip-text="${mwQ(t('mw_join_tt'))}">${t('mw_join')} <kbd>U</kbd></button>
+   <button data-w="split" ${!n?'disabled':''} data-tip-text="${mwQ(t('mw_split_tt'))}">${t('mw_split')} <kbd>S</kbd></button>
+   <button data-w="hide" ${!n?'disabled':''} data-tip-text="${mwQ(t('mw_hide_tt'))}">${t('mw_hide')} <kbd>H</kbd></button>
+   <button data-w="showall" ${!st.hid.size?'disabled':''} data-tip-text="${mwQ(t('mw_showall_tt'))}">${t('mw_showall')}</button></div></div>`;
+  h+=`<div class="sec"><div class="st">${t('mw_parts')} <small>${Gs.length}</small></div>`;
+  for(const G of Gs){const on=G.parts.some(i=>MW.sel.has(i)),off=st.hid.has(G.gid);
+   h+=`<div class="gr${on?' on':''}${off?' off':''}" data-w="grow" data-v="${G.gid}" data-tip-text="${mwQ(t('mw_row_tt'))}"><div class="gh"><span class="num" style="background:${G.col}">${G.n}</span><span class="nm2">${t('mw_part').replace('{n}',G.n)}</span><button class="eye" data-w="eye" data-v="${G.gid}" data-tip-text="${mwQ(t('mw_eye_tt'))}">${off?MW_EYE0:MW_EYE1}</button></div><div class="ps">${G.parts.map(i=>`<span class="chip${MW.sel.has(i)?' on':''}"><i style="background:${mwQ(st.P[i].col)}"></i>${mwQ(st.P[i].label)}</span>`).join('')}</div></div>`;}
+  h+=`</div>`;}
+ else if(MW.tab===2){const Js=mwJoints(st);
+  h+=`<div class="sec"><div class="st">${t('mc_joints')} <small>${Js.length}</small></div>`;if(!Js.length) h+=`<div class="mwr">${t('mw_nojoint')}</div>`;
+  const lab={enc:'mc_o_enc',plano:'mc_o_plano',pegar:'mc_o_peg',acer:'mc_o_acer',dejar:'mc_o_dej'};
+  for(const J of Js){const A=gm.get(J.ga),B=gm.get(J.gb),Mv=gm.get(J.m),Hv=gm.get(J.m===J.ga?J.gb:J.ga),on=MW.selJ===J.k;const ty=J.ty==='sep'?t('mc_ty_sep').replace('{d}',mwF((J.rep.r.d||0)*mwS(st))):t('mc_ty_'+J.ty);
+   const pn=G=>`<span class="num" style="background:${G.col};width:18px;height:18px;line-height:18px;border-radius:50%;display:inline-block;text-align:center;color:#16181c;font:800 10.5px/18px system-ui">${G.n}</span>`;
+   const res=J.opt==='plano'?t('mc_r_cut').replace('{a}',t('mw_part').replace('{n}',Mv.n)):J.opt==='enc'?t('mc_r_into').replace('{a}',t('mw_part').replace('{n}',Mv.n)).replace('{b}',t('mw_part').replace('{n}',Hv.n)):J.opt==='acer'?t('mc_r_move').replace('{a}',t('mw_part').replace('{n}',Mv.n)):'';
+   const opts=J.open?['pegar','dejar']:['enc','plano','pegar','acer','dejar'];
+   h+=`<div class="jr${on?' on':''}"><div class="jt" data-w="jrow" data-v="${J.k}">${pn(A)} <span style="color:var(--mut)">↔</span> ${pn(B)} <span class="ty ${J.ty}" data-tip-text="${mwQ(t('mc_ty_'+J.ty+'_tt'))}">${ty}</span></div>`;
+   if(!(on||Js.length<=6)) h+=`<div class="mwr">${t(lab[J.opt])}${res?' · '+res:''}${J.ext>0&&['enc','plano'].includes(J.opt)?' · '+t('mw_ext')+' '+mwF(J.ext)+' mm':''}</div>`;
+   if(on||Js.length<=6){h+=`<div class="jo">${opts.map(o=>`<button data-w="jopt" data-k="${J.k}" data-v="${o}" class="${J.opt===o?'on':''}" data-tip-text="${mwQ(t(lab[o]+'_tt'))}">${t(lab[o])}</button>`).join('')}${['enc','plano','acer'].includes(J.opt)?`<button data-w="jsw" data-k="${J.k}" data-tip-text="${mwQ(t('mc_swap_tt'))}">⇄</button>`:''}</div>`;
+    if(res) h+=`<div class="mwr">${res}</div>`;
+    if(['enc','plano'].includes(J.opt)) h+=`<label class="f" data-tip-text="${mwQ(t('mw_ext_tt'))}"><span>${t('mw_ext')}</span><input data-w="jext" data-k="${J.k}" value="${mwF(J.ext||0)}" inputmode="decimal"> mm</label>`;
+    if(['enc','plano'].includes(J.opt)&&J.ty!=='pen'&&!(J.ext>0)) h+=`<div class="warn">⚠ ${t('mw_noext')}</div>`;}
+   h+=`</div>`;}
+  h+=`</div><div class="sec"><div class="st">${t('mc_print')}</div>
+   <label class="f" data-tip-text="${mwQ(t('mw_pc_tt'))}"><span>${t('mw_pc')}</span><input data-w="prm" data-k="pc" value="${mwF(st.pc)}"> %</label>
+   <label class="f" data-tip-text="${mwQ(t('mc_hol_tt'))}"><span>${t('mc_hol')}</span><input data-w="prm" data-k="hol" value="${mwF(st.hol)}"> mm</label>
+   <label class="f" data-tip-text="${mwQ(t('mc_dep_tt'))}"><span>${t('mc_dep')}</span><input data-w="prm" data-k="dep" value="${mwF(st.dep)}"> mm</label>
+   <label class="f" data-tip-text="${mwQ(t('mc_near_tt'))}"><span>${t('mc_near')}</span><input data-w="prm" data-k="near" value="${mwF(st.near)}"> mm</label></div>`;}
+ else{/* 3 */
+  if(st.busy) h+=`<div class="busy">${mwQ(st.busy)}</div>`;
+  else if(!st.res) h+=`<div class="sec"><div class="mwr">${t('mw_calc_tt')}</div></div>`;
+  else{if(st.stale) h+=`<div class="warn">⚠ ${t('mw_stale')}</div>`;const it=MW.pick3!=null?st.res.items[MW.pick3]:null;
+   if(it){const c=it.cand[it.ci];h+=`<div class="sec"><div class="st">${mwQ(it.p.label)}</div><div class="ori" data-tip-text="${mwQ(t('mw_base_tt'))}"><span>${t('mw_base')}</span><button data-w="ori" data-v="-1">◀</button><b>${it.ci+1} / ${it.cand.length}</b><button data-w="ori" data-v="1">▶</button></div>
+    <div class="mwr" data-tip-text="${mwQ(t('mw_sup_tt'))}">${t('mw_sup')}: ${mwF(c.sup/100)} cm²</div></div>`;}
+   else h+=`<div class="sec"><div class="mwr">${t('mw_pick3')}</div></div>`;
+   const Wn=(st.res.W||[]).concat(st.W||[]).concat(st.tray&&st.tray.W||[]);if(Wn.length) h+=`<div class="sec"><div class="st">${t('mc_warn')} <small>${Wn.length}</small></div>${Wn.map(w=>`<div class="warn">⚠ ${mwQ(w)}</div>`).join('')}</div>`;}
+  h+=`<div class="sec"><label class="f" data-tip-text="${mwQ(t('mc_bed_tt'))}"><span>${t('mc_bed')}</span><input data-w="prm" data-k="bw" value="${mwF(st.bw)}">×<input data-w="prm" data-k="bd" value="${mwF(st.bd)}"> mm</label></div>`;}
+ sd.innerHTML=h;
+ /* pie */
+ if(MW.tab===1) sf.innerHTML=`<button data-w="explode" data-tip-text="${mwQ(t('mw_explode_tt'))}">${t('mw_explode')} <kbd>E</kbd></button><button data-w="reset" data-tip-text="${mwQ(t('mw_reset_tt'))}">↺ ${t('mw_reset')} <kbd>R</kbd></button><span class="sp"></span><button class="go" data-w="tab" data-v="2">${t('mw_t2')} ›</button>`;
+ else if(MW.tab===2) sf.innerHTML=`<button data-w="tab" data-v="1">‹ ${t('mw_t1')}</button><span class="sp"></span><button class="go" data-w="calc" data-tip-text="${mwQ(t('mw_calc_tt'))}">${t('mw_t3')} ›</button>`;
+ else sf.innerHTML=st.busy?'':`<button data-w="calc" data-tip-text="${mwQ(t('mw_calc_tt'))}">${st.res?t('mw_recalc'):t('mw_calc')}</button>${st.res?`<button class="go" data-w="make" data-tip-text="${mwQ(t('mw_make_tt'))}">${t('mw_make')}</button><button data-w="stl" data-tip-text="${mwQ(t('md_e_stl')+'<br>'+t('mc_exp_tt'))}">STL</button><button data-w="3mf" data-tip-text="${mwQ(t('md_e_3mf')+'<br>'+t('mc_exp_tt'))}">3MF</button>`:''}`;
+ mwDni();mwDraw();}
+function mwDni(){const el=MW.el;if(!el) return;const k=(a,b)=>`<span><kbd data-w="key" data-v="${a}">${a}</kbd>${t(b)}</span>`;
+ el.querySelector('.dni').innerHTML=MW.tab===3?k('◀ ▶','mw_k_arr')+k('Esc','mw_k_esc'):MW.tab===1?k('U','mw_k_u')+k('S','mw_k_s')+k('H','mw_k_h')+k('E','mw_k_e')+k('R','mw_k_r')+k('V','mw_k_v')+k('Esc','mw_k_esc'):k('V','mw_k_v')+k('Esc','mw_k_esc');}
+
+/* ---------- acciones ---------- */
+function mwAct(a,v,k2){const st=MEC.st;if(!st) return;try{snd();}catch(e){}
+ if(a==='x'){mcClose();return;}
+ if(a==='tab'){const n=+v;if(n===3){mwCalc();return;}MW.tab=n;mwRender();return;}
+ if(a==='view'){MW.view=v;mwRender();return;}if(a==='flip'){MW.flip=!MW.flip;mwRender();return;}
+ if(a==='join'){if(MW.sel.size<2) return;const ids=[...MW.sel],g0=Math.min(...ids.map(i=>st.g[i])),old=new Set(ids.map(i=>st.g[i]));for(const i of ids) st.g[i]=g0;
+  /* todo lo que estaba en esos grupos va con él */st.g=st.g.map(g=>old.has(g)?g0:g);for(const g of old){if(g!==g0){st.off.delete(g);st.hid.delete(g);}}st.stale=true;mwRender();return;}
+ if(a==='split'){let nx=Math.max(...st.g)+1;for(const i of MW.sel){const g=st.g[i],same=st.g.filter(x=>x===g).length;if(same>1){st.g[i]=nx++;const o=st.off.get(g);if(o) st.off.set(st.g[i],o.slice());}}st.stale=true;mwRender();return;}
+ if(a==='hide'){for(const i of MW.sel) st.hid.add(st.g[i]);MW.sel.clear();mwRender();return;}
+ if(a==='showall'){st.hid.clear();mwRender();return;}
+ if(a==='eye'){const g=+v;st.hid.has(g)?st.hid.delete(g):st.hid.add(g);for(const i of [...MW.sel]) if(st.g[i]===g) MW.sel.delete(i);mwRender();return;}
+ if(a==='grow'){const g=+v;MW.sel.clear();st.g.forEach((x,i)=>{if(x===g) MW.sel.add(i);});mwRender();return;}
+ if(a==='reset'){st.off.clear();mwRender();return;}
+ if(a==='explode'){/* cada pieza de impresión se aparta del centro del conjunto */const Gs=mwGroups(st);let b=[1e18,1e18,1e18,-1e18,-1e18,-1e18];for(const p of st.P) for(let q=0;q<3;q++){b[q]=Math.min(b[q],p.bb[q]);b[q+3]=Math.max(b[q+3],p.bb[q+3]);}
+  const c=[(b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2],D=Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2]);
+  for(const G of Gs){let w=0,cg=[0,0,0];for(const i of G.parts){const p=st.P[i],v2=Math.max(1e-6,p.vol);cg=MCG.add(cg,MCG.mul([(p.bb[0]+p.bb[3])/2,(p.bb[1]+p.bb[4])/2,(p.bb[2]+p.bb[5])/2],v2));w+=v2;}cg=MCG.mul(cg,1/w);
+   const d=MCG.sub(cg,c),L0=MCG.len(d);if(L0<1e-6){st.off.set(G.gid,[0,0,0]);continue;}const k=0.45*D*Math.min(1,L0/(0.35*D))/L0;st.off.set(G.gid,MCG.mul(d,k));}mwRender();return;}
+ if(a==='jrow'){MW.selJ=MW.selJ===v?null:v;mwRender();return;}
+ if(a==='jopt'||a==='jsw'){const J=mwJoints(st).find(x=>x.k===k2);if(!J) return;if(a==='jopt'){const o={opt:v};if(['enc','plano'].includes(v)&&J.ty!=='pen'&&!(J.ext>0)) o.ext=st.dep;mwJSet(st,J,o);}else mwJSet(st,J,{m:J.m===J.ga?J.gb:J.ga});MW.selJ=J.k;mwRender();return;}
+ if(a==='ori'){const it=st.res&&MW.pick3!=null?st.res.items[MW.pick3]:null;if(!it) return;const n=it.cand.length;it.ci=((it.ci+(+v))%n+n)%n;mwRender();return;}
+ if(a==='calc'){mwCalc(true);return;}if(a==='make'){mwMakeTray();return;}
+ if(a==='stl'||a==='3mf'){const m=App.model,id=st.tray&&m.ins.has(st.tray.iid)?st.tray.iid:null;if(id==null){toast(t('mw_make'));return;}Sel.clear();Sel.apply({i:[id]},'replace');try{rebuildSel();}catch(x){}expPrint(a);return;}}
+async function mwCalc(force){const st=MEC.st;if(!st||st.busy) return;MW.tab=3;if(st.res&&!force&&!st.stale){mwRender();return;}st.busy=t('mw_busy').replace('{i}',0).replace('{n}',1);MW.pick3=null;mwRender();
+ try{const res=await mwCompute((kind,i,n)=>{st.busy=t(kind==='u'?'mw_union':'mw_busy').replace('{i}',i).replace('{n}',n);mwRender();});st.res=res;st.stale=false;}
+ catch(e){console.warn(e);toast('⚠ '+e.message);}st.busy=null;mwRender();}
+function mwSetPrm(k,v){const st=MEC.st;v=+String(v).replace(',','.');if(!isFinite(v)) return;if(k==='pc'){if(v<5||v>1000) return;st.pc=v;st.s=mwS(st);try{mcClassify(st);}catch(e){}}else{if(v<0) return;st[k]=v;if(MEC.prm) MEC.prm[k]=v;}st.stale=true;mwRender();}
+/* ---------- ratón, rueda y teclas ---------- */
+function mwEvents(el){
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||b.tagName==='INPUT'||b.tagName==='CANVAS') return;e.stopPropagation();const a=b.dataset.w;if(a==='key'){mwKey(b.dataset.v);return;}if(a==='eye') e.stopPropagation();mwAct(a,b.dataset.v,b.dataset.k);});
+ el.addEventListener('change',e=>{const i=e.target.closest('input[data-w]');if(!i) return;if(i.dataset.w==='jext'){const st=MEC.st,J=mwJoints(st).find(x=>x.k===i.dataset.k);let v=+String(i.value).replace(',','.');if(J&&isFinite(v)&&v>=0){mwJSet(st,J,{ext:v});mwRender();}return;}if(i.dataset.w==='prm') mwSetPrm(i.dataset.k,i.value);});
+ el.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){e.stopPropagation();return;}},true);
+ el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
+ const c=el.querySelector('canvas');let mid=null,lastMid=0;
+ c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,st=MEC.st;if(!st) return;e.preventDefault();
+  if(e.button===1){const now=performance.now();if(now-lastMid<350){MW.zoom=1;MW.pan=[0,0];mwDraw();lastMid=0;return;}lastMid=now;mid={x:e.clientX,y:e.clientY,p:MW.pan.slice()};try{c.setPointerCapture(e.pointerId);}catch(x2){}c.style.cursor='grabbing';return;}
+  if(e.button!==0) return;
+  if(MW.tab===3){const cell=(MW.cells||[]).find(q=>x>=q.x0&&x<q.x1&&y>=q.y0&&y<q.y1);MW.pick3=cell?cell.k:null;try{snd();}catch(x2){}mwRender();return;}
+  const jp=(MW.jpts||[]).find(q=>Math.hypot(q.x-x,q.y-y)<11);if(jp){MW.selJ=jp.k;if(MW.tab!==2) MW.tab=2;try{snd();}catch(x2){}mwRender();return;}
+  const id=mwHit(x,y);if(id<0){if(!e.shiftKey) MW.sel.clear();mwRender();return;}
+  if(e.shiftKey){MW.sel.has(id)?MW.sel.delete(id):MW.sel.add(id);mwRender();return;}if(!MW.sel.has(id)){MW.sel.clear();MW.sel.add(id);}
+  const gids=new Set([...MW.sel].map(i=>st.g[i]));MW.drag={x:e.clientX,y:e.clientY,gids,o0:new Map([...gids].map(g=>[g,mwOff(st,g).slice()])),moved:false};try{c.setPointerCapture(e.pointerId);}catch(x2){}mwRender();});
+ c.addEventListener('pointermove',e=>{if(mid){MW.pan=[mid.p[0]+e.clientX-mid.x,mid.p[1]+e.clientY-mid.y];mwDraw();return;}const d=MW.drag,st=MEC.st;if(!d||!st||!MW.tf) return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.moved&&Math.hypot(dx,dy)<4) return;d.moved=true;c.style.cursor='move';
+  const du=dx/MW.tf.sc,dv=-dy/MW.tf.sc,f=MW.flip?-1:1;for(const g of d.gids){const o=d.o0.get(g).slice();if(MW.view==='front'){o[0]+=du*f;o[2]+=dv;}else{o[1]+=du*f;o[2]+=dv;}st.off.set(g,o);}mwDraw();});
+ const up=e=>{if(mid){mid=null;c.style.cursor='';}if(MW.drag){MW.drag=null;c.style.cursor='';}};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+ c.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();if(MW.tab===3||!MW.tf) return;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,f=Math.exp(-e.deltaY*0.0015),z0=MW.zoom,z1=Math.max(0.3,Math.min(12,z0*f)),k=z1/z0;
+  MW.pan=[(x-MW.tf.W/2)-(x-MW.tf.W/2-MW.pan[0])*k,(y-MW.tf.H/2)-(y-MW.tf.H/2-MW.pan[1])*k];MW.zoom=z1;mwDraw();},{passive:false});
+ c.addEventListener('contextmenu',e=>e.preventDefault());
+ c.addEventListener('pointermove',e=>{if(MW.drag||mid) return;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let cur='default';if(MW.tab===3) cur=(MW.cells||[]).some(q=>x>=q.x0&&x<q.x1&&y>=q.y0&&y<q.y1)?'pointer':'default';else if((MW.jpts||[]).some(q=>Math.hypot(q.x-x,q.y-y)<11)) cur='pointer';else if(mwHit(x,y)>=0) cur='pointer';c.style.cursor=cur;});}
+function mwKey(k){const st=MEC.st;if(!st) return;const K=String(k).toUpperCase();
+ if(K==='ESC'||K==='ESCAPE'){if(MW.sel.size){MW.sel.clear();mwRender();}else mcClose();return;}
+ if(MW.tab===3){if(K==='◀ ▶'||K==='ARROWRIGHT') mwAct('ori',1);else if(K==='ARROWLEFT') mwAct('ori',-1);return;}
+ if(K==='V'){MW.view=MW.view==='front'?'side':'front';try{snd();}catch(e){}mwRender();return;}
+ if(MW.tab!==1) return;if(K==='U') mwAct('join');else if(K==='S') mwAct('split');else if(K==='H') mwAct('hide');else if(K==='R') mwAct('reset');else if(K==='E') mwAct('explode');}
+addEventListener('keydown',e=>{if(!MW.el||MW.el.style.display==='none'||!MEC.st) return;if(e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')) return;if(e.ctrlKey||e.metaKey||e.altKey) return;
+ const k=e.key,ok=['Escape','u','U','s','S','h','H','r','R','e','E','v','V','ArrowLeft','ArrowRight'];if(!ok.includes(k)) return;e.preventDefault();e.stopImmediatePropagation();if(!e.repeat) mwKey(k);},true);
+addEventListener('resize',()=>{if(MW.el&&MW.el.style.display!=='none'){mwPlace();mwDraw();}});
+/* ---------- enganche con el mecanizado de antes: la ventana nueva sustituye al panel ---------- */
+mcPanel=function(){return mwRender();};
+{const _c=mcClose;mcClose=function(){if(MW.el) MW.el.style.display='none';MW.sel.clear();MW.selJ=null;return _c.apply(this,arguments);};}
+{const _o=mcOpen;mcOpen=async function(iid){if(MEC.prm){MEC.prm.H=MEC.prm.H||150;}const r=await _o.apply(this,arguments);return r;};}
+
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
