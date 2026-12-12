@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.83-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.84-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.83 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.84 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.83', APP='infoGEOMETRIA3D';
+const VERSION='0.166.84', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8075,7 +8075,7 @@ const MENUS={
  file:()=>[{i:'newf',k:'f_new',f:fileNew},{i:'open',k:'f_open',f:()=>$('#fileModel').click()},{i:'import',k:'f_merge',f:()=>mergeAsk()},{i:'save',k:'f_save',f:saveModel},null,
   {i:'import',k:'m_import',sub:'imp'},{i:'export',k:'m_export',sub:'exp'}],
  imp:()=>[{i:'refimg',k:'t_refimg',f:()=>refImgToggle()},null,{i:'cube',k:'i_model',f:()=>mergeAsk()},{i:'cube',k:'i_mesh',f:()=>{REF.nextModel=true;$('#fileRef').click();}},...(BETA?[]:[{i:'list',k:'i_rec',f:()=>$('#fileRec').click()}]),null,{i:'eye',k:'i_ref',f:()=>{REF.nextModel=false;$('#fileRef').click();}}],
- exp:()=>[{i:'image',k:'e_png',f:exportPNG},{i:'image',k:'e_pdf',f:exportPDF},{i:'vQuad',k:'pt_menu',f:()=>ptOpen()},null,{i:'cube',k:'e_model',f:saveModel},null,{i:'cube',k:'e_stl',f:()=>expPrint('stl')},{i:'cube',k:'e_3mf',f:()=>expPrint('3mf')},{i:'cube',k:'e_obj',f:()=>expPrint('obj')},...(BETA?[]:[{i:'rec',k:'e_rec',f:exportLastRec}])],
+ exp:()=>[{i:'image',k:'e_png',f:exportPNG},{i:'image',k:'e_pdf',f:exportPDF},{i:'vQuad',k:'pt_menu',f:()=>ptOpen()},null,{i:'cube',k:'e_model',f:()=>saveModelJSON()},null,{i:'cube',k:'e_stl',f:()=>expPrint('stl')},{i:'cube',k:'e_3mf',f:()=>expPrint('3mf')},{i:'cube',k:'e_obj',f:()=>expPrint('obj')},...(BETA?[]:[{i:'rec',k:'e_rec',f:exportLastRec}])],
  edit:()=>[{i:'undo',k:'undo',f:doUndo,kbd:'Ctrl+Z'},{i:'redo',k:'redo',f:doRedo,kbd:'Ctrl+Y'},null,
   {i:'xcircle',k:'ctx_erase',f:eraseSel,kbd:'Supr'},null,
   {i:'select',k:'ctx_selall',f:selectAll,kbd:'Ctrl+A'},{i:'close',k:'e_selnone',f:()=>{Sel.clear();R('sel',{how:'clear'});},kbd:'Esc'},{i:'invert',k:'ctx_invert',f:invertSel,kbd:'Ctrl+Mayús+I'}],
@@ -18627,8 +18627,8 @@ function exportPDF(){const done=hiRender();cv.toBlob(async b=>{done();if(!b){toa
 function exportPNG(){const done=hiRender();cv.toBlob(b=>{done();if(b) offerDownload((App.fileName?App.fileName+'_vista':'vista_infogeometria3d')+'.png',b);},'image/png');}
 function exportLastRec(){if(!App.lastRec){toast(t('toast_norec'));return;}offerDownload(App.lastRec.id+'.json',JSON.stringify(App.lastRec));}
 $('#fileModel').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;
- let d=null;try{d=JSON.parse(await f.text());if(d.format!=='INFOGEO3D'||!d.model) throw 0;}catch(_){toast(t('toast_bad'));return;}
- ofAsk(f.name,()=>{try{App.hist.exec('load',{model:d.model});App.fileName=fnClean(f.name)||App.fileName;App._savedLen=App.hist.u.length;if(d.camera) Nav.setState(d.camera);updateViewUI();setTimeout(()=>{try{navSane();}catch(x){}},400);}catch(_){toast(t('toast_bad'));}});});
+ let d=null;try{d=JSON.parse(await mfText(f));if(d.format!=='INFOGEO3D'||!d.model) throw 0;}catch(_){toast(t('toast_bad'));return;}
+ ofAsk(f.name,()=>{try{App.hist.exec('load',{model:d.model});App.fileName=fnClean(String(f.name).replace(/\.png$/i,''))||App.fileName;App._savedLen=App.hist.u.length;if(d.camera) Nav.setState(d.camera);updateViewUI();setTimeout(()=>{try{navSane();}catch(x){}},400);}catch(_){toast(t('toast_bad'));}});});
 $('#fileRec').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;
  try{const d=JSON.parse(await f.text());if(d.format!=='INFOGEO3D-REC'||!d.events) throw 0;App.sessionRecs.unshift(d);Player.open(d);}catch(_){toast(t('toast_bad'));}});
 
@@ -22406,7 +22406,7 @@ CMDS.merge={key:'cmd_merge',apply:(m,p)=>{const J=JSON.parse(JSON.stringify(p.mo
   m.ins.set(ni,{id:ni,def:nd,m:MX.I()});m.nid=ni+1;m._lastI=ni;return ni;}};
 function mergeAsk(){$('#fileMerge').click();}
 {const inp=document.createElement('input');inp.type='file';inp.id='fileMerge';inp.accept='.json,application/json';inp.style.display='none';document.body.appendChild(inp);
- inp.addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;let d=null;try{d=JSON.parse(await f.text());if(d.format!=='INFOGEO3D'||!d.model) throw 0;}catch(_){toast(t('toast_bad'));return;}
+ inp.addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;let d=null;try{d=JSON.parse(await mfText(f));if(d.format!=='INFOGEO3D'||!d.model) throw 0;}catch(_){toast(t('toast_bad'));return;}
   if(App.ctx){try{exitEdit();}catch(x){}}
   const name=(fnClean(f.name)||f.name.replace(/\.json$/i,'')).slice(0,60);let ni=null;
   try{ni=App.hist.exec('merge',{model:d.model,name});}catch(x){console.warn(x);toast(t('toast_bad'));return;}
@@ -27471,6 +27471,58 @@ function wkPadToggle(){S.wkPad=!S.wkPad;try{saveS();}catch(e){}try{snd();}catch(
 {const _h=gwHTML;gwHTML=function(c){let h=_h.apply(this,arguments);if(c==='ph'&&WK.on){const b=`<button type="button" class="ic${S.wkPad?' on':''}" data-gw="wkpad" data-tip-text="${t('wk_pad_tt')}">${AR_IC.pad}</button>`;h=h.replace('<button type="button" class="hm',b+'<button type="button" class="hm');}return h;};}
 {const _t=gwTick;gwTick=function(){const k=(WK.on&&S.wkPad)?1:0;if(GW._wpd!==k){GW._wpd=k;GW.sig='';}return _t.apply(this,arguments);};}
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#gwin [data-gw="wkpad"]');if(!b) return;e.preventDefault();e.stopImmediatePropagation();wkPadToggle();},true);
+
+/* ===================== v0.166.84 · GUARDAR EL MODELO COMO IMAGEN PNG CON EL MODELO DENTRO =====================
+   «Guardar modelo» hace un .png: se ve la miniatura del robot en Windows, Dropbox y el móvil, y lleva el modelo entero
+   escondido dentro (un trozo privado del PNG, «igEo», comprimido). «Abrir» y «Añadir modelo» leen .png y .json.
+   El .json de siempre sigue en Exportar → Modelo (.json). Ojo: si la imagen se recomprime (WhatsApp…), se pierde el modelo. */
+Object.assign(L,{
+ f_save:['Guardar modelo','Guardar model','Save model'],
+ md_f_save:['Guarda el modelo entero como imagen <b>.png</b>: en Windows ves la miniatura y el modelo va dentro; se abre con «Abrir». No lo mandes por WhatsApp (recomprime la imagen y se pierde el modelo).','Guarda el model sencer com a imatge <b>.png</b>: en Windows veus la miniatura i el model va dins; s’obri amb «Obrir». No l’envies per WhatsApp (recomprimeix la imatge i es perd el model).','Saves the whole model as a <b>.png</b> image: Windows shows the thumbnail and the model is inside; open it with «Open». Do not send it by WhatsApp (it recompresses the image and the model is lost).'],
+ md_e_model:['Guarda el modelo en un archivo .json, el formato de texto de siempre (sin miniatura).','Guarda el model en un fitxer .json, el format de text de sempre (sense miniatura).','Saves the model to a .json file, the usual text format (no thumbnail).'],
+ i_model:['Modelo infoGEOMETRIA³ᴰ (.png o .json)','Model infoGEOMETRIA³ᴰ (.png o .json)','infoGEOMETRIA³ᴰ model (.png or .json)'],
+ png_nomodel:['Esa imagen no lleva ningún modelo dentro','Eixa imatge no porta cap model dins','That image has no model inside']
+});
+const IGPNG=(()=>{const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0;}
+ const crc=(b)=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++) c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+ const SIG=[137,80,78,71,13,10,26,10];return {crc,SIG};})();
+function igIsPng(u8){if(!u8||u8.length<8) return false;for(let i=0;i<8;i++) if(u8[i]!==IGPNG.SIG[i]) return false;return true;}
+async function igDeflate(u8,inv){try{if(typeof CompressionStream!=='function') return null;const cs=inv?new DecompressionStream('deflate'):new CompressionStream('deflate');const r=new Response(new Blob([u8]).stream().pipeThrough(cs));return new Uint8Array(await r.arrayBuffer());}catch(e){return null;}}
+/* inserta el trozo «igEo» (1 byte: 1 = comprimido, 0 = texto tal cual + datos) justo antes de IEND */
+async function igPngPut(png,text){const raw=new TextEncoder().encode(text);let z=await igDeflate(raw,false),flag=1;if(!z){z=raw;flag=0;}
+ const data=new Uint8Array(1+z.length);data[0]=flag;data.set(z,1);const type=new TextEncoder().encode('igEo'),ch=new Uint8Array(12+data.length),dv=new DataView(ch.buffer);
+ dv.setUint32(0,data.length);ch.set(type,4);ch.set(data,8);const cb=new Uint8Array(4+data.length);cb.set(type,0);cb.set(data,4);dv.setUint32(8+data.length,IGPNG.crc(cb));
+ /* busca IEND */let p=8,iend=png.length-12;while(p+8<=png.length){const len=new DataView(png.buffer,png.byteOffset+p,4).getUint32(0),ty=String.fromCharCode(png[p+4],png[p+5],png[p+6],png[p+7]);if(ty==='IEND'){iend=p;break;}p+=12+len;}
+ const out=new Uint8Array(png.length+ch.length);out.set(png.subarray(0,iend),0);out.set(ch,iend);out.set(png.subarray(iend),iend+ch.length);return out;}
+async function igPngGet(u8){if(!igIsPng(u8)) return null;let p=8;while(p+8<=u8.length){const len=new DataView(u8.buffer,u8.byteOffset+p,4).getUint32(0),ty=String.fromCharCode(u8[p+4],u8[p+5],u8[p+6],u8[p+7]);
+  if(ty==='igEo'){const d=u8.subarray(p+8,p+8+len),flag=d[0],body=d.subarray(1);const raw=flag===1?await igDeflate(body,true):body;return raw?new TextDecoder().decode(raw):null;}
+  if(ty==='IEND') break;p+=12+len;}return null;}
+/* texto del modelo de un archivo .json o .png */
+async function mfText(f){const u8=new Uint8Array(await f.arrayBuffer());if(igIsPng(u8)){const t0=await igPngGet(u8);if(!t0){try{toast(t('png_nomodel'));}catch(e){}throw new Error('nomodel');}return t0;}return new TextDecoder().decode(u8);}
+/* miniatura: la vista tal como está, recortada al modelo, cuadrada de 512 px */
+function igThumb(){const S0=512,c=document.createElement('canvas');c.width=c.height=S0;const g=c.getContext('2d');g.fillStyle='#2b2d31';g.fillRect(0,0,S0,S0);
+ const old=renderer.getPixelRatio();let set=false;
+ try{const el=renderer.domElement,Wc=el.clientWidth||el.width,Hc=el.clientHeight||el.height;let x0=0,y0=0,x1=Wc,y1=Hc;
+  try{const bx=new THREE.Box3().setFromObject(MV.group);if(!bx.isEmpty()){let a=1e9,b=1e9,cc=-1e9,d=-1e9;for(let i=0;i<8;i++){const p=new THREE.Vector3(i&1?bx.max.x:bx.min.x,i&2?bx.max.y:bx.min.y,i&4?bx.max.z:bx.min.z).project(Nav.camera);const px=(p.x+1)/2*Wc,py=(1-p.y)/2*Hc;a=Math.min(a,px);b=Math.min(b,py);cc=Math.max(cc,px);d=Math.max(d,py);}
+   a=Math.max(0,a);b=Math.max(0,b);cc=Math.min(Wc,cc);d=Math.min(Hc,d);const m=Math.max(cc-a,d-b)*0.08,sz=Math.max(cc-a,d-b)+2*m,cx=(a+cc)/2,cy=(b+d)/2;x0=cx-sz/2;y0=cy-sz/2;x1=cx+sz/2;y1=cy+sz/2;}}catch(e){}
+  let sz=Math.max(x1-x0,y1-y0);if(!(sz>4)){x0=0;y0=0;x1=Wc;y1=Hc;sz=Math.max(Wc,Hc);}
+  /* el cuadrado se mete dentro de la vista si cabe (sin franjas vacías) */if(sz<=Wc){x0=Math.max(0,Math.min(Wc-sz,x0));x1=x0+sz;}if(sz<=Hc){y0=Math.max(0,Math.min(Hc-sz,y0));y1=y0+sz;}
+  /* se dibuja un fotograma con más resolución para que la miniatura salga nítida */
+  let pr=Math.min(4,Math.max(old,S0*1.3/sz));try{const gl=renderer.getContext(),mx=Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)||8192,8192);pr=Math.min(pr,mx/Math.max(Wc,Hc));}catch(e){}
+  if(pr>old*1.05){renderer.setPixelRatio(pr);set=true;try{if(REAL.comp){REAL.comp.setPixelRatio(pr);REAL.comp.setSize(Wc,Hc);}}catch(e){}}
+  render();const k=el.width/Wc;g.imageSmoothingQuality='high';g.drawImage(el,x0*k,y0*k,(x1-x0)*k,(y1-y0)*k,0,0,S0,S0);}
+ catch(e){console.warn('thumb',e);}
+ finally{if(set){renderer.setPixelRatio(old);try{if(REAL.comp){REAL.comp.setPixelRatio(old);REAL.comp.setSize(renderer.domElement.clientWidth,renderer.domElement.clientHeight);}}catch(e){}try{render();D();}catch(e){}}}
+ return c;}
+async function igModelPng(){const json=modelFile(),cv2=igThumb();const blob=await new Promise(r=>cv2.toBlob(r,'image/png'));const png=new Uint8Array(await blob.arrayBuffer());const out=await igPngPut(png,json);return new Blob([out],{type:'image/png'});}
+/* el .json de siempre queda en Exportar → Modelo (.json) */
+const saveModelJSON=saveModel;
+saveModel=async function(after){let blob;try{blob=await igModelPng();}catch(e){console.warn('png',e);return saveModelJSON.apply(this,arguments);}
+ const fin=(nm)=>{App._savedLen=App.hist.u.length;if(nm) try{toast(t('svp_ok').replace('{f}',nm));}catch(e){}if(typeof after==='function') after();};
+ if(SVP.ok){try{const h=await svpSave((App.fileName||'modelo')+'.png',blob);App.fileName=String(h.name||'modelo').replace(/\.(png|json)$/i,'');fin(h.name);return;}catch(e){if(e&&e.name==='AbortError') return;console.warn('svp',e);}}
+ askName(t('sv_title'),App.fileName||'modelo',async n=>{App.fileName=n;await offerDownload(n+'.png',blob);fin(null);});};
+/* abrir y añadir: aceptan .png además de .json */
+try{for(const id of ['fileModel','fileMerge']){const el=document.getElementById(id);if(el) el.accept='.png,.json,image/png,application/json';}}catch(e){}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
