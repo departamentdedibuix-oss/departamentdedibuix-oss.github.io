@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.05-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.06-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.05 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.06 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.05', APP='infoGEOMETRIA3D';
+const VERSION='0.167.06', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8228,7 +8228,7 @@ const TB_DEF=[
  {id:'navb',key:'tb_nav',side:'l',items:[{tool:'orbit',i:'orbit',k:'t_orbit'},{tool:'pan',i:'pan',k:'t_pan'},{tool:'zoom',i:'zoom',k:'t_zoom'},{id:'fit',i:'fit',k:'t_fit',f:()=>fitAll('button')}]},
  /* — izquierda, desplegables con el botón PRO — */
  /* — PRO: por lo que hace cada herramienta. Todas con su botón; solo los sólidos rápidos van juntos en uno — */
- {id:'psurf',key:'sec_surf',side:'p',items:[{tool:'loft',i:'t_loft',k:'t_loft',tt:'tt_loft'},{tool:'skin',i:'t_skin',k:'t_skin',tt:'tt_skin'},{tool:'struct',i:'t_struct',k:'t_struct',tt:'tt_struct'},{tool:'terrain',i:'terrain',k:'t_terrain',tt:'tt_terrain'}]},
+ {id:'psurf',key:'sec_surf',side:'p',items:[{tool:'loft',i:'t_loft',k:'t_loft',tt:'tt_loft'},{tool:'skin',i:'t_skin',k:'t_skin',tt:'tt_skin'},{tool:'struct',i:'t_struct',k:'t_struct',tt:'tt_struct'},{tool:'terrain',i:'terrain',k:'t_terrain',tt:'tt_terrain'},{tool:'voronoi',i:'t_voronoi',k:'t_voronoi',tt:'tt_voronoi'}]},
  {id:'pedge',key:'sec_edges',side:'p',items:[{tool:'soften',i:'t_soften',k:'t_soften',tt:'tt_soften'},{tool:'subdiv',i:'subdiv',k:'t_subdiv',tt:'tt_subdiv'},{tool:'mold',i:'t_mold',k:'t_mold',tt:'tt_mold'}]},
  {id:'pdef',key:'sec_deform',side:'p',items:[{tool:'ffd',i:'ffd',k:'t_ffd',tt:'tt_ffd',wide:1},{tool:'bend',i:'t_bend',k:'t_bend',tt:'tt_bend'},{tool:'twist',i:'t_twist',k:'t_twist',tt:'tt_twist'},{tool:'taper',i:'t_taper',k:'t_taper',tt:'tt_taper'},{tool:'shear',i:'t_shear',k:'t_shear',tt:'tt_shear'}]},
  {id:'ponsurf',key:'sec_onsurf',side:'p',items:[{id:'onsurf',i:'sline',k:'sec_onsurf',tt:'tt_onsurf',dd:1,solo:1,f:()=>{const b=document.querySelector('#ltb [data-tbid="onsurf"]');if(b) surfPop(b);}}]},
@@ -8373,6 +8373,7 @@ function toolOpts(){const T=Tools.cur,tl=App.tool,o=[];if(App.mode!=='edit') ret
  if(tl==='selt'){info('Ctrl',t('o_sel_add'));info('Ctrl+Mayús',t('o_sel_sub'));info('Supr',t('o_del'));o.push({k:'⇄',l:t('o_selback'),fn:()=>setTool('select')});}
  if(tl==='sline'||tl==='sspline'){info(t('o_dbl'),t('o_finish'));info(t('o_click1'),t('o_close'));o.push({k:'Retroceso',l:t('o_backpt'),fn:()=>{T.back&&T.back();}});}
  if(tl==='arc') tog('↑',t('o_arc_v'),!!T.vert,key('ArrowUp'),t('o_tt_arc_v'));
+ if(tl==='voronoi'&&T&&T.F&&T.F.length){o.push({k:'↑ ↓',l:t('o_vor_cells')+' ('+T.S.reduce((q,a)=>q+a.length,0)+')',fn:key('ArrowUp'),tip:t('o_tt_vor_cells')});tog('M',t('o_vor_uni'),T.mode==='uni',key('m'),t('o_tt_vor_uni'));tog('J',t('o_vor_gap')+(T.fin==='gap'?' ('+fmtL(T.gap)+')':''),T.fin==='gap',key('j'),t('o_tt_vor_gap'));o.push({k:'R',l:t('o_vor_seed')+' ('+T.seedN+')',fn:key('r'),tip:t('o_tt_vor_seed')});info(t('o_drag'),t('o_vor_drag'));info('Ctrl',t('o_vor_add'));info('Alt',t('o_vor_del'));info(t('o_click'),t('o_vor_face'));}
  if(tl==='scirc'){o.push({k:'↑',l:t('o_more_sides'),fn:key('ArrowUp')});o.push({k:'↓',l:t('o_less_sides'),fn:key('ArrowDown')});info('6s',T.n+' '+t('o_nsides'));}
  if(tl==='tubee'||tl==='tubef'){if(tl==='tubee'){info(t('o_click'),t('o_tube_add'));info(t('o_dbl'),t('o_tube_loop'));}else info(t('o_drag'),t('o_drawstroke'));
   for(const [k,s2,l] of [['○','circ','tube_circ'],['□','sq','tube_sq'],['⬡','poly','tube_poly'],['✎','custom','tube_custom']]) tog(k,t(l),TUBE.sec===s2,()=>tubeSec(T,s2),t('tt_tube_'+s2));
@@ -28959,7 +28960,126 @@ body.light #bdbar .bdg2+.bdg2,body.light #bdbar .bdt>.bdg2:first-child,body.ligh
    const dc=Math.hypot(j.x-multi.x0,j.y-multi.y0),dd=Math.abs(j.d-multi.d0);
    if(dc+dd>12){multi.g=j.n>=3?'touchpan':(dd>dc?'pinch':'orbit');try{R('nav',{g:multi.g,src:'touch',s:1});}catch(x){}Object.assign(multi,{x:j.x,y:j.y,d:j.d});}}catch(x){}});
   return;}}catch(x){}return mm0.apply(this,arguments);};}
-(()=>{const X={"o_arc_v": ["Arco vertical (curvatura en Z)", "Arc vertical (curvatura en Z)", "Vertical arc (bulge along Z)"], "o_tt_arc_v": ["<b>Arco vertical</b><br>Los dos primeros puntos se marcan en el plano de siempre; con ↑ el tercero (la curvatura) sube en Z y el arco queda de pie. Vuelve a pulsar ↑ para quitarlo.", "<b>Arc vertical</b><br>Els dos primers punts es marquen en el pla de sempre; amb ↑ el tercer (la curvatura) puja en Z i l'arc queda dret. Torna a prémer ↑ per a llevar-ho.", "<b>Vertical arc</b><br>The first two points go on the usual plane; with ↑ the third one (the bulge) rises along Z and the arc stands upright. Press ↑ again to undo it."], "toast_arc_v_on": ["Arco vertical: la curvatura va en Z", "Arc vertical: la curvatura va en Z", "Vertical arc: bulge along Z"], "toast_arc_v_off": ["Arco en el plano de dibujo", "Arc en el pla de dibuix", "Arc on the drawing plane"]};for(const q in X) L[q]=X[q];})();(()=>{const st=document.createElement('style');st.textContent='\n/* v0.167.05 · botones de arriba del gizmo más grandes, iguales con ratón y en modo táctil (los del menú de la rueda no cambian) */\n#gz3 .gzb{gap:4px!important;padding:4px!important;border-radius:11px!important}\n#gz3 .gzb>button{width:42px!important;height:42px!important;border-radius:9px!important}\n#gz3 .gzb>button>svg{width:26px!important;height:26px!important}\n/* v0.167.04 · menú de la rueda dentada del gizmo en dos columnas: a la izquierda imán, sonido, matrices, mover solo el gizmo y centrar; a la derecha las cinco deformaciones; «Cifra al arrastrar» arriba, a todo lo ancho */\n#gz3 .gzb.open .gzm{display:grid!important;grid-template-columns:auto 1px auto;column-gap:4px;row-gap:2px}\n#gz3 .gzm>[data-gz="num"]{grid-column:1/-1;grid-row:1}\n#gz3 .gzm>[data-gz="mag"]{grid-column:1;grid-row:2}\n#gz3 .gzm>[data-gz="msnd"]{grid-column:1;grid-row:3}\n#gz3 .gzm>[data-gz="arr"]{grid-column:1;grid-row:4}\n#gz3 .gzm>[data-gz="solo"]{grid-column:1;grid-row:5}\n#gz3 .gzm>[data-gz="ctr"]{grid-column:1;grid-row:6}\n#gz3 .gzm>.sep{grid-column:2;grid-row:2/7;width:1px;height:auto!important;margin:2px 0!important}\n#gz3 .gzm>[data-gz="dtwist"]{grid-column:3;grid-row:2}\n#gz3 .gzm>[data-gz="dtaper"]{grid-column:3;grid-row:3}\n#gz3 .gzm>[data-gz="dshear"]{grid-column:3;grid-row:4}\n#gz3 .gzm>[data-gz="dbend"]{grid-column:3;grid-row:5}\n#gz3 .gzm>[data-gz="dffd"]{grid-column:3;grid-row:6}\n';document.head.appendChild(st);})();window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
+(()=>{const X={"o_arc_v": ["Arco vertical (curvatura en Z)", "Arc vertical (curvatura en Z)", "Vertical arc (bulge along Z)"], "o_tt_arc_v": ["<b>Arco vertical</b><br>Los dos primeros puntos se marcan en el plano de siempre; con ↑ el tercero (la curvatura) sube en Z y el arco queda de pie. Vuelve a pulsar ↑ para quitarlo.", "<b>Arc vertical</b><br>Els dos primers punts es marquen en el pla de sempre; amb ↑ el tercer (la curvatura) puja en Z i l'arc queda dret. Torna a prémer ↑ per a llevar-ho.", "<b>Vertical arc</b><br>The first two points go on the usual plane; with ↑ the third one (the bulge) rises along Z and the arc stands upright. Press ↑ again to undo it."], "toast_arc_v_on": ["Arco vertical: la curvatura va en Z", "Arc vertical: la curvatura va en Z", "Vertical arc: bulge along Z"], "toast_arc_v_off": ["Arco en el plano de dibujo", "Arc en el pla de dibuix", "Arc on the drawing plane"]};for(const q in X) L[q]=X[q];})();(()=>{const st=document.createElement('style');st.textContent='\n/* v0.167.05 · botones de arriba del gizmo más grandes, iguales con ratón y en modo táctil (los del menú de la rueda no cambian) */\n#gz3 .gzb{gap:4px!important;padding:4px!important;border-radius:11px!important}\n#gz3 .gzb>button{width:42px!important;height:42px!important;border-radius:9px!important}\n#gz3 .gzb>button>svg{width:26px!important;height:26px!important}\n/* v0.167.04 · menú de la rueda dentada del gizmo en dos columnas: a la izquierda imán, sonido, matrices, mover solo el gizmo y centrar; a la derecha las cinco deformaciones; «Cifra al arrastrar» arriba, a todo lo ancho */\n#gz3 .gzb.open .gzm{display:grid!important;grid-template-columns:auto 1px auto;column-gap:4px;row-gap:2px}\n#gz3 .gzm>[data-gz="num"]{grid-column:1/-1;grid-row:1}\n#gz3 .gzm>[data-gz="mag"]{grid-column:1;grid-row:2}\n#gz3 .gzm>[data-gz="msnd"]{grid-column:1;grid-row:3}\n#gz3 .gzm>[data-gz="arr"]{grid-column:1;grid-row:4}\n#gz3 .gzm>[data-gz="solo"]{grid-column:1;grid-row:5}\n#gz3 .gzm>[data-gz="ctr"]{grid-column:1;grid-row:6}\n#gz3 .gzm>.sep{grid-column:2;grid-row:2/7;width:1px;height:auto!important;margin:2px 0!important}\n#gz3 .gzm>[data-gz="dtwist"]{grid-column:3;grid-row:2}\n#gz3 .gzm>[data-gz="dtaper"]{grid-column:3;grid-row:3}\n#gz3 .gzm>[data-gz="dshear"]{grid-column:3;grid-row:4}\n#gz3 .gzm>[data-gz="dbend"]{grid-column:3;grid-row:5}\n#gz3 .gzm>[data-gz="dffd"]{grid-column:3;grid-row:6}\n';document.head.appendChild(st);})();
+/* ===================== v0.167.06 · VORONOI (fase 1) =====================
+   Cubre caras planas con celdas de Voronoi. Cada semilla da una celda: el trozo de cara más cerca de ella que de ninguna otra.
+   Cada lado de una celda es la mediatriz entre dos semillas vecinas.
+   · Semillas: al azar o uniformes (repartidas sin amontonarse), con número de semilla para repetir el reparto; se arrastran con el
+     ratón o el dedo, Ctrl+clic añade y Alt+clic quita.
+   · Acabados: «líneas» (divide la cara en celdas) y «junta» (celdas separadas por una junta del ancho que se elija).
+   · Se aplica con Intro. Lo que se guarda en el historial son las líneas ya calculadas (al rehacer sale idéntico). */
+const VOR={
+ rng(seed){let a=(seed>>>0)||1;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};},
+ pip(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]) c=!c;}return c;},
+ inF(x,y,F){if(!VOR.pip(x,y,F.out)) return false;for(const h of F.holes) if(VOR.pip(x,y,h)) return false;return true;},
+ area(P){let s=0;for(let i=0,j=P.length-1;i<P.length;j=i++) s+=P[j][0]*P[i][1]-P[i][0]*P[j][1];return s/2;},
+ /* cara en su propio plano: origen, ejes u v, contorno y agujeros en 2D */
+ face2d(m,fid){const f=m.f.get(fid);if(!f||!f.loops||!f.loops.length) return null;const n=f.normal.clone().normalize(),O=m.pos(f.loops[0][0]);
+  let u=Math.abs(n.z)<0.9?new V3(0,0,1).cross(n):new V3(1,0,0).cross(n);u.normalize();const v=n.clone().cross(u).normalize();
+  const to2=p=>{const q=p.clone().sub(O);return [q.dot(u),q.dot(v)];};
+  let out=f.loops[0].map(id=>to2(m.pos(id)));if(VOR.area(out)<0) out.reverse();
+  const holes=f.loops.slice(1).map(L=>{let h=L.map(id=>to2(m.pos(id)));if(VOR.area(h)>0) h.reverse();return h;});
+  let A=Math.abs(VOR.area(out));for(const h of holes) A-=Math.abs(VOR.area(h));
+  const xs=out.map(p=>p[0]),ys=out.map(p=>p[1]);
+  let cv=true;for(let i=0;i<out.length&&cv;i++){const a=out[i],b=out[(i+1)%out.length],c=out[(i+2)%out.length];if((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])<-1e-9) cv=false;}
+  return {fid,O,u,v,n,out,holes,A:Math.max(A,1e-9),bb:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],convex:cv&&!holes.length};},
+ to3(F,p){return F.O.clone().addScaledVector(F.u,p[0]).addScaledVector(F.v,p[1]);},
+ /* reparto de semillas dentro de la cara: al azar, o uniforme (de varios candidatos al azar se queda el más alejado de los que ya hay) */
+ seeds(F,n,mode,rnd){const [x0,y0,x1,y1]=F.bb,S=[],pick=()=>{for(let k=0;k<400;k++){const x=x0+(x1-x0)*rnd(),y=y0+(y1-y0)*rnd();if(VOR.inF(x,y,F)) return [x,y];}return null;};
+  for(let i=0;i<n;i++){if(mode==='uni'&&S.length){let best=null,bd=-1;for(let c=0;c<14;c++){const q=pick();if(!q) continue;let d=1e30;for(const s of S){const dd=(s[0]-q[0])**2+(s[1]-q[1])**2;if(dd<d) d=dd;}if(d>bd){bd=d;best=q;}}if(best) S.push(best);}
+   else{const q=pick();if(q) S.push(q);}}return mode==='uni'&&S.length>2?VOR.relax(F,S,2):S;},
+ /* uniformes: dos pasadas de relajación (cada semilla va al centro de su celda) para que no se peguen al borde y las celdas salgan parejas */
+ relax(F,S,it){for(let r=0;r<it;r++){const C=VOR.cells(F,S,0);for(let i=0;i<S.length;i++){const P=C[i]&&VOR.clipPoly(F.out,C[i]);if(!P) continue;let A=0,cx=0,cy=0;for(let k=0,j=P.length-1;k<P.length;j=k++){const w=P[j][0]*P[k][1]-P[k][0]*P[j][1];A+=w;cx+=(P[j][0]+P[k][0])*w;cy+=(P[j][1]+P[k][1])*w;}if(Math.abs(A)<1e-12) continue;cx/=3*A;cy/=3*A;if(VOR.inF(cx,cy,F)) S[i]=[cx,cy];}}return S;},
+ /* recorte de un polígono convexo por el semiplano n·p <= c; cada vértice lleva la etiqueta del lado que sale de él */
+ clipL(P,nx,ny,c,lab){const out=[],L=P.length;for(let i=0;i<L;i++){const a=P[i],b=P[(i+1)%L],da=nx*a[0]+ny*a[1]-c,db=nx*b[0]+ny*b[1]-c;
+   if(da<=0){out.push(a);if(db>0){const t=da/(da-db);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,lab]);}}
+   else if(db<=0&&da>0){const t=da/(da-db);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]]);}}
+  return out;},
+ /* celdas: polígonos convexos (recortados por la caja de la cara y por las mediatrices); g = media junta (las mediatrices se apartan g) */
+ cells(F,S,g){const [x0,y0,x1,y1]=F.bb,mx=(x1-x0)*0.05+1,my=(y1-y0)*0.05+1,box=[[x0-mx,y0-my,-1],[x1+mx,y0-my,-1],[x1+mx,y1+my,-1],[x0-mx,y1+my,-1]],C=[];
+  for(let i=0;i<S.length;i++){const s=S[i],nb=[];for(let j=0;j<S.length;j++) if(j!==i){const dx=S[j][0]-s[0],dy=S[j][1]-s[1];nb.push([dx*dx+dy*dy,j]);}nb.sort((a,b)=>a[0]-b[0]);
+   let P=box.map(p=>p.slice()),R2=1e30;
+   for(const [d2,j] of nb){if(d2/4>R2) break;const d=Math.sqrt(d2);if(d<1e-9) continue;const nx=(S[j][0]-s[0])/d,ny=(S[j][1]-s[1])/d,c=nx*(s[0]+S[j][0])/2+ny*(s[1]+S[j][1])/2-g;
+    P=VOR.clipL(P,nx,ny,c,j);if(P.length<3) break;R2=0;for(const p of P){const q=(p[0]-s[0])**2+(p[1]-s[1])**2;if(q>R2) R2=q;}}
+   C.push(P.length>=3?P:null);}return C;},
+ /* tramo [a,b] recortado por la cara (contorno y agujeros): devuelve los trozos que quedan dentro */
+ segIn(a,b,F){const ts=[0,1],loops=[F.out,...F.holes];for(const L of loops) for(let i=0;i<L.length;i++){const p=L[i],q=L[(i+1)%L.length];
+   const r=[b[0]-a[0],b[1]-a[1]],s=[q[0]-p[0],q[1]-p[1]],den=r[0]*s[1]-r[1]*s[0];if(Math.abs(den)<1e-12) continue;const w=[p[0]-a[0],p[1]-a[1]],t=(w[0]*s[1]-w[1]*s[0])/den,u=(w[0]*r[1]-w[1]*r[0])/den;if(t>1e-9&&t<1-1e-9&&u>=-1e-9&&u<=1+1e-9) ts.push(t);}
+  ts.sort((x,y)=>x-y);const out=[];for(let k=0;k+1<ts.length;k++){const t0=ts[k],t1=ts[k+1];if(t1-t0<1e-7) continue;const tm=(t0+t1)/2,mx=a[0]+(b[0]-a[0])*tm,my=a[1]+(b[1]-a[1])*tm;if(VOR.inF(mx,my,F)) out.push([[a[0]+(b[0]-a[0])*t0,a[1]+(b[1]-a[1])*t0],[a[0]+(b[0]-a[0])*t1,a[1]+(b[1]-a[1])*t1]]);}
+  /* tramos seguidos que se tocan: uno solo */const m=[];for(const sg of out){const L=m[m.length-1];if(L&&Math.hypot(L[1][0]-sg[0][0],L[1][1]-sg[0][1])<1e-7) L[1]=sg[1];else m.push(sg);}return m;},
+ /* contorno de la cara metido hacia dentro una distancia d (inglete); sirve para la junta del borde */
+ inset(P,d){const n=P.length,L=[];for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;L.push([a[0]+nx*d,a[1]+ny*d,dx,dy]);}
+  const out=[];for(let i=0;i<n;i++){const A=L[(i-1+n)%n],B=L[i],den=A[2]*B[3]-A[3]*B[2];if(Math.abs(den)<1e-12){out.push([B[0],B[1]]);continue;}const t=((B[0]-A[0])*B[3]-(B[1]-A[1])*B[2])/den;out.push([A[0]+A[2]*t,A[1]+A[3]*t]);}return out;},
+ /* polígono cualquiera (la cara) recortado por los semiplanos de una celda convexa; luego se limpian puntos repetidos y alineados */
+ clipPoly(P,cell){let Q=P.map(p=>[p[0],p[1]]);const n=cell.length;let ar=VOR.area(cell);const sg=ar>=0?1:-1;
+  for(let i=0;i<n&&Q.length>=3;i++){const a=cell[i],b=cell[(i+1)%n],ex=b[0]-a[0],ey=b[1]-a[1],nx=ey*sg,ny=-ex*sg,c=nx*a[0]+ny*a[1];Q=VOR.clipL(Q,nx,ny,c,0).map(p=>[p[0],p[1]]);}
+  const R=[];for(const p of Q){const L=R[R.length-1];if(!L||Math.hypot(L[0]-p[0],L[1]-p[1])>1e-6) R.push(p);}if(R.length>1&&Math.hypot(R[0][0]-R[R.length-1][0],R[0][1]-R[R.length-1][1])<1e-6) R.pop();
+  for(let k=0;k<R.length&&R.length>=3;){const a=R[(k-1+R.length)%R.length],b=R[k],c=R[(k+1)%R.length];if(Math.abs((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]))<1e-9) R.splice(k,1);else k++;}
+  return R.length>=3?R:null;},
+ /* lo que se dibuja: líneas (mediatrices recortadas por la cara) o lazos cerrados (celdas con junta) */
+ build(F,S,fin,gap){const res=[];if(S.length<1) return res;
+  if(fin==='lin'){if(S.length<2) return res;const C=VOR.cells(F,S,0);for(let i=0;i<C.length;i++){const P=C[i];if(!P) continue;for(let k=0;k<P.length;k++){const j=P[k][2];if(!(j>i)) continue;const a=P[k],b=P[(k+1)%P.length];for(const sg of VOR.segIn(a,b,F)) res.push({pts:sg,closed:false});}}return res;}
+  const g=Math.max(0,gap/2),C=VOR.cells(F,S,g),base=g>0?VOR.inset(F.out,g):F.out;
+  for(let i=0;i<C.length;i++){const P=C[i];if(!P) continue;const Q=VOR.clipPoly(base,P);if(!Q||Math.abs(VOR.area(Q))<Math.max(1e-6,g*g*0.5)) continue;
+   /* celda que pisa un agujero de la cara: se queda como junta */if(F.holes.some(h=>Q.some(p=>VOR.pip(p[0],p[1],h))||h.some(p=>VOR.pip(p[0],p[1],Q)))) continue;
+   res.push({pts:Q,closed:true});}
+  return res;}
+};
+Object.assign(CMDS,{voronoi:{key:'cmd_voronoi',apply:(m,p)=>{const all=[];for(const L of p.L||[]){const ids=m.addPolyline(L.pts,!!L.closed,p.eye,false);for(const id of ids||[]){const e=m.e.get(id);if(e){e.hard=true;e.soft=false;all.push(id);}}}m._last=all;return all;}}});
+try{History.CHECK.add('voronoi');}catch(e){}
+Tools.list.voronoi={vcbKey:'vcb_vor',N:30,mode:'uni',fin:'lin',gap:0,seedN:1,
+ start(){this.F=[];this.S=[];this.drag=null;this.res=null;this.gapAuto=true;clearPreview();Inf.anchor=null;Inf.plane=null;Inf.lock=null;
+  if(App.tool==='voronoi') setTimeout(()=>{if(App.tool==='voronoi'&&!this.F.length&&Sel.f.size) this.setup([...Sel.f]);},0);},
+ busy(){return !!this.F.length;},
+ setup(fids){const m=App.model,F=[];for(const id of fids){const f2=VOR.face2d(m,id);if(f2&&f2.A>1e-6) F.push(f2);}if(!F.length){toast(t('vor_noface'));return false;}
+  this.F=F;const At=F.reduce((s,f)=>s+f.A,0);this.At=At;if(this.gapAuto) this.gap=niceLen(Math.sqrt(At/Math.max(2,this.N))*0.08);this.reseed();snd();setHint();return true;},
+ reseed(){const rnd=VOR.rng(this.seedN*7919+13),At=this.At||1;this.S=this.F.map(f=>VOR.seeds(f,Math.max(1,Math.round(this.N*f.A/At)),this.mode,rnd));this.calc();},
+ calc(){this.res=this.F.map((f,i)=>VOR.build(f,this.S[i]||[],this.fin,this.gap));this._lk='';try{refreshOpts&&refreshOpts();}catch(e){}D();},
+ ray(e){ray.setFromCamera(ndcOf(e.clientX,e.clientY),Nav.camera);return ray.ray;},
+ onFace(e,F){const r=this.ray(e),pl=new THREE.Plane().setFromNormalAndCoplanarPoint(F.n,F.O),q=new V3();if(!r.intersectPlane(pl,q)) return null;const d=q.clone().sub(F.O);return [d.dot(F.u),d.dot(F.v)];},
+ near(e){const rc=cv.getBoundingClientRect(),mx=e.clientX-rc.left,my=e.clientY-rc.top;let best=null,bd=16;
+  this.F.forEach((F,fi)=>(this.S[fi]||[]).forEach((s,si)=>{const q=scr(VOR.to3(F,s));if(!q) return;const d=Math.hypot(q.x-mx,q.y-my);if(d<bd){bd=d;best=[fi,si];}}));return best;},
+ faceIdx(e){const h=faceAt(e);if(!h||typeof h.tag!=='number') return -1;return this.F.findIndex(f=>f.fid===h.tag);},
+ down(e){if(!this.F.length){const h=faceAt(e);const fid=h&&typeof h.tag==='number'?h.tag:null;if(fid==null){toast(t('vor_noface'));return null;}const ids=Sel.f.has(fid)?[...Sel.f]:[fid];if(!Sel.f.has(fid)) Sel.apply({f:[fid]},'replace');return this.setup(ids)?'start':null;}
+  const nb=this.near(e);
+  if(e.altKey){if(nb){const [fi,si]=nb;if((this.S[fi]||[]).length>1){this.S[fi].splice(si,1);this.N=Math.max(2,this.N-1);snd();this.calc();}}return 'pick';}
+  if(e.ctrlKey){const fi=this.faceIdx(e);if(fi<0){toast(t('vor_outside'));return 'pick';}const p=this.onFace(e,this.F[fi]);if(p&&VOR.inF(p[0],p[1],this.F[fi])){this.S[fi].push(p);this.N++;snd();this.calc();}return 'pick';}
+  if(nb){this.drag=nb;return 'pick';}
+  /* clic en otra cara: se añade (o se quita si ya estaba) */
+  const h=faceAt(e);const fid=h&&typeof h.tag==='number'?h.tag:null;if(fid!=null){const k=this.F.findIndex(f=>f.fid===fid);const ids=this.F.map(f=>f.fid);if(k>=0){if(ids.length>1) ids.splice(k,1);}else ids.push(fid);Sel.apply({f:ids},'replace');this.setup(ids);return 'pick';}
+  return null;},
+ move(e){if(!this.drag) return;const [fi,si]=this.drag,F=this.F[fi],p=this.onFace(e,F);if(!p||!VOR.inF(p[0],p[1],F)) return;this.S[fi][si]=p;this.calc();},
+ up(){if(this.drag){this.drag=null;snd();}},
+ key(k){const K=String(k).toLowerCase();if(!this.F.length) return false;
+  if(K==='arrowup'||K==='arrowdown'){const st=Math.max(1,Math.round(this.N*0.1));this.N=clamp(this.N+(K==='arrowup'?st:-st),2,600);if(this.gapAuto) this.gap=niceLen(Math.sqrt(this.At/Math.max(2,this.N))*0.08);this.reseed();return;}
+  if(K==='r'){this.seedN++;this.reseed();toast(t('vor_seed')+' '+this.seedN);return;}
+  if(K==='m'){this.setMode(this.mode==='uni'?'rnd':'uni');return;}
+  if(K==='j'){this.setFin(this.fin==='lin'?'gap':'lin');return;}
+  return false;},
+ setMode(md){this.mode=md;this.reseed();toast(t(md==='uni'?'vor_m_uni':'vor_m_rnd'));},
+ setFin(fn){this.fin=fn;this.calc();toast(t(fn==='lin'?'vor_f_lin':'vor_f_gap'));},
+ vcb(txt){if(!this.F.length) return false;const s=String(txt).trim();if(/^\d+$/.test(s)){this.N=clamp(+s,2,600);if(this.gapAuto) this.gap=niceLen(Math.sqrt(this.At/Math.max(2,this.N))*0.08);this.reseed();return true;}
+  const v=parseVCB(s);if(v.bad||!v.nums.length||!(Math.abs(v.nums[0])>0)) return false;this.gap=Math.abs(v.nums[0]);this.gapAuto=false;if(this.fin!=='gap') this.fin='gap';this.calc();return true;},
+ enter(){if(!this.F.length){toast(t('vor_noface'));return true;}this.ok();return true;},
+ ok(){const L=[];this.F.forEach((F,i)=>{for(const r of (this.res&&this.res[i])||[]) L.push({pts:r.pts.map(p=>{const q=VOR.to3(F,p);return [q.x,q.y,q.z];}),closed:r.closed});});
+  if(!L.length){toast(t('vor_none'));return;}
+  App.hist.exec('voronoi',{L,eye:Nav.pos().toArray()});snd();toast(t('vor_done').replace('{n}',String(this.S.reduce((s,a)=>s+a.length,0))));
+  Sel.clear();this.F=[];this.S=[];this.res=null;this.drag=null;setHint();D();},
+ cancel(){this.F=[];this.S=[];this.res=null;this.drag=null;Sel.clear();setHint();D();},
+ preview(){if(!this.F.length) return {polys:[],measure:''};const polys=[];
+  this.F.forEach((F,i)=>{for(const r of (this.res&&this.res[i])||[]) polys.push({pts:r.pts.map(p=>VOR.to3(F,p)),closed:r.closed,col:'#ff9127',w:1.6});
+   for(const s of this.S[i]||[]){const P=VOR.to3(F,s),k=Nav.wpp(P)*4.5,a=F.u.clone().multiplyScalar(k),b=F.v.clone().multiplyScalar(k);polys.push({pts:[P.clone().sub(a),P.clone().add(a)],col:'#ffffff',w:2.2},{pts:[P.clone().sub(b),P.clone().add(b)],col:'#ffffff',w:2.2});}});
+  const n=this.S.reduce((s,a)=>s+a.length,0);return {polys,measure:this.fin==='gap'?fmtL(this.gap):String(n),label:n+' '+t('vor_cells')+' · '+t(this.mode==='uni'?'vor_m_uni':'vor_m_rnd')+' · '+t(this.fin==='lin'?'vor_f_lin':'vor_f_gap')};},
+ hint(){return this.F.length?'h_voronoi2':'h_voronoi1';}};
+{const tk0=toolKey;toolKey=function(e){try{const T=Tools.cur;if(App.tool==='voronoi'&&T&&T.F&&T.F.length&&!VCB.buf&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&/^[rmjRMJ]$/.test(e.key||'')){T.key(e.key);try{e.preventDefault&&e.preventDefault();}catch(x){}D();return true;}}catch(x){}return tk0.apply(this,arguments);};}
+/* con el dedo: tocar una semilla y arrastrarla la mueve (sin que el visor lo tome por una ventana de selección) */
+const VTD={id:null};
+addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||e.target!==cv||App.tool!=='voronoi') return;const T=Tools.cur;if(!T||!T.F||!T.F.length) return;const nb=T.near(e);if(!nb) return;VTD.id=e.pointerId;T.drag=nb;e.stopImmediatePropagation();e.preventDefault();},true);
+addEventListener('pointermove',e=>{if(VTD.id==null||e.pointerId!==VTD.id) return;const T=Tools.cur;if(App.tool==='voronoi'&&T&&T.move) T.move(e);e.stopImmediatePropagation();},true);
+const vtdUp=e=>{if(VTD.id==null||e.pointerId!==VTD.id) return;VTD.id=null;const T=Tools.cur;if(App.tool==='voronoi'&&T&&T.up) T.up(e);e.stopImmediatePropagation();D();};
+addEventListener('pointerup',vtdUp,true);addEventListener('pointercancel',vtdUp,true);
+Object.assign(ICON,{t_voronoi:sv('<path class="i-bf" stroke="none" style="fill-opacity:0.3" d="M3.5 3.5L11 3.5L9.5 8.5L3.5 10Z"/><path class="i-bf" stroke="none" style="fill-opacity:0.55" d="M11 3.5L20.5 3.5L20.5 8L15 10L9.5 8.5Z"/><path class="i-bf" stroke="none" style="fill-opacity:0.42" d="M3.5 10L9.5 8.5L15 10L11 14.5L3.5 16.5Z"/><path class="i-bf" stroke="none" style="fill-opacity:0.62" d="M3.5 16.5L11 14.5L9 20.5L3.5 20.5Z"/><path class="i-bf" stroke="none" style="fill-opacity:0.8" d="M15 10L16.5 16L11 14.5Z"/><path class="i-bf" stroke="none" style="fill-opacity:0.36" d="M20.5 8L20.5 15L16.5 16L15 10Z"/><path class="i-bf" stroke="none" style="fill-opacity:0.5" d="M11 14.5L16.5 16L15 20.5L9 20.5Z"/><path class="i-bf" stroke="none" style="fill-opacity:0.7" d="M16.5 16L20.5 15L20.5 20.5L15 20.5Z"/><path d="M3.5 3.5h17v17h-17z" fill="none" stroke-linejoin="round"/><path d="M11 3.5L9.5 8.5L3.5 10M9.5 8.5L15 10L20.5 8M15 10L11 14.5L3.5 16.5M11 14.5L9 20.5M15 10L16.5 16L20.5 15M16.5 16L15 20.5M11 14.5L16.5 16" fill="none" stroke-linejoin="round" stroke-width="1.5"/><circle cx="6.4" cy="6.6" r="0.95" fill="#fff" stroke="none"/><circle cx="15.6" cy="6.4" r="0.95" fill="#fff" stroke="none"/><circle cx="8.2" cy="12.4" r="0.95" fill="#fff" stroke="none"/><circle cx="18.4" cy="12" r="0.95" fill="#fff" stroke="none"/><circle cx="13.2" cy="17.6" r="0.95" fill="#fff" stroke="none"/><circle cx="18.4" cy="18.4" r="0.95" fill="#fff" stroke="none"/>')});
+(()=>{const X={"t_voronoi": ["Voronoi", "Voronoi", "Voronoi"], "tt_voronoi": ["<b>Voronoi</b><br>Cubre caras con celdas orgánicas a partir de semillas: cada lado de una celda es la mediatriz entre dos semillas vecinas. Elige las caras, mueve las semillas y pulsa Intro.", "<b>Voronoi</b><br>Cobreix cares amb cel·les orgàniques a partir de llavors: cada costat d'una cel·la és la mediatriu entre dues llavors veïnes. Tria les cares, mou les llavors i prem Intro.", "<b>Voronoi</b><br>Covers faces with organic cells grown from seeds: each side of a cell is the perpendicular bisector between two neighbouring seeds. Pick the faces, move the seeds and press Enter."], "cmd_voronoi": ["Voronoi", "Voronoi", "Voronoi"], "vcb_vor": ["Celdas / junta", "Cel·les / junt", "Cells / gap"], "h_voronoi1": ["Voronoi: clic en una cara (o selecciona varias antes)", "Voronoi: clic en una cara (o selecciona'n diverses abans)", "Voronoi: click a face (or select several first)"], "h_voronoi2": ["Voronoi: arrastra las semillas · Ctrl+clic añade · Alt+clic quita · Intro aplica", "Voronoi: arrossega les llavors · Ctrl+clic afig · Alt+clic lleva · Intro aplica", "Voronoi: drag the seeds · Ctrl+click adds · Alt+click removes · Enter applies"], "vor_noface": ["Elige una cara plana para cubrirla con celdas", "Tria una cara plana per a cobrir-la amb cel·les", "Pick a flat face to cover with cells"], "vor_outside": ["Las semillas nuevas van dentro de las caras elegidas", "Les llavors noves van dins de les cares triades", "New seeds go inside the chosen faces"], "vor_seed": ["Reparto", "Repartiment", "Layout"], "vor_cells": ["celdas", "cel·les", "cells"], "vor_m_uni": ["uniforme", "uniforme", "even"], "vor_m_rnd": ["al azar", "a l'atzar", "random"], "vor_f_lin": ["líneas", "línies", "lines"], "vor_f_gap": ["junta", "junt", "gap"], "vor_none": ["No sale ninguna celda: prueba con menos junta o más celdas", "No ix cap cel·la: prova amb menys junt o més cel·les", "No cells come out: try a smaller gap or more cells"], "vor_done": ["Voronoi aplicado: {n} celdas", "Voronoi aplicat: {n} cel·les", "Voronoi applied: {n} cells"], "o_vor_cells": ["Más / menos celdas", "Més / menys cel·les", "More / fewer cells"], "o_tt_vor_cells": ["<b>Número de celdas</b><br>↑ y ↓ cambian el número (de diez en diez por ciento). También puedes escribir el número exacto y pulsar Intro.", "<b>Nombre de cel·les</b><br>↑ i ↓ canvien el nombre. També pots escriure el nombre exacte i prémer Intro.", "<b>Number of cells</b><br>↑ and ↓ change the number. You can also type the exact number and press Enter."], "o_vor_seed": ["Otro reparto", "Un altre repartiment", "Another layout"], "o_tt_vor_seed": ["<b>Otro reparto</b><br>Reparte las semillas de nuevo (cada reparto tiene su número, así puedes repetirlo).", "<b>Un altre repartiment</b><br>Reparteix les llavors de nou (cada repartiment té el seu número).", "<b>Another layout</b><br>Scatters the seeds again (each layout has its own number, so you can repeat it)."], "o_vor_uni": ["Uniformes (sin amontonarse)", "Uniformes (sense amuntegar-se)", "Even (no clumps)"], "o_tt_vor_uni": ["<b>Semillas uniformes</b><br>Se reparten separadas entre sí: celdas de tamaño parecido, más ordenadas. Si lo quitas, van al azar.", "<b>Llavors uniformes</b><br>Es reparteixen separades: cel·les de grandària semblant. Si ho lleves, van a l'atzar.", "<b>Even seeds</b><br>Spread apart from each other: cells of similar size. Turn it off for random seeds."], "o_vor_gap": ["Junta entre celdas", "Junt entre cel·les", "Gap between cells"], "o_tt_vor_gap": ["<b>Junta</b><br>Separa las celdas con una junta, como un mosaico o un adoquinado. Escribe el ancho (por ejemplo 5 mm) y pulsa Intro. Sin junta, la cara se divide en celdas con líneas.", "<b>Junt</b><br>Separa les cel·les amb un junt, com un mosaic. Escriu l'amplària (per exemple 5 mm) i prem Intro. Sense junt, la cara es divideix amb línies.", "<b>Gap</b><br>Separates the cells with a gap, like a mosaic or paving. Type the width (e.g. 5 mm) and press Enter. Without a gap the face is split into cells with lines."], "o_vor_drag": ["Mover una semilla", "Moure una llavor", "Move a seed"], "o_vor_add": ["Añadir semilla", "Afegir llavor", "Add seed"], "o_vor_del": ["Quitar semilla", "Llevar llavor", "Remove seed"], "o_vor_face": ["Añadir o quitar una cara", "Afegir o llevar una cara", "Add or remove a face"], "o_vor_ok": ["Aplicar", "Aplicar", "Apply"]};for(const q in X) L[q]=X[q];})();window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
 </html>
