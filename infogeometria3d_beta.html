@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.15-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.16-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.15 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.16 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.15', APP='infoGEOMETRIA3D';
+const VERSION='0.167.16', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8375,6 +8375,7 @@ function toolOpts(){const T=Tools.cur,tl=App.tool,o=[];if(App.mode!=='edit') ret
  if(tl==='arc') tog('↑',t('o_arc_v'),!!T.vert,key('ArrowUp'),t('o_tt_arc_v'));
  if(tl==='voronoi'&&T&&T.F&&T.F.length){o.push({k:'↑ ↓',l:t('o_vor_cells')+' ('+T.S.reduce((q,a)=>q+a.length,0)+')',fn:key('ArrowUp'),tip:t('o_tt_vor_cells')});tog('M',t('o_vor_uni'),T.mode==='uni',key('m'),t('o_tt_vor_uni'));tog('J',t('o_vor_gap')+(T.fin==='gap'?' ('+fmtL(T.gap)+')':''),T.fin==='gap',key('j'),t('o_tt_vor_gap'));o.push({k:'R',l:t('o_vor_seed')+' ('+T.seedN+')',fn:key('r'),tip:t('o_tt_vor_seed')});info(t('o_drag'),t('o_vor_drag'));info('Ctrl',t('o_vor_add'));info('Alt',t('o_vor_del'));tog('A',t('o_vor_front'),T.front,key('a'),t('o_tt_vor_front'));info(t('o_click'),t('o_vor_edge'));info(t('o_click'),t('o_vor_face'));info('Mayús',t('o_vor_one'));tog('C',t('o_vor_cur')+(T.cur&&T.fin==='gap'?' ('+T.curLab()+')':''),!!(T.cur&&T.fin==='gap'),key('c'),t('o_tt_vor_cur'));o.push({k:'V',l:t('o_vor_curT')+': '+t(T.curT==='spl'?'vor_c_spl':'vor_c_arc'),fn:key('v'),tip:t('o_tt_vor_curT')});o.push({k:'+',l:t('o_vor_curM'),fn:key('+'),tip:t('o_tt_vor_curM')});o.push({k:'−',l:t('o_vor_curL'),fn:key('-'),tip:t('o_tt_vor_curL')});info('123',t('o_vor_curV'));}
  if(tl==='pathbend'&&T&&T.obj){o.push({k:'→ ← ↑',l:t('o_pb_ax')+' ('+String(T.axis||'').toUpperCase()+')',fn:key('ArrowRight'),tip:t('pb_tt_ax')});tog('I',t('o_pb_rev'),!!T.rev,key('i'),t('pb_tt_rev'));tog('E',t('o_pb_orig'),T.pct==null,key('e'),t('pb_tt_orig'));tog('',t('o_pb_eq'),T.pct===100,()=>{T.key('eq');D();},t('pb_tt_eq'));info('80%',t('o_pb_pct'));if(T.isClosed&&T.isClosed()) tog('S',t('o_pb_weld'),!!T.weld,key('s'),t('pb_tt_weld'));tog('V',t('o_pb_vert'),!!T.vert,key('v'),t('pb_tt_vert'));tog('B',t('o_pb_base'),!!T.base,key('b'),t('pb_tt_base'));o.push({k:'+',l:t('o_pb_more'),fn:key('+'),tip:t('pb_tt_more')});o.push({k:'−',l:t('o_pb_less'),fn:key('-'),tip:t('pb_tt_less')});info('123',t('pb_tt_segs').replace(/<[^>]+>/g,' '));info(t('o_click'),t('o_pb_line'));}
+ if(tl==='pclip'){info(t('o_click'),t('o_pc_click'));info('Esc',t('o_pc_esc'));}
  if(tl==='scirc'){o.push({k:'↑',l:t('o_more_sides'),fn:key('ArrowUp')});o.push({k:'↓',l:t('o_less_sides'),fn:key('ArrowDown')});info('6s',T.n+' '+t('o_nsides'));}
  if(tl==='tubee'||tl==='tubef'){if(tl==='tubee'){info(t('o_click'),t('o_tube_add'));info(t('o_dbl'),t('o_tube_loop'));}else info(t('o_drag'),t('o_drawstroke'));
   for(const [k,s2,l] of [['○','circ','tube_circ'],['□','sq','tube_sq'],['⬡','poly','tube_poly'],['✎','custom','tube_custom']]) tog(k,t(l),TUBE.sec===s2,()=>tubeSec(T,s2),t('tt_tube_'+s2));
@@ -29348,19 +29349,35 @@ CMDS.voronoi.apply=(m,p)=>{const all=[];for(const L of p.L||[]){const ids=m.addP
  window.__pbFrames={pathFrames,frameAt};
  P.deformObj=function(p){if(!p||p.kind!=='path') return d0.apply(this,arguments);
   const O=this._prepObj(p);if(!O.faces.length) return;let pts=(p.path||[]).map(a=>new V3(a[0],a[1],a[2]));if(pts.length<2) return;if(p.rev) pts.reverse();
+  /* «segmentos» a mano: la línea se reparte en tramos iguales (misma forma, puntos bien repartidos) */
+  if(p.even&&p.n>=2){const S0=[0];for(let i=1;i<pts.length;i++) S0.push(S0[i-1]+pts[i].distanceTo(pts[i-1]));const Lt=S0[S0.length-1];if(Lt>1e-9){const cl=pts[0].distanceTo(pts[pts.length-1])<Lt*1e-5,nn=clamp(Math.round(p.n),2,400),R=[];let j=0;for(let k=0;k<=nn;k++){const s1=Lt*k/nn;while(j<pts.length-2&&S0[j+1]<s1) j++;const sg=S0[j+1]-S0[j],f=sg>1e-12?Math.min(1,Math.max(0,(s1-S0[j])/sg)):0;R.push(pts[j].clone().lerp(pts[j+1],f));}if(cl) R[nn]=R[0].clone();pts=R;}}
   const ax=AXES[p.axis||'x'].clone(),others=['x','y','z'].filter(a=>a!==(p.axis||'x')),wk=others.includes('z')?'z':'y',uk=others.find(a=>a!==wk),U=AXES[uk].clone(),W=AXES[wk].clone();
   const sgU=new V3().crossVectors(W,ax).dot(U)>=0?1:-1;
   const VS=new Set();for(const id of O.faces) for(const l of this.f.get(id).loops) l.forEach(v=>VS.add(v));
   let h0=1e18,h1=-1e18,u0=1e18,u1=-1e18,w0=1e18,w1=-1e18;for(const v of VS){const q=this.pos(v),h=q.dot(ax),u=q.dot(U),w=q.dot(W);h0=Math.min(h0,h);h1=Math.max(h1,h);u0=Math.min(u0,u);u1=Math.max(u1,u);w0=Math.min(w0,w);w1=Math.max(w1,w);}
   const L=h1-h0;if(L<1e-3) return;const F=pathFrames(pts,p.vert!==false);if(F.L<1e-6) return;
-  const N=clamp(Math.round(p.n||24),2,240);for(let k=1;k<N;k++) this._slice(VS,ax,h0+L*k/N);
+  /* esquinas de verdad antes de curvar (se conservan); el resto de aristas quedará suave */
+  const hardE=new Set();for(const e of this.e.values()){if(!VS.has(e.a)||!VS.has(e.b)) continue;if(e.faces.size!==2){hardE.add(e.a+'_'+e.b);continue;}const [f1,f2]=[...e.faces].map(id=>this.f.get(id));if(f1&&f2&&f1.normal.dot(f2.normal)<Math.cos(25*Math.PI/180)&&!e.soft) hardE.add(e.a+'_'+e.b);}
+  const N=clamp(Math.round(p.n||24),2,240);
+  /* cortes: los regulares y, además, uno en cada vértice de la línea (así cada trozo va por un solo tramo recto y no se dobla por dentro) */
+  const pctC=p.pct!=null?+p.pct:(p.fit?100:null),scC=pctC!=null&&pctC>0?F.L*pctC/100/L:1,cuts=[];
+  for(let i=1;i<F.S.length-1;i++){const h=h0+F.S[i]/scC;if(h>h0+L*1e-4&&h<h1-L*1e-4) cuts.push(h);}
+  cuts.sort((a,b)=>a-b);const CU=[];for(const h of cuts) if(!CU.length||h-CU[CU.length-1]>L*2e-4) CU.push(h);for(const h of CU) this._slice(VS,ax,h);
   /* las rebanadas nuevas también son de la pieza */
   for(const F2 of this.f.values()) if(F2.loops[0].every(v=>VS.has(v))) for(const l of F2.loops) l.forEach(v=>VS.add(v));
   for(const e of this.e.values()){if(e.faces.size!==2||!VS.has(e.a)||!VS.has(e.b)) continue;const ha=this.pos(e.a).dot(ax),hb=this.pos(e.b).dot(ax);if(Math.abs(ha-hb)>1e-3) continue;const kk=(ha-h0)/L*N;if(kk<0.5||kk>N-0.5||Math.abs(kk-Math.round(kk))>1e-3) continue;const [f1,f2]=[...e.faces].map(id=>this.f.get(id));if(f1&&f2&&f1.normal.dot(f2.normal)>0.9999) e.soft=true;}
   const pct=p.pct!=null?+p.pct:(p.fit?100:null),cu=(u0+u1)/2,wr=p.base===false?(w0+w1)/2:w0,sc=pct!=null&&pct>0?F.L*pct/100/L:1;
   const H0=new Map();for(const v of VS){const q=this.pos(v);H0.set(v,q.dot(ax));}
+  /* cada tramo recto de la línea lleva un marco fijo; en cada vértice la sección va en el plano bisector (inglete):
+     así las caras no se retuercen, no salen agujeros ni triángulos doblados */
+  const nP=pts.length,closedP=nP>3&&pts[0].distanceTo(pts[nP-1])<Math.max(1e-6,F.L*1e-5),SG=[];
+  for(let j=0;j<nP-1;j++){const t=pts[j+1].clone().sub(pts[j]);if(t.lengthSq()<1e-18){SG.push(null);continue;}t.normalize();let w=F.W[j].clone().add(F.W[j+1]);if(p.vert!==false){const Z=new V3(0,0,1),z=Z.clone().addScaledVector(t,-Z.dot(t));if(z.length()>0.2) w=z.dot(w)<0?z.negate():z;}w.addScaledVector(t,-w.dot(t));if(w.lengthSq()<1e-12){w=F.W[j].clone().addScaledVector(t,-F.W[j].dot(t));}w.normalize();SG.push({t,w,ud:new V3().crossVectors(w,t).multiplyScalar(sgU)});}
+  for(let j=0;j<SG.length;j++) if(!SG[j]){let k=j;while(k<SG.length&&!SG[k]) k++;if(k>=SG.length){k=j;while(k>=0&&!SG[k]) k--;}SG[j]=k>=0&&SG[k]?SG[k]:{t:new V3(1,0,0),w:new V3(0,0,1),ud:new V3(0,1,0)};}
+  const segsAt=i=>{const r=[];if(i>0) r.push(SG[i-1]);else if(closedP) r.push(SG[nP-2]);if(i<nP-1) r.push(SG[i]);else if(closedP) r.push(SG[0]);return r;};
+  const csAt=(i,u,w)=>{const sg=segsAt(i);let N=new V3();for(const g of sg) N.add(g.t);if(N.lengthSq()<1e-12) N=sg[0].t.clone();N.normalize();const o=new V3();for(const g of sg){const v=g.ud.clone().multiplyScalar(u).addScaledVector(g.w,w),d=Math.max(0.25,g.t.dot(N));o.add(v.addScaledVector(g.t,-v.dot(N)/d));}return pts[i].clone().addScaledVector(o,1/sg.length);};
+  const mapAt=(s1,u,w)=>{if(nP<2||!SG.length) return new V3();if(s1<=0){const g=SG[0];return csAt(0,u,w).addScaledVector(g.t,s1);}if(s1>=F.L){const g=SG[SG.length-1];return csAt(nP-1,u,w).addScaledVector(g.t,s1-F.L);}let lo=0,hi=nP-1;while(hi-lo>1){const mid=(lo+hi)>>1;if(F.S[mid]<=s1) lo=mid;else hi=mid;}const sg=F.S[hi]-F.S[lo],f=sg>1e-12?(s1-F.S[lo])/sg:0;return csAt(lo,u,w).lerp(csAt(hi,u,w),f);};
   for(const v of VS){const V0=this.v.get(v);if(!V0) continue;const q=this.pos(v),h=q.dot(ax),u=q.dot(U)-cu,w=q.dot(W)-wr;
-   const fr=frameAt(pts,F,(h-h0)*sc),ud=new V3().crossVectors(fr.w,fr.t).multiplyScalar(sgU);const np=fr.p.addScaledVector(ud,u).addScaledVector(fr.w,w);V0.x=np.x;V0.y=np.y;V0.z=np.z;}
+   const np=mapAt((h-h0)*sc,u,w);V0.x=np.x;V0.y=np.y;V0.z=np.z;}
   this.rehash();
   /* soldar los extremos en una línea cerrada: se quitan las dos tapas que se tocan y sus puntos se unen (malla continua) */
   if(p.weld&&pts.length>3&&pts[0].distanceTo(pts[pts.length-1])<Math.max(1e-6,F.L*1e-5)&&pct!=null&&Math.abs(pct-100)<1e-6){
@@ -29371,6 +29388,8 @@ CMDS.voronoi.apply=(m,p)=>{const all=[];for(const L of p.L||[]){const ids=m.addP
     const seen=new Set();d.e=d.e.filter(r=>{const a=M(r[1]),b=M(r[2]);if(a===b) return false;const k=a<b?a+'_'+b:b+'_'+a;if(seen.has(k)) return false;seen.add(k);r[1]=a;r[2]=b;return true;});
     d.v=d.v.filter(r=>!map.has(r[0]));if(d.fm) d.fm=d.fm.filter(r=>!capF.has(r[0]));if(d.fh) d.fh=d.fh.filter(id=>!capF.has(id));
     this.fromJSON(d);for(const v of map.keys()) VS.delete(v);
+    /* las aristas que eran el borde de las tapas ahora son la costura: dejan de contar como esquina */
+    for(const k of [...hardE]){const [a1,b1]=k.split('_').map(Number);if(cS.has(a1)&&cS.has(b1)) hardE.delete(k);}
     /* las aristas de la costura quedan suaves si las caras siguen en el mismo plano o casi */
     for(const vs of new Set(map.values())) for(const id of this.v.get(vs)?.edges||[]){const e=this.e.get(id);if(!e||e.faces.size!==2) continue;const [f1,f2]=[...e.faces].map(i=>this.f.get(i));if(f1&&f2&&f1.normal.dot(f2.normal)>0.95&&map.size&&[...map.values()].includes(e.a)&&[...map.values()].includes(e.b)){e.soft=true;e.hard=false;}}}}
   const fs=[...this.f.values()].filter(Fc=>Fc.loops[0].every(v=>VS.has(v)));
@@ -29379,7 +29398,9 @@ CMDS.voronoi.apply=(m,p)=>{const all=[];for(const L of p.L||[]){const ids=m.addP
    const tri=THREE.ShapeUtils.triangulateShape(Lp.map(q=>new THREE.Vector2(q.dot(uu),q.dot(ww))),[]);const ids=Fc.loops[0].slice(),oldE=new Set(Fc.edges);this.removeFace(Fc.id);
    for(const [a,b,c] of tri){const A=Lp[a],B=Lp[b],C=Lp[c];const flip=new V3().subVectors(B,A).cross(new V3().subVectors(C,A)).dot(n)<0;const fid=this.face([flip?[ids[a],ids[c],ids[b]]:[ids[a],ids[b],ids[c]]]);{const NF=this.f.get(fid);if(NF) for(const k of Object.keys(Fc)){if(['id','loops','edges','normal'].includes(k)) continue;if(NF[k]===undefined||(k==='mat'&&NF.mat==null)) NF[k]=Fc[k];}}
     for(const eid of this.f.get(fid).edges) if(!oldE.has(eid)){const e=this.e.get(eid);if(e){e.soft=true;e.diag=true;}}}}
-  this.renorm();this._preF=new Set();this._last=this._comp([...this.f.keys()].filter(id=>this.f.get(id).loops[0].every(v=>VS.has(v))));
+  this.renorm();
+  for(const e of this.e.values()){if(e.faces.size!==2||!VS.has(e.a)||!VS.has(e.b)) continue;if(hardE.has(e.a+'_'+e.b)||hardE.has(e.b+'_'+e.a)) continue;const [f1,f2]=[...e.faces].map(id=>this.f.get(id));if(f1&&f2&&f1.normal.dot(f2.normal)>Math.cos(40*Math.PI/180)){e.soft=true;e.hard=false;}}
+  this._preF=new Set();this._last=this._comp([...this.f.keys()].filter(id=>this.f.get(id).loops[0].every(v=>VS.has(v))));
   if(O.fromIns&&this._last.length){const es=new Set();for(const id of this._last) for(const e of this.f.get(id).edges) es.add(e);this._lastI=this.makeGroup({f:this._last,e:[...es],kind:'group'});}};
 })();
 /* ---- la herramienta ---- */
@@ -29399,12 +29420,12 @@ Tools.list.pathbend={vcbKey:'vcb_pb',vcbPct:true,axis:null,pct:null,weld:true,re
   return {pts:vs.map(v=>m.pos(v).clone()),es,closed:closedLoop};},
  /* la línea empieza por el extremo más cercano al principio de la pieza */
  orient(ch){if(!ch||!this.BX) return ch;const A=AXES[this.axis],c=this.BX.getCenter(new V3()),h0=this.BX.min.dot(A);const st=c.clone().addScaledVector(A,h0-c.dot(A));const a=ch.pts[0],b=ch.pts[ch.pts.length-1];if(!ch.closed&&b.distanceTo(st)<a.distanceTo(st)){ch.pts.reverse();ch.es.reverse();}return ch;},
- autoN(){if(!this.path) return 24;return clamp(Math.round(Math.max(12,(this.path.pts.length-1)*1.5)),12,160);},
+ autoN(){if(!this.path) return 24;return Math.max(1,this.path.pts.length-1);},
  objLen(){const b=this.BX;if(!b) return 0;return b.max.clone().sub(b.min).dot(AXES[this.axis]);},
  pathLen(){if(!this.path) return 0;let s=0;const P=this.path.pts;for(let i=1;i<P.length;i++) s+=P[i].distanceTo(P[i-1]);return s;},
  isClosed(){if(!this.path) return false;const P=this.path.pts;return !!this.path.closed||(P.length>3&&P[0].distanceTo(P[P.length-1])<1e-6);},
  pctNow(){if(this.weld&&this.isClosed()) return 100;if(this.pct!=null) return this.pct;const L=this.pathLen();return L>0?Math.round(this.objLen()/L*1000)/10:100;},
- params(){if(!this.obj||!this.path) return null;return {...this.obj,kind:'path',axis:this.axis,path:this.path.pts.map(q=>[q.x,q.y,q.z]),rev:this.rev,pct:(this.weld&&this.isClosed())?100:this.pct,weld:!!(this.weld&&this.isClosed()),vert:this.vert,base:this.base,n:this.nAuto?this.autoN():this.n};},
+ params(){if(!this.obj||!this.path) return null;return {...this.obj,kind:'path',axis:this.axis,path:this.path.pts.map(q=>[q.x,q.y,q.z]),rev:this.rev,pct:(this.weld&&this.isClosed())?100:this.pct,weld:!!(this.weld&&this.isClosed()),vert:this.vert,base:this.base,n:this.nAuto?this.autoN():this.n,even:!this.nAuto};},
  live(){const p=this.params();if(!p) return;const k=JSON.stringify([p.axis,p.rev,p.pct,p.weld,p.vert,p.base,p.n,p.path.length]);if(k===this.last) return;this.last=k;previewCmd('deform',p);},
  refresh(){this.last=null;if(this.path) this.live();D();},
  hoverChain(){const c=Inf.cur;if(!c||c.mx==null) return null;const r=cv.getBoundingClientRect(),h=pickEntity(c.mx+r.left,c.my+r.top);if(!h||h.t!=='e') return null;if(this.hov&&this.hov.eid===h.id) return this.hov.ch;const ch=this.chain(h.id);this.hov={eid:h.id,ch};return ch;},
@@ -29556,10 +29577,38 @@ if(L.tt_pathbend) L.tt_pathbend=L.tt_pathbend.map((x,i)=>x+['<br>La pieza origin
 {const T=Tools.list.pathbend;
  T.linkParams=function(){const p=this.params();if(!p||App.ctx) return null;const m=App.model,pts=this.path.pts,a=pts[0],b=pts[pts.length-1];let ctl=null,atC0=true;
   for(const r of m.spl||[]){if(!r.c||r.c.length<2) continue;const c0=new V3(...r.c[0]),c1=new V3(...r.c[r.c.length-1]);if(a.distanceTo(c0)<1&&b.distanceTo(c1)<1){ctl=r.c.map(c=>c.slice());atC0=true;break;}if(a.distanceTo(c1)<1&&b.distanceTo(c0)<1){ctl=r.c.map(c=>c.slice());atC0=false;break;}}
-  return {i:this.obj.i||[],f:this.obj.f||[],e:this.obj.e||[],path:{es:this.path.es.slice(),pts:pts.map(q=>[q.x,q.y,q.z]),p0:[a.x,a.y,a.z],ctl,atC0},prm:{axis:p.axis,rev:p.rev,pct:p.pct,weld:p.weld,vert:p.vert,base:p.base,n:p.n}};};
+  return {i:this.obj.i||[],f:this.obj.f||[],e:this.obj.e||[],path:{es:this.path.es.slice(),pts:pts.map(q=>[q.x,q.y,q.z]),p0:[a.x,a.y,a.z],ctl,atC0},prm:{axis:p.axis,rev:p.rev,pct:p.pct,weld:p.weld,vert:p.vert,base:p.base,n:p.n,even:!!p.even}};};
  const live0=T.live;T.live=function(){const lp=this.linkParams&&this.linkParams();if(!lp) return live0.apply(this,arguments);const k=JSON.stringify([lp.prm,lp.path.pts.length,lp.path.es[0]]);if(k===this.last) return;this.last=k;previewCmd('pathlink',lp);};
  const ent0=T.enter;T.enter=function(){const lp=this.linkParams&&this.linkParams();if(!lp) return ent0.apply(this,arguments);clearPreview();const m=App.model;if(!App.hist.exec('pathlink',lp)) return true;Sel.clear();if(m._lastI!=null&&m.ins.has(m._lastI)) Sel.apply({i:[m._lastI]},'replace');m._lastI=null;snd();toast(t('pb_done_link'));this.start();setHint();D();return true;};}
-(()=>{const X={"cmd_pathlink": ["Curvar por camino", "Corbar per camí", "Bend along path"], "pb_grp": ["Grupo", "Grup", "Group"], "pb_grp_sfx": ["por camino", "per camí", "along path"], "pb_done_link": ["Copia curvada y vinculada: si cambias el original o la línea, se rehace sola", "Còpia corbada i vinculada: si canvies l'original o la línia, es refà sola", "Bent linked copy: change the original or the line and it rebuilds itself"]};for(const q in X) L[q]=X[q];})();window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
+(()=>{const X={"cmd_pathlink": ["Curvar por camino", "Corbar per camí", "Bend along path"], "pb_grp": ["Grupo", "Grup", "Group"], "pb_grp_sfx": ["por camino", "per camí", "along path"], "pb_done_link": ["Copia curvada y vinculada: si cambias el original o la línea, se rehace sola", "Còpia corbada i vinculada: si canvies l'original o la línia, es refà sola", "Bent linked copy: change the original or the line and it rebuilds itself"]};for(const q in X) L[q]=X[q];})();
+/* ===================== v0.167.16 · COPIAR, CORTAR Y PEGAR CON MEMORIA PROPIA =====================
+   Ctrl+C / Ctrl+X guardan una copia completa de lo seleccionado (geometría y grupos de dentro) en una memoria propia:
+   aunque después se deshaga (Ctrl+Z), lo copiado sigue ahí. Ctrl+V lo deja pegado al cursor y se coloca con un clic. */
+const CLIPK={pkg:null,prev:null};
+function clipPack(m,did){const d=m.defs.get(did);if(!d) return null;const need=new Set(),walk=(mm,dep)=>{if(dep>40) return;for(const i of mm.ins.values()){if(need.has(i.def)) continue;need.add(i.def);const x=m.defs.get(i.def);if(x) walk(x.model,dep+1);}};walk(d.model,0);
+ const segs=[],mn=[1e18,1e18,1e18],mx=[-1e18,-1e18,-1e18];const add=(dm,M)=>{for(const v of dm.v.values()){const q=MX.ap(M,v);mn[0]=Math.min(mn[0],q.x);mn[1]=Math.min(mn[1],q.y);mn[2]=Math.min(mn[2],q.z);mx[0]=Math.max(mx[0],q.x);mx[1]=Math.max(mx[1],q.y);mx[2]=Math.max(mx[2],q.z);}
+  for(const e of dm.e.values()){if(segs.length>=6000) break;if(e.hid||isSoft(dm,e)) continue;const a=MX.ap(M,dm.v.get(e.a)),b=MX.ap(M,dm.v.get(e.b));segs.push([a.x,a.y,a.z,b.x,b.y,b.z]);}};
+ add(d.model,MX.I());d.model.walk(m,MX.I(),0,(dm,M)=>add(dm,M));if(mn[0]>1e17) return null;
+ return {main:JSON.parse(JSON.stringify(d.model.toJSON())),defs:[...need].map(id=>{const x=m.defs.get(id);return x?[id,x.name,x.kind,JSON.parse(JSON.stringify(x.model.toJSON()))]:null;}).filter(Boolean),segs,base:[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,mn[2]]};}
+CMDS.clippaste={key:'cmd_paste',apply:(m,p)=>{const P=p.pkg;if(!P) throw new Error('clip');
+ for(const [id,name,kind,j] of P.defs||[]){if(m.defs.has(id)) continue;const mm=new Model();mm.fromJSON(JSON.parse(JSON.stringify(j)));m.defs.set(id,{id,name,kind,model:mm});if(id>=m.nid) m.nid=id+1;}
+ const mm=new Model();mm.fromJSON(JSON.parse(JSON.stringify(P.main)));const did=m.nid++;m.defs.set(did,{id:did,name:'__clip',kind:'clip',model:mm});
+ const iid=m.placeInst({def:did,m:p.m});if(iid==null) throw new Error('paste');m.explode([iid]);m.defs.delete(did);}};
+{const c0=clipCopy;clipCopy=function(){c0.apply(this,arguments);try{if(!CLIP.sel) return;const sm=new Model();sm.fromJSON(JSON.parse(JSON.stringify(App.model.toJSON())));if(!sm.defs||!sm.defs.size){}sm._cutDef=null;CMDS.cut.apply(sm,JSON.parse(JSON.stringify(CLIP.sel)));if(sm._cutDef!=null) CLIPK.pkg=clipPack(sm,sm._cutDef);}catch(e){console.warn('copiar',e);}};}
+{const x0=clipCut;clipCut=function(){x0.apply(this,arguments);try{if(CLIP.def!=null) CLIPK.pkg=clipPack(App.model,CLIP.def);}catch(e){console.warn('cortar',e);}};}
+{const p0=clipPaste;clipPaste=function(){if(!CLIPK.pkg) return p0.apply(this,arguments);CLIPK.prev=App.tool==='pclip'?(CLIPK.prev||'select'):App.tool;setTool('pclip');setHint();D();};}
+Tools.list.pclip={vcbKey:'measures',
+ start(){Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return false;},
+ down(e,inf){const P=CLIPK.pkg;if(!P||!inf||!inf.p) return null;const b=P.base,v=[inf.p.x-b[0],inf.p.y-b[1],inf.p.z-b[2]];const m=App.model;
+  const bi=new Set(m.ins.keys()),bf=new Set(m.f.keys()),be=new Set(m.e.keys());if(!App.hist.exec('clippaste',{pkg:P,m:MX.r(MX.T(v[0],v[1],v[2]))})) return null;
+  const mm=App.model,sel={i:[...mm.ins.keys()].filter(k=>!bi.has(k)),f:[...mm.f.keys()].filter(k=>!bf.has(k)),e:[...mm.e.keys()].filter(k=>!be.has(k))};
+  const back=CLIPK.prev&&CLIPK.prev!=='pclip'?CLIPK.prev:'select';setTool(back);Sel.clear();Sel.apply(sel,'replace');snd();try{rebuildSel();}catch(x){}D();toast(t('toast_pasted'));return 'end';},
+ vcb(){return false;},
+ preview(){const P=CLIPK.pkg,Q=Inf.cur?.p;if(!P||!Q) return NONE;const b=P.base,o=[Q.x-b[0],Q.y-b[1],Q.z-b[2]];
+  return {polys:P.segs.map(s=>({pts:[new V3(s[0]+o[0],s[1]+o[1],s[2]+o[2]),new V3(s[3]+o[0],s[4]+o[1],s[5]+o[2])],col:'#2f7fd6',w:1.4})),measure:'',label:t('pc_lbl')};},
+ hint(){return 'h_pclip';}};
+{const tk1=toolKey;toolKey=function(e){try{if(App.tool==='pclip'&&e.key==='Escape'){const back=CLIPK.prev&&CLIPK.prev!=='pclip'?CLIPK.prev:'select';setTool(back);setHint();D();toast(t('pc_cancel'));return true;}}catch(x){}return tk1.apply(this,arguments);};}
+(()=>{const X={"t_pclip": ["Pegar", "Enganxar", "Paste"], "h_pclip": ["Clic donde quieras pegarlo (en el suelo o sobre una cara) · Esc: cancelar", "Clic on vulgues enganxar-ho (al terra o sobre una cara) · Esc: cancel·lar", "Click where you want to paste it (on the ground or on a face) · Esc: cancel"], "pc_lbl": ["Clic para pegar", "Clic per a enganxar", "Click to paste"], "pc_cancel": ["Pegado cancelado (sigue en la memoria)", "Enganxat cancel·lat (continua en la memòria)", "Paste cancelled (still in memory)"], "o_pc_click": ["Pegar aquí", "Enganxar ací", "Paste here"], "o_pc_esc": ["Cancelar (lo copiado sigue en la memoria)", "Cancel·lar (el copiat continua en la memòria)", "Cancel (the copy stays in memory)"]};for(const q in X) L[q]=X[q];})();window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
 </html>
