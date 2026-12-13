@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.03-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.04-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.03 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.04 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.03', APP='infoGEOMETRIA3D';
+const VERSION='0.167.04', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -6086,7 +6086,7 @@ function infer(cx,cy){
   let bx=null,bdx=14;for(const [d,k] of DIRS) for(const [ea,eb] of edgesNear(mx,my,14,XS)){const X=lineSegX(A,d,ea,eb);if(!X||X.distanceTo(A)<1e-6||(!SEE&&occluded(X))) continue;const sX=scr(X);if(!sX) continue;const dpx=Math.hypot(sX.x-mx,sX.y-my);if(dpx<bdx){bdx=dpx;bx={X,d,k,ea,eb};}}
   /* el punto medio solo gana si el cursor está casi encima de él */
   if(bx&&(db>3||bdx<db)){if(bx.k==='lock') return R0(proj(bx.X),'lock',{dir:bx.d,dk:Inf.lock.kind,rf:{p:bx.X.clone(),kind:'edge'}});Inf.refEdge={dir:bx.eb.clone().sub(bx.ea).normalize(),a:bx.ea,b:bx.eb};return R0(proj(bx.X),'edge',{ea:bx.ea,eb:bx.eb,al:{ref:A.clone(),k:bx.k}});}}
- if(best){if(Inf.lock&&A){const d=Inf.lock.dir,rp=best.p.clone();best.p=A.clone().addScaledVector(d,best.p.clone().sub(A).dot(d));return R0(proj(best.p),'lock',{dir:d,dk:Inf.lock.kind,rf:{p:rp,kind:best.kind}});}{const Rf=A||Inf.cref;if(Rf&&best.kind!=='centro'){const w=best.p.clone().sub(Rf),wl=w.length();if(wl>1) for(const k of 'xyz'){const ax=AXES[k];if(w.clone().addScaledVector(ax,-w.dot(ax)).length()<Math.max(0.05,wl*5e-4)){best.al={ref:Rf.clone(),k};break;}}}}best.p=proj(best.p);return best;}
+ if(best){if(Inf.lock&&A){const d=Inf.lock.dir,rp=best.p.clone();best.p=A.clone().addScaledVector(d,best.p.clone().sub(A).dot(d));return R0(proj(best.p),'lock',{dir:d,dk:Inf.lock.kind,rf:{p:rp,kind:best.kind}});}{const Rf=A||Inf.cref;if(Rf&&best.kind!=='centro'){const w=best.p.clone().sub(Rf),wl=w.length();if(wl>1) for(const k of 'xyz'){const ax=AXES[k];if(w.clone().addScaledVector(ax,-w.dot(ax)).length()<Math.max(0.05,wl*5e-4)){best.al={ref:Rf.clone(),k};break;}}}}if(!(App.tool==='arc'&&Inf.planeSoft&&(best.kind==='end'||best.kind==='mid'||best.kind==='centro'))) best.p=proj(best.p);return best;}
  // 2. dirección bloqueada
  if(Inf.lock&&A&&SK){const hh=pickHits(ray);if(hh.length){const fid=MV.triFace[hh[0].faceIndex],F=typeof fid==='number'?m.f.get(fid):null;/* caras del propio cuerpo: sirven de referencia las paralelas a la cara que se empuja (para dejarla enrasada con ellas), no las que se mueven con ella */if(F&&(!SK.has(F.loops[0][0])||(Math.abs(F.normal.dot(Inf.lock.dir))>0.999&&fid!==(Tools.cur&&Tools.cur.f)&&Math.abs(Inf.lock.dir.dot(hh[0].point.clone().sub(A)))>0.5&&!(Tools.cur&&Tools.cur.liveD!=null&&Math.abs(Math.abs(Inf.lock.dir.dot(hh[0].point.clone().sub(A)))-Math.abs(Tools.cur.liveD))<Math.max(1,Math.abs(Tools.cur.liveD)*0.002))))){const d=Inf.lock.dir,q=hh[0].point.clone();return R0(proj(A.clone().addScaledVector(d,q.clone().sub(A).dot(d))),'lock',{dir:d,dk:Inf.lock.kind,rf:{p:q,kind:'face'}});}}}
  /* con la dirección bloqueada (Mayúsculas o flechas), al pasar por una arista se engancha justo donde la corta */
@@ -6268,8 +6268,8 @@ function makeRound(kind,N0){return {vcbKey:'vcb_rad',N:N0,
 Tools.list.circle=makeRound('circle',24);
 Tools.list.polygon=makeRound('polygon',6);
 Tools.list.arc={vcbKey:'vcb_len',N:12,
- start(){Inf.planeLock=null;this.chain=false;this.A=null;this.B=null;this.PL=null;this.vert=false;this.autoV=false;this.noTan=false;this.tans=[];this.e1=null;this.fillet=false;this.vid0=null;this.cornerV=null;Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return !!this.A;},
- key(k){if(!this.B&&this.A&&k==='ArrowDown'){this.noTan=!this.noTan;toast(t(this.noTan?'toast_tan_off':'toast_tan_on'));return;}/* en el arco las flechas no cambian de plano: se dibuja en el suelo o en la cara que hay debajo */return;},
+ start(){Inf.planeLock=null;Inf.planeSoft=false;this.chain=false;this.A=null;this.B=null;this.PL=null;this.vert=false;this.autoV=false;this.noTan=false;this.tans=[];this.e1=null;this.fillet=false;this.vid0=null;this.cornerV=null;Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return !!this.A;},
+ key(k){if(!this.B&&this.A&&k==='ArrowDown'){this.noTan=!this.noTan;toast(t(this.noTan?'toast_tan_off':'toast_tan_on'));return;}/* v0.167.04 · flecha arriba: arco vertical (los dos primeros puntos en el plano de dibujo; el tercero, la curvatura, en Z). Las demás flechas no cambian de plano */if(k==='ArrowUp'){this.vert=!this.vert;toast(t(this.vert?'toast_arc_v_on':'toast_arc_v_off'));return;}return;},
  /* arco que sale del extremo de otro arco o de una línea: con el punto final basta, la tangencia fija la curvatura */
  /* esquina: si el arco empieza sobre una arista y el segundo punto cae en la otra arista de la misma esquina a la misma distancia del vértice, la cuerda se marca en magenta (equidistante) y luego el arco puede quedar tangente a las dos */
  eqPt(){const c=Inf.cur;if(!this.e1||!c||c.mx==null) return null;const {a,b}=this.e1,A=this.A,m=App.model;
@@ -6291,7 +6291,7 @@ Tools.list.arc={vcbKey:'vcb_len',N:12,
   const G=this.geo(),ch=this.B.clone().sub(this.A).normalize(),T=this.tans[0],sn=T.dot(G.w),cs=T.dot(ch);const ht=Math.sign(sn)*(G.c/2)*Math.tan(Math.atan2(Math.abs(sn),cs)/2);this.commit(ht,true);return true;},
  autoH(){if(this.fillet) return null;if(this.noTan||!this.B||!this.tans||this.tans.length!==1) return null;const n=this.nrm(),G=this.geo(),c=G.c;if(!(c>0.5)) return null;const ch=this.B.clone().sub(this.A).normalize(),T=this.tans[0],Tp=T.clone().addScaledVector(n,-T.dot(n));if(Tp.length()<0.9) return null;Tp.normalize();const sn=Tp.dot(G.w),cs=Tp.dot(ch);if(cs<-0.95) return null;if(Math.abs(sn)<0.02) return 0;return Math.sign(sn)*(c/2)*Math.tan(Math.atan2(Math.abs(sn),cs)/2);},
  nrm(){if(this.vert||this.autoV){const v=new V3().crossVectors(this.B.clone().sub(this.A),AXES.z);if(v.length()>1e-6) return v.normalize();}return this.PL.n;},
- down(e,inf){if(!this.A){this.t0=performance.now();this.c0=[e.clientX,e.clientY];this.PL=planeFrom(inf);this.A=inf.p.clone();Inf.anchor=this.A;Inf.plane={n:this.PL.n,p:this.A};
+ down(e,inf){if(!this.A){this.t0=performance.now();this.c0=[e.clientX,e.clientY];this.PL=planeFrom(inf);this.A=inf.p.clone();Inf.anchor=this.A;Inf.plane={n:this.PL.n,p:this.A};Inf.planeSoft=true;
    /* direcciones de las aristas que llegan al punto inicial: sirven para el arco tangente */
    this.tans=[];const m=App.model,vid=m._vfind(this.A.x,this.A.y,this.A.z),V=vid!=null&&m.v.get(vid);if(V) for(const id of V.edges||[]){const ed=m.e.get(id);if(!ed) continue;const o=m.pos(ed.a===vid?ed.b:ed.a),d=this.A.clone().sub(o);if(d.length()>1e-6) this.tans.push(d.normalize());}
    this.vid0=V?vid:null;this.e1=!V&&inf.kind==='edge'&&inf.ea&&inf.eb?{a:inf.ea.clone(),b:inf.eb.clone()}:null;
@@ -6301,7 +6301,7 @@ Tools.list.arc={vcbKey:'vcb_len',N:12,
    /* el arco va en el plano que contiene la cuerda: el de la esquina (equidistante) o el de una cara que tenga los dos puntos; si el plano del primer clic no la contiene (p. ej. se empezó en una arista del suelo) se cambia */
    {const ch=this.B.clone().sub(this.A),cl=ch.length();if(eq){const n=eq.V.clone().sub(this.A).cross(this.B.clone().sub(eq.V));if(n.length()>1e-9) this.PL={n:n.normalize(),p:this.A.clone()};}
     else if(cl>1e-6&&Math.abs(this.PL.n.dot(ch))>1e-3*cl){const m=App.model;let best=null;for(const f of m.f.values()){const p0=m.pos(f.loops[0][0]),n=f.normal;if(Math.abs(n.dot(this.A.clone().sub(p0)))<0.5&&Math.abs(n.dot(this.B.clone().sub(p0)))<0.5){best=n.clone();break;}}
-     if(!best){const v=new V3().crossVectors(ch,AXES.z);best=v.length()>1e-6*cl?v.normalize():this.PL.n;}this.PL={n:best,p:this.A.clone()};}}{const ht=this.autoH();if(ht!=null){this.commit(ht);return 'end';}}Inf.anchor=null;Inf.lock=null;return 'chord';}
+     if(!best){const v=new V3().crossVectors(ch,AXES.z);best=v.length()>1e-6*cl?v.normalize():this.PL.n;}this.PL={n:best,p:this.A.clone()};}}Inf.planeSoft=false;Inf.plane={n:this.PL.n,p:this.A.clone()};{const ht=this.autoH();if(ht!=null){this.commit(ht);return 'end';}}Inf.anchor=null;Inf.lock=null;return 'chord';}
   this.commit();return 'end';},
  geo(){const A=this.A,B=this.B,n=this.nrm(),ch=B.clone().sub(A);return {c:ch.length(),M:A.clone().add(B).multiplyScalar(.5),w:new V3().crossVectors(n,ch).normalize()};},
  hOf(P){const {M,w}=this.geo();return P.clone().sub(M).dot(w);},
@@ -8372,6 +8372,7 @@ function toolOpts(){const T=Tools.cur,tl=App.tool,o=[];if(App.mode!=='edit') ret
  if(tl==='mirror'){info(t('o_space'),t('o_trace'));}
  if(tl==='selt'){info('Ctrl',t('o_sel_add'));info('Ctrl+Mayús',t('o_sel_sub'));info('Supr',t('o_del'));o.push({k:'⇄',l:t('o_selback'),fn:()=>setTool('select')});}
  if(tl==='sline'||tl==='sspline'){info(t('o_dbl'),t('o_finish'));info(t('o_click1'),t('o_close'));o.push({k:'Retroceso',l:t('o_backpt'),fn:()=>{T.back&&T.back();}});}
+ if(tl==='arc') tog('↑',t('o_arc_v'),!!T.vert,key('ArrowUp'),t('o_tt_arc_v'));
  if(tl==='scirc'){o.push({k:'↑',l:t('o_more_sides'),fn:key('ArrowUp')});o.push({k:'↓',l:t('o_less_sides'),fn:key('ArrowDown')});info('6s',T.n+' '+t('o_nsides'));}
  if(tl==='tubee'||tl==='tubef'){if(tl==='tubee'){info(t('o_click'),t('o_tube_add'));info(t('o_dbl'),t('o_tube_loop'));}else info(t('o_drag'),t('o_drawstroke'));
   for(const [k,s2,l] of [['○','circ','tube_circ'],['□','sq','tube_sq'],['⬡','poly','tube_poly'],['✎','custom','tube_custom']]) tog(k,t(l),TUBE.sec===s2,()=>tubeSec(T,s2),t('tt_tube_'+s2));
@@ -28945,9 +28946,6 @@ body.light #bdbar .bdg2+.bdg2,body.light #bdbar .bdt>.bdg2:first-child,body.ligh
 #bdbar button.rst{display:none;min-width:30px!important;width:30px;height:30px!important;padding:0!important;border-radius:9px}
 #bdbar.moved button.rst{display:grid}
 #bdbar button.rst svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-body.board #gz3 .gzb{gap:5px;padding:5px;border-radius:12px}
-body.board #gz3 .gzb button{width:46px!important;height:46px!important;border-radius:9px}
-body.board #gz3 .gzb svg{width:28px!important;height:28px!important}
 #bdbar.drag{box-shadow:0 10px 34px rgba(0,0,0,.55),0 0 0 2px #ff9127}
 `;document.head.appendChild(st);})();
 (()=>{const X={"bd_ar_u": ["<b>Flecha arriba</b><br>Como la tecla ↑: bloquea al eje Z (azul) y, en algunas herramientas, aumenta.", "<b>Fletxa amunt</b><br>Com la tecla ↑: bloqueja a l'eix Z (blau) i, en algunes eines, augmenta.", "<b>Up arrow</b><br>Like the ↑ key: locks to the Z axis (blue) and, in some tools, increases."], "bd_ar_d": ["<b>Flecha abajo</b><br>Como la tecla ↓: bloquea en paralelo a una arista y, según la herramienta, disminuye o invierte.", "<b>Fletxa avall</b><br>Com la tecla ↓: bloqueja en paral·lel a una aresta i, segons l'eina, disminueix o inverteix.", "<b>Down arrow</b><br>Like the ↓ key: locks parallel to an edge and, depending on the tool, decreases or flips."], "bd_ar_l": ["<b>Flecha izquierda</b><br>Como la tecla ←: bloquea al eje Y (verde).", "<b>Fletxa esquerra</b><br>Com la tecla ←: bloqueja a l'eix Y (verd).", "<b>Left arrow</b><br>Like the ← key: locks to the Y axis (green)."], "bd_ar_r": ["<b>Flecha derecha</b><br>Como la tecla →: bloquea al eje X (rojo).", "<b>Fletxa dreta</b><br>Com la tecla →: bloqueja a l'eix X (roig).", "<b>Right arrow</b><br>Like the → key: locks to the X axis (red)."], "bd_grip": ["<b>Mover la barra</b><br>Arrastra desde aquí para colocarla donde quieras.", "<b>Moure la barra</b><br>Arrossega des d'ací per a col·locar-la on vulgues.", "<b>Move the bar</b><br>Drag from here to place it wherever you like."], "bd_rst": ["<b>Restaurar posición</b><br>Devuelve la barra a su sitio, abajo en el centro.", "<b>Restaurar posició</b><br>Torna la barra al seu lloc, a baix al centre.", "<b>Reset position</b><br>Puts the bar back in its place, bottom centre."], "bd_rst_ok": ["Barra en su sitio", "Barra al seu lloc", "Bar back in place"]};for(const k in X) L[k]=X[k];})();
@@ -28961,7 +28959,7 @@ body.board #gz3 .gzb svg{width:28px!important;height:28px!important}
    const dc=Math.hypot(j.x-multi.x0,j.y-multi.y0),dd=Math.abs(j.d-multi.d0);
    if(dc+dd>12){multi.g=j.n>=3?'touchpan':(dd>dc?'pinch':'orbit');try{R('nav',{g:multi.g,src:'touch',s:1});}catch(x){}Object.assign(multi,{x:j.x,y:j.y,d:j.d});}}catch(x){}});
   return;}}catch(x){}return mm0.apply(this,arguments);};}
-window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
+(()=>{const X={"o_arc_v": ["Arco vertical (curvatura en Z)", "Arc vertical (curvatura en Z)", "Vertical arc (bulge along Z)"], "o_tt_arc_v": ["<b>Arco vertical</b><br>Los dos primeros puntos se marcan en el plano de siempre; con ↑ el tercero (la curvatura) sube en Z y el arco queda de pie. Vuelve a pulsar ↑ para quitarlo.", "<b>Arc vertical</b><br>Els dos primers punts es marquen en el pla de sempre; amb ↑ el tercer (la curvatura) puja en Z i l'arc queda dret. Torna a prémer ↑ per a llevar-ho.", "<b>Vertical arc</b><br>The first two points go on the usual plane; with ↑ the third one (the bulge) rises along Z and the arc stands upright. Press ↑ again to undo it."], "toast_arc_v_on": ["Arco vertical: la curvatura va en Z", "Arc vertical: la curvatura va en Z", "Vertical arc: bulge along Z"], "toast_arc_v_off": ["Arco en el plano de dibujo", "Arc en el pla de dibuix", "Arc on the drawing plane"]};for(const q in X) L[q]=X[q];})();(()=>{const st=document.createElement('style');st.textContent='\n/* v0.167.04 · menú de la rueda dentada del gizmo en dos columnas: a la izquierda imán, sonido, matrices, mover solo el gizmo y centrar; a la derecha las cinco deformaciones; «Cifra al arrastrar» arriba, a todo lo ancho */\n#gz3 .gzb.open .gzm{display:grid!important;grid-template-columns:auto 1px auto;column-gap:4px;row-gap:2px}\n#gz3 .gzm>[data-gz="num"]{grid-column:1/-1;grid-row:1}\n#gz3 .gzm>[data-gz="mag"]{grid-column:1;grid-row:2}\n#gz3 .gzm>[data-gz="msnd"]{grid-column:1;grid-row:3}\n#gz3 .gzm>[data-gz="arr"]{grid-column:1;grid-row:4}\n#gz3 .gzm>[data-gz="solo"]{grid-column:1;grid-row:5}\n#gz3 .gzm>[data-gz="ctr"]{grid-column:1;grid-row:6}\n#gz3 .gzm>.sep{grid-column:2;grid-row:2/7;width:1px;height:auto!important;margin:2px 0!important}\n#gz3 .gzm>[data-gz="dtwist"]{grid-column:3;grid-row:2}\n#gz3 .gzm>[data-gz="dtaper"]{grid-column:3;grid-row:3}\n#gz3 .gzm>[data-gz="dshear"]{grid-column:3;grid-row:4}\n#gz3 .gzm>[data-gz="dbend"]{grid-column:3;grid-row:5}\n#gz3 .gzm>[data-gz="dffd"]{grid-column:3;grid-row:6}\n';document.head.appendChild(st);})();window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
 </html>
