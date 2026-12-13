@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.01-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.02-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.01 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.02 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.01', APP='infoGEOMETRIA3D';
+const VERSION='0.167.02', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -28870,7 +28870,7 @@ setInterval(qvProClip,250);
    izquierda: teclas en dos filas (Esc Supr Intro / Ctrl Mayús Alt) + deshacer, rehacer, 123 y encuadrar;
    centro: herramientas más usadas agrupadas en dos filas; derecha: modo alumno y ocultar.
    Asa a la izquierda para arrastrarla a cualquier sitio y botón para devolverla a su sitio. */
-const BD_GROUPS=[['select','eraser','@grp','gizmo3'],['line','rect','circle','polygon'],['offset','fillet','chamfer','extrude','revolve','paint'],['move','rotate','scale','mirror']];
+const BD_GROUPS=[['select','gizmo3','eraser','@grp'],['line','rect','circle','spline','polygon','arc'],['extrude','revolve','paint','offset','fillet','chamfer'],['move','rotate','scale','mirror']];
 BD_TOOLS.splice(0,BD_TOOLS.length,...BD_GROUPS.flat().filter(x=>x&&x[0]!=='@'));
 function bdGrpBtn(){return [...document.querySelectorAll('#ltbmain button.xb')].find(b=>!b.dataset.tool)||null;}
 const BD_STU_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.8 20.2c1.3-4 4.1-5.9 7.2-5.9s5.9 1.9 7.2 5.9"/></svg>';
@@ -28886,7 +28886,13 @@ function bdRestructure(){const b=BD.el;if(!b||b.dataset.v2) return;b.dataset.v2=
  const grip=document.createElement('div');grip.className='bdgrip';grip.dataset.tip='bd_grip';grip.innerHTML='<svg viewBox="0 0 12 40"><g fill="currentColor"><circle cx="3.5" cy="8" r="1.7"/><circle cx="8.5" cy="8" r="1.7"/><circle cx="3.5" cy="16" r="1.7"/><circle cx="8.5" cy="16" r="1.7"/><circle cx="3.5" cy="24" r="1.7"/><circle cx="8.5" cy="24" r="1.7"/><circle cx="3.5" cy="32" r="1.7"/><circle cx="8.5" cy="32" r="1.7"/></g></svg>';
  const rst=document.createElement('button');rst.dataset.a='rst';rst.className='rst';rst.dataset.tip='bd_rst';rst.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>';
  const kb=document.createElement('div');kb.className='bdkeys';const k1=document.createElement('div');k1.className='bdg2 k';k1.style.gridTemplateColumns='repeat(3,auto)';const k2=document.createElement('div');k2.className='bdg2 a';k2.style.gridTemplateColumns='repeat(2,auto)';
- [0,1,2,5,6,7].forEach(i=>keys[i]&&k1.appendChild(keys[i]));[3,4,8,9].forEach(i=>keys[i]&&k2.appendChild(keys[i]));kb.append(k1,k2);
+ [0,1,2,5,6,7].forEach(i=>keys[i]&&k1.appendChild(keys[i]));[3,8,4,9].forEach(i=>keys[i]&&k2.appendChild(keys[i]));
+ const ka=document.createElement('div');ka.className='bdg2 ar';ka.style.gridTemplateColumns='repeat(3,58px)';
+ const AR=[['ArrowUp','u','M12 19V5M5.5 11.5L12 5l6.5 6.5','#3d78dc'],['ArrowLeft','l','M19 12H5M11.5 5.5L5 12l6.5 6.5','#2f9e5c'],['ArrowDown','d','M12 5v14M5.5 12.5L12 19l6.5-6.5',''],['ArrowRight','r','M5 12h14M12.5 5.5L19 12l-6.5 6.5','#d84a4a']];
+ const mk=a=>{const x=document.createElement('button');x.className='ic arw';x.dataset.ar=a[0];x.dataset.tip='bd_ar_'+a[1];x.innerHTML=`<svg viewBox="0 0 24 24"><path d="${a[2]}"${a[3]?` style="stroke:${a[3]}"`:''}/></svg>`;return x;};
+ const gp=()=>{const g=document.createElement('span');g.className='bdgap s';return g;};
+ ka.append(gp(),mk(AR[0]),gp(),mk(AR[1]),mk(AR[2]),mk(AR[3]));
+ kb.append(k1,ka,k2);
  const tools=document.createElement('div');tools.className='bdr bdt';
  b.innerHTML='';const gw=document.createElement('div');gw.className='bdgw';gw.append(grip,rst);if(hide) gw.appendChild(hide);b.append(gw,kb,tools);bdTools();bdPaint();bdPlace();}
 /* posición: guardada en fracción de la pantalla; se recoloca si cambia el tamaño */
@@ -28908,7 +28914,7 @@ function bdWire(){const b=BD.el;if(!b||b.dataset.wired) return;b.dataset.wired='
   const up=ev=>{if(ev.pointerId!==e.pointerId) return;b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up);b.classList.remove('drag');
    if(moved){const q=b.getBoundingClientRect();S.bdPos={x:q.left/innerWidth,y:q.top/innerHeight};try{saveS();}catch(x){}b.classList.add('moved');}};
   b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);},true);
- b.addEventListener('click',e=>{const gx=e.target.closest&&e.target.closest('[data-a="grp"]');if(gx){const g=bdGrpBtn();if(g) g.click();setTimeout(bdToolsPaint,60);return;}const x=e.target.closest&&e.target.closest('[data-a="rst"]');if(!x) return;delete S.bdPos;try{saveS();}catch(_){}bdPlace();try{toast(t('bd_rst_ok'));}catch(_){}});}
+ b.addEventListener('click',e=>{const ax=e.target.closest&&e.target.closest('[data-ar]');if(ax){bdTap(ax.dataset.ar,{code:ax.dataset.ar});for(const k of ['Control','Shift','Alt']) if(BD.mods[k]===1) bdSetMod(k,0);return;}const gx=e.target.closest&&e.target.closest('[data-a="grp"]');if(gx){const g=bdGrpBtn();if(g) g.click();setTimeout(bdToolsPaint,60);return;}const x=e.target.closest&&e.target.closest('[data-a="rst"]');if(!x) return;delete S.bdPos;try{saveS();}catch(_){}bdPlace();try{toast(t('bd_rst_ok'));}catch(_){}});}
 addEventListener('resize',()=>{try{if(BD.el) bdPlace();}catch(e){}});
 try{let ch=false;if(S.bdHide){S.bdHide=false;ch=true;}if(S.bdStu){S.bdStu=false;ch=true;document.body.classList.remove('bdstu');}if(ch){try{saveS();}catch(e){}}}catch(e){}
 {const u0=bdStu;bdStu=function(on){return u0.call(this,false);};}
@@ -28920,11 +28926,14 @@ if(BD.el){try{BD.el.remove();if(BD.tab) BD.tab.remove();}catch(e){}BD.el=null;BD
 #bdbar .bdg2{display:grid;grid-template-rows:repeat(2,58px);gap:6px}
 #bdbar .bdg2+.bdg2,#bdbar .bdt>.bdg2:first-child,#bdbar .bdt>.bdg2+.bdg2,#bdbar .bdt+.bdend{padding-left:12px;border-left:1px solid rgba(255,255,255,.12)}
 body.light #bdbar .bdg2+.bdg2,body.light #bdbar .bdt>.bdg2:first-child,body.light #bdbar .bdt>.bdg2+.bdg2,body.light #bdbar .bdt+.bdend{border-left-color:#c9d4e4}
-#bdbar .bdkeys button{min-width:66px}
+#bdbar .bdkeys .k button{min-width:76px}
 #bdbar .bdkeys .a button{min-width:62px}
 #bdbar .bdkeys .a button.num{min-width:62px;padding:0 8px}
 #bdbar .bdend{display:grid;grid-template-rows:repeat(2,58px);gap:6px;justify-items:center}
 #bdbar .bdgap{width:var(--bdts);height:58px}
+#bdbar .bdgap.s{width:58px}
+#bdbar .bdg2.ar button{min-width:58px!important;width:58px;padding:0}
+#bdbar .bdg2.ar button svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #bdbar .bdgw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;align-self:stretch}
 #bdbar .bdgrip{width:26px;flex:1;min-height:60px;display:grid;place-items:center;cursor:grab;color:#9aa0aa;border-radius:10px;touch-action:none}
 #bdbar .bdgrip:hover{color:#ff9127;background:rgba(255,255,255,.06)}
@@ -28936,7 +28945,18 @@ body.light #bdbar .bdg2+.bdg2,body.light #bdbar .bdt>.bdg2:first-child,body.ligh
 #bdbar button.rst svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #bdbar.drag{box-shadow:0 10px 34px rgba(0,0,0,.55),0 0 0 2px #ff9127}
 `;document.head.appendChild(st);})();
-(()=>{const X={"bd_grip": ["<b>Mover la barra</b><br>Arrastra desde aquí para colocarla donde quieras.", "<b>Moure la barra</b><br>Arrossega des d'ací per a col·locar-la on vulgues.", "<b>Move the bar</b><br>Drag from here to place it wherever you like."], "bd_rst": ["<b>Restaurar posición</b><br>Devuelve la barra a su sitio, abajo en el centro.", "<b>Restaurar posició</b><br>Torna la barra al seu lloc, a baix al centre.", "<b>Reset position</b><br>Puts the bar back in its place, bottom centre."], "bd_rst_ok": ["Barra en su sitio", "Barra al seu lloc", "Bar back in place"]};for(const k in X) L[k]=X[k];})();window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
+(()=>{const X={"bd_ar_u": ["<b>Flecha arriba</b><br>Como la tecla ↑: bloquea al eje Z (azul) y, en algunas herramientas, aumenta.", "<b>Fletxa amunt</b><br>Com la tecla ↑: bloqueja a l'eix Z (blau) i, en algunes eines, augmenta.", "<b>Up arrow</b><br>Like the ↑ key: locks to the Z axis (blue) and, in some tools, increases."], "bd_ar_d": ["<b>Flecha abajo</b><br>Como la tecla ↓: bloquea en paralelo a una arista y, según la herramienta, disminuye o invierte.", "<b>Fletxa avall</b><br>Com la tecla ↓: bloqueja en paral·lel a una aresta i, segons l'eina, disminueix o inverteix.", "<b>Down arrow</b><br>Like the ↓ key: locks parallel to an edge and, depending on the tool, decreases or flips."], "bd_ar_l": ["<b>Flecha izquierda</b><br>Como la tecla ←: bloquea al eje Y (verde).", "<b>Fletxa esquerra</b><br>Com la tecla ←: bloqueja a l'eix Y (verd).", "<b>Left arrow</b><br>Like the ← key: locks to the Y axis (green)."], "bd_ar_r": ["<b>Flecha derecha</b><br>Como la tecla →: bloquea al eje X (rojo).", "<b>Fletxa dreta</b><br>Com la tecla →: bloqueja a l'eix X (roig).", "<b>Right arrow</b><br>Like the → key: locks to the X axis (red)."], "bd_grip": ["<b>Mover la barra</b><br>Arrastra desde aquí para colocarla donde quieras.", "<b>Moure la barra</b><br>Arrossega des d'ací per a col·locar-la on vulgues.", "<b>Move the bar</b><br>Drag from here to place it wherever you like."], "bd_rst": ["<b>Restaurar posición</b><br>Devuelve la barra a su sitio, abajo en el centro.", "<b>Restaurar posició</b><br>Torna la barra al seu lloc, a baix al centre.", "<b>Reset position</b><br>Puts the bar back in its place, bottom centre."], "bd_rst_ok": ["Barra en su sitio", "Barra al seu lloc", "Bar back in place"]};for(const k in X) L[k]=X[k];})();
+/* v0.167.02 · dos dedos: el gesto (órbita o zoom) se decidía con cada dedo por separado. Como el navegador mueve
+   primero un dedo y luego el otro, al arrastrar los dos juntos parecía que se separaban y lo tomaba por pellizco
+   (zoom + desplazamiento): por eso «a veces panea en vez de orbitar». Ahora se decide cuando se han movido los dos,
+   comparando con la posición de partida. */
+{const mm0=moveMulti;moveMulti=function(){try{if(multi&&!multi.g){const i=touchInfo();if(i.n!==multi.n) return mm0.apply(this,arguments);
+  if(multi.x0===undefined){multi.x0=multi.x;multi.y0=multi.y;multi.d0=multi.d;}
+  if(!multi.raf) multi.raf=requestAnimationFrame(()=>{try{multi.raf=0;if(!multi||multi.g) return;const j=touchInfo();if(j.n!==multi.n) return;
+   const dc=Math.hypot(j.x-multi.x0,j.y-multi.y0),dd=Math.abs(j.d-multi.d0);
+   if(dc+dd>12){multi.g=j.n>=3?'touchpan':(dd>dc?'pinch':'orbit');try{R('nav',{g:multi.g,src:'touch',s:1});}catch(x){}Object.assign(multi,{x:j.x,y:j.y,d:j.d});}}catch(x){}});
+  return;}}catch(x){}return mm0.apply(this,arguments);};}
+window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
 </html>
