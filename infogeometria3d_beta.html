@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.17-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.18-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.17 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.18 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.17', APP='infoGEOMETRIA3D';
+const VERSION='0.167.18', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -29363,10 +29363,40 @@ CMDS.voronoi.apply=(m,p)=>{const all=[];for(const L of p.L||[]){const ids=m.addP
   /* cortes: los regulares y, además, uno en cada vértice de la línea (así cada trozo va por un solo tramo recto y no se dobla por dentro) */
   const pctC=p.pct!=null?+p.pct:(p.fit?100:null),scC=pctC!=null&&pctC>0?F.L*pctC/100/L:1,cuts=[];
   for(let i=1;i<F.S.length-1;i++){const h=h0+F.S[i]/scC;if(h>h0+L*1e-4&&h<h1-L*1e-4) cuts.push(h);}
-  cuts.sort((a,b)=>a-b);const CU=[];for(const h of cuts) if(!CU.length||h-CU[CU.length-1]>L*2e-4) CU.push(h);for(const h of CU) this._slice(VS,ax,h);
+  cuts.sort((a,b)=>a-b);
+  /* v0.167.18 · malla de quads: además de los vértices de la línea, secciones repartidas a lo largo (tramos parecidos) */
+  if(p.quad!==false&&!p.even){const nIn=cuts.length+1,Mt=Math.max(48,2*nIn),stp=L/Mt,arr=[h0,...cuts,h1],add=[];for(let i=0;i<arr.length-1;i++){const len=arr[i+1]-arr[i],k=Math.ceil(len/stp-1e-6);for(let j=1;j<k;j++) add.push(arr[i]+len*j/k);}cuts.push(...add);cuts.sort((a,b)=>a-b);}
+  const CU=[];for(const h of cuts) if(!CU.length||h-CU[CU.length-1]>L*2e-4) CU.push(h);for(const h of CU) this._slice(VS,ax,h);
   /* las rebanadas nuevas también son de la pieza */
   for(const F2 of this.f.values()) if(F2.loops[0].every(v=>VS.has(v))) for(const l of F2.loops) l.forEach(v=>VS.add(v));
   for(const e of this.e.values()){if(e.faces.size!==2||!VS.has(e.a)||!VS.has(e.b)) continue;const ha=this.pos(e.a).dot(ax),hb=this.pos(e.b).dot(ax);if(Math.abs(ha-hb)>1e-3) continue;const kk=(ha-h0)/L*N;if(kk<0.5||kk>N-0.5||Math.abs(kk-Math.round(kk))>1e-3) continue;const [f1,f2]=[...e.faces].map(id=>this.f.get(id));if(f1&&f2&&f1.normal.dot(f2.normal)>0.9999) e.soft=true;}
+  /* v0.167.18 · rehacer la malla como rejilla de secciones (quads): si cada sección es un solo contorno con el mismo número de puntos */
+  let quadOK=false;if(p.quad!==false){try{
+   const ST=[h0,...CU,h1],eps=Math.max(1e-4,L*1e-6),Hof=v=>this.pos(v).dot(ax);
+   const onP=(f,h)=>f.loops[0].every(v=>Math.abs(Hof(v)-h)<eps);
+   const LOOPS=[];let ok=true;
+   for(let si=0;si<ST.length;si++){const h=ST[si],endS=si===0||si===ST.length-1;const Vs=new Set();for(const v of VS) if(Math.abs(Hof(v)-h)<eps) Vs.add(v);if(Vs.size<3){if(!endS) continue;ok=false;break;}
+    const adj=new Map();for(const e of this.e.values()){if(!Vs.has(e.a)||!Vs.has(e.b)) continue;let side=false;for(const fid of e.faces){const f=this.f.get(fid);if(f&&f.loops[0].every(v=>VS.has(v))&&!onP(f,h)){side=true;break;}}if(!side) continue;if(!adj.has(e.a)) adj.set(e.a,[]);if(!adj.has(e.b)) adj.set(e.b,[]);adj.get(e.a).push(e.b);adj.get(e.b).push(e.a);}
+    if(adj.size<3||[...adj.values()].some(x=>x.length!==2)){if(!endS) continue;ok=false;break;}
+    const st=adj.keys().next().value,lp=[st];let prev=null,cur=st;for(let g=0;g<adj.size+2;g++){const nx=adj.get(cur).find(x=>x!==prev);if(nx===st) break;lp.push(nx);prev=cur;cur=nx;}
+    if(lp.length!==adj.size){if(!endS) continue;ok=false;break;}
+    /* puntos alineados fuera (no cambian la forma) */
+    let L2=lp.slice();for(let pass=0;pass<3;pass++){const keep=[];for(let i=0;i<L2.length;i++){const a=this.pos(L2[(i-1+L2.length)%L2.length]),b=this.pos(L2[i]),c=this.pos(L2[(i+1)%L2.length]);const u1=b.clone().sub(a),u2=c.clone().sub(b);if(u1.length()<1e-6||u2.length()<1e-6) continue;if(u1.normalize().dot(u2.normalize())>0.99995) continue;keep.push(L2[i]);}L2=keep;}
+    if(L2.length<3){if(!endS) continue;ok=false;break;}
+    /* sentido antihorario mirando desde +eje */
+    let ar=0;const c0=this.pos(L2[0]);for(let i=1;i<L2.length-1;i++){ar+=this.pos(L2[i]).sub(c0).cross(this.pos(L2[i+1]).sub(c0)).dot(ax);}if(ar<0) L2.reverse();
+    LOOPS.push(L2);}
+   if(ok&&LOOPS.every(l=>l.length===LOOPS[0].length)){
+    const K=LOOPS[0].length,UW=v=>{const q=this.pos(v);return [q.dot(U),q.dot(W)];};
+    for(let k=1;k<LOOPS.length;k++){const A=LOOPS[k-1].map(UW),B=LOOPS[k].map(UW);let bs=0,bd=1e30;for(let sh=0;sh<K;sh++){let d=0;for(let i=0;i<K;i++){const b=B[(i+sh)%K];d+=(A[i][0]-b[0])**2+(A[i][1]-b[1])**2;}if(d<bd){bd=d;bs=sh;}}LOOPS[k]=LOOPS[k].slice(bs).concat(LOOPS[k].slice(0,bs));}
+    const keepV=new Set(LOOPS.flat());const oldF=[...this.f.values()].filter(f=>f.loops[0].every(v=>VS.has(v))).map(f=>f.id);for(const id of oldF) this.removeFace(id);
+    for(const e of [...this.e.values()]) if(VS.has(e.a)&&VS.has(e.b)){this.e.delete(e.id);this.ek.delete(this._ekey(e.a,e.b));for(const vid of [e.a,e.b]){const V0=this.v.get(vid);if(V0) V0.edges.delete(e.id);}}
+    for(const v of [...VS]) if(!keepV.has(v)){const V0=this.v.get(v);if(V0&&!V0.edges.size){this.v.delete(v);try{this.vh.delete(this._hk(V0.x,V0.y,V0.z));}catch(x){}}VS.delete(v);}
+    for(let k=0;k<LOOPS.length-1;k++){const A=LOOPS[k],B=LOOPS[k+1];for(let i=0;i<K;i++){const j=(i+1)%K;this.face([[A[i],A[j],B[j],B[i]]]);}}
+    this.face([LOOPS[0].slice().reverse()]);this.face([LOOPS[LOOPS.length-1].slice()]);
+    for(const e of this.e.values()) if(VS.has(e.a)&&VS.has(e.b)){e.soft=false;e.hard=false;}
+    hardE.clear();quadOK=true;this.rehash&&this.rehash();}
+  }catch(err){console.warn('pathbend quad',err);}}
   const pct=p.pct!=null?+p.pct:(p.fit?100:null),cu=(u0+u1)/2,wr=p.base===false?(w0+w1)/2:w0,sc=pct!=null&&pct>0?F.L*pct/100/L:1;
   const H0=new Map();for(const v of VS){const q=this.pos(v);H0.set(v,q.dot(ax));}
   /* cada tramo recto de la línea lleva un marco fijo; en cada vértice la sección va en el plano bisector (inglete):
@@ -29394,7 +29424,7 @@ CMDS.voronoi.apply=(m,p)=>{const all=[];for(const L of p.L||[]){const ids=m.addP
     /* las aristas de la costura quedan suaves si las caras siguen en el mismo plano o casi */
     for(const vs of new Set(map.values())) for(const id of this.v.get(vs)?.edges||[]){const e=this.e.get(id);if(!e||e.faces.size!==2) continue;const [f1,f2]=[...e.faces].map(i=>this.f.get(i));if(f1&&f2&&f1.normal.dot(f2.normal)>0.95&&map.size&&[...map.values()].includes(e.a)&&[...map.values()].includes(e.b)){e.soft=true;e.hard=false;}}}}
   const fs=[...this.f.values()].filter(Fc=>Fc.loops[0].every(v=>VS.has(v)));
-  for(const Fc of fs){if(Fc.loops.length>1) continue;const Lp=Fc.loops[0].map(v=>this.pos(v)),n=this.normalOf(Fc.loops[0]),d=n.dot(Lp[0]);if(Lp.every(q=>Math.abs(n.dot(q)-d)<0.05)) continue;
+  for(const Fc of fs){if(Fc.loops.length>1) continue;const Lp=Fc.loops[0].map(v=>this.pos(v)),n=this.normalOf(Fc.loops[0]),d=n.dot(Lp[0]);if(Lp.every(q=>Math.abs(n.dot(q)-d)<0.05)) continue;if(quadOK&&Lp.length===4){const dg=Math.max(Lp[0].distanceTo(Lp[2]),Lp[1].distanceTo(Lp[3]));if(Lp.every(q=>Math.abs(n.dot(q)-d)<0.03*dg)) continue;}
    const up=Math.abs(n.z)<.9?new V3(0,0,1):new V3(1,0,0),uu=new V3().crossVectors(up,n).normalize(),ww=new V3().crossVectors(n,uu);
    const tri=THREE.ShapeUtils.triangulateShape(Lp.map(q=>new THREE.Vector2(q.dot(uu),q.dot(ww))),[]);const ids=Fc.loops[0].slice(),oldE=new Set(Fc.edges);this.removeFace(Fc.id);
    for(const [a,b,c] of tri){const A=Lp[a],B=Lp[b],C=Lp[c];const flip=new V3().subVectors(B,A).cross(new V3().subVectors(C,A)).dot(n)<0;const fid=this.face([flip?[ids[a],ids[c],ids[b]]:[ids[a],ids[b],ids[c]]]);{const NF=this.f.get(fid);if(NF) for(const k of Object.keys(Fc)){if(['id','loops','edges','normal'].includes(k)) continue;if(NF[k]===undefined||(k==='mat'&&NF.mat==null)) NF[k]=Fc[k];}}
