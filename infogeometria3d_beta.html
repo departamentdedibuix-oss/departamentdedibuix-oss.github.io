@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.19-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.20-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.19 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.20 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.19', APP='infoGEOMETRIA3D';
+const VERSION='0.167.20', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -6326,7 +6326,7 @@ Tools.list.arc={vcbKey:'vcb_len',N:12,
   /* v0.167.19 · doble tangencia */this.dtan=!!(this.tan&&!this.semi&&this.endTan(h,this.e2));
   return h;},
  /* el arco de flecha h entra tangente en lo que hay en el punto final (arista suelta, arista de cara o recta por en medio) */
- endTan(h,e2){const n=this.nrm(),G=this.geo(),c=G.c;if(!(c>0.5)) return false;const ch=this.B.clone().sub(this.A).normalize(),dirs=[];const m=App.model,vb=m._vfind(this.B.x,this.B.y,this.B.z),VB=vb!=null&&m.v.get(vb);if(VB) for(const id of VB.edges){const ed=m.e.get(id);if(!ed) continue;const T=this.B.clone().sub(m.pos(ed.a===vb?ed.b:ed.a));if(T.length()>1e-6) dirs.push(T.normalize());}if(e2){const d0=e2.b.clone().sub(e2.a);if(d0.length()>1e-6){d0.normalize();dirs.push(d0,d0.clone().negate());}}
+ endTan(h,e2){const n=this.nrm(),G=this.geo(),c=G.c;if(!(c>0.5)) return false;const ch=this.B.clone().sub(this.A).normalize(),dirs=[];const m=App.model,vb=m._vfind(this.B.x,this.B.y,this.B.z),VB=vb!=null&&m.v.get(vb);if(VB) for(const id of VB.edges){const ed=m.e.get(id);if(!ed) continue;const T=this.B.clone().sub(m.pos(ed.a===vb?ed.b:ed.a));if(T.length()>1e-6) dirs.push(T.normalize());}if(!e2&&!VB){/* el punto final cae sobre una arista aunque el enganche diga otra cosa (pie de la perpendicular, en eje…) */const tol=Math.max(0.5,c*1e-4);for(const ed of m.e.values()){const P0=m.pos(ed.a),P1=m.pos(ed.b),d=P1.clone().sub(P0),L2=d.lengthSq();if(L2<1e-9) continue;const tt=this.B.clone().sub(P0).dot(d)/L2;if(tt<=1e-6||tt>=1-1e-6) continue;if(P0.clone().addScaledVector(d,tt).distanceTo(this.B)<tol){e2={a:P0,b:P1};break;}}}if(e2){const d0=e2.b.clone().sub(e2.a);if(d0.length()>1e-6){d0.normalize();dirs.push(d0,d0.clone().negate());}}
   for(const T of dirs){const Tp=T.clone().addScaledVector(n,-T.dot(n));if(Tp.length()<0.9) continue;Tp.normalize();const sn=-Tp.dot(G.w),cs=-Tp.dot(ch);if(Math.abs(sn)<0.02||cs<-0.95) continue;if(Math.abs(h+Math.sign(sn)*(c/2)*Math.tan(Math.atan2(Math.abs(sn),cs)/2))<0.03*c) return true;}return false;},
  commit(h,tanR){if(!Inf.cur&&h==null) return;const hh=h??this.curH(),pts=this.arcPts(hh),B=this.B.clone(),PL=this.PL;
   /* radio del arco tangente: el doble clic en una esquina lo repite */if(tanR||(h==null&&this.tan)){const c=this.A.distanceTo(this.B),ah=Math.abs(hh);if(ah>0.5){this.lastR=(c*c/4+ah*ah)/(2*ah);S.arcR=Math.round(this.lastR*1000)/1000;saveS();}}
