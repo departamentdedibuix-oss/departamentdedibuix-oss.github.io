@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.16-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.17-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.16 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.17 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.16', APP='infoGEOMETRIA3D';
+const VERSION='0.167.17', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -6268,7 +6268,7 @@ function makeRound(kind,N0){return {vcbKey:'vcb_rad',N:N0,
 Tools.list.circle=makeRound('circle',24);
 Tools.list.polygon=makeRound('polygon',6);
 Tools.list.arc={vcbKey:'vcb_len',N:12,
- start(){Inf.planeLock=null;Inf.planeSoft=false;this.chain=false;this.A=null;this.B=null;this.PL=null;this.vert=false;this.autoV=false;this.noTan=false;this.tans=[];this.e1=null;this.fillet=false;this.vid0=null;this.cornerV=null;Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return !!this.A;},
+ start(){Inf.planeLock=null;Inf.planeSoft=false;this.chain=false;this.A=null;this.B=null;this.PL=null;this.vert=false;this.autoV=false;this.noTan=false;this.tans=[];this.e1=null;this.e2=null;this.fillet=false;this.vid0=null;this.cornerV=null;Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return !!this.A;},
  key(k){if(!this.B&&this.A&&k==='ArrowDown'){this.noTan=!this.noTan;toast(t(this.noTan?'toast_tan_off':'toast_tan_on'));return;}/* v0.167.04 · flecha arriba: arco vertical (los dos primeros puntos en el plano de dibujo; el tercero, la curvatura, en Z). Las demás flechas no cambian de plano */if(k==='ArrowUp'){this.vert=!this.vert;toast(t(this.vert?'toast_arc_v_on':'toast_arc_v_off'));return;}return;},
  /* arco que sale del extremo de otro arco o de una línea: con el punto final basta, la tangencia fija la curvatura */
  /* esquina: si el arco empieza sobre una arista y el segundo punto cae en la otra arista de la misma esquina a la misma distancia del vértice, la cuerda se marca en magenta (equidistante) y luego el arco puede quedar tangente a las dos */
@@ -6294,10 +6294,10 @@ Tools.list.arc={vcbKey:'vcb_len',N:12,
  down(e,inf){if(!this.A){this.t0=performance.now();this.c0=[e.clientX,e.clientY];this.PL=planeFrom(inf);this.A=inf.p.clone();Inf.anchor=this.A;Inf.plane={n:this.PL.n,p:this.A};Inf.planeSoft=true;
    /* direcciones de las aristas que llegan al punto inicial: sirven para el arco tangente */
    this.tans=[];const m=App.model,vid=m._vfind(this.A.x,this.A.y,this.A.z),V=vid!=null&&m.v.get(vid);if(V) for(const id of V.edges||[]){const ed=m.e.get(id);if(!ed) continue;const o=m.pos(ed.a===vid?ed.b:ed.a),d=this.A.clone().sub(o);if(d.length()>1e-6) this.tans.push(d.normalize());}
-   this.vid0=V?vid:null;this.e1=!V&&inf.kind==='edge'&&inf.ea&&inf.eb?{a:inf.ea.clone(),b:inf.eb.clone()}:null;
+   this.vid0=V?vid:null;this.e1=!V&&inf.kind==='edge'&&inf.ea&&inf.eb?{a:inf.ea.clone(),b:inf.eb.clone()}:null;/* v0.167.17 · el arco empieza en medio de una recta: puede salir tangente a ella hacia cualquiera de los dos lados */if(this.e1){const d=this.e1.b.clone().sub(this.e1.a);if(d.length()>1e-6){d.normalize();this.tans.push(d,d.clone().negate());}}this.e2=null;
    return 'start';}
   if(!this.B){/* doble clic: el segundo clic cae donde el primero (aunque el primero se enganchara a un vértice cercano) */if(this.c0&&Math.hypot(this.c0[0]-e.clientX,this.c0[1]-e.clientY)<6&&performance.now()-(this.t0||0)<600){if(this.repFillet(e)) return 'end';return null;}
-   const eq=this.eqPt();if(inf.p.distanceTo(this.A)<0.5&&!eq) return null;this.B=eq?eq.Q.clone():inf.p.clone();if(eq){this.fillet=true;this.cornerV=eq.V.clone();this.tans=[eq.V.clone().sub(this.A).normalize()];}
+   const eq=this.eqPt();if(inf.p.distanceTo(this.A)<0.5&&!eq) return null;this.B=eq?eq.Q.clone():inf.p.clone();/* v0.167.17 · el punto final cae en medio de una recta: el arco puede entrar tangente a ella */{const m2=App.model;this.e2=!eq&&inf.kind==='edge'&&inf.ea&&inf.eb&&m2._vfind(this.B.x,this.B.y,this.B.z)==null?{a:inf.ea.clone(),b:inf.eb.clone()}:null;}if(eq){this.fillet=true;this.cornerV=eq.V.clone();this.tans=[eq.V.clone().sub(this.A).normalize()];}
    /* el arco va en el plano que contiene la cuerda: el de la esquina (equidistante) o el de una cara que tenga los dos puntos; si el plano del primer clic no la contiene (p. ej. se empezó en una arista del suelo) se cambia */
    {const ch=this.B.clone().sub(this.A),cl=ch.length();if(eq){const n=eq.V.clone().sub(this.A).cross(this.B.clone().sub(eq.V));if(n.length()>1e-9) this.PL={n:n.normalize(),p:this.A.clone()};}
     else if(cl>1e-6&&Math.abs(this.PL.n.dot(ch))>1e-3*cl){const m=App.model;let best=null;for(const f of m.f.values()){const p0=m.pos(f.loops[0][0]),n=f.normal;if(Math.abs(n.dot(this.A.clone().sub(p0)))<0.5&&Math.abs(n.dot(this.B.clone().sub(p0)))<0.5){best=n.clone();break;}}
@@ -6321,7 +6321,8 @@ Tools.list.arc={vcbKey:'vcb_len',N:12,
   this.tan=false;if(!this.semi){const ch=this.B.clone().sub(this.A).normalize();for(const T of this.tans||[]){const Tp=T.clone().addScaledVector(n,-T.dot(n));if(Tp.length()<0.9) continue;Tp.normalize();const sn=Tp.dot(G.w),cs=Tp.dot(ch);if(Math.abs(sn)<0.02||cs<-0.95) continue;const ht=Math.sign(sn)*(c/2)*Math.tan(Math.atan2(Math.abs(sn),cs)/2);if(Math.abs(h-ht)<0.05*c){h=ht;this.tan=true;break;}}
    /* también tangente a la arista que llega al punto final (el arco entra en ella sin quiebro) */
    if(!this.tan){const m=App.model,vb=m._vfind(this.B.x,this.B.y,this.B.z),VB=vb!=null&&m.v.get(vb);if(VB) for(const id of VB.edges){const ed=m.e.get(id);if(!ed) continue;const o=m.pos(ed.a===vb?ed.b:ed.a),T=this.B.clone().sub(o);if(T.length()<1e-6) continue;T.normalize();const Tp=T.clone().addScaledVector(n,-T.dot(n));if(Tp.length()<0.9) continue;Tp.normalize();
-     const sn=-Tp.dot(G.w),cs=-Tp.dot(ch);if(Math.abs(sn)<0.02||cs<-0.95) continue;const ht=-Math.sign(sn)*(c/2)*Math.tan(Math.atan2(Math.abs(sn),cs)/2);if(Math.abs(h-ht)<0.05*c){h=ht;this.tan=true;break;}}}}
+     const sn=-Tp.dot(G.w),cs=-Tp.dot(ch);if(Math.abs(sn)<0.02||cs<-0.95) continue;const ht=-Math.sign(sn)*(c/2)*Math.tan(Math.atan2(Math.abs(sn),cs)/2);if(Math.abs(h-ht)<0.05*c){h=ht;this.tan=true;break;}}}
+   if(!this.tan&&this.e2){const d0=this.e2.b.clone().sub(this.e2.a);if(d0.length()>1e-6){d0.normalize();for(const T of [d0,d0.clone().negate()]){const Tp=T.clone().addScaledVector(n,-T.dot(n));if(Tp.length()<0.9) continue;Tp.normalize();const sn=-Tp.dot(G.w),cs=-Tp.dot(ch);if(Math.abs(sn)<0.02||cs<-0.95) continue;const ht=-Math.sign(sn)*(c/2)*Math.tan(Math.atan2(Math.abs(sn),cs)/2);if(Math.abs(h-ht)<0.05*c){h=ht;this.tan=true;break;}}}}}
   return h;},
  commit(h,tanR){if(!Inf.cur&&h==null) return;const hh=h??this.curH(),pts=this.arcPts(hh),B=this.B.clone(),PL=this.PL;
   /* radio del arco tangente: el doble clic en una esquina lo repite */if(tanR||(h==null&&this.tan)){const c=this.A.distanceTo(this.B),ah=Math.abs(hh);if(ah>0.5){this.lastR=(c*c/4+ah*ah)/(2*ah);S.arcR=Math.round(this.lastR*1000)/1000;saveS();}}
@@ -6334,7 +6335,7 @@ Tools.list.arc={vcbKey:'vcb_len',N:12,
   this.start();
   /* se sigue encadenando: el arco siguiente nace del final de este, tangente, hasta Esc o botón derecho */
   const m=App.model,vid=m._vfind(B.x,B.y,B.z),V=vid!=null&&m.v.get(vid);if(!V||V.edges.size!==1||pts.length<2) return;
-  const d=B.clone().sub(pts[pts.length-2]);if(d.length()<1e-6) return;this.A=B;this.PL=PL;this.tans=[d.normalize()];this.chain=true;Inf.anchor=B;Inf.plane={n:PL.n,p:B};},
+  const d=B.clone().sub(pts[pts.length-2]);if(d.length()<1e-6) return;this.A=B;this.PL=PL;this.tans=[d.normalize()];this.e1=null;this.e2=null;this.chain=true;Inf.anchor=B;Inf.plane={n:PL.n,p:B};},
  vcb(txt){const v=parseVCB(txt);if(v.segs){this.N=clamp(v.segs,2,180);toast(t('toast_segs')+': '+this.N);return true;}
   if(!this.A||v.bad||!v.nums.length) return false;const x=v.nums[0];
   if(!this.B){const cur=Inf.cur?.p;if(!cur) return false;const dir=cur.clone().sub(this.A);if(dir.length()<1e-6) return false;this.B=this.A.clone().addScaledVector(dir.normalize(),Math.abs(x));Inf.anchor=null;return true;}
@@ -29437,7 +29438,7 @@ Tools.list.pathbend={vcbKey:'vcb_pb',vcbPct:true,axis:null,pct:null,weld:true,re
  up(){},
  enter(){const p=this.params();if(!p){toast(t(this.obj?'pb_pickline':'pb_pickobj'));return true;}clearPreview();const f0=new Set(App.model.f.keys()),k0=selSnap();App.hist.exec('deform',p);const m=App.model;Sel.clear();
   if(m._lastI!=null&&m.ins.has(m._lastI)) Sel.apply({i:[m._lastI]},'replace');else{const nf=[...m.f.keys()].find(id=>!f0.has(id));const of=nf!=null?nf:(k0.f||[]).find(id=>m.f.has(id));if(of!=null){try{Sel.apply(connectedOf({t:'f',id:of}),'replace');}catch(x){}}}
-  m._lastI=null;snd();toast(t('pb_done'));this.start();setHint();D();return true;},
+  const li=m._lastI;m._lastI=null;snd();setTool('select');if(li!=null&&m.ins.has(li)){Sel.clear();Sel.apply({i:[li]},'replace');}toast(t('pb_applied')+' · '+t('pb_done'));setHint();D();return true;},
  cancel(){clearPreview();this.start();},
  key(k){const K=String(k);if(!this.obj) return false;
   const ax={ArrowRight:'x',ArrowLeft:'y',ArrowUp:'z'}[K];if(ax){this.axis=ax;this.axisAuto=false;if(this.path) this.path=this.orient(this.path);toast(t('i_axis')+': '+t('i_'+ax));this.refresh();return;}
@@ -29579,8 +29580,8 @@ if(L.tt_pathbend) L.tt_pathbend=L.tt_pathbend.map((x,i)=>x+['<br>La pieza origin
   for(const r of m.spl||[]){if(!r.c||r.c.length<2) continue;const c0=new V3(...r.c[0]),c1=new V3(...r.c[r.c.length-1]);if(a.distanceTo(c0)<1&&b.distanceTo(c1)<1){ctl=r.c.map(c=>c.slice());atC0=true;break;}if(a.distanceTo(c1)<1&&b.distanceTo(c0)<1){ctl=r.c.map(c=>c.slice());atC0=false;break;}}
   return {i:this.obj.i||[],f:this.obj.f||[],e:this.obj.e||[],path:{es:this.path.es.slice(),pts:pts.map(q=>[q.x,q.y,q.z]),p0:[a.x,a.y,a.z],ctl,atC0},prm:{axis:p.axis,rev:p.rev,pct:p.pct,weld:p.weld,vert:p.vert,base:p.base,n:p.n,even:!!p.even}};};
  const live0=T.live;T.live=function(){const lp=this.linkParams&&this.linkParams();if(!lp) return live0.apply(this,arguments);const k=JSON.stringify([lp.prm,lp.path.pts.length,lp.path.es[0]]);if(k===this.last) return;this.last=k;previewCmd('pathlink',lp);};
- const ent0=T.enter;T.enter=function(){const lp=this.linkParams&&this.linkParams();if(!lp) return ent0.apply(this,arguments);clearPreview();const m=App.model;if(!App.hist.exec('pathlink',lp)) return true;Sel.clear();if(m._lastI!=null&&m.ins.has(m._lastI)) Sel.apply({i:[m._lastI]},'replace');m._lastI=null;snd();toast(t('pb_done_link'));this.start();setHint();D();return true;};}
-(()=>{const X={"cmd_pathlink": ["Curvar por camino", "Corbar per camí", "Bend along path"], "pb_grp": ["Grupo", "Grup", "Group"], "pb_grp_sfx": ["por camino", "per camí", "along path"], "pb_done_link": ["Copia curvada y vinculada: si cambias el original o la línea, se rehace sola", "Còpia corbada i vinculada: si canvies l'original o la línia, es refà sola", "Bent linked copy: change the original or the line and it rebuilds itself"]};for(const q in X) L[q]=X[q];})();
+ const ent0=T.enter;T.enter=function(){const lp=this.linkParams&&this.linkParams();if(!lp) return ent0.apply(this,arguments);clearPreview();const m=App.model;if(App.hist.exec('pathlink',lp)===false) return true;/* v0.167.17 · aplicar cierra la herramienta y su barra (así no salen copias repetidas) y deja seleccionada la copia */const li=m._lastI;m._lastI=null;snd();setTool('select');Sel.clear();if(li!=null&&m.ins.has(li)) Sel.apply({i:[li]},'replace');toast(t('pb_applied')+' · '+t('pb_done_link'));setHint();D();return true;};}
+(()=>{const X={"cmd_pathlink": ["Curvar por camino", "Corbar per camí", "Bend along path"], "pb_grp": ["Grupo", "Grup", "Group"], "pb_grp_sfx": ["por camino", "per camí", "along path"], "pb_applied": ["Aplicado", "Aplicat", "Applied"], "pb_done_link": ["Copia curvada y vinculada: si cambias el original o la línea, se rehace sola", "Còpia corbada i vinculada: si canvies l'original o la línia, es refà sola", "Bent linked copy: change the original or the line and it rebuilds itself"]};for(const q in X) L[q]=X[q];})();
 /* ===================== v0.167.16 · COPIAR, CORTAR Y PEGAR CON MEMORIA PROPIA =====================
    Ctrl+C / Ctrl+X guardan una copia completa de lo seleccionado (geometría y grupos de dentro) en una memoria propia:
    aunque después se deshaga (Ctrl+Z), lo copiado sigue ahí. Ctrl+V lo deja pegado al cursor y se coloca con un clic. */
@@ -29600,7 +29601,7 @@ CMDS.clippaste={key:'cmd_paste',apply:(m,p)=>{const P=p.pkg;if(!P) throw new Err
 Tools.list.pclip={vcbKey:'measures',
  start(){Inf.anchor=null;Inf.plane=null;Inf.lock=null;},busy(){return false;},
  down(e,inf){const P=CLIPK.pkg;if(!P||!inf||!inf.p) return null;const b=P.base,v=[inf.p.x-b[0],inf.p.y-b[1],inf.p.z-b[2]];const m=App.model;
-  const bi=new Set(m.ins.keys()),bf=new Set(m.f.keys()),be=new Set(m.e.keys());if(!App.hist.exec('clippaste',{pkg:P,m:MX.r(MX.T(v[0],v[1],v[2]))})) return null;
+  const bi=new Set(m.ins.keys()),bf=new Set(m.f.keys()),be=new Set(m.e.keys());if(App.hist.exec('clippaste',{pkg:P,m:MX.r(MX.T(v[0],v[1],v[2]))})===false) return null;
   const mm=App.model,sel={i:[...mm.ins.keys()].filter(k=>!bi.has(k)),f:[...mm.f.keys()].filter(k=>!bf.has(k)),e:[...mm.e.keys()].filter(k=>!be.has(k))};
   const back=CLIPK.prev&&CLIPK.prev!=='pclip'?CLIPK.prev:'select';setTool(back);Sel.clear();Sel.apply(sel,'replace');snd();try{rebuildSel();}catch(x){}D();toast(t('toast_pasted'));return 'end';},
  vcb(){return false;},
