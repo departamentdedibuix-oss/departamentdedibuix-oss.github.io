@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.08-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.09-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.08 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.09 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.08', APP='infoGEOMETRIA3D';
+const VERSION='0.167.09', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -28400,7 +28400,7 @@ function pbAvoid(){const view=document.getElementById('view'),pb=document.getEle
  const base=10;pb.style.setProperty('top',base+'px','important');if(vb) vb.style.setProperty('top',(base+28)+'px','important');if(!pb.offsetParent||getComputedStyle(pb).display==='none') return;
  const vr=view.getBoundingClientRect(),W=innerWidth,H=innerHeight;let push=0;
  for(let pass=0;pass<3;pass++){const r=pb.getBoundingClientRect();let mb=0;
-  for(const e of [...document.body.children,...view.children]){if(e===pb||e===vb||e===view||e.id==='cv'||e.id==='mid'||e.contains(pb)||e.id==='gz3'||e.id==='qv'||e.id==='tray'||e.id==='ltb') continue;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<0.05||(cs.position!=='absolute'&&cs.position!=='fixed')||cs.pointerEvents==='none'&&!e.textContent.trim()) continue;
+  for(const e of [...document.body.children,...view.children]){if(e===pb||e===vb||e===view||e.id==='cv'||e.id==='mid'||e.contains(pb)||e.id==='gz3'||e.id==='qv'||e.id==='tray'||e.id==='ltb'||e.id==='tip') continue;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<0.05||(cs.position!=='absolute'&&cs.position!=='fixed')||cs.pointerEvents==='none'&&!e.textContent.trim()) continue;
    const q=e.getBoundingClientRect();if(q.width<4||q.height<4||q.width>W*0.6&&q.height>H*0.6) continue;if(q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top&&q.top<vr.top+H*0.4) mb=Math.max(mb,q.bottom);}
   if(!mb) break;push=mb-vr.top+6;pb.style.setProperty('top',push+'px','important');if(vb) vb.style.setProperty('top',(push+28)+'px','important');}}
 setInterval(()=>{try{pbAvoid();}catch(e){}},300);
@@ -29212,7 +29212,100 @@ CMDS.voronoi.apply=(m,p)=>{const all=[];for(const L of p.L||[]){const ids=m.addP
   Sel.clear();this.F=[];this.S=[];this.res=null;this.drag=null;this.inner=[];vorLeg(false);setHint();D();};
  const p0=T0.preview;T0.preview=function(){const r=p0.apply(this,arguments);if(r&&r.label&&this.cur&&this.fin==='gap') r.label+=' · '+t(this.curT==='spl'?'vor_c_spl':'vor_c_arc')+' '+this.curLab();return r;};}
 {const tk1=toolKey;toolKey=function(e){try{const T=Tools.cur;if(App.tool==='voronoi'&&T&&T.F&&T.F.length&&!VCB.buf&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&/^[cvCV+\-]$/.test(e.key||'')){T.key(e.key);try{e.preventDefault&&e.preventDefault();}catch(x){}D();return true;}}catch(x){}return tk1.apply(this,arguments);};}
-(()=>{const X={"vor_c_on": ["Redondeo", "Arredoniment", "Rounding"], "vor_c_off": ["Sin redondeo", "Sense arredoniment", "No rounding"], "vor_c_spl": ["spline", "spline", "spline"], "vor_c_arc": ["arco", "arc", "arc"], "o_vor_cur": ["Redondear celdas", "Arredonir cel·les", "Round the cells"], "o_tt_vor_cur": ["<b>Redondear celdas</b><br>Cambia las esquinas de cada celda por curvas, como guijarros. Pone junta si no la hay. Con V eliges el tipo: spline (curva tangente a los lados por dentro) o arco (radio fijo). Escribe 60% para la spline o 4 cm r para un arco de radio 4 cm y pulsa Intro.", "<b>Arredonir cel·les</b><br>Canvia les cantonades de cada cel·la per corbes, com còdols. Posa junt si no n'hi ha. Amb V tries el tipus: spline (corba tangent als costats per dins) o arc (radi fix). Escriu 60% per a la spline o 4 cm r per a un arc de radi 4 cm i prem Intro.", "<b>Round the cells</b><br>Replaces the corners of each cell with curves, like pebbles. Adds a gap if there is none. V picks the type: spline (a curve tangent to the sides from inside) or arc (fixed radius). Type 60% for the spline or 4 cm r for a 4 cm radius arc and press Enter."], "o_vor_curT": ["Tipo de curva", "Tipus de corba", "Curve type"], "o_tt_vor_curT": ["<b>Tipo de curva</b><br><b>Spline</b>: la curva toca cada lado por dentro; al 100 % lo toca en su punto medio y la celda queda sin tramos rectos. <b>Arco</b>: arco de circunferencia de radio fijo en cada esquina; los lados siguen rectos.", "<b>Tipus de corba</b><br><b>Spline</b>: la corba toca cada costat per dins; al 100 % el toca en el seu punt mitjà i la cel·la queda sense trams rectes. <b>Arc</b>: arc de circumferència de radi fix en cada cantonada; els costats continuen rectes.", "<b>Curve type</b><br><b>Spline</b>: the curve touches each side from inside; at 100 % it touches it at its midpoint and the cell has no straight parts. <b>Arc</b>: a fixed-radius circular arc at each corner; the sides stay straight."], "o_vor_curM": ["Más curva", "Més corba", "More curve"], "o_vor_curL": ["Menos curva", "Menys corba", "Less curve"], "o_tt_vor_curM": ["<b>Más curva</b><br>Spline: +10 %. Arco: radio más grande.", "<b>Més corba</b><br>Spline: +10 %. Arc: radi més gran.", "<b>More curve</b><br>Spline: +10 %. Arc: bigger radius."], "o_tt_vor_curL": ["<b>Menos curva</b><br>Spline: −10 %. Arco: radio más pequeño.", "<b>Menys corba</b><br>Spline: −10 %. Arc: radi més xicotet.", "<b>Less curve</b><br>Spline: −10 %. Arc: smaller radius."], "o_vor_curV": ["Escribe 60% (spline) o 4 cm r (radio)", "Escriu 60% (spline) o 4 cm r (radi)", "Type 60% (spline) or 4 cm r (radius)"]};for(const q in X) L[q]=X[q];})();window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
+(()=>{const X={"vor_c_on": ["Redondeo", "Arredoniment", "Rounding"], "vor_c_off": ["Sin redondeo", "Sense arredoniment", "No rounding"], "vor_c_spl": ["spline", "spline", "spline"], "vor_c_arc": ["arco", "arc", "arc"], "o_vor_cur": ["Redondear celdas", "Arredonir cel·les", "Round the cells"], "o_tt_vor_cur": ["<b>Redondear celdas</b><br>Cambia las esquinas de cada celda por curvas, como guijarros. Pone junta si no la hay. Con V eliges el tipo: spline (curva tangente a los lados por dentro) o arco (radio fijo). Escribe 60% para la spline o 4 cm r para un arco de radio 4 cm y pulsa Intro.", "<b>Arredonir cel·les</b><br>Canvia les cantonades de cada cel·la per corbes, com còdols. Posa junt si no n'hi ha. Amb V tries el tipus: spline (corba tangent als costats per dins) o arc (radi fix). Escriu 60% per a la spline o 4 cm r per a un arc de radi 4 cm i prem Intro.", "<b>Round the cells</b><br>Replaces the corners of each cell with curves, like pebbles. Adds a gap if there is none. V picks the type: spline (a curve tangent to the sides from inside) or arc (fixed radius). Type 60% for the spline or 4 cm r for a 4 cm radius arc and press Enter."], "o_vor_curT": ["Tipo de curva", "Tipus de corba", "Curve type"], "o_tt_vor_curT": ["<b>Tipo de curva</b><br><b>Spline</b>: la curva toca cada lado por dentro; al 100 % lo toca en su punto medio y la celda queda sin tramos rectos. <b>Arco</b>: arco de circunferencia de radio fijo en cada esquina; los lados siguen rectos.", "<b>Tipus de corba</b><br><b>Spline</b>: la corba toca cada costat per dins; al 100 % el toca en el seu punt mitjà i la cel·la queda sense trams rectes. <b>Arc</b>: arc de circumferència de radi fix en cada cantonada; els costats continuen rectes.", "<b>Curve type</b><br><b>Spline</b>: the curve touches each side from inside; at 100 % it touches it at its midpoint and the cell has no straight parts. <b>Arc</b>: a fixed-radius circular arc at each corner; the sides stay straight."], "o_vor_curM": ["Más curva", "Més corba", "More curve"], "o_vor_curL": ["Menos curva", "Menys corba", "Less curve"], "o_tt_vor_curM": ["<b>Más curva</b><br>Spline: +10 %. Arco: radio más grande.", "<b>Més corba</b><br>Spline: +10 %. Arc: radi més gran.", "<b>More curve</b><br>Spline: +10 %. Arc: bigger radius."], "o_tt_vor_curL": ["<b>Menos curva</b><br>Spline: −10 %. Arco: radio más pequeño.", "<b>Menys corba</b><br>Spline: −10 %. Arc: radi més xicotet.", "<b>Less curve</b><br>Spline: −10 %. Arc: smaller radius."], "o_vor_curV": ["Escribe 60% (spline) o 4 cm r (radio)", "Escriu 60% (spline) o 4 cm r (radi)", "Type 60% (spline) or 4 cm r (radius)"]};for(const q in X) L[q]=X[q];})();
+/* ===================== v0.167.09 · VORONOI: BARRA DE HERRAMIENTAS PROPIA =====================
+   Mientras la herramienta Voronoi está activa sale una barra flotante solo de iconos con todas sus opciones.
+   Cada icono lleva su tecla en la esquina (su DNI) y su leyenda. Se mueve por el asa y tiene botón de restaurar posición. */
+(()=>{
+ const SV=(b)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+b+'</svg>';
+ const CELLS='<path d="M3 4.5 8.5 3l2 4.5-3.5 4L3 9.5z"/><path d="M10.5 7.5 8.5 3l6 1 1.5 4.5z"/><path d="M7 11.5l3.5-4 5.5 1-1 5-7 .5z" opacity=".75"/>';
+ const PENT='<path d="M12 3 21 9.5 17.5 20h-11L3 9.5z" stroke-width="1.1" stroke-dasharray="1.8 1.5" opacity=".7"/>';
+ const I={
+  less:SV('<rect x="2.5" y="9" width="12.5" height="12.5" rx="1.5"/><path d="M8 9l1.6 6.2-7.1 1.4M9.6 15.2 15 14M9.6 15.2 8.2 21.5"/>'+'<path d="M15.5 4.5h6.5" stroke-width="2.3"/>'),
+  more:SV('<rect x="2.5" y="9" width="12.5" height="12.5" rx="1.5"/><path d="M8 9l1.6 6.2-7.1 1.4M9.6 15.2 15 14M9.6 15.2 8.2 21.5"/>'+'<path d="M15.5 4.5h6.5M18.75 1.25v6.5" stroke-width="2.3"/>'),
+  dice:SV('<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><g fill="currentColor" stroke="none"><circle cx="8.3" cy="8.3" r="1.6"/><circle cx="15.7" cy="8.3" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8.3" cy="15.7" r="1.6"/><circle cx="15.7" cy="15.7" r="1.6"/></g>'),
+  uni:SV('<g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.7"/><circle cx="12" cy="5" r="1.7"/><circle cx="19" cy="5" r="1.7"/><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/><circle cx="5" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/><circle cx="19" cy="19" r="1.7"/></g>'),
+  rnd:SV('<g fill="currentColor" stroke="none"><circle cx="4.5" cy="6" r="1.7"/><circle cx="10" cy="4" r="1.7"/><circle cx="19.5" cy="5.5" r="1.7"/><circle cx="8" cy="11" r="1.7"/><circle cx="15" cy="10" r="1.7"/><circle cx="4" cy="18.5" r="1.7"/><circle cx="11.5" cy="16.5" r="1.7"/><circle cx="19" cy="14.5" r="1.7"/><circle cx="16.5" cy="20" r="1.7"/></g>'),
+  lin:SV('<path d="M2.5 8.5 9 10.5l6-5 6.5 2.5M9 10.5l1.5 6.5M15 5.5l1.5 8.5M10.5 17l6-3 5 2M10.5 17 9 21.5M2.5 15.5l8 1.5"/>'),
+  gap:SV('<path d="M2.5 3h7l2 5.5-3.5 4H2.5z"/><path d="M14 3h7.5v7l-5.5 1.5-2.5-5z"/><path d="M2.5 15.5H8l3.5-1.5 2 3-1.5 4.5h-9.5z"/><path d="M16.5 14.5l5-1v8h-6z"/>'),
+  cur:SV('<path d="M8 3.5h8a4.5 4.5 0 0 1 4.5 4.5v8a4.5 4.5 0 0 1-4.5 4.5H8A4.5 4.5 0 0 1 3.5 16V8A4.5 4.5 0 0 1 8 3.5z"/><path d="M8 12h8" opacity=".5"/>'),
+  spl:SV(PENT+'<path d="M7.5 6.25Q12 3 16.5 6.25Q21 9.5 19.25 14.75Q17.5 20 12 20Q6.5 20 4.75 14.75Q3 9.5 7.5 6.25Z" stroke-width="1.9"/><g fill="currentColor" stroke="none"><circle cx="16.5" cy="6.25" r="1.3"/><circle cx="19.25" cy="14.75" r="1.3"/><circle cx="12" cy="20" r="1.3"/><circle cx="4.75" cy="14.75" r="1.3"/><circle cx="7.5" cy="6.25" r="1.3"/></g>'),
+  arc:SV(PENT+'<path d="M10.02 4.43Q12 3 13.98 4.43L19.02 8.07Q21 9.5 20.23 11.81L18.27 17.69Q17.5 20 15.08 20L8.92 20Q6.5 20 5.73 17.69L3.77 11.81Q3 9.5 4.98 8.07Z" stroke-width="1.9"/>'),
+  cless:SV('<path d="M5 12h14" stroke-width="2.4"/>'),
+  cmore:SV('<path d="M5 12h14M12 5v14" stroke-width="2.4"/>'),
+  front:SV('<path d="M2.5 8 12 4l9.5 4-9.5 4z"/><path d="M2.5 8v8.5L12 21M21.5 8v8.5L12 21"/><path d="M12 12v9" stroke="#ff5a7a" stroke-width="2.6"/>'),
+  add:SV('<path d="M8.5 9.5v11M3 15h11"/><circle cx="17" cy="7" r="4.6"/><path d="M17 4.6v4.8M14.6 7h4.8"/>'),
+  del:SV('<path d="M8.5 9.5v11M3 15h11"/><circle cx="17" cy="7" r="4.6"/><path d="M14.6 7h4.8"/>'),
+  ok:SV('<path d="M4.5 12.5l5 5 10-11" stroke-width="2.4"/>'),
+  esc:SV('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke-width="2.2"/>'),
+  grip:'<svg viewBox="0 0 10 24" fill="currentColor"><circle cx="3" cy="6" r="1.4"/><circle cx="7" cy="6" r="1.4"/><circle cx="3" cy="12" r="1.4"/><circle cx="7" cy="12" r="1.4"/><circle cx="3" cy="18" r="1.4"/><circle cx="7" cy="18" r="1.4"/></svg>',
+  rst:SV('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v4h4"/>')};
+ const st=document.createElement('style');st.textContent=`
+#vorBar{position:fixed;z-index:36;display:none;align-items:center;gap:2px;padding:3px;border-radius:10px;background:rgba(20,22,26,.88);border:1px solid rgba(255,255,255,.16);box-shadow:0 3px 10px rgba(0,0,0,.45);-webkit-user-select:none;user-select:none;touch-action:none;flex-wrap:wrap;max-width:calc(100vw - 16px)}
+#vorBar button{all:unset;box-sizing:border-box;position:relative;width:36px;height:36px;border-radius:7px;display:grid;place-items:center;color:#e8eaee;cursor:pointer;transition:transform .08s,background .12s;touch-action:manipulation}
+#vorBar button:hover{background:rgba(255,255,255,.14)}#vorBar button:active{transform:scale(.88)}
+#vorBar button.on{background:var(--acc,#ff9127);color:#16181c}
+#vorBar button svg{width:22px;height:22px;display:block;pointer-events:none}
+#vorBar button i{position:absolute;right:2px;bottom:1px;font:700 8.5px/1 system-ui,sans-serif;font-style:normal;opacity:.78;pointer-events:none}
+#vorBar .sep{width:1px;align-self:stretch;margin:4px 3px;background:rgba(255,255,255,.2)}
+#vorBar .val{height:36px;min-width:30px;padding:0 5px;box-sizing:border-box;display:grid;place-items:center;font:600 12px/1 system-ui,sans-serif;color:#e8eaee;white-space:nowrap;cursor:default}
+#vorBar .hint{height:36px;padding:0 10px;display:grid;place-items:center;font:600 12px/1 system-ui,sans-serif;color:#c9cdd4;white-space:nowrap}
+#vorBar .grip{width:14px;height:36px;display:grid;place-items:center;color:#8d939c;cursor:grab;touch-action:none}#vorBar .grip svg{width:10px;height:24px}
+#vorBar .grip:active{cursor:grabbing}
+#vorBar button.rst{width:28px}#vorBar button.rst svg{width:18px;height:18px}`;document.head.appendChild(st);
+ let bar=null,sig='',mv=false;
+ const T=()=>Tools.list.voronoi;
+ const defPos=()=>{const cv=document.getElementById('cv'),r=cv?cv.getBoundingClientRect():{left:0,top:0};return {x:r.left+124,y:r.top+10};};
+ const place=()=>{if(!bar) return;let x,y;if(S.vorBarPos){x=S.vorBarPos.x*innerWidth;y=S.vorBarPos.y*innerHeight;}else{const p=defPos();x=p.x;y=p.y;}
+  const w=bar.offsetWidth||300,h=bar.offsetHeight||42;x=Math.max(4,Math.min(innerWidth-w-4,x));y=Math.max(4,Math.min(innerHeight-h-4,y));bar.style.left=x+'px';bar.style.top=y+'px';};
+ const B=(a,ico,key,tip,on)=>`<button data-va="${a}" class="${on?'on':''}" data-tip-text="${String(tip).replace(/"/g,'&quot;')}">${I[ico]}${key?'<i>'+key+'</i>':''}</button>`;
+ const tipK=(tx,k)=>tx+(k?'<br><span style="opacity:.75">'+t('vb_key')+': <b>'+k+'</b></span>':'');
+ const render=()=>{const o=T();let h=`<div class="grip" data-tip-text="${t('vb_grip')}">${I.grip}</div>`+(S.vorBarPos?B('rst','rst','',t('vb_rst')).replace('<button','<button class="rst"').replace(' class=""',''):'')+'<div class="sep"></div>';
+  if(!o.F||!o.F.length){h+=`<div class="hint">${t('vb_pick')}</div><div class="sep"></div>`+B('esc','esc','Esc',tipK(t('vb_esc'),'Esc'));}
+  else{const n=o.S.length,gp=o.fin==='gap',cu=o.cur&&gp;
+   h+=B('dn','less','↓',tipK(t('vb_less'),'↓'))+`<div class="val" data-tip-text="${t('o_tt_vor_cells').replace(/"/g,'&quot;')}">${n}</div>`+B('up','more','↑',tipK(t('vb_more'),'↑'))
+    +B('r','dice','R',tipK(t('o_tt_vor_seed')+' <span style="opacity:.75">('+o.seedN+')</span>','R'))
+    +B('m',o.mode==='uni'?'uni':'rnd','M',tipK(t(o.mode==='uni'?'vb_uni':'vb_rnd'),'M'))
+    +'<div class="sep"></div>'
+    +B('j',gp?'gap':'lin','J',tipK(t(gp?'vb_gap':'vb_lin'),'J'),false)+(gp?`<div class="val" data-tip-text="${t('o_tt_vor_gap').replace(/"/g,'&quot;')}">${fmtL(o.gap)}</div>`:'')
+    +'<div class="sep"></div>'
+    +B('c','cur','C',tipK(t('o_tt_vor_cur'),'C'),cu)
+    +(cu?B('v',o.curT==='spl'?'spl':'arc','V',tipK(t('o_tt_vor_curT')+'<br>'+t('vb_now')+': <b>'+t(o.curT==='spl'?'vor_c_spl':'vor_c_arc')+'</b>','V'))
+       +B('-','cless','−',tipK(t('o_tt_vor_curL'),'−'))+`<div class="val" data-tip-text="${t('o_vor_curV')}">${o.curLab()}</div>`+B('+','cmore','+',tipK(t('o_tt_vor_curM'),'+')):'')
+    +'<div class="sep"></div>'
+    +B('a','front','A',tipK(t('o_tt_vor_front'),'A'),!!o.front)
+    +'<div class="sep"></div>'
+    +B('sadd','add','Ctrl',tipK(t('vb_add'),'Ctrl + clic'),o.smode==='add')+B('sdel','del','Alt',tipK(t('vb_del'),'Alt + clic'),o.smode==='del')
+    +'<div class="sep"></div>'
+    +B('ok','ok','↵',tipK(t('vb_ok'),t('vb_enter')))+B('esc','esc','Esc',tipK(t('vb_esc'),'Esc'));}
+  bar.innerHTML=h;place();};
+ const sigOf=()=>{const o=T();return [lang,!!S.vorBarPos,o.F&&o.F.length,o.S&&o.S.length,o.mode,o.fin,o.gap,o.cur,o.curT,o.cur?o.curLab():'',o.front,o.smode,o.seedN].join('|');};
+ const kd=k=>{const tg=document.getElementById('cv')||document.body;try{tg.dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,bubbles:true,cancelable:true}));tg.dispatchEvent(new KeyboardEvent('keyup',{key:k,code:k,bubbles:true,cancelable:true}));}catch(x){}};
+ const act=a=>{const o=T();
+  if(a==='rst'){delete S.vorBarPos;try{saveS();}catch(x){}toast(t('vb_rst_ok'));sig='';tick();return;}
+  if(a==='ok'){kd('Enter');return;}if(a==='esc'){kd('Escape');return;}
+  if(!o.F||!o.F.length) return;
+  if(a==='dn') o.key('ArrowDown');else if(a==='up') o.key('ArrowUp');
+  else if(a==='sadd'||a==='sdel'){const m=a==='sadd'?'add':'del';o.smode=o.smode===m?null:m;toast(o.smode?t(m==='add'?'vb_add_on':'vb_del_on'):t('vb_smode_off'));}
+  else o.key(a);
+  D();};
+ const mk=()=>{bar=document.createElement('div');bar.id='vorBar';document.body.appendChild(bar);
+  bar.addEventListener('click',e=>{const b=e.target.closest('button[data-va]');if(!b) return;e.preventDefault();e.stopPropagation();if(b.dataset.va!=='ok'){try{snd();}catch(x){}}act(b.dataset.va);sig='';tick();});
+  bar.addEventListener('pointerdown',e=>{e.stopPropagation();const g=e.target.closest('.grip');if(!g) return;e.preventDefault();const r=bar.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;try{g.setPointerCapture(e.pointerId);}catch(x){}
+   const mvf=ev=>{const x=Math.max(4,Math.min(innerWidth-r.width-4,ev.clientX-ox)),y=Math.max(4,Math.min(innerHeight-r.height-4,ev.clientY-oy));bar.style.left=x+'px';bar.style.top=y+'px';mv=true;};
+   const upf=ev=>{g.removeEventListener('pointermove',mvf);g.removeEventListener('pointerup',upf);g.removeEventListener('pointercancel',upf);if(mv){const q=bar.getBoundingClientRect();S.vorBarPos={x:q.left/innerWidth,y:q.top/innerHeight};try{saveS();}catch(x){}mv=false;sig='';tick();}};
+   g.addEventListener('pointermove',mvf);g.addEventListener('pointerup',upf);g.addEventListener('pointercancel',upf);});
+  ['wheel','contextmenu'].forEach(ev=>bar.addEventListener(ev,e=>e.stopPropagation()));};
+ const tick=()=>{try{const on=App.tool==='voronoi';if(!on){if(bar&&bar.style.display!=='none') bar.style.display='none';const o=T();if(o) o.smode=null;return;}
+  if(!bar) mk();const o=T();if(!o.F||!o.F.length) o.smode=null;if(bar.style.display!=='flex'){bar.style.display='flex';sig='';}
+  const s=sigOf();if(s!==sig){sig=s;render();}}catch(x){}};
+ setInterval(tick,150);addEventListener('resize',()=>{if(bar&&bar.style.display==='flex') place();});
+ /* modo «añadir» / «quitar» semilla desde la barra: cada clic hace lo mismo que Ctrl + clic o Alt + clic (útil en la pantalla táctil) */
+ const T0=Tools.list.voronoi,d0=T0.down;
+ T0.down=function(e){if(this.smode&&this.F&&this.F.length&&e&&!e.ctrlKey&&!e.altKey){const add=this.smode==='add';const pe=new Proxy(e,{get(tg,p){if(p==='ctrlKey') return add;if(p==='altKey') return !add;const v=Reflect.get(tg,p);return typeof v==='function'?v.bind(tg):v;}});return d0.call(this,pe);}return d0.apply(this,arguments);};
+ window.__vorBar=()=>bar;
+})();
+(()=>{const X={"vb_key": ["Tecla", "Tecla", "Key"], "vb_grip": ["<b>Mover la barra</b><br>Arrástrala por aquí.", "<b>Moure la barra</b><br>Arrossega-la per ací.", "<b>Move the bar</b><br>Drag it from here."], "vb_rst": ["<b>Restaurar posición inicial</b><br>Devuelve la barra a su sitio.", "<b>Restaurar posició inicial</b><br>Torna la barra al seu lloc.", "<b>Restore initial position</b><br>Puts the bar back in its place."], "vb_rst_ok": ["Barra en su posición inicial", "Barra en la posició inicial", "Bar back in its initial position"], "vb_pick": ["Haz clic en una pieza para empezar", "Fes clic en una peça per a començar", "Click a piece to start"], "vb_less": ["<b>Menos celdas</b><br>Quita un 10 % de celdas. También puedes escribir el número exacto y pulsar Intro.", "<b>Menys cel·les</b><br>Lleva un 10 % de cel·les. També pots escriure el nombre exacte i prémer Intro.", "<b>Fewer cells</b><br>Removes 10 % of the cells. You can also type the exact number and press Enter."], "vb_more": ["<b>Más celdas</b><br>Añade un 10 % de celdas. También puedes escribir el número exacto y pulsar Intro.", "<b>Més cel·les</b><br>Afig un 10 % de cel·les. També pots escriure el nombre exacte i prémer Intro.", "<b>More cells</b><br>Adds 10 % more cells. You can also type the exact number and press Enter."], "vb_uni": ["<b>Semillas uniformes</b><br>Ahora están separadas entre sí: celdas de tamaño parecido. Pulsa para repartirlas al azar.", "<b>Llavors uniformes</b><br>Ara estan separades entre si: cel·les de grandària semblant. Prem per a repartir-les a l'atzar.", "<b>Even seeds</b><br>They are now spread apart: cells of similar size. Press to scatter them at random."], "vb_rnd": ["<b>Semillas al azar</b><br>Ahora están repartidas al azar: celdas de tamaños muy distintos. Pulsa para hacerlas uniformes.", "<b>Llavors a l'atzar</b><br>Ara estan repartides a l'atzar: cel·les de grandàries molt diferents. Prem per a fer-les uniformes.", "<b>Random seeds</b><br>They are now scattered at random: cells of very different sizes. Press to make them even."], "vb_lin": ["<b>Solo líneas</b><br>Ahora las celdas se separan con una línea. Pulsa para poner junta entre ellas.", "<b>Només línies</b><br>Ara les cel·les se separen amb una línia. Prem per a posar junt entre elles.", "<b>Lines only</b><br>The cells are now split by a line. Press to add a gap between them."], "vb_gap": ["<b>Junta entre celdas</b><br>Ahora las celdas están separadas por una junta (a la derecha, su ancho). Escribe otro ancho (por ejemplo 5 mm) y pulsa Intro. Pulsa el botón para dejar solo líneas.", "<b>Junt entre cel·les</b><br>Ara les cel·les estan separades per un junt (a la dreta, la seua amplària). Escriu una altra amplària (per exemple 5 mm) i prem Intro. Prem el botó per a deixar només línies.", "<b>Gap between cells</b><br>The cells are now separated by a gap (its width on the right). Type another width (e.g. 5 mm) and press Enter. Press the button to keep lines only."], "vb_now": ["Ahora", "Ara", "Now"], "vb_add": ["<b>Añadir semillas</b><br>Mientras está encendido, cada clic en la pieza pone una semilla nueva. Es lo mismo que Ctrl + clic.", "<b>Afegir llavors</b><br>Mentre està encés, cada clic en la peça posa una llavor nova. És el mateix que Ctrl + clic.", "<b>Add seeds</b><br>While it is on, each click on the piece adds a new seed. Same as Ctrl + click."], "vb_del": ["<b>Quitar semillas</b><br>Mientras está encendido, cada clic quita la semilla más cercana. Es lo mismo que Alt + clic.", "<b>Llevar llavors</b><br>Mentre està encés, cada clic lleva la llavor més pròxima. És el mateix que Alt + clic.", "<b>Remove seeds</b><br>While it is on, each click removes the nearest seed. Same as Alt + click."], "vb_add_on": ["Clic en la pieza: añade semillas", "Clic en la peça: afig llavors", "Click the piece: adds seeds"], "vb_del_on": ["Clic en una semilla: la quita", "Clic en una llavor: la lleva", "Click a seed: removes it"], "vb_smode_off": ["Clic normal", "Clic normal", "Normal click"], "vb_ok": ["<b>Aplicar</b><br>Dibuja las celdas en la pieza.", "<b>Aplicar</b><br>Dibuixa les cel·les en la peça.", "<b>Apply</b><br>Draws the cells on the piece."], "vb_enter": ["Intro", "Intro", "Enter"], "vb_esc": ["<b>Cancelar</b><br>Sale sin dibujar nada.", "<b>Cancel·lar</b><br>Ix sense dibuixar res.", "<b>Cancel</b><br>Leaves without drawing anything."]};for(const q in X) L[q]=X[q];})();window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
 </html>
