@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.20-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.21-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.20 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.21 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.20', APP='infoGEOMETRIA3D';
+const VERSION='0.167.21', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -6297,7 +6297,7 @@ Tools.list.arc={vcbKey:'vcb_len',N:12,
    this.vid0=V?vid:null;this.e1=!V&&inf.kind==='edge'&&inf.ea&&inf.eb?{a:inf.ea.clone(),b:inf.eb.clone()}:null;/* v0.167.17 · el arco empieza en medio de una recta: puede salir tangente a ella hacia cualquiera de los dos lados */if(this.e1){const d=this.e1.b.clone().sub(this.e1.a);if(d.length()>1e-6){d.normalize();this.tans.push(d,d.clone().negate());}}this.e2=null;
    return 'start';}
   if(!this.B){/* doble clic: el segundo clic cae donde el primero (aunque el primero se enganchara a un vértice cercano) */if(this.c0&&Math.hypot(this.c0[0]-e.clientX,this.c0[1]-e.clientY)<6&&performance.now()-(this.t0||0)<600){if(this.repFillet(e)) return 'end';return null;}
-   const eq=this.eqPt();if(inf.p.distanceTo(this.A)<0.5&&!eq) return null;this.B=eq?eq.Q.clone():inf.p.clone();/* v0.167.17 · el punto final cae en medio de una recta: el arco puede entrar tangente a ella */{const m2=App.model;this.e2=!eq&&inf.kind==='edge'&&inf.ea&&inf.eb&&m2._vfind(this.B.x,this.B.y,this.B.z)==null?{a:inf.ea.clone(),b:inf.eb.clone()}:null;}if(eq){this.fillet=true;this.cornerV=eq.V.clone();this.tans=[eq.V.clone().sub(this.A).normalize()];}
+   const eq=this.eqPt();if(inf.p.distanceTo(this.A)<0.5&&!eq) return null;{const ds=!eq&&this.dtSnap();this.B=ds?ds.clone():eq?eq.Q.clone():inf.p.clone();}/* v0.167.17 · el punto final cae en medio de una recta: el arco puede entrar tangente a ella */{const m2=App.model;this.e2=!eq&&inf.kind==='edge'&&inf.ea&&inf.eb&&m2._vfind(this.B.x,this.B.y,this.B.z)==null?{a:inf.ea.clone(),b:inf.eb.clone()}:null;}if(eq){this.fillet=true;this.cornerV=eq.V.clone();this.tans=[eq.V.clone().sub(this.A).normalize()];}
    /* el arco va en el plano que contiene la cuerda: el de la esquina (equidistante) o el de una cara que tenga los dos puntos; si el plano del primer clic no la contiene (p. ej. se empezó en una arista del suelo) se cambia */
    {const ch=this.B.clone().sub(this.A),cl=ch.length();if(eq){const n=eq.V.clone().sub(this.A).cross(this.B.clone().sub(eq.V));if(n.length()>1e-9) this.PL={n:n.normalize(),p:this.A.clone()};}
     else if(cl>1e-6&&Math.abs(this.PL.n.dot(ch))>1e-3*cl){const m=App.model;let best=null;for(const f of m.f.values()){const p0=m.pos(f.loops[0][0]),n=f.normal;if(Math.abs(n.dot(this.A.clone().sub(p0)))<0.5&&Math.abs(n.dot(this.B.clone().sub(p0)))<0.5){best=n.clone();break;}}
@@ -6327,7 +6327,16 @@ Tools.list.arc={vcbKey:'vcb_len',N:12,
   return h;},
  /* el arco de flecha h entra tangente en lo que hay en el punto final (arista suelta, arista de cara o recta por en medio) */
  endTan(h,e2){const n=this.nrm(),G=this.geo(),c=G.c;if(!(c>0.5)) return false;const ch=this.B.clone().sub(this.A).normalize(),dirs=[];const m=App.model,vb=m._vfind(this.B.x,this.B.y,this.B.z),VB=vb!=null&&m.v.get(vb);if(VB) for(const id of VB.edges){const ed=m.e.get(id);if(!ed) continue;const T=this.B.clone().sub(m.pos(ed.a===vb?ed.b:ed.a));if(T.length()>1e-6) dirs.push(T.normalize());}if(!e2&&!VB){/* el punto final cae sobre una arista aunque el enganche diga otra cosa (pie de la perpendicular, en eje…) */const tol=Math.max(0.5,c*1e-4);for(const ed of m.e.values()){const P0=m.pos(ed.a),P1=m.pos(ed.b),d=P1.clone().sub(P0),L2=d.lengthSq();if(L2<1e-9) continue;const tt=this.B.clone().sub(P0).dot(d)/L2;if(tt<=1e-6||tt>=1-1e-6) continue;if(P0.clone().addScaledVector(d,tt).distanceTo(this.B)<tol){e2={a:P0,b:P1};break;}}}if(e2){const d0=e2.b.clone().sub(e2.a);if(d0.length()>1e-6){d0.normalize();dirs.push(d0,d0.clone().negate());}}
-  for(const T of dirs){const Tp=T.clone().addScaledVector(n,-T.dot(n));if(Tp.length()<0.9) continue;Tp.normalize();const sn=-Tp.dot(G.w),cs=-Tp.dot(ch);if(Math.abs(sn)<0.02||cs<-0.95) continue;if(Math.abs(h+Math.sign(sn)*(c/2)*Math.tan(Math.atan2(Math.abs(sn),cs)/2))<0.03*c) return true;}return false;},
+  for(const T of dirs){const Tp=T.clone().addScaledVector(n,-T.dot(n));if(Tp.length()<0.9) continue;Tp.normalize();const sn=-Tp.dot(G.w),cs=-Tp.dot(ch);if(Math.abs(sn)<0.02||cs<-0.95) continue;if(Math.abs(h+Math.sign(sn)*(c/2)*Math.tan(Math.atan2(Math.abs(sn),cs)/2))<0.003*c) return true;}return false;},
+ /* v0.167.21 · punto único de doble tangencia en la recta que hay bajo el cursor (arco que sale tangente de A): el centro está en la normal de A y a la misma distancia de A que de la recta */
+ dtSnap(){if(this.noTan||this.fillet||!this.tans||this.tans.length!==1||!this.PL||!this.A) return null;const ic=Inf.cur;if(!ic||ic.mx==null||!ic.p) return null;const m=App.model;let Q0=null,Q1=null;
+  if(ic.kind==='edge'&&ic.ea&&ic.eb){Q0=ic.ea.clone();Q1=ic.eb.clone();}else{const tol=Math.max(0.5,(Nav.wpp?Nav.wpp(ic.p):1)*3);for(const ed of m.e.values()){const P0=m.pos(ed.a),P1=m.pos(ed.b),d=P1.clone().sub(P0),L2=d.lengthSq();if(L2<1e-9) continue;const tt=ic.p.clone().sub(P0).dot(d)/L2;if(tt<0||tt>1) continue;if(P0.clone().addScaledVector(d,tt).distanceTo(ic.p)<tol){Q0=P0;Q1=P1;break;}}}
+  if(!Q0) return null;const n=this.nrm(),A=this.A;let D=Q1.clone().sub(Q0);if(D.length()<1e-6) return null;D.normalize();if(Math.abs(D.dot(n))>1e-3||Math.abs(Q0.clone().sub(A).dot(n))>0.5) return null;
+  let T=this.tans[0].clone().addScaledVector(n,-this.tans[0].dot(n));if(T.length()<0.5) return null;T.normalize();const N=new V3().crossVectors(n,T),nL=new V3().crossVectors(n,D).normalize(),aq=A.clone().sub(Q0).dot(nL);
+  let best=null,bd=18;const LQ=Q1.distanceTo(Q0);
+  for(const sg of [1,-1]) for(const k of [1,-1]){const Ns=N.clone().multiplyScalar(sg),den=k-Ns.dot(nL);if(Math.abs(den)<1e-9) continue;const r=aq/den;if(!(r>0.5)) continue;const O=A.clone().addScaledVector(Ns,r),B=O.clone().addScaledVector(nL,-O.clone().sub(Q0).dot(nL)),tq=B.clone().sub(Q0).dot(D);if(tq<-1e-6||tq>LQ+1e-6||B.distanceTo(A)<0.5) continue;
+   const sB=scr(B);if(!sB) continue;const dd=Math.hypot(sB.x-ic.mx,sB.y-ic.my);if(dd<bd){bd=dd;best=B;}}
+  return best;},
  commit(h,tanR){if(!Inf.cur&&h==null) return;const hh=h??this.curH(),pts=this.arcPts(hh),B=this.B.clone(),PL=this.PL;
   /* radio del arco tangente: el doble clic en una esquina lo repite */if(tanR||(h==null&&this.tan)){const c=this.A.distanceTo(this.B),ah=Math.abs(hh);if(ah>0.5){this.lastR=(c*c/4+ah*ah)/(2*ah);S.arcR=Math.round(this.lastR*1000)/1000;saveS();}}
   const CV=(this.fillet||tanR)&&this.cornerV?this.cornerV.clone():null,PA=this.A.clone(),PN=this.PL.n.clone(),filletOK=tanR||(h==null&&this.tan);
@@ -6344,7 +6353,7 @@ Tools.list.arc={vcbKey:'vcb_len',N:12,
   if(!this.A||v.bad||!v.nums.length) return false;const x=v.nums[0];
   if(!this.B){const cur=Inf.cur?.p;if(!cur) return false;const dir=cur.clone().sub(this.A);if(dir.length()<1e-6) return false;this.B=this.A.clone().addScaledVector(dir.normalize(),Math.abs(x));Inf.anchor=null;return true;}
   const s=Inf.cur?Math.sign(this.hOf(Inf.cur.p))||1:1;this.commit(s*Math.abs(x));return true;},
- preview(){if(!this.A||!Inf.cur) return NONE;if(!this.B){/* recién hecho el primer clic y con el ratón quieto: puede ser un doble clic (redondear la esquina); no se enseña la línea de trazado */{const sA=scr(this.A);if(performance.now()-(this.t0||0)<400&&sA&&Inf.cur.mx!=null&&Math.hypot(sA.x-Inf.cur.mx,sA.y-Inf.cur.my)<6){if(!this._t0w){this._t0w=1;setTimeout(()=>{this._t0w=0;D();},420);}return NONE;}}const P=Inf.cur.p;if(P.distanceTo(this.A)>0.5){this.B=P.clone();let pts=null;let dt=false;try{const ht=this.autoH();if(ht!=null){pts=this.arcPts(ht);const ic=Inf.cur;dt=this.endTan(ht,ic&&ic.kind==='edge'&&ic.ea&&ic.eb?{a:ic.ea,b:ic.eb}:null);}}finally{this.B=null;}if(pts) return {polys:[{pts,col:'#22c8ff',w:2.4},{pts:[this.A,P],dash:[4,4],col:'#8cc6ff'}],measure:fmtL(this.A.distanceTo(P)),label:t(dt?'i_tan2':'i_tan')};}
+ preview(){if(!this.A||!Inf.cur) return NONE;if(!this.B){/* recién hecho el primer clic y con el ratón quieto: puede ser un doble clic (redondear la esquina); no se enseña la línea de trazado */{const sA=scr(this.A);if(performance.now()-(this.t0||0)<400&&sA&&Inf.cur.mx!=null&&Math.hypot(sA.x-Inf.cur.mx,sA.y-Inf.cur.my)<6){if(!this._t0w){this._t0w=1;setTimeout(()=>{this._t0w=0;D();},420);}return NONE;}}let P=Inf.cur.p,dsn=null;{const ds=this.dtSnap();if(ds){P=ds;dsn=ds;Inf.cur={...Inf.cur,p:ds.clone(),kind:'free',rf:null};}}if(P.distanceTo(this.A)>0.5){this.B=P.clone();let pts=null;let dt=false;try{const ht=this.autoH();if(ht!=null){pts=this.arcPts(ht);const ic=Inf.cur;dt=this.endTan(ht,ic&&ic.kind==='edge'&&ic.ea&&ic.eb?{a:ic.ea,b:ic.eb}:null);}}finally{this.B=null;}if(pts) return {polys:[{pts,col:'#22c8ff',w:2.4},{pts:[this.A,P],dash:[4,4],col:'#8cc6ff'}],measure:fmtL(this.A.distanceTo(P)),label:t(dt?'i_tan2':'i_tan'),grips:dsn?[{p:dsn.clone(),dt:true}]:undefined,noInf:!!dsn};}
   {const eq=this.eqPt();if(eq){/* el cursor se queda en el punto equidistante (en magenta), no en el punto final de al lado */Inf.cur={...Inf.cur,p:eq.Q.clone(),kind:'free'};}if(eq) return {polys:[{pts:[this.A,eq.Q],dash:[6,4],col:INF_COL.par,w:2.2}],grips:[{p:eq.Q,col:INF_COL.par}],measure:fmtL(this.A.distanceTo(eq.Q)),label:t('i_eq')};}
   return {polys:[{pts:[this.A,Inf.cur.p],dash:[6,4]}],measure:fmtL(this.A.distanceTo(Inf.cur.p))};}
   const h=this.curH(),_ap=this.arcPts(h),_G=this.geo(),_fl=Math.abs(h)>=0.5?[{pts:[_G.M,_G.M.clone().addScaledVector(_G.w,h)],col:'#ffc53a',w:1.8}]:[];return {polys:[..._fl,{pts:_ap,col:this.tan?'#22c8ff':(this.vert||this.autoV)?INF_COL.z:undefined,w:this.tan?2.4:undefined},{pts:[this.A,this.B],dash:[4,4],col:'#8cc6ff'}],measure:fmtL(h),label:[this.dtan?t('i_tan2'):this.tan?t('i_tan'):this.semi?t('i_semi'):'',(this.vert||this.autoV)?t('i_z'):''].filter(Boolean).join(' · ')};},
@@ -7129,6 +7138,7 @@ function drawOverlay(){const g=OV.ctx,d=OV.d||1;g.setTransform(1,0,0,1,0,0);g.cl
    if(!pl.col&&!pl.closed&&axG&&pl.pts.length>=2&&pl.pts[pl.pts.length-1].distanceTo(inf.p)<1e-6&&path(pl.pts.slice(-2),false)){g.setLineDash([]);g.strokeStyle=axG;g.lineWidth=Math.max(2,(pl.w||1.6)+0.6);g.stroke();}}
  g.setLineDash([]);
  if(pv.grips) for(const gr of pv.grips){const q=scr(gr.p);if(!q) continue;g.setLineDash([]);g.lineWidth=1.2;g.strokeStyle='#3a2a00';
+  /* v0.167.21 · punto de doble tangencia: diana azul bien visible */if(gr.dt){g.lineWidth=2.4;g.strokeStyle='#22c8ff';g.beginPath();g.arc(q.x,q.y,11,0,7);g.stroke();g.lineWidth=1.4;g.strokeStyle='#081627';g.fillStyle='#22c8ff';g.beginPath();g.arc(q.x,q.y,5.5,0,7);g.fill();g.stroke();g.strokeStyle='#22c8ff';g.lineWidth=1.6;g.beginPath();g.moveTo(q.x-17,q.y);g.lineTo(q.x-12,q.y);g.moveTo(q.x+12,q.y);g.lineTo(q.x+17,q.y);g.moveTo(q.x,q.y-17);g.lineTo(q.x,q.y-12);g.moveTo(q.x,q.y+12);g.lineTo(q.x,q.y+17);g.stroke();continue;}
   if(gr.anchor){g.fillStyle='#fff';g.beginPath();g.arc(q.x,q.y,4.5,0,7);g.fill();g.stroke();g.fillStyle=AMARILLO;g.beginPath();g.arc(q.x,q.y,2.2,0,7);g.fill();continue;}
   const r=gr.hot?6:4.2;g.fillStyle=gr.col||AMARILLO;g.beginPath();g.rect(q.x-r,q.y-r,r*2,r*2);g.fill();g.stroke();}
  // marcador del punto inferido
