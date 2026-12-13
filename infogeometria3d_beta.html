@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.21-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.22-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.21 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.22 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.21', APP='infoGEOMETRIA3D';
+const VERSION='0.167.22', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8230,7 +8230,7 @@ Tools.list.align={vcbKey:'measures',
   el.style.display='flex';const r=cv.getBoundingClientRect(),w=el.offsetWidth||360;el.style.left=Math.round(r.left+(r.width-w)/2)+'px';el.style.top=Math.round(r.top+14)+'px';}};
 const TB_DEF=[
  /* — izquierda, fijas: herramientas básicas a dos columnas — */
- {id:'select',key:'sec_select',side:'l',items:[{tool:'select',i:'select',k:'t_select',tt:'tt_select',kbd:'Espacio'},{tool:'eraser',i:'eraser',k:'t_eraser',tt:'tt_eraser',cat:'sec_edit',kbd:'E'}]},
+ {id:'select',key:'sec_select',side:'l',items:[{tool:'select',i:'select',k:'t_select',tt:'tt_select',kbd:'Espacio'},{tool:'eraser',i:'eraser',k:'t_eraser',tt:'tt_eraser',cat:'sec_edit',kbd:'E'},{tool:'selt',i:'t_selt',k:'t_selt',tt:'tt_selt'}]},
  {id:'grp',key:'tbk_group',side:'l',items:[{id:'group',i:'group',k:'ctx_group',tt:'tt_group',f:()=>gToggle()},{tool:'gizmo3',i:'t_gizmo3',k:'t_gizmo3',tt:'tt_gizmo3',cat:'sec_modify',kbd:'W'}]},
  {id:'draw',key:'sec_draw',side:'l',items:[...['line','free','rect','polygon','circle','arc'].map(tl=>({tool:tl,i:'t_'+tl,k:'t_'+tl,tt:'tt_'+tl})),{tool:'offset',i:'offset',k:'t_offset',tt:'tt_offset'},{tool:'spline',i:'spline',k:'t_spline',tt:'tt_spline'},{tool:'fillet',cat:'sec_edges',i:'t_fillet',k:'t_fillet',tt:'tt_fillet'},{tool:'chamfer',cat:'sec_edges',i:'t_chamfer',k:'t_chamfer',tt:'tt_chamfer'}]},
  {id:'build',key:'sec_build',side:'l',items:['extrude','revolve'].map(tl=>({tool:tl,i:tl,k:'t_'+tl,tt:'tt_'+tl}))},
@@ -16680,7 +16680,7 @@ function splLive(m,r){try{const P=splinePts(r.c.map(v3a),r.cl,0,r.q).map(p=>v3a(
  P.fromJSON=function(d){_f.call(this,d);this.wv=d.wv?JSON.parse(JSON.stringify(d.wv)):[];this.spl=(d.spl||[]).map(r=>{const q={c:r.c.map(q=>q.slice()),cl:!!r.cl};if(r.q) q.q=r.q;if(r.sw) q.sw=JSON.parse(JSON.stringify(r.sw));if(r.pf) q.pf=JSON.parse(JSON.stringify(r.pf));return q;});};
  const _c=P.clear;P.clear=function(){_c.call(this);this.spl=[];this.wv=[];};})();
 const splEditable=(m,ids)=>!!ids&&ids.every(id=>{const e=m.e.get(id);if(!e) return false;if(e.faces.size<=1) return true;if(e.faces.size>2) return false;const [g1,g2]=[...e.faces].map(i=>m.f.get(i));return !!(g1&&g2&&Math.abs(g1.normal.dot(g2.normal))>0.9999);});
-const splEdit1=(m,p)=>{const r=(m.spl||[])[p.i];if(!r) throw new Error('spl');const _c0=r.c.map(q=>q.slice());const old=splLive(m,r);if(!old||!splEditable(m,old)) throw new Error('spl');m.erase(old,[],[]);if(p.q) r.q=p.q;
+let splEdit1=(m,p)=>{const r=(m.spl||[])[p.i];if(!r) throw new Error('spl');const _c0=r.c.map(q=>q.slice());const old=splLive(m,r);if(!old||!splEditable(m,old)) throw new Error('spl');m.erase(old,[],[]);if(p.q) r.q=p.q;
  const C=splinePts(p.ctl.map(v3a),r.cl,0,r.q),ids=m.addPolyline(C.map(arr3),r.cl,p.eye,false);for(const id of ids||[]){const e=m.e.get(id);if(e){e.hard=true;e.soft=false;e.curve=true;}}r.c=p.ctl.map(q=>q.slice());
  if(r.pf) pfUpdate(m,r,p.eye);
  if(r.sw){if(!sweepSame(sweepSig(m,r.sw.g),r.sw.sig)){/* el cuerpo se ha retocado, movido o borrado: deja de seguir a la curva */delete r.sw;}else{m.ins.delete(r.sw.g);sweepBuild(m,r,r.sw.g);}}
@@ -17134,7 +17134,7 @@ Tools.list.selt={k:'f',hov:null,hk:null,
   el.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();b.style.transform='scale(.92)';setTimeout(()=>b.style.transform='',90);try{snd();}catch(x){}
    if(b.dataset.a==='all') return this.all();if(b.dataset.k) this.setK(b.dataset.k);});
   el.style.display='flex';const r=cv.getBoundingClientRect(),w=el.offsetWidth||360;el.style.left=Math.max(8,Math.round(r.left+(r.width-w)/2))+'px';el.style.top=Math.round(r.top+(innerWidth<=760?8:14))+'px';}};
-PRO_TOOLS.push('selt');
+
 /* ===== Suavizar aristas: según el ángulo entre las normales de las dos caras de cada arista, como en el cuadro de Suavizar de los programas de modelado.
    Se aplica a lo seleccionado (o a lo que se pincha): un cuerpo suelto o un grupo entero. Cada cambio del ángulo sustituye al anterior en el historial ===== */
 Tools.list.soften={a:20,cop:true,tgt:null,hk:-1,
@@ -17184,7 +17184,7 @@ Object.assign(L,{t_soften:['Suavizar aristas','Suavitzar arestes','Soften edges'
  so_none:['Primero elige un cuerpo o un grupo: clic en él','Primer tria un cos o un grup: clic en ell','First pick a body or a group: click it'],cmd_flag_angle:['Suavizar aristas','Suavitzar arestes','Soften edges']});
 /* el panel sigue al día cuando la selección cambia por otro camino (Supr, deshacer, Ctrl+A) */
 {const _upd=()=>{const T=Tools.list.selt;if(App.tool==='selt'&&T.el&&T.el.style.display!=='none'){const c=T.count(),k=c.f+','+c.e;if(k!==T._ck){T._ck=k;T.panel(true);}}};setInterval(_upd,400);}
-Object.assign(ICON,{t_selt:sv('<rect class="i-bh" x="5" y="5" width="14" height="14" stroke="none"/><path d="M5 5H19V19H5Z" fill="none" stroke-width="2.2" stroke-linejoin="round"/>'+[[5,5],[19,5],[19,19],[5,19]].map(([x,y])=>'<circle class="i-rd" cx="'+x+'" cy="'+y+'" r="2.8"/>').join(''))});
+Object.assign(ICON,{t_selt:sv('<path class="i-bh" d="M12 3L20 7L12 11L4 7Z M4 7L12 11L12 21L4 17Z M12 11L20 7L20 17L12 21Z" stroke="none"/><path d="M12 3L20 7L20 17L12 21L4 17L4 7Z M4 7L12 11L20 7 M12 11V21" fill="none" stroke-width="1.7" stroke-linejoin="round"/><path class="i-halo" d="M14.5 12.5V22L17 19.6L18.7 23L20.6 22.1L18.9 18.7H22.3Z"/><path class="i-bf" d="M14.5 12.5V22L17 19.6L18.7 23L20.6 22.1L18.9 18.7H22.3Z"/>')});
 Object.assign(L,{t_selt:['Seleccionar por tipo','Seleccionar per tipus','Select by type'],
  tt_selt:['<b>Seleccionar por tipo</b><br>Coge de golpe <b>todas las caras</b> o <b>todas las aristas</b> de un cuerpo: clic en él. O deja solo ese tipo en lo que ya tienes seleccionado.<br>Sirve, por ejemplo, para borrar las caras después de <b>Estructura</b> y quedarte con los tubos (<kbd>Supr</kbd>).','<b>Seleccionar per tipus</b><br>Agafa de colp <b>totes les cares</b> o <b>totes les arestes</b> d\'un cos: clic en ell. O deixa només eixe tipus en el que ja tens seleccionat.<br>Servix, per exemple, per a esborrar les cares després d\'<b>Estructura</b> i quedar-te amb els tubs (<kbd>Supr</kbd>).','<b>Select by type</b><br>Picks <b>all the faces</b> or <b>all the edges</b> of a body at once: click it. Or keeps only that type in what you have already selected.<br>Useful, for example, to delete the faces after <b>Structure</b> and keep the tubes (<kbd>Del</kbd>).'],
  h_selt:['Clic en un cuerpo: se cogen todas sus caras (o aristas) de golpe · Ctrl suma · Ctrl+Mayús quita · Supr borra','Clic en un cos: s\'agafen totes les cares (o arestes) de colp · Ctrl suma · Ctrl+Maj lleva · Supr esborra','Click a body: all its faces (or edges) are picked at once · Ctrl adds · Ctrl+Shift removes · Del deletes'],
@@ -22776,6 +22776,7 @@ function spwBuild(S1){let el=SPW.el;if(!el){el=SPW.el=document.createElement('di
  h+='<div class="spr" data-tip-text="'+q(t('tt_spw_seg'))+'"><span class="spl">'+t('inf_segs')+'</span><input data-k="sr" type="range" step="1" style="flex:1;accent-color:var(--acc)"><input data-k="sn" type="number" step="1"></div>';
  h+='<div class="spr"><span class="spl">'+t('inf_dist')+'</span><button class="spb" data-d="0" data-tip-text="'+q(t('tt_dist_ad'))+'">'+t('dist_ad')+'</button><button class="spb" data-d="1" data-tip-text="'+q(t('tt_dist_eq'))+'">'+t('dist_eq')+'</button></div>';
  h+='<div class="spr"><span class="spl">'+t('spw_nodes')+'</span><button class="spb sq" data-n="-1" data-tip-text="'+q(t('tt_spw_del'))+'">−</button><b data-nn style="min-width:26px;text-align:center;font-variant-numeric:tabular-nums"></b><button class="spb sq" data-n="1" data-tip-text="'+q(t('tt_spw_add'))+'">+</button></div>';
+ h+='<div class="spr"><span class="spl">'+t('spw_f0')+'</span><button class="spb" data-f0 data-tip-text="'+q(t('tt_spw_f0'))+'">'+t('spw_f0b')+'</button></div>';
  h+='<div class="spr" data-bkrow data-tip-text="'+q(t('tt_spw_bank'))+'"><span class="spl">'+t('spw_bank')+'</span><input data-k="br" type="range" min="-300" max="300" step="5" style="flex:1;accent-color:var(--acc)"><input data-k="bn" type="number" min="-300" max="300" step="5"><span style="color:var(--mut)">%</span></div>';
  h+='<div class="spk">'+t('spw_keys')+'</div><div class="spk" data-fix style="display:none;color:var(--txt)">'+t('spw_fixed')+'</div>';
  el.innerHTML=h;
@@ -22785,7 +22786,7 @@ function spwBuild(S1){let el=SPW.el;if(!el){el=SPW.el=document.createElement('di
  sn.onchange=()=>{spwSegs(+sn.value,false);snd();};sn.onkeydown=e=>{if(e.key==='Enter') sn.blur();};
  {const br=el.querySelector('[data-k="br"]'),bn=el.querySelector('[data-k="bn"]');br.oninput=()=>{bn.value=br.value;if(!SPW.braf) SPW.braf=requestAnimationFrame(()=>{SPW.braf=0;spwBank(+br.value,true);});};br.onchange=()=>{bn.value=br.value;spwBank(+br.value,true);snd();SPW.bkh=-1;};bn.onchange=()=>{spwBank(+bn.value,false);snd();};bn.onkeydown=e=>{if(e.key==='Enter') bn.blur();};}
  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{b.classList.remove('pop');spwDist(b.dataset.d==='1');});
- el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>spwNode(b.dataset.n==='1'));
+ el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>spwNode(b.dataset.n==='1'));{const bf=el.querySelector('[data-f0]');if(bf) bf.onclick=()=>spwF0();}
  el.querySelector('[data-x]').onclick=()=>{SPW.shut=SPW.cur;el.style.display='none';snd('lo');};
  /* arrastrar por la cabecera */
  const hd=el.querySelector('.sph');hd.onpointerdown=e=>{if(e.target.closest('[data-x]')) return;const r0=el.getBoundingClientRect(),dx=e.clientX-r0.left,dy=e.clientY-r0.top;hd.setPointerCapture(e.pointerId);
@@ -22801,7 +22802,7 @@ function spwSync(){if(SPW.lock) return;let S1=null;try{if(App.mode==='edit'&&(Ap
  if(document.activeElement!==sr){sr.min=S1.min;sr.max=mx;sr.value=Math.min(S1.n,mx);}sn.min=S1.min;sn.max=S1.max;if(document.activeElement!==sn) sn.value=S1.n;
  sr.disabled=sn.disabled=!S1.ok;
  el.querySelectorAll('[data-d]').forEach(b=>{b.classList.toggle('on',(b.dataset.d==='1')===!!S1.uni);b.disabled=!S1.ok||nn<3;});
- el.querySelector('[data-nn]').textContent=nn;el.querySelectorAll('[data-n]').forEach(b=>{b.disabled=!S1.ok||(b.dataset.n==='-1'&&nn<=(r.cl?3:2));});
+ el.querySelector('[data-nn]').textContent=nn;{const bf=el.querySelector('[data-f0]');if(bf){bf.classList.toggle('on',!!r.f0);bf.disabled=!S1.ok;}}el.querySelectorAll('[data-n]').forEach(b=>{b.disabled=!S1.ok||(b.dataset.n==='-1'&&nn<=(r.cl?3:2));});
  el.querySelector('[data-fix]').style.display=S1.ok?'none':'';{const row=el.querySelector('[data-bkrow]');if(row){row.style.display='';row.style.opacity=r.sw?'':'.45';row.querySelectorAll('input').forEach(n=>{n.disabled=!r.sw;if(!r.sw&&n.value!=='0') n.value=0;});{const tk=r.sw?'tt_spw_bank':'tt_spw_bank_off';if(row.dataset.tk!==tk+lang){row.dataset.tk=tk+lang;row.setAttribute('data-tip-text',t(tk));}}if(r.sw){const v=Math.round((r.sw.bk||0)*100),br=row.querySelector('[data-k="br"]'),bn=row.querySelector('[data-k="bn"]');if(document.activeElement!==br) br.value=v;if(document.activeElement!==bn) bn.value=v;}}}
  if(el.style.display!=='flex'||SPW.cur!==S1.i){el.style.display='flex';if(SPW.pos){el.style.left=clamp(SPW.pos[0],4,innerWidth-el.offsetWidth-4)+'px';el.style.top=clamp(SPW.pos[1],4,innerHeight-el.offsetHeight-4)+'px';}
   else{const rc=cv.getBoundingClientRect(),w=el.offsetWidth||340;el.style.left=Math.max(8,Math.round(rc.left+(rc.width-w)/2))+'px';el.style.top=Math.round(rc.top+(innerWidth<=760?8:14))+'px';}}
@@ -29653,7 +29654,32 @@ Tools.list.pclip={vcbKey:'measures',
   return {polys:P.segs.map(s=>({pts:[new V3(s[0]+o[0],s[1]+o[1],s[2]+o[2]),new V3(s[3]+o[0],s[4]+o[1],s[5]+o[2])],col:'#2f7fd6',w:1.4})),measure:'',label:t('pc_lbl')};},
  hint(){return 'h_pclip';}};
 {const tk1=toolKey;toolKey=function(e){try{if(App.tool==='pclip'&&e.key==='Escape'){const back=CLIPK.prev&&CLIPK.prev!=='pclip'?CLIPK.prev:'select';setTool(back);setHint();D();toast(t('pc_cancel'));return true;}}catch(x){}return tk1.apply(this,arguments);};}
-(()=>{const X={"t_pclip": ["Pegar", "Enganxar", "Paste"], "h_pclip": ["Clic donde quieras pegarlo (en el suelo o sobre una cara) · Esc: cancelar", "Clic on vulgues enganxar-ho (al terra o sobre una cara) · Esc: cancel·lar", "Click where you want to paste it (on the ground or on a face) · Esc: cancel"], "pc_lbl": ["Clic para pegar", "Clic per a enganxar", "Click to paste"], "pc_cancel": ["Pegado cancelado (sigue en la memoria)", "Enganxat cancel·lat (continua en la memòria)", "Paste cancelled (still in memory)"], "o_pc_click": ["Pegar aquí", "Enganxar ací", "Paste here"], "o_pc_esc": ["Cancelar (lo copiado sigue en la memoria)", "Cancel·lar (el copiat continua en la memòria)", "Cancel (the copy stays in memory)"]};for(const q in X) L[q]=X[q];})();window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
+(()=>{const X={"t_pclip": ["Pegar", "Enganxar", "Paste"], "h_pclip": ["Clic donde quieras pegarlo (en el suelo o sobre una cara) · Esc: cancelar", "Clic on vulgues enganxar-ho (al terra o sobre una cara) · Esc: cancel·lar", "Click where you want to paste it (on the ground or on a face) · Esc: cancel"], "pc_lbl": ["Clic para pegar", "Clic per a enganxar", "Click to paste"], "pc_cancel": ["Pegado cancelado (sigue en la memoria)", "Enganxat cancel·lat (continua en la memòria)", "Paste cancelled (still in memory)"], "o_pc_click": ["Pegar aquí", "Enganxar ací", "Paste here"], "o_pc_esc": ["Cancelar (lo copiado sigue en la memoria)", "Cancel·lar (el copiat continua en la memòria)", "Cancel (the copy stays in memory)"]};for(const q in X) L[q]=X[q];})();
+/* ===== v0.167.22 · SPLINE: cota 0 e imanes en Z ===== */
+/* la curva no baja del suelo: los trozos que quedarían por debajo de cota 0 se quedan a cota 0 */
+let SPL_F0=false;{const _sp=splinePts;splinePts=function(){const o=_sp.apply(this,arguments);if(SPL_F0&&Array.isArray(o)) for(const p of o) if(p&&p.z<0) p.z=0;return o;};}
+{const _sl=splLive;splLive=function(m,r){const o=SPL_F0;SPL_F0=!!(r&&(r._f0old!=null?r._f0old:r.f0));try{return _sl.apply(this,arguments);}finally{SPL_F0=o;}};}
+{const _e1=splEdit1;splEdit1=(m,p)=>{const r=(m.spl||[])[p.i];if(r&&p.f0!=null){r._f0old=!!r.f0;if(p.f0) r.f0=true;else delete r.f0;}SPL_F0=!!(r&&r.f0);try{return _e1(m,p);}catch(err){if(r&&r._f0old!=null){if(r._f0old) r.f0=true;else delete r.f0;}throw err;}finally{SPL_F0=false;if(r) delete r._f0old;}};}
+{const P=Model.prototype,_tj=P.toJSON,_fj=P.fromJSON;P.toJSON=function(){const o=_tj.apply(this,arguments);if(o&&o.spl&&this.spl) o.spl.forEach((q,i)=>{if(this.spl[i]&&this.spl[i].f0) q.f0=true;});return o;};
+ P.fromJSON=function(d){const o=_fj.apply(this,arguments);if(d&&d.spl&&this.spl) d.spl.forEach((q,i)=>{if(q&&q.f0&&this.spl[i]) this.spl[i].f0=true;});return o;};}
+function spwF0(){const S1=selSpline();if(!S1||!S1.ok) return;const r=S1.r,on=!r.f0;SPW.lock=true;try{if(App.hist.exec('spledit',{i:S1.i,ctl:r.c.map(x=>x.slice()),f0:on,eye:Nav.pos().toArray().map(r1)})===false) return;const m2=App.model,r2=(m2.spl||[])[S1.i],ids=r2&&splLive(m2,r2);if(ids) Sel.apply({e:ids,f:[]},'replace');snd();toast(t(on?'spw_f0_on':'spw_f0_off'));D();}catch(e){console.warn(e);}finally{SPW.lock=false;spwSync();}}
+/* al subir o bajar un nodo (flecha azul o ↑): imán al suelo y a la altura de los otros nodos */
+{const _pt=SPL.pt;SPL.pt=function(e,z0){const q=_pt.call(this,e,z0),d=this.drag;if(!q||!d||d.ax!=='z'){if(d){d.zs=null;}return q;}
+  const tol=Math.max(0.5,(Nav.wpp?Nav.wpp(q):1)*10);let zs=null;
+  if(Math.abs(q.z)<tol){q.z=0;zs={k:'g'};}
+  else{let best=null,bd=tol;for(const {i,r} of this.live()) r.c.forEach((c,k)=>{if(this.isDrag(i,k)||(i===d.i&&k===d.k)) return;const dz=Math.abs(c[2]-q.z);if(Math.abs(c[2])>=0.5&&dz<bd){bd=dz;best=v3a(c);}});if(best){q.z=best.z;zs={k:'n',p:best};}}
+  const key=zs?(zs.k==='g'?'g':'n'+zs.p.x.toFixed(2)+','+zs.p.y.toFixed(2)):'';if(key&&key!==d.zk){try{snd();}catch(x){}}d.zk=key;d.zs=zs;return q;};}
+{const _dr=SPL.draw;SPL.draw=function(){_dr.apply(this,arguments);const d=this.drag;if(!this.on()||!d||!d.p||!d.zs) return;const g=OV.ctx,s0=scr(d.p);if(!s0) return;g.save();g.setLineDash([]);
+  if(d.zs.k==='g'){/* en el suelo: diana azul celeste y rótulo */g.strokeStyle='#22c8ff';g.lineWidth=2.4;g.beginPath();g.arc(s0.x,s0.y,11,0,7);g.stroke();g.lineWidth=1.6;g.beginPath();g.moveTo(s0.x-18,s0.y);g.lineTo(s0.x-12,s0.y);g.moveTo(s0.x+12,s0.y);g.lineTo(s0.x+18,s0.y);g.stroke();}
+  else{const s1=scr(d.zs.p);if(s1){g.strokeStyle=INF_COL.z;g.lineWidth=1.6;g.setLineDash([6,5]);g.beginPath();g.moveTo(s0.x,s0.y);g.lineTo(s1.x,s1.y);g.stroke();g.setLineDash([]);g.lineWidth=2.2;g.beginPath();g.arc(s1.x,s1.y,8,0,7);g.stroke();g.beginPath();g.arc(s0.x,s0.y,8,0,7);g.stroke();}}
+  const lab=t(d.zs.k==='g'?'spl_zg':'spl_zn');g.font='600 12px system-ui,sans-serif';const w=g.measureText(lab).width+14,x=s0.x+16,y=s0.y+14;g.fillStyle='rgba(8,22,39,.92)';g.strokeStyle=d.zs.k==='g'?'#22c8ff':INF_COL.z;g.lineWidth=1.2;g.beginPath();g.roundRect?g.roundRect(x,y,w,22,6):g.rect(x,y,w,22);g.fill();g.stroke();g.fillStyle='#fff';g.textAlign='left';g.textBaseline='middle';g.fillText(lab,x+7,y+11);g.restore();};}
+Object.assign(L,{spw_f0:['Suelo','Terra','Ground'],spw_f0b:['No bajar de cota 0','No baixar de cota 0','Stay above ground'],
+ tt_spw_f0:['<b>No bajar de cota 0</b><br>Ningún tramo de la curva baja del suelo: los trozos que se meterían por debajo (el «vientre» entre dos nodos apoyados) se quedan a cota 0. Otro clic lo quita.','<b>No baixar de cota 0</b><br>Cap tram de la corba baixa de terra: els trossos que es ficarien per davall es queden a cota 0. Un altre clic ho lleva.','<b>Stay above ground</b><br>No part of the curve goes below the ground: the bits that would dip under (the sag between two nodes resting on it) stay at height 0. Click again to remove it.'],
+ spw_f0_on:['La curva ya no baja de cota 0','La corba ja no baixa de cota 0','The curve no longer goes below ground'],spw_f0_off:['La curva puede bajar de cota 0','La corba pot baixar de cota 0','The curve may go below ground'],
+ spl_zg:['Suelo · cota 0','Terra · cota 0','Ground · height 0'],spl_zn:['Misma altura que otro nodo','Mateixa altura que un altre node','Same height as another node']});
+for(const [k,add] of [['tt_spline',['<br>Al subir o bajar un nodo, se <b>imanta al suelo</b> (cota 0) y a la <b>altura de los otros nodos</b>, con sonido y marca. En la ventana de la curva, <b>No bajar de cota 0</b> evita que la curva se meta bajo el suelo.','<br>En pujar o baixar un node, s\'<b>imanta a terra</b> (cota 0) i a l\'<b>altura dels altres nodes</b>, amb so i marca. En la finestra de la corba, <b>No baixar de cota 0</b> evita que la corba es fique sota terra.','<br>When raising or lowering a node it <b>snaps to the ground</b> (height 0) and to the <b>height of the other nodes</b>, with a sound and a mark. In the curve window, <b>Stay above ground</b> keeps the curve from dipping below.']],
+  ['spw_keys',[' · al subir o bajar un nodo, imán al <b>suelo</b> y a la <b>altura de otros nodos</b>',' · en pujar o baixar un node, imant a <b>terra</b> i a l\'<b>altura d\'altres nodes</b>',' · raising or lowering a node snaps to the <b>ground</b> and to <b>other nodes\' height</b>']]]){if(Array.isArray(L[k])) L[k]=L[k].map((x,i)=>x+(add[i]||add[0]));}
+window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
 </html>
