@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.166.97-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.166.98-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.166.97 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.166.98 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.166.97', APP='infoGEOMETRIA3D';
+const VERSION='0.166.98', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8417,10 +8417,10 @@ function guideHTML(){const tl=App.tool,ic=toolIco(tl),cur=!!Tools.cur,steps=(cur
  h+=`<div class="tsub">${t('g_nav')}</div>`+[[t('g_wheelp'),'g_n_orb'],[t('g_right'),'g_n_pan'],[t('g_wheel'),'g_n_zoom'],['Esc','g_n_esc'],['Ctrl+Z','g_n_undo'],['Ctrl+Y','g_n_redo'],['H','g_n_h'],['Z','g_n_z'],['Mayús+Z','g_n_fit'],[t('g_space'),'g_n_sel']].map(([k,l])=>row(k,t(l))).join('');return h;}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-gopt]');if(!b) return;snd();OPT_CUR=toolOpts();optDo(b.dataset.gopt);try{refreshTray(true);}catch(x){}});
 /* ===== teclas pulsadas en pantalla, abajo a la izquierda ===== */
-const KC={m:new Map(),el:null};
-function kcLabel(e){const k=e.key;if(k==='Control') return 'Ctrl';if(k==='Shift') return t('kc_shift');if(k==='Alt'||k==='AltGraph') return 'Alt';if(k==='Meta') return '⌘';if(k===' ') return t('kc_space');if(k==='Enter') return t('kc_enter');if(k==='Escape') return 'Esc';if(k==='Delete') return t('kc_del');if(k==='Backspace') return '⌫';if(k==='Tab') return 'Tab';if(k==='ArrowLeft') return '←';if(k==='ArrowRight') return '→';if(k==='ArrowUp') return '↑';if(k==='ArrowDown') return '↓';if(k==='CapsLock'||k==='Dead'||k==='Unidentified'||k==='ContextMenu') return null;return k.length===1?k.toUpperCase():k;}
+const KC={m:new Map(),el:null};const KC_MAC=(()=>{try{return /Mac|iPhone|iPad/i.test((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'');}catch(e){return false;}})();
+function kcLabel(e){const k=e.key;if(k==='Control') return 'Ctrl';if(k==='Shift') return t('kc_shift');if(k==='Alt'||k==='AltGraph') return 'Alt';if(k==='Meta') return KC_MAC?'⌘':'Win';if(k===' ') return t('kc_space');if(k==='Enter') return t('kc_enter');if(k==='Escape') return 'Esc';if(k==='Delete') return t('kc_del');if(k==='Backspace') return '⌫';if(k==='Tab') return 'Tab';if(k==='ArrowLeft') return '←';if(k==='ArrowRight') return '→';if(k==='ArrowUp') return '↑';if(k==='ArrowDown') return '↓';if(k==='CapsLock'||k==='Dead'||k==='Unidentified'||k==='ContextMenu') return null;return k.length===1?k.toUpperCase():k;}
 function kcDraw(){if(!KC.el){const d=document.createElement('div');d.id='keycast';const st=document.createElement('style');st.textContent='#keycast{position:absolute;left:12px;z-index:22;display:flex;align-items:center;gap:6px;pointer-events:none}#keycast b{min-width:38px;height:38px;padding:0 12px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:var(--panel);color:var(--txt);border:1.5px solid var(--acc);border-bottom-width:5px;font:700 16px system-ui,sans-serif;box-shadow:0 5px 16px rgba(0,0,0,.35);animation:kcpop .09s ease-out}#keycast i{font-style:normal;font-weight:700;color:var(--txt);opacity:.7}@keyframes kcpop{from{transform:translateY(-3px) scale(.92)}to{transform:none}}';document.head.appendChild(st);($('#view')||document.body).appendChild(d);KC.el=d;}
- const el=KC.el,V=[...KC.m.values()];if(!V.length||S.keycast===false){el.style.display='none';el._h='';return;}const ord=x=>x==='Ctrl'?0:x==='Alt'?1:x==='⌘'?2:x===t('kc_shift')?3:4;V.sort((a,b)=>ord(a)-ord(b));const h=V.map(x=>`<b>${x}</b>`).join('<i>+</i>');if(el._h!==h){el._h=h;el.innerHTML=h;}el.style.display='flex';
+ const el=KC.el,V=[...KC.m.values()];if(!V.length||S.keycast===false){el.style.display='none';el._h='';return;}const ord=x=>x==='Ctrl'?0:x==='Alt'?1:(x==='⌘'||x==='Win')?2:x===t('kc_shift')?3:4;V.sort((a,b)=>ord(a)-ord(b));const h=V.map(x=>`<b>${x}</b>`).join('<i>+</i>');if(el._h!==h){el._h=h;el.innerHTML=h;}el.style.display='flex';
  try{const v=$('#view').getBoundingClientRect(),c=document.querySelector('.stcard'),cb=c&&c.offsetParent?c.getBoundingClientRect():null;el.style.bottom=((cb?v.bottom-cb.top:0)+10)+'px';}catch(x){el.style.bottom='70px';}}
 /* algunos navegadores y extensiones (autorrelleno) lanzan eventos de teclado sin tecla: se paran aquí para que no rompan nada */
 for(const ev of ['keydown','keyup','keypress']) addEventListener(ev,e=>{if(typeof e.key!=='string') e.stopImmediatePropagation();},true);
@@ -28528,19 +28528,29 @@ function qvKeepScale(fn,args){let r0=null;try{r0=qvRects();}catch(e){}const out=
    Mitad izquierda: alzado y perfil arriba (lado a lado), la planta debajo con el ancho de los dos y alineada con el alzado.
    Mitad derecha: el visor en perspectiva entero. Misma escala en las tres vistas diédricas. */
 Object.assign(L,{qv_go2:['<b>Diédrico y perspectiva</b> <kbd>Mayús+X</kbd><br>Alzado y perfil arriba a la izquierda, la planta debajo alineada con el alzado, y el visor en perspectiva en la mitad derecha.','<b>Dièdric i perspectiva</b> <kbd>Maj+X</kbd><br>Alçat i perfil dalt a l’esquerra, la planta davall alineada amb l’alçat, i el visor en perspectiva a la meitat dreta.','<b>Orthographic and perspective</b> <kbd>Shift+X</kbd><br>Front and side views top left, the top view below lined up with the front view, and the perspective viewer on the right half.'],
- qv_k_shx:['diédrico a la izquierda y perspectiva a la derecha','dièdric a l’esquerra i perspectiva a la dreta','orthographic views left, perspective right']});
-QV.lay='q';QV.layA='q';
-{const r0=qvRects;qvRects=function(){if(QV.lay!=='d'||QV.mob) return r0.apply(this,arguments);const A=QV.area||qvArea(),Lw=Math.round(A.w/2),fw=Math.round(Lw/2),th=Math.round(A.h/2);
+ qv_k_shx:['diédrico a la izquierda y perspectiva a la derecha','dièdric a l’esquerra i perspectiva a la dreta','orthographic views left, perspective right'],
+ qv_sc_tt_d:['<b>Cruce de las vistas</b><br>Arrástralo: a izquierda o derecha, más sitio para el diédrico o la perspectiva; arriba o abajo, para alzado y perfil o la planta. La escala no cambia.<br><kbd>doble clic</kbd> vuelve a la mitad','<b>Encreuament de les vistes</b><br>Arrossega’l: a esquerra o dreta, més lloc per al dièdric o la perspectiva; amunt o avall, per a alçat i perfil o la planta. L’escala no canvia.<br><kbd>doble clic</kbd> torna a la meitat','<b>Views crossing</b><br>Drag it: left or right gives more room to the orthographic views or the perspective; up or down, to front and side or the top view. The scale stays the same.<br><kbd>double click</kbd> back to half']});
+QV.lay='q';QV.layA='q';QV.dx=0.5;QV.dy=0.5;try{if(Array.isArray(S.qvSplitD)&&S.qvSplitD.length===2){QV.dx=+S.qvSplitD[0]||0.5;QV.dy=+S.qvSplitD[1]||0.5;}}catch(e){}
+const QV_LIMD=[[0.22,0.8],[0.15,0.85]];
+{const r0=qvRects;qvRects=function(){if(QV.lay!=='d'||QV.mob) return r0.apply(this,arguments);const A=QV.area||qvArea(),Lw=Math.round(A.w*QV.dx),fw=Math.round(Lw/2),th=Math.round(A.h*QV.dy);
  return [{x:A.x,y:A.y,w:fw,h:th},{x:A.x+fw,y:A.y,w:Lw-fw,h:th},{x:A.x,y:A.y+th,w:Lw,h:A.h-th},{x:A.x+Lw,y:A.y,w:A.w-Lw,h:A.h}];};}
 /* la planta, desplazada para que su eje X caiga bajo el del alzado */
 function qvDieAlign(){try{if(QV.lay!=='d'||QV.mob||!QV.st||!QV.st.top||!QV.st.front) return;const rs=qvRects(),rF=rs[0],rT=rs[2],st=QV.st.top,f=QV.st.front;
  const sc=rT.h/st.vh,dpx=(rT.x+rT.w/2)-(rF.x+rF.w/2),Rt=new V3(1,0,0).applyQuaternion(qvQ('top')),Rf=new V3(1,0,0).applyQuaternion(qvQ('front'));
  const want=f.t.dot(Rf)+dpx/sc;st.t.addScaledVector(Rt,want-st.t.dot(Rt));D();}catch(e){}}
-{const a0=qvAlign;qvAlign=function(){const o=a0.apply(this,arguments);qvDieAlign();return o;};}
+{const a0=qvAlign;qvAlign=function(){if(QV.lay==='d'){QV.dx=QV.dy=0.5;try{S.qvSplitD=[0.5,0.5];saveS();}catch(e){}}const o=a0.apply(this,arguments);qvDieAlign();return o;};}
 {const f0=qvFit;qvFit=function(k){const o=f0.apply(this,arguments);if(k==='top') qvDieAlign();return o;};}
 /* en esta distribución no hay líneas ni cruce que arrastrar */
-{const p0=qvSplitPlace;qvSplitPlace=function(){const o=p0.apply(this,arguments);try{const el=QV.el;if(el){const d=QV.lay==='d'&&!QV.mob?'none':'';for(const c of ['.qsv','.qsh','.qsc']){const x=el.querySelector(c);if(x&&x.style.display!==d) x.style.display=d;}}}catch(e){}return o;};}
-{const d0=qvSplitDown;qvSplitDown=function(){if(QV.lay==='d') return false;return d0.apply(this,arguments);};}
+/* en esta distribución: la línea vertical separa diédrico y perspectiva (de arriba abajo); la horizontal, alzado y perfil de la planta (solo en la mitad izquierda); la bolita, donde se cruzan */
+{const p0=qvSplitPlace;qvSplitPlace=function(){const o=p0.apply(this,arguments);try{const el=QV.el;if(el&&QV.lay==='d'&&!QV.mob){const A=QV.area||qvArea(),rs=qvRects(),x=rs[3].x,y=rs[2].y,sv=el.querySelector('.qsv'),sh=el.querySelector('.qsh'),sc=el.querySelector('.qsc');
+  if(sv) Object.assign(sv.style,{left:x+'px',top:A.y+'px',height:A.h+'px'});if(sh) Object.assign(sh.style,{top:y+'px',left:A.x+'px',width:(x-A.x)+'px'});if(sc) Object.assign(sc.style,{left:x+'px',top:y+'px'});}
+  const sc2=el&&el.querySelector('.qsc');if(sc2){const tt=t(QV.lay==='d'&&!QV.mob?'qv_sc_tt_d':'qv_sc_tt');if(sc2.dataset.tipText!==tt) sc2.dataset.tipText=tt;}}catch(e){}return o;};}
+{const d0=qvSplitDown;qvSplitDown=function(e,el){if(QV.lay!=='d') return d0.apply(this,arguments);const h=e.target.closest('[data-qs]');if(!h) return false;e.preventDefault();e.stopPropagation();const now=performance.now(),kd=h.dataset.qs;
+ if(QV.sDbl&&QV.sDbl.k===kd&&now-QV.sDbl.t<380){QV.sDbl=null;qvKeepScale(()=>{if(kd!=='h') QV.dx=0.5;if(kd!=='v') QV.dy=0.5;},[]);try{S.qvSplitD=[QV.dx,QV.dy];saveS();}catch(x){}try{snd();}catch(x){}qvLayout();qvDieAlign();D();return true;}
+ QV.sDbl={k:kd,t:now};QV.split={k:kd,h,d:1};h.classList.add('on');el.classList.add('splitting');try{el.setPointerCapture(e.pointerId);}catch(x){}return true;};}
+{const m0=qvSplitMove;qvSplitMove=function(e){const s=QV.split;if(!s||!s.d) return m0.apply(this,arguments);const A=QV.area||qvArea(),r0=cv.getBoundingClientRect(),x=e.clientX-r0.left,y=e.clientY-r0.top,cl=(v,L)=>Math.max(L[0],Math.min(L[1],v));
+ qvKeepScale(()=>{if(s.k!=='h') QV.dx=cl((x-A.x)/Math.max(1,A.w),QV_LIMD[0]);if(s.k!=='v') QV.dy=cl((y-A.y)/Math.max(1,A.h),QV_LIMD[1]);},[]);qvLayout();qvDieAlign();D();return true;};}
+{const u0=qvSplitUp;qvSplitUp=function(){const s=QV.split,o=u0.apply(this,arguments);if(s&&s.d){try{S.qvSplitD=[QV.dx,QV.dy];saveS();}catch(x){}}return o;};}
 function qvGoLay(l){const ch=QV.layA!==l;QV.lay=l;if(!QV.on) qvToggle(true);if(!QV.on) return;if(ch){QV.layA=l;try{qvLayout();}catch(e){}qvAlign();}try{qvLayout();}catch(e){}D();}
 /* X: abre las cuatro vistas o vuelve a una vista · Mayús+X: abre (o pasa a) diédrico y perspectiva; si ya está, vuelve a una vista */
 function qvKeyX(e){if(e&&e.shiftKey){if(QV.on&&QV.lay==='d') qvToggle(false);else qvGoLay('d');return;}if(QV.on) qvToggle(false);else qvGoLay('q');}
@@ -28601,6 +28611,32 @@ function mwGLVec(){const st=MEC.st,svg=MWV.svg,cvw=MW.el&&MW.el.querySelector('.
 #mwb .mwsvg.gl .pt{fill-opacity:0!important;stroke-opacity:0;stroke-width:1.6;filter:none!important}
 #mwb .mwsvg.gl .pt:hover{fill:#ffffff!important;fill-opacity:.1!important;stroke-opacity:.95}
 #mwb .mwsvg.gl .pt.on{fill:#ff8a2a!important;fill-opacity:.2!important;stroke-opacity:1;stroke-width:2.4;filter:drop-shadow(0 0 3px rgba(255,138,42,.6))!important}`;document.head.appendChild(st);})();
+/* v0.166.98 · con las cuatro vistas (o diédrico y perspectiva) abiertas, la capa de las vistas (fija, por encima de todo el programa)
+   tapaba la pestaña que oculta la barra PRO: se veía pero no se podía pulsar. Encima de cada pestaña se pone un «puente» invisible
+   dentro de la capa de las vistas que le pasa el clic y su leyenda. Los botones de las vistas pegadas a la izquierda se apartan un poco. */
+function qvTabProxy(){const el=QV.el;if(!el||!QV.on) return;const qr=el.getBoundingClientRect(),tabs=[...document.querySelectorAll('#ltb .ltgl')];let px=[...el.querySelectorAll('.qtabpx')];
+ tabs.forEach((b,k)=>{const r=b.getBoundingClientRect(),vis=r.width>4&&r.height>4&&r.right>qr.left&&getComputedStyle(b).visibility!=='hidden'&&b.offsetParent;let p=px[k];
+  if(!p){p=document.createElement('div');p.className='qtabpx';p.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();});p.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();const t2=p._t;if(t2) t2.click();setTimeout(()=>{try{qvTabProxy();}catch(x){}},260);});el.appendChild(p);px[k]=p;}
+  p._t=b;p.style.display=vis?'':'none';if(vis){Object.assign(p.style,{left:(r.left-qr.left)+'px',top:(r.top-qr.top)+'px',width:r.width+'px',height:r.height+'px'});const tt=b.dataset.tipText||b.getAttribute('title')||'';if(p.dataset.tipText!==tt) p.dataset.tipText=tt;}});
+ for(let k=tabs.length;k<px.length;k++) px[k].remove();}
+{const l0=qvLayout;qvLayout=function(){const o=l0.apply(this,arguments);try{const el=QV.el;if(el){const A=QV.area||qvArea(),rs=qvRects();el.querySelectorAll('.qp').forEach((p,i)=>{const f=!!rs[i]&&rs[i].x<=A.x+1&&!QV.mob;if(p.classList.contains('lft')!==f) p.classList.toggle('lft',f);});}qvTabProxy();}catch(e){}return o;};}
+setInterval(()=>{try{if(QV.on) qvTabProxy();}catch(e){}},400);
+(()=>{const st=document.createElement('style');st.textContent=`#qv .qtabpx{position:absolute;z-index:6;cursor:pointer;background:transparent}
+#qv .qp.lft .qbt{left:18px}`;document.head.appendChild(st);})();
+/* v0.166.98 · el sistema se queda a veces la tecla al soltarla (Win+Mayús+S para recortar, Alt+Tab…): al mover el ratón se comprueba qué
+   modificadores siguen pulsados de verdad y se quitan del rótulo los que no */
+{let kcT=0;const MOD={ControlLeft:'ctrlKey',ControlRight:'ctrlKey',ShiftLeft:'shiftKey',ShiftRight:'shiftKey',AltLeft:'altKey',AltRight:'altKey',MetaLeft:'metaKey',MetaRight:'metaKey',OSLeft:'metaKey',OSRight:'metaKey',Control:'ctrlKey',Shift:'shiftKey',Alt:'altKey',Meta:'metaKey'};
+ const prune=e=>{if(!KC.m.size) return;const n=performance.now();if(n-kcT<120) return;kcT=n;let ch=false,modLost=false;for(const [c] of [...KC.m]){const f=MOD[c];if(f&&!e[f]){KC.m.delete(c);ch=true;if(f==='metaKey') modLost=true;}}
+  if(modLost){for(const [c,l] of [...KC.m]) if(!MOD[c]&&l.length===1){KC.m.delete(c);ch=true;}}if(ch) try{kcDraw();}catch(x){}};
+ addEventListener('pointermove',prune,true);addEventListener('pointerdown',prune,true);}
+/* v0.166.98 · los cuatro botones de diagnóstico del profesor (y el medidor de fotogramas) pasan de abajo a la izquierda —donde los tapaban
+   el rótulo de teclas y otros carteles— a arriba a la derecha, justo debajo del cartel de la proyección */
+function diagPlace(){const r=document.getElementById('diagRow'),view=document.getElementById('view');if(!r||!view) return;const v=view.getBoundingClientRect();let bot=v.top+10,right=null;
+ for(const id of ['projbadge','viewbadge']){const b=document.getElementById(id);if(!b||!b.offsetParent) continue;const cs=getComputedStyle(b);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<0.05) continue;const q=b.getBoundingClientRect();if(q.width<30||q.height<8) continue;if(q.bottom+6>bot) bot=q.bottom+6;if(right==null) right=v.right-q.right;}
+ if(right==null) right=12;const set=(el,k,val)=>{if(el.style.getPropertyValue(k)!==val||el.style.getPropertyPriority(k)!=='important') el.style.setProperty(k,val,'important');};
+ set(r,'top',Math.round(bot-v.top)+'px');set(r,'bottom','auto');set(r,'left','auto');set(r,'right',Math.round(right)+'px');
+ const f=document.getElementById('fpsMeter');if(f&&f.parentNode===view){const rr=r.getBoundingClientRect();set(f,'top',Math.round(rr.bottom-v.top+6)+'px');set(f,'bottom','auto');set(f,'left','auto');set(f,'right',Math.round(right)+'px');}}
+setInterval(()=>{try{diagPlace();}catch(e){}},300);setTimeout(()=>{try{diagPlace();}catch(e){}},200);
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
