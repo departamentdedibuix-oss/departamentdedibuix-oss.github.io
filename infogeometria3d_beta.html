@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.29-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.30-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.29 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.30 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.29', APP='infoGEOMETRIA3D';
+const VERSION='0.167.30', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8381,7 +8381,7 @@ function toolOpts(){const T=Tools.cur,tl=App.tool,o=[];if(App.mode!=='edit') ret
  if(tl==='cutpl'||tl==='section'){if(T.O) axes(T.ax,null,t('o_plane'));if(tl==='cutpl'&&T.pl) o.push({k:'↓',l:t('o_side'),fn:key('ArrowDown'),tip:t('o_tt_side')});}
  if(tl==='arrp') axes(T.axis,null,t('o_axis'));if(tl==='secplane'){const ln=T.axLock&&T.lockN?T.lockN:null;axes(ln?(Math.abs(ln.x)>.99?'x':Math.abs(ln.y)>.99?'y':Math.abs(ln.z)>.99?'z':null):null,null,t('o_plane'));o.push({k:'↓',l:t('sec_flip'),fn:key('ArrowDown'),tip:t('sec_flip_tt')});info('Mayús',t('o_sec_lock'));}
  if(tl==='xtaper'||tl==='xtwist') xtOpts(T,tl,o);
- if(tl==='arrpath'){tog('D',t('o_apmode'),T.mode==='d',key('d'),t('o_tt_apmode'));tog('↓',t('o_follow'),T.follow,key('ArrowDown'),t('o_tt_follow'));tog('V',t('o_apup'),!!T.up,key('v'),t('o_tt_apup'));}
+ if(tl==='arrpath'){tog('D',t('o_apmode'),T.mode==='d',key('d'),t('o_tt_apmode'));tog('↓',t('o_follow'),T.follow,key('ArrowDown'),t('o_tt_follow'));tog('V',t('o_apup'),!!T.upr,key('v'),t('o_tt_apup'));}
  if(tl==='ffd'&&T.g){axes(T.ax,null,t('o_axis'));}if(tl==='ffd'&&T.O&&!T.g){info('Ctrl',t('o_ffd_add'));info(t('o_win'),t('o_ffd_win'));info('Ctrl+Z',t('o_ffd_undo'));info('Enter',t('o_finish'));}
  if(tl==='fillet'||tl==='chamfer'||tl==='offset') info(t('o_dbl'),t('o_repeat'));
  if(tl==='offset') info('Ctrl',t('o_chain'));
@@ -29760,10 +29760,11 @@ Object.assign(L,{
  ap_tt_follow:['<b>Siguen el camino</b><br>Cada copia gira con la curva. Apagado: todas miran igual que la pieza.','<b>Seguixen el camí</b><br>Cada còpia gira amb la corba. Apagat: totes miren igual que la peça.','<b>Follow the path</b><br>Each copy turns with the curve. Off: all keep the piece\'s orientation.'],
  ap_tt_up:['<b>Mantener vertical</b><br>Al seguir el camino solo giran en planta: no se inclinan en las subidas y bajadas.','<b>Mantindre vertical</b><br>En seguir el camí només giren en planta: no s\'inclinen en les pujades i baixades.','<b>Keep upright</b><br>When following the path they only turn in plan: no tilt on slopes.'],
  ap_tt_less:['Menos','Menys','Less'],ap_tt_more:['Más','Més','More'],
- ap_tt_nval:['<b>Copias</b> en total, contando la pieza. También se puede escribir en Medidas.','<b>Còpies</b> en total, comptant la peça. També es pot escriure en Mesures.','Total <b>copies</b>, including the piece. You can also type it in Measures.'],
- ap_tt_dval:['<b>Distancia entre copias</b>. También se puede escribir en Medidas (300, 30cm, 0,3m).','<b>Distància entre còpies</b>. També es pot escriure en Mesures (300, 30cm, 0,3m).','<b>Distance between copies</b>. You can also type it in Measures (300, 30cm, 0.3m).'],
+ ap_tt_nval:['<b>Copias</b> en total, contando la pieza. Haz clic y escribe el número (por ejemplo 120) e Intro.','<b>Còpies</b> en total, comptant la peça. També es pot escriure en Mesures.','Total <b>copies</b>, including the piece. You can also type it in Measures.'],
+ ap_tt_dval:['<b>Distancia entre copias</b>. Haz clic y escríbela (300, 30cm, 0,3m) e Intro.','<b>Distància entre còpies</b>. També es pot escriure en Mesures (300, 30cm, 0,3m).','<b>Distance between copies</b>. You can also type it in Measures (300, 30cm, 0.3m).'],
  ap_tt_len:['Longitud del camino','Longitud del camí','Path length'],
  ap_tt_ok:['<b>Aplicar</b> y terminar','<b>Aplicar</b> i acabar','<b>Apply</b> and finish'],
+ ap_badval:['Valor no válido: escribe un número de copias (2 a 500) o una distancia','Valor no vàlid: escriu un nombre de còpies (2 a 500) o una distància','Invalid value: type a number of copies (2 to 500) or a distance'],
  ap_n:['copias','còpies','copies'],ap_every:['cada','cada','every'],
  ap_mode_n:['Por número de copias','Per nombre de còpies','By number of copies'],ap_mode_d:['Por distancia','Per distància','By distance'],
  ap_up_on:['Mantener vertical: sí','Mantindre vertical: sí','Keep upright: on'],ap_up_off:['Mantener vertical: no','Mantindre vertical: no','Keep upright: off'],
@@ -29771,11 +29772,11 @@ Object.assign(L,{
  o_apup:['Vertical','Vertical','Upright'],o_tt_apup:['<b>Mantener vertical</b> <kbd>V</kbd><br>Solo giran en planta.','<b>Mantindre vertical</b> <kbd>V</kbd>','<b>Keep upright</b> <kbd>V</kbd>'],
  h_arrpath2:['Matriz por camino: ajusta en su barra · número de copias o distancia en Medidas · D número/distancia · ↓ seguir el camino · V vertical · Intro: aplicar','Matriu per camí: ajusta en la seua barra · nombre de còpies o distància en Mesures · D nombre/distància · ↓ seguir el camí · V vertical · Intro: aplicar','Path array: adjust in its bar · copies or distance in Measures · D number/distance · ↓ follow path · V upright · Enter: apply'],
  tt_arrpath:['<b>Matriz a lo largo de un camino</b><br>Repite una pieza a lo largo de una línea o curva (por ejemplo, fichas de dominó sobre una spline). Clic en la pieza, clic en el camino y ajusta en su barra: número de copias o distancia entre ellas, seguir el camino y mantener vertical. Intro: aplicar.','<b>Matriu al llarg d\'un camí</b><br>Repetix una peça al llarg d\'una línia o corba (per exemple, fitxes de dòmino sobre una spline). Clic en la peça, clic en el camí i ajusta en la seua barra: nombre de còpies o distància, seguir el camí i mantindre vertical. Intro: aplicar.','<b>Path array</b><br>Repeats a piece along a line or curve (e.g. dominoes on a spline). Click the piece, click the path and adjust in its bar: number of copies or spacing, follow the path and keep upright. Enter: apply.']});
-{const AP=Tools.list.arrpath;Object.assign(AP,{mode:'n',dist:0,up:false,
+{const AP=Tools.list.arrpath;Object.assign(AP,{mode:'n',dist:0,upr:false,
  len(){if(!this.path) return 0;const P2=this.path.pts,N=P2.length,segs=this.path.closed?N:N-1;let Lt=0;for(let i=0;i<segs;i++) Lt+=P2[i].distanceTo(P2[(i+1)%N]);return Lt;},
  defDist(){const Lt=this.len();if(Lt>0) return Math.max(1,Math.round(Lt/Math.max(1,(this.path.closed?this.n:this.n-1))));const b=PROU.box();return b?Math.max(10,Math.round(b.getSize(new V3()).length()*0.8)):300;},
  ms(){const P2=this.path.pts,cl=this.path.closed,N=P2.length,segs=cl?N:N-1,len=[],T=[];let Lt=0;for(let i=0;i<segs;i++){const a=P2[i],b=P2[(i+1)%N],l=a.distanceTo(b);len.push(l);Lt+=l;T.push(l>1e-9?b.clone().sub(a).multiplyScalar(1/l):(T[i-1]||new V3(1,0,0)).clone());}if(Lt<1) return [];
-  let Rs;if(this.up){/* solo el giro en planta (eje Z) */Rs=[];let a0=null,prev=0,acc=0;for(let i=0;i<segs;i++){const h=Math.hypot(T[i].x,T[i].y);let a=h>1e-6?Math.atan2(T[i].y,T[i].x):null;if(a==null){Rs.push(MX.R(AXES.z,acc));continue;}if(a0==null){a0=a;prev=a;}let d=a-prev;while(d>Math.PI) d-=2*Math.PI;while(d<-Math.PI) d+=2*Math.PI;acc+=d;prev=a;Rs.push(MX.R(AXES.z,acc));}}
+  let Rs;if(this.upr){/* solo el giro en planta (eje Z) */Rs=[];let a0=null,prev=0,acc=0;for(let i=0;i<segs;i++){const h=Math.hypot(T[i].x,T[i].y);let a=h>1e-6?Math.atan2(T[i].y,T[i].x):null;if(a==null){Rs.push(MX.R(AXES.z,acc));continue;}if(a0==null){a0=a;prev=a;}let d=a-prev;while(d>Math.PI) d-=2*Math.PI;while(d<-Math.PI) d+=2*Math.PI;acc+=d;prev=a;Rs.push(MX.R(AXES.z,acc));}}
   else{Rs=[MX.I()];for(let i=1;i<segs;i++){const a=T[i-1],b=T[i],ax=new V3().crossVectors(a,b),sn=ax.length(),cs=clamp(a.dot(b),-1,1);let R=MX.I();if(sn>1e-9) R=MX.R(ax.normalize(),Math.atan2(sn,cs));else if(cs<0){const {u}=basis(a);R=MX.R(u,Math.PI);}Rs.push(MX.mul(R,Rs[i-1]));}}
   const tol=Math.max(1e-6,Lt*1e-5),at=s=>{let i=0;while(i<segs-1&&s>=len[i]-tol){s-=len[i];i++;}const a=P2[i],b=P2[(i+1)%N],k=len[i]>1e-9?clamp(s/len[i],0,1):0;return {p:a.clone().lerp(b,k),i};};
   const ss=[];if(this.mode==='d'){const d=Math.max(1,this.dist||this.defDist());for(let k=1;k<600;k++){const s=d*k;if(s>Lt+tol||(cl&&s>Lt-tol)) break;ss.push(s);}}
@@ -29784,7 +29785,7 @@ Object.assign(L,{
  setMode(md){if(md===this.mode) return;if(md==='d') this.dist=this.dist||this.defDist();else if(this.path){/* al volver a número: las copias que había con esa distancia */const c=this.ms().length+1;if(c>=2) this.n=Math.min(500,c);}this.mode=md;this._lk='';this.show();try{const lb=document.getElementById('vcbLbl');if(lb) lb.textContent=t(this.vcbKey);}catch(e){}toast(t(md==='d'?'ap_mode_d':'ap_mode_n'));},
  step(dir){if(this.mode==='d'){const d=this.dist||this.defDist(),st=d>=1000?100:d>=200?10:d>=50?5:1;this.dist=Math.max(1,Math.round((d+dir*st)/st)*st);}else this.n=clamp(this.n+dir,2,500);this._lk='';this.show();},
  key(k){const K=String(k),Lk=K.toLowerCase();if(K==='ArrowDown'){this.follow=!this.follow;this._lk='';this.show();toast(t(this.follow?'i_follow':'i_nofollow'));return true;}
-  if(Lk==='d'){this.setMode(this.mode==='d'?'n':'d');return true;}if(Lk==='v'){this.up=!this.up;this._lk='';this.show();toast(t(this.up?'ap_up_on':'ap_up_off'));return true;}
+  if(Lk==='d'){this.setMode(this.mode==='d'?'n':'d');return true;}if(Lk==='v'){this.upr=!this.upr;this._lk='';this.show();toast(t(this.upr?'ap_up_on':'ap_up_off'));return true;}
   if(K==='+'||K==='-'){if(!this.path) return false;this.step(K==='+'?1:-1);return true;}return false;},
  vcb(txt){const s=String(txt).trim();if(this.mode==='d'){const mm=s.match(/^(\d+(?:[.,]\d+)?)\s*(mm|cm|m)?$/i);if(!mm) return false;let v=+mm[1].replace(',','.');const u=(mm[2]||'mm').toLowerCase();v*=u==='m'?1000:u==='cm'?10:1;if(!(v>=1)) return false;this.dist=v;this._lk='';this.show();return true;}
   const n=PROU.count(s);if(n==null||n<2||n>500) return false;this.n=n;this._lk='';this.show();return true;},
@@ -29798,14 +29799,14 @@ Object.assign(L,{
  const I={obj:SV('<path d="M7 9l5-3 5 3v6l-5 3-5-3z"/><path d="M7 9l5 3 5-3M12 12v6"/>'),
   path:SV('<path d="M3.5 18.5C8 18.5 9 6 13.5 6S18 13 20.5 13" stroke-dasharray="2.2 2"/><circle cx="3.5" cy="18.5" r="1.6" fill="#ff9127" stroke="none"/>'),
   n:'<svg viewBox="0 0 24 24"><path d="M3 18C8 18 9 8 21 8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.8 1.8"/><rect x="2" y="14.5" width="4.5" height="4.5" rx=".8" fill="currentColor"/><rect x="9.6" y="9.6" width="4.5" height="4.5" rx=".8" fill="currentColor"/><rect x="17.2" y="5.8" width="4.5" height="4.5" rx=".8" fill="currentColor"/><text x="12" y="23.4" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="6.5" fill="#ff9127">1·2·3</text></svg>',
-  d:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="4.2" height="11" rx=".8" fill="currentColor"/><rect x="16.8" y="3" width="4.2" height="11" rx=".8" fill="currentColor"/><path d="M5.1 17v4.5M18.9 17v4.5M5.6 19.25h12.8" fill="none" stroke="#ff9127" stroke-width="1.8" stroke-linecap="round"/><path d="M5.4 19.25l3.4-2.3v4.6zM18.6 19.25l-3.4-2.3v4.6z" fill="#ff9127"/></svg>',
+  d:SV('<rect x="3.5" y="3" width="3.6" height="11" rx=".6"/><rect x="16.9" y="3" width="3.6" height="11" rx=".6"/><path d="M5.3 17v4M18.7 17v4M5.3 19h13.4" stroke-width="1.5"/><path d="M7.6 17.3L5.6 19l2 1.7M16.4 17.3l2 1.7-2 1.7" stroke-width="1.5"/>'),
   follow:SV('<path d="M3.5 19C9 19 10 7 20.5 7" stroke-dasharray="2 2" stroke-width="1.3"/><rect x="4" y="12.5" width="4.5" height="4.5" rx=".7" transform="rotate(-25 6.2 14.7)"/><rect x="14" y="5" width="4.5" height="4.5" rx=".7" transform="rotate(-12 16.2 7.2)"/>'),
   up:SV('<path d="M12 17V4.5M8.5 8l3.5-3.5L15.5 8"/><path d="M3.5 20.5l17-4" stroke="#ff9127" stroke-width="2.2"/>'),
   less:SV('<path d="M5 12h14" stroke-width="2.4"/>'),more:SV('<path d="M5 12h14M12 5v14" stroke-width="2.4"/>'),
   ok:SV('<path d="M4.5 12.5l5 5 10-11" stroke-width="2.4"/>'),esc:SV('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke-width="2.2"/>'),
   grip:'<svg viewBox="0 0 10 24" fill="currentColor"><circle cx="3" cy="6" r="1.4"/><circle cx="7" cy="6" r="1.4"/><circle cx="3" cy="12" r="1.4"/><circle cx="7" cy="12" r="1.4"/><circle cx="3" cy="18" r="1.4"/><circle cx="7" cy="18" r="1.4"/></svg>'};
  {const vs=[...document.querySelectorAll('style')].find(x=>x.textContent.includes('#vorBar{'));if(vs){const st=document.createElement('style');st.textContent=vs.textContent.split('#vorBar').join('#apBar');document.head.appendChild(st);}}
- {const st=document.createElement('style');st.textContent='#apBar .pbrows{display:flex;flex-direction:column;gap:calc(2px*var(--uiz,1))}#apBar .pbrow{display:flex;align-items:center;flex-wrap:wrap;gap:calc(2px*var(--uiz,1))}#apBar.two{align-items:stretch}#apBar.two>.grip{height:auto;align-self:stretch}#apBar button.ok2{position:relative}#apBar button.ok2::after{content:"";position:absolute;right:3px;bottom:3px;width:7px;height:7px;border-radius:50%;background:#ff9127}';document.head.appendChild(st);}
+ {const st=document.createElement('style');st.textContent='#apBar .pbrows{display:flex;flex-direction:column;gap:calc(2px*var(--uiz,1))}#apBar .pbrow{display:flex;align-items:center;flex-wrap:wrap;gap:calc(2px*var(--uiz,1))}#apBar.two{align-items:stretch}#apBar.two>.grip{height:auto;align-self:stretch}#apBar input.apin{width:calc(84px*var(--uiz,1));height:calc(30px*var(--uiz,1));box-sizing:border-box;border-radius:7px;border:1px solid rgba(255,145,39,.55);background:rgba(0,0,0,.28);color:inherit;font:700 calc(15px*var(--uiz,1)) system-ui,sans-serif;text-align:center;padding:0 6px;outline:none;cursor:text}#apBar input.apin:focus{border-color:#ff9127;box-shadow:0 0 0 2px rgba(255,145,39,.28)}body.light #apBar input.apin{background:#fff}#apBar button.ok2{position:relative}#apBar button.ok2::after{content:"";position:absolute;right:3px;bottom:3px;width:7px;height:7px;border-radius:50%;background:#ff9127}';document.head.appendChild(st);}
  let bar=null,sig='',mv=false;const T=()=>Tools.list.arrpath;
  const place=()=>{if(!bar) return;let x,y;if(S.apBarPos){x=S.apBarPos.x*innerWidth;y=S.apBarPos.y*innerHeight;}else{const cv=document.getElementById('cv'),r=cv?cv.getBoundingClientRect():{left:0,top:0};x=r.left+124;y=r.top+10;}
   {const cv=document.getElementById('cv'),cr=cv?cv.getBoundingClientRect():{right:innerWidth},tr=document.getElementById('tray');let R=cr.right;if(tr){const q=tr.getBoundingClientRect();if(q.width>0&&q.left>x+100) R=Math.min(R,q.left);}bar.style.maxWidth=Math.max(180,R-Math.max(4,x)-10)+'px';}
@@ -29816,13 +29817,13 @@ Object.assign(L,{
  const render=()=>{const o=T(),has=Sel.size()>0,grip=`<div class="grip" data-tip-text="${t('vb_grip')}">${I.grip}</div>`;
   const r1=B('obj','obj',t('ap_tt_obj'),false,has?'ok2':'')+B('path','path',t('ap_tt_path'),false,o.path?'ok2':'')+'<div class="sep"></div>'
    +B('n','n',tipK(t('ap_tt_n'),'D'),o.mode==='n')+B('d','d',tipK(t('ap_tt_d'),'D'),o.mode==='d')+'<div class="sep"></div>'
-   +B('f','follow',tipK(t('ap_tt_follow'),'↓'),o.follow)+B('v','up',tipK(t('ap_tt_up'),'V'),o.up)+'<div class="sep"></div>'
+   +B('f','follow',tipK(t('ap_tt_follow'),'↓'),o.follow)+B('v','up',tipK(t('ap_tt_up'),'V'),o.upr)+'<div class="sep"></div>'
    +(o.path?B('ok','ok',tipK(t('ap_tt_ok'),t('vb_enter'))):'')+B('esc','esc',tipK(t('vb_esc'),'Esc'));
   const r2=!has?`<div class="hint">${t('ap_pickobj')}</div>`:!o.path?`<div class="hint">${t('ap_pickpath')}</div>`:
-   B('-','less',tipK(t('ap_tt_less'),'−'))+`<div class="val" data-tip-text="${esc(t(o.mode==='d'?'ap_tt_dval':'ap_tt_nval'))}">${o.mode==='d'?fmtL(o.dist||o.defDist()):o.n+' '+t('ap_n')}</div>`+B('+','more',tipK(t('ap_tt_more'),'+'))
+   B('-','less',tipK(t('ap_tt_less'),'−'))+`<input class="apin" inputmode="decimal" autocomplete="off" spellcheck="false" value="${esc(o.mode==='d'?fmtL(o.dist||o.defDist()):String(o.n))}" data-tip-text="${esc(t(o.mode==='d'?'ap_tt_dval':'ap_tt_nval'))}">`+(o.mode==='d'?'':`<div class="val">${t('ap_n')}</div>`)+B('+','more',tipK(t('ap_tt_more'),'+'))
    +'<div class="sep"></div>'+`<div class="val" data-tip-text="${esc(t('ap_tt_len'))}">${o.mode==='d'?(o.ms().length+1)+' '+t('ap_n')+' · ':''}${fmtL(o.len())}</div>`;
   bar.classList.add('two');bar.innerHTML=grip+`<div class="pbrows"><div class="pbrow">${GRP(r1)}</div><div class="pbrow">${GRP(r2)}</div></div>`;place();};
- const sigOf=()=>{const o=T();return [lang,!!S.apBarPos,Sel.size()>0,!!o.path,o.path?o.path.pts.length:0,o.mode,o.n,o.dist,o.follow,o.up,getComputedStyle(document.documentElement).getPropertyValue('--uiz')].join('|');};
+ const sigOf=()=>{const o=T();return [lang,!!S.apBarPos,Sel.size()>0,!!o.path,o.path?o.path.pts.length:0,o.mode,o.n,o.dist,o.follow,o.upr,getComputedStyle(document.documentElement).getPropertyValue('--uiz')].join('|');};
  const kd=k=>{const tg=document.getElementById('cv')||document.body;try{tg.dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,bubbles:true,cancelable:true}));tg.dispatchEvent(new KeyboardEvent('keyup',{key:k,code:k,bubbles:true,cancelable:true}));}catch(x){}};
  const act=a=>{const o=T();if(a==='ok'){kd('Enter');return;}if(a==='esc'){kd('Escape');return;}
   if(a==='obj'){clearPreview();o.start();Sel.clear();try{setHint();}catch(x){}D();return;}
@@ -29835,8 +29836,15 @@ Object.assign(L,{
    const mvf=ev=>{const x=Math.max(4,Math.min(innerWidth-r.width-4,ev.clientX-ox)),y=Math.max(4,Math.min(innerHeight-r.height-4,ev.clientY-oy));bar.style.left=x+'px';bar.style.top=y+'px';mv=true;};
    const upf=()=>{g.removeEventListener('pointermove',mvf);g.removeEventListener('pointerup',upf);g.removeEventListener('pointercancel',upf);if(mv){const q=bar.getBoundingClientRect();S.apBarPos={x:q.left/innerWidth,y:q.top/innerHeight};try{saveS();}catch(x){}mv=false;sig='';tick();}};
    g.addEventListener('pointermove',mvf);g.addEventListener('pointerup',upf);g.addEventListener('pointercancel',upf);});
-  ['wheel','contextmenu'].forEach(ev=>bar.addEventListener(ev,e=>e.stopPropagation()));};
- const tick=()=>{try{if(App.tool!=='arrpath'){if(bar&&bar.style.display!=='none') bar.style.display='none';return;}if(!bar) mk();if(bar.style.display!=='flex'){bar.style.display='flex';sig='';}const s=sigOf();if(s!==sig){sig=s;render();}}catch(x){}};
+  ['wheel','contextmenu'].forEach(ev=>bar.addEventListener(ev,e=>e.stopPropagation()));
+  /* número de copias o distancia escritos a mano en la barra */
+  const apply=inp=>{const o=T(),v=String(inp.value).trim();if(!v||!o.path) {sig='';tick();return;}if(o.vcb(v)===false){toast(t('ap_badval'));}try{snd();}catch(x){}D();sig='';tick();};
+  bar.addEventListener('keydown',e=>{const inp=e.target.closest&&e.target.closest('input.apin');if(!inp) return;e.stopPropagation();if(e.key==='Enter'){e.preventDefault();apply(inp);inp.blur();}else if(e.key==='Escape'){e.preventDefault();inp.blur();sig='';tick();}},true);
+  bar.addEventListener('keyup',e=>{if(e.target.closest&&e.target.closest('input.apin')) e.stopPropagation();},true);
+  bar.addEventListener('focusout',e=>{const inp=e.target.closest&&e.target.closest('input.apin');if(inp&&inp.dataset.dirty) apply(inp);},true);
+  bar.addEventListener('input',e=>{const inp=e.target.closest&&e.target.closest('input.apin');if(inp) inp.dataset.dirty='1';});
+  bar.addEventListener('focusin',e=>{const inp=e.target.closest&&e.target.closest('input.apin');if(inp) setTimeout(()=>{try{inp.select();}catch(x){}},0);});};
+ const tick=()=>{try{if(App.tool!=='arrpath'){if(bar&&bar.style.display!=='none') bar.style.display='none';return;}if(!bar) mk();if(bar.style.display!=='flex'){bar.style.display='flex';sig='';}const s=sigOf();if(s!==sig){const ae=document.activeElement;if(ae&&ae.classList&&ae.classList.contains('apin')&&bar.contains(ae)) return;sig=s;render();}}catch(x){}};
  setInterval(tick,150);addEventListener('resize',()=>{if(bar&&bar.style.display==='flex') place();});window.__apBar=()=>bar;window.__apTick=tick;
 })();
 
