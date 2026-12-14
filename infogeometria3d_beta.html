@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.37-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.38-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.37 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.38 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.37', APP='infoGEOMETRIA3D';
+const VERSION='0.167.38', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -30028,7 +30028,7 @@ Object.assign(L,{phg_dom_fx:['Efectos del circuito','Efectes del circuit','Run f
 
 
 /* cristal de la torre del dominó: caras ocultas (solo se ven sus aristas), un velo azulado transparente encima y choque solo en la simulación */
-{const _ap=CMDS.phgame.apply;CMDS.phgame.apply=function(m,p){const r=_ap.apply(this,arguments);try{if(p.id==='dom'&&m.game&&m.game.tags&&m.game.tags.glass){for(const id of m.game.tags.glass){const ins=m.ins.get(id),d=ins&&m.defs.get(ins.def);if(d) for(const f of d.model.f.values()) f.hid=true;}}}catch(e){console.warn(e);}return r;};}
+{const _ap=CMDS.phgame.apply;CMDS.phgame.apply=function(m,p){const r=_ap.apply(this,arguments);try{if(p.id==='dom'&&m.game){/* piezas del dominó: cajas y bolas sin parámetros del Laboratorio 3D (no se editan con tiradores) */for(const id of m.game.ids||[]){const ins=m.ins.get(id),d=ins&&m.defs.get(ins.def);if(d&&d.lab) delete d.lab;}}if(p.id==='dom'&&m.game&&m.game.tags&&m.game.tags.glass){for(const id of m.game.tags.glass){const ins=m.ins.get(id),d=ins&&m.defs.get(ins.def);if(d) for(const f of d.model.f.values()) f.hid=true;}}}catch(e){console.warn(e);}return r;};}
 function domGlassTris(id){const m=App.model,ins=m.ins.get(id),d=ins&&m.defs.get(ins.def),T=[];if(!d) return T;for(const f of d.model.f.values()) for(const tr of triFace(d.model,f)) T.push(tr.map(p=>MX.ap(ins.m,p)));return T;}
 {const _s2=phX_start;phX_start=function(s,g){const r=_s2.apply(this,arguments);try{if(g&&g.id==='dom') for(const id of (g.tags&&g.tags.glass)||[]){const T=domGlassTris(id);if(T.length){const b=phStatic(T,0.6,0.3);const [mn,mx]=phBox(T);PH.fixB.push({b,mn,mx});}}}catch(e){console.warn(e);}return r;};}
 const DGL=new Map();
@@ -30059,6 +30059,10 @@ Object.assign(L,{ph_smat:['Los choques suenan a','Els xocs sonen a','Hits sound 
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-psm]');if(!b) return;e.preventDefault();e.stopPropagation();S.phSndMat=b.dataset.psm;try{saveS();}catch(x){}const k=S.phSndMat;try{phCsPlay(k==='auto'?'wood':k,0.7,2,0);}catch(x){}refreshTray(true);},true);
 {const _t=phSndTest;phSndTest=function(){const k=S.phSndMat||'auto';if(k==='auto') return _t.apply(this,arguments);[0,1,2].forEach(i=>setTimeout(()=>{try{phCsPlay(k,0.75-i*0.2,2-i*0.6,(i-1)*0.3);}catch(e){}},i*240));};}
 
+
+/* el confeti se acaba siempre, aunque la simulación esté en pausa o parada (antes podían quedarse puntos blancos fijos en la escena) */
+{let lastT=-1;setInterval(()=>{try{const c=PH.conf;if(!c){lastT=-1;return;}if(c.t===lastT) phConfStep(0.05);lastT=PH.conf?PH.conf.t:-1;}catch(e){}},50);}
+{const _cf=phConfetti;phConfetti=function(){try{phConfOff();}catch(e){}return _cf.apply(this,arguments);};}
 
 {const _gg=phGameGrab;phGameGrab=function(rec){const s=PH.gs;if(s&&s.id==='dom') return true;return _gg.apply(this,arguments);};}
 Object.assign(L,{phg_dom_k:['<kbd>Espacio</kbd> simular · <kbd>R</kbd> parar y volver a levantar las fichas · con la simulación en marcha, arrastra la bola o una ficha (Tirachinas o Mano) para lanzarla, frenarla o romper la cadena','<kbd>Espai</kbd> simular · <kbd>R</kbd> parar i tornar a alçar les fitxes · amb la simulació en marxa, arrossega la bola o una fitxa (Tirador o Mà) per a llançar-la, frenar-la o trencar la cadena','<kbd>Space</kbd> simulate · <kbd>R</kbd> stop and stand them up · while simulating, drag the ball or a piece (Slingshot or Hand) to throw it, stop it or break the chain']});
