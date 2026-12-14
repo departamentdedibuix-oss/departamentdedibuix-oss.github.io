@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.33-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.34-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.33 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.34 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.33', APP='infoGEOMETRIA3D';
+const VERSION='0.167.34', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -15749,7 +15749,7 @@ addEventListener('pointermove',e=>{const g=PH.grab;if(!g) return;g.x=e.clientX;g
 addEventListener('pointerup',e=>{const g=PH.grab;if(!g) return;if(g.mode==='hand'){phGrabEnd();return;}try{if(g.home) g.rec.o.position.copy(g.home);}catch(x){}PH.grab=null;phBand();const P=phPlaneHit(e,new V3(0,0,g.z),new V3(0,0,1));if(!P||!PH.w) return;const a=g.rec.o.position.clone().add(g.off),d=a.sub(P);d.z=0;let L=d.length()/1000;if(L<0.01) return;
  const sp=phSp(L),dir=d.normalize(),v=new V3(dir.x*sp,dir.y*sp,sp*0.55);phGameShot(g.rec,v);const A=PH.A,imp=new A.btVector3(v.x*g.rec.m,v.y*g.rec.m,v.z*g.rec.m);g.rec.b.activate(true);g.rec.b.applyCentralImpulse(imp);A.destroy(imp);snd();},true);
 addEventListener('keydown',e=>{if(!PH.run||e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')) return;const k=e.key;
- if((PH.veh||(PH.ship&&k!==' ')||(PH.gs&&PHX.has(PH.gs.id)&&PH.gs.id!=='run'&&k!=='Shift'&&(k!==' '||PH.gs.id==='tank')))&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Shift'].includes(k)){PH.freeCam=false;PH.keys[k]=true;e.preventDefault();e.stopImmediatePropagation();return;}
+ if((PH.veh||(PH.ship&&k!==' ')||(PH.gs&&PHX.has(PH.gs.id)&&PH.gs.id!=='run'&&PH.gs.id!=='dom'&&k!=='Shift'&&(k!==' '||PH.gs.id==='tank')))&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Shift'].includes(k)){PH.freeCam=false;PH.keys[k]=true;e.preventDefault();e.stopImmediatePropagation();return;}
  if((k==='e'||k==='E')&&PH.veh){e.preventDefault();e.stopImmediatePropagation();phUpright();return;}if(k===' '&&phGameKey(' ')){e.preventDefault();e.stopImmediatePropagation();return;}if(k===' '||k==='p'||k==='P'){e.preventDefault();e.stopImmediatePropagation();phPlay();}else if(k==='r'||k==='R'||k==='Escape'){e.preventDefault();e.stopImmediatePropagation();const gm=k!=='Escape'&&PH.gs&&PH.gs.id&&PH.gs.id!=='run';phStop(false);if(gm) setTimeout(phPlay,90);}else if(k==='.'){e.preventDefault();e.stopImmediatePropagation();phStepOnce();}},true);
 addEventListener('keyup',e=>{if(PH.keys[e.key]){PH.keys[e.key]=false;e.stopImmediatePropagation();}},true);
 /* escenario: un JSON de infoGEOMETRIA cargado como mundo fijo (no se mezcla con el modelo) */
@@ -29912,7 +29912,7 @@ document.addEventListener('change',e=>{const el=e.target;if(!(el.matches&&el.mat
 Object.assign(L,{
  phg_robot:['Arena de robots','Arena de robots','Robot arena'],phg_s_robot:['Robots','Robots','Robots'],phg_robot_d:['Tu robot, con física: campo de pruebas, duelo y torneo.','El teu robot, amb física: camp de proves, duel i torneig.','Your robot with physics: test field, duel and tournament.'],phg_robot_k:[' ',' ',' '],phg_robot_o:[' ',' ',' '],
  phg_dom:['Dominó','Dòmino','Dominoes'],phg_s_dom:['Dominó','Dòmino','Domino'],
- phg_dom_d:['Un circuito de fichas de dominó hecho al azar a partir de una semilla, siempre dentro de la rejilla: curvas, bifurcaciones, escaleras y fichas que crecen. Pulsa «Simular»: la bola baja por la rampa, empuja la primera ficha y empieza la cadena. ¿Caerán todas?','Un circuit de fitxes de dòmino fet a l\'atzar a partir d\'una llavor, sempre dins de la reixeta: corbes, bifurcacions, escales i fitxes que creixen. Prem «Simular»: la bola baixa per la rampa, empeny la primera fitxa i comença la cadena. Cauran totes?','A random domino run from a seed, always inside the grid: curves, forks, stairs and growing pieces. Press «Simulate»: the ball rolls down the ramp, pushes the first piece and the chain starts. Will they all fall?'],
+ phg_dom_d:['Un circuito de fichas de dominó hecho al azar a partir de una semilla, siempre dentro de la rejilla: curvas, bifurcaciones, escaleras y fichas que crecen. Pulsa «Simular»: la bola baja por la rampa, empuja la primera ficha y empieza la cadena. ¿Caerán todas? Al final de cada rama, un colofón: un castillo de bloques de colores que se viene abajo.','Un circuit de fitxes de dòmino fet a l\'atzar a partir d\'una llavor, sempre dins de la reixeta: corbes, bifurcacions, escales i fitxes que creixen. Prem «Simular»: la bola baixa per la rampa, empeny la primera fitxa i comença la cadena. Cauran totes?','A random domino run from a seed, always inside the grid: curves, forks, stairs and growing pieces. Press «Simulate»: the ball rolls down the ramp, pushes the first piece and the chain starts. Will they all fall?'],
  phg_dom_k:['<kbd>Espacio</kbd> simular · <kbd>R</kbd> parar y volver a levantar las fichas','<kbd>Espai</kbd> simular · <kbd>R</kbd> parar i tornar a alçar les fitxes','<kbd>Space</kbd> simulate · <kbd>R</kbd> stop and stand the pieces up again'],
  phg_dom_o:['Cada semilla da siempre el mismo circuito: apúntala si te gusta. Puedes mover, quitar o añadir fichas con las herramientas antes de simular (por ejemplo, con Matriz por camino sobre una spline). Usa el tiempo ×2, ×3 o ×4 si el circuito es largo.','Cada llavor dona sempre el mateix circuit: apunta-la si t\'agrada. Pots moure, llevar o afegir fitxes abans de simular. Usa el temps ×2, ×3 o ×4 si el circuit és llarg.','Each seed always gives the same run: note it down if you like it. You can move, remove or add pieces before simulating. Use time ×2, ×3 or ×4 for long runs.'],
  phg_dom_seed:['Semilla','Llavor','Seed'],phg_dom_seed_tt:['Número de la semilla: cada número da un circuito distinto, y siempre el mismo. Escríbelo y pulsa Intro.','Número de la llavor: cada número dona un circuit distint, i sempre el mateix.','Seed number: each number gives a different run, always the same one.'],
@@ -29929,57 +29929,101 @@ PHGAMES.splice(PHGAMES.indexOf('cadena')+1,0,'dom');PHX.add('dom');
 PHG_TH.dom=(()=>{const W='#e9ecef',R='#e5493f',Y='#ffc533',B='#3aa0e8';let b='';const P=[[10,30],[15,28],[20,25],[25,22],[30,20],[35,19],[40,20],[45,22],[50,25],[54,29]];P.forEach(([x,y],i)=>{b+=`<rect x="${x-1.4}" y="${y-8}" width="2.8" height="9" rx=".6" fill="${i%3===0?R:i%3===1?W:Y}" transform="rotate(${-12+i*3} ${x} ${y})"/>`;});b+=`<path d="M40 20 L46 12" stroke="${B}" stroke-width="1.6" stroke-dasharray="1.6 1.4"/><rect x="45" y="5" width="2.6" height="8" rx=".6" fill="${B}"/>`;return `<svg viewBox="0 0 64 40" aria-hidden="true"><rect width="64" height="40" rx="5" fill="#18212c"/><path d="M0 31h64v4a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z" fill="#223041"/><circle cx="7" cy="27" r="3" fill="${B}"/><path d="M3 20l8 8" stroke="#8d96a3" stroke-width="1.6"/>${b}</svg>`;})();
 PHG_TH.robot=`<svg viewBox="0 0 64 40" aria-hidden="true"><rect width="64" height="40" rx="5" fill="#18212c"/><path d="M0 31h64v4a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z" fill="#223041"/><path d="M32 4.5v3" stroke="#e9ecef" stroke-width="1.4" stroke-linecap="round"/><circle cx="32" cy="4" r="1.6" fill="#ff8a2a"/><rect x="25" y="7.5" width="14" height="9" rx="2.5" fill="#e9ecef"/><rect x="27.5" y="10.5" width="9" height="3.2" rx="1.6" fill="#2a3442"/><circle cx="30" cy="12.1" r="1" fill="#3aa0e8"/><circle cx="34" cy="12.1" r="1" fill="#3aa0e8"/><rect x="23" y="17.5" width="18" height="10" rx="2" fill="#ff8a2a"/><rect x="18" y="18.5" width="4" height="8" rx="2" fill="#8d96a3"/><rect x="42" y="18.5" width="4" height="8" rx="2" fill="#8d96a3"/><path d="M45 21h9" stroke="#e5493f" stroke-width="2" stroke-linecap="round"/><rect x="25" y="27.5" width="5" height="4" rx="1" fill="#8d96a3"/><rect x="34" y="27.5" width="5" height="4" rx="1" fill="#8d96a3"/></svg>`;
 if(PH.gsel==null) PH.gsel='robot';
-const DOMO={seed:+(S.domSeed||0)||1+Math.floor(Math.random()*9998),len:S.domLen||2,fork:S.domFork!==false,stair:S.domStair!==false,grow:S.domGrow!==false};
+const DOMO={seed:+(S.domSeed||0)||1+Math.floor(Math.random()*9998),len:S.domLen||2,fork:S.domFork!==false,stair:S.domStair!==false,grow:S.domGrow!==false,bridge:S.domBridge!==false,spiral:S.domSpiral!==false,rail:S.domRail!==false,tower:S.domTower!==false,paint:S.domPaint!==false};
 function domRng(seed){let a=seed>>>0||1;return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
-/* genera las fichas: [{x,y,a(grados),s(escala),zb(altura de la base),st(peldaño)}] y el arranque */
-function domLayout(o){let best=null;const TG=[0,90,150,210][o.len]||150;for(let k=0;k<24;k++){const r=domLayout1(o,k);if(!best||r.all.length>best.all.length) best=r;if(r.all.length>=TG*0.92) break;}return best;}
-function domLayout1(o,att){const rnd=domRng(o.seed*7919+o.len*31+(o.fork?1:0)+(o.stair?2:0)+(o.grow?4:0)+att*104729),LIM=9000,M=380,SP=285,TARGET=[0,90,150,210][o.len]||150;
- const all=[],pts=[];/* pts: puntos ocupados [x,y,rama,índice] */
- const free=(x,y,br,idx,s,ign)=>{const m=M+80*(s-1);if(Math.abs(x)>LIM-m||Math.abs(y)>LIM-m) return false;for(const q of pts){if(q[2]===br&&idx-q[3]<9) continue;if(ign&&ign.some(g=>g.br===q[2]&&q[3]>=g.lo&&q[3]<=g.hi&&idx<=g.until)) continue;if(Math.hypot(q[0]-x,q[1]-y)<640*Math.max(s,q[4]||1)) return false;}return true;};
- /* arranque: en un borde, mirando hacia dentro, con sitio detrás para la rampa */
- const side=Math.floor(rnd()*4),off=(rnd()-0.5)*9000;let x0,y0,h0;if(side===0){x0=-LIM+3200;y0=off;h0=0;}else if(side===1){x0=LIM-3200;y0=off;h0=180;}else if(side===2){y0=-LIM+3200;x0=off;h0=90;}else{y0=LIM-3200;x0=off;h0=-90;}h0+=(rnd()-0.5)*30;
- for(let d=-2400;d<=-900;d+=300){const r0=h0*Math.PI/180;pts.push([x0+Math.cos(r0)*d,y0+Math.sin(r0)*d,-9,0,1]);}
- const branches=[{x:x0,y:y0,h:h0,id:0,n:0,s:1,zb:0,plan:[],budget:TARGET}];let forks=o.fork?1+Math.floor(rnd()*2):0,brN=1,total=0;
- const newPlan=B=>{/* siguiente tramo: recta o curva; cerca del borde, curva hacia dentro; a veces escalera o crecimiento */const r=rnd();let seg;const nearB=LIM-Math.max(Math.abs(B.x),Math.abs(B.y))<3400;if(nearB){const toC=Math.atan2(-B.y,-B.x)*180/Math.PI;let d=toC-B.h;while(d>180) d-=360;while(d<-180) d+=360;if(Math.abs(d)>25){const R=1500+rnd()*700,sw=Math.sign(d)*Math.min(170,Math.abs(d)+20+rnd()*40),n=Math.max(3,Math.round(Math.abs(sw)*Math.PI/180*R/SP));return {k:'arc',R,n,da:sw/n,mode:null};}}if(r<0.3) seg={k:'line',n:4+Math.floor(rnd()*8)};else{const R=1500+rnd()*1800,sw=(40+rnd()*160)*(rnd()<0.5?-1:1);seg={k:'arc',R,n:Math.max(3,Math.round(Math.abs(sw)*Math.PI/180*R/SP)),da:sw/Math.max(3,Math.round(Math.abs(sw)*Math.PI/180*R/SP))};}
-  seg.mode=null;if(B.s<1.01&&B.zb===0&&B.n>12){const q=rnd();if(o.stair&&q<0.18) seg.mode='stair';else if(o.grow&&q<0.34) seg.mode='grow';}if(seg.mode){seg.k='line';seg.n=seg.mode==='stair'?14:22;}return seg;};
- let guard=0;while(branches.length&&total<TARGET&&guard++<20000){const B=branches[0];if(B.n>=B.budget){branches.shift();continue;}
-  if(!B.plan.length) B.plan.push(newPlan(B));const seg=B.plan[0];let ok=false;
-  for(let tries=0;tries<10&&!ok;tries++){const s=B.s,step=SP*s,hh=B.h+Math.max(-11.5,Math.min(11.5,(seg.k==='arc'?seg.da:0)+(tries?(tries%2?1:-1)*Math.min(11,2*Math.ceil(tries/2)+1):0))),rr=hh*Math.PI/180,nx=B.x+Math.cos(rr)*step,ny=B.y+Math.sin(rr)*step;
-   /* escalones y crecimiento */let ns=B.s,nz=B.zb,st=0;const i=seg.i||0;if(seg.mode==='grow'){ns=i<11?Math.min(1.75,B.s*1.055):Math.max(1,B.s/1.055);}if(seg.mode==='stair'){st=1;nz=i<7?Math.min(6,i+1)*50:Math.max(0,(13-i))*50;if(i>=13) nz=0;}if(seg.mode!=='grow'&&B.s>1.001) ns=Math.max(1,B.s/1.055);if(seg.mode!=='stair'&&B.zb>0){st=1;nz=Math.max(0,B.zb-50);}
-   if(free(nx,ny,B.id,B.n,ns,B.ign)){ok=true;B.x=nx;B.y=ny;B.h=hh;B.s=ns;B.zb=nz;all.push({x:nx,y:ny,a:hh,s:ns,zb:nz,st:st&&nz>0?1:0,br:B.id});pts.push([nx,ny,B.id,B.n,ns]);B.n++;total++;seg.i=i+1;if(seg.i>=seg.n||(tries>0&&!seg.mode)) B.plan.shift();}
-   else if(tries===0){B.plan.shift();const r=rnd()<0.5?-1:1;/* girar hacia el centro */const toC=Math.atan2(-B.y,-B.x)*180/Math.PI;let d=toC-B.h;while(d>180) d-=360;while(d<-180) d+=360;B.plan.unshift({k:'arc',R:1600,n:6,da:(Math.abs(d)>20?Math.sign(d):r)*10});}}
-  if(!ok){if(B.s>1.01||B.zb>0){/* no se corta en mitad de una escalera o un crecimiento */}B.budget=B.n;branches.shift();continue;}
-  /* bifurcación */if(forks>0&&B.n>24&&B.s<1.01&&B.zb===0&&!B.plan.some(q=>q.mode)&&rnd()<0.035){const rr=B.h*Math.PI/180,nxp=-Math.sin(rr),nyp=Math.cos(rr),step=SP,w=320*0.52,rest=B.budget-B.n,half=Math.floor(rest/2);
-   const L={x:B.x+Math.cos(rr)*step+nxp*w,y:B.y+Math.sin(rr)*step+nyp*w,h:B.h+14},Rr={x:B.x+Math.cos(rr)*step-nxp*w,y:B.y+Math.sin(rr)*step-nyp*w,h:B.h-14};
-   if(free(L.x,L.y,B.id,B.n,1)&&free(Rr.x,Rr.y,B.id,B.n,1)){forks--;const id2=brN++;B.ign=(B.ign||[]).concat([{br:id2,lo:0,hi:12,until:B.n+12}]);all.push({x:L.x,y:L.y,a:L.h,s:1,zb:0,st:0,br:id2,fk:1});pts.push([L.x,L.y,id2,0,1]);all.push({x:Rr.x,y:Rr.y,a:Rr.h,s:1,zb:0,st:0,br:B.id,fk:1});pts.push([Rr.x,Rr.y,B.id,B.n,1]);total+=2;
-    B.x=Rr.x;B.y=Rr.y;B.h=Rr.h;B.n++;B.budget=B.n+half;B.plan=[{k:'arc',R:1500,n:5,da:-7}];branches.push({x:L.x,y:L.y,h:L.h,id:id2,n:1,s:1,zb:0,plan:[{k:'arc',R:1500,n:5,da:7}],budget:rest-half,ign:[{br:B.id,lo:B.n-12,hi:B.n+12,until:12}]});}}}
- return {all,start:{x:x0,y:y0,h:h0}};}
-function domParts(H){const {box,sph,N,FIX,DYN,PHROT}=H,o=DOMO,lay=domLayout(o),RD='#d8443a',W='#f4f1e8',YL='#f2c230',BL='#2f6fd6',GY='#9aa3ad',PAL=[RD,W,YL,W];
- const Rz=a=>PHROT.z(a),st=lay.start,u=[Math.cos(st.h*Math.PI/180),Math.sin(st.h*Math.PI/180)];
- /* arranque: tope, bola y rampa, detrás de la primera ficha (como en «Cadena») */const at=d=>({x:st.x+u[0]*d,y:st.y+u[1]*d});
- {const p=at(-1315);box(2000,500,60,{...p,z:0,R:MX.mul(Rz(st.h),PHROT.y(15)),cfg:FIX,col:GY,n:N('ramp')});}
- {const p=at(-2325);box(60,500,640,{...p,z:0,R:Rz(st.h),cfg:FIX,col:GY,n:N('ramp')});}
- {const p=at(-2085);sph(150,{...p,z:560,cfg:DYN('stone'),col:BL,n:N('pusher')});}
- let i=0;for(const d of lay.all){const s=d.s;if(d.zb>0) box(285*s+4,420*s,d.zb,{x:d.x,y:d.y,z:0,R:Rz(d.a),cfg:FIX,col:'#7c858f',n:N('step')});
-  box(60*s,320*s,520*s,{x:d.x,y:d.y,z:d.zb,R:Rz(d.a),cfg:DYN('wood'),col:d.fk?BL:PAL[i%PAL.length],n:N('domino'),k:'dom'});i++;}
+const DOMK={SC:0.7,SP:200,CL:430,LIM:9000,TG:[0,130,200,260]};
+function domLayout(o){let best=null;const TG=DOMK.TG[o.len]||210;for(let k=0;k<24;k++){const r=domLayout1(o,k);if(!best||r.all.length>best.all.length) best=r;if(r.all.length>=TG*0.92) break;}return best;}
+/* fichas: {x,y,a,s,zb,br,fk,deck}; piezas fijas: relevos (bola en raíl) */
+function domLayout1(o,att){const rnd=domRng(o.seed*7919+o.len*31+att*104729+(o.fork?1:0)+(o.stair?2:0)+(o.grow?4:0)+(o.bridge?8:0)+(o.spiral?16:0)+(o.rail?32:0)+(o.tower?64:0)),{SP,CL,LIM}=DOMK,M=420,TARGET=DOMK.TG[o.len]||210;
+ const all=[],pts=[],relays=[],ends=[];const endB=B=>{if(B.n>0&&B.zb===0&&B.s<1.01) ends.push({x:B.x,y:B.y,h:B.h,br:B.id});};
+ const free=(x,y,br,idx,s,ign,zb)=>{const m=M+60*(s-1);if(Math.abs(x)>LIM-m||Math.abs(y)>LIM-m) return false;zb=zb||0;for(const q of pts){if(q[2]===br&&idx-q[3]<9) continue;if(ign&&ign.some(g=>g.br===q[2]&&q[3]>=g.lo&&q[3]<=g.hi&&idx<=g.until)) continue;if((q[5]||0)-zb>=380&&q[6]) continue;if(zb-(q[5]||0)>=380) continue;if(Math.hypot(q[0]-x,q[1]-y)<CL*Math.max(s,q[4]||1)) return false;}return true;};
+ const side=Math.floor(rnd()*4),off=(rnd()-0.5)*9000;let x0,y0,h0;if(side===0){x0=-LIM+3000;y0=off;h0=0;}else if(side===1){x0=LIM-3000;y0=off;h0=180;}else if(side===2){y0=-LIM+3000;x0=off;h0=90;}else{y0=LIM-3000;x0=off;h0=-90;}h0+=(rnd()-0.5)*30;
+ {const r0=h0*Math.PI/180;for(let d=-2400;d<=-350;d+=250) pts.push([x0+Math.cos(r0)*d,y0+Math.sin(r0)*d,-9,0,1,0,0]);}
+ const branches=[{x:x0,y:y0,h:h0,id:0,n:0,s:1,zb:0,plan:[],budget:TARGET}];let forks=o.fork?1+Math.floor(rnd()*2):0,brN=1,total=0,used={};
+ const toC=B=>{let d=Math.atan2(-B.y,-B.x)*180/Math.PI-B.h;while(d>180) d-=360;while(d<-180) d+=360;return d;};
+ const arcSeg=(sw,R)=>{const n=Math.max(3,Math.round(Math.abs(sw)*Math.PI/180*R/SP));return {k:'arc',n,da:sw/n};};
+ const newPlan=B=>{const nearB=LIM-Math.max(Math.abs(B.x),Math.abs(B.y))<3200;if(nearB){const d=toC(B);if(Math.abs(d)>25) return arcSeg(Math.sign(d)*Math.min(170,Math.abs(d)+20+rnd()*40),1300+rnd()*600);}
+  if(B.s<1.01&&B.zb===0&&B.n>12){const q=rnd(),rest=B.budget-B.n;let acc=0;const pick=(on,p)=>{acc+=on?p:0;return on&&q<acc;};
+   if(pick(o.spiral&&rest>=45&&!used.sp,0.07)){used.sp=1;return {k:'spiral',mode:'spiral',R:2300,dir:rnd()<0.5?1:-1,n:999};}
+   if(pick(o.bridge&&rest>=40&&(used.br||0)<2,0.08)){used.br=(used.br||0)+1;return {k:'line',mode:'bridge',n:34};}
+   if(pick(o.rail&&rest>=20&&(used.rl||0)<2,0.08)){used.rl=(used.rl||0)+1;return {k:'line',mode:'stair',up:1,n:8,relay:1};}
+   if(pick(o.stair,0.08)) return {k:'line',mode:'stair',n:16};
+   if(pick(o.grow,0.08)) return {k:'line',mode:'grow',n:22};}
+  if(rnd()<0.3) return {k:'line',n:4+Math.floor(rnd()*8)};return arcSeg((40+rnd()*160)*(rnd()<0.5?-1:1),1400+rnd()*1800);};
+ const place=(B,nx,ny,hh,ns,nz,flags)=>{B.x=nx;B.y=ny;B.h=hh;B.s=ns;B.zb=nz;all.push({x:nx,y:ny,a:hh,s:ns,zb:nz,br:B.id,...flags});pts.push([nx,ny,B.id,B.n,ns,nz,flags&&flags.deck?1:0]);B.n++;total++;};
+ let guard=0;while(branches.length&&total<TARGET&&guard++<30000){const B=branches[0];if(B.n>=B.budget){endB(B);branches.shift();continue;}
+  if(!B.plan.length) B.plan.push(newPlan(B));const seg=B.plan[0];let ok=false;const i=seg.i||0;
+  /* relevo: plataforma con bola y raíl que baja; la cadena sigue abajo */
+  if(seg.mode==='relayGo'){const r=B.h*Math.PI/180,u=[Math.cos(r),Math.sin(r)],L1=1900,L2=2350,okR=[];for(let d=200;d<=L2;d+=200){const px=B.x+u[0]*d,py=B.y+u[1]*d;if(!free(px,py,B.id,B.n+Math.floor(d/200),1,B.ign,d<L1?200:0)){okR.length=0;break;}okR.push([px,py]);}
+   B.plan.shift();if(okR.length){relays.push({x:B.x,y:B.y,a:B.h,z:B.zb});okR.forEach((p,j)=>pts.push([p[0],p[1],B.id,B.n+j,1,0,0]));const nx=B.x+u[0]*L2,ny=B.y+u[1]*L2;B.n+=okR.length;B.zb=0;B.x=nx-u[0]*SP;B.y=ny-u[1]*SP;continue;}
+   B.plan.unshift({k:'line',mode:'stair',down:1,n:8,from:B.zb});continue;}
+  for(let tries=0;tries<10&&!ok;tries++){const s=B.s,step=SP*s;let turn=seg.k==='arc'?seg.da:0;
+   if(seg.k==='spiral'){const R=seg.R;if(R<1000){B.budget=B.n;break;}turn=seg.dir*SP/R*180/Math.PI;}
+   if(seg.mode==='bridge'||seg.mode==='stair'||seg.mode==='grow') turn=0;
+   const hh=B.h+Math.max(-11.5,Math.min(11.5,turn+(tries?(tries%2?1:-1)*Math.min(11,2*Math.ceil(tries/2)+1):0))),rr=hh*Math.PI/180,nx=B.x+Math.cos(rr)*step,ny=B.y+Math.sin(rr)*step;
+   let ns=B.s,nz=B.zb,fl={};
+   if(seg.mode==='grow') ns=i<11?Math.min(1.7,B.s*1.05):Math.max(1,B.s/1.05);else if(B.s>1.001) ns=Math.max(1,B.s/1.05);
+   if(seg.mode==='stair'){if(seg.up) nz=(i+1)*35;else if(seg.down) nz=Math.max(0,seg.from-(i+1)*35);else nz=i<8?(i+1)*30:Math.max(0,(15-i)*30);}
+   else if(seg.mode==='bridge'){if(i<12) nz=(i+1)*36;else if(i<22){nz=432;fl.deck=1;}else nz=Math.max(0,432-(i-21)*36);}
+   else if(B.zb>0) nz=Math.max(0,B.zb-35);
+   if(free(nx,ny,B.id,B.n,ns,B.ign,nz)){ok=true;place(B,nx,ny,hh,ns,nz,fl);if(seg.k==='spiral'){seg.R-=430*SP/(2*Math.PI*seg.R)*1.08;}seg.i=i+1;if(seg.i>=seg.n||(tries>0&&!seg.mode&&seg.k!=='spiral')) B.plan.shift();
+    if(seg.relay&&seg.i>=seg.n) B.plan.unshift({mode:'relayGo'});}
+   else if(tries===0&&!seg.mode&&seg.k!=='spiral'){B.plan.shift();const d=toC(B);B.plan.unshift({k:'arc',n:6,da:(Math.abs(d)>20?Math.sign(d):(rnd()<0.5?-1:1))*10});}}
+  if(!ok){B.budget=B.n;endB(B);branches.shift();continue;}
+  if(forks>0&&B.n>24&&B.s<1.01&&B.zb===0&&!B.plan.some(q=>q.mode||q.k==='spiral')&&rnd()<0.035){const rr=B.h*Math.PI/180,nxp=-Math.sin(rr),nyp=Math.cos(rr),w=224*0.52,rest=B.budget-B.n,half=Math.floor(rest/2);
+   const L={x:B.x+Math.cos(rr)*SP+nxp*w,y:B.y+Math.sin(rr)*SP+nyp*w,h:B.h+14},Rr={x:B.x+Math.cos(rr)*SP-nxp*w,y:B.y+Math.sin(rr)*SP-nyp*w,h:B.h-14};
+   if(free(L.x,L.y,B.id,B.n,1)&&free(Rr.x,Rr.y,B.id,B.n,1)){forks--;const id2=brN++;B.ign=(B.ign||[]).concat([{br:id2,lo:0,hi:12,until:B.n+12}]);all.push({x:L.x,y:L.y,a:L.h,s:1,zb:0,br:id2,fk:1});pts.push([L.x,L.y,id2,0,1,0,0]);total++;
+    place(B,Rr.x,Rr.y,Rr.h,1,0,{fk:1});B.budget=B.n+half;B.plan=[{k:'arc',n:5,da:-7}];branches.push({x:L.x,y:L.y,h:L.h,id:id2,n:1,s:1,zb:0,plan:[{k:'arc',n:5,da:7}],budget:rest-half,ign:[{br:B.id,lo:B.n-12,hi:B.n+12,until:12}]});}}}
+ for(const B of branches) endB(B);
+ /* colofón: al final de cada rama, un castillo de bloques de colores que la última ficha derriba */
+ const fin=[];for(const e of ends){const r=e.h*Math.PI/180,cx=e.x+Math.cos(r)*420,cy=e.y+Math.sin(r)*420;if(Math.abs(cx)>LIM-500||Math.abs(cy)>LIM-500) continue;let okF=true;for(const q of pts){if(Math.hypot(q[0]-e.x,q[1]-e.y)<330) continue;if(Math.hypot(q[0]-cx,q[1]-cy)<420){okF=false;break;}}if(okF) fin.push(e);}
+ return {all,relays,fin,start:{x:x0,y:y0,h:h0}};}
+function domParts(H){const {box,cyl,sph,N,FIX,DYN,PHROT}=H,o=DOMO,lay=domLayout(o),{SC}=DOMK,RD='#d8443a',W='#f4f1e8',YL='#f2c230',BL='#2f6fd6',GY='#9aa3ad',PAL=[RD,W,YL,W],TW=42,WW=224,HH=364;
+ const Rz=a=>PHROT.z(a),st=lay.start,u=[Math.cos(st.h*Math.PI/180),Math.sin(st.h*Math.PI/180)],nrm=[-u[1],u[0]],at=(d,l)=>({x:st.x+u[0]*d+nrm[0]*(l||0),y:st.y+u[1]*d+nrm[1]*(l||0)});
+ if(o.tower){/* torre de cascada (como la amarilla del Domino Express): tres baldas en zigzag entre dos paredes; la bola baja y sale empujando la primera ficha */
+  const TY='#f2c230',sh=[[-1400,-450,1,820],[-1300,-350,-1,470],[-1400,-450,1,120]];
+  for(const [a,b,dir,z] of sh){const c=at((a+b)/2);box(b-a,250,18,{...c,z,R:MX.mul(Rz(st.h),PHROT.y(dir*6)),cfg:FIX,col:TY,n:N('ramp')});}
+  for(const l of [-140,140]){const c=at(-900,l);box(1200,16,1250,{...c,z:0,R:Rz(st.h),cfg:FIX,col:TY,n:N('wall')});}
+  {const c=at(-1470);box(16,300,1250,{...c,z:0,R:Rz(st.h),cfg:FIX,col:TY,n:N('wall')});}{const c=at(-300);box(16,300,700,{...c,z:550,R:Rz(st.h),cfg:FIX,col:TY,n:N('wall')});}
+  {const c=at(-1330);sph(65,{...c,z:820+18+100+6,cfg:DYN('metal'),col:RD,n:N('pusher')});}}
+ else{{const p=at(-1315);box(2000,500,60,{...p,z:0,R:MX.mul(Rz(st.h),PHROT.y(15)),cfg:FIX,col:GY,n:N('ramp')});}{const p=at(-2325);box(60,500,640,{...p,z:0,R:Rz(st.h),cfg:FIX,col:GY,n:N('ramp')});}{const p=at(-2085);sph(150,{...p,z:560,cfg:DYN('stone'),col:BL,n:N('pusher')});}}
+ /* relevos: plataforma, bola y raíl en pendiente hasta el suelo */
+ for(const r of lay.relays){const h=r.a,uu=[Math.cos(h*Math.PI/180),Math.sin(h*Math.PI/180)],nn=[-uu[1],uu[0]],P=(d,l)=>({x:r.x+uu[0]*d+nn[0]*(l||0),y:r.y+uu[1]*d+nn[1]*(l||0)}),z=r.z,L=1650,ang=Math.atan2(z,L)*180/Math.PI;
+  {const c=P(180);box(220,300,z,{...c,z:0,R:Rz(h),cfg:FIX,col:'#7c858f',n:N('step')});}
+  {const c=P(290+L/2);box(L/Math.cos(ang*Math.PI/180),240,14,{...c,z:-24,R:MX.mul(Rz(h),PHROT.y(ang)),cfg:FIX,col:'#c9ced6',n:N('ramp')});}
+  for(const l of [-125,125]){const c=P(290+L/2,l);box(L/Math.cos(ang*Math.PI/180),14,40,{...c,z:0,R:MX.mul(Rz(h),PHROT.y(ang)),cfg:FIX,col:'#5b6470',n:N('ramp')});}
+  {const c=P(215);sph(80,{...c,z:z,cfg:DYN('metal'),col:'#c9ced6',n:N('ball')});}}
+ for(const e of lay.fin||[]){const h=e.h,uu=[Math.cos(h*Math.PI/180),Math.sin(h*Math.PI/180)],nn=[-uu[1],uu[0]],C=110,G=114;let q=0;
+  for(let lv=0;lv<4;lv++){const n=4-lv;for(let j=0;j<n;j++){const l=(j-(n-1)/2)*G;box(C,C,C,{x:e.x+uu[0]*290+nn[0]*l,y:e.y+uu[1]*290+nn[1]*l,z:lv*(C+1),R:Rz(h),cfg:DYN('wood'),col:'#'+new THREE.Color().setHSL((q++)/10*0.85,0.7,0.55).getHexString(),n:N('block')});}}}
+ let i=0;for(const d of lay.all){const s=d.s;
+  if(d.deck) box(SC*0+200+4,300,32,{x:d.x,y:d.y,z:d.zb-32,R:Rz(d.a),cfg:FIX,col:'#e07b39',n:N('step')});else if(d.zb>0) box(200*s+4,300*s,d.zb,{x:d.x,y:d.y,z:0,R:Rz(d.a),cfg:FIX,col:'#7c858f',n:N('step')});
+  box(TW*s,WW*s,HH*s,{x:d.x,y:d.y,z:d.zb,R:Rz(d.a),cfg:DYN('wood'),col:d.fk?BL:PAL[i%PAL.length],n:N('domino'),k:'dom'});i++;}
  H.zt=0;return [-9600,-9600,9600,9600];}
 {const _p=phX_parts;phX_parts=function(id,lv,H){if(id==='dom') return domParts(H);return _p.apply(this,arguments);};}
 {const _s=phX_start;phX_start=function(s,g){if(g&&g.id==='dom'){const ids=new Set((g.tags&&g.tags.dom)||[]);s.dom=PH.recs.filter(r=>ids.has(r.id));s.t0=PH.t;s.still=0;s.fall=0;return;}return _s.apply(this,arguments);};}
-function domFallen(s){let n=0;for(const r of s.dom||[]){const u=new V3(0,0,1).applyQuaternion(r.o.quaternion);if(u.z<0.6) n++;}return n;}
+function domFallen(s){let n=0;const N=(s.dom||[]).length;(s.dom||[]).forEach((r,i)=>{const u=new V3(0,0,1).applyQuaternion(r.o.quaternion);if(u.z<0.6){n++;if(!r._pt){r._pt=1;s.lastP=r.o.position.clone();if(DOMO.paint) domPaint(r,i,N);}}});return n;}
+/* al caer, cada ficha cambia a un color del arcoíris según su orden en el circuito */
+function domPaint(r,i,N){try{const c=new THREE.Color().setHSL((i/Math.max(1,N))*0.85,0.75,0.55);r.o.traverse(m=>{const a=m.geometry&&m.geometry.attributes&&m.geometry.attributes.color;if(!a) return;for(let k=0;k<a.count;k++) a.setXYZ(k,c.r,c.g,c.b);a.needsUpdate=true;});}catch(e){}}
 {const _st=phX_step;phX_step=function(dt,s,nf){if(s.id!=='dom') return _st.apply(this,arguments);if(s.end||!s.dom) return;const f=domFallen(s),N=s.dom.length;if(f!==s.fall){s.fall=f;s.still=0;s.tLast=PH.t;}else s.still+=dt;
-  if(f>=N&&N){s.end=true;PH.goalHit=true;phSfx('win');try{phConfetti(new V3(0,0,0));}catch(e){}phCard({win:true,title:t('phg_dom_ok'),stars:3,lines:[`${t('phg_dom_hud')}: <b>${f} / ${N}</b> · ${nf(s.tLast-s.t0,1)} s`,`${t('phg_dom_seed')}: ${DOMO.seed}`]});return;}
-  if(f>0&&s.still>3.5){s.end=true;phSfx('fail');phCard({win:false,title:t('phg_dom_ko'),lines:[`${t('phg_dom_hud')}: <b>${f} / ${N}</b>`,t('phg_dom_tip')]});}};}
+  if(f>=N&&N){s.end=true;PH.goalHit=true;phSfx('win');try{phConfetti(s.lastP||new V3(0,0,0));}catch(e){}phCard({win:true,title:t('phg_dom_ok'),stars:3,lines:[`${t('phg_dom_hud')}: <b>${f} / ${N}</b> · ${nf(s.tLast-s.t0,1)} s`,`${t('phg_dom_seed')}: ${DOMO.seed}`]});return;}
+  if(f>0&&s.still>4.5){s.end=true;phSfx('fail');phCard({win:false,title:t('phg_dom_ko'),lines:[`${t('phg_dom_hud')}: <b>${f} / ${N}</b>`,t('phg_dom_tip')]});}};}
 {const _h=phX_hud;phX_hud=function(s,b,sep,nf){if(s.id!=='dom') return _h.apply(this,arguments);return b(t('phg_dom_hud'),domFallen(s)+' / '+((s.dom||[]).length))+sep+b(t('phg_time'),nf(Math.max(0,(s.end?s.tLast||PH.t:PH.t)-(s.t0||0)),1)+' s')+sep+b(t('phg_dom_seed'),DOMO.seed);};}
-function domOptsHTML(){const o=DOMO,B=(k,on,lab,tip)=>`<button class="tbtn${on?' on':''}" data-domo="${k}" data-tip-text="${tip}">${lab}</button>`,TG=[0,90,150,210];
+function domOptsHTML(){const o=DOMO,B=(k,on,lab,tip)=>`<button class="tbtn${on?' on':''}" data-domo="${k}" data-tip-text="${tip}">${lab}</button>`,TG=DOMK.TG;
  return `<div class="labopt"><span>${t('phg_dom_seed')}</span><div class="trow domseed"><input class="domin" type="text" inputmode="numeric" value="${o.seed}" data-tip-text="${t('phg_dom_seed_tt')}"><button class="tbtn" data-domo="dice" data-tip-text="${t('phg_dom_dice')}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/></svg></button></div></div>`
   +`<div class="labopt"><span>${t('phg_dom_len')}</span><div class="trow">${[1,2,3].map(k=>B('len:'+k,o.len===k,t('phg_dom_l'+k),t('phg_dom_l_tt').replace('{n}',TG[k]))).join('')}</div></div>`
-  +`<div class="trow">${B('fork',o.fork,t('phg_dom_fork'),t('phg_dom_fork_tt'))}${B('stair',o.stair,t('phg_dom_stair'),t('phg_dom_stair_tt'))}${B('grow',o.grow,t('phg_dom_grow'),t('phg_dom_grow_tt'))}</div>`;}
-function domSave(){S.domSeed=DOMO.seed;S.domLen=DOMO.len;S.domFork=DOMO.fork;S.domStair=DOMO.stair;S.domGrow=DOMO.grow;try{saveS();}catch(e){}}
+  +`<div class="labopt"><span>${t('phg_dom_fx')}</span></div><div class="trow domfx">${['tower','fork','spiral','bridge','rail','stair','grow','paint'].map(k=>B(k,o[k],t('phg_dom_'+k),t('phg_dom_'+k+'_tt'))).join('')}</div>`;}
+function domSave(){for(const k of ['seed','len','fork','stair','grow','bridge','spiral','rail','tower','paint']) S['dom'+k[0].toUpperCase()+k.slice(1)]=DOMO[k];try{saveS();}catch(e){}}
 function domRebuild(){domSave();const ac=App.model.game;if(ac&&ac.id==='dom'){if(PH.run){try{phStop(false);}catch(e){}}phGameBuild('dom',1,true);}else refreshTray(true);}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-domo]');if(!b) return;e.preventDefault();e.stopPropagation();try{snd();}catch(x){}const k=b.dataset.domo;
- if(k==='dice') DOMO.seed=1+Math.floor(Math.random()*9998);else if(k.startsWith('len:')) DOMO.len=+k.slice(4);else if(k==='fork'||k==='stair'||k==='grow') DOMO[k]=!DOMO[k];domRebuild();},true);
+ if(k==='dice') DOMO.seed=1+Math.floor(Math.random()*9998);else if(k.startsWith('len:')) DOMO.len=+k.slice(4);else if(k in DOMO) DOMO[k]=!DOMO[k];if(k==='paint'){domSave();refreshTray(true);return;}domRebuild();},true);
 document.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.closest('#tray input.domin');if(!i) return;e.stopPropagation();if(e.key==='Enter'){e.preventDefault();const v=parseInt(i.value,10);if(v>0&&v<1e7){DOMO.seed=v;domRebuild();}else i.value=DOMO.seed;}},true);
-(()=>{const st=document.createElement('style');st.textContent='#tray .domseed{align-items:center;gap:6px}#tray input.domin{width:96px;height:34px;box-sizing:border-box;border-radius:8px;border:1px solid var(--acc);background:rgba(0,0,0,.25);color:var(--txt);font:700 15px system-ui,sans-serif;text-align:center}#tray .domseed .tbtn{flex:0 0 auto;width:42px;padding:0;display:flex;align-items:center;justify-content:center}';document.head.appendChild(st);})();
+(()=>{const st=document.createElement('style');st.textContent='#tray .domseed{align-items:center;gap:6px}#tray input.domin{width:96px;height:34px;box-sizing:border-box;border-radius:8px;border:1px solid var(--acc);background:rgba(0,0,0,.25);color:var(--txt);font:700 15px system-ui,sans-serif;text-align:center}#tray .domseed .tbtn{flex:0 0 auto;width:42px;padding:0;display:flex;align-items:center;justify-content:center}#tray .domfx{flex-wrap:wrap}#tray .domfx .tbtn{flex:1 1 45%;white-space:nowrap;font-size:13px}';document.head.appendChild(st);})();
+Object.assign(L,{phg_dom_fx:['Efectos del circuito','Efectes del circuit','Run features'],
+ phg_dom_tower:['Torre','Torre','Tower'],phg_dom_tower_tt:['Arranque con una torre de cascada: la bola baja por tres baldas en zigzag y empuja la primera ficha. Apagado: rampa.','Arrancada amb una torre de cascada. Apagat: rampa.','Start with a cascade tower. Off: ramp.'],
+ phg_dom_spiral:['Espiral','Espiral','Spiral'],phg_dom_spiral_tt:['Una rama termina en una espiral que se cierra hacia dentro','Una branca acaba en una espiral cap a dins','A branch ends in an inward spiral'],
+ phg_dom_bridge:['Puentes','Ponts','Bridges'],phg_dom_bridge_tt:['Las fichas suben por una escalera, cruzan un puente naranja y vuelven a bajar; por debajo puede pasar otro tramo','Les fitxes pugen per una escala, creuen un pont i tornen a baixar','Pieces climb stairs, cross an orange bridge and come down'],
+ phg_dom_rail:['Bola en raíl','Bola en raïl','Ball on rail'],phg_dom_rail_tt:['Una ficha empuja una bola que baja por un raíl y sigue la cadena más adelante','Una fitxa empeny una bola que baixa per un raïl i seguix la cadena','A piece pushes a ball down a rail that continues the chain'],
+ phg_dom_paint:['Color al caer','Color en caure','Colour on fall'],phg_dom_paint_tt:['Cada ficha cambia a un color del arcoíris al caer, en el orden de la cadena','Cada fitxa canvia a un color de l\'arc de Sant Martí en caure','Each piece turns a rainbow colour as it falls']});
 
 /* ===== El juego elegido, arriba: los robots son una miniatura más (la primera) y el juego por defecto ===== */
 {const _g=phGamesHTML;phGamesHTML=function(){const html=_g.apply(this,arguments);try{const tp=document.createElement('template');tp.innerHTML=html;const C=tp.content,stu=arStu(),sel=PH.gsel||'robot';
@@ -30003,6 +30047,10 @@ Object.assign(L,{ph_smat:['Los choques suenan a','Els xocs sonen a','Hits sound 
  return h.replace(`<div class="trow"><button class="tbtn" data-ph="sndtest"`,row+`<div class="trow"><button class="tbtn" data-ph="sndtest"`);};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-psm]');if(!b) return;e.preventDefault();e.stopPropagation();S.phSndMat=b.dataset.psm;try{saveS();}catch(x){}const k=S.phSndMat;try{phCsPlay(k==='auto'?'wood':k,0.7,2,0);}catch(x){}refreshTray(true);},true);
 {const _t=phSndTest;phSndTest=function(){const k=S.phSndMat||'auto';if(k==='auto') return _t.apply(this,arguments);[0,1,2].forEach(i=>setTimeout(()=>{try{phCsPlay(k,0.75-i*0.2,2-i*0.6,(i-1)*0.3);}catch(e){}},i*240));};}
+
+
+{const _gg=phGameGrab;phGameGrab=function(rec){const s=PH.gs;if(s&&s.id==='dom') return true;return _gg.apply(this,arguments);};}
+Object.assign(L,{phg_dom_k:['<kbd>Espacio</kbd> simular · <kbd>R</kbd> parar y volver a levantar las fichas · con la simulación en marcha, arrastra la bola o una ficha (Tirachinas o Mano) para lanzarla, frenarla o romper la cadena','<kbd>Espai</kbd> simular · <kbd>R</kbd> parar i tornar a alçar les fitxes · amb la simulació en marxa, arrossega la bola o una fitxa (Tirador o Mà) per a llançar-la, frenar-la o trencar la cadena','<kbd>Space</kbd> simulate · <kbd>R</kbd> stop and stand them up · while simulating, drag the ball or a piece (Slingshot or Hand) to throw it, stop it or break the chain']});
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
