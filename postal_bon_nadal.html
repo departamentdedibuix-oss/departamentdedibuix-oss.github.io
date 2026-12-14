@@ -35,7 +35,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui
 html,body{height:100%}body{display:grid;place-items:center;background:#1e1e20;min-height:100vh;min-height:100dvh}
 .wrap{width:min(100vw,133.333vh);width:min(100vw,133.333dvh);margin:0 auto;padding:0}
 .postal{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;container-type:inline-size;background:#cfcfcf;
-  user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:default}
+  user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:default}
 .zm{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
 .postal #pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;
 }
@@ -131,7 +131,7 @@ html,body{height:100%}body{display:grid;place-items:center;background:#1e1e20;mi
     </div>
 
     <div class="hint" id="hint"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Toca per a escoltar la música</div>
-    <!-- postal_bon_nadal v3.8 -->
+    <!-- postal_bon_nadal v3.10 -->
     <div class="ctl">
       <button id="bSnd" type="button" title="Música i so: activa o para la música de Nadal" aria-label="Activar música" aria-pressed="false">
         <svg id="icSnd" viewBox="0 0 24 24"></svg>
@@ -222,8 +222,9 @@ function frame(now){
     cx.globalCompositeOperation='lighter';
     sparks=sparks.filter(s=>(s.life-=dt)>0);
     for(const s of sparks){
-      s.vx*=.96;s.vy=s.vy*.96+.004*dt;s.x+=s.vx*dt*.06;s.y+=s.vy*dt*.06;
-      const a=Math.min(1,s.life/400)*.85;glint(s.x,s.y,s.r*u+1.5,a,s.rot+=.02,warm);
+      if(s.d){s.vx*=.94;s.vy=s.vy*.94+.0013*dt;}else if(s.t){s.vx*=.95;s.vy=s.vy*.95+.0022*dt;}else{s.vx*=.96;s.vy=s.vy*.96+.004*dt;}s.x+=s.vx*dt*.06;s.y+=s.vy*dt*.06;
+      if(s.d){const a=Math.min(1,s.life/400)*(.7+.3*Math.sin(s.ph+=.25));if(a>.02)glow(s.x,s.y,s.r*u+1.5,a,warm);}
+      else{const a=Math.min(1,s.life/400)*.85;glint(s.x,s.y,s.r*u+1.5,a,s.rot+=.02,warm);}
     }
     cx.globalCompositeOperation='source-over';
   }
@@ -238,9 +239,27 @@ requestAnimationFrame(frame);
 function pos(e){const r=P.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
 P.addEventListener('pointermove',e=>{ptr=pos(e);});
 P.addEventListener('pointerleave',()=>{ptr={x:-1e4,y:-1e4};});
+/* estela de chispas doradas: al mantener pulsado (ratón) o con el dedo apoyado, y arrastrar */
+let drag=null,wasDrag=false,lastShim=0;
+function trail(a,b){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),u=W/1000,st=Math.max(3,5*u),n=Math.ceil(d/st);
+  for(let i=1;i<=n;i++){const k=i/n,x=a.x+dx*k,y=a.y+dy*k;
+    for(let j=0;j<2;j++){const an=Math.random()*6.28,v=.05+Math.random()*.35;
+      sparks.push({d:1,x:x+(Math.random()-.5)*4*u,y:y+(Math.random()-.5)*4*u,vx:Math.cos(an)*v,vy:Math.sin(an)*v,r:2.2+Math.random()*3.8,ph:Math.random()*6,life:900+Math.random()*1300});}
+    drag.acc+=st;if(drag.acc>24*u){drag.acc=0;sparks.push({t:1,x,y,vx:(Math.random()-.5)*.6,vy:-.2-Math.random()*.4,r:5+Math.random()*6,rot:Math.random()*3,life:900+Math.random()*700});}}
+  if(sparks.length>1200)sparks.splice(0,sparks.length-1200);}
+function shimmer(){const now=performance.now();if(!musOn||!ac||ac.state!=='running'||now-lastShim<280)return;lastShim=now;
+  const mi=musIdx>=0&&MUS[musIdx].minor,tn=musIdx>=0?MUS[musIdx].tonic:7,deg=mi?[0,3,7,12,15]:[0,4,7,12,16];
+  bell(523.25*Math.pow(2,tn/12)*Math.pow(2,deg[Math.floor(Math.random()*deg.length)]/12),.025,1.1);}
+P.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const p=pos(e);
+  if(!drag.moved&&Math.hypot(p.x-drag.x0,p.y-drag.y0)<6)return;drag.moved=true;
+  if(S.spark&&!reduce){trail(drag.p,p);}drag.p=p;});
+const endDrag=e=>{if(drag&&e.pointerId===drag.id){wasDrag=drag.moved;drag=null;}};
+P.addEventListener('pointerup',endDrag);P.addEventListener('pointercancel',endDrag);
 P.addEventListener('pointerdown',e=>{
   if(e.target.closest('.ctl'))return;
-  const p=pos(e);
+  if(e.button>0)return;
+  const p=pos(e);wasDrag=false;drag={id:e.pointerId,x0:p.x,y0:p.y,p,moved:false,acc:0};
+  try{P.setPointerCapture(e.pointerId);}catch(er){}
   if(S.spark&&!reduce){
     for(let i=0;i<14;i++){const a=Math.random()*6.28,v=.6+Math.random()*1.6;
       sparks.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.4,r:6+Math.random()*10,rot:Math.random()*3,life:700+Math.random()*700});}
@@ -308,7 +327,7 @@ setTimeout(()=>{if(!isOn())hint.classList.add('on');},2200);
 setTimeout(()=>hint.classList.remove('on'),11000);
 function firstGesture(){if(started)return false;started=true;return true;}
 bS.addEventListener('click',()=>{const wasBlocked=!isOn();unlock();started=true;hint.classList.remove('on');if(musOn&&wasBlocked)return;setMus(!musOn);});
-P.addEventListener('click',e=>{if(e.target.closest('.ctl'))return;unlock();const first=firstGesture();if(musOn&&!first)chime();});
+P.addEventListener('click',e=>{if(e.target.closest('.ctl'))return;unlock();const first=firstGesture();if(musOn&&!first&&!wasDrag)chime();});
 new IntersectionObserver(e=>{if(!ac)return;const vis=e[0].isIntersecting;if(!vis&&musOn){mG.gain.setTargetAtTime(0,ac.currentTime,.3);setTimeout(()=>{if(!P.dataset.vis)ac.suspend();},1500);P.dataset.vis='';}
   else if(vis){P.dataset.vis='1';if(musOn){ac.resume();mG.gain.setTargetAtTime(.6,ac.currentTime,.6);}}},{threshold:.15}).observe(P);
 if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled))document.getElementById('bFull').style.display='none';
