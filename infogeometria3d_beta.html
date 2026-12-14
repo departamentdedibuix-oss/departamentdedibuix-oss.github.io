@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.36-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.37-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.36 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.37 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.36', APP='infoGEOMETRIA3D';
+const VERSION='0.167.37', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -29983,10 +29983,9 @@ function domParts(H){const {box,cyl,sph,N,FIX,DYN,PHROT}=H,o=DOMO,lay=domLayout(
  if(o.tower){/* torre de cascada (como la amarilla del Domino Express): tres baldas en zigzag entre dos paredes; la bola baja y sale empujando la primera ficha */
   const TY='#f2c230',sh=[[-1400,-450,1,820],[-1300,-350,-1,470],[-1400,-450,1,120]];
   for(const [a,b,dir,z] of sh){const c=at((a+b)/2);box(b-a,250,18,{...c,z,R:MX.mul(Rz(st.h),PHROT.y(dir*6)),cfg:FIX,col:TY,n:N('ramp')});}
-  /* paredes de barrotes (como una jaula): la bola no se sale y se ve todo el recorrido por dentro */
-  for(const l of [-140,140]){for(let zz=0;zz<=1240;zz+=100){const c=at(-900,l);box(1200,14,16,{...c,z:zz,R:Rz(st.h),cfg:FIX,col:TY,n:N('wall')});}for(const d of [-1490,-310]){const c=at(d,l);box(22,22,1270,{...c,z:0,R:Rz(st.h),cfg:FIX,col:'#e0a51c',n:N('wall')});}}
-  for(let zz=0;zz<=1240;zz+=100){const c=at(-1470);box(14,300,16,{...c,z:zz,R:Rz(st.h),cfg:FIX,col:TY,n:N('wall')});}
-  for(let zz=560;zz<=1240;zz+=100){const c=at(-300);box(14,300,16,{...c,z:zz,R:Rz(st.h),cfg:FIX,col:TY,n:N('wall')});}
+  /* paredes largas de cristal (se ve la bola por dentro) y las dos cortas, opacas */
+  for(const l of [-140,140]){const c=at(-900,l);box(1200,16,1250,{...c,z:0,R:Rz(st.h),cfg:{r:'off'},col:'#bfe3ff',n:N('wall'),k:'glass'});}
+  {const c=at(-1470);box(16,300,1250,{...c,z:0,R:Rz(st.h),cfg:FIX,col:TY,n:N('wall')});}{const c=at(-300);box(16,300,700,{...c,z:550,R:Rz(st.h),cfg:FIX,col:TY,n:N('wall')});}
   {const c=at(-1330);sph(65,{...c,z:820+18+100+6,cfg:DYN('metal'),col:RD,n:N('pusher')});}}
  else{{const p=at(-1315);box(2000,500,60,{...p,z:0,R:MX.mul(Rz(st.h),PHROT.y(15)),cfg:FIX,col:GY,n:N('ramp')});}{const p=at(-2325);box(60,500,640,{...p,z:0,R:Rz(st.h),cfg:FIX,col:GY,n:N('ramp')});}{const p=at(-2085);sph(150,{...p,z:560,cfg:DYN('stone'),col:BL,n:N('pusher')});}}
  /* relevos: plataforma, bola y raíl en pendiente hasta el suelo */
@@ -30026,6 +30025,16 @@ Object.assign(L,{phg_dom_fx:['Efectos del circuito','Efectes del circuit','Run f
  phg_dom_bridge:['Puentes','Ponts','Bridges'],phg_dom_bridge_tt:['Las fichas suben por una escalera, cruzan un puente naranja y vuelven a bajar; por debajo puede pasar otro tramo','Les fitxes pugen per una escala, creuen un pont i tornen a baixar','Pieces climb stairs, cross an orange bridge and come down'],
  phg_dom_rail:['Bola en raíl','Bola en raïl','Ball on rail'],phg_dom_rail_tt:['Una ficha empuja una bola que baja por un raíl y sigue la cadena más adelante','Una fitxa empeny una bola que baixa per un raïl i seguix la cadena','A piece pushes a ball down a rail that continues the chain'],
  phg_dom_paint:['Color al caer','Color en caure','Colour on fall'],phg_dom_paint_tt:['Cada ficha cambia a un color del arcoíris al caer, en el orden de la cadena','Cada fitxa canvia a un color de l\'arc de Sant Martí en caure','Each piece turns a rainbow colour as it falls']});
+
+
+/* cristal de la torre del dominó: caras ocultas (solo se ven sus aristas), un velo azulado transparente encima y choque solo en la simulación */
+{const _ap=CMDS.phgame.apply;CMDS.phgame.apply=function(m,p){const r=_ap.apply(this,arguments);try{if(p.id==='dom'&&m.game&&m.game.tags&&m.game.tags.glass){for(const id of m.game.tags.glass){const ins=m.ins.get(id),d=ins&&m.defs.get(ins.def);if(d) for(const f of d.model.f.values()) f.hid=true;}}}catch(e){console.warn(e);}return r;};}
+function domGlassTris(id){const m=App.model,ins=m.ins.get(id),d=ins&&m.defs.get(ins.def),T=[];if(!d) return T;for(const f of d.model.f.values()) for(const tr of triFace(d.model,f)) T.push(tr.map(p=>MX.ap(ins.m,p)));return T;}
+{const _s2=phX_start;phX_start=function(s,g){const r=_s2.apply(this,arguments);try{if(g&&g.id==='dom') for(const id of (g.tags&&g.tags.glass)||[]){const T=domGlassTris(id);if(T.length){const b=phStatic(T,0.6,0.3);const [mn,mx]=phBox(T);PH.fixB.push({b,mn,mx});}}}catch(e){console.warn(e);}return r;};}
+const DGL=new Map();
+setInterval(()=>{try{const g=App.model&&App.model.game,want=new Set(g&&g.id==='dom'&&g.tags&&g.tags.glass?g.tags.glass.filter(id=>App.model.ins.has(id)):[]);
+ for(const [id,o] of DGL) if(!want.has(id)){scene.remove(o);o.geometry.dispose();DGL.delete(id);}
+ for(const id of want){if(DGL.has(id)) continue;const T=domGlassTris(id),pos=[];for(const t of T) for(const p of t) pos.push(p.x,p.y,p.z);const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));const o=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x9fd4ff,transparent:true,opacity:0.16,depthWrite:false,side:THREE.DoubleSide}));o.renderOrder=5;scene.add(o);DGL.set(id,o);D();}}catch(e){}},300);
 
 /* ===== El juego elegido, arriba: los robots son una miniatura más (la primera) y el juego por defecto ===== */
 {const _g=phGamesHTML;phGamesHTML=function(){const html=_g.apply(this,arguments);try{const tp=document.createElement('template');tp.innerHTML=html;const C=tp.content,stu=arStu(),sel=PH.gsel||'robot';
