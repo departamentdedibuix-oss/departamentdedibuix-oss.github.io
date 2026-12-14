@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.23-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.24-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.23 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.24 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.23', APP='infoGEOMETRIA3D';
+const VERSION='0.167.24', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -10099,6 +10099,7 @@ function enDeliver(){const m=App.model;if(!(m.v.size||m.ins.size)){toast(enT('em
   enLS('infogeo3d_cod',nm);enLS('infogeo3d_grp',gp);enLS('infogeo3d_task',task);w.cods=w.cods||[];if(!w.cods.includes(cod)) w.cods.push(cod);
   let d;try{d=JSON.parse(modelFile());}catch(e){toast(t('toast_dlno'));return;}d.entrega={v:1,cod,tarea:task,fecha:new Date().toISOString(),min:Math.round((w.ms||0)/60000),ops:w.ops||0,huella:w.id,t0:w.t0,cods:w.cods.slice(),dev:enDev(),ver:(typeof VERSION!=='undefined'?VERSION:''),thumb:th};
   const fn=enName(task)+'__'+enName(cod)+'.json';
+  /* v0.167.24 · el alumno ve su nota antes de entregar y decide */if(!o._rbOk&&typeof rbIs==='function'&&rbIs({tarea:task})){let an=null;try{an=rbAnalyze(d);}catch(e){console.warn('nota previa',e);}if(an&&!an.vacio){enPreNota(o,an,{nom:nm,min:Math.round((w.ms||0)/60000)},()=>{o._rbOk=true;o.querySelector('#en_go').click();});return;}}
   if(c.gas){const bt=o.querySelector('#en_go');bt.textContent=enT('g_send');bt.style.pointerEvents='none';bt.style.opacity='.6';let res=null,er='';try{res=await enGas({accion:'entrega',archivo:d});if(!res||!res.ok) er=(res&&res.error)||'?';}catch(e){er=(e&&e.name==='AbortError')?'tiempo':'red';}
    if(res&&res.ok){try{snd();}catch(e){}const hh=new Date(res.recibido||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});const o3=enOpen(`<h2>${EN_IC.send}${enT('g_ok_t')}</h2><div class="steps"><p>${enT('g_ok').replace('{t}',enEsc(task)).replace('{c}',enEsc(cod)).replace('{h}',hh)}</p></div><div class="row"><button class="b pri" id="en_x">${enT('close')}</button></div>`);o3.querySelector('#en_x').onclick=enClose;toast(enT('g_ok_t'));return;}
    toast(enT('g_fail').replace('{e}',er));}
@@ -29679,6 +29680,42 @@ Object.assign(L,{spw_f0:['Suelo','Terra','Ground'],spw_f0b:['No bajar de cota 0'
  spl_zg:['Suelo · cota 0','Terra · cota 0','Ground · height 0'],spl_zn:['Misma altura que otro nodo','Mateixa altura que un altre node','Same height as another node']});
 for(const [k,add] of [['tt_spline',['<br>Al subir o bajar un nodo, se <b>imanta al suelo</b> (cota 0) y a la <b>altura de los otros nodos</b>, con sonido y marca. En la ventana de la curva, <b>No bajar de cota 0</b> evita que la curva se meta bajo el suelo.','<br>En pujar o baixar un node, s\'<b>imanta a terra</b> (cota 0) i a l\'<b>altura dels altres nodes</b>, amb so i marca. En la finestra de la corba, <b>No baixar de cota 0</b> evita que la corba es fique sota terra.','<br>When raising or lowering a node it <b>snaps to the ground</b> (height 0) and to the <b>height of the other nodes</b>, with a sound and a mark. In the curve window, <b>Stay above ground</b> keeps the curve from dipping below.']],
   ['spw_keys',[' · al subir o bajar un nodo, imán al <b>suelo</b> y a la <b>altura de otros nodos</b>',' · en pujar o baixar un node, imant a <b>terra</b> i a l\'<b>altura d\'altres nodes</b>',' · raising or lowering a node snaps to the <b>ground</b> and to <b>other nodes\' height</b>']]]){if(Array.isArray(L[k])) L[k]=L[k].map((x,i)=>x+(add[i]||add[0]));}
+
+/* ===== v0.167.24 · ENTREGAS: nota antes de entregar y «Borrar antiguas» ===== */
+function enPreNota(o,an,info,go){const r={nota:an.nota,it:an.it||[],few:(an.n||0)<3};let p=o.querySelector('.rbpre');if(!p){p=document.createElement('div');p.className='rbpre';const row=o.querySelector('.row');if(row){row.style.display='none';row.after(p);}else o.appendChild(p);}
+ p.innerHTML=`<div class="rbpn"><small>${t('enpn_t')}</small><b>${rbFmt(r.nota)}</b></div><p>${t('enpn_q')}</p><div class="row"><button class="b pri" id="enpn_go">${t('enpn_go')}</button><button class="b" id="enpn_why">${t('enpn_why')}</button><button class="b" id="enpn_no">${t('enpn_no')}</button></div>`;
+ p.querySelector('#enpn_go').onclick=()=>{try{snd();}catch(e){}p.remove();const row=o.querySelector('.row');if(row) row.style.display='';go();};
+ p.querySelector('#enpn_no').onclick=()=>{try{snd();}catch(e){}enClose();toast(t('enpn_back'));};
+ p.querySelector('#enpn_why').onclick=e=>{try{snd();}catch(x){}rbPop(r,info,e.currentTarget);};try{snd();}catch(e){}}
+(function(){const st=document.createElement('style');st.textContent=`#enov .rbpre{margin-top:12px;border:1px solid var(--enl);border-radius:12px;padding:12px 14px}
+#enov .rbpre .rbpn{display:flex;align-items:baseline;gap:10px}#enov .rbpre .rbpn b{font-size:34px;line-height:1;color:#ff9f2e}#enov .rbpre p{margin:8px 0 2px}
+#encl{position:fixed;z-index:460;background:var(--enb,#2b2d31);color:var(--enf,#eee);border:1px solid var(--enl,#555);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.5);padding:14px 16px;width:min(92vw,400px);font:14px/1.45 system-ui,sans-serif}
+#encl h3{margin:0 0 8px;font-size:15px}#encl label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}#encl input[type=date]{margin-left:26px;background:transparent;color:inherit;border:1px solid var(--enl,#555);border-radius:8px;padding:4px 8px}
+#enov #encl label{display:flex!important;flex-direction:row;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px;opacity:1}#enov #encl input[type=radio]{width:auto!important;margin:3px 0 0;flex:none}#enov #encl input[type=date]{width:auto!important;margin:2px 0 0 26px}#enov #encl h3{color:inherit}
+#encl .n{margin:10px 0 4px;opacity:.9}#encl .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}#enov .rbpre .row{justify-content:flex-start;gap:8px}`;document.head.appendChild(st);})();
+/* entregas «antiguas»: las repetidas (se queda la última de cada alumno y tarea) o las anteriores a una fecha */
+function enclPick(mode,dt){const L=EN_.list.slice();if(mode==='old'){const lim=dt?new Date(dt+'T00:00:00').getTime():0;return L.filter(x=>{const f=Date.parse(x.fecha||'');return lim&&isFinite(f)&&f<lim;});}
+ const K=x=>String(x.cod||x.nom||'').trim().toLowerCase().replace(/\s+/g,' ')+'|'+String(x.tarea||'').trim().toLowerCase(),best=new Map();
+ for(const x of L){const k=K(x),f=Date.parse(x.fecha||'')||0;const b=best.get(k);if(!b||f>b.f) best.set(k,{x,f});}
+ return L.filter(x=>best.get(K(x)).x!==x);}
+function enclOpen(anchor){document.getElementById('encl')?.remove();const p=document.createElement('div');p.id='encl';const o=document.getElementById('enov');if(o) p.style.cssText=o.style.cssText.split(';').filter(x=>/^--/.test(x.trim())).join(';');
+ const d0=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+ p.innerHTML=`<h3>${t('encl_t')}</h3><label><input type="radio" name="encl_m" value="dup" checked><span>${t('encl_dup')}</span></label><label><input type="radio" name="encl_m" value="old"><span>${t('encl_old')}</span></label><input type="date" id="encl_d" value="${d0}"><div class="n" id="encl_n"></div><div class="row"><button class="b pri" id="encl_go"></button><button class="b" id="encl_x">${enT('close')}</button></div>`;
+ (o||document.body).appendChild(p);const R0=anchor.getBoundingClientRect();p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,R0.right-p.offsetWidth))+'px';p.style.top=Math.min(innerHeight-p.offsetHeight-8,R0.bottom+6)+'px';
+ const mode=()=>p.querySelector('input[name=encl_m]:checked').value,go=p.querySelector('#encl_go');let pick=[];
+ const upd=()=>{pick=enclPick(mode(),p.querySelector('#encl_d').value);p.querySelector('#encl_n').textContent=pick.length?t('encl_n').replace('{n}',pick.length):t('encl_0');go.disabled=!pick.length;go.classList.remove('arm');go.textContent=t('encl_go').replace('{n}',pick.length);};
+ p.querySelectorAll('input').forEach(i=>i.addEventListener('input',upd));upd();
+ const cl=()=>{p.remove();removeEventListener('pointerdown',out,true);},out=e=>{if(!p.contains(e.target)&&e.target!==anchor) cl();};setTimeout(()=>addEventListener('pointerdown',out,true),0);
+ p.querySelector('#encl_x').onclick=()=>{try{snd();}catch(x){}cl();};
+ go.onclick=async()=>{if(!pick.length) return;if(!go.classList.contains('arm')){go.classList.add('arm');go.textContent=t('encl_sure').replace('{n}',pick.length);try{snd('lo');}catch(x){}return;}
+  ENX.sel=new Set(pick);go.classList.add('arm');await enxDelete(go);cl();};}
+{const _d=enInboxDraw;enInboxDraw=function(){const r=_d.apply(this,arguments);try{const o=document.getElementById('enov'),r2=o&&o.querySelector('.bar.r2');if(r2&&!r2.querySelector('#encl_b')){const b=document.createElement('button');b.className='b';b.id='encl_b';b.textContent=t('encl_b');b.setAttribute('data-tip-text',t('encl_tt'));b.onclick=e=>{try{snd();}catch(x){}enclOpen(b);};const sb=r2.querySelector('#enp_b')||r2.querySelector('#enx_sel');if(sb) sb.before(b);else r2.appendChild(b);}}catch(e){}return r;};}
+Object.assign(L,{enpn_t:['Tu nota sería','La teua nota seria','Your mark would be'],enpn_q:['¿Quieres entregarlo al profesor ya, o prefieres seguir mejorándolo?','Vols lliurar-ho al professor ja, o prefereixes continuar millorant-ho?','Do you want to hand it in now, or keep improving it?'],
+ enpn_go:['Sí, entregar','Sí, lliurar','Yes, hand in'],enpn_why:['Ver por qué','Veure per què','See why'],enpn_no:['Seguir mejorando','Continuar millorant','Keep improving'],enpn_back:['Sigue mejorando tu trabajo y vuelve a entregar cuando quieras','Continua millorant el treball i torna a lliurar quan vulgues','Keep improving your work and hand it in whenever you like'],
+ encl_b:['Borrar antiguas','Esborrar antigues','Delete old ones'],encl_tt:['<b>Borrar antiguas</b><br>Borra del buzón las entregas repetidas (deja la última de cada alumno y tarea) o las anteriores a una fecha. Pide confirmación.','<b>Esborrar antigues</b><br>Esborra del bústia els lliuraments repetits (deixa l\'últim de cada alumne i tasca) o els anteriors a una data. Demana confirmació.','<b>Delete old ones</b><br>Deletes repeated submissions from the mailbox (keeps each student\'s latest per task) or those before a date. Asks to confirm.'],
+ encl_t:['Borrar entregas antiguas','Esborrar lliuraments antics','Delete old submissions'],encl_dup:['Repetidas: deja solo la última de cada alumno y tarea','Repetits: deixa només l\'últim de cada alumne i tasca','Repeated: keep only each student\'s latest per task'],encl_old:['Todas las anteriores a esta fecha:','Tots els anteriors a aquesta data:','All before this date:'],
+ encl_n:['Se borrarán {n} entregas (en todas las carpetas)','S\'esborraran {n} lliuraments (en totes les carpetes)','{n} submissions will be deleted (in all folders)'],encl_0:['No hay entregas que borrar','No hi ha lliuraments per esborrar','Nothing to delete'],
+ encl_go:['Borrar {n}','Esborrar {n}','Delete {n}'],encl_sure:['¿Seguro? Borrar {n}','Segur? Esborrar {n}','Sure? Delete {n}']});
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
 </body>
