@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.30-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.31-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.30 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.31 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.30', APP='infoGEOMETRIA3D';
+const VERSION='0.167.31', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -15674,7 +15674,7 @@ function phVehicle(ins,c){const A=PH.A,W=phWheels(ins);if(W.length<3){toast(W.le
  const rec={id:ins.id,M0:ins.m.slice(),c:M.c.clone(),b,o:phProxy(TL,M.c),m:mass,z0:M.c.z,trail:[],veh:1,W,wh,qi,q0:q.clone()};rec.o.quaternion.copy(q);PH.recs.push(rec);ins.hid=true;PH.vehs.push(PH.veh={rec,veh,steer:0,fa,fwd,fs:Math.max(0.12,Math.min(1,Math.max(mx.x-mn.x,mx.y-mn.y)/4300)),aMax:(()=>{/* control de tracción: sin caballitos; la aceleración no pasa de la que levantaría las ruedas delanteras (a·h < g·d) */const R=WL.filter((p,i)=>!(p.y>mid)),dR=R.length?Math.abs(R.reduce((s2,p)=>s2+p.y,0)/R.length):1,h=Math.max(1,-Math.min(...WL.map((p,i)=>p.z-W[i].r)));return Math.max(1.5,0.75*9.81*dR/h);})(),nd:Math.max(1,W.length-WL.filter(p=>p.y>mid).length)});
  if(S.phFollow==null) S.phFollow=true;return true;}
 function phInPanel(){try{return !!(S.tray&&S.tray.open&&S.tray.tab==='phys');}catch(e){return true;}}
-function phFrame(){try{phPreview();}catch(e){}try{phDriveUI();}catch(e){}if(!PH.run){window.__phT='';return;}if(!phInPanel()&&!(PH.gs&&PH.gs.id)){phStop(false);return;}const now=performance.now();let dt=Math.min(1/10,(now-PH.last)/1000)*PH.speed;PH.last=now;if(!PH.paused&&PH.w) phStep(dt);window.__phT=PH.t.toFixed(3);phBand();phHud();try{phGameHud();}catch(e){}phFollow();phChase();D();}
+function phFrame(){try{phPreview();}catch(e){}try{phDriveUI();}catch(e){}if(!PH.run){window.__phT='';return;}if(!phInPanel()&&!(PH.gs&&PH.gs.id)){phStop(false);return;}const now=performance.now();let dt=Math.min(1/10,(now-PH.last)/1000)*PH.speed;PH.last=now;if(!PH.paused&&PH.w){const kk=PH.speed>1?Math.ceil(PH.speed):1;for(let ii=0;ii<kk;ii++) phStep(dt/kk);}window.__phT=PH.t.toFixed(3);phBand();phHud();try{phGameHud();}catch(e){}phFollow();phChase();D();}
 function phGrav(){if(!PH.w) return;const A=PH.A,v=new A.btVector3(0,0,-PH.g);PH.w.setGravity(v);A.destroy(v);for(const r of PH.recs) try{r.b.activate(true);}catch(e){}}
 addEventListener('blur',()=>{PH.keys={};});
 function phStep(dt){const A=PH.A;if(PH.veh){if(PH.gs&&PH.gs.hold&&PH.gs.id==='crono') phHoldVeh();else phDrive(dt);}for(const VV of (PH.vehs||[])) if(VV!==PH.veh) for(const wq of VV.rec.wh){VV.veh.applyEngineForce(0,wq.i);VV.veh.setBrake(VV.rec.m*0.12,wq.i);}try{phWheelLoad();phShipStep(dt);}catch(e){}PH.w.stepSimulation(dt,14,1/120);PH.t+=dt;
@@ -15809,8 +15809,8 @@ function phHTML(){const nf2=(v,d=2)=>v.toLocaleString(lang==='en'?'en-GB':'es-ES
  h+=phBlk('hand','ph_b_hand',`<div class="trow"><button class="tbtn${PH.tool==='hand'?' on':''}" data-ph="tool:hand" data-tip-text="${t('ph_hand_tt')}">${PH.tool==='hand'?'✓ ':''}${t('ph_use_hand')}</button></div><p class="labdni">${t('ph_hand_how')}</p>`,false);
  /* ---- tiempo y gravedad ---- */
  h+=phSec('world','ph_sec_world');
- h+=phBlk('world','ph_b_world',`<div class="tsub">${t('ph_time')}</div><div class="trow">${[1,0.5,0.25,0.1].map(v=>`<button class="tbtn${PH.speed===v?' on':''}" data-ph="spd:${v}" data-tip-text="${t('ph_spd_tt').replace('{v}',String(v).replace('.',','))}">×${String(v).replace('.',',')}</button>`).join('')}</div><div class="tsub">${t('ph_grav')}</div><div class="trow">${PHG.map(([k,g])=>`<button class="tbtn${Math.abs(PH.g-g)<0.01?' on':''}" data-ph="g:${g}" data-tip-text="g = ${nf2(g)} m/s²">${t('ph_g_'+k)}</button>`).join('')}</div><div class="tsl"><span>g</span><input type="range" data-phg min="0" max="30" step="0.01" value="${PH.g}" data-tip-text="${t('ph_gsl_tt')}"><b data-phgv>${nf2(PH.g)} m/s²</b></div>`,false);
- h+=phBlk('see','ph_b_see',ch('trail','ph_trail',S.phTrail)+ch('vel','ph_vel',S.phVel)+ch('data','ph_data',S.phData!==false)+ch('follow','ph_follow',S.phFollow)+ch('chase','ph_chase',S.phChase!==false)+ch('ground','ph_ground',S.phGround!==false),false);
+ h+=phBlk('world','ph_b_world',`<div class="tsub">${t('ph_time')}</div><div class="trow">${[1,2,3,4].map(v=>`<button class="tbtn${PH.speed===v?' on':''}" data-ph="spd:${v}" data-tip-text="${t(v>1?'ph_spd_tt_f':'ph_spd_tt').replace('{v}',String(v))}">×${v}</button>`).join('')}</div><div class="trow">${[0.5,0.25,0.1].map(v=>`<button class="tbtn${PH.speed===v?' on':''}" data-ph="spd:${v}" data-tip-text="${t('ph_spd_tt').replace('{v}',String(v).replace('.',','))}">×${String(v).replace('.',',')}</button>`).join('')}</div><div class="tsub">${t('ph_grav')}</div><div class="trow">${PHG.map(([k,g])=>`<button class="tbtn${Math.abs(PH.g-g)<0.01?' on':''}" data-ph="g:${g}" data-tip-text="g = ${nf2(g)} m/s²">${t('ph_g_'+k)}</button>`).join('')}</div><div class="tsl"><span>g</span><input type="range" data-phg min="0" max="30" step="0.01" value="${PH.g}" data-tip-text="${t('ph_gsl_tt')}"><b data-phgv>${nf2(PH.g)} m/s²</b></div>`,false);
+ h+=phBlk('see','ph_b_see',ch('trail','ph_trail',S.phTrail)+ch('vel','ph_vel',S.phVel)+ch('data','ph_data',S.phData!==false)+ch('follow','ph_follow',S.phFollow)+ch('chase','ph_chase',S.phChase!==false)+ch('ground','ph_ground',S.phGround!==false)+ch('snd','ph_snd',S.phSnd!==false),false);
  h+=phBlk('scene','ph_b_scene',`<p class="labdni">${t('ph_scene_tt')}</p><div class="trow"><button class="tbtn" data-ph="scene" data-tip-text="${t('ph_scene_tt')}">${t('ph_scene_load')}</button>${PH.scene?`<button class="tbtn" data-ph="scenex">${t('ph_scene_del')}</button>`:''}</div>${PH.scene?`<p class="labdni">${esc(PH.scene.name)} · ${PH.scene.T.length} ${t('ph_tris')}</p>`:''}`,false);
  const h0=h;h='';
  if(Sel.i.size===1&&!PH.run){const ins=m.ins.get([...Sel.i][0]),d=ins&&m.defs.get(ins.def);if(d){const c=phC(ins.id),M=phMass(ins);
@@ -15845,7 +15845,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(k===' '||k==='p') phPlay();else if(k==='r'||k==='Escape'){const gm=k==='r'&&PH.gs&&PH.gs.id&&PH.gs.id!=='run';phStop(false);if(gm) setTimeout(phPlay,90);}else if(k==='.') phStepOnce();else if(k==='e') phUpright();},true);
  const st=document.createElement('style');st.textContent='#tray .phdni kbd{cursor:pointer}#tray .phdni kbd:hover{filter:brightness(1.25)}';document.head.appendChild(st);}
 document.addEventListener('change',e=>{const el=e.target;if(!(el.matches&&el.matches('#tray input[data-ph]'))) return;const k=el.dataset.ph,on=el.checked;
- if(k==='ground'){S.phGround=on;if(PH.w&&PH.ground){try{if(on) PH.w.addRigidBody(PH.ground);else PH.w.removeRigidBody(PH.ground);for(const r of PH.recs) r.b.activate(true);}catch(x){}}}else if(k==='trail'){S.phTrail=on;if(!on) for(const r of PH.recs) r.trail=[];}else if(k==='vel') S.phVel=on;else if(k==='data') S.phData=on;else if(k==='follow') S.phFollow=on;else if(k==='chase') S.phChase=on;saveS();D();});
+ if(k==='ground'){S.phGround=on;if(PH.w&&PH.ground){try{if(on) PH.w.addRigidBody(PH.ground);else PH.w.removeRigidBody(PH.ground);for(const r of PH.recs) r.b.activate(true);}catch(x){}}}else if(k==='trail'){S.phTrail=on;if(!on) for(const r of PH.recs) r.trail=[];}else if(k==='vel') S.phVel=on;else if(k==='data') S.phData=on;else if(k==='follow') S.phFollow=on;else if(k==='chase') S.phChase=on;else if(k==='snd') S.phSnd=on;saveS();D();});
 document.addEventListener('input',e=>{const el=e.target;if(!el.matches) return;if(el.matches('#tray input[data-phg]')){PH.g=+el.value;phGrav();const o=$('#tray [data-phgv]');if(o) o.textContent=PH.g.toLocaleString(lang==='en'?'en-GB':'es-ES',{maximumFractionDigits:2})+' m/s²';}
  if(el.matches('#tray input[data-phm]')){const o=$('#tray [data-phmv]');if(o) o.textContent=el.value+' rpm';}
  if(el.matches('#tray input[data-phk]')){const o=$('#tray [data-phkv]');if(o) o.textContent=el.value+' kN';}});
@@ -29847,6 +29847,46 @@ Object.assign(L,{
  const tick=()=>{try{if(App.tool!=='arrpath'){if(bar&&bar.style.display!=='none') bar.style.display='none';return;}if(!bar) mk();if(bar.style.display!=='flex'){bar.style.display='flex';sig='';}const s=sigOf();if(s!==sig){const ae=document.activeElement;if(ae&&ae.classList&&ae.classList.contains('apin')&&bar.contains(ae)) return;sig=s;render();}}catch(x){}};
  setInterval(tick,150);addEventListener('resize',()=>{if(bar&&bar.style.display==='flex') place();});window.__apBar=()=>bar;window.__apTick=tick;
 })();
+
+
+/* ---------- v0.167.31 · sonido de los choques ----------
+   Un choque es un cambio brusco de velocidad que la gravedad no explica, en una pieza que está tocando algo.
+   Volumen: lo fuerte del golpe. Tono: el tamaño (masa). Timbre: el material de física de la pieza (o el suelo). */
+Object.assign(L,{ph_snd:['Sonido de los choques','So dels xocs','Collision sounds'],
+ ph_snd_tt:['<b>Sonido de los choques</b><br>Cada golpe suena según su fuerza, el tamaño de la pieza y su material (madera, metal, goma, piedra…). Si chocan muchas a la vez, solo suenan las más fuertes.','<b>So dels xocs</b><br>Cada colp sona segons la seua força, la mida de la peça i el material (fusta, metall, goma, pedra…). Si xoquen moltes alhora, només sonen les més fortes.','<b>Collision sounds</b><br>Each hit sounds by its strength, the piece size and its material (wood, metal, rubber, stone…). When many collide at once, only the loudest play.'],
+ ph_spd_tt_f:['El tiempo pasa a ×{v}: más rápido, para no esperar (por ejemplo, un dominó largo)','El temps passa a ×{v}: més ràpid, per a no esperar (per exemple, un dòmino llarg)','Time runs at ×{v}: faster, so you do not wait (e.g. a long domino run)']});
+const PHCS={v:new Map(),cd:new Map(),win:[],noise:null,recs:null,map:null};
+function phCsNoise(ac){if(PHCS.noise&&PHCS.noise.sampleRate===ac.sampleRate) return PHCS.noise;const n=Math.floor(ac.sampleRate*0.6),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++) d[i]=Math.random()*2-1;PHCS.noise=b;return b;}
+function phCsPlay(kind,vol,size,pan){const ac=phAC();if(!ac) return;const t0=ac.currentTime+0.005,out=ac.createGain();out.gain.value=Math.min(1,vol)*0.55;let dst=out;
+ try{if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;out.connect(p);p.connect(ac.destination);}else out.connect(ac.destination);}catch(e){out.connect(ac.destination);}
+ const jit=0.94+Math.random()*0.12,sc=clamp(1.6/Math.cbrt(Math.max(0.01,size)),0.45,2.2)*jit;
+ const nz=(f,q,dur,g,type)=>{const s=ac.createBufferSource();s.buffer=phCsNoise(ac);const fl=ac.createBiquadFilter();fl.type=type||'bandpass';fl.frequency.value=f;fl.Q.value=q;const gg=ac.createGain();gg.gain.setValueAtTime(g,t0);gg.gain.exponentialRampToValueAtTime(0.0001,t0+dur);s.connect(fl);fl.connect(gg);gg.connect(dst);s.start(t0,Math.random()*0.3);s.stop(t0+dur+0.02);};
+ const tn=(f,dur,g,type)=>{const o=ac.createOscillator(),gg=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);gg.gain.setValueAtTime(0.0001,t0);gg.gain.exponentialRampToValueAtTime(g,t0+0.003);gg.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(gg);gg.connect(dst);o.start(t0);o.stop(t0+dur+0.02);};
+ if(kind==='wood'){nz(1300*sc,5,0.05,0.9);tn(520*sc,0.07,0.5);tn(1210*sc,0.04,0.18);}
+ else if(kind==='metal'){tn(820*sc,0.45,0.35,'triangle');tn(820*sc*2.76,0.3,0.16);tn(820*sc*5.4,0.18,0.08);nz(3500*sc,3,0.02,0.4);}
+ else if(kind==='rubber'){nz(260*sc,1.2,0.07,0.9,'lowpass');tn(110*sc,0.08,0.45);}
+ else if(kind==='ice'){tn(2100*sc,0.16,0.28);tn(3400*sc,0.09,0.12);nz(5000,4,0.02,0.35);}
+ else if(kind==='stone'){nz(650*sc,0.9,0.06,1,'lowpass');tn(140*sc,0.07,0.45);nz(2300*sc,2,0.02,0.25);}
+ else if(kind==='cork'){nz(500*sc,1,0.04,0.5,'lowpass');}
+ else if(kind==='g_grass'||kind==='g_sand'){nz(320,0.8,0.08,0.7,'lowpass');tn(85,0.07,0.25);}
+ else if(kind==='g_dirt'){nz(420,0.8,0.07,0.8,'lowpass');tn(100,0.06,0.3);}
+ else if(kind==='g_tile'){nz(1800,2.5,0.035,0.9);tn(260,0.05,0.3);}
+ else{/* plano geometral liso: suelo duro */nz(900,1.4,0.05,0.9,'lowpass');tn(150,0.06,0.4);}}
+function phCsGround(){const g=+S.gndT||0;return g===1?'g_grass':g===2?'g_dirt':g===3?'g_tile':g===5?'g_sand':'g_hard';}
+function phColSnd(dt){if(!S.sound||S.phSnd===false||!PH.w||!PH.recs||!PH.recs.length||!(dt>0)) return;const A=PH.A;
+ if(PHCS.recs!==PH.recs){PHCS.recs=PH.recs;PHCS.map=new Map();for(const r of PH.recs){try{PHCS.map.set(A.getPointer(r.b),r);}catch(e){}}PHCS.v.clear();PHCS.cd.clear();}
+ const part=new Map(),gp=PH.ground?A.getPointer(PH.ground):-1,D0=PH.disp,n=D0.getNumManifolds();
+ for(let i=0;i<n;i++){const mf=D0.getManifoldByIndexInternal(i);if(!mf.getNumContacts()) continue;const a=A.getPointer(mf.getBody0()),b=A.getPointer(mf.getBody1()),ra=PHCS.map.get(a),rb=PHCS.map.get(b);
+  if(ra&&!part.has(ra)) part.set(ra,b===gp?'g':(rb||'s'));if(rb&&!part.has(rb)) part.set(rb,a===gp?'g':(ra||'s'));}
+ const now=performance.now(),ev=[],gz=-(PH.g||9.81)*dt;
+ for(const r of PH.recs){let v;try{const lv=r.b.getLinearVelocity();v=[lv.x(),lv.y(),lv.z()];}catch(e){continue;}const p=PHCS.v.get(r);PHCS.v.set(r,v);if(!p||!part.has(r)) continue;
+  const dv=Math.hypot(v[0]-p[0],v[1]-p[1],v[2]-p[2]-gz);const dvi=dv-(PH.g||9.81)*dt;if(dvi<0.38) continue;if(now-(PHCS.cd.get(r)||0)<90) continue;ev.push({r,dv:dvi,o:part.get(r)});}
+ if(!ev.length) return;ev.sort((a,b)=>b.dv-a.dv);PHCS.win=PHCS.win.filter(x=>now-x<100);
+ for(const e of ev){if(PHCS.win.length>=12) break;const r=e.r;PHCS.cd.set(r,now);if(e.o&&e.o!=='g'&&e.o!=='s') PHCS.cd.set(e.o,now);PHCS.win.push(now);
+  const raw=(App.model.phys||{})[r.id]||{},mt=PHMAT[raw.mat]?raw.mat:'wood',kind=e.o==='g'?phCsGround():mt,vol=Math.pow(clamp((e.dv-0.3)/3,0,1),0.8);
+  let pan=0;try{const q=scr(r.o.position);if(q) pan=clamp((q.x/innerWidth)*2-1,-1,1)*0.6;}catch(x){}
+  try{phCsPlay(kind,vol,r.m||1,pan);if(e.o==='g'&&vol>0.15) phCsPlay(mt,vol*0.45,r.m||1,pan);}catch(x){}}}
+{const _ps=phStep;phStep=function(dt){const o=_ps.apply(this,arguments);try{phColSnd(dt);}catch(e){}return o;};}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
