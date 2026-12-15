@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.168.5-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.168.6-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.168.5 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.168.6 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.168.5', APP='infoGEOMETRIA3D';
+const VERSION='0.168.6', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -15322,7 +15322,7 @@ function wlkFloor(x,y,z){const h=wlkCast(new V3(x,y,z+520),WLK.dn,1e7);let f=-1e
 function wlkBlocked(x,y,z,dx,dy,len){const D=new V3(dx,dy,0);for(const hh of [420,1150]){const h=wlkCast(new V3(x,y,z+hh),D,len+320);if(h){let n=null;try{n=h.face.normal.clone();if(h.object&&h.object.matrixWorld) n.transformDirection(h.object.matrixWorld);}catch(e){}return {n};}}return null;}
 function wlkApply(){const cp=Math.cos(WLK.pitch),look=new V3(Math.cos(WLK.yaw)*cp,Math.sin(WLK.yaw)*cp,Math.sin(WLK.pitch)),E=new V3(WLK.P.x,WLK.P.y,WLK.P.z+WLK.eye+WLK.bob);
  Nav.ortho=false;Nav.persp.fov=60;Nav.q.copy(quatLook(look.clone().negate(),new V3(0,0,1)));Nav.dist=1000;Nav.target.copy(E).addScaledVector(look,1000);Nav.update();}
-function wlkEnter(){WLK.on=true;WLK.keep=false;WLK.keys.clear();WLK.prev=Nav.getState();/* las puertas interiores de las casas se abren para poder recorrerlas; al salir se cierran */WLK.opened=[];try{if(window.__casaDoorsOpen) WLK.opened=window.__casaDoorsOpen()||[];}catch(e){}WLK.vz=0;WLK.gr=true;WLK.acc=0;WLK.bob=0;WLK.auto=null;
+function wlkEnter(){WLK.on=true;try{Inf.cur=null;}catch(e){}WLK.keep=false;WLK.keys.clear();WLK.prev=Nav.getState();/* las puertas interiores de las casas se abren para poder recorrerlas; al salir se cierran */WLK.opened=[];try{if(window.__casaDoorsOpen) WLK.opened=window.__casaDoorsOpen()||[];}catch(e){}WLK.vz=0;WLK.gr=true;WLK.acc=0;WLK.bob=0;WLK.auto=null;
  /* se empieza de pie delante de lo que se estaba mirando, unos metros antes, y mirando hacia allí */
  const pos=Nav.pos(),fw=Nav.fwd();ray.setFromCamera(ndcOf(cv.getBoundingClientRect().left+cv.clientWidth/2,cv.getBoundingClientRect().top+cv.clientHeight/2),Nav.camera);let H=null;try{const h=pickHits(ray);if(h.length) H=h[0].point.clone();}catch(e){}
  if(!H){H=new V3();if(!ray.ray.intersectPlane(new THREE.Plane(new V3(0,0,1),0),H)) H=Nav.target.clone();}
@@ -15375,6 +15375,7 @@ cv.addEventListener('pointerdown',e=>{if(!WLK.on||App.tool!=='walk'||App.mode!==
  WLK.drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,mv:0};try{cv.setPointerCapture(e.pointerId);}catch(x){}cv.style.cursor='grabbing';},true);
 addEventListener('pointermove',e=>{if(!WLK.on||App.tool!=='walk') return;
  if(WLK.drag){e.stopImmediatePropagation();const dx=e.clientX-WLK.drag.x,dy=e.clientY-WLK.drag.y;WLK.drag.x=e.clientX;WLK.drag.y=e.clientY;WLK.drag.mv=Math.max(WLK.drag.mv,Math.hypot(e.clientX-WLK.drag.x0,e.clientY-WLK.drag.y0));WLK.yaw-=dx*0.0042;WLK.pitch=Math.max(-1.35,Math.min(1.35,WLK.pitch-dy*0.0042));WLK.dirty=true;return;}
+ if(e.target===cv||WLK.lock){/* caminando no se buscan referencias (punto final, punto medio…) */e.stopImmediatePropagation();}
  if(!WLK.ml||(e.pointerType&&e.pointerType!=='mouse')) return;let dx=0,dy=0;
  if(WLK.lock){e.stopImmediatePropagation();dx=e.movementX||0;dy=e.movementY||0;}
  else{if(e.target!==cv){WLK.hov=null;return;}e.stopImmediatePropagation();const h=WLK.hov;WLK.hov={x:e.clientX,y:e.clientY};if(!h) return;dx=e.clientX-h.x;dy=e.clientY-h.y;}
@@ -31442,8 +31443,10 @@ function casaLeafAnim(iid,l,i,op0,op1,snap,onEnd,pre,now){try{const sp=casaLeafS
   const one=(o,ci)=>{const g=o.geometry,A=g&&g.attributes;if(!A) return;if(A.instanceStart){const d=A.instanceStart.data;if(d&&d.array) scan(d.array,d.stride,[A.instanceStart.offset,A.instanceEnd.offset],d.count,d,null,null,null);}
    else if(A.position&&A.position.array&&!A.position.isInterleavedBufferAttribute){const P=A.position,ok=a=>a&&a.array&&!a.isInterleavedBufferAttribute&&a.count===P.count&&a.itemSize===3;scan(P.array,3,[0],P.count,P,ok(A.normal)?A.normal:null,ok(A.color)?A.color:null,ci>=0&&snap?snap[ci]:null);}};
   MV.group.children.forEach((o,ci)=>one(o,ci));
+  /* el contorno grueso no sale de las mallas: se recalcula con la vista a partir de la lista de aristas vivas, así que esas aristas también se mueven */
+  const HD=MV.hard||[];for(let hi=0;hi<HD.length;hi++){const q=HD[hi];if(!q||!q.a||!q.b) continue;const ja=which(q.a.x,q.a.y,q.a.z);if(ja<0||which(q.b.x,q.b.y,q.b.z)!==ja) continue;(tests[ja].hard||(tests[ja].hard=[])).push({i:hi,q});}
   if(!n) return false;
-  const an={tests,mk,op0,op1,pre:!!pre,t0:performance.now(),dur:sp.sl?620:560,onEnd,mv:window.__mv,n};if(now){casaAnimStep(an,1);D();return true;}CANIM.list.push(an);CANIM.n++;casaAnimStep(an,0);D();if(!CANIM.raf) CANIM.raf=requestAnimationFrame(casaAnimLoop);return true;}catch(e){console.warn(e);return false;}}
+  const an={tests,mk,op0,op1,pre:!!pre,H:HD,t0:performance.now(),dur:sp.sl?620:560,onEnd,mv:window.__mv,n};if(now){casaAnimStep(an,1);D();return true;}CANIM.list.push(an);CANIM.n++;casaAnimStep(an,0);D();if(!CANIM.raf) CANIM.raf=requestAnimationFrame(casaAnimLoop);return true;}catch(e){console.warn(e);return false;}}
 function casaAnimStep(an,s){const end=s>=1&&!an.pre,op=an.op0+(an.op1-an.op0)*Math.min(1,s);
  for(const T of an.tests){let e=null;if(!end) e=an.mk(T.lf,op).multiply(T.inv).elements;
   for(const r of T.recs){const a=r.arr,ix=r.ix,f=r.fin,m=ix.length;
@@ -31454,6 +31457,10 @@ function casaAnimStep(an,s){const end=s>=1&&!an.pre,op=an.op0+(an.op1-an.op0)*Ma
     else for(let k=0;k<m;k++){const o=ix[k],x=nf[3*k],y=nf[3*k+1],z=nf[3*k+2];let X=e[0]*x+e[4]*y+e[8]*z,Y=e[1]*x+e[5]*y+e[9]*z,Z=e[2]*x+e[6]*y+e[10]*z;const q=Math.hypot(X,Y,Z)||1;na[o]=X/q;na[o+1]=Y/q;na[o+2]=Z/q;}
     r.nflag.needsUpdate=true;}
    if(r.ca){const ca=r.ca,c0=r.c0,c1=r.c1;for(let k=0;k<m;k++){const o=ix[k];for(let j=0;j<3;j++) ca[o+j]=end?c1[3*k+j]:c0[3*k+j]+(c1[3*k+j]-c0[3*k+j])*s;}r.cflag.needsUpdate=true;}}}
+ /* aristas de contorno */
+ if(MV.hard===an.H){for(const T of an.tests){if(!T.hard) continue;let e=null;if(!end) e=an.mk(T.lf,op).multiply(T.inv).elements;
+   for(const h of T.hard){const q=h.q;if(end){an.H[h.i]=q;continue;}const P=v=>new V3(e[0]*v.x+e[4]*v.y+e[8]*v.z+e[12],e[1]*v.x+e[5]*v.y+e[9]*v.z+e[13],e[2]*v.x+e[6]*v.y+e[10]*v.z+e[14]),Nn=v=>v?new V3(e[0]*v.x+e[4]*v.y+e[8]*v.z,e[1]*v.x+e[5]*v.y+e[9]*v.z,e[2]*v.x+e[6]*v.y+e[10]*v.z).normalize():null;an.H[h.i]={...q,a:P(q.a),b:P(q.b),n1:Nn(q.n1),n2:Nn(q.n2)};}}
+  try{SIL.hk=null;}catch(e){}}
  try{renderer.shadowMap.needsUpdate=true;}catch(e){}}
 function casaAnimLoop(now){CANIM.raf=0;const L=CANIM.list;for(let i=L.length-1;i>=0;i--){const an=L[i];
   if(an.mv!==window.__mv){/* el modelo se ha reconstruido entretanto: ya está en su postura final */L.splice(i,1);try{an.onEnd&&an.onEnd(false);}catch(e){}continue;}
