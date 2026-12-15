@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.38-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.39-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.38 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.39 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.38', APP='infoGEOMETRIA3D';
+const VERSION='0.167.39', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -8381,6 +8381,7 @@ function toolOpts(){const T=Tools.cur,tl=App.tool,o=[];if(App.mode!=='edit') ret
  if(tl==='cutpl'||tl==='section'){if(T.O) axes(T.ax,null,t('o_plane'));if(tl==='cutpl'&&T.pl) o.push({k:'↓',l:t('o_side'),fn:key('ArrowDown'),tip:t('o_tt_side')});}
  if(tl==='arrp') axes(T.axis,null,t('o_axis'));if(tl==='secplane'){const ln=T.axLock&&T.lockN?T.lockN:null;axes(ln?(Math.abs(ln.x)>.99?'x':Math.abs(ln.y)>.99?'y':Math.abs(ln.z)>.99?'z':null):null,null,t('o_plane'));o.push({k:'↓',l:t('sec_flip'),fn:key('ArrowDown'),tip:t('sec_flip_tt')});info('Mayús',t('o_sec_lock'));}
  if(tl==='xtaper'||tl==='xtwist') xtOpts(T,tl,o);
+ if(tl==='casa'){const cm=(k,l,m)=>tog(k,t(l),T.mode===m,()=>{T.setMode(m);},t('casa_tt_'+m));cm('S','casa_sel','sel');cm('M','casa_wall','wall');cm('T','casa_tab','tab');cm('R','casa_rect','rect');cm('P','casa_door','door');cm('V','casa_win','win');o.push({k:'F',l:t('casa_flip'),fn:()=>{T.flip();},tip:t('casa_tt_flip')});o.push({k:'Tab',l:t('casa_next'),fn:()=>{T.nextType();}});info('Supr',t('casa_del'));info('Alt',t('o_casa_free'));info(t('o_drag'),t('o_casa_drag'));info('Intro',t('casa_ok'));}
  if(tl==='arrpath'){tog('D',t('o_apmode'),T.mode==='d',key('d'),t('o_tt_apmode'));tog('↓',t('o_follow'),T.follow,key('ArrowDown'),t('o_tt_follow'));tog('V',t('o_apup'),!!T.upr,key('v'),t('o_tt_apup'));}
  if(tl==='ffd'&&T.g){axes(T.ax,null,t('o_axis'));}if(tl==='ffd'&&T.O&&!T.g){info('Ctrl',t('o_ffd_add'));info(t('o_win'),t('o_ffd_win'));info('Ctrl+Z',t('o_ffd_undo'));info('Enter',t('o_finish'));}
  if(tl==='fillet'||tl==='chamfer'||tl==='offset') info(t('o_dbl'),t('o_repeat'));
@@ -30079,6 +30080,365 @@ PHG_TH.hexa=(()=>{const hx=(cx,cy,r,f)=>{let d='';for(let i=0;i<6;i++){const a=M
  const items=[...grid.children],nm=b=>((b.querySelector('span')||{}).textContent||'').trim();items.sort((a,b)=>nm(a).localeCompare(nm(b),lang==='en'?'en':'es',{sensitivity:'base'}));for(const b of items) grid.appendChild(b);
  return tp.innerHTML;}catch(e){console.warn(e);return html;}};}
 (()=>{const st=document.createElement('style');st.textContent='#tray .phgc.phsoon{cursor:default;opacity:.7}#tray .phgc.phsoon:hover{transform:none}#tray .phgc .phsoonb{position:absolute;top:4px;left:4px;padding:1px 7px;border-radius:8px;background:#3aa0e8;color:#0b1520;font:800 10.5px/1.5 system-ui,sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase}';document.head.appendChild(st);})();
+
+
+/* ===================== v0.167.39 · Herramienta «Casa» (Arquitectura · solo modo profesor) — fase 1 =====================
+   Objeto inteligente: la definición del grupo guarda la «receta» (nudos, muros y huecos) y la geometría se rehace
+   entera a partir de ella. «Convertir en geometría» borra la receta y deja un grupo normal. */
+Object.assign(L,{
+ t_casa:['Casa','Casa','House'],cmd_casa:['Casa','Casa','House'],
+ tt_casa:['<b>Casa</b><br>Dibuja la planta con muros y tabiques: los encuentros se resuelven solos. Las puertas y ventanas se colocan con un clic sobre el muro y lo cortan. Mientras es una Casa todo se puede mover y se rehace; «Convertir en geometría» la deja como un grupo normal.','<b>Casa</b><br>Dibuixa la planta amb murs i envans: les trobades es resolen soles. Les portes i finestres es col·loquen amb un clic sobre el mur i el tallen. Mentre és una Casa tot es pot moure i es refà; «Convertir en geometria» la deixa com un grup normal.','<b>House</b><br>Draw the plan with walls and partitions: joints are solved automatically. Doors and windows are placed with a click on a wall and cut it. While it is a House everything can be moved and is rebuilt; “Convert to geometry” leaves a normal group.'],
+ casa_sel:['Seleccionar y mover','Seleccionar i moure','Select and move'],casa_wall:['Muro exterior','Mur exterior','Exterior wall'],casa_tab:['Tabique','Envà','Partition'],casa_rect:['Planta rectangular','Planta rectangular','Rectangular plan'],
+ casa_door:['Puerta','Porta','Door'],casa_win:['Ventana','Finestra','Window'],casa_del:['Borrar lo seleccionado','Esborrar la selecció','Delete selection'],casa_conv:['Convertir en geometría','Convertir en geometria','Convert to geometry'],
+ casa_ok:['Terminar','Acabar','Finish'],casa_flip:['Voltear','Girar','Flip'],casa_next:['Tipo siguiente','Tipus següent','Next type'],casa_cancel:['Cancelar','Cancel·lar','Cancel'],
+ casa_tt_sel:['<b>Seleccionar y mover</b><br>Clic en un muro, un nudo o un hueco. Arrástralo y la casa se rehace sola.','<b>Seleccionar i moure</b><br>Clic en un mur, un nus o un buit. Arrossega\'l i la casa es refà sola.','<b>Select and move</b><br>Click a wall, a node or an opening. Drag it and the house rebuilds itself.'],
+ casa_tt_wall:['<b>Muro exterior</b><br>Clic, clic, clic… La línea que dibujas es el eje del muro. Se engancha a los nudos, a los otros muros y a la horizontal y la vertical.','<b>Mur exterior</b><br>Clic, clic, clic… La línia que dibuixes és l\'eix del mur. S\'enganxa als nusos, als altres murs i a l\'horitzontal i la vertical.','<b>Exterior wall</b><br>Click, click, click… The line you draw is the wall axis. It snaps to nodes, other walls and to horizontal and vertical.'],
+ casa_tt_tab:['<b>Tabique</b><br>Pared interior, más fina. Al acabar sobre un muro hace el encuentro en T.','<b>Envà</b><br>Paret interior, més fina. En acabar sobre un mur fa la trobada en T.','<b>Partition</b><br>Thinner interior wall. Ending on a wall makes a T joint.'],
+ casa_tt_rect:['<b>Planta rectangular</b><br>Dos clics en esquinas opuestas: cuatro muros exteriores de una vez.','<b>Planta rectangular</b><br>Dos clics en cantons oposats: quatre murs exteriors d\'una vegada.','<b>Rectangular plan</b><br>Two clicks on opposite corners: four exterior walls at once.'],
+ casa_tt_door:['<b>Puerta</b><br>Elige el tipo abajo y haz clic sobre un muro o un tabique: lo corta y coloca el marco y la hoja.','<b>Porta</b><br>Tria el tipus a baix i fes clic sobre un mur o un envà: el talla i col·loca el marc i la fulla.','<b>Door</b><br>Pick the type below and click on a wall or partition: it cuts it and places frame and leaf.'],
+ casa_tt_win:['<b>Ventana</b><br>Elige el tipo abajo y haz clic sobre un muro: lo corta y coloca el marco y el vidrio.','<b>Finestra</b><br>Tria el tipus a baix i fes clic sobre un mur: el talla i col·loca el marc i el vidre.','<b>Window</b><br>Pick the type below and click on a wall: it cuts it and places frame and glass.'],
+ casa_tt_del:['<b>Borrar</b><br>Quita el muro, el nudo o el hueco seleccionado.','<b>Esborrar</b><br>Lleva el mur, el nus o el buit seleccionat.','<b>Delete</b><br>Removes the selected wall, node or opening.'],
+ casa_tt_conv:['<b>Convertir en geometría</b><br>La casa deja de ser inteligente y queda como un grupo normal, para trabajarla con cualquier herramienta. Se puede deshacer.','<b>Convertir en geometria</b><br>La casa deixa de ser intel·ligent i queda com un grup normal, per a treballar-la amb qualsevol eina. Es pot desfer.','<b>Convert to geometry</b><br>The house stops being smart and becomes a normal group, for any tool. It can be undone.'],
+ casa_tt_ok:['<b>Terminar</b><br>Cierra el trazo o sale de la herramienta dejando la casa seleccionada.','<b>Acabar</b><br>Tanca el traç o ix de l\'eina deixant la casa seleccionada.','<b>Finish</b><br>Ends the stroke or leaves the tool with the house selected.'],
+ casa_tt_flip:['<b>Voltear</b><br>Cambia el lado de las bisagras y hacia dónde abre.','<b>Girar</b><br>Canvia el costat de les frontisses i cap a on obri.','<b>Flip</b><br>Changes the hinge side and the opening direction.'],
+ casa_tt_grip:['Arrastra para mover la barra','Arrossega per a moure la barra','Drag to move the bar'],
+ casa_thick:['Grosor','Gruix','Thickness'],casa_height:['Altura','Altura','Height'],casa_width:['Ancho','Ample','Width'],
+ casa_tt_thick:['Grosor del muro en milímetros. Escribe y pulsa Intro.','Gruix del mur en mil·límetres. Escriu i prem Intro.','Wall thickness in millimetres. Type and press Enter.'],
+ casa_tt_height:['Altura de los muros de toda la casa.','Altura dels murs de tota la casa.','Wall height of the whole house.'],
+ casa_tt_width:['Ancho del hueco seleccionado.','Ample del buit seleccionat.','Width of the selected opening.'],
+ casa_p82:['Puerta de 82','Porta de 82','82 cm door'],casa_p90:['Puerta de 90','Porta de 90','90 cm door'],casa_pco:['Puerta corredera','Porta corredissa','Sliding door'],casa_pdo:['Puerta doble','Porta doble','Double door'],
+ casa_vno:['Ventana de dos hojas','Finestra de dues fulles','Two-leaf window'],casa_vba:['Balconera','Balconera','French window'],casa_vbn:['Ventana de baño','Finestra de bany','Bathroom window'],casa_vfi:['Ventana fija','Finestra fixa','Fixed window'],
+ casa_hint0:['Clic en un muro, un nudo o un hueco · arrastra para moverlo','Clic en un mur, un nus o un buit · arrossega per a moure\'l','Click a wall, node or opening · drag to move it'],
+ casa_hint1:['Elige Muro o Planta rectangular y dibuja la planta','Tria Mur o Planta rectangular i dibuixa la planta','Pick Wall or Rectangular plan and draw the plan'],
+ h_casa_sel:['Casa: clic en un muro, un nudo o un hueco y arrástralo · Supr: borrar · Intro: terminar','Casa: clic en un mur, un nus o un buit i arrossega\'l · Supr: esborrar · Intro: acabar','House: click a wall, node or opening and drag it · Del: delete · Enter: finish'],
+ h_casa_w1:['Casa: clic en el punto inicial del muro','Casa: clic en el punt inicial del mur','House: click the wall start point'],
+ h_casa_w2:['Casa: clic en el siguiente punto o escribe la longitud + Intro · Esc: soltar el trazo','Casa: clic en el punt següent o escriu la longitud + Intro · Esc: soltar el traç','House: click the next point or type the length + Enter · Esc: end the stroke'],
+ h_casa_r1:['Casa: clic en la primera esquina de la planta','Casa: clic en el primer cantó de la planta','House: click the first corner of the plan'],
+ h_casa_r2:['Casa: clic en la esquina opuesta','Casa: clic en el cantó oposat','House: click the opposite corner'],
+ h_casa_op:['Casa: clic sobre un muro para colocar el hueco · F: voltear · Tab: otro tipo','Casa: clic sobre un mur per a col·locar el buit · F: girar · Tab: un altre tipus','House: click on a wall to place the opening · F: flip · Tab: next type'],
+ casa_nofit:['Ahí no cabe: el hueco necesita un tramo de muro libre','Ací no cap: el buit necessita un tram de mur lliure','It does not fit there: the opening needs a free stretch of wall'],
+ casa_dropped:['Un hueco ya no cabía en su muro y se ha quitado','Un buit ja no cabia en el seu mur i s\'ha llevat','An opening no longer fitted in its wall and was removed'],
+ casa_fixed:['La casa ya es geometría normal','La casa ja és geometria normal','The house is now plain geometry'],
+ casa_edit:['Casa inteligente: se edita con su herramienta','Casa intel·ligent: s\'edita amb la seua eina','Smart house: edit it with its tool'],
+ casa_none:['Primero dibuja un muro','Primer dibuixa un mur','Draw a wall first'],
+ casa_bad:['Valor no válido','Valor no vàlid','Invalid value'],
+ casa_dni:['Teclas de la Casa','Tecles de la Casa','House keys'],casa_open:['Abrir la herramienta Casa','Obrir l\'eina Casa','Open the House tool'],
+ casa_steps:['1 · Dibuja la planta con Muro o Planta rectangular. 2 · Reparte con Tabique. 3 · Coloca puertas y ventanas con un clic sobre el muro. 4 · Mueve lo que quieras: todo se rehace. 5 · Cuando esté, «Convertir en geometría».','1 · Dibuixa la planta amb Mur o Planta rectangular. 2 · Repartix amb Envà. 3 · Col·loca portes i finestres amb un clic sobre el mur. 4 · Mou el que vulgues: tot es refà. 5 · Quan estiga, «Convertir en geometria».','1 · Draw the plan with Wall or Rectangular plan. 2 · Divide with Partition. 3 · Place doors and windows with a click on the wall. 4 · Move anything: it all rebuilds. 5 · When ready, “Convert to geometry”.'],
+ o_casa_drag:['mover un nudo, un muro o un hueco','moure un nus, un mur o un buit','move a node, wall or opening']
+});
+const CASA={OP:{p82:{k:'d',w:820,h:2100,s:0},p90:{k:'d',w:900,h:2100,s:0},pco:{k:'d',w:900,h:2100,s:0,sl:1},pdo:{k:'d',w:1400,h:2100,s:0,db:1},
+  vno:{k:'w',w:1200,h:1200,s:900,db:1},vba:{k:'w',w:1400,h:2100,s:0,db:1},vbn:{k:'w',w:600,h:600,s:1500,fr:1},vfi:{k:'w',w:1800,h:1200,s:900}},
+ DT:['p82','p90','pco','pdo'],WT:['vno','vba','vbn','vfi'],MG:60,
+ MAT:{wood:{c:'#b98a5a'},fr:{c:'#7d5a3c'},alu:{c:'#4a4f57'},metal:{c:'#3c4047'},glass:{c:'#9fd4ff',fin:'tra',op:0.32},frost:{c:'#f4f7f8',fin:'tra',op:0.78}}};
+function casaClone(R){return JSON.parse(JSON.stringify(R));}
+/* ---------- la planta: polígono de cada muro con los encuentros resueltos, contorno y tramos libres ---------- */
+function casaPlan(R){const N=R.N,W=R.W,nb=N.map(()=>[]);
+ const WI=W.map((w,i)=>{const a=N[w.a],b=N[w.b],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);return {i,l,d:l>1?[dx/l,dy/l]:[1,0],ok:l>1,e:[null,null]};});
+ for(const q of WI){if(!q.ok) continue;const w=W[q.i];for(const end of [0,1]){const s=end?-1:1,ni=end?w.b:w.a,P=N[ni],d=[q.d[0]*s,q.d[1]*s],h=w.t/2;
+   const o={q,end,d,h,P,L:[P[0]-d[1]*h,P[1]+d[0]*h],R:[P[0]+d[1]*h,P[1]-d[0]*h],ang:Math.atan2(d[1],d[0]),c:false};q.e[end]=o;nb[ni].push(o);}}
+ for(const lst of nb){const n=lst.length;if(n<2) continue;lst.sort((a,b)=>a.ang-b.ang);
+  for(let k=0;k<n;k++){const A=lst[k],B=lst[(k+1)%n],cr=A.d[0]*B.d[1]-A.d[1]*B.d[0];if(Math.abs(cr)<0.03) continue;
+   const rx=B.R[0]-A.L[0],ry=B.R[1]-A.L[1],s=(rx*B.d[1]-ry*B.d[0])/cr;if(Math.abs(s)>4*Math.max(A.h,B.h)+1) continue;const X=[A.L[0]+A.d[0]*s,A.L[1]+A.d[1]*s];A.L=X;B.R=X;}
+  for(const o of lst){const ux=o.R[0]-o.L[0],uy=o.R[1]-o.L[1],l=Math.hypot(ux,uy)||1;o.c=Math.abs((o.P[0]-o.L[0])*uy-(o.P[1]-o.L[1])*ux)/l>0.05;}}
+ const K=p=>Math.round(p[0]*20)+','+Math.round(p[1]*20),E=[],PT=new Map();
+ for(const q of WI){if(!q.ok) continue;const a=q.e[0],b=q.e[1],seq=[[a.R,'R'],[b.L,'c']];if(b.c) seq.push([b.P,'c']);seq.push([b.R,'L']);seq.push([a.L,'c']);if(a.c) seq.push([a.P,'c']);
+  for(let i=0;i<seq.length;i++){const p=seq[i][0],p2=seq[(i+1)%seq.length][0];PT.set(K(p),p);if(Math.hypot(p2[0]-p[0],p2[1]-p[1])<0.02) continue;E.push({a:p,b:p2,w:q.i,tg:seq[i][1]});}}
+ /* los lados se parten en los vértices que caen encima (encuentros en T, escalones de grosor) */
+ const E2=[],PV=[...PT.values()];
+ for(const e of E){const dx=e.b[0]-e.a[0],dy=e.b[1]-e.a[1],l2=dx*dx+dy*dy,l=Math.sqrt(l2),ts=[];
+  for(const p of PV){const tt=((p[0]-e.a[0])*dx+(p[1]-e.a[1])*dy)/l2;if(tt*l<0.03||(1-tt)*l<0.03) continue;const qx=e.a[0]+dx*tt-p[0],qy=e.a[1]+dy*tt-p[1];if(qx*qx+qy*qy<0.0025) ts.push([tt,p]);}
+  ts.sort((x,y)=>x[0]-y[0]);let pa=e.a;for(const [,p] of ts){if(Math.hypot(p[0]-pa[0],p[1]-pa[1])>0.02) E2.push({a:pa,b:p,w:e.w,tg:e.tg});pa=p;}if(Math.hypot(e.b[0]-pa[0],e.b[1]-pa[1])>0.02) E2.push({a:pa,b:e.b,w:e.w,tg:e.tg});}
+ const M=new Map();for(const e of E2){const k=K(e.a)+'>'+K(e.b);if(!M.has(k)) M.set(k,[]);M.get(k).push(e);}
+ for(const e of E2){if(e.x) continue;const tw=(M.get(K(e.b)+'>'+K(e.a))||[]).find(o=>!o.x);if(tw){tw.x=true;e.x=true;}}
+ const B=E2.filter(e=>!e.x),free=W.map(()=>({L:[],R:[]}));
+ for(const e of B){if(e.tg==='c') continue;const q=WI[e.w],a=N[W[e.w].a],ua=(e.a[0]-a[0])*q.d[0]+(e.a[1]-a[1])*q.d[1],ub=(e.b[0]-a[0])*q.d[0]+(e.b[1]-a[1])*q.d[1];e.ua=ua;e.ub=ub;free[e.w][e.tg].push([Math.min(ua,ub),Math.max(ua,ub)]);}
+ const loops=casaLoops(B,K);
+ return {WI,B,loops,free,K};}
+function casaLoops(B,K){const ST=new Map();for(const e of B){e.u=false;const k=K(e.a);if(!ST.has(k)) ST.set(k,[]);ST.get(k).push(e);}
+ const loops=[];for(const e0 of B){if(e0.u) continue;const lp=[];let e=e0,g=0;while(e&&!e.u&&g++<5000){e.u=true;lp.push(e);const c=(ST.get(K(e.b))||[]).filter(o=>!o.u);if(!c.length) break;
+   if(c.length>1){/* punto de pellizco: se sigue por el giro más cerrado a la derecha */const ax=e.b[0]-e.a[0],ay=e.b[1]-e.a[1];c.sort((p,q)=>{const f=o=>{const bx=o.b[0]-o.a[0],by=o.b[1]-o.a[1];return Math.atan2(ax*by-ay*bx,ax*bx+ay*by);};return f(p)-f(q);});}e=c[0];}
+  if(lp.length>=3&&K(lp[lp.length-1].b)===K(lp[0].a)) loops.push(lp.map(o=>o.a));}
+ return loops;}
+/* contornos exteriores con sus agujeros (las habitaciones) */
+function casaRegions(loops){const area=l=>{let a=0;for(let i=0;i<l.length;i++){const p=l[i],q=l[(i+1)%l.length];a+=p[0]*q[1]-q[0]*p[1];}return a/2;},pip=(p,l)=>{let c=false;for(let i=0,j=l.length-1;i<l.length;j=i++){const a=l[i],b=l[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0]) c=!c;}return c;};
+ const outs=loops.filter(l=>area(l)>0).map(l=>({l,h:[]})),ins=loops.filter(l=>area(l)<0);
+ for(const h of ins){const mid=[(h[0][0]+h[1][0])/2,(h[0][1]+h[1][1])/2];const cand=outs.filter(o=>pip(mid,o.l)).sort((a,b)=>area(a.l)-area(b.l))[0]||outs[0];if(cand) cand.h.push(h);}return outs;}
+/* centros permitidos para un hueco de ancho wd en el muro wi (libre por los dos lados y sin pisar a otros huecos) */
+function casaAllowed(PL,wi,wd,others){const f=PL.free[wi],m=CASA.MG,out=[];if(!f) return out;
+ for(const a of f.L) for(const b of f.R){const lo=Math.max(a[0],b[0])+wd/2+m,hi=Math.min(a[1],b[1])-wd/2-m;if(hi>=lo) out.push([lo,hi]);}
+ let res=out;for(const o of others||[]){const c0=o.s-(o.wd+wd)/2-m,c1=o.s+(o.wd+wd)/2+m,nx=[];for(const [lo,hi] of res){if(c1<=lo||c0>=hi){nx.push([lo,hi]);continue;}if(c0>lo) nx.push([lo,c0]);if(c1<hi) nx.push([c1,hi]);}res=nx;}
+ return res;}
+function casaClamp(list,s){let best=null,bd=1e18;for(const [lo,hi] of list){const c=Math.max(lo,Math.min(hi,s)),d=Math.abs(c-s);if(d<bd){bd=d;best=c;}}return best;}
+function casaOpDim(R,O){const T=CASA.OP[O.ty]||CASA.OP.p82,wd=Math.max(400,Math.min(4000,+O.wd||T.w)),z0=T.s,z1=Math.min(T.s+T.h,(R.h||2700)-150);return {T,wd,z0,z1};}
+/* huecos ya colocados (con su posición corregida para que quepan) */
+function casaPlace(R,PL){const placed=[];(R.O||[]).forEach((O,idx)=>{const q=PL.WI[O.w];if(!q||!q.ok) return;const D=casaOpDim(R,O);if(D.z1-D.z0<200) return;
+  const al=casaAllowed(PL,O.w,D.wd,placed.filter(p=>p.w===O.w)),s=casaClamp(al,O.s);if(s==null) return;placed.push({idx,w:O.w,s,wd:D.wd,z0:D.z0,z1:D.z1,T:D.T,fl:O.fl|0,ty:O.ty});});return placed;}
+/* ---------- la geometría ---------- */
+function casaModel(R){const mm=new Model(),H=R.h||2700,N=R.N,W=R.W,PL=casaPlan(R),placed=casaPlace(R,PL);
+ const F=(pts,want,holes,mat)=>{const nrm=p=>{let x=0,y=0,z=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];x+=(a[1]-b[1])*(a[2]+b[2]);y+=(a[2]-b[2])*(a[0]+b[0]);z+=(a[0]-b[0])*(a[1]+b[1]);}return [x,y,z];};
+  const dot=n=>n[0]*want[0]+n[1]*want[1]+n[2]*want[2];let o=pts;if(dot(nrm(o))<0) o=o.slice().reverse();
+  const ids=l=>{const r=[];for(const p of l){const id=mm.vertex(p[0],p[1],p[2]);if(r[r.length-1]!==id) r.push(id);}if(r.length>1&&r[0]===r[r.length-1]) r.pop();return r;};
+  const lo=ids(o);if(lo.length<3) return;const loops=[lo];for(const h of holes||[]){let q=h;if(dot(nrm(q))>0) q=q.slice().reverse();const hi=ids(q);if(hi.length>=3) loops.push(hi);}
+  const id=mm.face(loops);if(mat&&id!=null){const f=mm.f.get(id);if(f) f.mat={...mat};}};
+ /* tapas de arriba y de abajo: un contorno exterior con las habitaciones como agujeros */
+ for(const o of casaRegions(PL.loops)) F(o.l.map(p=>[p[0],p[1],H]),[0,0,1],o.h.map(h=>h.map(p=>[p[0],p[1],H])));
+ /* la base: las puertas (huecos hasta el suelo) parten la huella del muro */
+ {const EB=[];for(const e of PL.B){const cuts=e.tg==='c'?[]:placed.filter(p=>p.w===e.w&&p.z0<=0.5&&p.s-p.wd/2>=Math.min(e.ua,e.ub)-0.5&&p.s+p.wd/2<=Math.max(e.ua,e.ub)+0.5);
+   if(!cuts.length){EB.push({a:e.a,b:e.b});continue;}const dir=e.ub>e.ua?1:-1,dx=e.b[0]-e.a[0],dy=e.b[1]-e.a[1],at=u=>{const k=(u-e.ua)/(e.ub-e.ua);return [e.a[0]+dx*k,e.a[1]+dy*k];};cuts.sort((p,q)=>dir*(p.s-q.s));let pa=e.a;for(const p of cuts){EB.push({a:pa,b:at(p.s-dir*p.wd/2)});pa=at(p.s+dir*p.wd/2);}EB.push({a:pa,b:e.b});}
+  for(const p of placed){if(p.z0>0.5) continue;const w=W[p.w],q=PL.WI[p.w],a=N[w.a],d=q.d,n=[-d[1],d[0]],h=w.t/2,Q=(u,v)=>[a[0]+d[0]*u+n[0]*v,a[1]+d[1]*u+n[1]*v],u0=p.s-p.wd/2,u1=p.s+p.wd/2;EB.push({a:Q(u0,-h),b:Q(u0,h)});EB.push({a:Q(u1,h),b:Q(u1,-h)});}
+  for(const o of casaRegions(casaLoops(EB.filter(e=>Math.hypot(e.b[0]-e.a[0],e.b[1]-e.a[1])>0.02),PL.K))) F(o.l.map(p=>[p[0],p[1],0]),[0,0,-1],o.h.map(h=>h.map(p=>[p[0],p[1],0])));}
+ /* paredes: cada lado libre, con los huecos que le tocan */
+ for(const e of PL.B){const dx=e.b[0]-e.a[0],dy=e.b[1]-e.a[1],l=Math.hypot(dx,dy),want=[dy/l,-dx/l,0];
+  let ops=[];if(e.tg!=='c'){const lo=Math.min(e.ua,e.ub),hi=Math.max(e.ua,e.ub);ops=placed.filter(p=>p.w===e.w&&p.s-p.wd/2>=lo-0.5&&p.s+p.wd/2<=hi+0.5);}
+  const at=(u,z)=>{const k=(u-e.ua)/(e.ub-e.ua);return [e.a[0]+dx*k,e.a[1]+dy*k,z];};
+  const out=[[e.a[0],e.a[1],0]],holes=[];
+  if(ops.length){const dir=e.ub>e.ua?1:-1;ops.sort((p,q)=>dir*(p.s-q.s));for(const p of ops){const u0=p.s-dir*p.wd/2,u1=p.s+dir*p.wd/2;
+    if(p.z0<=0.5) out.push(at(u0,0),at(u0,p.z1),at(u1,p.z1),at(u1,0));else holes.push([at(u0,p.z0),at(u0,p.z1),at(u1,p.z1),at(u1,p.z0)]);}}
+  out.push([e.b[0],e.b[1],0],[e.b[0],e.b[1],H],[e.a[0],e.a[1],H]);F(out,want,holes);}
+ /* huecos: telares y carpintería */
+ for(const p of placed){const w=W[p.w],q=PL.WI[p.w],a=N[w.a],d=q.d,n=[-d[1],d[0]],h=w.t/2,u0=p.s-p.wd/2,u1=p.s+p.wd/2;
+  const P=(u,v,z)=>[a[0]+d[0]*u+n[0]*v,a[1]+d[1]*u+n[1]*v,z],D3=[d[0],d[1],0],N3=[n[0],n[1],0],neg=v=>[-v[0],-v[1],-v[2]];
+  F([P(u0,-h,p.z0),P(u0,h,p.z0),P(u0,h,p.z1),P(u0,-h,p.z1)],D3);F([P(u1,-h,p.z0),P(u1,h,p.z0),P(u1,h,p.z1),P(u1,-h,p.z1)],neg(D3));
+  F([P(u0,-h,p.z1),P(u1,-h,p.z1),P(u1,h,p.z1),P(u0,h,p.z1)],[0,0,-1]);if(p.z0>0.5) F([P(u0,-h,p.z0),P(u1,-h,p.z0),P(u1,h,p.z0),P(u0,h,p.z0)],[0,0,1]);
+  const box=(ua,ub,va,vb,za,zb,mat)=>{if(ub-ua<1||vb-va<0.5||zb-za<1) return;
+   F([P(ua,va,za),P(ub,va,za),P(ub,va,zb),P(ua,va,zb)],neg(N3),null,mat);F([P(ua,vb,za),P(ub,vb,za),P(ub,vb,zb),P(ua,vb,zb)],N3,null,mat);
+   F([P(ua,va,za),P(ua,vb,za),P(ua,vb,zb),P(ua,va,zb)],neg(D3),null,mat);F([P(ub,va,za),P(ub,vb,za),P(ub,vb,zb),P(ub,va,zb)],D3,null,mat);
+   F([P(ua,va,zb),P(ub,va,zb),P(ub,vb,zb),P(ua,vb,zb)],[0,0,1],null,mat);F([P(ua,va,za),P(ub,va,za),P(ub,vb,za),P(ua,vb,za)],[0,0,-1],null,mat);};
+  const T=p.T,MT=CASA.MAT,fw=50,fd=Math.min(70,w.t-10)/2,hs=(p.fl&1)?1:-1,sd=(p.fl&2)?-1:1;
+  if(T.k==='d'){const top=p.z1;
+   if(T.sl){/* corredera: forro fino en el hueco y la hoja colgada por fuera, a medio abrir */const lf=20;box(u0,u0+lf,-h,h,0,top,MT.fr);box(u1-lf,u1,-h,h,0,top,MT.fr);box(u0+lf,u1-lf,-h,h,top-lf,top,MT.fr);
+    const v0=sd>0?h+8:-h-48,off=hs*p.wd*0.55;box(u0-20+off,u1+20+off,v0,v0+40,10,top+40,MT.wood);box(Math.min(u0,u0+hs*p.wd)-30,Math.max(u1,u1+hs*p.wd)+30,sd>0?h:-h-56,sd>0?h+56:-h,top+40,top+90,MT.metal);
+    const hx=hs>0?u0+off+30:u1+off-60;box(hx,hx+30,v0-12,v0+52,950,1150,MT.metal);}
+   else{box(u0,u0+fw,-fd,fd,0,top,MT.fr);box(u1-fw,u1,-fd,fd,0,top,MT.fr);box(u0+fw,u1-fw,-fd,fd,top-fw,top,MT.fr);
+    const v1=sd>0?fd:-fd+40,v0=v1-40,la=u0+fw+3,lb=u1-fw-3,zt=top-fw-3;
+    const knob=x=>{box(x-10,x+10,v0-45,v1+45,1010,1030,MT.metal);box(x-10,x+110,v0-45,v0-30,1010,1030,MT.metal);box(x-10,x+110,v1+30,v1+45,1010,1030,MT.metal);};
+    if(T.db){const mid=(la+lb)/2;box(la,mid-2,v0,v1,8,zt,MT.wood);box(mid+2,lb,v0,v1,8,zt,MT.wood);knob(mid-130);knob(mid+30);}
+    else{box(la,lb,v0,v1,8,zt,MT.wood);knob(hs>0?la+50:lb-150);}}}
+  else{const g=T.fr?MT.frost:MT.glass;box(u0,u0+fw,-fd,fd,p.z0,p.z1,MT.alu);box(u1-fw,u1,-fd,fd,p.z0,p.z1,MT.alu);box(u0+fw,u1-fw,-fd,fd,p.z1-fw,p.z1,MT.alu);box(u0+fw,u1-fw,-fd,fd,p.z0,p.z0+fw,MT.alu);
+   if(T.db){const mid=(u0+u1)/2;box(mid-fw/2,mid+fw/2,-fd,fd,p.z0+fw,p.z1-fw,MT.alu);box(u0+fw,mid-fw/2,-4,4,p.z0+fw,p.z1-fw,g);box(mid+fw/2,u1-fw,-4,4,p.z0+fw,p.z1-fw,g);}
+   else box(u0+fw,u1-fw,-4,4,p.z0+fw,p.z1-fw,g);
+   if(p.z0>0.5){/* vierteaguas */box(u0-30,u1+30,sd>0?h:-h-40,sd>0?h+40:-h,p.z0-30,p.z0,MT.alu);}}}
+ return mm;}
+/* la receta, limpia: sin muros repetidos ni nudos sueltos, y con los huecos donde caben */
+function casaNorm(R0){const R=casaClone(R0);R.h=Math.max(2200,Math.min(6000,+R.h||2700));R.O=R.O||[];let dropped=0;
+ /* nudos soldados */const map=R.N.map((p,i)=>i);for(let i=0;i<R.N.length;i++) for(let j=0;j<i;j++){if(map[j]===j&&Math.hypot(R.N[i][0]-R.N[j][0],R.N[i][1]-R.N[j][1])<1){map[i]=j;break;}}
+ const seen=new Set(),wm=[];R.W.forEach((w,i)=>{w.a=map[w.a];w.b=map[w.b];const k=Math.min(w.a,w.b)+'_'+Math.max(w.a,w.b);if(w.a===w.b||seen.has(k)){wm[i]=-1;return;}seen.add(k);wm[i]=1;});
+ let c=0;for(let i=0;i<wm.length;i++) wm[i]=wm[i]<0?-1:c++;R.O=R.O.filter(o=>wm[o.w]>=0).map(o=>({...o,w:wm[o.w]}));R.W=R.W.filter((w,i)=>wm[i]>=0);
+ const used=new Set();for(const w of R.W){used.add(w.a);used.add(w.b);}const nm=[];let k=0;R.N.forEach((p,i)=>{nm[i]=used.has(i)?k++:-1;});R.N=R.N.filter((p,i)=>nm[i]>=0).map(p=>[Math.round(p[0]*10)/10,Math.round(p[1]*10)/10]);for(const w of R.W){w.a=nm[w.a];w.b=nm[w.b];w.t=Math.max(50,Math.min(800,Math.round(+w.t||100)));}
+ const PL=casaPlan(R),pl=casaPlace(R,PL),keep=[];for(const p of pl){const o=R.O[p.idx];o.s=Math.round(p.s*10)/10;keep.push(o);}dropped=R.O.length-keep.length;R.O=keep;R._dropped=dropped;return R;}
+CMDS.casaadd={key:'cmd_casa',apply:(m,p)=>{const R=casaClone(p.r);delete R._dropped;const mm=casaModel(R);if(!mm.f.size) throw new Error('casa');const did=m.nid++;m.defs.set(did,{id:did,name:t('t_casa'),kind:'group',model:mm,casa:R});const iid=m.nid++;m.ins.set(iid,{id:iid,def:did,m:MX.I()});m._lastI=iid;return iid;}};
+CMDS.casaset={key:'cmd_casa',apply:(m,p)=>{const d=m.defs.get(p.did);if(!d) throw new Error('casa');const R=casaClone(p.r);delete R._dropped;const mm=casaModel(R);if(!mm.f.size) throw new Error('casa');d.model=mm;d.casa=R;}};
+CMDS.casafix={key:'cmd_casa',apply:(m,p)=>{const d=m.defs.get(p.did);if(d) delete d.casa;}};
+{const P=Model.prototype,_t=P.toJSON,_f=P.fromJSON;
+ P.toJSON=function(){const o=_t.call(this);if(o.defs&&this.defs) o.defs=o.defs.map(r=>{const d=this.defs.get(r[0]);if(!d||!d.casa) return r;const x=r.slice();while(x.length<4) x.push(null);x[4]={...(x[4]||{}),casa:d.casa};return x;});return o;};
+ P.fromJSON=function(d){_f.call(this,d);try{for(const r of d&&d.defs||[]){if(r&&r[4]&&r[4].casa){const D2=this.defs.get(r[0]);if(D2) D2.casa=casaClone(r[4].casa);}}}catch(e){}};}
+/* ---------- la herramienta ---------- */
+Tools.list.casa={vcbKey:'vcb_len',mode:'wall',did:null,iid:null,A:null,drag:null,selIt:null,hot:null,sn:null,gh:null,dty:'p82',wty:'vno',fl:0,
+ tE:300,tT:100,H:2700,
+ start(){this.A=null;this.drag=null;this.sn=null;this.gh=null;this.hot=null;if(this.orig) this.unlive();
+  if(this._leave){this._leave=false;Inf.anchor=null;Inf.plane=null;Inf.lock=null;return;}
+  try{const m=App.model;if(Sel.i&&Sel.i.size===1&&!Sel.f.size&&!Sel.e.size){const ins=m.ins.get([...Sel.i][0]),d=ins&&m.defs.get(ins.def);if(d&&d.casa){this.did=d.id;this.iid=ins.id;this.mode='sel';this.selIt=null;Sel.clear();try{rebuildSel();}catch(e){}}}}catch(e){}
+  if(!this.cur()){this.did=null;this.iid=null;this.selIt=null;if(this.mode==='sel'||this.mode==='door'||this.mode==='win') this.mode='wall';}
+  Inf.anchor=null;Inf.plane=null;Inf.lock=null;},
+ busy(){return !!this.A||!!this.drag;},
+ cur(){try{const m=App.model,d=this.did!=null&&m.defs.get(this.did),ins=this.iid!=null&&m.ins.get(this.iid);if(d&&d.casa&&ins&&ins.def===d.id) return {d,ins,R:d.casa};}catch(e){}return null;},
+ M(){const c=this.cur();return c?c.ins.m:MX.I();},
+ W3(p,z){return MX.ap(this.M(),new V3(p[0],p[1],z||0));},
+ loc(e){const M=this.M();ray.setFromCamera(ndcOf(e.clientX,e.clientY),Nav.camera);const q=new V3();if(!ray.ray.intersectPlane(new THREE.Plane(new V3(0,0,1),-M[14]),q)) return null;const l=MX.ap(MX.inv(M),q);return [l.x,l.y];},
+ mpx(e){const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};},
+ sc(p){return scr(this.W3(p));},
+ pd(p,m){const s=scr(this.W3(p));return s?Math.hypot(s.x-m.x,s.y-m.y):1e9;},
+ /* píxeles por milímetro cerca de un punto */
+ ppm(p){const a=scr(this.W3(p)),b=scr(this.W3([p[0]+100,p[1]])),c=scr(this.W3([p[0],p[1]+100]));if(!a||!b||!c) return 0.05;return Math.max(Math.hypot(b.x-a.x,b.y-a.y),Math.hypot(c.x-a.x,c.y-a.y))/100||0.05;},
+ segD(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1,tt=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l2)),q=[a[0]+dx*tt,a[1]+dy*tt];return {d:Math.hypot(p[0]-q[0],p[1]-q[1]),t:tt,q,u:tt*Math.sqrt(l2)};},
+ plan(){const c=this.cur();if(!c) return null;if(this._pk!==c.R){this._pk=c.R;this._pl=casaPlan(c.R);this._pp=casaPlace(c.R,this._pl);}return {PL:this._pl,placed:this._pp};},
+ hit(e){const c=this.cur();if(!c) return null;const p=this.loc(e),m=this.mpx(e);if(!p) return null;const R=c.R,k=this.ppm(p);
+  let b=null,bd=13;R.N.forEach((n,i)=>{const d=this.pd(n,m);if(d<bd){bd=d;b={k:'n',i};}});if(b) return b;
+  const pp=this.plan();for(const o of pp.placed){const w=R.W[o.w],q=pp.PL.WI[o.w],a=R.N[w.a],u=(p[0]-a[0])*q.d[0]+(p[1]-a[1])*q.d[1],v=Math.abs(-(p[0]-a[0])*q.d[1]+(p[1]-a[1])*q.d[0]);if(Math.abs(u-o.s)<=o.wd/2&&v<=w.t/2+10/k) return {k:'o',i:o.idx};}
+  bd=1e9;R.W.forEach((w,i)=>{const s=this.segD(p,R.N[w.a],R.N[w.b]),lim=Math.max(w.t/2,9/k);if(s.d<=lim&&s.d<bd){bd=s.d;b={k:'w',i};}});return b;},
+ /* enganche al dibujar: nudos, horizontal y vertical desde el punto anterior, alineación con otros nudos, rejilla de 50 y ejes de muros */
+ snap(e,skip){const p=this.loc(e);if(!p) return null;const m=this.mpx(e),c=this.cur(),R=c?c.R:{N:[],W:[]},k=this.ppm(p),o={p:[p[0],p[1]],node:null,wall:null,gx:null,gy:null};
+  let bd=14;R.N.forEach((n,i)=>{if(skip&&skip.has(i)) return;const d=this.pd(n,m);if(d<bd){bd=d;o.node=i;}});if(o.node!=null){o.p=R.N[o.node].slice();return o;}
+  const g=e.altKey?1:50;let x=Math.round(p[0]/g)*g,y=Math.round(p[1]/g)*g,lx=false,ly=false;const tol=9/k,refs=[];if(this.A) refs.push(this.A.p);if(skip&&this.drag&&this.drag.refs) refs.push(...this.drag.refs);
+  for(const r of refs){if(!lx&&Math.abs(p[0]-r[0])<tol){x=r[0];lx=true;o.gx=r;}if(!ly&&Math.abs(p[1]-r[1])<tol){y=r[1];ly=true;o.gy=r;}}
+  R.N.forEach((n,i)=>{if(skip&&skip.has(i)) return;if(!lx&&Math.abs(p[0]-n[0])<tol*0.7){x=n[0];lx=true;o.gx=n;}if(!ly&&Math.abs(p[1]-n[1])<tol*0.7){y=n[1];ly=true;o.gy=n;}});
+  o.p=[x,y];
+  /* sobre el eje de un muro: encuentro en T */
+  let bw=null,bq=null,bdw=11/k;R.W.forEach((w,i)=>{if(skip&&(skip.has(w.a)||skip.has(w.b))) return;const a=R.N[w.a],b=R.N[w.b],s=this.segD(p,a,b);if(s.d<bdw&&s.t>0.001&&s.t<0.999){bdw=s.d;bw=i;
+    /* con la horizontal o la vertical cogida, el punto es el cruce de esa línea con el eje del muro */let q=s.q;const dx=b[0]-a[0],dy=b[1]-a[1];
+    if(lx&&!ly&&Math.abs(dx)>1e-6){const tt=(x-a[0])/dx;if(tt>0&&tt<1) q=[x,a[1]+dy*tt];}else if(ly&&!lx&&Math.abs(dy)>1e-6){const tt=(y-a[1])/dy;if(tt>0&&tt<1) q=[a[0]+dx*tt,y];}
+    else{const sg=this.segD(o.p,a,b);q=sg.q;}bq=q;}});
+  if(bw!=null){o.wall=bw;o.p=bq;}return o;},
+ nodeAt(R,p){for(let i=0;i<R.N.length;i++) if(Math.hypot(R.N[i][0]-p[0],R.N[i][1]-p[1])<1) return i;return -1;},
+ /* parte el muro wi en el punto p y devuelve el nudo nuevo */
+ split(R,wi,p){const w=R.W[wi],a=R.N[w.a],b=R.N[w.b],u=Math.hypot(p[0]-a[0],p[1]-a[1]),l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(u<1) return w.a;if(l-u<1) return w.b;const ni=R.N.length;R.N.push([p[0],p[1]]);const nw={...w,a:ni,b:w.b};w.b=ni;R.W.push(nw);const wj=R.W.length-1;for(const o of R.O) if(o.w===wi&&o.s>u){o.w=wj;o.s-=u;}return ni;},
+ nodeFor(R,p){let i=this.nodeAt(R,p);if(i>=0) return i;for(let w=0;w<R.W.length;w++){const s=this.segD(p,R.N[R.W[w].a],R.N[R.W[w].b]);if(s.d<0.5&&s.t>0&&s.t<1) return this.split(R,w,s.q);}R.N.push([p[0],p[1]]);return R.N.length-1;},
+ addSeg(R,p,q,t,kind){if(Math.hypot(q[0]-p[0],q[1]-p[1])<50) return false;
+  /* cruces con otros muros: se parten los dos */const cuts=[];R.W.forEach(w=>{const a=R.N[w.a],b=R.N[w.b],r=[q[0]-p[0],q[1]-p[1]],s=[b[0]-a[0],b[1]-a[1]],cr=r[0]*s[1]-r[1]*s[0];if(Math.abs(cr)<1e-6) return;const tt=((a[0]-p[0])*s[1]-(a[1]-p[1])*s[0])/cr,uu=((a[0]-p[0])*r[1]-(a[1]-p[1])*r[0])/cr;if(tt>1e-4&&tt<1-1e-4&&uu>-1e-6&&uu<1+1e-6) cuts.push([tt,[p[0]+r[0]*tt,p[1]+r[1]*tt]]);});
+  cuts.sort((x,y)=>x[0]-y[0]);const pts=[p,...cuts.map(c=>c[1]),q];let prev=this.nodeFor(R,pts[0]),any=false;
+  for(let i=1;i<pts.length;i++){const ni=this.nodeFor(R,pts[i]);if(ni!==prev&&!R.W.some(w=>(w.a===prev&&w.b===ni)||(w.a===ni&&w.b===prev))){R.W.push({a:prev,b:ni,t,k:kind});any=true;}prev=ni;}return any;},
+ base(){const c=this.cur();return c?casaClone(c.R):{v:1,h:this.H,N:[],W:[],O:[]};},
+ commit(R2){const c=this.cur();this.unlive();const R=casaNorm(R2),dr=R._dropped;delete R._dropped;let ok;
+  if(!R.W.length){if(c){try{App.hist.exec('erase',{e:[],f:[],i:[c.ins.id]});}catch(e){console.warn(e);}this.did=null;this.iid=null;this.selIt=null;this.mode='wall';rebuildModel();try{rebuildSel();}catch(e){}D();}return false;}
+  if(c) ok=App.hist.exec('casaset',{did:c.d.id,r:R});else{ok=App.hist.exec('casaadd',{r:R});if(ok!==false){const m=App.model,ins=m.ins.get(m._lastI);if(ins){this.iid=ins.id;this.did=ins.def;}m._lastI=null;}}
+  this._pk=null;rebuildModel();try{rebuildSel();}catch(e){}if(dr) toast(t('casa_dropped'));try{snd();}catch(e){}D();return ok!==false;},
+ live(R2){const c=this.cur();if(!c) return;if(!this.orig) this.orig={did:c.d.id,model:c.d.model,casa:c.d.casa};try{const mm=casaModel(R2);if(!mm.f.size) return;c.d.model=mm;c.d.casa=R2;this._pk=null;}catch(e){console.warn(e);return;}rebuildModel();},
+ unlive(){const o=this.orig;if(!o) return;this.orig=null;try{const d=App.model.defs.get(o.did);if(d){d.model=o.model;d.casa=o.casa;}}catch(e){}this._pk=null;},
+ down(e,inf){const m=this.mode;
+  if(m==='sel'){const h=this.hit(e);this.selIt=h;this.drag=null;if(h){const c=this.cur(),p=this.loc(e);if(c&&p){const R=c.R,refs=[];if(h.k==='n') for(const w of R.W){if(w.a===h.i) refs.push(R.N[w.b]);else if(w.b===h.i) refs.push(R.N[w.a]);}this.drag={h,p0:p,R0:casaClone(R),moved:false,m0:this.mpx(e),refs};}}return 'start';}
+  if(m==='wall'||m==='tab'){const sn=this.snap(e);if(!sn) return;if(!this.A){this.A={p:sn.p.slice()};this.sn=sn;return 'start';}this.wallTo(sn.p,sn.node!=null||sn.wall!=null);return 'next';}
+  if(m==='rect'){const sn=this.snap(e);if(!sn) return;if(!this.A){this.A={p:sn.p.slice()};return 'start';}const a=this.A.p,b=sn.p;this.A=null;if(Math.abs(a[0]-b[0])<300||Math.abs(a[1]-b[1])<300) return 'end';
+   const R=this.base(),P=[[a[0],a[1]],[b[0],a[1]],[b[0],b[1]],[a[0],b[1]]];let any=false;for(let i=0;i<4;i++) any=this.addSeg(R,P[i],P[(i+1)%4],this.tE,'ext')||any;if(any){this.commit(R);}return 'end';}
+  if(m==='door'||m==='win'){const g=this.opAt(e);if(!g){if(this.cur()) toast(t('casa_nofit'));else toast(t('casa_none'));return;}const R=this.base();R.O.push({w:g.w,s:g.s,ty:g.ty,fl:this.fl});this.commit(R);return 'end';}},
+ wallTo(q,stop){const p=this.A.p,R=this.base(),kind=this.mode==='tab'?'tab':'ext',ok=this.addSeg(R,p,q,kind==='tab'?this.tT:this.tE,kind);if(!ok){if(Math.hypot(q[0]-p[0],q[1]-p[1])<50) return;this.A=stop?null:{p:q.slice()};return;}
+  this.commit(R);this.A=stop?null:{p:q.slice()};this.sn=null;},
+ opAt(e){const c=this.cur();if(!c) return null;const p=this.loc(e);if(!p) return null;const R=c.R,k=this.ppm(p),pp=this.plan();let bw=-1,bd=1e9,bu=0;R.W.forEach((w,i)=>{const s=this.segD(p,R.N[w.a],R.N[w.b]),lim=Math.max(w.t/2,14/k);if(s.d<=lim&&s.d<bd){bd=s.d;bw=i;bu=s.u;}});if(bw<0) return null;
+  const ty=this.mode==='door'?this.dty:this.wty,D=casaOpDim(R,{ty}),al=casaAllowed(pp.PL,bw,D.wd,pp.placed.filter(o=>o.w===bw)),s=casaClamp(al,Math.round(bu/10)*10);if(s==null) return null;return {w:bw,s,ty,wd:D.wd};},
+ move(e,inf){this.me={clientX:e.clientX,clientY:e.clientY,altKey:e.altKey};const m=this.mode;this.gh=null;
+  if(m==='sel'){const dg=this.drag;if(dg&&(e.buttons&1)){const mp=this.mpx(e);if(!dg.moved&&Math.hypot(mp.x-dg.m0.x,mp.y-dg.m0.y)<5) return;dg.moved=true;const R=casaClone(dg.R0),h=dg.h;
+    if(h.k==='n'){const sn=this.snap(e,new Set([h.i]));if(!sn) return;R.N[h.i]=sn.p.slice();this.sn=sn;dg.R=R;this.live(R);}
+    else if(h.k==='w'){const p=this.loc(e);if(!p) return;const w=R.W[h.i],a=dg.R0.N[w.a],b=dg.R0.N[w.b],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,n=[-(b[1]-a[1])/l,(b[0]-a[0])/l];let dd=(p[0]-dg.p0[0])*n[0]+(p[1]-dg.p0[1])*n[1];dd=Math.round(dd/(e.altKey?1:50))*(e.altKey?1:50);
+     /* los muros que salen de sus nudos se alargan o se acortan siguiendo su propia dirección cuando se puede */
+     for(const ni of [w.a,w.b]){const P0=dg.R0.N[ni];let mvx=n[0]*dd,mvy=n[1]*dd;const oth=dg.R0.W.filter((x,j)=>j!==h.i&&(x.a===ni||x.b===ni));if(oth.length===1){const o=oth[0],q=dg.R0.N[o.a===ni?o.b:o.a],ox=P0[0]-q[0],oy=P0[1]-q[1],ol=Math.hypot(ox,oy)||1,ux=ox/ol,uy=oy/ol,den=ux*n[0]+uy*n[1];if(Math.abs(den)>0.2){const kk=dd/den;mvx=ux*kk;mvy=uy*kk;}}R.N[ni]=[P0[0]+mvx,P0[1]+mvy];}
+     dg.R=R;dg.dd=dd;this.live(R);}
+    else if(h.k==='o'){const p=this.loc(e);if(!p) return;const O=R.O[h.i],w=R.W[O.w],a=R.N[w.a],b=R.N[w.b],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,u=((p[0]-a[0])*(b[0]-a[0])+(p[1]-a[1])*(b[1]-a[1]))/l;O.s=Math.round(u/(e.altKey?1:10))*(e.altKey?1:10);dg.R=R;this.live(R);}
+    return;}
+   this.hot=this.drag?this.hot:this.hit(e);return;}
+  if(m==='wall'||m==='tab'||m==='rect'){this.sn=this.snap(e);return;}
+  if(m==='door'||m==='win'){this.gh=this.opAt(e);}},
+ up(e){const dg=this.drag;if(!dg) return;this.drag=null;this.sn=null;if(dg.moved&&dg.R){this.commit(dg.R);if(dg.h.k==='n'){const c=this.cur();if(c){const i=this.nodeAt(c.R,dg.R.N[dg.h.i]);this.selIt=i>=0?{k:'n',i}:null;}}else if(dg.h.k==='o'){const c=this.cur();if(c&&!c.R.O[dg.h.i]) this.selIt=null;}}else this.unlive();},
+ enter(){if(this.A){this.A=null;this.sn=null;return true;}this.finish();return true;},
+ finish(){const c=this.cur();this.unlive();if(c){try{Sel.clear();Sel.apply({i:[c.ins.id]},'replace');}catch(e){}}this._leave=true;setTool('select');this._leave=false;try{rebuildSel();}catch(e){}},
+ setMode(md){if((md==='sel'||md==='door'||md==='win')&&!this.cur()){toast(t('casa_none'));return;}this.A=null;this.drag=null;this.sn=null;this.gh=null;this.unlive();this.mode=md;if(md!=='sel') this.selIt=null;try{setHint();}catch(e){}D();},
+ del(){const c=this.cur(),h=this.selIt;if(!c||!h) return false;const R=casaClone(c.R);
+  if(h.k==='o') R.O.splice(h.i,1);else{const kill=new Set();if(h.k==='w') kill.add(h.i);else R.W.forEach((w,i)=>{if(w.a===h.i||w.b===h.i) kill.add(i);});const wm=[];let k=0;R.W.forEach((w,i)=>{wm[i]=kill.has(i)?-1:k++;});R.O=R.O.filter(o=>wm[o.w]>=0).map(o=>({...o,w:wm[o.w]}));R.W=R.W.filter((w,i)=>!kill.has(i));}
+  this.selIt=null;this.commit(R);return true;},
+ flip(){const c=this.cur(),h=this.selIt;if(c&&h&&h.k==='o'&&this.mode==='sel'){const R=casaClone(c.R);R.O[h.i].fl=((R.O[h.i].fl|0)+1)%4;this.commit(R);return;}this.fl=(this.fl+1)%4;D();},
+ setType(ty){const c=this.cur(),h=this.selIt,isD=CASA.OP[ty].k==='d';if(c&&h&&h.k==='o'&&this.mode==='sel'){const R=casaClone(c.R);R.O[h.i].ty=ty;delete R.O[h.i].wd;this.commit(R);return;}if(isD){this.dty=ty;if(this.mode!=='door') this.setMode('door');}else{this.wty=ty;if(this.mode!=='win') this.setMode('win');}D();},
+ nextType(){const c=this.cur(),h=this.selIt;let cu=this.mode==='win'?this.wty:this.dty;if(c&&h&&h.k==='o'&&this.mode==='sel') cu=c.R.O[h.i].ty;const lst=CASA.OP[cu].k==='d'?CASA.DT:CASA.WT;this.setType(lst[(lst.indexOf(cu)+1)%lst.length]);},
+ convert(){const c=this.cur();if(!c){toast(t('casa_none'));return;}this.unlive();App.hist.exec('casafix',{did:c.d.id});const iid=c.ins.id;this.did=null;this.iid=null;this.selIt=null;try{Sel.clear();Sel.apply({i:[iid]},'replace');}catch(e){}toast(t('casa_fixed'));try{snd();}catch(e){}this._leave=true;setTool('select');this._leave=false;rebuildModel();try{rebuildSel();}catch(e){}D();},
+ /* campos de la barra */
+ field(f,txt){const s=String(txt).trim().replace(',','.'),mm=s.match(/^(\d+(?:\.\d+)?)\s*(mm|cm|m)?$/i);if(!mm) return false;let v=+mm[1];const u=(mm[2]||'mm').toLowerCase();v*=u==='m'?1000:u==='cm'?10:1;const c=this.cur(),h=this.selIt;
+  if(f==='t'){if(!(v>=50&&v<=800)) return false;v=Math.round(v);if(c&&h&&h.k==='w'&&this.mode==='sel'){const R=casaClone(c.R);R.W[h.i].t=v;this.commit(R);return true;}if(this.mode==='tab') this.tT=v;else this.tE=v;return true;}
+  if(f==='h'){if(!(v>=2200&&v<=6000)) return false;this.H=Math.round(v);if(c){const R=casaClone(c.R);R.h=this.H;this.commit(R);}return true;}
+  if(f==='w'){if(!(v>=400&&v<=4000)||!c||!h||h.k!=='o') return false;const R=casaClone(c.R);R.O[h.i].wd=Math.round(v);this.commit(R);return true;}return false;},
+ vcb(txt){if((this.mode==='wall'||this.mode==='tab')&&this.A&&this.me){const sn=this.snap(this.me)||this.sn;if(!sn) return false;const s=String(txt).trim().replace(',','.'),mm=s.match(/^(\d+(?:\.\d+)?)\s*(mm|cm|m)?$/i);if(!mm) return false;let v=+mm[1];const u=(mm[2]||'mm').toLowerCase();v*=u==='m'?1000:u==='cm'?10:1;const a=this.A.p,dx=sn.p[0]-a[0],dy=sn.p[1]-a[1],l=Math.hypot(dx,dy);if(l<1||v<50) return false;this.wallTo([a[0]+dx/l*v,a[1]+dy/l*v],false);return true;}
+  const h=this.selIt;if(this.mode==='sel'&&h&&h.k==='o') return this.field('w',txt);if(this.mode==='sel'&&h&&h.k==='w') return this.field('t',txt);return false;},
+ key(k){const K=String(k),l=K.toLowerCase();if(l==='s'){this.setMode('sel');return true;}if(l==='m'){this.setMode('wall');return true;}if(l==='t'){this.setMode('tab');return true;}if(l==='r'){this.setMode('rect');return true;}if(l==='p'){this.setMode('door');return true;}if(l==='v'){this.setMode('win');return true;}
+  if(l==='f'){this.flip();return true;}if(K==='Tab'){this.nextType();return true;}if(K==='Delete'||K==='Supr'){return this.del();}return false;},
+ preview(){const P=[],c=this.cur(),Wp=(p,z)=>this.W3(p,z),ACC='#ff9127',HI='#ffe08a',WH='#ffffff';let measure='',label='';
+  if(c){const R=c.R,pp=this.plan(),sel=this.selIt,hot=this.mode==='sel'?this.hot:null,is=(h,k,i)=>h&&h.k===k&&h.i===i;
+   R.W.forEach((w,i)=>{const on=is(sel,'w',i),hv=is(hot,'w',i);P.push({pts:[Wp(R.N[w.a]),Wp(R.N[w.b])],col:on?WH:hv?HI:ACC,w:(w.k==='tab'?1.6:3)+(on||hv?1.2:0)});});
+   for(const o of pp.placed){const w=R.W[o.w],q=pp.PL.WI[o.w],a=R.N[w.a],d=q.d,n=[-d[1],d[0]],h=w.t/2,on=is(sel,'o',o.idx),hv=is(hot,'o',o.idx),col=on?WH:hv?HI:'#cfe6ff',Q=(u,v)=>Wp([a[0]+d[0]*u+n[0]*v,a[1]+d[1]*u+n[1]*v]);
+    const u0=o.s-o.wd/2,u1=o.s+o.wd/2;P.push({pts:[Q(u0,-h),Q(u1,-h),Q(u1,h),Q(u0,h)],closed:true,col,w:on||hv?2.4:1.5,fill:on?'rgba(255,255,255,.22)':'rgba(159,212,255,.16)'});
+    if(o.T.k==='d'&&!o.T.sl){/* símbolo de planta: la hoja abierta y su arco */const hs=(o.fl&1)?1:-1,sd=(o.fl&2)?-1:1,arc=(uh,r,dir)=>{const pts=[];for(let i=0;i<=10;i++){const ang=Math.PI/2*i/10;pts.push(Q(uh+dir*r*Math.cos(ang),sd*(h+r*Math.sin(ang))));}P.push({pts,col,w:1.1,dash:[4,3]});P.push({pts:[Q(uh,sd*h),Q(uh,sd*(h+r))],col,w:1.8});};
+     if(o.T.db){arc(u0,o.wd/2,1);arc(u1,o.wd/2,-1);}else arc(hs>0?u0:u1,o.wd,hs>0?1:-1);}
+    else if(o.T.k==='d'){const hs=(o.fl&1)?1:-1,sd=(o.fl&2)?-1:1;P.push({pts:[Q(u0+hs*o.wd*0.55,sd*(h+40)),Q(u1+hs*o.wd*0.55,sd*(h+40))],col,w:2.2});}
+    else P.push({pts:[Q(u0,0),Q(u1,0)],col,w:1.2});}
+   const k=this.ppm(R.N[0]||[0,0]),r=5/k;R.N.forEach((p,i)=>{const on=is(sel,'n',i),hv=is(hot,'n',i),rr=r*(on||hv?1.35:1);P.push({pts:[Wp([p[0]-rr,p[1]-rr]),Wp([p[0]+rr,p[1]-rr]),Wp([p[0]+rr,p[1]+rr]),Wp([p[0]-rr,p[1]+rr])],closed:true,col:'#16181c',w:1.4,fill:on?WH:hv?HI:ACC});});
+   if(this.drag&&this.drag.moved&&this.drag.h.k==='w'&&this.drag.dd!=null) measure=fmtL(Math.abs(this.drag.dd));
+   if(this.drag&&this.drag.moved&&this.drag.h.k==='o'){const o=pp.placed.find(x=>x.idx===this.drag.h.i);if(o){measure=fmtL(o.s-o.wd/2);}}}
+  const sn=this.sn,guide=()=>{if(!sn) return;if(sn.gx) P.push({pts:[Wp(sn.gx),Wp(sn.p)],col:'#2f9e5c',w:1.1,dash:[5,4]});if(sn.gy) P.push({pts:[Wp(sn.gy),Wp(sn.p)],col:'#d84a4a',w:1.1,dash:[5,4]});};
+  if((this.mode==='wall'||this.mode==='tab')&&sn){guide();const t2=(this.mode==='tab'?this.tT:this.tE)/2;if(this.A){const a=this.A.p,b=sn.p,l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l>1){const d=[(b[0]-a[0])/l,(b[1]-a[1])/l],n=[-d[1]*t2,d[0]*t2];P.push({pts:[Wp([a[0]+n[0],a[1]+n[1]]),Wp([b[0]+n[0],b[1]+n[1]]),Wp([b[0]-n[0],b[1]-n[1]]),Wp([a[0]-n[0],a[1]-n[1]])],closed:true,col:ACC,w:1.4,fill:'rgba(255,145,39,.2)'});P.push({pts:[Wp(a),Wp(b)],col:WH,w:1.6});measure=fmtL(l);}}
+   const k=this.ppm(sn.p),r=(sn.node!=null||sn.wall!=null?6.5:4)/k,p=sn.p;P.push({pts:[Wp([p[0]-r,p[1]-r]),Wp([p[0]+r,p[1]-r]),Wp([p[0]+r,p[1]+r]),Wp([p[0]-r,p[1]+r])],closed:true,col:'#16181c',w:1.3,fill:sn.node!=null||sn.wall!=null?HI:WH});}
+  if(this.mode==='rect'&&sn){guide();const p=sn.p;if(this.A){const a=this.A.p;P.push({pts:[Wp(a),Wp([p[0],a[1]]),Wp(p),Wp([a[0],p[1]])],closed:true,col:ACC,w:2.6,fill:'rgba(255,145,39,.12)'});measure=fmtL(Math.abs(p[0]-a[0]))+' × '+fmtL(Math.abs(p[1]-a[1]));}
+   const k=this.ppm(p),r=4/k;P.push({pts:[Wp([p[0]-r,p[1]-r]),Wp([p[0]+r,p[1]-r]),Wp([p[0]+r,p[1]+r]),Wp([p[0]-r,p[1]+r])],closed:true,col:'#16181c',w:1.3,fill:WH});}
+  if(this.mode==='sel'&&this.drag&&this.drag.moved&&this.drag.h.k==='n') guide();
+  if(this.gh&&c){const g=this.gh,R=c.R,w=R.W[g.w],a=R.N[w.a],b=R.N[w.b],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,d=[(b[0]-a[0])/l,(b[1]-a[1])/l],n=[-d[1],d[0]],h=w.t/2+20,D=casaOpDim(R,{ty:g.ty}),Q=(u,v,z)=>Wp([a[0]+d[0]*u+n[0]*v,a[1]+d[1]*u+n[1]*v],z),u0=g.s-g.wd/2,u1=g.s+g.wd/2;
+   P.push({pts:[Q(u0,-h),Q(u1,-h),Q(u1,h),Q(u0,h)],closed:true,col:WH,w:2,fill:'rgba(255,255,255,.25)'});for(const v of [-h,h]) P.push({pts:[Q(u0,v,D.z0),Q(u0,v,D.z1),Q(u1,v,D.z1),Q(u1,v,D.z0)],closed:true,col:WH,w:1.6,fill:'rgba(159,212,255,.18)'});measure=fmtL(u0);label=t('casa_'+g.ty);}
+  return {polys:P,measure,label};},
+ hint(){const m=this.mode;if(m==='sel') return 'h_casa_sel';if(m==='rect') return this.A?'h_casa_r2':'h_casa_r1';if(m==='door'||m==='win') return 'h_casa_op';return this.A?'h_casa_w2':'h_casa_w1';}};
+/* teclas propias: mientras la Casa está activa, sus letras no cambian de herramienta */
+addEventListener('keydown',e=>{try{if(App.tool!=='casa'||App.mode!=='edit'||e.ctrlKey||e.metaKey||e.altKey) return;const tg=e.target;if(tg&&tg.closest&&tg.closest('input,textarea,select,[contenteditable]')&&!(tg.id==='vcb'&&!VCB.buf)) return;if(VCB.buf) return;
+  const k=e.key||'';if(!(/^[smtrpvfSMTRPVF]$/.test(k)||k==='Tab'||k==='Delete')) return;const T=Tools.list.casa;if(k==='Delete'&&!T.selIt) return;e.preventDefault();e.stopImmediatePropagation();T.key(k);try{setHint();}catch(x){}D();}catch(x){console.warn(x);}},true);
+/* doble clic sobre una casa inteligente: se abre su herramienta en vez de entrar a tocar la geometría a mano */
+{const _ee=enterEdit;enterEdit=function(iid){try{if(PROF.on()){const m=App.model,i=m.ins.get(iid),d=i&&m.defs.get(i.def);if(d&&d.casa){Sel.clear();Sel.apply({i:[iid]},'replace');setTool('casa');toast(t('casa_edit'));return;}}}catch(e){console.warn(e);}return _ee.apply(this,arguments);};}
+/* al deshacer o rehacer con la herramienta abierta, se suelta lo que estuviera a medias */
+/* ---------- barra flotante (misma familia que las de Voronoi y Matriz por camino) ---------- */
+(()=>{const SV=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+ const I={sel:SV('<path d="M5 3.5l11.5 8-5.2 1.1 3 5.6-2.3 1.2-3-5.6L5 17.5z" fill="currentColor" stroke-width="1.2"/><rect x="17" y="16.5" width="4.5" height="4.5" rx=".8" fill="#ff9127" stroke="none"/>'),
+  wall:SV('<path d="M2.5 7.5h19v9h-19z"/><path d="M5 16.5l5-9M9.5 16.5l5-9M14 16.5l5-9" stroke-width="1.2"/>'),
+  tab:SV('<path d="M2.5 10.2h19v3.600h-19z"/><path d="M7 13.8l2-3.600M12 13.8l2-3.600M17 13.8l2-3.600" stroke-width="1.1"/>'),
+  rect:SV('<path d="M3 4.5h18v15H3z"/><path d="M6.5 8h11v8h-11z" stroke-width="1.3"/>'),
+  door:SV('<path d="M2.500 18.5h3.500M18 18.5h3.500" stroke-width="3"/><path d="M6 18.5V6.500" stroke-width="2"/><path d="M6 6.500c6.600 0 12 5.400 12 12" stroke-width="1.3" stroke-dasharray="2.2 2"/>'),
+  win:SV('<path d="M4 4.500h16v15H4z"/><path d="M12 4.500v15M4 12h16" stroke-width="1.4"/>'),
+  del:SV('<path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.8 12.5h9.400L17.500 7M10 10.500v6M14 10.500v6"/>'),
+  conv:SV('<path d="M3.500 11.500L12 4l8.500 7.500"/><path d="M5.500 10v9.500h13V10"/><path d="M5.500 19.500l13-9.500M5.500 14.500l6-4.500M12 19.500l6.500-4.800" stroke-width="1.1"/>'),
+  flip:SV('<path d="M12 3.500v17" stroke-dasharray="2.2 2" stroke-width="1.3"/><path d="M9.500 7.500L4 12l5.500 4.500zM14.500 7.500L20 12l-5.500 4.500z"/>'),
+  ok:SV('<path d="M4.500 12.500l5 5 10-11" stroke-width="2.4"/>'),esc:SV('<path d="M6.500 6.500l11 11M17.500 6.500l-11 11" stroke-width="2.2"/>'),
+  p82:SV('<path d="M7 20.500V3.500h10v17"/><path d="M4.500 20.500h15"/><circle cx="14.300" cy="12.500" r="1" fill="currentColor" stroke="none"/>')+'',
+  p90:SV('<path d="M5.500 20.500V3.500h13v17"/><path d="M3.500 20.500h17"/><circle cx="15.800" cy="12.500" r="1" fill="currentColor" stroke="none"/>'),
+  pco:SV('<path d="M3.500 4h17" stroke-width="2.2"/><path d="M5.500 6v14.500h9V6"/><path d="M16.500 13h5M19.300 10.800l2.200 2.200-2.200 2.200" stroke-width="1.5"/>'),
+  pdo:SV('<path d="M4 20.500V3.500h16v17M12 3.500v17"/><path d="M2.500 20.500h19"/><circle cx="10" cy="12.500" r=".9" fill="currentColor" stroke="none"/><circle cx="14" cy="12.500" r=".9" fill="currentColor" stroke="none"/>'),
+  vno:SV('<path d="M3.500 5.500h17v13h-17z"/><path d="M12 5.500v13"/><path d="M6 15.500l3-6M14.500 15.500l3-6" stroke-width="1.1"/>'),
+  vba:SV('<path d="M5.500 3h13v18h-13z"/><path d="M12 3v18"/><path d="M3.500 14h17M3.500 14v7M20.500 14v7" stroke-width="1.3"/>'),
+  vbn:SV('<path d="M7 4.500h10v9H7z"/><path d="M9.500 11.500l2.500-5M12.500 11.500l2.500-5" stroke-width="1.1"/><path d="M3.500 20.500h17" stroke-width="1.3" stroke-dasharray="2.2 2"/>'),
+  vfi:SV('<path d="M2.500 6.500h19v11h-19z"/><path d="M6 14.500l3.500-5M11 14.500l3.500-5" stroke-width="1.1"/>'),
+  grip:'<svg viewBox="0 0 10 24" fill="currentColor"><circle cx="3" cy="6" r="1.4"/><circle cx="7" cy="6" r="1.4"/><circle cx="3" cy="12" r="1.4"/><circle cx="7" cy="12" r="1.4"/><circle cx="3" cy="18" r="1.4"/><circle cx="7" cy="18" r="1.4"/></svg>'};
+ window.__casaIc=I;
+ {const vs=[...document.querySelectorAll('style')].find(x=>x.textContent.includes('#vorBar{'));if(vs){const st=document.createElement('style');st.textContent=vs.textContent.split('#vorBar').join('#casaBar');document.head.appendChild(st);}}
+ {const st=document.createElement('style');st.textContent='#casaBar .pbrows{display:flex;flex-direction:column;gap:calc(2px*var(--uiz,1))}#casaBar .pbrow{display:flex;align-items:center;flex-wrap:wrap;gap:calc(2px*var(--uiz,1))}#casaBar.two{align-items:stretch}#casaBar.two>.grip{height:auto;align-self:stretch}#casaBar input.apin{width:calc(72px*var(--uiz,1));height:calc(30px*var(--uiz,1));box-sizing:border-box;border-radius:7px;border:1px solid rgba(255,145,39,.55);background:rgba(0,0,0,.28);color:inherit;font:700 calc(15px*var(--uiz,1)) system-ui,sans-serif;text-align:center;padding:0 6px;outline:none;cursor:text;color:#e8eaee}#casaBar input.apin:focus{border-color:#ff9127;box-shadow:0 0 0 2px rgba(255,145,39,.28)}#casaBar .val.lb{font-weight:600;font-size:calc(12.5px*var(--uiz,1));color:#c9cdd4;min-width:0;padding:0 calc(4px*var(--uiz,1)) 0 calc(6px*var(--uiz,1))}#casaBar button[disabled]{opacity:.35;pointer-events:none}'
+  +'.casadni{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0 8px}.casak{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;font-size:11.5px;cursor:pointer;min-width:0;transition:transform .08s,background .12s}.casak:hover{background:rgba(128,128,128,.16)}.casak:active{transform:scale(.95)}.casak.on{border-color:var(--acc,#ff9127);box-shadow:inset 0 0 0 1px var(--acc,#ff9127)}.casak kbd{flex:none;min-width:22px;text-align:center;padding:1px 5px;border-radius:5px;border:1px solid var(--line);background:rgba(128,128,128,.18);font:700 11px system-ui,sans-serif}.casak span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.casasteps{font-size:11.5px;line-height:1.45;color:var(--mut);margin:6px 0 2px}.casago{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:9px 8px;margin:8px 0 2px;border-radius:10px;background:var(--acc,#ff9127);color:#16181c;font-weight:700;font-size:13px;cursor:pointer;transition:transform .08s}.casago:active{transform:scale(.96)}.casago svg{width:20px;height:20px}.casago.on{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 2px var(--acc,#ff9127)}';document.head.appendChild(st);}
+ let bar=null,sig='',mv=false;const T=()=>Tools.list.casa;
+ const place=()=>{if(!bar) return;let x,y;if(S.casaBarPos){x=S.casaBarPos.x*innerWidth;y=S.casaBarPos.y*innerHeight;}else{const c2=document.getElementById('cv'),r=c2?c2.getBoundingClientRect():{left:0,top:0};x=r.left+124;y=r.top+10;}
+  {const c2=document.getElementById('cv'),cr=c2?c2.getBoundingClientRect():{right:innerWidth},tr=document.getElementById('tray');let Rr=cr.right;if(tr){const q=tr.getBoundingClientRect();if(q.width>0&&q.left>x+100) Rr=Math.min(Rr,q.left);}bar.style.maxWidth=Math.max(180,Rr-Math.max(4,x)-10)+'px';}
+  try{BARTIDY(bar);requestAnimationFrame(()=>BARTIDY(bar));}catch(e){}const w=bar.offsetWidth||300,h=bar.offsetHeight||42;x=Math.max(4,Math.min(innerWidth-w-4,x));y=Math.max(4,Math.min(innerHeight-h-4,y));bar.style.left=x+'px';bar.style.top=y+'px';};
+ const esc=s=>String(s).replace(/"/g,'&quot;');
+ const tipK=(tx,k)=>tx+(k?'<br><span style="opacity:.75">'+t('vb_key')+': <b>'+k+'</b></span>':'');
+ const Bt=(a,ico,tip,on,dis)=>`<button data-ca="${a}" class="${on?'on':''}"${dis?' disabled':''} data-tip-text="${esc(tip)}">${I[ico]}</button>`;
+ const inp=(f,v,tip)=>`<input class="apin" data-cf="${f}" inputmode="decimal" autocomplete="off" spellcheck="false" value="${esc(v)}" data-tip-text="${esc(tip)}">`;
+ const lb=k=>`<div class="val lb">${t(k)}</div>`;
+ const state=()=>{const o=T(),c=o.cur(),h=o.mode==='sel'?o.selIt:null;return {o,c,h,O:c&&h&&h.k==='o'?c.R.O[h.i]:null,Wl:c&&h&&h.k==='w'?c.R.W[h.i]:null};};
+ const render=()=>{const {o,c,h,O,Wl}=state(),m=o.mode,grip=`<div class="grip" data-tip-text="${t('casa_tt_grip')}">${I.grip}</div>`;
+  const r1=Bt('sel','sel',tipK(t('casa_tt_sel'),'S'),m==='sel',!c)+'<div class="sep"></div>'+Bt('wall','wall',tipK(t('casa_tt_wall'),'M'),m==='wall')+Bt('tab','tab',tipK(t('casa_tt_tab'),'T'),m==='tab')+Bt('rect','rect',tipK(t('casa_tt_rect'),'R'),m==='rect')+'<div class="sep"></div>'
+   +Bt('door','door',tipK(t('casa_tt_door'),'P'),m==='door',!c)+Bt('win','win',tipK(t('casa_tt_win'),'V'),m==='win',!c)+'<div class="sep"></div>'
+   +Bt('del','del',tipK(t('casa_tt_del'),'Supr'),false,!h)+Bt('conv','conv',t('casa_tt_conv'),false,!c)+'<div class="sep"></div>'+Bt('ok','ok',tipK(t('casa_tt_ok'),t('vb_enter')))+Bt('esc','esc',tipK(t('vb_esc'),'Esc'));
+  let r2='';const types=(lst,cu)=>lst.map(k=>Bt('ty:'+k,k,'<b>'+t('casa_'+k)+'</b><br>'+fmtL(CASA.OP[k].w)+' × '+fmtL(CASA.OP[k].h),k===cu)).join('');
+  const hIn=lb('casa_height')+inp('h',String(c?c.R.h:o.H),t('casa_tt_height'));
+  if(m==='wall'||m==='rect') r2=lb('casa_thick')+inp('t',String(o.tE),t('casa_tt_thick'))+'<div class="sep"></div>'+hIn;
+  else if(m==='tab') r2=lb('casa_thick')+inp('t',String(o.tT),t('casa_tt_thick'))+'<div class="sep"></div>'+hIn;
+  else if(m==='door') r2=types(CASA.DT,o.dty)+'<div class="sep"></div>'+Bt('flip','flip',tipK(t('casa_tt_flip'),'F'));
+  else if(m==='win') r2=types(CASA.WT,o.wty);
+  else if(O){const isD=CASA.OP[O.ty].k==='d';r2=types(isD?CASA.DT:CASA.WT,O.ty)+'<div class="sep"></div>'+lb('casa_width')+inp('w',String(casaOpDim(c.R,O).wd),t('casa_tt_width'))+(isD?'<div class="sep"></div>'+Bt('flip','flip',tipK(t('casa_tt_flip'),'F')):'');}
+  else if(Wl) r2=`<div class="val lb" style="color:#e8eaee">${t(Wl.k==='tab'?'casa_tab':'casa_wall')}</div>`+'<div class="sep"></div>'+lb('casa_thick')+inp('t',String(Wl.t),t('casa_tt_thick'))+'<div class="sep"></div>'+hIn;
+  else r2=`<div class="hint">${t(c?'casa_hint0':'casa_hint1')}</div>`;
+  bar.classList.add('two');bar.innerHTML=grip+`<div class="pbrows"><div class="pbrow">${GRP(r1)}</div><div class="pbrow">${GRP(r2)}</div></div>`;place();};
+ const sigOf=()=>{const {o,c,h,O,Wl}=state();return [lang,!!S.casaBarPos,o.mode,!!c,c?c.R.h:o.H,h?h.k+h.i:'',O?O.ty+'/'+(O.wd||''):'',Wl?Wl.t+Wl.k:'',o.tE,o.tT,o.dty,o.wty,getComputedStyle(document.documentElement).getPropertyValue('--uiz')].join('|');};
+ const kd=k=>{const tg=document.getElementById('cv')||document.body;try{tg.dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,bubbles:true,cancelable:true}));tg.dispatchEvent(new KeyboardEvent('keyup',{key:k,code:k,bubbles:true,cancelable:true}));}catch(x){}};
+ const act=a=>{const o=T();if(a==='ok'){o.enter();D();return;}if(a==='esc'){if(o.busy()){o.A=null;o.drag=null;o.sn=null;o.unlive();try{setHint();}catch(x){}D();}else kd('Escape');return;}
+  if(['sel','wall','tab','rect','door','win'].includes(a)){o.setMode(a);return;}if(a==='del'){o.del();D();return;}if(a==='conv'){o.convert();return;}if(a==='flip'){o.flip();D();return;}if(a.startsWith('ty:')){o.setType(a.slice(3));return;}};
+ window.__casaAct=act;
+ const mk=()=>{bar=document.createElement('div');bar.id='casaBar';document.body.appendChild(bar);
+  bar.addEventListener('click',e=>{const b=e.target.closest('button[data-ca]');if(!b) return;e.preventDefault();e.stopPropagation();try{snd();}catch(x){}act(b.dataset.ca);sig='';tick();});
+  bar.addEventListener('pointerdown',e=>{e.stopPropagation();const g=e.target.closest('.grip');if(!g) return;e.preventDefault();const r=bar.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;try{g.setPointerCapture(e.pointerId);}catch(x){}
+   const mvf=ev=>{const x=Math.max(4,Math.min(innerWidth-r.width-4,ev.clientX-ox)),y=Math.max(4,Math.min(innerHeight-r.height-4,ev.clientY-oy));bar.style.left=x+'px';bar.style.top=y+'px';mv=true;};
+   const upf=()=>{g.removeEventListener('pointermove',mvf);g.removeEventListener('pointerup',upf);g.removeEventListener('pointercancel',upf);if(mv){const q=bar.getBoundingClientRect();S.casaBarPos={x:q.left/innerWidth,y:q.top/innerHeight};try{saveS();}catch(x){}mv=false;sig='';tick();}};
+   g.addEventListener('pointermove',mvf);g.addEventListener('pointerup',upf);g.addEventListener('pointercancel',upf);});
+  ['wheel','contextmenu'].forEach(ev=>bar.addEventListener(ev,e=>e.stopPropagation()));
+  const apply=el=>{const o=T(),v=String(el.value).trim();delete el.dataset.dirty;if(v&&o.field(el.dataset.cf,v)===false) toast(t('casa_bad'));D();sig='';tick();};
+  bar.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('input.apin');if(!el) return;e.stopPropagation();if(e.key==='Enter'){e.preventDefault();apply(el);el.blur();}else if(e.key==='Escape'){e.preventDefault();delete el.dataset.dirty;el.blur();sig='';tick();}},true);
+  bar.addEventListener('keyup',e=>{if(e.target.closest&&e.target.closest('input.apin')) e.stopPropagation();},true);
+  bar.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('input.apin');if(el&&el.dataset.dirty) apply(el);},true);
+  bar.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('input.apin');if(el) el.dataset.dirty='1';});
+  bar.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('input.apin');if(el) setTimeout(()=>{try{el.select();}catch(x){}},0);});};
+ const tick=()=>{try{if(App.tool!=='casa'){if(bar&&bar.style.display!=='none'){bar.style.display='none';try{casaPanelSync();}catch(x){}}return;}if(!bar) mk();if(bar.style.display!=='flex'){bar.style.display='flex';sig='';}
+   /* si se deshace y la casa desaparece, la herramienta vuelve a «dibujar muro» */const o=T();if(!o.cur()&&(o.mode==='sel'||o.mode==='door'||o.mode==='win')){o.mode='wall';o.selIt=null;o.did=null;o.iid=null;}
+   const s=sigOf();if(s!==sig){const ae=document.activeElement;if(ae&&ae.classList&&ae.classList.contains('apin')&&bar.contains(ae)) return;sig=s;render();try{casaPanelSync();}catch(x){}}}catch(x){console.warn(x);}};
+ setInterval(tick,150);addEventListener('resize',()=>{if(bar&&bar.style.display==='flex') place();});window.__casaBar=()=>bar;window.__casaTick=tick;
+})();
+/* ---------- panel Arquitectura › Moderna › Casa: abre la herramienta y enseña su DNI (teclas pulsables) ---------- */
+try{CAR_LIVE.casa=1;}catch(e){}
+function casaPanelHTML(){const o=Tools.list.casa,on=App.tool==='casa',m=o.mode,I=window.__casaIc||{};
+ const K=(k,sh,lg,a,act2)=>`<button class="casak${act2?' on':''}" data-casak="${a}" data-tip-text="<b>${t(lg).replace(/"/g,'&quot;')}</b>"><kbd>${k}</kbd><span>${t(sh)}</span></button>`;
+ return `<div class="casapanel"><button class="casago${on?' on':''}" data-casak="open" data-tip-text="${t('tt_casa').replace(/"/g,'&quot;')}">${I.conv||''}<span>${t(on?'t_casa':'casa_open')}</span></button>
+<div class="casasteps">${t('casa_steps').replace(/ (?=\d · )/g,'<br>')}</div><div class="carlab">${t('casa_dni')}</div><div class="casadni">${K('S','ck_sel','casa_sel','sel',on&&m==='sel')+K('M','ck_wall','casa_wall','wall',on&&m==='wall')+K('T','casa_tab','casa_tab','tab',on&&m==='tab')+K('R','ck_rect','casa_rect','rect',on&&m==='rect')+K('P','casa_door','casa_door','door',on&&m==='door')+K('V','casa_win','casa_win','win',on&&m==='win')+K('F','casa_flip','casa_flip','flip')+K('Tab','ck_next','casa_next','next')+K('Supr','ck_del','casa_del','del')+K('Intro','casa_ok','casa_ok','ok')+K('Esc','casa_cancel','casa_cancel','esc')+K('Alt','ck_free','o_casa_free','none')}</div></div>`;}
+Object.assign(L,{o_casa_free:['Sin rejilla de 50 mm','Sense reixeta de 50 mm','No 50 mm grid'],ck_sel:['Seleccionar','Seleccionar','Select'],ck_wall:['Muro','Mur','Wall'],ck_rect:['Rectángulo','Rectangle','Rectangle'],ck_next:['Otro tipo','Un altre tipus','Next type'],ck_del:['Borrar','Esborrar','Delete'],ck_free:['Sin rejilla','Sense reixeta','No grid']});
+function casaPanelSync(){const r=document.querySelector('#tray [data-car-root="arq"] .casapanel');if(r) r.outerHTML=casaPanelHTML();}
+{const _ch=carHTML;carHTML=function(id){let h=_ch.apply(this,arguments);try{if(id==='arq'&&carEsp('arq')==='mod'){const k=h.lastIndexOf('<div class="carsoon">');if(k>=0) h=h.slice(0,k)+casaPanelHTML()+'</div>';h=h.replace('data-car="card:arq:casa"','data-car="card:arq:casa" data-casak="open"');if(App.tool==='casa') h=h.replace('class="carc live" data-car="card:arq:casa"','class="carc live on" data-car="card:arq:casa"');}}catch(e){console.warn(e);}return h;};}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-casak]');if(!b||!PROF.on()) return;const a=b.dataset.casak,o=Tools.list.casa;if(a==='none') return;
+ if(!b.dataset.car){try{snd();}catch(x){}b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
+ if(App.tool!=='casa'){setTool('casa');if(a==='open'){try{casaPanelSync();}catch(x){}D();return;}}else if(a==='open'){try{casaPanelSync();}catch(x){}return;}
+ try{if(a==='next') o.nextType();else if(a==='flip') o.flip();else window.__casaAct(a);}catch(x){console.warn(x);}try{window.__casaTick();casaPanelSync();}catch(x){}D();});
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 </script>
