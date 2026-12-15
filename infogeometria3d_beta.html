@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.168.2-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.168.3-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.168.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.168.3 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.168.2', APP='infoGEOMETRIA3D';
+const VERSION='0.168.3', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -15212,7 +15212,7 @@ function secVis(){const L0=S.secShow!==false?secList():[],m=App.model,showH=App.
  if(SEC.vg){scene.remove(SEC.vg);SEC.vg.traverse(o=>{o.geometry&&o.geometry.dispose&&o.geometry.dispose();o.material&&o.material.dispose&&o.material.dispose();});SEC.vg=null;}
  if(!L0.length) return;const G=new THREE.Group();SEC.hs=[];
  for(const s of L0){const act=m.secAct===s.id&&S.secCut!==false,sel=SEC.sel===s.id,F=secFrameOf(s),col=new THREE.Color(sel?'#3aa0ff':act?'#ff7a1a':(S.theme==='light'?'#6d7886':'#9aa6b5'));
-  const fill=new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([F.K[0],F.K[1],F.K[2],F.K[0],F.K[2],F.K[3]]),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:(act?0.07:0.04)+(SEC.hov===s.id?0.09:0),depthWrite:false,side:THREE.DoubleSide}));fill.renderOrder=8;G.add(fill);
+  const fill=new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([F.K[0],F.K[1],F.K[2],F.K[0],F.K[2],F.K[3]]),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0,visible:false,depthWrite:false,side:THREE.DoubleSide}));fill.renderOrder=8;G.add(fill);
   const seg=[];const add=(a,b)=>seg.push(a.x,a.y,a.z,b.x,b.y,b.z);for(let i=0;i<4;i++) add(F.K[i],F.K[(i+1)%4]);
   /* flechas en las esquinas, hacia la parte que se ve */const al=F.h*0.16;for(const K of F.K){const ins=F.C.clone().sub(K).multiplyScalar(0.1),B=K.clone().add(ins),T=B.clone().addScaledVector(F.n,al),side=F.C.clone().sub(K).normalize();add(B,T);add(T,T.clone().addScaledVector(F.n,-al*0.32).addScaledVector(side,al*0.2));add(T,T.clone().addScaledVector(F.n,-al*0.32).addScaledVector(side,-al*0.2));}
   const g2=new LineSegmentsGeometry();g2.setPositions(seg);const lm=new LineMaterial({color:col,linewidth:(act||sel?2.4:1.5)+(SEC.hov===s.id?1.8:0),transparent:true,opacity:act||sel||SEC.hov===s.id?1:0.75});lm.resolution.set(cv.clientWidth,cv.clientHeight);const ls=new LineSegments2(g2,lm);ls.renderOrder=9;G.add(ls);
