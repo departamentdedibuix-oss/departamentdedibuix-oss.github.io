@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.55-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.56-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.55 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.56 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.55', APP='infoGEOMETRIA3D';
+const VERSION='0.167.56', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4624,8 +4624,8 @@ function envMet(k){const Q=MET_ENV[k];if(!Q||!THREE.CubeTexture) return null;con
  const sky=r=>{const z=r.z;let c;if(z>=0){const t=Math.pow(z,.6);c=[214+(176-214)*t,226+(204-226)*t,238+(240-238)*t];}else{const t=Math.min(1,-z*3);c=[200+(132-200)*t,198+(130-198)*t,192+(126-192)*t];}const sd=Math.max(0,r.dot(LD0)),sp=Math.pow(sd,Q.p1)*Q.a1+Math.pow(sd,Q.p2)*Q.a2;return c.map(v=>{const b=135,w=v>b?b+(v-b)*Q.g+(255-b)*Q.k*Math.max(0,r.z):v;return Math.min(255,w+sp);});};
  const dirOf=(f,u,v)=>[[1,-v,-u],[-1,-v,u],[u,1,v],[u,-1,-v],[u,-v,1],[-u,-v,-1]][f],imgs=[];for(let f=0;f<6;f++){const c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d'),im=g.createImageData(sz,sz);for(let y=0;y<sz;y++) for(let x=0;x<sz;x++){const u=2*(x+.5)/sz-1,v=2*(y+.5)/sz-1,d=dirOf(f,u,v),L=Math.hypot(...d),r=new V3(-d[0]/L,-d[2]/L,d[1]/L),cc=sky(r),i=(y*sz+x)*4;im.data[i]=cc[0];im.data[i+1]=cc[1];im.data[i+2]=cc[2];im.data[i+3]=255;}g.putImageData(im,0,0);imgs.push(c);}
  const T=new THREE.CubeTexture(imgs);if(THREE.SRGBColorSpace) T.colorSpace=THREE.SRGBColorSpace;T.needsUpdate=true;ENVM[ck]=T;return T;}
-const CAPSUN={on:{value:0},L:{value:new THREE.Vector3(0,0,1)}};function capP(k){const lv=k==='arc'?volLv():0;let P=CAPS[k]||CAPS.arc;if(k==='neu'&&S.theme==='light') P={...P,lit:[255,255,255],mid:[228,229,231],dk:[172,174,179],k1:P.k1*2,k2:P.k2*1.8};if(lv){const Q=VOLS[lv];P={...P,mid:P.mid.map(v=>v*Q.cm),dk:P.dk.map(v=>v*Q.cd),fk:P.fk+Q.cf,g:P.g+Q.cg};}return P;}
-function capTex(k){const lv=k==='arc'?volLv():0,ck=k+'|'+lv+(k==='neu'?'|'+S.theme:'');if(CAPT[ck]) return CAPT[ck];const P=capP(k);const sz=256,c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d'),im=g.createImageData(sz,sz);
+const CAPSUN={on:{value:0},L:{value:new THREE.Vector3(0,0,1)}};function capSoft(){try{if(!LIT()) return 0;const d=S.sunDark==null?20:+S.sunDark;return Math.round((0.45+0.5*d/100)*100)/100;}catch(e){return 0;}}function capP(k){const lv=k==='arc'?volLv():0;let P=CAPS[k]||CAPS.arc;if(k==='neu'&&S.theme==='light') P={...P,lit:[255,255,255],mid:[228,229,231],dk:[172,174,179],k1:P.k1*2,k2:P.k2*1.8};if(k==='neu'){const sf=capSoft();if(sf) P={...P,dk:P.dk.map((v,i)=>v+(P.mid[i]-v)*sf)};}if(lv){const Q=VOLS[lv];P={...P,mid:P.mid.map(v=>v*Q.cm),dk:P.dk.map(v=>v*Q.cd),fk:P.fk+Q.cf,g:P.g+Q.cg};}return P;}
+function capTex(k){const lv=k==='arc'?volLv():0,ck=k+'|'+lv+(k==='neu'?'|'+S.theme+'|'+capSoft():'');if(CAPT[ck]) return CAPT[ck];const P=capP(k);const sz=256,c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d'),im=g.createImageData(sz,sz);
  const L=new V3(...P.L).normalize(),H=(P.S?new V3(...P.S):L.clone().add(new V3(0,0,1))).normalize();
  for(let y=0;y<sz;y++) for(let x=0;x<sz;x++){let u=2*(x+.5)/sz-1,v=1-2*(y+.5)/sz;const r=Math.hypot(u,v);if(r>0.999){u/=r/0.999;v/=r/0.999;}const nz=Math.sqrt(Math.max(0,1-u*u-v*v)),N=new V3(u,v,nz);
   const d=Math.max(0,(N.dot(L)+P.wrap)/(1+P.wrap)),sh=Math.pow(d,P.g),fr=Math.pow(1-nz,P.fe),dh=Math.max(0,N.dot(H)),sp=Math.pow(dh,P.s1)*P.k1+Math.pow(dh,P.s2)*P.k2;
@@ -18146,7 +18146,7 @@ $('#tray').addEventListener('click',e=>{const T=trayState();
  if(v==='repair'){const m=App.model;App.hist.exec('repair',{f:[...Sel.f]});Sel.clear();if(m._last&&m._last.length){const es=new Set();for(const id of m._last) for(const e of m.f.get(id)?.edges||[]) es.add(e);Sel.apply({f:m._last,e:[...es]},'replace');}toast(t(selVolume()!=null?'toast_rep_ok':'toast_rep_no'));snd();}else if(v==='erase') eraseSel();else if(v==='explode') explodeSel();else if(v==='mkgroup') makeGroup('group');else if(v==='mkcomp') makeGroup('comp');else if(v.startsWith('place:')) startPlace(+v.slice(6));else if(v==='lab:monge') mongeBio();else if(v.startsWith('lab:')) labAct(v.slice(4));else if(v.startsWith('purge:')) purgeAsk(v.slice(6));else if(v.startsWith('cfold:')){const k=v.slice(6),F=S.compFold||(S.compFold={});F[k]=!F[k];saveS();refreshTray(true);}else if(v.startsWith('copen:')){const k=+v.slice(6),O=S.compOpen||(S.compOpen={});O[k]=!O[k];saveS();refreshTray(true);}else if(v==='clearsel') Sel.apply({},'replace');else if(v==='cfg') openCfg();
  else if(v==='rec') ACT.rec();else if(v==='recs') openRecs();else if(v==='recimp') $('#fileRec').click();
  else if(v.startsWith('style:')) setStyle(v.slice(6));
- else if(v==='geomap'){geoMap();}else if(v==='northset'||v==='north0'||v.startsWith('lq:')||v.startsWith('glow:')||v.startsWith('lsrc:')||v.startsWith('foco:')||v.startsWith('lfold:')||v.startsWith('lmode:')||v.startsWith('mood:')||v.startsWith('sky:')||v.startsWith('gnd:')||v.startsWith('mant:')||v.startsWith('lite:')) lightAct(v);
+ else if(v==='geomap'){geoMap();}else if(v==='northset'||v==='north0'||v==='tone:reset'||v.startsWith('lq:')||v.startsWith('glow:')||v.startsWith('lsrc:')||v.startsWith('foco:')||v.startsWith('lfold:')||v.startsWith('lmode:')||v.startsWith('mood:')||v.startsWith('sky:')||v.startsWith('gnd:')||v.startsWith('mant:')||v.startsWith('lite:')) lightAct(v);
  else if(v.startsWith('tg:')) toggleOpt(v.slice(3));else if(v==='quad'){qvToggle();}else if(v.startsWith('view:')){conOff();viewBtn(v.slice(5));}else if(v.startsWith('obl:')){conOff();oblAct(v.slice(4));}else if(v.startsWith('proj:')){conOff();setProj(v.slice(5)==='1');}else if(v.startsWith('con:')) conAct(v.slice(4));
  trayLater();setTimeout(trayLater,450);});
 $('#tray').addEventListener('input',e=>{const k=e.target.dataset?.sun;if(!k) return;S[k]=+e.target.value;/* mover el Color no cambia de momento del día: el cielo se queda como está y solo cambia la luz */lightLater();lightSync();R('opt',{k,v:S[k]});});
