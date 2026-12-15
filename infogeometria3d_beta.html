@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.167.51-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.167.52-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.167.51 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.167.52 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -2110,7 +2110,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.167.51', APP='infoGEOMETRIA3D';
+const VERSION='0.167.52', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -30570,11 +30570,13 @@ function casaModel(R,V,solid){V=V||CASA.ALL;const mm=new Model(),LV=casaLev(R),M
   /* una pieza a dos aguas a lo largo de un eje */
   const gable=(A,B,hw,z0,hr,mat)=>{const dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy);if(l<40) return;const nx=-dy/l*hw,ny=dx/l*hw,a1=[A[0]+nx,A[1]+ny,z0],a2=[A[0]-nx,A[1]-ny,z0],a3=[A[0],A[1],z0+hr],b1=[B[0]+nx,B[1]+ny,z0],b2=[B[0]-nx,B[1]-ny,z0],b3=[B[0],B[1],z0+hr];
    F([a1,b1,b3,a3],[nx,ny,hw],null,mat);F([a2,b2,b3,a3],[-nx,-ny,hw],null,mat);F([a1,a2,a3],[-dx,-dy,0],null,CASA.MAT.tejad);F([b1,b2,b3],[dx,dy,0],null,CASA.MAT.tejad);F([a1,b1,b2,a2],[0,0,-1],null,CASA.MAT.tejad);};
+  const rfH=R.rf&&R.rf.ty&&R.rf.ty!=='none'&&R.rf.ty!=='flat'?R.rf:null,RC={tj:rfH?rfH.tj:1,dir:0},pc=rfH?(rfH.p||35)/100:0.35,tyC=rfH?rfH.ty:'a2';
+  const cop=(A,B,hw,z0,ty,th)=>{const dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy);if(l<300) return;const nx=-dy/l*hw,ny=dx/l*hw;try{casaPitch({l:[[A[0]-nx,A[1]-ny],[B[0]-nx,B[1]-ny],[B[0]+nx,B[1]+ny],[A[0]+nx,A[1]+ny]],h:[]},RC,ty,pc,0,th,z0,F,MT);}catch(e){console.warn(e);}};
   Ws.forEach((w,wi)=>{const q=PLp.WI[wi];if(!q||!q.ok) return;const a=Np[w.a],d=q.d,L=q.l,P=u=>[a[0]+d[0]*u,a[1]+d[1]*u],hw=w.t/2+90,gs=pl.filter(p=>p.w===wi).map(p=>[p.s-p.wd/2-380,p.s+p.wd/2+380]).sort((x,y)=>x[0]-y[0]);let u=-hw;
-   for(const g of gs){gable(P(u),P(g[0]),hw,PH,110,TJ);u=g[1];}gable(P(u),P(L+hw),hw,PH,110,TJ);});
+   for(const g of gs){cop(P(u),P(g[0]),hw,PH,'a1',40);u=g[1];}cop(P(u),P(L+hw),hw,PH,'a1',40);});
   /* la entrada: dos pilares más altos, dintel y tejadillo */
   for(const p of pl){const w=Ws[p.w],q=PLp.WI[p.w],a=Np[w.a],d=q.d,P=u=>[a[0]+d[0]*u,a[1]+d[1]*u],u0=p.s-p.wd/2,u1=p.s+p.wd/2,zt=Math.max(p.z1,PH)+380,wd=w.t+140;
-   ob(P(u0-380),P(u0),wd,0,zt,BR);ob(P(u1),P(u1+380),wd,0,zt,BR);ob(P(u0),P(u1),wd,p.z1,zt,BR);gable(P(u0-520),P(u1+520),w.t/2+330,zt,270,TJ);}
+   ob(P(u0-380),P(u0),wd,0,zt,BR);ob(P(u1),P(u1+380),wd,0,zt,BR);ob(P(u0),P(u1),wd,p.z1,zt,BR);cop(P(u0-520),P(u1+520),w.t/2+330,zt,tyC,60);}
   /* césped dentro del recinto cerrado */
   for(const o of f.preg||[]) for(const h of o.h){const hs=LV.f0.outs.filter(l=>casaPip(l[0],h));F(h.map(p=>[p[0],p[1],10]),[0,0,1],hs.map(l=>l.map(p=>[p[0],p[1],10])),{t:'grass'});}};
  if(v0&&eff(0).par!==0){try{PAR(LV.f0);}catch(e){console.warn(e);}}
