@@ -15109,7 +15109,7 @@ CMDS.physcfg={key:'cmd_physcfg',apply:(m,p)=>{m.phys=m.phys||{};if(p.c) m.phys[p
 function phLoad(){if(PH.A) return Promise.resolve(PH.A);if(PH.loading) return PH.loading;
  /* el motor se descarga la primera vez (va aparte, en la carpeta de galerías); si falla, se puede volver a intentar */
  const PHU=GB_BASE+'tema_15_funciones/',ok=r=>{if(!r.ok) throw new Error('ph '+r.status);return r;};
- PH.loading=Promise.all([fetch(PHU+'ejercicios_1.txt').then(ok).then(r=>r.text()),fetch(PHU+'ejercicios_2.dat').then(ok).then(r=>r.arrayBuffer())])
+ PH.loading=Promise.all([fetch(PHU+'ejercicios_1.txt').then(ok).then(r=>r.text()),fetch(PHU+'ejercicios_2.wasm').then(ok).then(r=>r.arrayBuffer())])
   .then(([src,buf])=>{const Fac=new Function(src+'\n;return Ammo;')();return Fac({wasmBinary:new Uint8Array(buf)});}).then(A=>{PH.A=A;return A;})
   .catch(e=>{PH.loading=null;throw e;});return PH.loading;}
 /* triángulos (mundo) de una instancia; «skip» = instancias anidadas que no se incluyen (las ruedas de un vehículo) */
