@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.175.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.175.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.175.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.175.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.175.0', APP='infoGEOMETRIA3D';
+const VERSION='0.175.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -30556,122 +30556,532 @@ CMDS.casafix={key:'cmd_casa',apply:(m,p)=>{const d=m.defs.get(p.did);if(d){if(CA
    Cada mueble se describe en su sitio (x a lo ancho, y hacia delante, z hacia arriba; el respaldo en y=-d/2) con cajas y
    cilindros. De esa misma descripción salen el modelo 3D, el símbolo en planta, la miniatura del catálogo y la pieza que se arrastra. */
 CASA.FSL=['nor','ind','med','cla'];
+/* paletas por estilo: madera, madera oscura (patas), madera clara (frentes), tapicería, cojines, tapicería 2 (bouclé, cuero, yute…), acentos,
+   metal, blanco, piedra (encimeras), alfombra, ropa de cama, cocina (frentes y frentes 2) y oscuro (zócalos); con un claroscuro suave */
 CASA.FST={
- nor:{wood:'#d9bc92',wood2:'#b99a70',woodl:'#ead7b8',fab:'#aeb4ba',fabl:'#c9cdd1',acc:'#7d9aa6',metal:'#2f3338',white:'#f1efe9',stone:'#e9e7e2',rug:'#d8d0c0',rug2:'#c3baa6',bed:'#f2f0ea',bed2:'#dfe3e4',kit:'#f1efe9',dark:'#3a3d42'},
- ind:{wood:'#8f6746',wood2:'#6a4a33',woodl:'#a98360',fab:'#5d6269',fabl:'#757b83',acc:'#b5532f',metal:'#1f2226',white:'#dad7d1',stone:'#4c4f54',rug:'#857d71',rug2:'#6f685e',bed:'#e2ded5',bed2:'#6a6f76',kit:'#3c4047',dark:'#24272b'},
- med:{wood:'#cda67f',wood2:'#ad8560',woodl:'#e3c6a3',fab:'#efe9de',fabl:'#f8f4ec',acc:'#3f79a6',metal:'#8d8f92',white:'#faf7f0',stone:'#efe9dc',rug:'#d3bf9c',rug2:'#bfa77f',bed:'#ffffff',bed2:'#c9dbe7',kit:'#faf7f0',dark:'#4a4d52'},
- cla:{wood:'#77513a',wood2:'#573a2a',woodl:'#946b4e',fab:'#c2b196',fabl:'#d6c8b0',acc:'#7a2f33',metal:'#6b5a3c',white:'#efe8da',stone:'#ddd6c8',rug:'#8f4040',rug2:'#b08a5a',bed:'#f3ecdf',bed2:'#d9c9a8',kit:'#efe8da',dark:'#3b2f2a'}};
-CASA.FUC={cer:'#f6f7f5',cer2:'#dfe4e6',inox:'#b9bec4',inox2:'#cfd3d8',glass:{c:'#9fd4ff',fin:'tra',op:0.3},mirror:'#cfe3ee',screen:'#15171a',black:'#22252a',plant:'#4f8a4b',plant2:'#3f7340',pot:'#c9c4ba',lamp:'#f3e6c4',bk1:'#a8553f',bk2:'#3f6a8a',bk3:'#d9c27a',bk4:'#6c7a5a',water:'#bfe0ea'};
+ nor:{wood:'#d8bd96',wood2:'#a88762',woodl:'#e8d6b9',fab:'#b3b7ba',fabl:'#cbced0',fab2:'#d6cab8',acc:'#86a0a6',acc2:'#c99b7c',metal:'#2e3236',white:'#f0eee9',stone:'#e6e3dd',rug:'#d9d1c2',rug2:'#c4baa7',bed:'#f3f1ec',bed2:'#dce1e2',kit:'#eeece7',kit2:'#d8bd96',dark:'#3a3d42'},
+ ind:{wood:'#8b6446',wood2:'#5e412d',woodl:'#a07a58',fab:'#5b6066',fabl:'#72777e',fab2:'#8f5c3b',acc:'#b5603a',acc2:'#c4a062',metal:'#1f2226',white:'#d9d6cf',stone:'#585b60',rug:'#80786c',rug2:'#6a6358',bed:'#e0dcd3',bed2:'#656b73',kit:'#3b3f46',kit2:'#8b6446',dark:'#232629'},
+ med:{wood:'#cfa87f',wood2:'#a8805b',woodl:'#e4c9a7',fab:'#ebe4d7',fabl:'#f6f1e7',fab2:'#d6c4a3',acc:'#4a7fa8',acc2:'#c67b55',metal:'#8c8e91',white:'#faf7f0',stone:'#eee8db',rug:'#d4c19f',rug2:'#bfa883',bed:'#ffffff',bed2:'#cfe0eb',kit:'#f7f3ea',kit2:'#a8c2d2',dark:'#4b4e53'},
+ cla:{wood:'#76503a',wood2:'#55392a',woodl:'#93694d',fab:'#c3b298',fabl:'#d7c9b1',fab2:'#70493a',acc:'#7c3236',acc2:'#56664e',metal:'#a88a55',white:'#efe8da',stone:'#ddd5c6',rug:'#8e4242',rug2:'#b18b5c',bed:'#f4ede0',bed2:'#d9c9a8',kit:'#ece4d4',kit2:'#76503a',dark:'#3b2f2a'}};
+CASA.FUC={cer:'#f6f7f5',cer2:'#dfe4e6',inox:'#b9bec4',inox2:'#cfd3d8',glass:{c:'#9fd4ff',fin:'tra',op:0.3},mirror:'#cfe3ee',screen:'#15171a',black:'#25282c',plant:'#5a8c4c',plant2:'#3f7340',plant3:'#88a56c',pot:'#d2ccc2',terra:'#b9734f',soil:'#4a3b2f',lamp:'#f3e6c4',fire:'#f0a24c',brass:'#b39256',
+ bk1:'#a8553f',bk2:'#3f6a8a',bk3:'#d9c27a',bk4:'#6c7a5a',bk5:'#cdbfa6',bk6:'#7d4b5a',water:'#bfe0ea',toy1:'#e07a5f',toy2:'#f2cc8f',toy3:'#81b29a',toy4:'#5b8db8'};
 function casaFuPal(st){const s=CASA.FST[st]||CASA.FST.nor,o={};for(const k in CASA.FUC){const v=CASA.FUC[k];o[k]=typeof v==='string'?{c:v}:{...v};}for(const k in s) o[k]={c:s[k]};return o;}
-/* acumulador de piezas: b = caja, c = cilindro o tronco de cono (eje vertical). El último número: 1 = no sale en el símbolo de planta */
+/* acumulador de piezas: b = caja, c = cilindro o tronco de cono (eje vertical). El último número: 1 = no sale en el símbolo de planta.
+   Ampliaciones (los usos antiguos ven la caja o el cilindro que las envuelve):
+   r = caja con aristas redondeadas o achaflanadas; o = {r: radio de las esquinas en planta, s: segmentos por esquina, t: chaflán de arriba,
+       u: chaflán de abajo, k: estrechamiento arriba (mm por lado), sx/sy: desplazamiento de la tapa de arriba (piezas inclinadas), sm: todo suave, hd: aristas duras}
+   l = pieza de revolución con un perfil [[r,z],...]; o.cl = perfil cerrado (anillo), o.nt = sin tapa arriba
+   t = barra o pata inclinada de (x0,y0,z0) a (x1,y1,z1) */
 function casaFuAcc(){const P=[];const A={P,
   b(x0,x1,y0,y1,z0,z1,m,fl){if(x1-x0<0.5||y1-y0<0.5||z1-z0<0.5) return A;P.push(['b',x0,x1,y0,y1,z0,z1,m,fl|0]);return A;},
-  c(cx,cy,r0,r1,z0,z1,m,n,fl){if(z1-z0<0.5) return A;P.push(['c',cx,cy,r0,r1,z0,z1,m,n||10,fl|0]);return A;},
+  r(x0,x1,y0,y1,z0,z1,m,o,fl){if(x1-x0<0.5||y1-y0<0.5||z1-z0<0.5) return A;P.push(['b',x0,x1,y0,y1,z0,z1,m,fl|0,o||{}]);return A;},
+  c(cx,cy,r0,r1,z0,z1,m,n,fl,o){if(z1-z0<0.5) return A;P.push(['c',cx,cy,r0,r1,z0,z1,m,n||10,fl|0,o||null]);return A;},
+  l(cx,cy,pr,m,n,fl,o){const zs=pr.map(p=>p[1]),z0=Math.min(...zs),z1=Math.max(...zs);if(z1-z0<0.5) return A;P.push(['c',cx,cy,pr[0][0],pr[pr.length-1][0],z0,z1,m,n||12,fl|0,{...(o||{}),pr}]);return A;},
+  t(x0,y0,z0,x1,y1,z1,r,m,n,fl,r1){if(z1-z0<0.5) return A;P.push(['c',x0,y0,r,r1==null?r:r1,z0,z1,m,n||6,fl==null?1:fl|0,{tx:x1-x0,ty:y1-y0}]);return A;},
   /* un conjunto (una silla, un taburete) colocado y girado de 90 en 90 grados */
   sub(fn,dx,dy,k){const B=casaFuAcc();fn(B);k=((k|0)%4+4)%4;const R=(x,y)=>k===1?[-y,x]:k===2?[-x,-y]:k===3?[y,-x]:[x,y];
-   for(const q of B.P){if(q[0]==='b'){const a=R(q[1],q[3]),b=R(q[2],q[4]);P.push(['b',Math.min(a[0],b[0])+dx,Math.max(a[0],b[0])+dx,Math.min(a[1],b[1])+dy,Math.max(a[1],b[1])+dy,q[5],q[6],q[7],q[8]]);}
-    else{const a=R(q[1],q[2]);P.push(['c',a[0]+dx,a[1]+dy,q[3],q[4],q[5],q[6],q[7],q[8],q[9]]);}}return A;},
-  legs(x0,x1,y0,y1,z1,s,m){for(const [x,y] of [[x0,y0],[x1-s,y0],[x1-s,y1-s],[x0,y1-s]]) A.b(x,x+s,y,y+s,0,z1,m,1);return A;}};return A;}
-/* piezas sueltas que se repiten */
+   for(const q of B.P){if(q[0]==='b'){const a=R(q[1],q[3]),b=R(q[2],q[4]),z=['b',Math.min(a[0],b[0])+dx,Math.max(a[0],b[0])+dx,Math.min(a[1],b[1])+dy,Math.max(a[1],b[1])+dy,q[5],q[6],q[7],q[8]];
+     if(q[9]){const o={...q[9]};if(o.sx||o.sy){const v=R(o.sx||0,o.sy||0);o.sx=v[0];o.sy=v[1];}if(k%2&&o.ax) o.ax=o.ax==='x'?'y':o.ax==='y'?'x':o.ax;
+      if(o.hole) o.hole=(Array.isArray(o.hole)?o.hole:[o.hole]).map(h=>{const v=R(h.x||0,h.y||0);return {...h,x:v[0],y:v[1],e:k%2?[h.e[1],h.e[0]]:h.e};});z.push(o);}P.push(z);}
+    else{const a=R(q[1],q[2]),z=['c',a[0]+dx,a[1]+dy,q[3],q[4],q[5],q[6],q[7],q[8],q[9],q[10]||null];if(q[10]&&(q[10].tx||q[10].ty)){const v=R(q[10].tx||0,q[10].ty||0);z[10]={...q[10],tx:v[0],ty:v[1]};}P.push(z);}}return A;},
+  legs(x0,x1,y0,y1,z1,s,m){for(const [x,y] of [[x0,y0],[x1-s,y0],[x1-s,y1-s],[x0,y1-s]]) A.b(x,x+s,y,y+s,0,z1,m,1);return A;},
+  /* cuatro patas cónicas, un poco abiertas hacia fuera (sp = lo que se abren abajo) */
+  tleg(x0,x1,y0,y1,z1,r,m,sp,n,r1){sp=sp||0;for(const [x,y,sx,sy] of [[x0,y0,-1,-1],[x1,y0,1,-1],[x1,y1,1,1],[x0,y1,-1,1]]) A.t(x+sx*sp,y+sy*sp,0,x,y,z1,r,m,n||4,1,r1);return A;}};return A;}
+/* las caras de una pieza (en su sitio): F = [{p: puntos, n: normal}], S = aristas suaves (sin línea) */
+function casaFuFaces(q){const F=[],cross=p=>{let x=0,y=0,z=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];x+=(a[1]-b[1])*(a[2]+b[2]);y+=(a[2]-b[2])*(a[0]+b[0]);z+=(a[0]-b[0])*(a[1]+b[1]);}const l=Math.hypot(x,y,z)||1;return [x/l,y/l,z/l];};
+ const clean=p=>{const o=[];for(const v of p){const u=o[o.length-1];if(!u||Math.abs(u[0]-v[0])+Math.abs(u[1]-v[1])+Math.abs(u[2]-v[2])>0.05) o.push(v);}while(o.length>1){const a=o[0],b=o[o.length-1];if(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])>0.05) break;o.pop();}return o;};
+ /* M: del sistema propio de la pieza al de la planta (piezas tumbadas); want: hacia dónde debe mirar la cara; g: banda lateral (0 = tapa) */
+ let M=p=>p;const add=(p,want,g,hl)=>{p=clean(p.map(v=>{const w=M(v);return w[2]<1?[w[0],w[1],2]:w;}));if(p.length<3) return;want=M(want);let n=cross(p);if(n[0]*want[0]+n[1]*want[1]+n[2]*want[2]<0){p=p.slice().reverse();n=[-n[0],-n[1],-n[2]];}const f={p,n,g:g|0};if(hl) f.h=hl.map(h=>clean(h.map(M)));F.push(f);};
+ const o=(q[0]==='b'?q[9]:q[10])||null;
+ if(q[0]==='b'&&!o){const x0=q[1],x1=q[2],y0=q[3],y1=q[4],z0=q[5],z1=q[6];add([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],[0,0,1]);if(q[5]>30) add([[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],[0,0,-1]);
+  add([[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],[0,-1,0],1);add([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],[1,0,0],1);add([[x1,y1,z0],[x0,y1,z0],[x0,y1,z1],[x1,y1,z1]],[0,1,0],1);add([[x0,y1,z0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1]],[-1,0,0],1);return {F,S:[]};}
+ if(q[0]==='b'){const ax=o.ax||'z',L0=ax==='x'?[q[3],q[4],q[5],q[6],q[1],q[2]]:ax==='y'?[q[1],q[2],q[5],q[6],q[3],q[4]]:[q[1],q[2],q[3],q[4],q[5],q[6]];
+  if(ax==='x') M=p=>[p[2],p[0],p[1]];else if(ax==='y') M=p=>[p[0],p[2],p[1]];
+  const [a0,a1,b0,b1,z0,z1]=L0,cx=(a0+a1)/2,cy=(b0+b1)/2,hx=(a1-a0)/2,hy=(b1-b0)/2,H=z1-z0,R=Math.max(0,Math.min(o.r||0,hx,hy)),s=R>0?Math.max(1,o.s||2):0,t=Math.min(o.t||0,H*0.5,hx,hy),u=Math.min(o.u||0,H*0.5-0.5,hx,hy),k=o.k||0,sx=o.sx||0,sy=o.sy||0;
+  const L=[];if(u>0.5) L.push([u,z0],[0,z0+u]);else L.push([0,z0]);if(t>0.5) L.push([0,z1-t],[t,z1]);else L.push([0,z1]);
+  const ring=(ins,z)=>{const f=H>0?(z-z0)/H:0,e=ins+k*f,ax2=Math.max(0.5,hx-e),ay2=Math.max(0.5,hy-e),r=Math.max(0,Math.min(R-e,ax2,ay2)),ox=cx+sx*f,oy=cy+sy*f,pts=[];
+   for(const [qx,qy,c0] of [[1,1,0],[-1,1,90],[-1,-1,180],[1,-1,270]]){const ccx=ox+qx*(ax2-r),ccy=oy+qy*(ay2-r);if(!s){pts.push([ccx,ccy,z]);continue;}for(let i=0;i<=s;i++){const a=(c0+90*i/s)*Math.PI/180;pts.push([ccx+r*Math.cos(a),ccy+r*Math.sin(a),z]);}}return pts;};
+  const RG=L.map(([e,z])=>ring(e,z));
+  for(let i=0;i+1<RG.length;i++){const A0=RG[i],A1=RG[i+1],n=A0.length;for(let j=0;j<n;j++){const jj=(j+1)%n,m=[0,1,2].map(c=>(A0[j][c]+A0[jj][c]+A1[j][c]+A1[jj][c])/4),f=H>0?(m[2]-z0)/H:0;
+    add([A0[j],A0[jj],A1[jj],A1[j]],[m[0]-cx-sx*f,m[1]-cy-sy*f,(m[2]-(z0+z1)/2)*0.2],i+1);}}
+  /* o.hole = {e:[rx,ry], n, x, y}: hueco en la tapa de arriba (para meter un seno hecho con l y la misma e y n) */
+  let HL=null;if(o.hole){HL=[];for(const h of (Array.isArray(o.hole)?o.hole:[o.hole])){const hn=h.n||12,hp=[];for(let i=0;i<hn;i++){const a=(i+0.5)/hn*Math.PI*2;hp.push([cx+(h.x||0)+h.e[0]*Math.cos(a),cy+(h.y||0)+h.e[1]*Math.sin(a),z1]);}HL.push(hp);}}
+  if(!o.nt) add(RG[RG.length-1],[0,0,1],0,HL);if(ax!=='z'||q[5]>=1000) add(RG[0],[0,0,-1]);}
+ else{const cx=q[1],cy=q[2],n=Math.max(3,q[8]|0),pr=(o&&o.pr)||[[q[3],q[5]],[q[4],q[6]]],tx=(o&&o.tx)||0,ty=(o&&o.ty)||0,H=(q[6]-q[5])||1,cl=!!(o&&o.cl),ex=(o&&o.e)?o.e[0]:1,ey=(o&&o.e)?o.e[1]:1;
+  const RG=pr.map(([r,z])=>{const f=(z-q[5])/H,ox=cx+tx*f,oy=cy+ty*f,pts=[];for(let i=0;i<n;i++){const a=(i+0.5)/n*Math.PI*2;pts.push([ox+r*ex*Math.cos(a),oy+r*ey*Math.sin(a),z]);}return pts;});
+  const nb=cl?pr.length:pr.length-1;
+  for(let i=0;i<nb;i++){const i2=(i+1)%pr.length,A0=RG[i],A1=RG[i2],dr=pr[i2][0]-pr[i][0],dz=pr[i2][1]-pr[i][1];for(let j=0;j<n;j++){const jj=(j+1)%n,a=(j+1)/n*Math.PI*2;
+    add([A0[j],A0[jj],A1[jj],A1[j]],[Math.cos(a)*dz/ex,Math.sin(a)*dz/ey,-dr],i+1);}}
+  if(!cl){if(pr[0][0]>0.5&&!(o&&o.nb)&&(pr[0][1]>=1000||(!o&&pr[0][1]>30)||pr[0][1]>pr[1][1])) add(RG[0],pr[0][1]>pr[1][1]?[0,0,1]:[0,0,-1]);if(pr[pr.length-1][0]>0.5&&!(o&&o.nt)) add(RG[RG.length-1],[0,0,1]);}}
+ /* aristas suaves: entre caras laterales que casi siguen (menos de 50 grados); en los cilindros, las verticales; con o.sm, todas */
+ const S=[];if(!(o&&o.hd)){const key=p=>Math.round(p[0]*10)+','+Math.round(p[1]*10)+','+Math.round(p[2]*10),EM=new Map();
+  F.forEach((f,fi)=>{for(let i=0;i<f.p.length;i++){const a=f.p[i],b=f.p[(i+1)%f.p.length],ka=key(a),kb=key(b),k=ka<kb?ka+'|'+kb:kb+'|'+ka;let e=EM.get(k);if(!e){e={a,b,f:[]};EM.set(k,e);}e.f.push(fi);}});
+  for(const e of EM.values()){if(e.f.length!==2) continue;const A=F[e.f[0]],B=F[e.f[1]];if(!(o&&o.sm)&&(!A.g||!B.g)) continue;if((o&&o.sm)||(q[0]==='c'&&A.g===B.g)||A.n[0]*B.n[0]+A.n[1]*B.n[1]+A.n[2]*B.n[2]>0.64) S.push([e.a,e.b]);}}
+ return {F,S};}
+/* formas de cojín y tapizado que se repiten (r = radio de las esquinas, t/u = chaflán arriba/abajo, sy = inclinación hacia atrás) */
+CASA.FO={cu:{r:35,s:1,t:40,u:16},cb:{r:40,s:1,t:60,u:25,sy:-50},up:{r:40,s:1,t:16},pl:{t:60,u:60,sy:-28},tp:{r:20,s:1,t:5},ed:{t:4}};
+/* piezas sueltas que se repiten (en su sitio, mirando hacia +y) */
 CASA.FUS={
- chair(A){A.b(-215,215,-225,225,425,468,'fabl').b(-215,215,-225,-188,468,880,'wood').legs(-215,215,-225,225,425,36,'wood2');},
- ochair(A){A.c(0,0,270,270,0,45,'metal',10,1).c(0,0,26,26,45,430,'metal',6,1).b(-235,235,-235,235,430,500,'fab').b(-225,225,-245,-185,500,960,'fab').b(-275,-235,-140,140,620,655,'metal',1).b(235,275,-140,140,620,655,'metal',1);},
- stool(A){A.c(0,0,165,165,0,25,'metal',8,1).c(0,0,20,20,25,640,'metal',6,1).c(0,0,175,175,640,685,'wood',10);},
- lampT(A,z){A.c(0,0,62,62,z,z+16,'metal',8,1).c(0,0,9,9,z+16,z+210,'metal',5,1).c(0,0,120,85,z+190,z+340,'lamp',8);},
- vase(A,z){A.c(0,0,55,75,z,z+110,'acc',8).c(0,0,75,40,z+110,z+230,'acc',8);}};
+ /* silla de comedor: patas cónicas un poco abiertas, asiento tapizado y respaldo de madera inclinado */
+ chair(A){A.t(-194,192,0,-182,176,430,12,'wood2',4,1,17).t(194,192,0,182,176,430,12,'wood2',4,1,17).t(-190,-182,0,-184,-200,838,13,'wood2',4,1,17).t(190,-182,0,184,-200,838,13,'wood2',4,1,17)
+   .r(-206,206,-198,206,425,476,'fabl',{r:40,s:1,t:18}).r(-196,196,-222,-194,590,845,'wood',{r:30,s:1,t:8,sy:-6});},
+ /* silla de carcasa sobre patas de metal */
+ chairM(A){for(const [x,y] of [[-180,170],[180,170],[-180,-165],[180,-165]]) A.t(x*1.08,y*1.1,0,x,y,440,9,'metal',4,1,11);
+   A.r(-208,208,-202,208,432,468,'fab2',{r:70,s:2,t:14}).r(-202,202,-226,-198,468,820,'fab2',{r:70,s:2,t:12,sy:-6});},
+ /* silla de madera con respaldo de barrotes */
+ chairW(A){A.t(-194,192,0,-182,176,430,12,'wood2',4,1,17).t(194,192,0,182,176,430,12,'wood2',4,1,17).t(-190,-182,0,-184,-200,838,13,'wood2',4,1,17).t(190,-182,0,184,-200,838,13,'wood2',4,1,17)
+   .r(-206,206,-198,206,425,462,'wood',{r:40,s:1,t:8}).r(-200,200,-226,-196,775,845,'wood',{r:25,s:1,t:8,sy:-4});for(const x of [-110,-37,37,110]) A.t(x,-206,462,x,-212,778,9,'wood2',4,1);},
+ /* silla de despacho: estrella de cinco patas con ruedas, columna, asiento y respaldo tapizados */
+ ochair(A){for(let i=0;i<5;i++){const a=i/5*Math.PI*2+Math.PI/2,x=Math.cos(a)*255,y=Math.sin(a)*255;A.t(x,y,0,Math.cos(a)*24,Math.sin(a)*24,95,16,'metal',4,1,20);}
+   A.c(0,0,30,26,95,420,'metal',6,1).r(-235,235,-225,240,420,505,'fab',{r:70,s:1,t:25}).r(-215,215,-262,-210,520,960,'fab',{r:80,s:1,t:40,sy:-20}).r(-30,30,-250,-215,430,560,'metal',{},1)
+   .b(-270,-240,-140,150,610,640,'black',1).b(240,270,-140,150,610,640,'black',1).b(-262,-248,-60,60,420,610,'metal',1).b(248,262,-60,60,420,610,'metal',1);},
+ /* taburete alto: base de disco, columna, aro reposapiés y asiento */
+ stool(A){A.c(0,0,165,150,0,18,'metal',12,1).c(0,0,24,20,18,640,'metal',8,1).l(0,0,[[138,270],[158,270],[158,284],[138,284]],'metal',10,1,{cl:1}).l(0,0,[[120,640],[170,650],[178,672],[160,694],[0,700]],'wood',12);},
+ /* taburete de madera de cuatro patas */
+ stool2(A){A.tleg(-130,130,-130,130,640,15,'wood2',22,4,19).b(-120,120,118,138,250,272,'wood2',1).b(-120,120,-138,-118,250,272,'wood2',1).r(-180,180,-180,180,640,690,'wood',{r:60,s:2,t:10});},
+ /* lámpara de mesa: pie de cerámica y pantalla */
+ lampT(A,z){A.l(0,0,[[46,z],[70,z+55],[16,z+160],[12,z+200]],'white',8).c(0,0,112,90,z+185,z+330,'lamp',10);},
+ /* lámpara seta */
+ lampM(A,z){A.l(0,0,[[62,z],[16,z+18],[14,z+150],[135,z+158],[0,z+250]],'lamp',8);},
+ vase(A,z){A.l(0,0,[[42,z],[70,z+70],[34,z+190],[42,z+225]],'acc',8);},
+ /* jarrón con ramas secas */
+ vaseB(A,z){A.l(0,0,[[45,z],[62,z+80],[30,z+250],[34,z+270]],'acc2',8).t(-8,0,z+230,-70,20,z+520,5,'wood2',4).t(8,-4,z+236,60,-25,z+470,5,'wood2',4).t(0,8,z+242,15,50,z+560,5,'wood2',4);},
+ /* cuenco con algo de fruta */
+ bowl(A,z,r){r=r||140;A.l(0,0,[[r*0.45,z],[r,z+r*0.42],[r*0.93,z+r*0.45],[r*0.42,z+r*0.12]],'acc2',8);},
+ fruit(A,z){A.l(0,0,[[60,z],[150,z+60],[140,z+66],[60,z+20]],'white',8).l(-40,10,[[0,z+20],[42,z+58],[0,z+100]],'toy1',5,1,{sm:1}).l(35,-15,[[0,z+20],[40,z+56],[0,z+96]],'toy2',5,1,{sm:1}).l(10,45,[[0,z+22],[36,z+56],[0,z+92]],'toy3',5,1,{sm:1});},
+ /* planta pequeña en maceta */
+ plantS(A,z,m){A.l(0,0,[[42,z],[58,z+105],[52,z+105],[50,z+92]],m||'terra',7,0,{nt:1}).c(0,0,50,50,z+75,z+92,'soil',7,1).l(0,0,[[0,z+80],[85,z+160],[0,z+265]],'plant',6,0,{sm:1});},
+ /* libros tumbados, uno encima de otro */
+ stack(A,x,y,z,R){let zz=z;const C=['bk2','bk5','bk1','bk3','bk6'];for(let i=0;i<3;i++){const w=230-i*25,d=165-i*15,h=24+Math.round(R()*12);A.b(x-w/2+i*6,x+w/2+i*6,y-d/2,y+d/2,zz,zz+h,C[Math.floor(R()*C.length)],1);zz+=h;}return zz;},
+ /* una fila de libros de pie entre x0 y x1 */
+ books(A,x0,x1,y0,y1,z,hh,R){const C=['bk1','bk2','bk3','bk4','bk5','bk6','white','dark'];let x=x0;while(x<x1-30){const bw=34+Math.round(R()*34),bh=Math.round(hh*(0.68+R()*0.3));if(x+bw>x1) break;A.b(x,x+bw,y0,y1-Math.round(R()*25),z,z+bh,C[Math.floor(R()*C.length)],1);x+=bw+(R()<0.15?40:2);}},
+ /* mesilla de noche: 0 = de madera con cajón, 1 = velador redondo, 2 = volada, colgada del cabecero */
+ nst(A,x,y0,sty,R){if(sty===1){A.c(x,y0+200,150,140,0,14,'metal',14).c(x,y0+200,24,24,14,500,'metal',8,1).l(x,y0+200,[[190,500],[198,508],[198,528],[190,534]],'wood',16);A.sub(B=>CASA.FUS.lampM(B,534),x,y0+170,0);return;}
+  if(sty===2){A.r(x-220,x+220,y0+40,y0+400,380,520,'wood',CASA.FO.ed).b(x-205,x+205,y0+400,y0+412,392,505,'woodl',1).b(x-40,x+40,y0+412,y0+416,470,478,'metal',1);A.b(x-14,x+14,y0+40,y0+150,950,975,'metal',1).c(x,y0+160,68,56,870,980,'lamp',10,1);return;}
+  A.tleg(x-195,x+195,y0+35,y0+360,160,12,'wood2',8,4,16).r(x-225,x+225,y0,y0+388,150,520,'wood',CASA.FO.ed).b(x-212,x+212,y0+388,y0+400,330,508,'woodl',1).b(x-212,x+212,y0+386,y0+391,165,320,'dark',1).b(x-45,x+45,y0+400,y0+406,415,425,'metal',1);
+  A.sub(B=>CASA.FUS.lampT(B,520),x-60,y0+170,0);if(R&&R()<0.6) CASA.FUS.stack(A,x+110,y0+250,520,R);}};
 /* número fijo a partir de la pieza, para repartir libros y detalles sin azar de verdad */
-function casaFuRnd(it){let s=(Math.round(((it.p&&it.p[0])||0)*7+((it.p&&it.p[1])||0)*13+(it.a||0)*3)|0)^0x5bd1e995;return ()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return ((s>>>0)%10000)/10000;};}
+function casaFuRnd(it){let s=(Math.round(((it.p&&it.p[0])||0)*7+((it.p&&it.p[1])||0)*13+(it.a||0)*3+((it.k||'').length*977))|0)^0x5bd1e995;return ()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return ((s>>>0)%10000)/10000;};}
 CASA.FU={
  /* —— salón —— */
- sofa3:{g:'sal',w:2200,d:950,h:820,an:'w',cl:700,alt:'sofa2',mk(A,w,d){const X=w/2,Y=d/2,n=w>1900?3:2,cw=(w-400)/n;
-   A.legs(-X+40,X-40,-Y+40,Y-100,120,60,'wood2').b(-X,X,-Y,Y-60,120,300,'fab').b(-X,X,-Y,-Y+220,300,820,'fab').b(-X,-X+200,-Y+220,Y-60,300,620,'fab').b(X-200,X,-Y+220,Y-60,300,620,'fab');
-   for(let i=0;i<n;i++){const x=-X+200+i*cw;A.b(x+6,x+cw-6,-Y+226,Y-20,300,455,'fabl').b(x+14,x+cw-14,-Y+226,-Y+400,455,770,'fabl',1);}
-   A.b(-X+215,-X+585,-Y+405,-Y+520,455,790,'acc',1);if(n>2) A.b(X-560,X-215,-Y+405,-Y+510,455,760,'white',1);}},
- sofa2:{g:'sal',w:1650,d:950,h:820,an:'w',cl:700,alt:'sofa3',mk(A,w,d,h,it){CASA.FU.sofa3.mk(A,w,d,h,it);}},
- sillon:{g:'sal',w:880,d:880,h:800,an:'w',cl:600,mk(A,w,d){const X=w/2,Y=d/2;A.legs(-X+40,X-40,-Y+40,Y-80,120,55,'wood2').b(-X,X,-Y,Y-50,120,290,'fab').b(-X,X,-Y,-Y+200,290,800,'fab').b(-X,-X+170,-Y+200,Y-50,290,600,'fab').b(X-170,X,-Y+200,Y-50,290,600,'fab')
-   .b(-X+176,X-176,-Y+206,Y-15,290,445,'fabl').b(-X+185,X-185,-Y+206,-Y+370,445,740,'acc',1);}},
- mcentro:{g:'sal',w:1100,d:600,h:400,an:'f',cl:350,mk(A,w,d){const X=w/2,Y=d/2;A.legs(-X+30,X-30,-Y+30,Y-30,360,45,'metal').b(-X+60,X-60,-Y+60,Y-60,130,152,'wood2',1).b(-X,X,-Y,Y,360,400,'wood').b(-X+150,-X+420,-90,90,400,428,'bk2',1).b(-X+175,-X+400,-70,70,428,450,'bk3',1);A.sub(B=>CASA.FUS.vase(B,400),X-230,40,0);}},
- mtv:{g:'sal',w:1800,d:420,h:1340,an:'w',cl:600,mk(A,w,d){const X=w/2,Y=d/2,n=Math.max(2,Math.round(w/600)),dw=w/n;A.legs(-X+50,X-50,-Y+40,Y-40,120,45,'metal').b(-X,X,-Y,Y-16,120,480,'wood').b(-X-8,X+8,-Y,Y,480,502,'wood2');
-   for(let i=0;i<n;i++) A.b(-X+i*dw+5,-X+(i+1)*dw-5,Y-16,Y-2,132,468,'white',1);
-   A.b(-170,170,-Y+90,-Y+250,502,520,'black',1).b(-45,45,-Y+150,-Y+190,520,610,'black',1).b(-Math.min(700,X-150),Math.min(700,X-150),-Y+145,-Y+195,600,1340,'screen');A.sub(B=>CASA.FUS.vase(B,502),-X+170,20,0);}},
- estant:{g:'sal',w:900,d:320,h:1950,an:'w',cl:450,vw:[600,1800,300],mk(A,w,d,h,it){const X=w/2,Y=d/2,R=casaFuRnd(it),nz=5,zs=[];for(let i=0;i<=nz;i++) zs.push(60+(h-85)*i/nz);
-   A.b(-X,-X+25,-Y,Y,0,h,'wood').b(X-25,X,-Y,Y,0,h,'wood').b(-X+25,X-25,-Y,-Y+12,60,h,'wood2',1);for(const z of zs) A.b(-X+25,X-25,-Y+12,Y,z,z+25,'wood',1);
-   const C=['bk1','bk2','bk3','bk4','white','dark','acc'];for(let i=0;i<nz;i++){const z=zs[i]+25,hh=zs[i+1]-z;let x=-X+45;const lim=X-45;if(R()<0.22){A.sub(B=>CASA.FUS.vase(B,z),(R()-0.5)*(w-300),20,0);continue;}
-    for(let k=0;k<3&&x<lim-120;k++){const bw=110+Math.round(R()*220),bh=Math.round(hh*(0.55+R()*0.35));if(x+bw>lim) break;if(R()<0.8) A.b(x,x+bw,-Y+35,Y-45-Math.round(R()*40),z,z+bh,C[Math.floor(R()*C.length)],1);x+=bw+30+Math.round(R()*90);}}}},
- aparador:{g:'sal',lo:860,w:1600,d:450,h:800,an:'w',cl:600,vw:[1000,2200,200],mk(A,w,d){const X=w/2,Y=d/2,n=Math.max(2,Math.round(w/520)),dw=w/n;A.legs(-X+40,X-40,-Y+40,Y-40,110,50,'wood2').b(-X,X,-Y,Y-16,110,775,'wood').b(-X-10,X+10,-Y,Y,775,800,'wood2');
-   for(let i=0;i<n;i++) A.b(-X+i*dw+5,-X+(i+1)*dw-5,Y-16,Y-2,122,763,'woodl',1);A.sub(B=>CASA.FUS.lampT(B,800),-X+220,0,0).sub(B=>CASA.FUS.vase(B,800),X-260,10,0);}},
- comedor6:{g:'sal',w:1700,d:1620,h:880,an:'f',cl:450,alt:'comedor4',mk(A,w,d){const tw=w,td=d-720,X=tw/2,Y=td/2,n=tw>1500?3:2,st=tw/n;A.legs(-X+60,X-60,-Y+60,Y-60,720,70,'wood2').b(-X,X,-Y,Y,720,760,'wood');
-   for(let i=0;i<n;i++){const x=-X+st*(i+0.5);A.sub(CASA.FUS.chair,x,-(Y+125),0).sub(CASA.FUS.chair,x,Y+125,2);}A.sub(B=>CASA.FUS.vase(B,760),0,0,0);}},
- comedor4:{g:'sal',w:1250,d:1570,h:880,an:'f',cl:450,alt:'comedorR',mk(A,w,d,h,it){CASA.FU.comedor6.mk(A,w,d,h,it);}},
- comedorR:{g:'sal',w:1840,d:1840,h:880,an:'f',cl:400,alt:'comedor6',mk(A){A.c(0,0,300,300,0,30,'wood2',10,1).c(0,0,55,55,30,720,'wood2',8,1).c(0,0,575,575,720,760,'wood',20);for(let k=0;k<4;k++){const a=[[0,-695],[695,0],[0,695],[-695,0]][k];A.sub(CASA.FUS.chair,a[0],a[1],k);}A.sub(B=>CASA.FUS.vase(B,760),0,0,0);}},
- silla:{g:'sal',w:440,d:460,h:880,an:'f',cl:300,mk(A){A.sub(CASA.FUS.chair,0,0,0);}},
- alfombra:{g:'sal',w:2400,d:1700,h:14,an:'f',cl:0,soft:1,vw:[1200,3600,200],mk(A,w,d){const X=w/2,Y=d/2;A.b(-X,X,-Y,Y,0,11,'rug').b(-X+140,X-140,-Y+140,Y-140,11,14,'rug2');}},
- lpie:{g:'sal',lo:300,w:420,d:420,h:1640,an:'c',cl:150,mk(A){A.c(0,0,150,150,0,26,'metal',10).c(0,0,13,13,26,1380,'metal',6,1).c(0,0,205,150,1330,1640,'lamp',10);}},
- planta:{g:'sal',lo:700,w:560,d:560,h:1400,an:'c',cl:150,mk(A){A.c(0,0,150,185,0,340,'pot',10).c(0,0,20,14,340,640,'wood2',6,1).c(-20,-110,120,170,560,760,'plant2',7,1).c(-95,60,150,215,640,900,'plant',7,1).c(105,-35,140,205,720,1000,'plant2',7,1).c(-10,45,215,225,880,1120,'plant',8).c(20,-10,200,95,1120,1400,'plant2',7,1);}},
+ sofa3:{g:'sal',w:2200,d:950,h:820,an:'w',cl:700,alt:'sofaM',mk(A,w,d){const X=w/2,Y=d/2,O=CASA.FO,ai=185,n=w>1900?3:2,cw=(w-2*ai)/n;
+   A.tleg(-X+90,X-90,-Y+90,Y-120,135,13,'wood2',10,4,19).r(-X+12,X-12,-Y+25,Y-35,135,395,'fab',{r:40,s:1,t:14}).r(-X+16,X-16,-Y,-Y+185,145,690,'fab',{r:40,s:1,t:40})
+    .r(-X,-X+ai,-Y+10,Y-20,125,610,'fab',{r:50,s:1,t:65}).r(X-ai,X,-Y+10,Y-20,125,610,'fab',{r:50,s:1,t:65});
+   for(let i=0;i<n;i++){const x=-X+ai+i*cw;A.r(x+5,x+cw-5,-Y+185,Y-25,395,545,'fabl',O.cu).r(x+10,x+cw-10,-Y+150,-Y+370,545,815,'fabl',{r:40,s:1,t:60,u:25,sy:-55},1);}
+   A.r(-X+ai+40,-X+ai+430,-Y+330,-Y+460,545,790,'acc',O.pl,1);if(n>2) A.r(X-ai-410,X-ai-40,-Y+320,-Y+440,545,770,'fab2',O.pl,1);}},
+ sofa2:{g:'sal',w:1650,d:950,h:820,an:'w',cl:700,alt:'sofa2M',mk(A,w,d,h,it){CASA.FU.sofa3.mk(A,w,d,h,it);}},
+ /* sofá modular bajo, de brazos anchos, sobre un zócalo retranqueado */
+ sofaM:{g:'sal',w:2300,d:1000,h:760,an:'w',cl:700,alt:'sofaR',mk(A,w,d){const X=w/2,Y=d/2,ai=230,n=3,cw=(w-2*ai)/n;
+   A.r(-X+70,X-70,-Y+70,Y-90,0,85,'dark',{r:20,s:1}).r(-X,X,-Y,Y,85,400,'fab',{r:70,s:2,u:12}).r(-X,-X+ai,-Y,Y,400,590,'fab',{r:70,s:2,t:55}).r(X-ai,X,-Y,Y,400,590,'fab',{r:70,s:2,t:55}).r(-X+ai,X-ai,-Y,-Y+210,400,640,'fab',{r:20,s:1,t:35});
+   for(let i=0;i<n;i++){const x=-X+ai+i*cw;A.r(x+4,x+cw-4,-Y+210,Y-15,400,555,'fabl',{r:40,s:1,t:45,u:15}).r(x+8,x+cw-8,-Y+170,-Y+410,555,755,'fabl',{r:45,s:1,t:70,u:30,sy:-40},1);}
+   A.r(-X+ai+50,-X+ai+430,-Y+380,-Y+510,555,770,'acc2',CASA.FO.pl,1).r(X-ai-420,X-ai-50,-Y+370,-Y+500,555,760,'acc',CASA.FO.pl,1);}},
+ /* sofá de brazos redondeados, en bouclé */
+ sofaR:{g:'sal',w:2200,d:950,h:790,an:'w',cl:700,alt:'sofa3',mk(A,w,d){const X=w/2,Y=d/2,ai=200,cw=(w-2*ai)/3;
+   for(const [x,y] of [[-X+110,-Y+110],[X-110,-Y+110],[X-110,Y-130],[-X+110,Y-130]]) A.c(x,y,22,22,0,110,'metal',8,1);
+   A.r(-X+10,X-10,-Y+20,Y-30,110,390,'fab2',{r:90,s:2,t:20,u:20}).r(-X+10,X-10,-Y,-Y+200,120,720,'fab2',{r:90,s:3,t:95}).r(-X,-X+ai,-Y+15,Y-25,115,600,'fab2',{r:100,s:3,t:100}).r(X-ai,X,-Y+15,Y-25,115,600,'fab2',{r:100,s:3,t:100})
+    .r(-X+ai,X-ai,-Y+200,Y-25,390,540,'fab2',{r:40,s:1,t:45,u:15});
+   for(let i=0;i<3;i++){const x=-X+ai+i*cw;A.r(x+8,x+cw-8,-Y+160,-Y+380,540,780,'fab2',{r:50,s:1,t:70,u:30,sy:-45},1);}A.r(-X+ai+60,-X+ai+420,-Y+350,-Y+470,540,750,'acc',CASA.FO.pl,1).r(X-ai-400,X-ai-60,-Y+340,-Y+460,540,740,'acc2',CASA.FO.pl,1);}},
+ /* sofá de dos plazas sobre patín de metal */
+ sofa2M:{g:'sal',w:1600,d:880,h:790,an:'w',cl:700,alt:'sofa2',mk(A,w,d){const X=w/2,Y=d/2,ai=110,cw=(w-2*ai)/2;
+   for(const x of [-X+22,X-47]) A.b(x,x+25,-Y+40,Y-60,0,22,'metal',1).b(x,x+25,-Y+40,-Y+65,22,160,'metal',1).b(x,x+25,Y-85,Y-60,22,160,'metal',1);
+   A.r(-X+10,X-10,-Y+20,Y-30,160,385,'fab',{r:30,s:1,t:12}).r(-X+14,X-14,-Y,-Y+160,170,700,'fab',{r:30,s:1,t:30}).r(-X,-X+ai,-Y+10,Y-25,160,585,'fab',{r:40,s:1,t:45}).r(X-ai,X,-Y+10,Y-25,160,585,'fab',{r:40,s:1,t:45});
+   for(let i=0;i<2;i++){const x=-X+ai+i*cw;A.r(x+5,x+cw-5,-Y+160,Y-25,385,525,'fabl',CASA.FO.cu).r(x+10,x+cw-10,-Y+130,-Y+340,525,785,'fabl',{r:40,s:1,t:60,u:25,sy:-50},1);}A.r(X-ai-400,X-ai-40,-Y+300,-Y+420,525,760,'acc',CASA.FO.pl,1);}},
+ /* sofá con chaise longue a la derecha */
+ sofaCh:{g:'sal',w:2700,d:1650,h:820,an:'w',cl:700,alt:'sofa3',mk(A,w,d){const X=w/2,Y=d/2,O=CASA.FO,yb=-Y+950,cx=X-860,ai=185,cw=(cx-(-X+ai))/2;
+   for(const [x,y] of [[-X+90,-Y+90],[X-90,-Y+90],[X-90,Y-110],[cx-60,yb-120],[-X+90,yb-120]]) A.t(x,y,0,x,y,135,13,'wood2',4,1,19);
+   A.r(-X+12,cx,-Y+25,yb-30,135,395,'fab',{r:30,s:1,t:14}).r(cx,X-12,-Y+25,Y-30,135,395,'fab',{r:30,s:1,t:14}).r(-X+16,X-16,-Y,-Y+185,145,690,'fab',{r:40,s:1,t:40})
+    .r(-X,-X+ai,-Y+10,yb-20,125,610,'fab',{r:50,s:1,t:65}).r(X-150,X,-Y+10,Y-20,125,520,'fab',{r:50,s:1,t:60});
+   for(let i=0;i<2;i++){const x=-X+ai+i*cw;A.r(x+5,x+cw-5,-Y+185,yb-25,395,545,'fabl',O.cu);}A.r(cx+5,X-155,-Y+185,Y-25,395,545,'fabl',O.cu);
+   const bw=(X-150-(-X+ai))/3;for(let i=0;i<3;i++){const x=-X+ai+i*bw;A.r(x+10,x+bw-10,-Y+150,-Y+370,545,815,'fabl',{r:40,s:1,t:60,u:25,sy:-55},1);}
+   A.r(-X+ai+40,-X+ai+430,-Y+330,-Y+460,545,790,'acc',O.pl,1).r(X-560,X-190,-Y+320,-Y+440,545,770,'fab2',O.pl,1).r(cx+60,X-200,Y-420,Y-90,545,575,'acc2',{r:20,s:1,t:10},1);}},
+ sillon:{g:'sal',w:880,d:880,h:800,an:'w',cl:600,alt:'sillon2',mk(A,w,d){const X=w/2,Y=d/2;A.tleg(-X+75,X-75,-Y+75,Y-95,125,12,'wood2',8,4,18).r(-X+12,X-12,-Y+25,Y-35,125,385,'fab',{r:40,s:1,t:14}).r(-X+16,X-16,-Y,-Y+185,135,690,'fab',{r:40,s:1,t:40})
+   .r(-X,-X+165,-Y+10,Y-20,120,600,'fab',{r:50,s:1,t:60}).r(X-165,X,-Y+10,Y-20,120,600,'fab',{r:50,s:1,t:60}).r(-X+170,X-170,-Y+185,Y-25,385,530,'fabl',CASA.FO.cu).r(-X+175,X-175,-Y+150,-Y+370,530,795,'fabl',{r:40,s:1,t:60,u:25,sy:-55},1).r(-X+200,X-200,-Y+330,-Y+450,530,720,'acc',CASA.FO.pl,1);}},
+ /* butaca de lectura con estructura de madera */
+ sillon2:{g:'sal',w:760,d:820,h:820,an:'w',cl:600,alt:'sillon3',mk(A,w,d){const X=w/2,Y=d/2;
+   for(const s of [-1,1]){const x=s*(X-60);A.t(s*(X-45),Y-55,0,x,Y-110,560,13,'wood',4,1,18).t(s*(X-45),-Y+70,0,x,-Y+110,560,13,'wood',4,1,18).r(x-30,x+30,-Y+80,Y-60,545,585,'wood',{r:20,s:1,t:6}).t(s*(X-70),-Y+140,320,s*(X-70),-Y+40,790,13,'wood',4,1,14);}
+   A.r(-X+60,X-60,-Y+110,Y-80,300,335,'wood',{r:15,s:1}).r(-X+95,X-95,-Y+130,Y-60,335,470,'fab',CASA.FO.cu).r(-X+100,X-100,-Y+90,-Y+290,470,820,'fab',{r:45,s:1,t:60,u:30,sy:-80}).r(-170,170,-Y+250,-Y+360,470,640,'acc',CASA.FO.pl,1);}},
+ /* butaca redonda giratoria */
+ sillon3:{g:'sal',w:820,d:820,h:760,an:'w',cl:600,alt:'sillon',mk(A,w,d){const X=w/2,Y=d/2;A.c(0,0,270,255,0,18,'metal',14).c(0,0,42,42,18,150,'metal',8,1).r(-X+10,X-10,-Y+10,Y-10,150,430,'fab2',{r:400,s:4,u:40,t:20})
+   .r(-X+90,X-90,-Y+150,Y-40,430,540,'fab2',{r:280,s:3,t:40,u:10}).r(-X+20,X-20,-Y+10,-Y+200,430,760,'fab2',{r:90,s:3,t:90}).r(-X+10,-X+140,-Y+60,Y-140,430,610,'fab2',{r:65,s:2,t:60}).r(X-140,X-10,-Y+60,Y-140,430,610,'fab2',{r:65,s:2,t:60}).r(-160,160,-Y+180,-Y+300,540,720,'acc',CASA.FO.pl,1);}},
+ puf:{g:'sal',w:520,d:520,h:420,an:'f',cl:200,mk(A){A.l(0,0,[[205,0],[240,45],[252,210],[236,360],[180,412],[0,420]],'fab2',14,0,{sm:1});}},
+ /* mesa auxiliar redonda de tres patas */
+ mauxi:{g:'sal',w:460,d:460,h:560,an:'f',cl:150,mk(A,w,d,h,it){for(const g of [90,210,330]){const a=g*Math.PI/180;A.t(Math.cos(a)*195,Math.sin(a)*195,0,Math.cos(a)*145,Math.sin(a)*145,530,10,'wood2',4,1,14);}
+   A.l(0,0,[[212,530],[225,540],[225,552],[214,560]],'wood',16);CASA.FUS.stack(A,-30,-20,560,casaFuRnd(it));}},
+ mcentro:{g:'sal',w:1100,d:600,h:400,an:'f',cl:350,alt:'mcentroR',mk(A,w,d,h,it){const X=w/2,Y=d/2,R=casaFuRnd(it);A.tleg(-X+70,X-70,-Y+70,Y-70,360,14,'wood2',0,4,20).r(-X+70,X-70,-Y+70,Y-70,140,160,'wood2',{r:20,s:1},1).r(-X,X,-Y,Y,360,400,'wood',{r:60,s:2,t:8});
+   A.r(-X+120,-X+470,-115,115,400,412,'metal',{r:30,s:1},1);CASA.FUS.stack(A,-X+290,0,412,R);A.sub(B=>CASA.FUS.vase(B,400),X-210,-40,0).sub(B=>CASA.FUS.bowl(B,400,110),X-420,50,0);}},
+ /* mesas de centro redondas, una grande y otra pequeña que se mete debajo */
+ mcentroR:{g:'sal',w:950,d:950,h:420,an:'f',cl:350,alt:'mcentroP',mk(A,w,d,h,it){const cb=[-70,-70],cs=[240,240];
+   for(const g of [15,135,255]){const a=g*Math.PI/180;A.t(cb[0]+Math.cos(a)*320,cb[1]+Math.sin(a)*320,0,cb[0]+Math.cos(a)*260,cb[1]+Math.sin(a)*260,388,9,'metal',4,1,12);}
+   for(const g of [45,165,285]){const a=g*Math.PI/180;A.t(cs[0]+Math.cos(a)*165,cs[1]+Math.sin(a)*165,0,cs[0]+Math.cos(a)*130,cs[1]+Math.sin(a)*130,300,8,'metal',4,1,10);}
+   A.l(cb[0],cb[1],[[385,388],[400,398],[400,410],[388,420]],'stone',20).l(cs[0],cs[1],[[180,300],[190,310],[190,322],[180,330]],'wood',14);
+   A.sub(B=>CASA.FUS.vaseB(B,420),cb[0]-90,cb[1]+60,0);CASA.FUS.stack(A,cb[0]+110,cb[1]-80,420,casaFuRnd(it));}},
+ /* mesa de centro de piedra sobre dos pedestales */
+ mcentroP:{g:'sal',w:1200,d:700,h:360,an:'f',cl:350,alt:'mcentro',mk(A,w,d,h,it){const X=w/2,Y=d/2;A.r(-X+210,-X+470,-150,150,0,320,'stone',{r:130,s:3}).r(X-470,X-210,-150,150,0,320,'stone',{r:130,s:3}).r(-X,X,-Y,Y,320,360,'stone',{r:340,s:4,t:6});
+   A.sub(B=>CASA.FUS.bowl(B,360,150),-X+330,0,0);CASA.FUS.stack(A,X-320,30,360,casaFuRnd(it));}},
+ mtv:{g:'sal',w:1800,d:420,h:1340,an:'w',cl:600,alt:'mtv2',mk(A,w,d,h,it){const X=w/2,Y=d/2,n=Math.max(2,Math.round(w/600)),dw=w/n,tw=Math.min(700,X-150),R=casaFuRnd(it);
+   A.tleg(-X+60,X-60,-Y+60,Y-60,140,13,'metal',6,4,17).r(-X,X,-Y,Y-18,140,500,'wood',CASA.FO.ed).r(-X,X,-Y,Y,500,525,'wood2',CASA.FO.ed);
+   for(let i=0;i<n;i++){const x=-X+i*dw;A.b(x+4,x+dw-4,Y-18,Y-4,155,488,'woodl',1).b(x+dw/2-70,x+dw/2+70,Y-4,Y,466,478,'metal',1);}
+   A.r(-200,200,-Y+100,-Y+250,525,535,'black',{r:20,s:1},1).b(-40,40,-Y+160,-Y+190,535,620,'black',1).b(-tw,tw,-Y+150,-Y+180,600,1340,'black').b(-tw+14,tw-14,-Y+180,-Y+184,614,1326,'screen',1).r(-340,340,-Y+262,-Y+330,525,585,'black',{r:25,s:2},1);
+   A.sub(B=>CASA.FUS.vase(B,525),-X+150,0,0).sub(B=>CASA.FUS.plantS(B,525),X-150,10,0);if(R()<0.6) CASA.FUS.stack(A,X-420,20,525,R);}},
+ /* mueble de TV volado, con panel de listones detrás de la tele */
+ mtv2:{hang:1,g:'sal',w:2000,d:420,h:2000,an:'w',cl:600,vw:[1400,2600,200],alt:'mtv3',mk(A,w,d,h,it){const X=w/2,Y=d/2,pw=Math.min(X,800),n=Math.max(2,Math.round(w/600)),dw=w/n,R=casaFuRnd(it);
+   A.b(-pw,pw,-Y,-Y+10,0,2000,'wood2',1);for(let x=-pw;x+60<=pw;x+=80) A.b(x+10,x+60,-Y+10,-Y+30,0,2000,'wood',1);
+   A.r(-X,X,-Y+30,Y-16,260,600,'woodl',CASA.FO.ed);for(let i=0;i<n;i++){const x=-X+i*dw;A.b(x+4,x+dw-4,Y-16,Y-2,272,560,'woodl',1);}A.b(-X+10,X-10,Y-14,Y-10,565,592,'dark',1);
+   A.b(-650,650,-Y+30,-Y+65,950,1690,'black').b(-636,636,-Y+65,-Y+69,964,1676,'screen',1);A.sub(B=>CASA.FUS.plantS(B,600),-X+170,40,0).sub(B=>CASA.FUS.vase(B,600),X-160,30,0);if(R()<0.7) CASA.FUS.stack(A,X-420,40,600,R);}},
+ /* mueble de TV de madera con patas, puertas de rejilla y hueco abierto */
+ mtv3:{g:'sal',w:1800,d:450,h:1300,an:'w',cl:600,alt:'mtv',mk(A,w,d,h,it){const X=w/2,Y=d/2,xm=X/3,tw=Math.min(680,X-150);
+   A.tleg(-X+60,X-60,-Y+60,Y-60,180,13,'wood2',14,4,18).r(-X,X,-Y,Y-16,180,560,'wood',{r:15,s:1,t:4});const dw=(xm+X)/2;
+   for(let i=0;i<2;i++){const x=-X+i*dw;A.b(x+8,x+dw-8,Y-16,Y-4,195,545,'wood2',1).b(x+30,x+dw-30,Y-4,Y-2,215,525,'fab2',1);}A.b(xm+14,X-14,Y-17,Y-14,200,540,'dark',1);
+   A.r(-200,200,-Y+100,-Y+250,560,570,'black',{r:20,s:1},1).b(-40,40,-Y+160,-Y+190,570,640,'black',1).b(-tw,tw,-Y+150,-Y+180,620,1300,'black').b(-tw+14,tw-14,-Y+180,-Y+184,634,1286,'screen',1);
+   A.sub(B=>CASA.FUS.plantS(B,560),X-150,20,0).sub(B=>CASA.FUS.vaseB(B,560),-X+140,30,0);}},
+ estant:{g:'sal',w:900,d:320,h:1950,an:'w',cl:450,vw:[600,1800,300],alt:'libreria',mk(A,w,d,h,it){const X=w/2,Y=d/2,R=casaFuRnd(it),nz=5,zs=[];for(let i=0;i<=nz;i++) zs.push(70+(h-100)*i/nz);
+   A.b(-X,-X+28,-Y,Y,0,h,'wood').b(X-28,X,-Y,Y,0,h,'wood').b(-X+28,X-28,-Y,-Y+12,70,h,'woodl',1).b(-X+28,X-28,-Y+12,Y-10,0,70,'wood2',1);for(const z of zs) A.b(-X+28,X-28,-Y+12,Y,z,z+28,'wood',1);
+   for(let i=0;i<nz;i++){const z=zs[i]+28,hh=zs[i+1]-z,r=R(),lim=X-45;let x=-X+45;
+    if(r<0.18){A.sub(B=>CASA.FUS.vase(B,z),(R()-0.5)*(w-320),10,0);continue;}if(r<0.3){A.sub(B=>CASA.FUS.plantS(B,z,'white'),(R()-0.5)*(w-320),10,0);continue;}
+    const x1=r<0.55?lim:-X+45+Math.min(w-90,180+Math.round(R()*(w-300)));CASA.FUS.books(A,x,Math.min(lim,x1),-Y+35,Y-30,z,hh,R);if(x1<lim-260){if(R()<0.5) CASA.FUS.stack(A,(x1+lim)/2,0,z,R);else A.sub(B=>CASA.FUS.bowl(B,z,100),(x1+lim)/2,0,0);}}}},
+ /* librería modular: huecos desplazados en cada fila, puertas abajo */
+ libreria:{g:'sal',w:1800,d:350,h:2000,an:'w',cl:450,vw:[1200,3000,300],alt:'estantE',mk(A,w,d,h,it){const X=w/2,Y=d/2,R=casaFuRnd(it),nz=5,zs=[];for(let i=0;i<=nz;i++) zs.push(80+(h-110)*i/nz);
+   A.b(-X,-X+30,-Y,Y,0,h,'wood').b(X-30,X,-Y,Y,0,h,'wood').b(-X+30,X-30,-Y,-Y+12,80,h,'woodl',1).b(-X+30,X-30,-Y+20,Y-10,0,80,'dark',1);for(const z of zs) A.b(-X+30,X-30,-Y+12,Y,z,z+30,'wood',1);
+   const nc=Math.max(2,Math.round(w/450));for(let i=0;i<nz;i++){const z=zs[i]+30,hh=zs[i+1]-z,off=(i%2?0.5:0),cs=[];
+    for(let k=1;k<nc+(off?1:0);k++){const xx=-X+(k-off)*w/nc;if(xx>-X+120&&xx<X-120) cs.push(xx);}for(const xx of cs) A.b(xx-14,xx+14,-Y+12,Y,z,z+hh,'wood',1);
+    const ed=[-X+30,...cs.map(v=>v-14),X-30],st=[-X+30,...cs.map(v=>v+14)];for(let c=0;c<st.length;c++){const a=st[c],b=ed[c+1];if(b-a<120) continue;
+     if(i===0){A.b(a+4,b-4,Y-16,Y-2,z+4,z+hh-4,'woodl',1).b((a+b)/2-45,(a+b)/2+45,Y-2,Y,z+hh-60,z+hh-50,'metal',1);continue;}
+     const r=b-a<220?R()*0.45:R();if(r<0.45) CASA.FUS.books(A,a+15,b-15,-Y+35,Y-30,z,hh,R);else if(r<0.6) A.sub(B=>CASA.FUS.vase(B,z),(a+b)/2,10,0);else if(r<0.72) A.sub(B=>CASA.FUS.plantS(B,z),(a+b)/2,10,0);
+     else if(r<0.86) A.r(a+20,b-20,-Y+30,Y-25,z,z+Math.min(hh-40,240),'fab2',{r:20,s:1,t:8});else CASA.FUS.stack(A,(a+b)/2,0,z,R);}}}},
+ /* estantería escalera, apoyada en la pared */
+ estantE:{g:'sal',w:700,d:420,h:1850,an:'w',cl:400,alt:'estant',mk(A,w,d,h,it){const X=w/2,Y=d/2,R=casaFuRnd(it),S=-(d-55),yf=z=>Y-(d-55)*z/h;
+   A.r(-X,-X+35,Y-55,Y,0,h,'wood',{sy:S}).r(X-35,X,Y-55,Y,0,h,'wood',{sy:S});
+   [320,650,980,1310,1640].forEach((z,i)=>{const y1=yf(z+22)-4;A.b(-X+35,X-35,-Y,y1,z,z+22,'wood',1);const dd=y1+Y;if(dd<150) return;const r=R(),cy=(-Y+y1)/2;
+    if(r<0.35) CASA.FUS.books(A,-X+60,X-60,-Y+15,Math.min(y1-10,-Y+200),z+22,260,R);else if(r<0.6&&dd>=200) A.sub(B=>CASA.FUS.plantS(B,z+22),(R()-0.5)*200,cy,0);else if(r<0.8) A.sub(B=>CASA.FUS.vase(B,z+22),(R()-0.5)*200,cy,0);else CASA.FUS.stack(A,0,cy,z+22,R);});}},
+ aparador:{g:'sal',lo:860,w:1600,d:450,h:800,an:'w',cl:600,vw:[1000,2200,200],alt:'aparador2',mk(A,w,d,h,it){const X=w/2,Y=d/2,n=Math.max(2,Math.round(w/520)),dw=w/n,R=casaFuRnd(it);
+   A.tleg(-X+55,X-55,-Y+55,Y-55,130,13,'wood2',8,4,18).r(-X,X,-Y,Y-16,130,775,'wood',CASA.FO.ed).r(-X,X,-Y,Y,775,800,'wood2',CASA.FO.ed);
+   for(let i=0;i<n;i++){const x=-X+i*dw;if(n>2&&i===1){for(let k=0;k<3;k++){const z=142+k*210;A.b(x+4,x+dw-4,Y-16,Y-2,z,z+202,'woodl',1).b(x+dw/2-50,x+dw/2+50,Y-2,Y,z+150,z+160,'brass',1);}continue;}
+    A.b(x+4,x+dw-4,Y-16,Y-2,142,763,'woodl',1).b(i%2?x+30:x+dw-40,i%2?x+40:x+dw-30,Y-2,Y,520,700,'brass',1);}
+   A.sub(B=>CASA.FUS.lampT(B,800),-X+220,0,0).sub(B=>CASA.FUS.vaseB(B,800),X-240,10,0);A.sub(B=>CASA.FUS.bowl(B,800,130),0,20,0);if(R()<0.5) CASA.FUS.stack(A,X-520,0,800,R);}},
+ /* aparador de frentes de listones sobre patas de metal y encimera de piedra */
+ aparador2:{g:'sal',lo:860,w:1600,d:450,h:780,an:'w',cl:600,vw:[1000,2200,200],alt:'vitrina',mk(A,w,d,h,it){const X=w/2,Y=d/2;
+   for(const x of [-X+40,X-70]) A.b(x,x+30,-Y+30,-Y+60,0,180,'metal',1).b(x,x+30,Y-60,Y-30,0,180,'metal',1).b(x+3,x+27,-Y+60,Y-60,150,176,'metal',1);
+   A.r(-X,X,-Y,Y-14,180,745,'woodl',CASA.FO.ed).r(-X,X,-Y,Y,745,780,'stone',CASA.FO.ed);for(let x=-X+12;x<X-40;x+=64) A.b(x,x+44,Y-14,Y-2,195,730,'wood',1);
+   A.sub(B=>CASA.FUS.lampM(B,780),-X+200,0,0).sub(B=>CASA.FUS.vase(B,780),X-220,10,0).sub(B=>CASA.FUS.plantS(B,780,'white'),X-480,0,0);}},
+ /* vitrina: abajo puertas, arriba cristal con platos y tazas */
+ vitrina:{g:'sal',lo:860,w:900,d:420,h:1900,an:'w',cl:500,alt:'aparador',mk(A,w,d){const X=w/2,Y=d/2;A.tleg(-X+40,X-40,-Y+40,Y-40,100,12,'wood2',4,4,16);
+   A.b(-X,-X+24,-Y,Y,100,1900,'wood').b(X-24,X,-Y,Y,100,1900,'wood').b(-X+24,X-24,-Y,Y,1872,1900,'wood').b(-X+24,X-24,-Y,Y-16,100,700,'wood').b(-X+24,X-24,-Y,-Y+10,700,1872,'woodl',1).b(-X+24,X-24,-Y+10,Y,700,724,'wood',1);
+   A.b(-X+28,-4,Y-16,Y-2,112,692,'woodl',1).b(4,X-28,Y-16,Y-2,112,692,'woodl',1).b(-40,-30,Y-2,Y,560,660,'brass',1).b(30,40,Y-2,Y,560,660,'brass',1);
+   for(const z of [1110,1490]) A.b(-X+24,X-24,-Y+10,Y-20,z,z+18,'glass',1);
+   for(const [z,k] of [[724,0],[1128,1],[1508,2]]){if(k<2){[-200,-60,80].forEach((x,i)=>A.r(x-100,x+100,-Y+16+i*16,-Y+28+i*16,z,z+200,'white',{ax:'y',r:100,s:3},1));A.c(240,20,40,46,z,z+90,'white',8,1);}else{A.c(-200,0,45,45,z,z+110,'white',8,1).c(-90,0,45,45,z,z+110,'white',8,1);A.sub(B=>CASA.FUS.vase(B,z),150,0,0);}}
+   A.b(-X+24,X-24,Y-12,Y-6,724,1872,'glass').b(-12,12,Y-14,Y-2,728,1868,'wood',1);}},
+ comedor6:{g:'sal',w:1700,d:1620,h:880,an:'f',cl:450,alt:'comedorO',mk(A,w,d){const tw=w,td=d-720,X=tw/2,Y=td/2,n=tw>1500?3:2,st=tw/n;
+   A.tleg(-X+42,X-42,-Y+42,Y-42,722,15,'wood2',8,4,24).b(-X+70,X-70,-Y+70,Y-70,640,718,'wood2',1).r(-X,X,-Y,Y,722,760,'wood',{r:50,s:1,t:6});
+   for(let i=0;i<n;i++){const x=-X+st*(i+0.5);A.sub(CASA.FUS.chair,x,-(Y+125),0).sub(CASA.FUS.chair,x,Y+125,2);}A.b(-X+260,X-260,-160,160,760,763,'fab2',1);A.sub(B=>CASA.FUS.fruit(B,763),-120,0,0).sub(B=>CASA.FUS.vaseB(B,763),180,10,0);}},
+ comedor4:{g:'sal',w:1250,d:1570,h:880,an:'f',cl:450,alt:'comedorQ',mk(A,w,d,h,it){CASA.FU.comedor6.mk(A,w,d,h,it);}},
+ /* mesa ovalada sobre dos pedestales, con sillas de carcasa */
+ comedorO:{g:'sal',w:1800,d:1640,h:880,an:'f',cl:450,alt:'comedorB',mk(A,w,d){const tw=w,td=d-720,X=tw/2,Y=td/2,st=(tw-300)/3;
+   for(const x of [-X+430,X-430]) A.l(x,0,[[230,0],[230,18],[70,60],[55,690],[160,722]],'wood2',12,1);A.r(-X,X,-Y,Y,722,755,'wood',{r:Y,s:4,t:7});
+   for(let i=0;i<3;i++){const x=-X+150+st*(i+0.5);A.sub(CASA.FUS.chairM,x,-(Y+128),0).sub(CASA.FUS.chairM,x,Y+128,2);}A.sub(B=>CASA.FUS.bowl(B,755,160),-150,0,0).sub(B=>CASA.FUS.vaseB(B,755),220,0,0);}},
+ /* mesa de caballetes con banco a un lado */
+ comedorB:{g:'sal',w:1800,d:1620,h:880,an:'f',cl:450,alt:'comedor6',mk(A,w,d){const tw=w,td=d-720,X=tw/2,Y=td/2,st=tw/3;
+   for(const x of [-X+220,X-220]){A.t(x,-Y+70,0,x,-120,690,16,'wood2',4,1,20).t(x,Y-70,0,x,120,690,16,'wood2',4,1,20).b(x-25,x+25,-210,210,640,722,'wood2',1);}A.b(-X+220,X-220,-22,22,300,345,'wood2',1).r(-X,X,-Y,Y,722,765,'wood',{r:15,s:1,t:6});
+   const by0=-(Y+340),by1=-(Y+80);A.r(-X+80,-X+130,by0+30,by1-30,0,410,'wood2',CASA.FO.ed).r(X-130,X-80,by0+30,by1-30,0,410,'wood2',CASA.FO.ed).r(-X+50,X-50,by0,by1,410,450,'wood',{r:15,s:1,t:5}).r(-X+70,X-70,by0+20,by1-20,450,485,'fab2',{r:20,s:1,t:14});
+   for(let i=0;i<3;i++) A.sub(CASA.FUS.chairW,-X+st*(i+0.5),Y+125,2);A.b(-X+300,X-300,-150,150,765,768,'fab2',1);A.sub(B=>CASA.FUS.fruit(B,768),0,0,0);}},
+ /* mesa cuadrada con una silla a cada lado */
+ comedorQ:{g:'sal',w:1560,d:1560,h:880,an:'f',cl:450,alt:'comedorR',mk(A){A.tleg(-385,385,-385,385,722,15,'wood2',10,4,24).b(-380,380,-380,380,650,718,'wood2',1).r(-450,450,-450,450,722,760,'wood',{r:40,s:1,t:6});
+   for(let k=0;k<4;k++){const a=[[0,-545],[545,0],[0,545],[-545,0]][k];A.sub(CASA.FUS.chairW,a[0],a[1],k);}A.sub(B=>CASA.FUS.vaseB(B,760),-80,-60,0).sub(B=>CASA.FUS.bowl(B,760,120),120,90,0);}},
+ comedorR:{g:'sal',w:1840,d:1840,h:880,an:'f',cl:400,alt:'comedor4',mk(A){A.l(0,0,[[290,0],[285,25],[90,110],[60,640],[150,722]],'white',16,1).c(0,0,575,575,722,760,'wood',24);
+   for(let k=0;k<4;k++){const a=[[0,-690],[690,0],[0,690],[-690,0]][k];A.sub(CASA.FUS.chairM,a[0],a[1],k);}A.sub(B=>CASA.FUS.fruit(B,760),-60,-40,0).sub(B=>CASA.FUS.vase(B,760),130,90,0);}},
+ silla:{g:'sal',w:440,d:460,h:880,an:'f',cl:300,alt:'silla2',mk(A){A.sub(CASA.FUS.chair,0,0,0);}},
+ silla2:{g:'sal',w:440,d:460,h:880,an:'f',cl:300,alt:'silla',mk(A){A.sub(CASA.FUS.chairM,0,0,0);}},
+ alfombra:{g:'sal',w:2400,d:1700,h:17,an:'f',cl:0,soft:1,vw:[1200,3600,200],alt:'alfombraR',mk(A,w,d){const X=w/2,Y=d/2;A.r(-X,X,-Y,Y,0,10,'rug',{r:20,s:1}).b(-X+120,X-120,-Y+120,Y-120,10,13,'rug2').b(-X+200,X-200,-Y+200,Y-200,13,15,'rug');if(w>1400) A.b(-X+260,X-260,-Y+260,Y-260,15,17,'rug2');}},
+ alfombraR:{g:'sal',w:2000,d:2000,h:15,an:'f',cl:0,soft:1,alt:'alfombra',mk(A){A.c(0,0,1000,1000,0,10,'rug',28).c(0,0,880,880,10,13,'rug2',28).c(0,0,800,800,13,15,'rug',28);}},
+ lpie:{g:'sal',lo:300,w:420,d:420,h:1640,an:'c',cl:150,alt:'lpie2',mk(A){A.c(0,0,150,140,0,22,'metal',16).c(0,0,12,12,22,1360,'metal',6,1).c(0,0,195,155,1330,1640,'lamp',16).c(0,0,198,198,1326,1340,'brass',16,1);}},
+ /* lámpara de trípode de madera */
+ lpie2:{g:'sal',lo:300,w:640,d:640,h:1680,an:'c',cl:150,alt:'lpie3',mk(A){for(const g of [90,210,330]){const a=g*Math.PI/180;A.t(Math.cos(a)*285,Math.sin(a)*285,0,Math.cos(a)*40,Math.sin(a)*40,1300,12,'wood',5,1,16);}A.c(0,0,250,165,1290,1680,'lamp',16);}},
+ /* lámpara de columna con globo */
+ lpie3:{g:'sal',lo:300,w:360,d:360,h:1450,an:'c',cl:150,alt:'lpie',mk(A){A.c(0,0,170,160,0,28,'metal',16).c(0,0,20,20,28,1190,'brass',8,1).l(0,0,[[0,1170],[118,1200],[168,1300],[118,1410],[0,1450]],'lamp',12,0,{sm:1});}},
+ planta:{g:'sal',lo:700,w:560,d:560,h:1400,an:'c',cl:150,alt:'planta2',mk(A){A.l(0,0,[[150,0],[190,360],[178,372],[172,340]],'pot',10,0,{nt:1}).c(0,0,172,172,320,340,'soil',10,1);
+   A.t(0,0,330,-70,40,820,12,'wood2',5).t(0,0,330,80,-40,900,11,'wood2',5).t(0,0,330,10,30,1100,10,'wood2',5);
+   A.l(-90,50,[[0,620],[160,730],[110,870],[0,910]],'plant2',6,1,{sm:1}).l(95,-45,[[0,700],[155,810],[105,950],[0,990]],'plant',6,1,{sm:1}).l(10,30,[[0,880],[180,1000],[120,1170],[0,1220]],'plant',7,0,{sm:1}).l(-30,-60,[[0,1100],[120,1200],[80,1340],[0,1400]],'plant3',6,1,{sm:1});}},
+ /* olivo en maceta grande */
+ planta2:{g:'sal',lo:700,w:760,d:760,h:1950,an:'c',cl:150,alt:'planta3',mk(A){A.l(0,0,[[215,0],[262,470],[248,480],[240,450]],'terra',10,0,{nt:1}).c(0,0,240,240,420,450,'soil',10,1);
+   A.t(0,0,440,40,-20,1000,30,'wood2',6,1,22).t(40,-20,980,-60,40,1330,20,'wood2',6,1,14).t(40,-20,980,130,30,1280,18,'wood2',6,1,12);
+   for(const [x,y,z,r] of [[-90,60,1200,210],[150,40,1150,190],[30,-110,1300,200],[-20,40,1500,240],[110,-40,1560,180]]) A.l(x,y,[[0,z],[r,z+r*0.6],[r*0.7,z+r*1.35],[0,z+r*1.65]],x>0?'plant3':'plant',6,1,{sm:1});A.l(0,0,[[0,1150],[250,1250],[0,1300]],'plant3',6,0,{sm:1});}},
+ /* sansevieria en maceta blanca */
+ planta3:{g:'sal',lo:700,w:460,d:460,h:950,an:'c',cl:150,alt:'planta',mk(A){A.l(0,0,[[150,0],[180,380],[170,390],[164,360]],'white',10,0,{nt:1}).c(0,0,164,164,340,360,'soil',10,1);
+   for(let i=0;i<9;i++){const a=i/9*Math.PI*2+0.3,r=i%3===0?20:80,z1=650+((i*137)%300);A.t(Math.cos(a)*r*0.6,Math.sin(a)*r*0.6,345,Math.cos(a)*(r+40),Math.sin(a)*(r+40),z1,30,i%2?'plant':'plant3',4,1,5);}A.c(0,0,140,140,345,350,'plant2',10);}},
+ /* piano vertical con su banqueta */
+ piano:{g:'sal',lo:860,w:1500,d:1000,h:1250,an:'w',cl:400,mk(A,w,d){const X=w/2,Y=d/2;
+   A.r(-X,-X+55,-Y,-Y+330,0,1250,'black',{r:15,s:1,t:6}).r(X-55,X,-Y,-Y+330,0,1250,'black',{r:15,s:1,t:6}).r(-X,-X+55,-Y+330,-Y+600,620,740,'black',{r:20,s:1}).r(X-55,X,-Y+330,-Y+600,620,740,'black',{r:20,s:1}).r(-X+8,-X+48,-Y+520,-Y+580,0,620,'black',{r:12,s:1}).r(X-48,X-8,-Y+520,-Y+580,0,620,'black',{r:12,s:1});
+   A.b(-X+55,X-55,-Y,-Y+300,40,620,'black').r(-X+55,X-55,-Y,-Y+300,740,1250,'black',{r:10,s:1,t:10}).b(-X+55,X-55,-Y+300,-Y+330,760,1100,'black',1).b(-X+55,X-55,-Y+300,-Y+600,620,690,'black').b(-X+60,X-60,-Y+440,-Y+595,690,712,'white');
+   const kw=(w-120)/52;for(let i=0;i<51;i++){const o=i%7;if(o===2||o===6) continue;const x=-X+60+(i+1)*kw;A.b(x-kw*0.3,x+kw*0.3,-Y+440,-Y+530,712,728,'black',1);}
+   A.b(-90,-50,-Y+560,-Y+620,60,80,'brass',1).b(-20,20,-Y+560,-Y+620,60,80,'brass',1).b(50,90,-Y+560,-Y+620,60,80,'brass',1).r(-170,170,-Y+305,-Y+325,770,1010,'white',{sy:-14},1);
+   A.sub(B=>CASA.FUS.plantS(B,1250),-X+220,-Y+150,0).sub(B=>CASA.FUS.lampM(B,1250),X-200,-Y+150,0);
+   A.tleg(-330,330,-Y+690,-Y+950,430,12,'black',6,4,16).r(-380,380,-Y+660,-Y+980,430,470,'black',{r:20,s:1,t:4}).r(-370,370,-Y+670,-Y+970,470,510,'fab2',{r:30,s:1,t:15});}},
+ /* chimenea de bioetanol sobre un banco de piedra, con leñero */
+ chimenea:{g:'sal',lo:860,w:1800,d:450,h:1150,an:'w',cl:600,mk(A,w,d){const X=w/2,Y=d/2,xf=X-520;
+   A.r(-X,X,-Y,Y,0,420,'stone',{r:10,s:1,t:5}).r(-X+40,xf,-Y,Y-60,420,1150,'dark',{r:6,s:1}).b(-X+110,xf-70,Y-63,Y-58,480,880,'black',1);
+   for(const x of [-X+260,-X+420,-X+580]) if(x<xf-120) A.c(x,Y-80,34,0,520,700+((x|0)%3)*40,'fire',5,1);A.r(-X+150,xf-110,Y-92,Y-48,500,545,'wood2',{ax:'x',r:22,s:2},1).b(-X+110,xf-70,Y-30,Y-24,480,880,'glass',1);
+   for(let i=0;i<6;i++){const x=xf+90+(i%3)*120,z=420+Math.floor(i/3)*110;A.r(x-55,x+55,-Y+40,Y-40,z,z+110,'wood2',{ax:'y',r:55,s:2},1);}
+   A.sub(B=>CASA.FUS.vaseB(B,420),X-140,0,0).sub(B=>CASA.FUS.plantS(B,1150),-X+160,0,0);}},
  /* —— cocina —— */
- cocL:{hang:1,g:'coc',ownfl:1,lo:850,w:3000,d:620,h:2150,an:'w',cl:1000,vw:[1800,4800,600],tall:1,mk(A,w,d,h,it){casaFuKit(A,w,d,it,true);}},
- cocB:{hang:1,g:'coc',ownfl:1,lo:850,w:1800,d:620,h:2150,an:'w',cl:1000,vw:[600,4800,600],mk(A,w,d,h,it){casaFuKit(A,w,d,it,false);}},
- isla:{g:'coc',w:1800,d:1250,h:910,an:'f',cl:900,vw:[1200,2700,300],mk(A,w,d){const X=w/2,Y=d/2,yb=-Y+900,n=Math.max(2,Math.floor(w/600)),st=w/n;A.b(-X+40,X-40,-Y+60,yb-340,0,100,'dark',1).b(-X,X,-Y,yb-300,100,870,'kit').b(-X-20,X+20,-Y-20,yb,870,910,'stone');
-   for(let i=0;i<n;i++) A.sub(CASA.FUS.stool,-X+st*(i+0.5),yb+170,0);}},
- mesa2:{g:'coc',w:800,d:1500,h:880,an:'f',cl:400,mk(A,w,d){const X=w/2,Y=(d-700)/2;A.legs(-X+50,X-50,-Y+50,Y-50,720,55,'wood2').b(-X,X,-Y,Y,720,755,'wood').sub(CASA.FUS.chair,0,-(Y+125),0).sub(CASA.FUS.chair,0,Y+125,2);}},
+ cocL:{hang:1,g:'coc',ownfl:1,lo:850,w:3000,d:620,h:2150,an:'w',cl:1000,vw:[1800,4800,600],tall:1,alt:'cocL2',mk(A,w,d,h,it){casaFuKit(A,w,d,it,true,0);}},
+ cocL2:{hang:1,g:'coc',ownfl:1,lo:850,w:3000,d:620,h:2150,an:'w',cl:1000,vw:[1800,4800,600],tall:1,alt:'cocL3',mk(A,w,d,h,it){casaFuKit(A,w,d,it,true,1);}},
+ cocL3:{hang:1,g:'coc',ownfl:1,lo:850,w:3000,d:620,h:2150,an:'w',cl:1000,vw:[1800,4800,600],tall:1,alt:'cocL',mk(A,w,d,h,it){casaFuKit(A,w,d,it,true,2);}},
+ cocB:{hang:1,g:'coc',ownfl:1,lo:850,w:1800,d:620,h:2150,an:'w',cl:1000,vw:[600,4800,600],alt:'cocB2',mk(A,w,d,h,it){casaFuKit(A,w,d,it,false,0);}},
+ cocB2:{hang:1,g:'coc',ownfl:1,lo:850,w:1800,d:620,h:2150,an:'w',cl:1000,vw:[600,4800,600],alt:'cocB3',mk(A,w,d,h,it){casaFuKit(A,w,d,it,false,1);}},
+ cocB3:{hang:1,g:'coc',ownfl:1,lo:850,w:1800,d:620,h:2150,an:'w',cl:1000,vw:[600,4800,600],alt:'cocB',mk(A,w,d,h,it){casaFuKit(A,w,d,it,false,2);}},
+ isla:{g:'coc',w:1800,d:1250,h:910,an:'f',cl:900,vw:[1200,2700,300],alt:'isla2',mk(A,w,d){const X=w/2,Y=d/2,yb=-Y+900,n=Math.max(2,Math.floor(w/600)),st=w/n,nm=Math.max(2,Math.round(w/600)),mw=(w-40)/nm;
+   A.b(-X+60,X-60,-Y+70,yb-340,0,110,'dark',1).b(-X+20,X-20,-Y+16,yb-300,110,870,'kit');for(let i=0;i<nm;i++){const x=-X+20+i*mw,cx=x+mw/2;A.b(x+3,x+mw-3,-Y+2,-Y+16,120,860,'kit',1).b(cx-60,cx+60,-Y,-Y+2,800,812,'metal',1);}
+   A.r(-X,X,-Y,yb,870,910,'stone',{r:10,s:1,t:3});for(let i=0;i<n;i++) A.sub(CASA.FUS.stool,-X+st*(i+0.5),yb+140,0);A.sub(B=>CASA.FUS.fruit(B,910),-X+260,-Y+250,0);}},
+ /* isla con encimera en cascada (la piedra baja hasta el suelo por los lados) y taburetes de madera */
+ isla2:{g:'coc',w:1800,d:1250,h:910,an:'f',cl:900,vw:[1200,2700,300],alt:'isla',mk(A,w,d){const X=w/2,Y=d/2,yb=-Y+900,n=Math.max(2,Math.floor((w-80)/600)),st=(w-80)/n;
+   A.b(-X,-X+40,-Y,yb,0,910,'stone').b(X-40,X,-Y,yb,0,910,'stone').b(-X+40,X-40,-Y,yb,870,910,'stone').b(-X+60,X-60,-Y+70,yb-340,0,110,'dark',1).b(-X+40,X-40,-Y+16,yb-300,110,870,'kit2');
+   for(let x=-X+40;x<X-60;x+=150) A.b(x+3,Math.min(X-43,x+147),-Y+2,-Y+16,120,860,'kit2',1);for(let i=0;i<n;i++) A.sub(CASA.FUS.stool2,-X+40+st*(i+0.5),yb+135,0);A.sub(B=>CASA.FUS.plantS(B,910,'white'),X-220,-Y+200,0);}},
+ mesa2:{g:'coc',w:800,d:1500,h:880,an:'f',cl:400,alt:'mesaR',mk(A,w,d){const X=w/2,Y=(d-700)/2;A.tleg(-X+40,X-40,-Y+40,Y-40,722,14,'wood2',6,4,22).r(-X,X,-Y,Y,722,755,'wood',{r:30,s:1,t:5}).sub(CASA.FUS.chair,0,-(Y+120),0).sub(CASA.FUS.chair,0,Y+120,2).sub(B=>CASA.FUS.vase(B,755),120,-60,0);}},
+ /* mesa redonda de cocina con tres sillas */
+ mesaR:{g:'coc',w:1400,d:1400,h:880,an:'f',cl:400,alt:'mesa2',mk(A){A.l(0,0,[[260,0],[255,20],[80,90],[55,640],[130,722]],'white',14,1).l(0,0,[[440,722],[450,732],[450,748],[440,755]],'wood',20);
+   for(const [x,y,k] of [[0,-465,0],[465,0,1],[-465,0,3]]) A.sub(CASA.FUS.chairM,x,y,k);A.sub(B=>CASA.FUS.fruit(B,755),40,60,0);}},
+ /* frigorífico americano de dos puertas */
+ frigo:{g:'coc',w:920,d:720,h:1800,an:'w',cl:900,mk(A,w,d){const X=w/2,Y=d/2;A.r(-X,X,-Y,Y-30,0,1800,'inox',{r:18,s:1,t:6}).b(-X+5,-4,Y-30,Y-10,40,1780,'inox2',1).b(4,X-5,Y-30,Y-10,40,1780,'inox2',1)
+   .r(-50,-34,Y-10,Y,500,1450,'metal',{r:6,s:1},1).r(34,50,Y-10,Y,500,1450,'metal',{r:6,s:1},1).b(-X+110,-X+330,Y-10,Y-6,1000,1320,'black',1);}},
+ /* columna despensa */
+ despensa:{g:'coc',w:600,d:620,h:2150,an:'w',cl:700,vw:[400,1200,100],tall:1,mk(A,w,d){const X=w/2,Y=d/2;A.b(-X+20,X-20,-Y+40,Y-60,0,110,'dark',1).b(-X,X,-Y,Y-22,110,2150,'kit').b(-X+4,X-4,Y-22,Y-6,120,1390,'kit',1).b(-X+4,X-4,Y-22,Y-6,1398,2146,'kit',1)
+   .r(X-46,X-30,Y-6,Y,900,1300,'metal',{r:6,s:1},1).r(X-46,X-30,Y-6,Y,1440,1840,'metal',{r:6,s:1},1);}},
+ /* carrito auxiliar con ruedas */
+ carrito:{g:'coc',w:620,d:440,h:900,an:'w',cl:400,mk(A,w,d){const X=w/2,Y=d/2;for(const [x,y] of [[-X+20,-Y+20],[X-20,-Y+20],[X-20,Y-20],[-X+20,Y-20]]) A.c(x,y,14,14,60,860,'metal',6,1).c(x,y,22,22,0,50,'black',8,1);
+   for(const z of [160,480,820]) A.r(-X+8,X-8,-Y+8,Y-8,z,z+18,'metal',{r:20,s:1});A.c(-150,-40,60,60,838,900,'white',10,1).c(-40,-50,45,45,838,880,'acc2',10,1).sub(B=>CASA.FUS.plantS(B,838),150,0,0).sub(B=>CASA.FUS.bowl(B,498,120),-80,0,0).c(140,20,55,55,178,330,'kit2',10,1).c(10,30,55,55,178,300,'white',10,1);}},
  /* —— dormitorio —— */
- cama150:{g:'dor',lo:860,w:2480,d:2080,h:1100,an:'w',cl:600,alt:'cama135',mk(A,w,d,h,it){casaFuBed(A,w,d,1500,2);}},
- cama135:{g:'dor',lo:860,w:2330,d:2080,h:1100,an:'w',cl:600,alt:'cama90',mk(A,w,d,h,it){casaFuBed(A,w,d,1350,2);}},
- cama90:{g:'dor',lo:860,w:1450,d:2080,h:1100,an:'w',cl:600,alt:'cama150',mk(A,w,d,h,it){casaFuBed(A,w,d,900,1);}},
- armario:{g:'dor',w:1800,d:620,h:2350,an:'w',cl:700,vw:[900,3600,300],tall:1,mk(A,w,d,h){const X=w/2,Y=d/2,n=Math.max(2,Math.round(w/560)),dw=w/n;A.b(-X+20,X-20,-Y+30,Y-60,0,70,'dark',1).b(-X,X,-Y,Y-22,70,h,'wood');
-   for(let i=0;i<n;i++){const x=-X+i*dw;A.b(x+3,x+dw-3,Y-22,Y,78,h-8,'white',1);const hx=i%2?x+38:x+dw-58;A.b(hx,hx+20,Y,Y+26,980,1300,'metal',1);}}},
- comoda:{g:'dor',lo:860,w:1000,d:480,h:850,an:'w',cl:600,vw:[800,1600,200],mk(A,w,d){const X=w/2,Y=d/2;A.legs(-X+30,X-30,-Y+30,Y-30,100,50,'wood2').b(-X,X,-Y,Y-16,100,825,'wood').b(-X-8,X+8,-Y,Y,825,850,'wood2');
-   for(let i=0;i<4;i++){const z=112+i*178;A.b(-X+6,X-6,Y-16,Y-2,z,z+170,'woodl',1).b(-70,70,Y-2,Y+16,z+78,z+92,'metal',1);}A.sub(B=>CASA.FUS.lampT(B,850),-X+190,0,0).b(X-420,X-120,-110,110,850,872,'bk2',1);}},
- mesilla:{g:'dor',w:450,d:400,h:520,an:'w',cl:300,mk(A,w,d){const X=w/2,Y=d/2;A.legs(-X+20,X-20,-Y+20,Y-20,90,35,'wood2').b(-X,X,-Y,Y-12,90,500,'wood').b(-X-5,X+5,-Y,Y,500,520,'wood2').b(-X+5,X-5,Y-12,Y,100,290,'woodl',1).b(-X+5,X-5,Y-12,Y,298,490,'woodl',1);A.sub(B=>CASA.FUS.lampT(B,520),0,-20,0);}},
- escritorio:{g:'dor',lo:760,w:1200,d:1160,h:1000,an:'w',cl:150,vw:[1000,1800,200],mk(A,w,d){const X=w/2,Y=d/2,yf=-Y+600;A.b(-X,-X+30,-Y+40,yf-40,0,720,'white',1).b(X-430,X-30,-Y+60,yf-30,150,720,'white',1).b(X-30,X,-Y+40,yf-40,0,720,'white',1).b(-X,X,-Y,yf,720,750,'wood')
-   .b(X-425,X-35,yf-30,yf-18,160,430,'woodl',1).b(X-425,X-35,yf-30,yf-18,438,712,'woodl',1).b(-190,190,-Y+200,-Y+440,750,766,'inox',1).b(-190,190,-Y+185,-Y+200,766,1000,'screen',1);
-   A.sub(B=>CASA.FUS.lampT(B,750),-X+150,-Y+170,0).sub(CASA.FUS.ochair,-60,yf+150,2);}},
+ cama150:{g:'dor',lo:860,w:2480,d:2080,h:1100,an:'w',cl:600,alt:'cama150t',mk(A,w,d,h,it){casaFuBed(A,w,d,1500,2,0,it);}},
+ cama150t:{g:'dor',lo:860,w:2480,d:2080,h:1250,an:'w',cl:600,alt:'cama150w',mk(A,w,d,h,it){casaFuBed(A,w,d,1500,2,1,it);}},
+ cama150w:{g:'dor',lo:860,w:2480,d:2080,h:1000,an:'w',cl:600,alt:'cama135',mk(A,w,d,h,it){casaFuBed(A,w,d,1500,2,2,it);}},
+ cama135:{g:'dor',lo:860,w:2330,d:2080,h:1100,an:'w',cl:600,alt:'cama135t',mk(A,w,d,h,it){casaFuBed(A,w,d,1350,2,0,it);}},
+ cama135t:{g:'dor',lo:860,w:2330,d:2080,h:1250,an:'w',cl:600,alt:'cama90',mk(A,w,d,h,it){casaFuBed(A,w,d,1350,2,1,it);}},
+ cama90:{g:'dor',lo:860,w:1450,d:2080,h:1100,an:'w',cl:600,alt:'cama90n',mk(A,w,d,h,it){casaFuBed(A,w,d,900,1,0,it);}},
+ /* cama nido juvenil: cajón con otra cama debajo y cabecero con estante */
+ cama90n:{g:'dor',lo:860,w:1450,d:2080,h:1250,an:'w',cl:600,alt:'litera',mk(A,w,d,h,it){casaFuBed(A,w,d,900,1,3,it);}},
+ /* litera con escalera */
+ litera:{g:'dor',lo:860,w:1050,d:2080,h:1700,an:'w',cl:600,alt:'camaK',mk(A,w,d){const X=w/2,Y=d/2,x0=-X+20,x1=x0+920;
+   for(const [x,y] of [[x0,-Y],[x1-60,-Y],[x1-60,Y-60],[x0,Y-60]]) A.r(x,x+60,y,y+60,0,1700,'wood',{r:10,s:1,t:4});
+   [[220,'acc'],[1140,'acc2']].forEach(([z,m])=>{A.b(x0+60,x1-60,-Y+5,-Y+55,z,z+120,'wood',1).b(x0+60,x1-60,Y-55,Y-5,z,z+120,'wood',1).b(x0+5,x0+55,-Y+60,Y-60,z,z+120,'wood',1).b(x1-55,x1-5,-Y+60,Y-60,z,z+120,'wood',1).b(x0+55,x1-55,-Y+55,Y-55,z+30,z+50,'wood2',1)
+    .r(x0+60,x1-60,-Y+60,Y-60,z+50,z+225,'bed',{r:30,s:1,t:20}).r(x0+58,x1-58,-Y+560,Y-62,z+140,z+250,m,{r:25,s:1,t:30}).r(x0+130,x1-130,-Y+75,-Y+380,z+225,z+330,'white',{r:50,s:1,t:45,u:30,sy:-20});});
+   A.b(x0+10,x0+50,-Y+60,Y-60,1440,1490,'wood',1).b(x1-50,x1-10,-Y+60,Y-700,1440,1490,'wood',1);
+   for(const y of [Y-660,Y-300]) A.b(430,475,y,y+40,0,1520,'wood',1);for(const z of [300,600,900,1200]) A.r(436,469,Y-620,Y-300,z,z+30,'wood2',{ax:'y',r:15,s:2},1);}},
+ /* cama casita infantil */
+ camaK:{g:'dor',lo:860,w:1050,d:2080,h:1800,an:'w',cl:600,alt:'cuna',mk(A,w,d){const X=w/2,Y=d/2,x0=-X+40,x1=X-40,H=1300;
+   A.r(x0,x1,-Y+20,Y-20,0,180,'wood',{r:15,s:1,t:4}).r(x0+20,x1-20,-Y+40,Y-40,180,370,'bed',{r:30,s:1,t:20}).r(x0+10,x1-10,-Y+620,Y-30,250,400,'toy4',{r:25,s:1,t:30}).r(x0+90,x1-90,-Y+70,-Y+380,370,480,'white',{r:50,s:1,t:45,u:30,sy:-20}).r(-130,130,-Y+340,-Y+440,370,560,'toy2',CASA.FO.pl,1);
+   for(const y of [-Y+10,Y-50]){A.b(x0-10,x0+30,y,y+40,0,H,'wood').b(x1-30,x1+10,y,y+40,0,H,'wood');A.t(x0+10,y+20,H-20,-10,y+20,1760,17,'wood',4,1).t(x1-10,y+20,H-20,10,y+20,1760,17,'wood',4,1);}
+   A.b(-22,22,-Y+10,Y-10,1738,1780,'wood').b(x0-8,x0+22,-Y+60,-Y+900,380,425,'wood',1);for(let i=0;i<5;i++){const y=-Y+250+i*360;A.l(0,y,[[0,1560],[40,1600],[0,1640]],['toy1','toy2','toy3','toy4'][i%4],6,1,{sm:1});}}},
+ /* cuna */
+ cuna:{g:'dor',lo:860,w:760,d:1300,h:950,an:'w',cl:500,alt:'cama90',mk(A,w,d){const X=w/2,Y=d/2;for(const [x,y] of [[-X,-Y],[X-40,-Y],[X-40,Y-40],[-X,Y-40]]) A.r(x,x+40,y,y+40,0,950,'white',{r:8,s:1,t:4});
+   A.r(-X+40,X-40,-Y+5,-Y+35,250,900,'white',{r:20,s:1}).r(-X+40,X-40,Y-35,Y-5,250,820,'white',{r:20,s:1});for(const x of [-X+5,X-35]) A.b(x,x+30,-Y+40,Y-40,880,915,'white',1).b(x,x+30,-Y+40,Y-40,250,280,'white',1);
+   for(let y=-Y+110;y<Y-90;y+=95){A.c(-X+20,y,9,9,280,880,'white',4,1).c(X-20,y,9,9,280,880,'white',4,1);}
+   A.r(-X+42,X-42,-Y+40,Y-40,290,410,'bed',{r:20,s:1,t:15}).r(-X+40,X-40,-Y+520,Y-50,370,440,'acc2',{r:20,s:1,t:15}).r(-150,150,-Y+60,-Y+300,410,470,'white',{r:40,s:1,t:25,u:20});
+   A.l(140,-Y+380,[[0,410],[70,450],[60,520],[0,545]],'toy2',7,1,{sm:1}).l(140,-Y+380,[[0,540],[50,560],[48,610],[0,630]],'toy2',7,1,{sm:1});}},
+ armario:{g:'dor',w:1800,d:620,h:2350,an:'w',cl:700,vw:[900,3600,300],tall:1,alt:'armario2',mk(A,w,d,h){const X=w/2,Y=d/2,n=Math.max(2,Math.round(w/560)),dw=w/n;A.b(-X+30,X-30,-Y+30,Y-70,0,80,'dark',1).r(-X,X,-Y,Y-22,80,h,'wood',{r:6,s:1});
+   for(let i=0;i<n;i++){const x=-X+i*dw;A.b(x+3,x+dw-3,Y-22,Y-4,90,h-10,'white',1);const hx=i%2?x+30:x+dw-44;A.r(hx,hx+14,Y-4,Y,900,1600,'metal',{r:7,s:1},1);}}},
+ /* armario de puertas correderas, en dos tonos */
+ armario2:{g:'dor',w:1800,d:650,h:2350,an:'w',cl:700,vw:[1200,3600,300],tall:1,alt:'armarioA',mk(A,w,d,h){const X=w/2,Y=d/2,n=Math.max(2,Math.round(w/900)),dw=w/n;
+   A.b(-X+30,X-30,-Y+30,Y-80,0,70,'dark',1).r(-X,X,-Y,Y-50,70,h,'wood',{r:6,s:1}).b(-X+10,X-10,Y-50,Y-2,h-55,h-15,'wood2',1).b(-X+10,X-10,Y-50,Y-2,70,95,'wood2',1);
+   for(let i=0;i<n;i++){const fr=i%2===0,x0=-X+i*dw-(fr?0:25),x1=-X+(i+1)*dw+(fr?0:25),y0=fr?Y-22:Y-46,m=fr?'white':'woodl';A.b(Math.max(-X+12,x0+3),Math.min(X-12,x1-3),y0,y0+16,100,h-60,m,1);
+    const hx=fr?(i===n-1?x0+30:x1-40):(x0+40);A.b(hx,hx+12,y0+14,y0+20,1000,1500,'dark',1);}}},
+ /* armario abierto (vestidor): barra con ropa, cajonera y baldas */
+ armarioA:{g:'dor',w:1800,d:600,h:2300,an:'w',cl:700,vw:[1200,3000,300],tall:1,alt:'armario',mk(A,w,d,h,it){const X=w/2,Y=d/2,R=casaFuRnd(it),ux=X-520,C=['bk2','white','acc','bk5','fab','acc2','dark','bk4'];
+   A.b(-X,-X+25,-Y,Y,0,h,'wood').b(X-25,X,-Y,Y,0,h,'wood').b(-X+25,X-25,-Y,Y,h-25,h,'wood').b(-X+25,X-25,-Y,-Y+12,0,h-25,'woodl',1).b(-X+25,X-25,-Y+12,Y,1950,1975,'wood',1).b(-X+25,X-25,-Y+12,Y,0,60,'wood',1).b(ux,ux+25,-Y+12,Y,60,1950,'wood',1);
+   A.r(ux+25,X-25,-Y+12,Y-16,60,800,'wood',{}).b(ux+29,X-29,Y-16,Y-2,70,300,'woodl',1).b(ux+29,X-29,Y-16,Y-2,308,548,'woodl',1).b(ux+29,X-29,Y-16,Y-2,556,792,'woodl',1);for(const z of [800,1200,1580]) A.b(ux+25,X-25,-Y+12,Y,z,z+22,'wood',1);
+   for(const z of [822,1222]){let x=ux+50;while(x<X-140){const ww=150+Math.round(R()*60);if(x+ww>X-45) break;let zz=z;for(let k=0;k<3;k++){A.b(x,x+ww,-Y+60,Y-60,zz,zz+55,C[Math.floor(R()*C.length)],1);zz+=55;}x+=ww+30;}}
+   A.r(-X+25,ux,-12,12,1740,1764,'metal',{ax:'x',r:12,s:2},1);for(let x=-X+70;x<ux-50;x+=62+Math.round(R()*20)){const z0=900+Math.round(R()*350);A.b(x,x+38,-210,210,z0,1735,C[Math.floor(R()*C.length)],1);}
+   for(let x=-X+60;x<ux-160;x+=240) A.b(x,x+80,-Y+120,Y-80,60,150,'dark',1).b(x+90,x+170,-Y+120,Y-80,60,150,'dark',1);
+   for(let x=-X+50;x<X-330;x+=330) A.r(x,x+280,-Y+60,Y-60,1975,2240,'fab2',{r:15,s:1,t:6},1);}},
+ comoda:{g:'dor',lo:860,w:1000,d:480,h:850,an:'w',cl:600,vw:[800,1600,200],alt:'sinfonier',mk(A,w,d,h,it){const X=w/2,Y=d/2,R=casaFuRnd(it),nc=w>=1100?2:1,cw=(w-12)/nc;
+   A.tleg(-X+45,X-45,-Y+45,Y-45,130,12,'wood2',6,4,17).r(-X,X,-Y,Y-16,130,825,'wood',CASA.FO.ed).r(-X,X,-Y,Y,825,850,'wood2',CASA.FO.ed);
+   for(let c=0;c<nc;c++) for(let i=0;i<3;i++){const x=-X+6+c*cw,z=142+i*228;A.b(x+3,x+cw-3,Y-16,Y-2,z,z+220,'woodl',1).b(x+cw/2-60,x+cw/2+60,Y-2,Y,z+170,z+180,'brass',1);}
+   A.sub(B=>CASA.FUS.lampT(B,850),-X+180,0,0);if(R()<0.5) A.sub(B=>CASA.FUS.plantS(B,850),X-150,0,0);else A.sub(B=>CASA.FUS.vaseB(B,850),X-150,0,0);CASA.FUS.stack(A,40,10,850,R);}},
+ /* sinfonier: cómoda alta y estrecha */
+ sinfonier:{g:'dor',lo:860,w:600,d:450,h:1250,an:'w',cl:600,alt:'comoda',mk(A,w,d,h,it){const X=w/2,Y=d/2;A.tleg(-X+40,X-40,-Y+40,Y-40,130,12,'wood2',5,4,16).r(-X,X,-Y,Y-16,130,1225,'wood',CASA.FO.ed).r(-X,X,-Y,Y,1225,1250,'wood2',CASA.FO.ed);
+   for(let i=0;i<6;i++){const z=142+i*180;A.b(-X+6,X-6,Y-16,Y-2,z,z+172,'woodl',1);A.b(-12,12,Y-2,Y,z+120,z+140,'brass',1);}A.sub(B=>CASA.FUS.plantS(B,1250),-100,0,0);}},
+ mesilla:{g:'dor',w:450,d:410,h:600,an:'w',cl:300,alt:'mesillaR',mk(A,w,d,h,it){CASA.FUS.nst(A,0,-d/2,0,casaFuRnd(it));}},
+ mesillaR:{g:'dor',w:420,d:420,h:790,an:'w',cl:300,alt:'mesilla',mk(A,w,d,h,it){CASA.FUS.nst(A,0,-d/2+10,1);}},
+ /* tocador con espejo ovalado y taburete */
+ tocador:{g:'dor',lo:860,w:1100,d:900,h:1500,an:'w',cl:300,alt:'escritorio',mk(A,w,d,h,it){const X=w/2,Y=d/2,yf=-Y+450;
+   A.tleg(-X+40,X-40,-Y+40,yf-40,620,12,'wood2',8,4,17).r(-X,X,-Y,yf-14,620,735,'wood',CASA.FO.ed).r(-X,X,-Y,yf,735,760,'wood2',CASA.FO.ed).b(-X+20,X-20,yf-14,yf,630,728,'woodl',1).b(-60,60,yf,yf+4,690,700,'brass',1);
+   A.r(-300,300,-Y+5,-Y+20,775,1500,'wood',{ax:'y',r:300,s:4}).r(-280,280,-Y+20,-Y+28,795,1480,'mirror',{ax:'y',r:280,s:4});
+   A.c(X-200,-Y+150,30,30,760,860,'acc',8,1).c(X-130,-Y+170,25,22,760,900,'white',8,1).c(X-260,-Y+200,22,22,760,830,'acc2',8,1).sub(B=>CASA.FUS.plantS(B,760,'white'),-X+150,-Y+180,0);
+   A.l(0,yf+230,[[150,0],[180,40],[190,380],[178,440],[0,455]],'fab2',12,0,{sm:1});}},
+ escritorio:{g:'dor',lo:760,w:1200,d:1160,h:1150,an:'w',cl:150,vw:[1000,1800,200],alt:'escritorio2',mk(A,w,d,h,it){const X=w/2,Y=d/2,yf=-Y+600;casaFuDesk(A,X,Y,yf,0,it);}},
+ /* escritorio juvenil con baldas en la pared y corcho */
+ escritorio2:{hang:1,g:'dor',lo:760,w:1200,d:1160,h:1800,an:'w',cl:150,vw:[1000,1800,200],alt:'escritorio3',mk(A,w,d,h,it){const X=w/2,Y=d/2,yf=-Y+600;casaFuDesk(A,X,Y,yf,1,it);}},
+ /* escritorio de caballetes con portátil */
+ escritorio3:{g:'dor',lo:760,w:1400,d:1160,h:1000,an:'w',cl:150,vw:[1000,1800,200],alt:'escritorio',mk(A,w,d,h,it){const X=w/2,Y=d/2,yf=-Y+620;casaFuDesk(A,X,Y,yf,2,it);}},
+ /* juguetero con cajas de colores y un osito */
+ juguetero:{g:'dor',lo:860,w:1000,d:380,h:950,an:'w',cl:500,vw:[700,1500,100],mk(A,w,d,h,it){const X=w/2,Y=d/2,R=casaFuRnd(it),nc=Math.max(2,Math.round(w/330)),cw=(w-40)/nc,C=['toy1','toy2','toy3','toy4'];
+   A.b(-X,-X+20,-Y,Y,0,620,'white').b(X-20,X,-Y,Y,0,620,'white').r(-X,X,-Y,Y,620,645,'white',CASA.FO.ed).b(-X+20,X-20,-Y,-Y+10,0,620,'white',1).b(-X+20,X-20,-Y+10,Y,0,40,'white',1).b(-X+20,X-20,-Y+10,Y,320,340,'white',1);
+   for(let c=1;c<nc;c++){const x=-X+20+c*cw;A.b(x-9,x+9,-Y+10,Y,40,320,'white',1).b(x-9,x+9,-Y+10,Y,340,620,'white',1);}
+   for(let c=0;c<nc;c++){const a=-X+20+c*cw+12,b=a+cw-24,m=(a+b)/2,r=R();A.r(a,b,-Y+30,Y-10,40,300,C[(c+1)%4],{r:30,s:1,t:6});
+    if(r<0.4) A.l(m,0,[[0,340],[70,360],[90,430],[70,500],[0,520]],C[c%4],8,1,{sm:1});else if(r<0.75){A.b(m-70,m,-60,10,340,410,C[(c+2)%4],1).b(m,m+70,-40,30,340,410,C[(c+3)%4],1).b(m-40,m+30,-50,20,410,480,C[c%4],1);}else CASA.FUS.books(A,a,b,-Y+40,Y-30,340,250,R);}
+   A.l(X-200,0,[[0,645],[105,690],[100,790],[0,830]],'acc2',8,0,{sm:1}).l(X-200,0,[[0,820],[78,850],[82,905],[0,940]],'acc2',8,1,{sm:1}).c(X-260,0,26,26,920,950,'acc2',6,1).c(X-140,0,26,26,920,950,'acc2',6,1);}},
+ /* baúl a los pies de la cama */
+ baul:{g:'dor',w:900,d:450,h:480,an:'w',cl:300,mk(A,w,d){const X=w/2,Y=d/2;for(const [x,y] of [[-X+50,-Y+50],[X-50,-Y+50],[X-50,Y-56],[-X+50,Y-56]]) A.c(x,y,28,24,0,40,'wood2',8,1);
+   A.r(-X,X,-Y,Y-6,40,400,'wood',{r:15,s:1}).r(-X,X,-Y,Y,400,480,'wood2',{r:20,s:1,t:30}).b(-X+120,-X+160,Y-6,Y,40,400,'metal',1).b(X-160,X-120,Y-6,Y,40,400,'metal',1).b(-30,30,Y-6,Y,330,400,'brass',1);}},
+ /* espejo de pie apoyado en la pared */
+ espejoP:{g:'dor',w:640,d:380,h:1800,an:'w',cl:400,mk(A,w,d,h){const X=w/2,Y=d/2,S=-(d-70);A.r(-X,X,Y-60,Y-25,0,h,'wood',{sy:S}).r(-X+40,X-40,Y-25,Y-19,0,h-40,'mirror',{sy:S*(h-40)/h});}},
  /* —— baño —— */
- inodoro:{g:'ban',w:400,d:700,h:790,an:'w',cl:550,mk(A,w,d){const Y=d/2;A.b(-195,195,-Y,-Y+175,390,790,'cer').b(-70,70,-Y+50,-Y+125,790,802,'inox',1).b(-115,115,-Y+175,-Y+470,0,150,'cer',1).c(0,-Y+455,150,198,150,400,'cer',12).c(0,-Y+455,202,202,400,428,'white',12);}},
- lavabo:{hang:1,g:'ban',w:800,d:480,h:1900,an:'w',cl:600,alt:'lavabo2',vw:[600,1000,100],mk(A,w,d){casaFuVan(A,w,d,1);}},
- lavabo2:{hang:1,g:'ban',w:1300,d:480,h:1900,an:'w',cl:600,alt:'lavabop',mk(A,w,d){casaFuVan(A,w,d,2);}},
- lavabop:{hang:1,g:'ban',w:500,d:380,h:1800,an:'w',cl:550,alt:'lavabo',mk(A,w,d){casaFuVan(A,w,d,1);}},
- ducha:{g:'ban',ownfl:1,w:900,d:900,h:2000,an:'c',cl:600,gw:1,vw:[800,1600,100],mk(A,w,d,h,it){const X=w/2,Y=d/2,sd=(it&&it.sd)|0;A.b(-X,X,-Y,Y,0,50,'cer').b(-70,70,-60,60,50,54,'inox',1).b(-X,X,Y-10,Y,50,2000,'glass');
-   /* sd: 1 = pared a la izquierda, 2 = a la derecha, 3 = a los dos lados, 0 = suelta (vidrio a los dos lados) */if(!(sd&1)) A.b(-X,-X+10,-Y,Y-10,50,2000,'glass');if(!(sd&2)) A.b(X-10,X,-Y,Y-10,50,2000,'glass');
-   A.c(0,-Y+45,14,14,50,2050,'metal',6,1).b(-14,14,-Y+45,-Y+290,2030,2050,'metal',1).c(0,-Y+290,115,115,2000,2030,'metal',10,1).b(-45,45,-Y+20,-Y+62,1050,1180,'metal',1);}},
- banera:{g:'ban',w:1700,d:760,h:580,an:'w',cl:600,vw:[1500,1900,100],mk(A,w,d){const X=w/2,Y=d/2,g=70;A.b(-X,X,-Y,Y,0,160,'cer').b(-X,-X+g,-Y,Y,160,580,'cer').b(X-g,X,-Y,Y,160,580,'cer').b(-X+g,X-g,-Y,-Y+g,160,580,'cer').b(-X+g,X-g,Y-g,Y,160,580,'cer')
-   .c(-X+g+150,0,28,28,160,166,'inox',8,1).c(X-34,0,14,14,580,760,'metal',6,1).b(X-180,X-20,-14,14,740,760,'metal',1);}},
+ inodoro:{g:'ban',w:400,d:700,h:800,an:'w',cl:550,alt:'inodoro2',mk(A,w,d){const Y=d/2,cy=-Y+430,e={e:[1,1.33]};
+   A.r(-190,190,-Y,-Y+170,400,800,'cer',{r:30,s:1,t:15}).c(0,-Y+85,32,32,800,806,'inox',10,1).r(-110,110,-Y+140,-Y+280,0,400,'cer',{r:30,s:1});
+   A.l(0,cy,[[105,0],[118,60],[155,300],[172,395],[166,405]],'cer',12,0,e).l(0,cy,[[118,405],[172,405],[172,428],[118,428]],'white',12,1,{...e,cl:1}).c(0,cy+10,80,80,405,407,'water',12,1,e);}},
+ /* inodoro suspendido con cisterna empotrada */
+ inodoro2:{hang:1,g:'ban',w:440,d:620,h:1200,an:'w',cl:550,alt:'inodoro',mk(A,w,d){const X=w/2,Y=d/2,cy=-Y+390,e={e:[1,1.3]};
+   A.r(-X,X,-Y,-Y+160,0,1200,'cer2',{r:10,s:1,t:4}).r(-120,120,-Y+160,-Y+166,980,1130,'inox',{r:10,s:1},1);
+   A.l(0,cy,[[60,230],[130,250],[160,330],[172,395],[166,405]],'cer',12,0,e).l(0,cy,[[118,405],[172,405],[172,428],[118,428]],'white',12,1,{...e,cl:1}).c(0,cy+10,80,80,405,407,'water',12,1,e);}},
+ /* bidé */
+ bide:{g:'ban',w:400,d:600,h:500,an:'w',cl:550,mk(A,w,d){const Y=d/2,cy=-Y+330,e={e:[1,1.33]};A.r(-120,120,-Y,-Y+150,0,404,'cer',{r:30,s:1,t:10}).l(0,cy,[[100,0],[120,60],[160,300],[172,395],[165,410],[140,410],[120,330]],'cer',14,0,e)
+   .c(0,-Y+70,16,14,410,480,'metal',8,1).r(-10,10,-Y+70,-Y+160,460,480,'metal',{ax:'y',r:10,s:2},1);}},
+ lavabo:{hang:1,g:'ban',w:800,d:480,h:1900,an:'w',cl:600,alt:'lavabo3',vw:[600,1000,100],mk(A,w,d){casaFuVan(A,w,d,1,0);}},
+ lavabo2:{hang:1,g:'ban',w:1300,d:480,h:1900,an:'w',cl:600,alt:'lavabop',mk(A,w,d){casaFuVan(A,w,d,2,0);}},
+ lavabop:{hang:1,g:'ban',w:500,d:380,h:1850,an:'w',cl:550,alt:'lavaboPd',mk(A,w,d){casaFuVan(A,w,d,1,0);}},
+ /* lavabo de sobreponer en una encimera de madera, con espejo redondo */
+ lavabo3:{hang:1,g:'ban',w:1000,d:480,h:1900,an:'w',cl:600,alt:'lavabo2',vw:[700,1600,100],mk(A,w,d){casaFuVan(A,w,d,w>=1300?2:1,3);}},
+ /* lavabo de pie */
+ lavaboPd:{hang:1,g:'ban',w:560,d:460,h:1800,an:'w',cl:550,alt:'lavabo',mk(A,w,d){casaFuVan(A,w,d,1,2);}},
+ ducha:{g:'ban',ownfl:1,w:900,d:900,h:2000,an:'c',cl:600,gw:1,vw:[800,1600,100],alt:'ducha2',mk(A,w,d,h,it){const X=w/2,Y=d/2,sd=(it&&it.sd)|0;A.r(-X,X,-Y,Y,0,40,'cer',{r:6,s:1,t:4}).b(-60,60,-60,60,40,42,'inox',1);
+   A.b(-X,X,Y-10,Y,40,1985,'glass').b(-X,X,Y-12,Y,1985,2000,'metal',1);
+   /* sd: 1 = pared a la izquierda, 2 = a la derecha, 3 = a los dos lados, 0 = suelta (vidrio a los dos lados) */if(!(sd&1)) A.b(-X,-X+10,-Y,Y-10,40,1985,'glass').b(-X,-X+12,-Y,Y-12,1985,2000,'metal',1);if(!(sd&2)) A.b(X-10,X,-Y,Y-10,40,1985,'glass').b(X-12,X,-Y,Y-12,1985,2000,'metal',1);
+   A.c(0,-Y+35,14,14,40,1990,'metal',8,1).b(-14,14,-Y+35,-Y+250,1965,1980,'metal',1).c(0,-Y+250,130,130,1950,1965,'metal',16,1).r(-45,45,-Y+12,-Y+50,1050,1180,'metal',{r:10,s:1},1).r(-X+60,-X+260,-Y+12,-Y+130,1200,1215,'metal',{r:10,s:1},1);}},
+ /* ducha abierta con un solo vidrio fijo y plato de piedra a ras */
+ ducha2:{g:'ban',ownfl:1,w:1200,d:900,h:2000,an:'c',cl:600,gw:1,vw:[900,1800,100],alt:'ducha',mk(A,w,d,h,it){const X=w/2,Y=d/2,sd=(it&&it.sd)|0,gl=Math.round(w*0.62);
+   A.r(-X,X,-Y,Y,0,25,'stone',{r:6,s:1,t:3}).b(-X+80,X-80,Y-150,Y-120,25,27,'inox',1);let a0=-X,a1=-X+gl;if(sd===2){a0=X-gl;a1=X;}const xe=sd===2?a0+12:a1-12;
+   A.b(a0,a1,Y-10,Y,25,1985,'glass').b(a0,a1,Y-12,Y,1985,2000,'metal',1).b(xe-8,xe+8,-Y,Y-12,1968,1984,'metal',1);if(!sd) A.b(-X,-X+10,-Y,Y-10,25,1985,'glass').b(-X,-X+12,-Y,Y-12,1985,2000,'metal',1);
+   A.c(0,-Y+35,14,14,25,1990,'metal',8,1).b(-14,14,-Y+35,-Y+300,1965,1980,'metal',1).r(-160,160,-Y+140,-Y+460,1950,1965,'metal',{r:20,s:1},1).r(-45,45,-Y+12,-Y+50,1050,1180,'metal',{r:10,s:1},1);}},
+ banera:{g:'ban',w:1700,d:760,h:600,an:'w',cl:600,vw:[1500,1900,100],alt:'banera2',mk(A,w,d){const X=w/2,Y=d/2,ex=X-95,ey=Y-80,n=20;
+   A.r(-X,X,-Y,Y,0,560,'cer',{r:20,s:1,t:6,hole:{e:[ex,ey],n}}).l(0,0,[[1,560],[0.95,420],[0.84,210]],'cer',n,1,{e:[ex,ey],nb:1}).c(-ex*0.62,0,32,32,210,213,'inox',10,1);
+   A.c(-X+45,0,15,15,560,720,'metal',8,1).r(-X+35,-X+200,-12,12,700,722,'metal',{ax:'x',r:11,s:2},1).r(-X+40,-X+70,-110,-60,560,640,'metal',{r:10,s:1},1);}},
+ /* bañera exenta ovalada con grifo de pie */
+ banera2:{g:'ban',w:1750,d:820,h:950,an:'w',cl:600,alt:'banera',mk(A,w,d){const X=w/2,Y=d/2,ex=X-70,ey=Y-15,c0=-60;
+   A.b(c0-ex*0.6,c0+ex*0.6,-ey*0.55,ey*0.55,0,20,'cer');A.l(c0,0,[[0.84,0],[0.9,100],[0.99,480],[1,560],[0.96,582],[0.91,578],[0.87,440],[0.74,220]],'cer',24,1,{e:[ex,ey]});
+   A.c(X-60,0,24,18,0,950,'metal',8,1).c(X-60,0,60,55,0,12,'metal',12,1).r(X-260,X-60,-12,12,920,944,'metal',{ax:'x',r:11,s:2},1).b(X-260,X-240,-12,12,880,920,'metal',1);}},
+ /* columna de baño con hueco para toallas */
+ colban:{g:'ban',w:400,d:340,h:1750,an:'w',cl:450,mk(A,w,d){const X=w/2,Y=d/2;A.tleg(-X+30,X-30,-Y+30,Y-30,120,10,'wood2',4,4,14).r(-X,X,-Y,Y-16,120,1750,'wood',CASA.FO.ed).b(-X+4,X-4,Y-16,Y-2,130,790,'woodl',1).b(-X+4,X-4,Y-17,Y-14,810,1170,'dark',1).b(-X+4,X-4,Y-16,Y-2,1190,1742,'woodl',1)
+   .b(X-40,X-30,Y-2,Y,600,760,'brass',1).b(X-40,X-30,Y-2,Y,1210,1370,'brass',1);for(const [x,z,m] of [[-95,815,'white'],[0,815,'acc'],[95,815,'white'],[-48,899,'acc'],[48,899,'white']]) A.r(x-44,x+44,Y-120,Y-10,z,z+84,m,{ax:'y',r:42,s:2},1);}},
+ /* toallero de escalera apoyado en la pared */
+ toallero:{g:'ban',w:560,d:320,h:1650,an:'w',cl:300,mk(A,w,d,h){const X=w/2,Y=d/2,S=-(d-40),yc=z=>Y-20-(d-40)*z/h;A.r(-X,-X+30,Y-40,Y,0,h,'wood',{sy:S}).r(X-30,X,Y-40,Y,0,h,'wood',{sy:S});
+   for(const z of [380,760,1140,1500]){const y=yc(z+12);A.r(-X+30,X-30,y-12,y+12,z,z+24,'wood',{ax:'x',r:12,s:2},1);}
+   {const y=yc(1152);A.r(-210,210,y+12,y+30,700,1166,'acc',{r:6,s:1},1);}{const y=yc(772);A.r(-200,200,y+12,y+28,420,786,'white',{r:6,s:1},1);}}},
  /* —— recibidor, lavadero y varios —— */
- consola:{hang:1,g:'var',w:1000,d:350,h:1900,an:'w',cl:500,vw:[800,1600,200],mk(A,w,d){const X=w/2,Y=d/2;A.b(-X+40,-X+70,-Y+40,Y-40,0,790,'metal',1).b(X-70,X-40,-Y+40,Y-40,0,790,'metal',1).b(-X+70,X-70,-Y+60,Y-60,180,200,'metal',1).b(-X,X,-Y,Y,790,830,'wood')
-   .b(-Math.min(380,X-80),Math.min(380,X-80),-Y,-Y+18,1030,1900,'mirror');A.sub(B=>CASA.FUS.lampT(B,830),-X+180,10,0).sub(B=>CASA.FUS.vase(B,830),X-200,20,0);}},
- banco:{g:'var',w:1000,d:400,h:480,an:'w',cl:500,vw:[800,1800,200],mk(A,w,d){const X=w/2,Y=d/2;A.b(-X+30,-X+70,-Y+20,Y-20,0,400,'wood2',1).b(X-70,X-30,-Y+20,Y-20,0,400,'wood2',1).b(-X,X,-Y,Y,400,440,'wood').b(-X+15,X-15,-Y+15,Y-15,440,480,'fabl');}},
- lavadora:{g:'var',w:600,d:620,h:850,an:'w',cl:700,mk(A,w,d){const X=w/2,Y=d/2;A.b(-X,X,-Y,Y-14,0,850,'white').b(-X+50,X-50,Y-14,Y,740,820,'inox',1).b(-200,200,Y-14,Y+6,270,670,'dark',1).b(-150,150,Y+6,Y+16,320,620,'glass',1);}},
- secadora:{g:'var',w:600,d:620,h:850,an:'w',cl:700,mk(A,w,d){const X=w/2,Y=d/2;A.b(-X,X,-Y,Y-14,0,850,'inox2').b(-X+50,X-50,Y-14,Y,740,820,'dark',1).b(-200,200,Y-14,Y+6,270,670,'white',1).b(-150,150,Y+6,Y+16,320,620,'dark',1);}},
- pila:{g:'var',w:600,d:620,h:1120,an:'w',cl:700,mk(A,w,d){const X=w/2,Y=d/2;A.b(-X+30,X-30,-Y+50,Y-70,0,100,'dark',1).b(-X,X,-Y,Y-22,100,860,'white').b(-X+4,X-4,Y-22,Y-8,112,850,'white',1).b(-X,X,-Y,Y,860,900,'cer').b(-X+70,X-70,-Y+110,Y-80,900,904,'cer2').c(0,-Y+60,13,13,900,1120,'metal',6,1).b(-11,11,-Y+60,-Y+230,1100,1120,'metal',1);}}};
-CASA.FUG=[['sal',['sofa3','sofa2','sillon','mcentro','mtv','estant','aparador','comedor6','comedor4','comedorR','silla','alfombra','lpie','planta']],['coc',['cocL','cocB','isla','mesa2']],['dor',['cama150','cama135','cama90','armario','comoda','mesilla','escritorio']],['ban',['inodoro','lavabo','lavabo2','lavabop','ducha','banera']],['var',['consola','banco','lavadora','secadora','pila']]];
-/* cama con cabecero, ropa y mesillas (ns = 2: una a cada lado; 1: solo a la derecha) */
-function casaFuBed(A,w,d,bw,ns){const Y=d/2,x0=ns===2?-bw/2:-w/2+20,x1=x0+bw,cx=(x0+x1)/2;
- A.b(x0-25,x1+25,-Y,-Y+60,0,1100,'fab').b(x0+50,x1-50,-Y+110,Y-60,0,160,'dark',1).b(x0,x1,-Y+60,Y,160,300,'wood').b(x0+15,x1-15,-Y+66,Y-15,300,500,'bed').b(x0+4,x1-4,-Y+680,Y-4,470,535,'bed2').b(x0-4,x1+4,Y-560,Y-150,535,550,'acc',1);
- if(bw>1100){A.b(cx-bw/2+60,cx-40,-Y+100,-Y+500,500,620,'white').b(cx+40,cx+bw/2-60,-Y+100,-Y+500,500,620,'white');}else A.b(cx-bw/2+110,cx+bw/2-110,-Y+100,-Y+500,500,620,'white');
- const nsx=[];if(ns===2) nsx.push(x0-40-225);nsx.push(x1+40+225);for(const x of nsx){A.legs(x-205,x+205,-Y+20,-Y+380,90,35,'wood2').b(x-225,x+225,-Y,-Y+388,90,500,'wood').b(x-230,x+230,-Y,-Y+400,500,520,'wood2').b(x-220,x+220,-Y+388,-Y+400,100,290,'woodl',1).b(x-220,x+220,-Y+388,-Y+400,298,490,'woodl',1);A.sub(B=>CASA.FUS.lampT(B,520),x,-Y+190,0);}}
-/* mueble de lavabo suspendido, con espejo; n senos */
-function casaFuVan(A,w,d,n){const X=w/2,Y=d/2,st=w/n;A.b(-X,X,-Y,Y-22,260,815,'wood').b(-X+4,X-4,Y-22,Y-8,270,530,'woodl',1).b(-X+4,X-4,Y-22,Y-8,538,805,'woodl',1).b(-X-6,X+6,-Y,Y,815,860,'cer');
- for(let i=0;i<n;i++){const cx=-X+st*(i+0.5),bw=Math.min(520,st-150)/2;A.b(cx-bw,cx+bw,-Y+95,Y-65,860,864,'cer2').c(cx,-Y+52,12,12,860,1010,'metal',6,1).b(cx-10,cx+10,-Y+52,-Y+190,992,1010,'metal',1);}
- A.b(-X+20,X-20,-Y,-Y+16,1050,1900,'mirror');}
+ consola:{hang:1,g:'var',w:1000,d:350,h:1900,an:'w',cl:500,vw:[800,1600,200],alt:'consola2',mk(A,w,d,h,it){const X=w/2,Y=d/2;
+   for(const x of [-X+40,X-62]) A.b(x,x+22,-Y+30,-Y+52,0,790,'metal',1).b(x,x+22,Y-52,Y-30,0,790,'metal',1).b(x+3,x+19,-Y+52,Y-52,772,788,'metal',1).b(x+3,x+19,-Y+52,Y-52,0,18,'metal',1);
+   A.r(-X,X,-Y,Y,790,825,'wood',CASA.FO.ed).b(-X+62,X-62,-Y+40,Y-40,180,200,'wood',1).r(-Math.min(380,X-80),Math.min(380,X-80),-Y,-Y+18,1050,1900,'mirror',{ax:'y',r:70,s:2});
+   A.sub(B=>CASA.FUS.lampT(B,825),-X+180,10,0).sub(B=>CASA.FUS.bowl(B,825,110),X-200,20,0).r(-X+110,-X+400,-Y+60,Y-60,200,420,'fab2',{r:30,s:1,t:8},1);CASA.FUS.stack(A,X-260,0,200,casaFuRnd(it));}},
+ /* consola volada con cajón y espejo redondo */
+ consola2:{hang:1,g:'var',w:1100,d:330,h:1900,an:'w',cl:500,vw:[800,1600,100],alt:'consola',mk(A,w,d,h,it){const X=w/2,Y=d/2,r=Math.min(330,X-60);
+   A.r(-X,X,-Y,Y-14,720,860,'wood',{r:10,s:1,t:4}).b(-X+6,X-6,Y-14,Y-4,730,850,'woodl',1).b(-50,50,Y-4,Y,786,796,'brass',1);
+   A.r(-r,r,-Y,-Y+12,1150,1150+2*r,'brass',{ax:'y',r,s:3}).r(-r+14,r-14,-Y+12,-Y+20,1164,1136+2*r,'mirror',{ax:'y',r:r-14,s:3});
+   A.sub(B=>CASA.FUS.vaseB(B,860),X-150,0,0).sub(B=>CASA.FUS.bowl(B,860,110),-X+190,0,0);CASA.FUS.stack(A,-X+420,0,860,casaFuRnd(it));}},
+ banco:{g:'var',w:1000,d:400,h:480,an:'w',cl:500,vw:[800,1800,200],alt:'zapatero',mk(A,w,d){const X=w/2,Y=d/2;A.r(-X+40,-X+80,-Y+30,Y-30,0,400,'wood2',CASA.FO.ed).r(X-80,X-40,-Y+30,Y-30,0,400,'wood2',CASA.FO.ed).b(-X+80,X-80,-Y+40,Y-40,120,140,'wood2',1)
+   .r(-X,X,-Y,Y,400,440,'wood',{r:15,s:1,t:5}).r(-X+20,X-20,-Y+20,Y-20,440,480,'fab2',{r:25,s:1,t:15});if(w>=1000) A.r(-X+120,-X+420,-Y+50,Y-50,140,330,'fab2',{r:30,s:1,t:8},1);}},
+ /* zapatero con puertas de rejilla y cojín encima */
+ zapatero:{g:'var',w:1000,d:380,h:560,an:'w',cl:500,vw:[800,1600,200],alt:'banco',mk(A,w,d){const X=w/2,Y=d/2,n=Math.max(2,Math.round(w/450)),dw=w/n;A.tleg(-X+40,X-40,-Y+40,Y-40,100,10,'metal',4,4,14).r(-X,X,-Y,Y-14,100,470,'wood',CASA.FO.ed);
+   for(let i=0;i<n;i++){const x=-X+i*dw;A.b(x+4,x+dw-4,Y-14,Y-2,110,460,'wood2',1).b(x+26,x+dw-26,Y-2,Y,132,438,'fab2',1);}A.r(-X+10,X-10,-Y+10,Y-10,470,560,'fab',{r:25,s:1,t:30,u:10});}},
+ /* perchero de pie con abrigo, bolso y sombrero */
+ perchero:{g:'var',w:480,d:480,h:1800,an:'c',cl:200,mk(A){for(const g of [90,210,330]){const a=g*Math.PI/180;A.t(Math.cos(a)*215,Math.sin(a)*215,0,Math.cos(a)*22,Math.sin(a)*22,1300,11,'wood',5,1,14);}A.c(0,0,18,16,1290,1720,'wood',6,1);
+   for(const g of [30,120,210,300]){const a=g*Math.PI/180;A.t(Math.cos(a)*14,Math.sin(a)*14,1580,Math.cos(a)*110,Math.sin(a)*110,1680,7,'metal',4,1);}
+   A.r(40,120,-170,170,950,1640,'acc',{r:30,s:1,t:30},1).r(-150,-60,-70,50,1050,1350,'fab2',{r:30,s:1,t:20},1).l(-40,30,[[0,1690],[125,1696],[125,1704],[68,1708],[64,1780],[0,1790]],'fab',12,1);}},
+ lavadora:{g:'var',w:600,d:620,h:850,an:'w',cl:700,alt:'secadora',mk(A,w,d){casaFuWM(A,w/2,d/2,0,0);}},
+ secadora:{g:'var',w:600,d:620,h:850,an:'w',cl:700,alt:'lavsec',mk(A,w,d){casaFuWM(A,w/2,d/2,0,1);}},
+ /* lavadora y secadora en columna */
+ lavsec:{g:'var',w:600,d:650,h:1760,an:'w',cl:700,alt:'lavadora',mk(A,w,d){const X=w/2,Y=d/2;casaFuWM(A,X,Y,0,0);A.b(-X,X,-Y,Y-14,850,880,'white');casaFuWM(A,X,Y,880,1);}},
+ pila:{g:'var',w:600,d:620,h:1120,an:'w',cl:700,mk(A,w,d){const X=w/2,Y=d/2,hx=X-80,hy=Y-150,S=Math.SQRT2;A.b(-X+30,X-30,-Y+50,Y-70,0,100,'dark',1).b(-X,X,-Y,Y-22,100,860,'white').b(-X+4,X-4,Y-22,Y-8,112,850,'white',1).b(-60,60,Y-8,Y-4,800,812,'metal',1)
+   .r(-X,X,-Y,Y,860,900,'cer',{t:4,hole:{e:[hx*S,hy*S],n:4,y:25}}).l(0,25,[[1,900],[0.96,690],[0.94,670]],'cer',4,1,{e:[hx*S,hy*S],nb:1}).c(0,-Y+60,14,14,900,1120,'metal',8,1).r(-11,11,-Y+60,-Y+230,1095,1117,'metal',{ax:'y',r:11,s:2},1);}},
+ /* armario alto de lavadero */
+ armlav:{g:'var',w:1200,d:600,h:2150,an:'w',cl:700,vw:[600,2400,300],tall:1,mk(A,w,d){const X=w/2,Y=d/2,n=Math.max(1,Math.round(w/600)),dw=w/n;A.b(-X+20,X-20,-Y+40,Y-60,0,110,'dark',1).b(-X,X,-Y,Y-22,110,2150,'white');
+   for(let i=0;i<n;i++){const x=-X+i*dw;A.b(x+3,x+dw-3,Y-22,Y-6,120,1490,'white',1).b(x+3,x+dw-3,Y-22,Y-6,1498,2146,'white',1);const hx=i%2?x+28:x+dw-44;A.r(hx,hx+16,Y-6,Y,900,1300,'metal',{r:6,s:1},1).r(hx,hx+16,Y-6,Y,1540,1800,'metal',{r:6,s:1},1);}}},
+ /* tumbona de terraza */
+ tumbona:{g:'var',w:700,d:1950,h:900,an:'f',cl:300,mk(A,w,d){const X=w/2,Y=d/2;A.tleg(-X+40,X-40,-Y+140,Y-60,200,13,'wood2',0,4,16).r(-X,X,-Y+100,Y,200,290,'wood',{r:20,s:1,t:5})
+   .r(-X+30,X-30,-Y+700,Y-20,290,370,'fab',{r:25,s:1,t:22,u:8}).r(-X+30,X-30,-Y+600,-Y+700,290,880,'fab',{r:25,s:1,t:20,sy:-480}).b(-X+30,X-30,Y-420,Y-280,370,373,'acc',1).r(-X+90,X-90,-Y+150,-Y+330,760,872,'acc2',{r:40,s:1,t:40,u:30,sy:-60},1);}},
+ /* mesa de terraza con dos sillas */
+ mesaExt:{g:'var',w:1400,d:800,h:900,an:'f',cl:300,mk(A){A.l(0,0,[[250,0],[245,15],[40,45],[34,700],[60,722]],'metal',12,1).l(0,0,[[312,722],[320,730],[320,742],[312,750]],'stone',18).sub(B=>CASA.FUS.plantS(B,750),60,40,0).sub(CASA.FUS.chairM,465,0,1).sub(CASA.FUS.chairM,-465,0,3);}}};
+CASA.FUG=[['sal',['sofa3','sofa2','sofaM','sofaR','sofa2M','sofaCh','sillon','sillon2','sillon3','puf','mcentro','mcentroR','mcentroP','mauxi','mtv','mtv2','mtv3','estant','libreria','estantE','aparador','aparador2','vitrina','comedor6','comedor4','comedorO','comedorB','comedorQ','comedorR','silla','silla2','alfombra','alfombraR','lpie','lpie2','lpie3','planta','planta2','planta3','piano','chimenea']],
+ ['coc',['cocL','cocL2','cocL3','cocB','cocB2','cocB3','isla','isla2','mesa2','mesaR','frigo','despensa','carrito']],
+ ['dor',['cama150','cama150t','cama150w','cama135','cama135t','cama90','cama90n','litera','camaK','cuna','armario','armario2','armarioA','comoda','sinfonier','mesilla','mesillaR','tocador','escritorio','escritorio2','escritorio3','juguetero','baul','espejoP']],
+ ['ban',['inodoro','inodoro2','bide','lavabo','lavabo2','lavabop','lavabo3','lavaboPd','ducha','ducha2','banera','banera2','colban','toallero']],
+ ['var',['consola','consola2','banco','zapatero','perchero','lavadora','secadora','lavsec','pila','armlav','tumbona','mesaExt']]];
+/* cama con cabecero, ropa y mesillas (ns = 2: una a cada lado; 1: solo a la derecha).
+   sty: 0 = de madera con patas, 1 = tapizada con cabecero alto de canales, 2 = plataforma baja de madera con mesillas voladas, 3 = nido juvenil */
+function casaFuBed(A,w,d,bw,ns,sty,it){sty=sty|0;const Y=d/2,x0=ns===2?-bw/2:-w/2+35,x1=x0+bw,cx=(x0+x1)/2,R=it?casaFuRnd(it):()=>0.5,O=CASA.FO;let zm,yh,zb=330;
+ if(sty===1){A.b(x0+60,x1-60,-Y+180,Y-60,0,45,'dark',1).r(x0-20,x1+20,-Y+110,Y,45,330,'fab',{r:40,s:1,t:14});const nc=Math.max(3,Math.round((bw+80)/260)),cw=(bw+80)/nc;
+  for(let i=0;i<nc;i++){const x=x0-40+i*cw;A.r(x+3,x+cw-3,-Y,-Y+110,150,1250,'fab',{r:60,s:2,t:60});}zm=530;yh=-Y+110;}
+ else if(sty===2){const p0=ns===2?x0-150:x0-10,p1=x1+150,h0=ns===2?-w/2:x0-10;A.b(p0+60,p1-60,-Y+100,Y-60,0,60,'dark',1).r(p0,p1,-Y+40,Y,60,200,'wood',{r:10,s:1,t:4}).r(h0,w/2,-Y,-Y+40,150,1000,'wood2',O.ed).r(x0+20,x1-20,-Y+40,-Y+90,420,880,'fab',{r:30,s:1,t:22,u:10});zm=410;yh=-Y+90;zb=200;}
+ else if(sty===3){A.r(x0+10,x1+10,-Y+150,Y,0,330,'white',{r:20,s:1,t:6}).b(x0-4,x0+10,-Y+330,Y-90,40,300,'woodl',1).b(x0-10,x0-4,-Y+700,-Y+820,190,210,'metal',1).b(x0-10,x0-4,Y-480,Y-360,190,210,'metal',1)
+   .r(x0,x1+10,-Y,-Y+150,0,1000,'white',{r:15,s:1,t:5}).b(x0+30,x1-20,-Y+148,-Y+152,640,960,'dark',1);CASA.FUS.books(A,x0+40,x0+420,-Y+20,-Y+130,1000,220,R);A.l(x1-140,-Y+75,[[0,1000],[60,1030],[55,1090],[0,1110]],'toy2',7,1,{sm:1});zm=520;yh=-Y+150;}
+ else{A.tleg(x0+50,x1-50,-Y+130,Y-60,250,14,'wood2',8,4,20).r(x0-15,x1+15,-Y+70,Y,250,330,'wood',{r:20,s:1,t:6}).r(x0-30,x1+30,-Y,-Y+70,200,1100,'wood',{r:30,s:1,t:15}).r(x0,x1,-Y+70,-Y+120,480,1000,'fab',{r:40,s:1,t:30,u:30});zm=540;yh=-Y+120;}
+ A.r(x0+12,x1-12,yh+5,Y-15,zb,zm,'bed',{r:40,s:1,t:25,u:15}).r(x0-5,x1+5,yh+520,Y-5,zm-150,zm+35,'bed2',{r:30,s:1,t:40}).r(x0-6,x1+6,yh+460,yh+600,zm,zm+70,'bed',{ax:'x',r:35,s:2})
+  .r(x0-9,x1+9,Y-560,Y-240,zm-130,zm+48,sty===3?'toy3':'acc',{r:18,s:1,t:10},1);
+ if(bw>1100) A.r(x0+50,cx-25,yh+10,yh+400,zm,zm+150,'white',{t:60,u:40,sy:-25}).r(cx+25,x1-50,yh+10,yh+400,zm,zm+150,'white',{t:60,u:40,sy:-25}).r(cx-210,cx+210,yh+330,yh+460,zm,zm+210,'acc2',O.pl,1);
+ else A.r(x0+110,x1-110,yh+10,yh+400,zm,zm+150,'white',{t:60,u:40,sy:-25}).r(cx-150,cx+150,yh+330,yh+450,zm,zm+190,sty===3?'toy2':'acc2',O.pl,1);
+ const nsx=[];if(ns===2) nsx.push(x0-40-225);nsx.push(x1+40+225);for(const x of nsx) CASA.FUS.nst(A,x,-Y,sty===3?0:sty,R);}
+/* mueble de lavabo: 0 = suspendido con cajones y senos integrados, 2 = lavabo de pie, 3 = encimera de madera con senos de sobreponer y espejo redondo */
+function casaFuVan(A,w,d,n,sty){const X=w/2,Y=d/2,st=w/n;
+ if(sty===2){A.l(0,-Y+170,[[120,0],[96,40],[78,560],[100,700]],'cer',12).l(0,-Y+240,[[100,640],[230,720],[260,800],[250,830],[225,830],[200,770],[120,740]],'cer',16,0,{e:[1,0.75]})
+   .c(0,-Y+62,14,12,830,960,'metal',8,1).r(-10,10,-Y+62,-Y+170,940,960,'metal',{ax:'y',r:10,s:2},1).r(-X+30,X-30,-Y,-Y+18,1100,1780,'mirror',{ax:'y',r:60,s:2});return;}
+ if(sty===3){A.r(-X,X,-Y,Y,790,830,'wood',{r:8,s:1,t:3}).b(-X,-X+25,-Y,Y-20,330,790,'wood',1).b(X-25,X,-Y,Y-20,330,790,'wood',1).b(-X+25,X-25,-Y,Y-40,330,352,'wood',1).r(-X+60,-X+300,-Y+40,Y-70,352,430,'white',{r:20,s:1,t:15},1);if(w>900) A.r(-X+310,-X+550,-Y+40,Y-70,352,430,'acc',{r:20,s:1,t:15},1);
+  for(let i=0;i<n;i++){const cx=-X+st*(i+0.5),rr=Math.min(300,st/2-60);A.l(cx,-Y+250,[[100,830],[170,880],[185,940],[176,948],[160,890],[70,862]],'cer',16,1).c(cx,-Y+45,14,14,830,1080,'metal',8,1).r(cx-10,cx+10,-Y+45,-Y+190,1060,1082,'metal',{ax:'y',r:10,s:2},1)
+   .r(cx-rr,cx+rr,-Y,-Y+12,1150,1150+2*rr,'brass',{ax:'y',r:rr,s:3}).r(cx-rr+12,cx+rr-12,-Y+12,-Y+20,1162,1138+2*rr,'mirror',{ax:'y',r:rr-12,s:3});}return;}
+ A.r(-X,X,-Y,Y-20,300,800,'wood',CASA.FO.ed);for(let i=0;i<n;i++){const x=-X+st*i;A.b(x+4,x+st-4,Y-20,Y-6,310,545,'woodl',1).b(x+4,x+st-4,Y-20,Y-6,553,792,'woodl',1).b(x+st/2-70,x+st/2+70,Y-6,Y,515,523,'metal',1).b(x+st/2-70,x+st/2+70,Y-6,Y,760,768,'metal',1);}
+ const hs=[],cs=[];for(let i=0;i<n;i++){const cx=-X+st*(i+0.5),bw=Math.min(230,st/2-70),bd=Math.min(160,(d-200)/2);cs.push([cx,bw,bd]);hs.push({e:[bw,bd],n:16,x:cx,y:25});}
+ A.r(-X,X,-Y,Y,800,840,'cer',{r:10,s:1,t:3,hole:hs});
+ for(const [cx,bw,bd] of cs) A.l(cx,25,[[1,840],[0.92,760],[0.7,700]],'cer',16,1,{e:[bw,bd],nb:1}).c(cx,25,20,20,700,702,'inox',8,1).c(cx,-Y+55,14,14,840,1010,'metal',8,1).r(cx-10,cx+10,-Y+55,-Y+175,990,1010,'metal',{ax:'y',r:10,s:2},1);
+ A.r(-X+20,X-20,-Y,-Y+18,1050,1850,'mirror',{ax:'y',r:60,s:2});if(w>=700) A.c(X-60,-Y+60,24,24,840,950,'white',8,1);}
 /* cocina en línea: módulos de 600. Con columna (frigorífico), fregadero y placa con horno y campana; it.fl = columna a la derecha;
-   it.ng = tramos [x0,x1] (medidos desde el centro) donde no van muebles altos porque hay una ventana */
-function casaFuKit(A,w,d,it,full){const X=w/2,Y=d/2,n=Math.max(1,Math.round(w/600)),mw=w/n,fr=!!(it&&it.fl),NG=(it&&it.ng)||[],free=(a,b)=>!NG.some(g=>a<g[1]-20&&b>g[0]+20);
+   it.ng = tramos [x0,x1] (medidos desde el centro) donde no van muebles altos porque hay una ventana.
+   sty: 0 = puertas con tirador y campana de acero, 1 = sin tiradores (gola) con campana integrada y luz bajo los altos, 2 = frentes de color con pomos, baldas abiertas y campana negra */
+function casaFuKit(A,w,d,it,full,sty){sty=sty|0;const X=w/2,Y=d/2,n=Math.max(1,Math.round(w/600)),mw=w/n,fr=!!(it&&it.fl),NG=(it&&it.ng)||[],free=(a,b)=>!NG.some(g=>a<g[1]-20&&b>g[0]+20),R=it?casaFuRnd(it):()=>0.5,FB=sty===2?'kit2':'kit',S=Math.SQRT2;
  const M=[];for(let i=0;i<n;i++) M.push({x:-X+i*mw,k:'b'});
  if(full&&n>=3){const fi=fr?n-1:0;M[fi].k='f';const rest=M.filter(q=>q.k==='b');/* el fregadero, mejor bajo la ventana; la placa, lejos de la columna y nunca bajo la ventana */
    let si=rest.findIndex(q=>!free(q.x,q.x+mw));if(si<0) si=fr?0:rest.length-1;rest[si].k='s';const cand=rest.filter(q=>q.k==='b'&&free(q.x,q.x+mw));if(cand.length){let best=cand[0],bd=-1;for(const q of cand){const dd=Math.abs(q.x-rest[si].x);if(dd>bd&&dd<=mw*3.01){bd=dd;best=q;}}best.k='h';}}
  else if(!full&&n>=2&&it&&it.sk){M[Math.floor(n/2)].k='s';}
- const run=M.filter(q=>q.k!=='f');if(run.length){const a=Math.min(...run.map(q=>q.x)),b=Math.max(...run.map(q=>q.x))+mw;A.b(a+20,b-20,-Y+60,Y-90,0,100,'dark',1).b(a,b,-Y,Y-36,100,870,'kit').b(a,b,-Y,Y,870,900,'stone');}
- for(const q of M){const x=q.x;
-  if(q.k==='f'){A.b(x,x+mw,-Y,Y-36,0,2000,'inox').b(x+5,x+mw-5,Y-36,Y-20,20,1180,'inox2',1).b(x+5,x+mw-5,Y-36,Y-20,1190,1990,'inox2',1);const hx=fr?x+40:x+mw-60;A.b(hx,hx+20,Y-20,Y+8,700,1100,'metal',1).b(hx,hx+20,Y-20,Y+8,1270,1670,'metal',1);continue;}
-  if(q.k==='h'){A.b(x+25,x+mw-25,Y-36,Y-20,300,810,'black',1).b(x+70,x+mw-70,Y-20,Y+4,770,790,'metal',1).b(x+35,x+mw-35,-Y+95,Y-95,900,906,'black');for(const [bx,by] of [[0.3,0.33],[0.7,0.33],[0.3,0.7],[0.7,0.7]]) A.c(x+mw*bx,-Y+95+(d-190)*by,78,78,906,910,'dark',8,1);
-   A.b(x+40,x+mw-40,-Y,-Y+430,1450,1520,'inox').b(x+mw/2-110,x+mw/2+110,-Y,-Y+260,1520,2150,'inox',1);continue;}
-  A.b(x+4,x+mw-4,Y-36,Y-22,112,858,'kit',1).b(x+mw/2-60,x+mw/2+60,Y-22,Y-4,790,806,'metal',1);
-  if(q.k==='s'){A.b(x+75,x+mw-75,-Y+115,Y-125,900,904,'inox').b(x+105,x+mw-105,-Y+145,Y-155,904,906,'dark',1).c(x+mw/2,-Y+72,13,13,900,1140,'metal',6,1).b(x+mw/2-11,x+mw/2+11,-Y+72,-Y+250,1120,1140,'metal',1);}
-  if(free(x,x+mw)){A.b(x,x+mw,-Y,-Y+350,1450,2150,'kit').b(x+4,x+mw-4,-Y+350,-Y+364,1458,2142,'kit',1).b(x+mw/2-60,x+mw/2+60,-Y+364,-Y+380,1478,1492,'metal',1);}}}
+ const run=M.filter(q=>q.k!=='f');
+ if(run.length){const a=Math.min(...run.map(q=>q.x)),b=Math.max(...run.map(q=>q.x))+mw,sk=run.find(q=>q.k==='s'),hx=Math.min(220,mw/2-80),hy=170;
+  A.b(a+20,b-20,-Y+60,Y-80,0,110,'dark',1).b(a,b,-Y,Y-36,110,865,'kit').r(a,b,-Y,Y,865,900,'stone',sk?{hole:{e:[hx*S,hy*S],n:4,x:sk.x+mw/2-(a+b)/2,y:20}}:{});
+  if(sk){const c=sk.x+mw/2;A.l(c,20,[[1,900],[0.97,720],[0.95,705]],sty===2?'cer':'inox',4,1,{e:[hx*S,hy*S],nb:1}).c(c,20,22,22,705,707,'dark',8,1).c(c,-Y+70,16,14,900,1170,'metal',8,1).r(c-11,c+11,-Y+70,-Y+250,1148,1170,'metal',{ax:'y',r:11,s:2},1).b(c-11,c+11,-Y+232,-Y+250,1110,1148,'metal',1);}
+  /* el frente de la pared, entre la encimera y los muebles altos (donde no hay ventana) */
+  for(const q of run) if(free(q.x,q.x+mw)) A.b(q.x,q.x+mw,-Y,-Y+8,900,1450,sty===1?'stone':'cer2',1);}
+ for(const q of M){const x=q.x,cx=x+mw/2;
+  if(q.k==='f'){if(sty===0){A.r(x,x+mw,-Y,Y-36,0,2000,'inox',{r:10,s:1}).b(x+5,x+mw-5,Y-36,Y-22,20,1180,'inox2',1).b(x+5,x+mw-5,Y-36,Y-22,1190,1990,'inox2',1);const hx=fr?x+40:x+mw-60;
+     A.r(hx,hx+20,Y-22,Y,700,1100,'metal',{r:8,s:1},1).r(hx,hx+20,Y-22,Y,1260,1700,'metal',{r:8,s:1},1).b(x,x+mw,-Y,Y-36,2010,2150,'kit').b(x+4,x+mw-4,Y-36,Y-22,2016,2146,'kit',1);}
+   else{const m=sty===2?'kit2':'kit',g0=sty===1&&fr?x+28:x+4,g1=sty===1&&!fr?x+mw-28:x+mw-4;A.b(x,x+mw,-Y,Y-22,0,2150,'kit').b(g0,g1,Y-22,Y-6,120,1790,m,1).b(g0,g1,Y-22,Y-6,1798,2146,m,1);
+    if(sty===1){const gx=fr?x+4:x+mw-28;A.b(gx,gx+24,Y-23,Y-19,120,2146,'dark',1);}else{const gx=fr?x+40:x+mw-56;A.r(gx,gx+16,Y-6,Y,900,1500,'brass',{r:6,s:1},1);}}
+   continue;}
+  if(q.k==='h'){A.b(x+4,x+mw-4,Y-36,Y-22,120,290,FB,1).b(x+25,x+mw-25,Y-36,Y-20,300,820,'black',1).r(x+70,x+mw-70,Y-20,Y-4,770,790,'inox',{r:8,s:1},1).b(x+35,x+mw-35,-Y+95,Y-95,900,906,'black');
+   for(const [bx,by,r] of [[0.3,0.3,80],[0.7,0.3,62],[0.3,0.7,62],[0.7,0.7,80]]) A.c(x+mw*bx,-Y+95+(d-190)*by,r,r,906,908,'dark',8,1);
+   if(sty===0) A.r(x+30,x+mw-30,-Y,-Y+480,1480,1640,'inox',{k:110,sy:-110}).b(cx-120,cx+120,-Y,-Y+250,1640,2150,'inox',1);
+   else if(sty===1) A.b(x,x+mw,-Y,-Y+340,1520,2150,'kit').b(x+4,x+mw-4,-Y+340,-Y+354,1528,2142,'kit',1).b(x+4,x+mw-4,-Y,-Y+330,1450,1520,'inox');
+   else A.r(x+40,x+mw-40,-Y,-Y+460,1500,1660,'black',{k:130,sy:-130}).b(cx-110,cx+110,-Y,-Y+220,1660,2150,'black',1);
+   continue;}
+  /* módulo bajo: puertas, o cajones (uno de cada tres) */
+  const dr=q.k==='b'&&(Math.round((x+X)/mw)%3===1);
+  if(sty===1) A.b(x+4,x+mw-4,Y-36,Y-20,120,465,'kit',1).b(x+4,x+mw-4,Y-36,Y-20,473,815,'kit',1).b(x+2,x+mw-2,Y-39,Y-33,822,862,'dark',1);
+  else if(dr){for(const [z0,z1] of [[120,400],[408,640],[648,858]]){A.b(x+4,x+mw-4,Y-36,Y-22,z0,z1,FB,1);if(sty===0) A.b(cx-70,cx+70,Y-22,Y-6,z1-50,z1-38,'metal',1);else A.b(cx-12,cx+12,Y-22,Y-8,z1-60,z1-36,'brass',1);}}
+  else{A.b(x+4,x+mw-4,Y-36,Y-22,120,858,FB,1);if(sty===0) A.b(cx-60,cx+60,Y-22,Y-6,790,806,'metal',1);else A.b(cx-12,cx+12,Y-22,Y-8,760,784,'brass',1);}
+  if(q.k==='b'&&!dr&&R()<0.3){const r=R();if(r<0.4) A.sub(B=>CASA.FUS.fruit(B,900),cx,-Y+200,0);else if(r<0.7) A.c(cx-90,-Y+110,50,50,900,1060,'white',10,1).c(cx,-Y+110,45,45,900,1020,'white',10,1).c(cx+80,-Y+110,40,40,900,990,'white',10,1);else A.sub(B=>CASA.FUS.plantS(B,900),cx,-Y+150,0);}
+  if(free(x,x+mw)){if(sty===2){for(const z of [1520,1850]){A.b(x,x+mw,-Y,-Y+260,z,z+30,'kit2',1);const r=R();
+     if(r<0.33) A.c(cx-100,-Y+130,55,55,z+30,z+190,'white',10,1).c(cx+60,-Y+130,45,45,z+30,z+150,'acc2',10,1);else if(r<0.66){A.r(cx-170,cx+30,-Y+30,-Y+45,z+30,z+230,'white',{ax:'y',r:100,s:3},1);A.sub(B=>CASA.FUS.bowl(B,z+30,90),cx+170,-Y+130,0);}else A.sub(B=>CASA.FUS.plantS(B,z+30,'white'),cx,-Y+130,0);}}
+   else{A.b(x,x+mw,-Y,-Y+340,1450,2150,'kit').b(x+4,x+mw-4,-Y+340,-Y+354,1458,2142,'kit',1);if(sty===0) A.b(cx-60,cx+60,-Y+354,-Y+370,1478,1492,'metal',1);else A.b(x+20,x+mw-20,-Y+20,-Y+320,1444,1450,'lamp',1);}}}}
+/* escritorio con su silla: 0 = con pantalla y cajonera, 1 = juvenil con baldas y corcho, 2 = de caballetes con portátil */
+function casaFuDesk(A,X,Y,yf,sty,it){const R=it?casaFuRnd(it):()=>0.5;
+ if(sty===2){for(const x of [-X+170,X-170]) A.t(x,-Y+50,0,x,-Y+190,705,14,'wood2',4,1,18).t(x,yf-50,0,x,yf-190,705,14,'wood2',4,1,18).b(x-22,x+22,-Y+150,yf-150,690,720,'wood2',1);
+  A.r(-X,X,-Y,yf,720,750,'wood',{r:12,s:1,t:3}).b(-180,180,-Y+260,-Y+500,750,764,'inox',1).r(-180,180,-Y+236,-Y+252,764,1000,'inox',{sy:-50}).sub(B=>CASA.FUS.lampM(B,750),X-170,-Y+170,0).sub(B=>CASA.FUS.plantS(B,750),-X+150,-Y+150,0).c(280,-Y+360,40,40,750,850,'white',10,1).sub(CASA.FUS.chairW,0,yf+170,2);return;}
+ A.t(-X+45,-Y+50,0,-X+60,-Y+65,720,12,'metal',4,1,15).t(-X+45,yf-50,0,-X+60,yf-65,720,12,'metal',4,1,15).r(X-440,X-30,-Y+40,yf-46,40,720,'white',{r:6,s:1});
+ for(const [z0,z1] of [[50,280],[288,500],[508,712]]) A.b(X-436,X-34,yf-46,yf-32,z0,z1,'white',1).b(X-290,X-180,yf-32,yf-28,z1-40,z1-32,'metal',1);
+ A.r(-X,X,-Y,yf,720,748,'wood',{r:12,s:1,t:3});
+ if(sty===0){A.r(-130,130,-Y+110,-Y+250,748,756,'black',{r:20,s:1},1).b(-20,20,-Y+160,-Y+190,756,860,'black',1).b(-300,300,-Y+150,-Y+180,830,1150,'black').b(-290,290,-Y+180,-Y+183,840,1140,'screen',1).b(-220,220,-Y+330,-Y+470,748,760,'dark',1).r(270,330,-Y+360,-Y+440,748,770,'dark',{r:20,s:1,t:10},1);
+  A.c(-X+150,-Y+140,80,75,748,764,'metal',8,1).t(-X+150,-Y+140,764,-X+170,-Y+230,1060,9,'metal',4,1).c(-X+170,-Y+300,68,28,980,1080,'metal',8,1).sub(B=>CASA.FUS.plantS(B,748),X-130,-Y+150,0);}
+ else{A.sub(B=>CASA.FUS.lampM(B,748),-X+150,-Y+160,0);CASA.FUS.stack(A,60,-Y+250,748,R);A.b(-X+60,-X+60+Math.min(700,X),-Y,-Y+12,850,1120,'fab2',1);
+  A.r(-X,X,-Y,-Y+240,1200,1225,'wood',CASA.FO.ed).r(-X,X,-Y,-Y+240,1500,1525,'wood',CASA.FO.ed);CASA.FUS.books(A,-X+40,-X+Math.min(2*X-80,520),-Y+20,-Y+200,1225,230,R);A.l(X-160,-Y+120,[[0,1225],[70,1260],[90,1330],[0,1400]],'toy4',8,1,{sm:1});
+  CASA.FUS.books(A,X-Math.min(2*X-80,420),X-40,-Y+20,-Y+200,1525,230,R);A.sub(B=>CASA.FUS.plantS(B,1525),-X+160,-Y+120,0);}
+ A.sub(CASA.FUS.ochair,-60,yf+150,2);}
+/* lavadora (dry = 0) o secadora (1), con la puerta redonda; z = altura de la base */
+function casaFuWM(A,X,Y,z,dry){A.r(-X,X,-Y,Y-14,z,z+850,dry?'inox2':'white',{r:12,s:1,t:4}).b(-X+30,X-30,Y-14,Y-2,z+745,z+830,dry?'dark':'inox2',1).b(X-210,X-70,Y-2,Y,z+770,z+805,'black',1).r(-X+50,-X+110,Y-2,Y,z+758,z+818,'metal',{ax:'y',r:30,s:2},1)
+ .r(-205,205,Y-14,Y-4,z+235,z+645,dry?'white':'inox2',{ax:'y',r:205,s:4},1).r(-150,150,Y-4,Y-2,z+290,z+590,'dark',{ax:'y',r:150,s:4},1).r(-140,140,Y-2,Y,z+300,z+580,'glass',{ax:'y',r:140,s:4},1);}
 /* medidas de una pieza colocada (algunas admiten otro ancho) */
 function casaFuDim(it){const T=CASA.FU[it.k];if(!T) return null;let w=T.w;if(T.vw&&it.w){w=Math.max(T.vw[0],Math.min(T.vw[1],+it.w||T.w));}return {w,d:T.d,h:T.h,T};}
 function casaFuPrims(it){const D=casaFuDim(it);if(!D) return [];const A=casaFuAcc();try{D.T.mk(A,D.w,D.d,D.h,it);}catch(e){try{console.warn(e);}catch(x){}}
- /* volteada: lo de la derecha, a la izquierda */if(it.fl&&!D.T.ownfl) for(const q of A.P){if(q[0]==='b'){const a=-q[2],b=-q[1];q[1]=a;q[2]=b;}else q[1]=-q[1];}return A.P;}
+ /* volteada: lo de la derecha, a la izquierda */if(it.fl&&!D.T.ownfl) for(const q of A.P){if(q[0]==='b'){const a=-q[2],b=-q[1];q[1]=a;q[2]=b;if(q[9]&&q[9].sx) q[9]={...q[9],sx:-q[9].sx};if(q[9]&&q[9].hole) q[9]={...q[9],hole:(Array.isArray(q[9].hole)?q[9].hole:[q[9].hole]).map(h=>({...h,x:-(h.x||0)}))};}else{q[1]=-q[1];if(q[10]&&q[10].tx) q[10]={...q[10],tx:-q[10].tx};}}return A.P;}
 /* de la pieza al plano de la casa */
 function casaFuXf(it){const a=(it.a||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),px=it.p[0],py=it.p[1];return (x,y)=>[px+x*c-y*s,py+x*s+y*c];}
 /* la huella (rectángulo) de una pieza, con un margen */
@@ -30696,35 +31106,36 @@ function casaFuKeep(R,fi,Rf,hc,placed){const out=new Map(),L=(R.fu||[]).filter(q
  return out;}
 /* las caras de los muebles de una planta dentro del modelo de la casa */
 function casaFuModel(R,fi,F,v0){const L=(R.fu||[]).filter(q=>q&&(q.f|0)===fi&&CASA.FU[q.k]&&Array.isArray(q.p));if(!L.length) return 0;const PAL=casaFuPal(R.fst);let nf=0;
- for(const it of L){const X=casaFuXf(it),P=casaFuPrims(it);
-  for(const q of P){const mat=PAL[q[0]==='b'?q[7]:q[7]]||PAL.white;
-   if(q[0]==='b'){const z0=q[5]+(q[5]<1?2:0),z1=q[6],c=[X(q[1],q[3]),X(q[2],q[3]),X(q[2],q[4]),X(q[1],q[4])],cx=(c[0][0]+c[2][0])/2,cy=(c[0][1]+c[2][1])/2;
-    F(c.map(k=>[k[0],k[1],z1]),[0,0,1],null,mat);if(q[5]>30) F(c.map(k=>[k[0],k[1],z0]),[0,0,-1],null,mat);
-    for(let i=0;i<4;i++){const a=c[i],b=c[(i+1)%4];F([[a[0],a[1],z0],[b[0],b[1],z0],[b[0],b[1],z1],[a[0],a[1],z1]],[(a[0]+b[0])/2-cx,(a[1]+b[1])/2-cy,0],null,mat);}nf+=5;}
-   else{const n=q[8],z0=q[5]+(q[5]<1?2:0),z1=q[6],A0=[],A1=[];for(let i=0;i<n;i++){const t=(i+0.5)/n*Math.PI*2,cs=Math.cos(t),sn=Math.sin(t);A0.push(X(q[1]+q[3]*cs,q[2]+q[3]*sn));A1.push(X(q[1]+q[4]*cs,q[2]+q[4]*sn));}
-    const C=X(q[1],q[2]);F(A1.map(k=>[k[0],k[1],z1]),[0,0,1],null,mat);if(q[5]>30) F(A0.map(k=>[k[0],k[1],z0]),[0,0,-1],null,mat);
-    for(let i=0;i<n;i++){const j=(i+1)%n;F([[A0[i][0],A0[i][1],z0],[A0[j][0],A0[j][1],z0],[A1[j][0],A1[j][1],z1],[A1[i][0],A1[i][1],z1]],[(A0[i][0]+A0[j][0])/2-C[0],(A0[i][1]+A0[j][1])/2-C[1],0],null,mat);if(F.soft) F.soft([A0[i][0],A0[i][1],z0],[A1[i][0],A1[i][1],z1]);}nf+=n+1;}}}
+ for(const it of L){const X=casaFuXf(it),O=X(0,0),P=casaFuPrims(it),W=p=>{const v=X(p[0],p[1]);return [v[0],v[1],p[2]];};
+  for(const q of P){const mat=PAL[q[7]]||PAL.white,G=casaFuFaces(q);
+   for(const f of G.F){const v=X(f.n[0],f.n[1]);F(f.p.map(W),[v[0]-O[0],v[1]-O[1],f.n[2]],f.h?f.h.map(h=>h.map(W)):null,mat);nf++;}
+   if(F.soft) for(const e of G.S) F.soft(W(e[0]),W(e[1]));}}
  return nf;}
 
-/* miniatura isométrica de una pieza (para el catálogo): las mismas cajas y cilindros del modelo, pintadas de atrás hacia delante */
-function casaFuSvg(it,st,W,H){const PAL=casaFuPal(st),P0=casaFuPrims(it),K=0.7071,SE=0.5,CE=0.866;
+/* miniatura isométrica de una pieza (para el catálogo): las mismas caras del modelo, pintadas de atrás hacia delante,
+   con luz suave según hacia dónde mira cada cara y la línea solo en el contorno y en las aristas vivas */
+function casaFuSvg(it,st,W,H){const PAL=casaFuPal(st),P0=casaFuPrims(it),K=0.7071,SE=0.5,CE=0.866,V=[CE*K,CE*K,SE];
  const pr=(x,y,z)=>[(-x+y)*K,-(z*CE+(-x-y)*K*SE)];
- const B=[];for(const q of P0){if(q[0]==='b') B.push({x0:q[1],x1:q[2],y0:q[3],y1:q[4],z0:q[5],z1:q[6],m:q[7]});else{const r=Math.max(q[3],q[4]);B.push({x0:q[1]-r,x1:q[1]+r,y0:q[2]-r,y1:q[2]+r,z0:q[5],z1:q[6],m:q[7],c:q});}}
+ const B=[];for(const q of P0){const G=casaFuFaces(q);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9;for(const f of G.F) for(const p of f.p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);z0=Math.min(z0,p[2]);z1=Math.max(z1,p[2]);}
+  if(G.F.length) B.push({x0,x1,y0,y1,z0,z1,m:q[7],G});}
  /* orden: una pieza va antes si queda detrás (más lejos en x, en y o más abajo) de otra */
  const beh=(a,b)=>a.x1<=b.x0+0.5||a.y1<=b.y0+0.5||a.z1<=b.z0+0.5,ord=[],rest=B.slice();
  while(rest.length){let k=rest.findIndex(a=>!rest.some(b=>b!==a&&beh(b,a)&&!beh(a,b)));if(k<0) k=0;ord.push(rest.splice(k,1)[0]);}
- const sh=(c,f)=>{const n=parseInt(c.slice(1),16),r=Math.round(((n>>16)&255)*f),g=Math.round(((n>>8)&255)*f),b=Math.round((n&255)*f);return 'rgb('+r+','+g+','+b+')';};
- let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const polys=[];const add=(pts,col,op)=>{for(const p of pts){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}polys.push([pts,col,op]);};
- for(const b of ord){const mt=PAL[b.m]||PAL.white,c=mt.c,op=mt.op!=null?Math.max(0.35,mt.op):1;
-  if(b.c){const q=b.c,n=Math.max(10,q[8]),r0=q[3],r1=q[4],cx=q[1],cy=q[2];const ring=(r,z)=>{const o=[];for(let i=0;i<n;i++){const t=(i+0.5)/n*Math.PI*2;o.push([cx+r*Math.cos(t),cy+r*Math.sin(t),z]);}return o;};const A0=ring(r0,q[5]),A1=ring(r1,q[6]);
-   for(let i=0;i<n;i++){const j=(i+1)%n,mx=(A0[i][0]+A0[j][0])/2-cx,my=(A0[i][1]+A0[j][1])/2-cy;if(mx+my<=0) continue;const f=0.62+0.26*Math.max(0,(my-mx*0.2)/Math.hypot(mx,my));add([A0[i],A0[j],A1[j],A1[i]].map(p=>pr(p[0],p[1],p[2])),sh(c,f),op);}
-   add(A1.map(p=>pr(p[0],p[1],p[2])),sh(c,1),op);continue;}
-  add([[b.x1,b.y0,b.z0],[b.x1,b.y1,b.z0],[b.x1,b.y1,b.z1],[b.x1,b.y0,b.z1]].map(p=>pr(p[0],p[1],p[2])),sh(c,0.66),op);
-  add([[b.x0,b.y1,b.z0],[b.x1,b.y1,b.z0],[b.x1,b.y1,b.z1],[b.x0,b.y1,b.z1]].map(p=>pr(p[0],p[1],p[2])),sh(c,0.84),op);
-  add([[b.x0,b.y0,b.z1],[b.x1,b.y0,b.z1],[b.x1,b.y1,b.z1],[b.x0,b.y1,b.z1]].map(p=>pr(p[0],p[1],p[2])),sh(c,1),op);}
- const pad=3,s=Math.min((W-2*pad)/Math.max(1,x1-x0),(H-2*pad)/Math.max(1,y1-y0)),ox=(W-(x1-x0)*s)/2-x0*s,oy=(H-(y1-y0)*s)/2-y0*s;
+ const sh=(c,f)=>{const n=parseInt(c.slice(1),16),r=Math.min(255,Math.round(((n>>16)&255)*f)),g=Math.min(255,Math.round(((n>>8)&255)*f)),b=Math.min(255,Math.round((n&255)*f));return 'rgb('+r+','+g+','+b+')';};
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const polys=[],lines=[];const bb=pts=>{for(const p of pts){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}};
+ const key=p=>Math.round(p[0]*10)+','+Math.round(p[1]*10)+','+Math.round(p[2]*10);
+ for(const b of ord){const mt=PAL[b.m]||PAL.white,c=mt.c,op=mt.op!=null?Math.max(0.35,mt.op):1,G=b.G;
+  const vis=G.F.map(f=>f.n[0]*V[0]+f.n[1]*V[1]+f.n[2]*V[2]>0.02),dep=f=>{let s=0;for(const p of f.p) s+=p[0]*V[0]+p[1]*V[1]+p[2]*V[2];return s/f.p.length;};
+  const idx=G.F.map((f,i)=>i).filter(i=>vis[i]).sort((a,b2)=>dep(G.F[a])-dep(G.F[b2])),rank=new Map(idx.map((v,k)=>[v,k]));
+  /* aristas: las vivas entre caras vistas y el contorno (una cara vista y la otra no); cada una justo después de la última cara vista que la toca */
+  const SO=new Set(G.S.map(e=>{const a=key(e[0]),b2=key(e[1]);return a<b2?a+'|'+b2:b2+'|'+a;})),EM=new Map();
+  G.F.forEach((f,fi)=>{for(let i=0;i<f.p.length;i++){const a=f.p[i],b2=f.p[(i+1)%f.p.length],ka=key(a),kb=key(b2),k=ka<kb?ka+'|'+kb:kb+'|'+ka;let e=EM.get(k);if(!e){e={a,b:b2,f:[],k};EM.set(k,e);}e.f.push(fi);}});
+  const own=new Map();for(const e of EM.values()){const fv=e.f.filter(i=>vis[i]);if(!fv.length) continue;if(fv.length>=2&&SO.has(e.k)) continue;let last=fv[0];for(const i of fv) if(rank.get(i)>rank.get(last)) last=i;if(!own.has(last)) own.set(last,[]);own.get(last).push([pr(e.a[0],e.a[1],e.a[2]),pr(e.b[0],e.b[1],e.b[2])]);}
+  for(const i of idx){const f=G.F[i],n=f.n,l=Math.max(0.42,Math.min(1.04,0.5+0.16*n[0]+0.34*n[1]+0.5*n[2])),pts=f.p.map(p=>pr(p[0],p[1],p[2]));bb(pts);polys.push([pts,sh(c,l),op,0,f.h?f.h.map(h=>h.map(p=>pr(p[0],p[1],p[2]))):null]);if(own.has(i)) polys.push([own.get(i),null,op,1]);}}
+ const pad=3,s=Math.min((W-2*pad)/Math.max(1,x1-x0),(H-2*pad)/Math.max(1,y1-y0)),ox=(W-(x1-x0)*s)/2-x0*s,oy=(H-(y1-y0)*s)/2-y0*s,P=p=>(p[0]*s+ox).toFixed(1)+' '+(p[1]*s+oy).toFixed(1);
  let h='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">';
- for(const [pts,col,op] of polys) h+='<path d="M'+pts.map(p=>(p[0]*s+ox).toFixed(1)+' '+(p[1]*s+oy).toFixed(1)).join('L')+'Z" fill="'+col+'"'+(op<1?' fill-opacity="'+op+'"':'')+' stroke="rgba(20,22,26,.55)" stroke-width=".6" stroke-linejoin="round"/>';
+ for(const [pts,col,op,ln,hl] of polys){if(ln){h+='<path d="'+pts.map(l=>'M'+P(l[0])+'L'+P(l[1])).join('')+'" fill="none" stroke="rgba(20,22,26,'+(op<1?0.35:0.6)+')" stroke-width=".55" stroke-linecap="round"/>';continue;}
+  h+='<path d="M'+pts.map(P).join('L')+'Z'+(hl?hl.map(q=>'M'+q.map(P).join('L')+'Z').join(''):'')+'"'+(hl?' fill-rule="evenodd"':'')+' fill="'+col+'"'+(op<1?' fill-opacity="'+op+'"':' stroke="'+col+'" stroke-width=".4" stroke-linejoin="round"')+'/>';}
  return h+'</svg>';}
 
 /* ================= INTERIORISMO · amueblado automático =================
@@ -30822,20 +31233,24 @@ function casaFuRoom(rm,opt,rnd){const out=[],SOL=[],FRT=[],h=rm.h,E=rm.E,FU=CASA
  /* en un punto concreto */
  const put=(k,O,n,o)=>{const c=fin(mk(k,O,n,o));if(o&&o.pass) c.pass=true;if(!valid(c,o)) return null;if(!c.soft&&!c.pass&&!reach([{B:c.B,acc:c.acc}])) return null;return commit(c);};
  const cen=(e,u,w)=>1-Math.abs(u-e.l/2)/(e.l/2+1),ends=(e,u,w)=>Math.min(u-w/2,e.l-u-w/2),u=rm.u,m2=rm.A/1e6;
+ /* variantes: una al azar (pk), una lista barajada (shf) y el ancho que admite cada pieza (wv: null si no cabe en su rango) */
+ const pk=L=>L[Math.floor(rnd()*L.length)%L.length],shf=L=>{const o=L.slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1))%(i+1);const t=o[i];o[i]=o[j];o[j]=t;}return o;},
+  wv=(k,w)=>{const V=FU[k].vw;if(!w) return undefined;if(!V) return undefined;return w<V[0]-0.5||w>V[1]+0.5?null:w;},
+  wtry=(ks,ws,o,f)=>{for(const k of ks){for(const w0 of ws){const w=wv(k,w0);if(w===null) continue;const r=(f||wall)(k,{...(o||{}),w});if(r) return r;if(w===undefined) break;}}return null;};
  const corner=(k,o)=>wall(k,{...o,sc:c=>{const en=ends(c.e,c.u,c.w);if(en>250) return null;return (o&&o.sc?o.sc(c):0)-en/200;}});
- const deco=()=>{if(m2>9&&rnd()<0.8) corner('planta',{sc:c=>Math.min(3,dDoor(c.O)/1500)+(winOv(c.e,c.u,900)>0?0.6:0),low:700});};
+ const deco=()=>{if(m2>9&&rnd()<0.8){const pl=pk(['planta','planta2','planta3']);corner(pl,{sc:c=>Math.min(3,dDoor(c.O)/1500)+(winOv(c.e,c.u,900)>0?0.6:0),low:700})||(pl!=='planta'&&corner('planta',{sc:c=>Math.min(3,dDoor(c.O)/1500)+(winOv(c.e,c.u,900)>0?0.6:0),low:700}));}};
  if(u==='sal'){
   /* sofá y televisor enfrentados: se prueban juntos, con el sofá contra una pared o suelto frente al televisor */
-  const sk=m2>=20?'sofa3':'sofa2',PRS=[],thin=c=>Math.abs(c.u/200-Math.round(c.u/200))<0.01||ends(c.e,c.u,c.w)<30||Math.abs(c.u-c.e.l/2)<1;
+  const sk=m2>=22?pk(['sofa3','sofaM','sofaR']):m2>=20?pk(['sofa3','sofaR']):pk(['sofa2','sofa2M']),tvk=pk(['mtv','mtv2','mtv3']),PRS=[],thin=c=>Math.abs(c.u/200-Math.round(c.u/200))<0.01||ends(c.e,c.u,c.w)<30||Math.abs(c.u-c.e.l/2)<1;
   const SO=wall(sk,{list:1,sc:c=>{const df=dfree([c.O[0]+c.n[0]*c.d/2,c.O[1]+c.n[1]*c.d/2],c.n,6000);if(df<1900) return null;const big=Math.max(c.u-c.w/2,c.e.l-c.u-c.w/2);
     return (m2>=17?(big>=3000?1.8:big>=2500?0.9:0)+cen(c.e,c.u,c.w)*0.15:cen(c.e,c.u,c.w)*0.8)+(df>=2400&&df<=4800?2:df<2400?0.5:1)-(winOv(c.e,c.u,c.w)>0?0.4:0)+Math.min(1.5,dDoor(c.O)/2500);}}).filter(thin);
-  for(const so of SO){SOL.push({P:so.P,B:so.B,h:so.h});FRT.push({P:so.fz});const TV=wall('mtv',{list:1,jit:0,edge:e=>e.n[0]*so.n[0]+e.n[1]*so.n[1]<-0.9,sc:c=>{const dx=(c.O[0]-so.O[0])*so.B.ex[0]+(c.O[1]-so.O[1])*so.B.ex[1],dy=(c.O[0]-so.O[0])*so.n[0]+(c.O[1]-so.O[1])*so.n[1];if(Math.abs(dx)>1000||dy<2500||dy>6500) return null;return -Math.abs(dx)/400-Math.max(0,dy-4200)/700;}});SOL.pop();FRT.pop();
+  for(const so of SO){SOL.push({P:so.P,B:so.B,h:so.h});FRT.push({P:so.fz});const TV=wall(tvk,{list:1,jit:0,edge:e=>e.n[0]*so.n[0]+e.n[1]*so.n[1]<-0.9,sc:c=>{const dx=(c.O[0]-so.O[0])*so.B.ex[0]+(c.O[1]-so.O[1])*so.B.ex[1],dy=(c.O[0]-so.O[0])*so.n[0]+(c.O[1]-so.O[1])*so.n[1];if(Math.abs(dx)>1000||dy<2500||dy>6500) return null;return -Math.abs(dx)/400-Math.max(0,dy-4200)/700;}});SOL.pop();FRT.pop();
    TV.sort((a,b)=>b.s-a.s);const tv=TV[0]||null;PRS.push({s:so.s+(tv?3+tv.s:0),so,tv});}
-  {const TVL=wall('mtv',{list:1,jit:0.2,sc:c=>anyOp(c.e,c.u,c.w,100)?null:cen(c.e,c.u,c.w)*0.6+Math.min(1,dDoor(c.O)/2500)}).filter(thin),sd=FU[sk].d;
+  {const TVL=wall(tvk,{list:1,jit:0.2,sc:c=>anyOp(c.e,c.u,c.w,100)?null:cen(c.e,c.u,c.w)*0.6+Math.min(1,dDoor(c.O)/2500)}).filter(thin),sd=FU[sk].d;
    for(const tv of TVL) for(const D of [3000,2600,3400]){const ns=[-tv.n[0],-tv.n[1]],O=[tv.O[0]+tv.n[0]*(tv.d/2+D+sd/2),tv.O[1]+tv.n[1]*(tv.d/2+D+sd/2)],so=fin(mk(sk,O,ns,{}));SOL.push({P:tv.P,B:tv.B,h:tv.h});const ok=valid(so,{nof:1});SOL.pop();if(!ok) continue;
     const bh=dfree([O[0]-ns[0]*sd/2,O[1]-ns[1]*sd/2],tv.n,5000);if(bh<850) continue;PRS.push({s:tv.s+4+(bh>=2600?1:0)-(D!==3000?0.2:0),so,tv});break;}}
   let so=null,tv=null,mc=null,tb=null;PRS.sort((a,b)=>b.s-a.s);
-  const ord=m2>=26?(rnd()<0.25?['comedorR','comedor6','comedor4']:['comedor6','comedor4','comedorR']):m2>=15?['comedor4','comedorR']:[];
+  const big=shf(['comedor6','comedorO','comedorB']),sm4=pk(['comedor4','comedorQ']),ord=m2>=26?(rnd()<0.25?['comedorR',...big,sm4,'comedor4']:[...big,sm4,'comedor4','comedorR']):m2>=15?[sm4,'comedor4','comedorR']:[];
   const dine=()=>{const keep=[];if(so&&tv) keep.push(casaFuRc([(so.O[0]+tv.O[0])/2,(so.O[1]+tv.O[1])/2],so.B.ex,so.n,Math.max(so.w,1800)+200,Math.hypot(tv.O[0]-so.O[0],tv.O[1]-so.O[1])));else if(so) keep.push(casaFuRc([so.O[0]+so.n[0]*(so.d/2+1100),so.O[1]+so.n[1]*(so.d/2+1100)],so.B.ex,so.n,so.w+200,2200));
    const sc=c=>{let s=0;if(so){const dd=Math.hypot(c.O[0]-so.O[0],c.O[1]-so.O[1]);s+=Math.min(2.5,dd/1800);}let mn=1e9;for(const e of E){const ds=(c.O[0]-e.a[0])*e.n[0]+(c.O[1]-e.a[1])*e.n[1];if(ds>0) mn=Math.min(mn,ds);}s+=Math.min(1.2,mn/1500);
     const a=dfree(c.O,c.B.ex,5000),b2=dfree(c.O,[-c.B.ex[0],-c.B.ex[1]],5000),a2=dfree(c.O,c.n,5000),b3=dfree(c.O,[-c.n[0],-c.n[1]],5000);s-=Math.abs(a-b2)/1500+Math.abs(a2-b3)/2600;s+=Math.min(0.8,dDoor(c.O)/3000);return s;};
@@ -30843,58 +31258,85 @@ function casaFuRoom(rm,opt,rnd){const out=[],SOL=[],FRT=[],h=rm.h,E=rm.E,FU=CASA
   /* el conjunto de estar: sofá, televisor, mesa de centro y alfombra */
   const living=q=>{const ex2=[{B:q.so.B,acc:q.so.acc}];if(q.tv) ex2.push({B:q.tv.B,acc:null});if(!reach(ex2)) return false;so=commit(q.so);tv=q.tv?commit(q.tv):null;mc=null;
    const ex=so.B.ex,n=so.n,gap=tv?Math.max(380,Math.min(520,((tv.O[0]-so.O[0])*n[0]+(tv.O[1]-so.O[1])*n[1]-so.d/2-tv.d/2-600)/2)):420;
-   let sh=0;for(const g of [0,200,-200,400,-400]){mc=put('mcentro',[so.O[0]+n[0]*(so.d/2+gap+300)+ex[0]*g,so.O[1]+n[1]*(so.d/2+gap+300)+ex[1]*g],n,{nof:1,gap:20,cl:0,pass:1});if(mc){sh=g;break;}}
-   {const rw=Math.min(3000,Math.max(1800,Math.round((so.w+300)/200)*200));let ok=false;for(const g of [sh,0,200,-200,400,-400]){for(const w of [rw,rw-400,1600]){if(put('alfombra',[so.O[0]+n[0]*(so.d/2+gap+300)+ex[0]*g,so.O[1]+n[1]*(so.d/2+gap+300)+ex[1]*g],n,{w})){ok=true;break;}}if(ok) break;}}return true;};
+   let sh=0;const mcs=[...new Set([pk(['mcentro','mcentro','mcentroR','mcentroP']),'mcentro'])];for(const mk2 of mcs){const hd=FU[mk2].d/2;for(const g of [0,200,-200,400,-400]){mc=put(mk2,[so.O[0]+n[0]*(so.d/2+gap+hd)+ex[0]*g,so.O[1]+n[1]*(so.d/2+gap+hd)+ex[1]*g],n,{nof:1,gap:20,cl:0,pass:1});if(mc){sh=g;break;}}if(mc) break;}
+   {const rw=Math.min(3000,Math.max(1800,Math.round((so.w+300)/200)*200)),hd=mc?mc.d/2:300;let ok=false;if(mc&&mc.k==='mcentroR'&&rnd()<0.6) ok=!!put('alfombraR',[mc.O[0],mc.O[1]],n,{});
+    if(!ok) for(const g of [sh,0,200,-200,400,-400]){for(const w of [rw,rw-400,1600]){if(put('alfombra',[so.O[0]+n[0]*(so.d/2+gap+hd)+ex[0]*g,so.O[1]+n[1]*(so.d/2+gap+hd)+ex[1]*g],n,{w})){ok=true;break;}}if(ok) break;}}return true;};
   {const KO=[],OK=[];let n=0;for(const q of PRS){if(KO.some(p=>Math.hypot(p[0]-q.so.O[0],p[1]-q.so.O[1])<300)) continue;if(n++>30||OK.length>=9) break;const sn=[SOL.length,FRT.length,out.length];if(!living(q)){KO.push(q.so.O);continue;}
     OK.push(q);KO.push(q.so.O);if(!ord.length) break;tb=dine();if(tb) break;SOL.length=sn[0];FRT.length=sn[1];out.length=sn[2];so=tv=mc=null;}
    if(!so&&OK.length) living(OK[0]);}
-  if(tb&&m2>=24){const w0=Math.min(2000,Math.max(1200,Math.round(tb.w/200)*200));wall('aparador',{w:w0,sc:c=>{const dd=Math.hypot(c.O[0]-tb.O[0],c.O[1]-tb.O[1]);if(dd>3600) return null;return 2-dd/1800+cen(c.e,c.u,c.w)*0.5;}});}
+  if(tb&&m2>=24){const w0=Math.min(2000,Math.max(1200,Math.round(tb.w/200)*200));wtry([...new Set([pk(['aparador','aparador2','vitrina']),'aparador'])],[w0,1600,1200],{sc:c=>{const dd=Math.hypot(c.O[0]-tb.O[0],c.O[1]-tb.O[1]);if(dd>3600) return null;return 2-dd/1800+cen(c.e,c.u,c.w)*0.5;}});}
   if(so){const ex=so.B.ex,n=so.n;
    /* un sillón de lado, mirando a la mesa de centro: mejor en el lado con menos sitio */
-   if(m2>=24&&mc){const fa=dfree(mc.O,ex,4000),fb=dfree(mc.O,[-ex[0],-ex[1]],4000),sides=fa<=fb?[1,-1]:[-1,1];for(const sg of sides){const O=[mc.O[0]+ex[0]*sg*(mc.w/2+480+440),mc.O[1]+ex[1]*sg*(mc.w/2+480+440)];if(put('sillon',O,[-ex[0]*sg,-ex[1]*sg],{nof:1,cl:0,gap:30})) break;}}
-   for(const sg of [1,-1]){const O=[so.O[0]+ex[0]*sg*(so.w/2+290)-n[0]*(so.d/2-215),so.O[1]+ex[1]*sg*(so.w/2+290)-n[1]*(so.d/2-215)];if(put('lpie',O,n,{nof:1,cl:0,gap:20})) break;}}
-  if(m2>=22) wall('estant',{w:m2>=30?1200:900,sc:c=>anyOp(c.e,c.u,c.w,60)?null:1-ends(c.e,c.u,c.w)/2000+(so?-Math.hypot(c.O[0]-so.O[0],c.O[1]-so.O[1])/6000:0)});
+   let asg=0;if(m2>=24&&mc){const fa=dfree(mc.O,ex,4000),fb=dfree(mc.O,[-ex[0],-ex[1]],4000),sides=fa<=fb?[1,-1]:[-1,1];for(const sk2 of [...new Set([pk(['sillon','sillon2','sillon3']),'sillon'])]){const hw=FU[sk2].d/2;for(const sg of sides){const O=[mc.O[0]+ex[0]*sg*(mc.w/2+480+hw),mc.O[1]+ex[1]*sg*(mc.w/2+480+hw)];if(put(sk2,O,[-ex[0]*sg,-ex[1]*sg],{nof:1,cl:0,gap:30})){asg=sg;break;}}if(asg) break;}}
+   /* lámpara de pie a un lado del sofá y mesita auxiliar al otro */
+   let lsg=0;for(const lk of [...new Set([pk(['lpie','lpie2','lpie3']),'lpie'])]){const T2=FU[lk];for(const sg of [1,-1]){const O=[so.O[0]+ex[0]*sg*(so.w/2+T2.w/2+80)-n[0]*(so.d/2-T2.d/2-5),so.O[1]+ex[1]*sg*(so.w/2+T2.w/2+80)-n[1]*(so.d/2-T2.d/2-5)];if(put(lk,O,n,{nof:1,cl:0,gap:20})){lsg=sg;break;}}if(lsg) break;}
+   if(rnd()<0.7){for(const sg of (lsg?[-lsg]:[1,-1])){const T2=FU.mauxi,O=[so.O[0]+ex[0]*sg*(so.w/2+T2.w/2+60)-n[0]*(so.d/2-T2.d/2-40),so.O[1]+ex[1]*sg*(so.w/2+T2.w/2+60)-n[1]*(so.d/2-T2.d/2-40)];if(put('mauxi',O,n,{nof:1,cl:0,gap:20})) break;}}
+   if(mc&&m2>=20&&rnd()<0.55){for(const sg of (asg?[-asg]:[1,-1])){const O=[mc.O[0]+ex[0]*sg*(mc.w/2+420),mc.O[1]+ex[1]*sg*(mc.w/2+420)];if(put('puf',O,n,{nof:1,cl:0,gap:40})) break;}}}
+  if(m2>=22) wtry([...new Set([pk(['estant','libreria','estantE']),'estant'])],m2>=30?[1800,1500,1200,900]:[1200,900],{sc:c=>anyOp(c.e,c.u,c.w,60)?null:1-ends(c.e,c.u,c.w)/2000+(so?-Math.hypot(c.O[0]-so.O[0],c.O[1]-so.O[1])/6000:0)});
+  /* en los salones grandes, a veces un piano o una chimenea */
+  if(m2>=30&&rnd()<0.4){const xk=pk(['piano','chimenea']);wall(xk,{sc:c=>anyOp(c.e,c.u,c.w,100)?null:cen(c.e,c.u,c.w)*0.5+Math.min(1.5,dDoor(c.O)/2000)+(so?Math.min(1,Math.hypot(c.O[0]-so.O[0],c.O[1]-so.O[1])/4000):0)});}
   deco();if(m2>=30) deco();}
  else if(u==='coc'){
   /* la bancada: el tramo más largo que quepa, con la columna en un extremo que no tape la ventana */
-  let k1=null;for(let w=Math.min(4200,Math.floor((Math.max(...E.map(e=>e.l))-0)/600)*600);w>=1800&&!k1;w-=600){k1=wall('cocL',{w,cl:m2<8?850:1000,low:850,
+  const ks=Math.floor(rnd()*3)%3,KL=['cocL','cocL2','cocL3'][ks],KB=['cocB','cocB2','cocB3'][ks];
+  let k1=null;for(let w=Math.min(4200,Math.floor((Math.max(...E.map(e=>e.l))-0)/600)*600);w>=1800&&!k1;w-=600){k1=wall(KL,{w,cl:m2<8?850:1000,low:850,
     xf:(e,u,wd,sg)=>{const ng=WG(e,u,wd,sg),mw=wd/Math.round(wd/600),blk=(a,b)=>ng.some(g=>a<g[1]-20&&b>g[0]+20),L=blk(-wd/2,-wd/2+mw),R=blk(wd/2-mw,wd/2);if(L&&R) return false;
      const e0=u-wd/2,e1=e.l-u-wd/2,el=sg>0?e0:e1,er=sg>0?e1:e0;let fl=L?1:R?0:(el<=er?0:1);return ng.length?{fl,ng}:{fl};},
     sc:c=>w/1200+(winOv(c.e,c.u,c.w)>0?0.8:0)-Math.min(ends(c.e,c.u,c.w),600)/300+Math.min(1,dDoor(c.O)/2500)});}
-  if(k1&&m2>=9.5){/* segundo tramo, en L o enfrente */for(let w=2400;w>=1200;w-=600){const k2=wall('cocB',{w,cl:m2<11?850:1000,low:850,edge:e=>Math.abs(e.n[0]*k1.n[0]+e.n[1]*k1.n[1])<0.2||e.n[0]*k1.n[0]+e.n[1]*k1.n[1]<-0.9,
+  if(k1&&m2>=9.5){/* segundo tramo, en L o enfrente */for(let w=2400;w>=1200;w-=600){const k2=wall(KB,{w,cl:m2<11?850:1000,low:850,edge:e=>Math.abs(e.n[0]*k1.n[0]+e.n[1]*k1.n[1])<0.2||e.n[0]*k1.n[0]+e.n[1]*k1.n[1]<-0.9,
     xf:(e,u,wd,sg)=>{const ng=WG(e,u,wd,sg);return ng.length?{ng}:{};},
     sc:c=>{const perp=Math.abs(c.n[0]*k1.n[0]+c.n[1]*k1.n[1])<0.2,dd=Math.hypot(c.O[0]-k1.O[0],c.O[1]-k1.O[1]);return (perp?1.5:0)-ends(c.e,c.u,c.w)/400-dd/4000;}});if(k2) break;}}
-  if(m2>=15) free('isla',{w:m2>=19?2100:1800,m:950,dirs:k1?[k1.n]:null,sc:c=>k1?-Math.abs((c.O[0]-k1.O[0])*k1.B.ex[0]+(c.O[1]-k1.O[1])*k1.B.ex[1])/800-Math.abs(((c.O[0]-k1.O[0])*k1.n[0]+(c.O[1]-k1.O[1])*k1.n[1])-1900)/600:0})||free('mesa2',{m:420});
-  else if(m2>=9) free('mesa2',{m:420,sc:c=>{let mn=1e9;for(const s of SOL) mn=Math.min(mn,Math.hypot(c.O[0]-s.B.O[0],c.O[1]-s.B.O[1]));return Math.min(2,mn/1500)+(c.e?0:0);}});}
+  const tbk=[...new Set([pk(['mesa2','mesaR']),'mesa2'])],tsc=c=>{let mn=1e9;for(const s of SOL) mn=Math.min(mn,Math.hypot(c.O[0]-s.B.O[0],c.O[1]-s.B.O[1]));return Math.min(2,mn/1500);};
+  if(m2>=15) free(pk(['isla','isla2']),{w:m2>=19?2100:1800,m:950,dirs:k1?[k1.n]:null,sc:c=>k1?-Math.abs((c.O[0]-k1.O[0])*k1.B.ex[0]+(c.O[1]-k1.O[1])*k1.B.ex[1])/800-Math.abs(((c.O[0]-k1.O[0])*k1.n[0]+(c.O[1]-k1.O[1])*k1.n[1])-1900)/600:0})||tbk.some(k=>free(k,{m:420}));
+  else if(m2>=9) tbk.some(k=>free(k,{m:420,sc:tsc}));
+  /* una columna despensa o un carrito, si queda pared */
+  if(k1&&m2>=11&&rnd()<0.55){const xk=pk(['despensa','carrito','frigo']);wall(xk,{cl:xk==='carrito'?450:900,sc:c=>anyOp(c.e,c.u,c.w,80)?null:-Math.hypot(c.O[0]-k1.O[0],c.O[1]-k1.O[1])/3000-ends(c.e,c.u,c.w)/800});}}
  else if(u==='dor'||u==='dp'){
-  const beds=u==='dp'?(m2>=13.5?['cama150','cama135']:['cama135','cama90']):(m2>=11.5?['cama135','cama90']:['cama90']);let bed=null;
+  /* estilo de cama; en los dormitorios que no son el principal, a veces uno juvenil o infantil */
+  const bs=Math.floor(rnd()*3)%3,kid=u!=='dp'&&rnd()<0.45,c150=['cama150','cama150t','cama150w'][bs],c135=['cama135','cama135t','cama135'][bs];
+  const beds=u==='dp'?(m2>=13.5?[c150,'cama150',c135,'cama135']:[c135,'cama135','cama90']):kid?[pk(['cama90n','camaK','litera']),'cama90']:(m2>=11.5?[pk(['cama135','cama135t']),'cama135','cama90']:['cama90']);let bed=null;
   for(const k of beds){bed=wall(k,{low:860,sc:c=>{const wo=winOv(c.e,c.u,c.w),df=dfree([c.O[0]+c.n[0]*c.d/2,c.O[1]+c.n[1]*c.d/2],c.n,4000);if(df<650) return null;const hasDoor=c.e.ops.some(o=>o.k==='d');
     return (wo>0?-2.5:1.5)+(m2<10.5?1.6-Math.min(1.6,ends(c.e,c.u,c.w)/250):cen(c.e,c.u,c.w)*1.6)+(hasDoor?-0.8:0.6)+Math.min(1,dDoor(c.O)/2500)+Math.min(1,c.e.l/4000);}});if(bed) break;}
   /* armario: en la pared sin ventana, mejor arrimado a un rincón */
-  for(const w of (u==='dp'?[2400,2100,1800,1500,1200]:[1800,1500,1200,900])){if(wall('armario',{w,sc:c=>{if(winOv(c.e,c.u,c.w)>0) return null;const en=ends(c.e,c.u,c.w);return 2-en/500+(bed&&c.e===bed.e?-1.2:0)+(2500-Math.min(2500,dDoor(c.O)))/2500;}})) break;}
-  if(u==='dp'){if(m2>=13) wall('comoda',{low:860,sc:c=>(bed?((c.n[0]*bed.n[0]+c.n[1]*bed.n[1]<-0.9)?1.2:0):0)+cen(c.e,c.u,c.w)-(winOv(c.e,c.u,c.w)>0?0.5:0)});if(m2>=17) corner('sillon',{cl:400,low:700,sc:c=>winOv(c.e,c.u,1200)>0?1:0});}
-  else if(m2>=8.5){for(const w of [1400,1200,1000]){if(wall('escritorio',{w,low:860,sc:c=>(winOv(c.e,c.u,c.w)>c.w*0.4?2:0)+cen(c.e,c.u,c.w)*0.4+(bed&&c.e===bed.e?-0.5:0)})) break;}}
+  const wk=u==='dp'?pk(['armario','armario2','armarioA']):pk(['armario','armario','armario2']);
+  wtry([...new Set([wk,'armario'])],u==='dp'?[2400,2100,1800,1500,1200]:[1800,1500,1200,900],{sc:c=>{if(winOv(c.e,c.u,c.w)>0) return null;const en=ends(c.e,c.u,c.w);return 2-en/500+(bed&&c.e===bed.e?-1.2:0)+(2500-Math.min(2500,dDoor(c.O)))/2500;}});
+  if(u==='dp'){if(m2>=13) wtry([...new Set([pk(['comoda','comoda','sinfonier','tocador']),'comoda'])],[1000],{low:860,sc:c=>(bed?((c.n[0]*bed.n[0]+c.n[1]*bed.n[1]<-0.9)?1.2:0):0)+cen(c.e,c.u,c.w)-(winOv(c.e,c.u,c.w)>0?0.5:0)});
+   if(m2>=17){const ak=pk(['sillon2','sillon','sillon3']);corner(ak,{cl:400,low:700,sc:c=>winOv(c.e,c.u,1200)>0?1:0})||(ak!=='sillon'&&corner('sillon',{cl:400,low:700,sc:c=>winOv(c.e,c.u,1200)>0?1:0}));}
+   /* a los pies de la cama, a veces un baúl o un banco; y un espejo de pie */
+   if(bed&&m2>=14&&rnd()<0.5){const bk=pk(['baul','banco']),T2=FU[bk],n=bed.n,F0=[bed.O[0]+n[0]*bed.d/2,bed.O[1]+n[1]*bed.d/2];if(dfree(F0,n,3000)>=T2.d+40+800) put(bk,[bed.O[0]+n[0]*(bed.d/2+T2.d/2+40),bed.O[1]+n[1]*(bed.d/2+T2.d/2+40)],[-n[0],-n[1]],{nof:1,cl:0,gap:20,pass:1});}
+   if(m2>=12&&rnd()<0.35) corner('espejoP',{cl:300,sc:c=>winOv(c.e,c.u,700)>0?null:Math.min(1,dDoor(c.O)/2000)});}
+  else if(m2>=8.5){wtry([...new Set([kid?pk(['escritorio2','escritorio']):pk(['escritorio','escritorio3']),'escritorio'])],[1400,1200,1000],{low:860,sc:c=>(winOv(c.e,c.u,c.w)>c.w*0.4?2:0)+cen(c.e,c.u,c.w)*0.4+(bed&&c.e===bed.e?-0.5:0)});
+   if(kid&&rnd()<0.75) wtry(['juguetero'],[1000,800],{sc:c=>anyOp(c.e,c.u,c.w,60)?null:cen(c.e,c.u,c.w)*0.5+(bed&&c.e===bed.e?-0.5:0)});else if(!kid&&m2>=10&&rnd()<0.4) wtry(['sinfonier'],[600],{low:860,sc:c=>anyOp(c.e,c.u,c.w,60)?null:-ends(c.e,c.u,c.w)/800});}
   if(bed&&m2>=12){const n=bed.n;put('alfombra',[bed.O[0]+n[0]*(bed.d/2-300),bed.O[1]+n[1]*(bed.d/2-300)],n,{w:Math.round((bed.w+200)/200)*200});}
   if(u==='dp') deco();}
  else if(u==='ban'||u==='ase'){
   const big=u==='ban';let wet=null;
   if(big){const tub=m2>=5.2&&E.some(e=>e.l>=1700)&&rnd()<0.55;
-   const shower=()=>{for(const w of [1400,1200,1000,900,800]){wet=wall('ducha',{w,corner:1,cl:550,xf:(e,u,wd,sg)=>({sd:(u<e.l/2)===(sg>0)?1:2}),sc:c=>Math.min(2.5,dDoor(c.O)/1200)+w/1500-(c.e.ops.some(o=>o.k==='d')?1:0)});if(wet) return wet;}return null;};
-   const bath=()=>{for(const w of [1700,1600,1500]){wet=wall('banera',{w,corner:1,cl:550,sc:c=>Math.min(2.5,dDoor(c.O)/1200)-(c.e.ops.some(o=>o.k==='d')?1:0)});if(wet) return wet;}return null;};
+   const dk=pk(['ducha','ducha2']),shower=()=>{for(const k of [...new Set([dk,'ducha'])]) for(const w of [1400,1200,1000,900,800]){if(wv(k,w)===null) continue;wet=wall(k,{w,corner:1,cl:550,xf:(e,u,wd,sg)=>({sd:(u<e.l/2)===(sg>0)?1:2}),sc:c=>Math.min(2.5,dDoor(c.O)/1200)+w/1500-(c.e.ops.some(o=>o.k==='d')?1:0)});if(wet) return wet;}return null;};
+   const bath=()=>{if(m2>=7&&rnd()<0.4){wet=wall('banera2',{cl:550,sc:c=>Math.min(2.5,dDoor(c.O)/1200)-(c.e.ops.some(o=>o.k==='d')?1:0)+cen(c.e,c.u,c.w)*0.5});if(wet) return wet;}for(const w of [1700,1600,1500]){wet=wall('banera',{w,corner:1,cl:550,sc:c=>Math.min(2.5,dDoor(c.O)/1200)-(c.e.ops.some(o=>o.k==='d')?1:0)});if(wet) return wet;}return null;};
    if(tub){bath()||shower();}else{shower()||bath();}}
-  const wc=wall('inodoro',{cl:520,gap:300,sc:c=>{const en=ends(c.e,c.u,c.w);if(en<180) return null;let s=Math.min(2,dDoor(c.O)/1300)-Math.min(en,900)/900;/* mejor que no sea lo primero que se ve al abrir */for(const q of doors){const v=[c.O[0]-q.C[0],c.O[1]-q.C[1]],f=(v[0]*q.e.n[0]+v[1]*q.e.n[1]),lat=Math.abs(v[0]*q.e.d[0]+v[1]*q.e.d[1]);if(f>0&&lat<450) s-=1.2;}if(wet) s-=Math.hypot(c.O[0]-wet.O[0],c.O[1]-wet.O[1])/3000;return s;}});
-  let lv=null;for(const k of (big?(m2>=8?['lavabo2','lavabo','lavabop']:['lavabo','lavabop']):['lavabop'])){for(const w of (k==='lavabo'?[900,800,700,600]:[0])){lv=wall(k,{w:w||undefined,cl:k==='lavabop'?500:580,sc:c=>(2200-Math.min(2200,dDoor(c.O)))/1100+cen(c.e,c.u,c.w)*0.5-(wc?(c.e===wc.e?0:0.2):0)-(winOv(c.e,c.u,c.w)>0?0.6:0)});if(lv) break;}if(lv) break;}}
+  const wck=pk(['inodoro','inodoro2']),wcsc=c=>{const en=ends(c.e,c.u,c.w);if(en<180) return null;let s=Math.min(2,dDoor(c.O)/1300)-Math.min(en,900)/900;for(const q of doors){const v=[c.O[0]-q.C[0],c.O[1]-q.C[1]],f=(v[0]*q.e.n[0]+v[1]*q.e.n[1]),lat=Math.abs(v[0]*q.e.d[0]+v[1]*q.e.d[1]);if(f>0&&lat<450) s-=1.2;}if(wet) s-=Math.hypot(c.O[0]-wet.O[0],c.O[1]-wet.O[1])/3000;return s;};
+  const wc=(wck!=='inodoro'&&wall(wck,{cl:520,gap:300,sc:wcsc}))||wall('inodoro',{cl:520,gap:300,sc:c=>{const en=ends(c.e,c.u,c.w);if(en<180) return null;let s=Math.min(2,dDoor(c.O)/1300)-Math.min(en,900)/900;/* mejor que no sea lo primero que se ve al abrir */for(const q of doors){const v=[c.O[0]-q.C[0],c.O[1]-q.C[1]],f=(v[0]*q.e.n[0]+v[1]*q.e.n[1]),lat=Math.abs(v[0]*q.e.d[0]+v[1]*q.e.d[1]);if(f>0&&lat<450) s-=1.2;}if(wet) s-=Math.hypot(c.O[0]-wet.O[0],c.O[1]-wet.O[1])/3000;return s;}});
+  /* el bidé, junto al inodoro, en los baños holgados */
+  if(big&&wc&&m2>=6.5&&rnd()<0.55) wall('bide',{cl:520,gap:250,sc:c=>{const dd=Math.hypot(c.O[0]-wc.O[0],c.O[1]-wc.O[1]);if(dd>1500) return null;return 2-dd/700+(c.e===wc.e?1:0);}});
+  const LVL=big?(rnd()<0.4?['lavabo3','lavabo2','lavabo','lavabop']:m2>=8?['lavabo2','lavabo','lavabop']:['lavabo','lavabop']):[pk(['lavabop','lavaboPd']),'lavabop'];
+  let lv=null;for(const k of [...new Set(LVL)]){for(const w of (k==='lavabo'?[900,800,700,600]:k==='lavabo3'?[1400,1200,1000,800]:[0])){lv=wall(k,{w:w||undefined,cl:k==='lavabop'||k==='lavaboPd'?500:580,sc:c=>(2200-Math.min(2200,dDoor(c.O)))/1100+cen(c.e,c.u,c.w)*0.5-(wc?(c.e===wc.e?0:0.2):0)-(winOv(c.e,c.u,c.w)>0?0.6:0)});if(lv) break;}if(lv) break;}
+  /* una columna o un toallero, si queda sitio */
+  if(big&&m2>=4.5&&rnd()<0.6) wall(pk(['colban','toallero']),{cl:450,sc:c=>anyOp(c.e,c.u,c.w,80)?null:Math.min(1,dDoor(c.O)/1500)-ends(c.e,c.u,c.w)/1500});}
  else if(u==='hal'||u==='dis'){
-  let cs=null;if(m2>=5) for(const w of (m2>=14?[1200,1000,800]:[1000,800])){cs=wall('consola',{w,cl:450,sc:c=>anyOp(c.e,c.u,c.w,150)?null:cen(c.e,c.u,c.w)+(2600-Math.min(2600,dDoor(c.O)))/1300});if(cs) break;}
-  if(u==='hal'&&m2>=12) wall('banco',{cl:450,sc:c=>anyOp(c.e,c.u,c.w,150)?null:(cs&&c.e===cs.e?-1:0)+cen(c.e,c.u,c.w)*0.6+(2600-Math.min(2600,dDoor(c.O)))/2000});
+  let cs=null;if(m2>=5) cs=wtry([...new Set([pk(['consola','consola2']),'consola'])],m2>=14?[1200,1000,800]:[1000,800],{cl:450,sc:c=>anyOp(c.e,c.u,c.w,150)?null:cen(c.e,c.u,c.w)+(2600-Math.min(2600,dDoor(c.O)))/1300});
+  if(u==='hal'&&m2>=12) wtry([pk(['banco','zapatero'])],[1000,800],{cl:450,sc:c=>anyOp(c.e,c.u,c.w,150)?null:(cs&&c.e===cs.e?-1:0)+cen(c.e,c.u,c.w)*0.6+(2600-Math.min(2600,dDoor(c.O)))/2000});
+  if(u==='hal'&&m2>=7&&rnd()<0.5) corner('perchero',{cl:200,low:700,sc:c=>Math.min(1.5,(3000-Math.min(3000,dDoor(c.O)))/1500)});
   if(m2>=9||!cs) deco();if(!out.length) corner('planta',{low:700});}
  else if(u==='des'){
-  let dk=null;for(const w of [1600,1400,1200]){dk=wall('escritorio',{w,low:860,sc:c=>(winOv(c.e,c.u,c.w)>c.w*0.4?1.5:0)+cen(c.e,c.u,c.w)+Math.min(1,dDoor(c.O)/2500)});if(dk) break;}
-  for(let i=0;i<(m2>=11?2:1);i++) wall('estant',{w:m2>=10?1200:900,sc:c=>anyOp(c.e,c.u,c.w,60)?null:1-ends(c.e,c.u,c.w)/1500+(dk&&c.e===dk.e?-0.6:0)});
-  if(m2>=12) corner('sillon',{cl:400,low:700});deco();}
+  const dk=wtry([...new Set([pk(['escritorio','escritorio3']),'escritorio'])],[1600,1400,1200],{low:860,sc:c=>(winOv(c.e,c.u,c.w)>c.w*0.4?1.5:0)+cen(c.e,c.u,c.w)+Math.min(1,dDoor(c.O)/2500)});
+  const sk2=pk(['estant','libreria']);for(let i=0;i<(m2>=11?2:1);i++) wtry([...new Set([sk2,'estant'])],m2>=10?[1200,900]:[900],{sc:c=>anyOp(c.e,c.u,c.w,60)?null:1-ends(c.e,c.u,c.w)/1500+(dk&&c.e===dk.e?-0.6:0)});
+  if(m2>=12){const ak=pk(['sillon2','sillon']);corner(ak,{cl:400,low:700})||(ak!=='sillon'&&corner('sillon',{cl:400,low:700}));}deco();}
  else if(u==='lav'){
-  const a=wall('lavadora',{cl:650,sc:c=>-ends(c.e,c.u,c.w)/300+Math.min(1.5,dDoor(c.O)/1200)});
-  if(a){const ex=a.B.ex;let b=null;for(const sg of [1,-1]){b=put('secadora',[a.O[0]+ex[0]*sg*625,a.O[1]+ex[1]*sg*625],a.n,{cl:650,gap:10});if(b) break;}for(const sg of [1,-1]){const base=b&&((b.O[0]-a.O[0])*ex[0]+(b.O[1]-a.O[1])*ex[1])*sg>0?b:a;if(put('pila',[base.O[0]+ex[0]*sg*625,base.O[1]+ex[1]*sg*625],a.n,{cl:650,gap:10})) break;}}}
+  const col=rnd()<0.35,a=wall(col?'lavsec':'lavadora',{cl:650,sc:c=>-ends(c.e,c.u,c.w)/300+Math.min(1.5,dDoor(c.O)/1200)})||(col&&wall('lavadora',{cl:650,sc:c=>-ends(c.e,c.u,c.w)/300+Math.min(1.5,dDoor(c.O)/1200)}));
+  if(a&&a.k==='lavsec'){const ex=a.B.ex;for(const sg of [1,-1]){if(put('pila',[a.O[0]+ex[0]*sg*625-a.n[0]*15,a.O[1]+ex[1]*sg*625-a.n[1]*15],a.n,{cl:650,gap:10})) break;}}
+  else if(a){const ex=a.B.ex;let b=null;for(const sg of [1,-1]){b=put('secadora',[a.O[0]+ex[0]*sg*625,a.O[1]+ex[1]*sg*625],a.n,{cl:650,gap:10});if(b) break;}for(const sg of [1,-1]){const base=b&&((b.O[0]-a.O[0])*ex[0]+(b.O[1]-a.O[1])*ex[1])*sg>0?b:a;if(put('pila',[base.O[0]+ex[0]*sg*625,base.O[1]+ex[1]*sg*625],a.n,{cl:650,gap:10})) break;}}
+  if(a&&rnd()<0.5) wtry(['armlav'],[1200,900,600],{cl:650,sc:c=>anyOp(c.e,c.u,c.w,60)?null:-ends(c.e,c.u,c.w)/600});}
  return out;}
 /* amuebla la casa entera (o una dependencia: opt.at = {f,p}); conserva las piezas de las dependencias que no se tocan */
 function casaFurnish(F,opt){opt=opt||{};const RM=casaFuRooms(F);let US=F.use||[];const guess=RM.some(r=>!r.u)?casaFuGuess(F):[];
@@ -31538,7 +31980,7 @@ window.__casaAnim=CANIM;
   is_all:['Toda la casa','Tota la casa','Whole house'],is_room:['Dependencia','Dependència','Room'],is_alt:['Otra idea','Una altra idea','Another idea'],is_rotb:['Al revés','Al revés','Reverse'],is_rotb2:['Girar 90° al revés','Girar 90° al revés','Turn 90° the other way'],is_model:['Modelo','Model','Model'],is_move:['Mover 50','Moure 50','Move 50'],is_fine:['Mover 10','Moure 10','Move 10'],is_copy:['Copiar','Copiar','Copy'],is_keep:['Seguir','Continuar','Keep'],is_lv1:['Arriba','Dalt','Upstairs'],is_lv0:['Abajo','Baix','Downstairs'],is_plan:['Planta','Planta','Plan'],ik_sel:['Elegir','Triar','Pick'],ik_cat:['Catálogo','Catàleg','Catalogue'],ik_rot:['Girar 90°','Girar 90°','Turn 90°'],ik_dup:['Duplicar','Duplicar','Duplicate'],ik_flip:['Voltear','Girar de costat','Flip'],ik_model:['Otro modelo','Un altre model','Other model'],
   ik_all:['Amueblar casa','Moblar casa','Furnish house'],ik_room:['Amueblar dependencia','Moblar dependència','Furnish room'],ik_alt:['Otra propuesta','Una altra proposta','Another proposal'],ik_empty:['Vaciar','Buidar','Empty'],ik_plan:['Ver en planta','Veure en planta','Plan view'],ik_cut1:['Cortar los muros','Tallar els murs','Cut the walls'],ik_cut2:['Cortar según la vista','Tallar segons la vista','Cut by view'],is_cut1:['Cortar muros','Tallar murs','Cut walls'],is_cut2:['Según vista','Segons vista','By view'],ik_names:['Nombres','Noms','Names'],ik_walk:['Pasear','Passejar','Walk'],
   ik_lv1:['Planta alta','Planta alta','Upper floor'],ik_lv0:['Planta baja','Planta baixa','Ground floor'],ik_del:['Borrar','Esborrar','Delete'],ik_move:['Mover 50 mm','Moure 50 mm','Move 50 mm'],ik_fine:['Mover 10 mm','Moure 10 mm','Move 10 mm'],ik_ok:['Terminar','Acabar','Finish'],ik_esc:['Cancelar','Cancel·lar','Cancel'],ik_free:['Sin imán','Sense imant','No snapping'],ik_copy:['Copiar al arrastrar','Copiar en arrossegar','Copy while dragging'],ik_keep:['Seguir colocando','Continuar col·locant','Keep placing'],ik_drag:['Mover la pieza','Moure la peça','Move the piece'],o_drag:['Arrastrar','Arrossegar','Drag'],
-  fu_sofa3:['Sofá de 3 plazas','Sofà de 3 places','3-seat sofa'],fu_sofa2:['Sofá de 2 plazas','Sofà de 2 places','2-seat sofa'],fu_sillon:['Sillón','Butaca','Armchair'],fu_mcentro:['Mesa de centro','Taula de centre','Coffee table'],fu_mtv:['Mueble de TV','Moble de TV','TV unit'],fu_estant:['Estantería','Prestatgeria','Bookcase'],fu_aparador:['Aparador','Aparador','Sideboard'],
+  fu_sofaM:['Sofá modular bajo','Sofà modular baix','Low modular sofa'],fu_sofaR:['Sofá de brazos curvos','Sofà de braços corbs','Curved-arm sofa'],fu_sofa2M:['Sofá de 2 plazas con patín','Sofà de 2 places amb patí','2-seat sled-leg sofa'],fu_sofaCh:['Sofá con chaise longue','Sofà amb chaise longue','Sofa with chaise longue'],fu_sillon2:['Butaca de lectura','Butaca de lectura','Reading armchair'],fu_sillon3:['Butaca redonda giratoria','Butaca redona giratòria','Round swivel armchair'],fu_puf:['Puf','Puf','Pouf'],fu_mauxi:['Mesa auxiliar','Tauleta auxiliar','Side table'],fu_mcentroR:['Mesas de centro redondas','Taules de centre redones','Round nesting coffee tables'],fu_mcentroP:['Mesa de centro de piedra','Taula de centre de pedra','Stone coffee table'],fu_mtv2:['Mueble de TV volado con listones','Moble de TV volat amb llistons','Floating TV unit with slat panel'],fu_mtv3:['Mueble de TV de madera','Moble de TV de fusta','Wooden TV console'],fu_libreria:['Librería modular','Llibreria modular','Modular bookcase'],fu_estantE:['Estantería escalera','Prestatgeria escala','Ladder shelf'],fu_aparador2:['Aparador de listones','Aparador de llistons','Slatted sideboard'],fu_vitrina:['Vitrina','Vitrina','Display cabinet'],fu_comedorO:['Mesa ovalada (6)','Taula ovalada (6)','Oval dining table (6)'],fu_comedorB:['Mesa con banco','Taula amb banc','Dining table with bench'],fu_comedorQ:['Mesa cuadrada (4)','Taula quadrada (4)','Square dining table (4)'],fu_silla2:['Silla de carcasa','Cadira de carcassa','Shell chair'],fu_alfombraR:['Alfombra redonda','Catifa redona','Round rug'],fu_lpie2:['Lámpara trípode','Làmpada trípode','Tripod floor lamp'],fu_lpie3:['Lámpara de globo','Làmpada de globus','Globe floor lamp'],fu_planta2:['Olivo en maceta','Olivera en test','Potted olive tree'],fu_planta3:['Sansevieria','Sansevièria','Snake plant'],fu_piano:['Piano vertical','Piano vertical','Upright piano'],fu_chimenea:['Chimenea con leñero','Llar amb llenyer','Fireplace with log store'],fu_cocL2:['Cocina sin tiradores','Cuina sense tiradors','Handleless kitchen'],fu_cocL3:['Cocina con baldas abiertas','Cuina amb prestatges oberts','Kitchen with open shelves'],fu_cocB2:['Bancada sin tiradores','Bancada sense tiradors','Handleless worktop run'],fu_cocB3:['Bancada de color con pomos','Bancada de color amb poms','Coloured worktop run with knobs'],fu_isla2:['Isla con encimera en cascada','Illa amb encimera en cascada','Waterfall island'],fu_mesaR:['Mesa redonda de cocina (3)','Taula redona de cuina (3)','Round kitchen table (3)'],fu_frigo:['Frigorífico americano','Frigorífic americà','American fridge'],fu_despensa:['Columna despensa','Columna rebost','Pantry column'],fu_carrito:['Carrito auxiliar','Carret auxiliar','Kitchen trolley'],fu_cama150t:['Cama de 150 tapizada','Llit de 150 entapissat','Upholstered bed 150'],fu_cama150w:['Cama de 150 de plataforma','Llit de 150 de plataforma','Platform bed 150'],fu_cama135t:['Cama de 135 tapizada','Llit de 135 entapissat','Upholstered bed 135'],fu_cama90n:['Cama nido','Llit niu','Trundle bed'],fu_litera:['Litera','Llitera','Bunk bed'],fu_camaK:['Cama casita','Llit caseta','House bed'],fu_cuna:['Cuna','Bressol','Cot'],fu_armario2:['Armario de puertas correderas','Armari de portes corredisses','Sliding-door wardrobe'],fu_armarioA:['Vestidor abierto','Vestidor obert','Open wardrobe'],fu_sinfonier:['Sinfonier','Xifonier','Tall chest of drawers'],fu_mesillaR:['Velador','Vetlador','Round bedside table'],fu_tocador:['Tocador','Tocador','Dressing table'],fu_escritorio2:['Escritorio juvenil','Escriptori juvenil','Kids desk with shelves'],fu_escritorio3:['Escritorio de caballetes','Escriptori de cavallets','Trestle desk'],fu_juguetero:['Juguetero','Joguinera','Toy storage'],fu_baul:['Baúl','Bagul','Chest'],fu_espejoP:['Espejo de pie','Espill de peu','Floor mirror'],fu_inodoro2:['Inodoro suspendido','Vàter suspés','Wall-hung toilet'],fu_bide:['Bidé','Bidet','Bidet'],fu_lavabo3:['Lavabo sobre encimera','Lavabo sobre encimera','Countertop basin'],fu_lavaboPd:['Lavabo de pie','Lavabo de peu','Pedestal basin'],fu_ducha2:['Ducha abierta','Dutxa oberta','Walk-in shower'],fu_banera2:['Bañera exenta','Banyera exempta','Freestanding bathtub'],fu_colban:['Columna de baño','Columna de bany','Bathroom column'],fu_toallero:['Toallero escalera','Tovalloler escala','Ladder towel rail'],fu_consola2:['Consola con espejo redondo','Consola amb espill redó','Console with round mirror'],fu_zapatero:['Zapatero con cojín','Sabater amb coixí','Shoe cabinet with cushion'],fu_perchero:['Perchero','Penjador','Coat stand'],fu_lavsec:['Lavadora y secadora en columna','Llavadora i eixugadora en columna','Stacked washer and dryer'],fu_armlav:['Armario de lavadero','Armari de safareig','Utility cabinet'],fu_tumbona:['Tumbona','Gandula','Sun lounger'],fu_mesaExt:['Mesa de terraza con sillas','Taula de terrassa amb cadires','Patio table with chairs'],fu_sofa3:['Sofá de 3 plazas','Sofà de 3 places','3-seat sofa'],fu_sofa2:['Sofá de 2 plazas','Sofà de 2 places','2-seat sofa'],fu_sillon:['Sillón','Butaca','Armchair'],fu_mcentro:['Mesa de centro','Taula de centre','Coffee table'],fu_mtv:['Mueble de TV','Moble de TV','TV unit'],fu_estant:['Estantería','Prestatgeria','Bookcase'],fu_aparador:['Aparador','Aparador','Sideboard'],
   fu_comedor6:['Mesa de comedor (6)','Taula de menjador (6)','Dining table (6)'],fu_comedor4:['Mesa de comedor (4)','Taula de menjador (4)','Dining table (4)'],fu_comedorR:['Mesa redonda (4)','Taula redona (4)','Round table (4)'],fu_silla:['Silla','Cadira','Chair'],fu_alfombra:['Alfombra','Catifa','Rug'],fu_lpie:['Lámpara de pie','Làmpada de peu','Floor lamp'],fu_planta:['Planta','Planta','Plant'],
   fu_cocL:['Cocina con columna','Cuina amb columna','Kitchen with fridge'],fu_cocB:['Bancada de cocina','Bancada de cuina','Kitchen counter'],fu_isla:['Isla con taburetes','Illa amb tamborets','Island with stools'],fu_mesa2:['Mesa de cocina (2)','Taula de cuina (2)','Kitchen table (2)'],
   fu_cama150:['Cama de 150','Llit de 150','Bed 150'],fu_cama135:['Cama de 135','Llit de 135','Bed 135'],fu_cama90:['Cama de 90','Llit de 90','Bed 90'],fu_armario:['Armario','Armari','Wardrobe'],fu_comoda:['Cómoda','Calaixera','Chest of drawers'],fu_mesilla:['Mesilla','Tauleta de nit','Bedside table'],fu_escritorio:['Escritorio con silla','Escriptori amb cadira','Desk with chair'],
