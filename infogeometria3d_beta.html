@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.174.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.174.1-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.174.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.174.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.174.0', APP='infoGEOMETRIA3D';
+const VERSION='0.174.1', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -4107,7 +4107,7 @@ function rebuildModel(){window.__aoDirty=true;try{glowUpd();}catch(e){}window.__
   if(lit&&!xr){/* las caras apoyadas en el suelo no proyectan ni reciben sombra (evita el rayado sobre el plano) */
    if(__J[8].length){const gc=new THREE.BufferGeometry();gc.setAttribute('position',new THREE.Float32BufferAttribute(__J[8],3));const cm=new THREE.Mesh(gc,new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:THREE.DoubleSide}));cm.material.shadowSide=THREE.DoubleSide;cm.castShadow=true;cm.renderOrder=-50;MV.group.add(cm);}try{eshBuild();}catch(e){console.warn(e);}
    const gs=new THREE.BufferGeometry();gs.setAttribute('position',new THREE.Float32BufferAttribute(__J[9],3));gs.setAttribute('normal',new THREE.Float32BufferAttribute(__J[10],3));gs.setAttribute('lk',new THREE.Float32BufferAttribute(__J[11],1));gs.setAttribute('scl',new THREE.Float32BufferAttribute(__J[12],3));gs.setAttribute('sdk',new THREE.Float32BufferAttribute(__J[13],3));gs.setAttribute('sfk',new THREE.Float32BufferAttribute(__J[14],2));
-   const sh=new THREE.Mesh(gs,new THREE.ShadowMaterial({color:FACE_SH_COL(),opacity:1,transparent:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendSrcAlpha:THREE.OneFactor,blendDstAlpha:THREE.OneMinusSrcAlphaFactor,depthWrite:false,side:THREE.FrontSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
+   const sh=new THREE.Mesh(gs,new THREE.ShadowMaterial({color:FACE_SH_COL(),opacity:1,transparent:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendSrcAlpha:THREE.OneFactor,blendDstAlpha:THREE.OneMinusSrcAlphaFactor,depthWrite:false,side:THREE.FrontSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:0}));
    sh.material.onBeforeCompile=sd=>{if(NB.ok){sd.uniforms.uNB=NB.u;sd.vertexShader=sd.vertexShader.replace('#include <shadowmap_vertex>',THREE.ShaderChunk.shadowmap_vertex.split(NB.key).join('uNB')).replace('#include <common>','#include <common>\nuniform float uNB;');}sd.vertexShader=sd.vertexShader.replace('#include <common>','#include <common>\nattribute float lk;varying float vLk;').replace('void main() {','void main() {\n vLk=lk;');
     sd.vertexShader=sd.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 scl;attribute vec3 sdk;attribute vec2 sfk;varying vec3 vScl;varying vec3 vSdk;varying vec2 vSfk;varying vec3 vSNv;varying vec3 vSVp;').replace('#include <project_vertex>','#include <project_vertex>\n vScl=scl;vSdk=sdk;vSfk=sfk;vSNv=normalize(normalMatrix*normal);vSVp=-mvPosition.xyz;');sd.fragmentShader=sd.fragmentShader.replace('#include <common>','#include <common>\nvarying float vLk;varying vec3 vScl;varying vec3 vSdk;varying vec2 vSfk;varying vec3 vSNv;varying vec3 vSVp;').replace('gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) );','vec3 shc=color;float shA=1.0;if(vSfk.x<-2.5){shA=clamp(1.0-dot(vSdk,vec3(0.3,0.59,0.11)),0.0,1.0);shc=vec3(0.0);}else if(vSfk.x<-1.5){shA=clamp(1.0-dot(pow(vSdk,vec3(2.2)),vec3(0.3,0.59,0.11)),0.0,1.0);shc=vec3(0.0);}if(vSfk.x>=0.0){float fr=pow(1.0-clamp(dot(normalize(vSNv),normalize(vSVp)),0.0,1.0),vSfk.y);shc=vScl*pow(vSdk*(1.0-vSfk.x*fr),vec3(2.2));}gl_FragColor = vec4( shc, opacity * vLk * shA * ( 1.0 - getShadowMask() ) );');sd.vertexShader=sd.vertexShader.replace('#include <common>','#include <common>\n#include <clipping_planes_pars_vertex>').replace('#include <project_vertex>','#include <project_vertex>\n#include <clipping_planes_vertex>');sd.fragmentShader=sd.fragmentShader.replace('#include <common>','#include <common>\n#include <clipping_planes_pars_fragment>').replace('void main() {','void main() {\n#include <clipping_planes_fragment>');};sh.material.customProgramCacheKey=()=>'shcap4';
    sh.receiveShadow=true;sh.renderOrder=1;MV.group.add(sh);}
