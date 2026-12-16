@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.174.1-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.174.2-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.174.1 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.174.2 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.174.1', APP='infoGEOMETRIA3D';
+const VERSION='0.174.2', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -29953,6 +29953,26 @@ function casaStruct(R,PL,placed,extra,RG,HOL){const st=R.st||{},SX=R.sx||[],ps=s
   run(0,xs);run(1,ys);}
  return {st:{ps,vh:st.vh||300,fh:st.fh||250,sp:span},pil,vig,slab};}
 /* ---------- fase 4: plantas, terrazas, balcones y patios ---------- */
+/* resta huecos a un contorno: los que quedan dentro van de agujero; los que pisan el borde se recortan
+   (contorno y hueco ortogonales: rejilla de celdas y se vuelve a sacar el borde) */
+function casaCutHoles(l,holes){const ar=q=>{let a=0;for(let i=0;i<q.length;i++){const p=q[i],r=q[(i+1)%q.length];a+=p[0]*r[1]-r[0]*p[1];}return a/2;};
+ const onB=(p,q)=>{for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(L<1e-6) continue;const t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(L*L);if(t<-1e-6||t>1+1e-6) continue;const cx=a[0]+dx*t-p[0],cy=a[1]+dy*t-p[1];if(Math.hypot(cx,cy)<0.5) return true;}return false;};
+ const inn=[],cross=[];for(const h of holes){if(!h||h.length<3) continue;const allIn=h.every(p=>casaPip(p,l)&&!onB(p,l));const eIn=l.every(p=>!casaPip(p,h)||onB(p,h));if(allIn&&eIn) inn.push(h);else cross.push(h);}
+ const orth=q=>q.every((p,i)=>{const r=q[(i+1)%q.length];return Math.abs(p[0]-r[0])<0.5||Math.abs(p[1]-r[1])<0.5;});
+ const cr=cross.filter(h=>{let any=false;for(const p of h) if(casaPip(p,l)) any=true;for(const p of l) if(casaPip(p,h)) any=true;return any;});
+ if(!cr.length||!orth(l)||!cr.every(orth)) return [{l,h:inn}];
+ const U=v=>{const o=[];for(const x of v.sort((a,b)=>a-b)) if(!o.length||x-o[o.length-1]>0.5) o.push(x);return o;};
+ const xs=U([...l,...cr.flat()].map(p=>p[0])),ys=U([...l,...cr.flat()].map(p=>p[1])),nx=xs.length-1,ny=ys.length-1;
+ const IN=(i,j)=>{if(i<0||j<0||i>=nx||j>=ny) return false;const c=[(xs[i]+xs[i+1])/2,(ys[j]+ys[j+1])/2];return casaPip(c,l)&&!cr.some(h=>casaPip(c,h));};
+ const E=new Map(),key=p=>p[0]+','+p[1],add=(a,b)=>{const k=key(a);if(!E.has(k)) E.set(k,[]);E.get(k).push(b);};
+ for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){if(!IN(i,j)) continue;const x0=xs[i],x1=xs[i+1],y0=ys[j],y1=ys[j+1];
+  if(!IN(i,j-1)) add([x0,y0],[x1,y0]);if(!IN(i+1,j)) add([x1,y0],[x1,y1]);if(!IN(i,j+1)) add([x1,y1],[x0,y1]);if(!IN(i-1,j)) add([x0,y1],[x0,y0]);}
+ const loops=[];for(;;){let st=null;for(const [k,v] of E) if(v.length){st=k;break;}if(st==null) break;const lp=[];let k=st;let g=0;
+  while(g++<100000){const v=E.get(k);if(!v||!v.length) break;const nx2=v.shift();lp.push(k.split(',').map(Number));k=key(nx2);if(k===st) break;}
+  const o=[];for(let i=0;i<lp.length;i++){const p=lp[(i+lp.length-1)%lp.length],c=lp[i],n=lp[(i+1)%lp.length];if(Math.abs((c[0]-p[0])*(n[1]-c[1])-(c[1]-p[1])*(n[0]-c[0]))>1e-6) o.push(c);}if(o.length>2) loops.push(o);}
+ const sg=ar(l)<0?-1:1,fix=q=>sg<0?q.slice().reverse():q;const outs=loops.filter(q=>ar(q)>0),hs=loops.filter(q=>ar(q)<0);
+ const res=outs.map(q=>({l:fix(q),h:[]}));for(const h of [...hs,...inn]){let x=0,y=0;for(const p of h){x+=p[0];y+=p[1];}const c=[x/h.length,y/h.length];const r=res.find(o=>casaPip(c,o.l));if(r) r.h.push(hs.includes(h)?fix(h):h);}
+ return res.length?res:[{l,h:inn}];}
 function casaPip(p,l){let c=false;for(let i=0,j=l.length-1;i<l.length;j=i++){const a=l[i],b=l[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0]) c=!c;}return c;}
 function casaRoomAt(regs,p){let best=null,ba=1e30;for(const o of regs) for(const h of o.h){if(!casaPip(p,h)) continue;const a=Math.abs(casaAr(h));if(a<ba){ba=a;best=h;}}return best;}
 function casaAr(l){let a=0;for(let i=0;i<l.length;i++){const p=l[i],q=l[(i+1)%l.length];a+=p[0]*q[1]-q[0]*p[1];}return a/2;}
@@ -30463,7 +30483,7 @@ function casaModel(R,V,solid){V=V||CASA.ALL;const mm=new Model(),LV=casaLev(R),M
  if(v0&&eff(0).sol!==0&&LV.f0.outs.length){ZO=0;{const HS=[];for(const o of LV.f0.regs) for(const h of o.h) if(h&&h.length>2) HS.push(casaSimp(h));for(const l0 of LV.f0.outs){const l=casaSimp(l0),hs=HS.filter(h=>{let x=0,y=0;for(const p of h){x+=p[0];y+=p[1];}return casaPip([x/h.length,y/h.length],l);});F(l.map(p=>[p[0],p[1],-1]),[0,0,1],hs.map(h=>h.map(p=>[p[0],p[1],-1])),MT.conc);F(l.map(p=>[p[0],p[1],-250]),[0,0,-1],null,MT.conc);for(let i=0;i<l.length;i++){const p=l[i],p2=l[(i+1)%l.length],ex=p2[0]-p[0],ey=p2[1]-p[1],el=Math.hypot(ex,ey);if(el<0.02) continue;F([[p[0],p[1],-250],[p2[0],p2[1],-250],[p2[0],p2[1],-1],[p[0],p[1],-1]],[ey/el,-ex/el,0],null,MT.conc);}}}for(const o of LV.f0.regs) for(const h of o.h){if(LV.pat.some(q=>q.src===h)) continue;prism({l:h.slice().reverse(),h:[]},0.5,6,FLM||MT.floor);}}
  /* con pavimento elegido, también en la planta alta: sobre el forjado, dejando el hueco de la escalera */
  if(FLM&&v1&&LV.f1&&eff(0).forj!==0){ZO=LV.f1.z;const HOL=(LV.sc||[]).map(q=>q.hole).filter(q=>q&&q.length>2);for(const o of LV.f1.regs) for(const h of o.h){if(!h||h.length<3) continue;let c0=null;try{c0=casaInPt(h);}catch(e){}if(c0&&(LV.pat||[]).some(q=>casaPip(c0,q))) continue;
-   const hs=HOL.filter(q=>{let x=0,y=0;for(const p of q){x+=p[0];y+=p[1];}return casaPip([x/q.length,y/q.length],h);});try{prism({l:h.slice().reverse(),h:hs},0.5,6,FLM);}catch(e){console.warn(e);}}}
+   const hs=HOL.filter(q=>{let x=0,y=0;for(const p of q){x+=p[0];y+=p[1];}return casaPip([x/q.length,y/q.length],h);});try{for(const o of casaCutHoles(h.slice().reverse(),HOL.filter(q=>q.some(p=>casaPip(p,h))||hs.includes(q)||h.some(p=>casaPip(p,q))))) prism(o,0.5,6,FLM);}catch(e){console.warn(e);}}}
  if(R.st&&R.st.on){if(v0) strc(LV.f0,!!LV.f1);if(v1) strc(LV.f1,false);}
  /* barandillas: una tira continua por cada tramo, con las esquinas a inglete */
  const rail=(lp,fl,ty,bh,z0)=>{const m=lp.length;if(m<3||!fl||!fl.some(x=>x)) return;
