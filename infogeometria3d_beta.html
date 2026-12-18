@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.177.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.178.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.177.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.178.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.177.0', APP='infoGEOMETRIA3D';
+const VERSION='0.178.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -32238,168 +32238,78 @@ window.__casaAnim=CANIM;
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 
-/* ===================== v0.177 · PANEL ARQUITECTURA: pestañas Casa | Interiorismo y guía paso a paso =====================
-   La bandeja repite, ordenado como se construye, todo lo que hace la barra flotante (los mismos botones: se copian de la barra
-   y llaman a las mismas órdenes, así nunca se desincronizan), con palabras y un esquema fijo por paso. La barra se puede ocultar. */
+/* ===================== v0.178 · PANEL ARQUITECTURA (abierto también al alumno) =====================
+   El panel solo enseña dos accesos grandes: Casa e Interiorismo. Todo se hace con la barra flotante, que siempre está fuera.
+   «Casa por semilla» lleva candado: cerrado por defecto para el alumno, para que dibuje su casa él mismo. */
 (()=>{
 Object.assign(L,{
- ap_tab_casa:['Casa','Casa','House'],ap_tab_int:['Interiorismo','Interiorisme','Interior design'],
- ap_bar_on:['Barra flotante: visible','Barra flotant: visible','Floating bar: visible'],ap_bar_off:['Barra flotante: oculta','Barra flotant: oculta','Floating bar: hidden'],
- ap_bar_tt:['Muestra u oculta la barra de herramientas flotante. Todo lo que hace está también aquí, en este panel.','Mostra o amaga la barra d\'eines flotant. Tot el que fa està també ací, en aquest panell.','Shows or hides the floating toolbar. Everything it does is also here, in this panel.'],
- ap_now:['Ahora mismo','Ara mateix','Right now'],ap_gen:['Siempre a mano','Sempre a mà','Always at hand'],
- ap_open_casa:['Abrir la herramienta Casa','Obrir l\'eina Casa','Open the House tool'],ap_open_int:['Abrir Interiorismo','Obrir Interiorisme','Open Interior design'],
- ap_off:['Abre la herramienta para usar los botones de cada paso.','Obri l\'eina per a usar els botons de cada pas.','Open the tool to use the buttons of each step.'],
- ap_c1:['Empieza: genera una casa o dibújala','Comença: genera una casa o dibuixa-la','Start: generate a house or draw it'],
- ap_c1d:['Con la semilla sale una vivienda completa al azar (dado = otra). Si prefieres hacerla tú, salta al paso 2.','Amb la llavor ix un habitatge complet a l\'atzar (dau = un altre). Si prefereixes fer-lo tu, salta al pas 2.','The seed makes a complete house at random (dice = another one). If you prefer to draw it yourself, go to step 2.'],
- ap_c2:['Planta: los muros exteriores','Planta: els murs exteriors','Floor plan: the outer walls'],
- ap_c2d:['Dibuja el contorno con Muro (clic en cada esquina) o con Planta rectangular (dos esquinas). Predominan las direcciones roja y verde. Con Planta alta se trabaja el piso de arriba.','Dibuixa el contorn amb Mur (clic en cada cantó) o amb Planta rectangular (dos cantons). Predominen les direccions roja i verda. Amb Planta alta es treballa el pis de dalt.','Draw the outline with Wall (click at each corner) or Rectangular plan (two corners). Red and green directions prevail. Upper floor works on the storey above.'],
- ap_c3:['Reparte las estancias con tabiques','Reparteix les estances amb envans','Split the rooms with partitions'],
- ap_c3d:['Un tabique va de muro a muro (recto, en L o en U). Cada dependencia que se cierra muestra su superficie.','Un envà va de mur a mur (recte, en L o en U). Cada dependència que es tanca mostra la seua superfície.','A partition goes from wall to wall (straight, L or U). Each closed room shows its area.'],
- ap_c4:['Puertas y ventanas','Portes i finestres','Doors and windows'],
- ap_c4d:['Clic en cualquier punto de un muro: el hueco se ve antes de colocarlo. Luego se estira, se abre y se cierra con sus tiradores.','Clic en qualsevol punt d\'un mur: el buit es veu abans de col·locar-lo. Després s\'estira, s\'obri i es tanca amb els seus tiradors.','Click anywhere on a wall: the opening shows before placing it. Then stretch, open and close it with its handles.'],
- ap_c5:['Estructura: pilares, vigas y forjados','Estructura: pilars, bigues i forjats','Structure: columns, beams and slabs'],
- ap_c5d:['Los pilares salen solos en los encuentros de muros; las vigas los unen y el forjado cierra cada planta.','Els pilars ixen sols en les trobades de murs; les bigues els uneixen i el forjat tanca cada planta.','Columns appear by themselves where walls meet; beams join them and the slab closes each floor.'],
- ap_c6:['Escalera','Escala','Staircase'],
- ap_c6d:['De un tramo, en L, en U o de caracol, con pasamanos. Abre el hueco en el forjado de arriba.','D\'un tram, en L, en U o de caragol, amb passamans. Obri el buit en el forjat de dalt.','Straight, L, U or spiral, with handrail. It opens the hole in the slab above.'],
- ap_c7:['Cubierta','Coberta','Roof'],
- ap_c7d:['Inclinada con teja (una, dos o cuatro aguas, misma pendiente en todos los aleros) o plana con peto.','Inclinada amb teula (una, dues o quatre aigües, mateix pendent en tots els ràfecs) o plana amb ampit.','Pitched with tiles (one, two or four slopes, same pitch on every eave) or flat with parapet.'],
- ap_c8:['Fachada','Façana','Façade'],
- ap_c8d:['Acabado de los muros (cara vista, piedra, pintura…), zócalo y muro de parcela.','Acabat dels murs (cara vista, pedra, pintura…), sòcol i mur de parcel·la.','Wall finish (face brick, stone, paint…), plinth and plot wall.'],
- ap_c9:['Balcones, terraza y patio','Balcons, terrassa i pati','Balconies, terrace and courtyard'],
- ap_c9d:['Balcón volado en la planta alta, barandilla de la terraza (vidrio, balaustrada…) y patio de luces.','Balcó volat en la planta alta, barana de la terrassa (vidre, balustrada…) i pati de llums.','Cantilevered balcony upstairs, terrace railing (glass, balusters…) and light well.'],
- ap_c10:['Revisa la vivienda','Revisa l\'habitatge','Check the house'],
- ap_c10d:['Señala las estancias sin puerta, sin ventana o sin ventilación y propone el arreglo.','Assenyala les estances sense porta, sense finestra o sense ventilació i proposa l\'arranjament.','Marks rooms with no door, no window or no ventilation and proposes the fix.'],
- ap_c11:['Plano y terminar','Plànol i acabar','Drawing and finish'],
- ap_c11d:['Saca el plano en PDF. Con Terminar, la casa pasa a ser geometría normal del modelo.','Trau el plànol en PDF. Amb Acabar, la casa passa a ser geometria normal del model.','Export the drawing as PDF. Finish turns the house into normal model geometry.'],
- ap_i1:['Amuebla la casa','Mobla la casa','Furnish the house'],
- ap_i1d:['Toda la casa de una vez o solo la dependencia elegida. «Otra idea» cambia la propuesta; «Vaciar» lo quita todo.','Tota la casa d\'una vegada o només la dependència triada. «Una altra idea» canvia la proposta; «Buidar» ho lleva tot.','The whole house at once or just the chosen room. «Another idea» changes the proposal; «Empty» removes everything.'],
- ap_i2:['Elige el estilo','Tria l\'estil','Choose the style'],
- ap_i2d:['Cambia colores y materiales de todos los muebles a la vez.','Canvia colors i materials de tots els mobles alhora.','Changes the colours and materials of all the furniture at once.'],
- ap_i3:['Retoca las piezas','Retoca les peces','Adjust the pieces'],
- ap_i3d:['Selecciona y arrastra: las piezas se arriman solas a la pared. Añade otras del catálogo, duplica o borra.','Selecciona i arrossega: les peces s\'arrimen soles a la paret. Afig-ne d\'altres del catàleg, duplica o esborra.','Select and drag: pieces snap to the wall by themselves. Add others from the catalogue, duplicate or delete.'],
- ap_i4:['Suelos y paredes','Terres i parets','Floors and walls'],
- ap_i4d:['Pavimento para toda la casa y pintura suave por estancias. El interiorismo es combinar colores y texturas.','Paviment per a tota la casa i pintura suau per estances. L\'interiorisme és combinar colors i textures.','Flooring for the whole house and soft paint per room. Interior design is combining colours and textures.'],
- ap_i5:['Mira el resultado','Mira el resultat','Look at the result'],
- ap_i5d:['Vista en planta, muros cortados a media altura (todos o según la vista) y nombres de las estancias.','Vista en planta, murs tallats a mitja altura (tots o segons la vista) i noms de les estances.','Plan view, walls cut at mid height (all of them or by view) and room names.'],
- ap_i6:['Terminar','Acabar','Finish'],
- ap_i6d:['Intro deja los muebles como geometría del modelo; Esc sale sin cambiar nada.','Intro deixa els mobles com a geometria del model; Esc ix sense canviar res.','Enter leaves the furniture as model geometry; Esc leaves without changes.'],
- ap_conv:['Convertir en geometría','Convertir en geometria','Convert to geometry'],ap_lv0:['Planta baja','Planta baixa','Ground floor'],ap_lv1:['Planta alta','Planta alta','Upper floor'],ap_lvx:['Quitar la planta alta','Llevar la planta alta','Remove the upper floor']
+ ap_sub:['Diseña una vivienda y amuéblala','Dissenya un habitatge i mobla\'l','Design a house and furnish it'],
+ ap_casa:['Casa','Casa','House'],ap_int:['Interiorismo','Interiorisme','Interior design'],
+ ap_casa_d:['Muros, tabiques, puertas, ventanas, estructura, escalera y cubierta','Murs, envans, portes, finestres, estructura, escala i coberta','Walls, partitions, doors, windows, structure, stairs and roof'],
+ ap_int_d:['Muebles, estilo, suelos y pintura de tu casa','Mobles, estil, terres i pintura de la teua casa','Furniture, style, floors and paint for your house'],
+ ap_casa_tt:['<b>Casa</b><br>Abre la herramienta Casa: su barra aparece arriba, en el área gráfica.','<b>Casa</b><br>Obri l\'eina Casa: la seua barra apareix dalt, en l\'àrea gràfica.','<b>House</b><br>Opens the House tool: its bar appears at the top of the drawing area.'],
+ ap_int_tt:['<b>Interiorismo</b><br>Abre Interiorismo para amueblar la casa: su barra aparece arriba, en el área gráfica.','<b>Interiorisme</b><br>Obri Interiorisme per a moblar la casa: la seua barra apareix dalt, en l\'àrea gràfica.','<b>Interior design</b><br>Opens Interior design to furnish the house: its bar appears at the top of the drawing area.'],
+ ap_act:['Abierta','Oberta','Open'],
+ sd_lk_stu:['La casa por semilla está cerrada: dibuja tu casa paso a paso con los muros.','La casa per llavor està tancada: dibuixa la teua casa pas a pas amb els murs.','House from a seed is closed: draw your house step by step with the walls.'],
+ sd_lk_on:['<b>Casa por semilla: bloqueada</b><br>Los alumnos ven el botón, pero no pueden generar casas.<br>Clic para abrirla','<b>Casa per llavor: bloquejada</b><br>L\'alumnat veu el botó, però no pot generar cases.<br>Clic per a obrir-la','<b>House from a seed: locked</b><br>Students see the button but cannot generate houses.<br>Click to open it'],
+ sd_lk_off:['<b>Casa por semilla: abierta</b><br>Los alumnos pueden generar casas.<br>Clic para bloquearla','<b>Casa per llavor: oberta</b><br>L\'alumnat pot generar cases.<br>Clic per a bloquejar-la','<b>House from a seed: open</b><br>Students can generate houses.<br>Click to lock it']
 });
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-/* ---------- esquemas fijos (no editables): planta o alzado muy sencillos ---------- */
-const F='fill="none" stroke="#a3a3a0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"',A='fill="none" stroke="#ff9127" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"',AF='fill="#ff9127" fill-opacity=".22" stroke="#ff9127" stroke-width="1.6"',W='fill="#5a5a57" stroke="#a3a3a0" stroke-width="1"';
-const SV=x=>`<svg viewBox="0 0 120 56" aria-hidden="true">${x}</svg>`;
-const FIG={
- c1:SV(`<rect x="10" y="14" width="26" height="26" rx="5" ${A}/><circle cx="17" cy="21" r="2" fill="#ff9127"/><circle cx="29" cy="33" r="2" fill="#ff9127"/><circle cx="23" cy="27" r="2" fill="#ff9127"/><path d="M44 27h14m-4-4 4 4-4 4" ${F}/><path d="M66 30 86 14l20 16" ${F}/><path d="M70 27v19h32V27" ${F}/><rect x="76" y="34" width="6" height="12" ${F}/><rect x="88" y="33" width="8" height="6" ${F}/>`),
- c2:SV(`<path d="M18 8h84v40H18z" fill="none" stroke="#a3a3a0" stroke-width="7"/><path d="M18 8h84v40H18z" ${A} stroke-dasharray="0"/><circle cx="18" cy="8" r="3" fill="#ff9127"/><circle cx="102" cy="8" r="3" fill="#ff9127"/><circle cx="102" cy="48" r="3" fill="#ff9127"/><circle cx="18" cy="48" r="3" fill="#ff9127"/><path d="M8 52h8M8 52v-8" stroke="#e5493f" stroke-width="1.6"/><path d="M8 52v-8" stroke="#45b864" stroke-width="1.6"/>`),
- c3:SV(`<path d="M18 8h84v40H18z" fill="none" stroke="#a3a3a0" stroke-width="5"/><path d="M58 8v40M58 28h44" ${A} stroke-width="3"/><text x="36" y="31" font-size="8" fill="#a3a3a0" text-anchor="middle" font-family="system-ui">12 m²</text><text x="80" y="21" font-size="7" fill="#a3a3a0" text-anchor="middle" font-family="system-ui">8 m²</text><text x="80" y="42" font-size="7" fill="#a3a3a0" text-anchor="middle" font-family="system-ui">7 m²</text>`),
- c4:SV(`<path d="M10 20h100M10 30h100" ${F}/><path d="M28 20v10M44 20v10" stroke="#1a1a18" stroke-width="2.4"/><path d="M28 20h16" stroke="#1a1a18" stroke-width="3"/><path d="M28 30v-0M44 30A16 16 0 0 0 28 14" ${A}/><path d="M28 30V14" ${A}/><rect x="66" y="20" width="26" height="10" fill="#1a1a18"/><path d="M66 23.5h26M66 26.5h26" stroke="#7db9e8" stroke-width="1.4"/><path d="M66 20v10M92 20v10" ${A}/>`),
- c5:SV(`<path d="M14 46V18h92v28" ${F}/><rect x="11" y="15" width="6" height="34" ${W}/><rect x="57" y="15" width="6" height="34" ${W}/><rect x="103" y="15" width="6" height="34" ${W}/><rect x="8" y="10" width="104" height="6" ${AF}/><path d="M8 50h104" ${F}/>`),
- c6:SV(`<path d="M20 48h14v-7h14v-7h14v-7h14v-7h14v-7h14" ${A}/><path d="M20 48h84V13" ${F}/><path d="M28 36 98 6" stroke="#a3a3a0" stroke-width="1.2" stroke-dasharray="3 2"/>`),
- c7:SV(`<path d="M8 30 60 6l52 24" ${A}/><path d="M16 27v23h88V27" ${F}/><path d="M18 26 60 7l42 19" stroke="#a3a3a0" stroke-width="1" stroke-dasharray="2 2" fill="none"/><path d="M4 32 8 30M116 32l-4-2" ${A}/>`),
- c8:SV(`<rect x="14" y="8" width="92" height="42" ${F}/>${[12,18,24,30,36,42].map((y,i)=>`<path d="M14 ${y+8}h92" stroke="#5a5a57" stroke-width=".9"/>`+Array.from({length:8},(_,k)=>`<path d="M${14+k*12+(i%2?6:0)} ${y+2}v6" stroke="#5a5a57" stroke-width=".9"/>`).join('')).join('')}<rect x="14" y="40" width="92" height="10" ${AF}/><rect x="48" y="16" width="22" height="16" fill="#1a1a18" stroke="#a3a3a0" stroke-width="1"/>`),
- c9:SV(`<path d="M14 50V8h56v42" ${F}/><rect x="70" y="26" width="34" height="4" ${AF}/><path d="M72 26v-12M80 26v-12M88 26v-12M96 26v-12M102 26v-12M70 14h34" ${A} stroke-width="1.6"/><rect x="30" y="12" width="20" height="14" fill="#1a1a18" stroke="#a3a3a0" stroke-width="1"/>`),
- c10:SV(`<path d="M18 8h84v40H18z" fill="none" stroke="#a3a3a0" stroke-width="4"/><path d="M60 8v40" stroke="#a3a3a0" stroke-width="3"/><rect x="62" y="10" width="38" height="36" fill="#e5493f" fill-opacity=".18"/><path d="M28 28l8 8 14-16" ${A} stroke-width="3"/><text x="81" y="32" font-size="12" fill="#e5493f" text-anchor="middle" font-family="system-ui" font-weight="800">!</text>`),
- c11:SV(`<rect x="16" y="6" width="88" height="46" ${F}/><rect x="76" y="40" width="28" height="12" ${AF}/><path d="M24 14h40v26H24z" ${F}/><path d="M44 14v26M24 26h20" stroke="#5a5a57" stroke-width="1.2"/>`),
- i1:SV(`<path d="M14 8h92v40H14z" fill="none" stroke="#a3a3a0" stroke-width="3"/><rect x="20" y="14" width="30" height="10" rx="3" ${AF}/><rect x="26" y="30" width="18" height="12" rx="2" fill="none" stroke="#a3a3a0" stroke-width="1.4"/><rect x="72" y="14" width="26" height="20" rx="2" ${AF}/><rect x="72" y="14" width="26" height="6" rx="2" fill="#ff9127" fill-opacity=".45"/><circle cx="96" cy="42" r="3.5" fill="none" stroke="#a3a3a0" stroke-width="1.4"/>`),
- i2:SV(`${['#d9cbb4','#8c6a4f','#4a4f57','#c9d2c4'].map((c,i)=>`<rect x="${12+i*26}" y="14" width="20" height="28" rx="4" fill="${c}" stroke="${i===1?'#ff9127':'#3e3e3d'}" stroke-width="${i===1?2.4:1}"/>`).join('')}`),
- i3:SV(`<rect x="38" y="18" width="40" height="22" rx="3" ${AF}/><path d="M86 14a20 20 0 0 1 0 28" ${A}/><path d="M86 42l-4-1 3-3" ${A}/><path d="M20 48h80" ${F}/><path d="M20 10v38" ${F}/><path d="M30 29h6m-3-3 3 3-3 3" ${A}/>`),
- i4:SV(`<path d="M10 50 34 30h76L86 50z" fill="#c4a27a" fill-opacity=".35" stroke="#a3a3a0" stroke-width="1.2"/>${[38,52,66,80,94].map(x=>`<path d="M${x} 30 ${x-24} 50" stroke="#8c6a4f" stroke-width=".8"/>`).join('')}<path d="M34 30V6h76v24" fill="#e8c9b8" fill-opacity=".35" stroke="#a3a3a0" stroke-width="1.2"/><rect x="88" y="10" width="14" height="10" rx="2" fill="#e8c9b8" stroke="#ff9127" stroke-width="1.6"/>`),
- i5:SV(`<path d="M14 40 40 26h66L80 40z" fill="none" stroke="#a3a3a0" stroke-width="1.4"/><path d="M40 26v-6h66v6M14 40v-6l26-14" fill="#5a5a57" fill-opacity=".5" stroke="#a3a3a0" stroke-width="1.2"/><path d="M14 34 40 20" ${A}/><path d="M40 20h66" ${A}/><rect x="50" y="29" width="16" height="6" rx="2" ${AF}/>`),
- i6:SV(`<rect x="40" y="10" width="40" height="36" rx="8" ${AF}/><path d="M50 28l7 7 14-14" ${A} stroke-width="3"/>`)
+/* lo de la v0.177 se deshace: la barra flotante ya no se puede ocultar */
+try{if(S.arqBarHide){delete S.arqBarHide;saveS();}}catch(e){}document.body.classList.remove('apbh');
+/* ---------- iconos grandes, cuadrados y sintéticos ---------- */
+const IC={
+ casa:`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="54" width="56" height="3" rx="1.5" fill="#5a5a57"/><rect x="41" y="10" width="7" height="13" rx="1" fill="#c96a12"/><rect x="12" y="28" width="40" height="27" rx="1.5" fill="#3b3b39" stroke="#d6d6d2" stroke-width="2"/><path d="M7 30.5 32 9l25 21.5z" fill="#ff9127" stroke="#ffb066" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 30.5h38" stroke="#b45f10" stroke-width="2"/><rect x="27" y="38" width="10" height="17" rx="1.2" fill="#ff9127"/><circle cx="34.4" cy="47" r="1.1" fill="#3b3b39"/><rect x="16" y="35" width="8" height="8" rx="1" fill="#7db9e8"/><rect x="40" y="35" width="8" height="8" rx="1" fill="#7db9e8"/><path d="M20 35v8M16 39h8M44 35v8M40 39h8" stroke="#3b3b39" stroke-width="1.4"/></svg>`,
+ int:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M5 57 16 44h32l11 13z" fill="#8c6a4f"/><path d="M14 57l6-13M24 57l3-13M34 57l1-13M44 57l-1-13M54 57l-6-13" stroke="#6e5240" stroke-width="1.1"/><rect x="16" y="8" width="32" height="36" fill="#3b3b39"/><path d="M5 5l11 3v36L5 57zM59 5l-11 3v36l11 13z" fill="#2e2e2c"/><path d="M16 8h32v36H16zM5 5l11 3M59 5l-11 3M5 57l11-13M59 57l-11-13" fill="none" stroke="#d6d6d2" stroke-width="1.8" stroke-linejoin="round"/><rect x="25" y="14" width="14" height="11" rx="1" fill="#7db9e8" stroke="#d6d6d2" stroke-width="1.4"/><path d="M32 14v11" stroke="#3b3b39" stroke-width="1.2"/><rect x="20" y="40" width="24" height="9" rx="3" fill="#ff9127"/><rect x="21" y="35" width="22" height="7" rx="3" fill="#ffb066"/><rect x="18" y="38" width="4" height="11" rx="2" fill="#e07d18"/><rect x="42" y="38" width="4" height="11" rx="2" fill="#e07d18"/><path d="M53 49V31" stroke="#d6d6d2" stroke-width="1.6"/><path d="M49.5 31h7l-1.8-6h-3.4z" fill="#ffd8a8"/><path d="M50 49h6" stroke="#d6d6d2" stroke-width="1.6" stroke-linecap="round"/></svg>`
 };
-/* ---------- pasos: grupos de la barra que se repiten en cada uno ---------- */
-const STEPS={
- casa:{gen:['cg_main','cg_floor'],st:[['c1','ap_c1','ap_c1d',['cg_gen']],['c2','ap_c2','ap_c2d',['cg_walls']],['c3','ap_c3','ap_c3d',['cg_tabs']],['c4','ap_c4','ap_c4d',['cg_doors','cg_wins']],['c5','ap_c5','ap_c5d',['cg_struct']],['c6','ap_c6','ap_c6d',['cg_stair']],['c7','ap_c7','ap_c7d',['cg_roof']],['c8','ap_c8','ap_c8d',['cg_fa']],['c9','ap_c9','ap_c9d',['cg_out']],['c10','ap_c10','ap_c10d',['cg_chk']],['c11','ap_c11','ap_c11d',['cg_plan','cg_end']]]},
- interior:{gen:['ig_floor'],st:[['i1','ap_i1','ap_i1d',['ig_auto']],['i2','ap_i2','ap_i2d',['ig_style']],['i3','ap_i3','ap_i3d',['ig_main']],['i4','ap_i4','ap_i4d',['ig_fin']],['i5','ap_i5','ap_i5d',['ig_view']],['i6','ap_i6','ap_i6d',['ig_end']]]}};
-/* etiquetas con palabras para cada botón (si no hay, la negrita de su leyenda) */
-const LBc={sel:'casa_sel',wall:'casa_wall',tab:'casa_tab',rect:'casa_rect',door:'casa_door',win:'casa_win',plan:'casa_plan',lay:'casa_lay',balc:'casa_balc',patio:'casa_patio',tz:'casa_tz',stair:'casa_stair',rf:'casa_rf',st:'casa_st',stx:'casa_stx',fo:'casa_fo',chk:'casa_chk',ed:'casa_ed',gopen:'casa_gen',pdf:'casa_pdf',info:'casa_info',par:'casa_par',fa:'casa_fa',flip:'casa_flip',del:'casa_del',ok:'casa_ok',esc:'casa_cancel',conv:'ap_conv',lv0:'ap_lv0',lv1:'ap_lv1',lvx:'ap_lvx'};
-const LBi={sel:'ik_sel',cat:'ik_cat',dup:'ik_dup',del:'ik_del',lv0:'ap_lv0',lv1:'ap_lv1',all:'is_all',room:'is_room',alt:'is_alt',empty:'ik_empty',floor:'ik_floor',paint:'ik_paint',finrnd:'is_finrnd',plan:'is_plan',cut1:'is_cut1',cut2:'is_cut2',names:'ik_names',ok:'ik_ok',esc:'ik_esc'};
-const CFG={casa:{bar:'casaBar',at:'ca',fld:'cf',LB:LBc,tool:'casa'},interior:{bar:'intBar',at:'ia',fld:'if',LB:LBi,tool:'interior'}};
-const tab=()=>S.arqTab==='interior'?'interior':'casa';
-const tipOf=b=>{const d=document.createElement('div');d.innerHTML=b.dataset.tipText||'';return d;};
-const keyOf=b=>{const m=/<b>([^<]{1,12})<\/b><\/span>\s*$/.exec(b.dataset.tipText||'');return m?m[1]:'';};
-const lblOf=(b,k,a)=>{const c=CFG[k],key=c.LB[a];if(key&&L[key]) return t(key);const d=tipOf(b),bb=d.querySelector('b');let s=(bb?bb.textContent:d.textContent)||'';s=s.split(/[.:·]/)[0].trim();return s.length>34?s.slice(0,33)+'…':s;};
-const grpMap=(bar,keys)=>{const M={};if(!bar) return M;const rows=bar.querySelectorAll('.pbrow');const row=rows.length?rows[0]:bar;for(const g of row.querySelectorAll('.cg')){const l=(g.querySelector('.cgl')||{}).textContent||'';const k=keys.find(q=>t(q)===l);if(k) M[k]=g;}return M;};
-const ALLK={casa:['cg_main','cg_floor','cg_walls','cg_tabs','cg_doors','cg_wins','cg_struct','cg_fa','cg_roof','cg_out','cg_stair','cg_chk','cg_gen','cg_plan','cg_end'],interior:['ig_main','ig_floor','ig_auto','ig_style','ig_fin','ig_view','ig_end']};
-/* botones de un grupo de la barra, con palabras */
-const btns=(k,g)=>{if(!g) return '';const c=CFG[k];let h='';for(const b of g.querySelectorAll('.cgb>button')){const a=b.dataset[c.at];if(!a) continue;const sw=b.classList.contains('sw');const lab=lblOf(b,k,a),ky=keyOf(b);
-  if(sw){h+=`<button class="apb sw${b.classList.contains('on')?' on':''}"${b.disabled?' disabled':''} data-apa="${k}|${esc(a)}" data-tip-text="${esc(b.dataset.tipText||'')}">${b.innerHTML}<span>${esc(lab)}</span></button>`;continue;}
-  h+=`<button class="apb${b.classList.contains('on')?' on':''}"${b.disabled?' disabled':''} data-apa="${k}|${esc(a)}" data-tip-text="${esc(b.dataset.tipText||'')}"><i>${b.innerHTML}</i><span>${esc(lab)}</span>${ky?`<kbd>${esc(ky)}</kbd>`:''}</button>`;}
- return h;};
-/* fila 2 de la barra (opciones de lo que está activo), tal cual */
-const nowHTML=(k,bar)=>{if(!bar) return '';const rows=bar.querySelectorAll('.pbrow');if(rows.length<2) return '';const r=rows[1];const hint=r.querySelector('.hint');if(hint&&!r.querySelector('.cg')) return `<div class="apnow"><div class="aplab">${t('ap_now')}</div><p class="aphint">${hint.innerHTML}</p></div>`;
- const c=CFG[k];let h='';for(const g of r.querySelectorAll('.cg')){const l=(g.querySelector('.cgl')||{}).textContent||'';const inner=g.querySelector('.cgb').cloneNode(true);for(const b of inner.querySelectorAll('button')){const a=b.dataset[c.at];b.removeAttribute('data-'+c.at);if(a!=null) b.dataset.apa=k+'|'+a;b.classList.add('apq');}for(const el of inner.querySelectorAll('input')){const f=el.dataset[c.fld];el.removeAttribute('data-'+c.fld);el.dataset.apf=k+'|'+f;el.removeAttribute('id');}for(const el of inner.querySelectorAll('select')){el.dataset.aps=k+'|'+(el.dataset.isel||'');el.removeAttribute('data-isel');}
-  h+=`<div class="apng"><div class="apngl">${esc(l)}</div><div class="apngb">${inner.innerHTML}</div></div>`;}
- return h?`<div class="apnow"><div class="aplab">${t('ap_now')}</div>${h}</div>`:'';};
-const guideHTML=()=>{const k=tab(),c=CFG[k],bar=document.getElementById(c.bar),on=App.tool===c.tool,M=grpMap(bar,ALLK[k]),D=STEPS[k],hb=!!S.arqBarHide;
- let h=`<div class="aptabs">${['casa','interior'].map(q=>`<button class="aptab${q===k?' on':''}" data-aptab="${q}" data-tip-text="${esc('<b>'+t(q==='casa'?'ap_tab_casa':'ap_tab_int')+'</b>')}"><svg viewBox="0 0 24 24">${CAR_IC[q]||''}</svg><span>${t(q==='casa'?'ap_tab_casa':'ap_tab_int')}</span></button>`).join('')}</div>`;
- h+=`<button class="apbart${hb?'':' on'}" data-apbar="1" data-tip-text="${esc(t('ap_bar_tt'))}"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="1.6"/><path d="M6 15h12M6 19h8"/></svg><span>${t(hb?'ap_bar_off':'ap_bar_on')}</span><i class="sw${hb?'':' on'}"></i></button>`;
- if(!on||!bar) h+=`<button class="apopen" data-aptab="${k}" data-tip-text="${esc(t(k==='casa'?'ap_open_casa':'ap_open_int'))}"><svg viewBox="0 0 24 24">${CAR_IC[k]||''}</svg><span>${t(k==='casa'?'ap_open_casa':'ap_open_int')}</span></button><p class="aphint">${t('ap_off')}</p>`;
- else{h+=nowHTML(k,bar);const gb=D.gen.map(g=>btns(k,M[g])).join('');if(gb) h+=`<div class="apgen"><div class="aplab">${t('ap_gen')}</div><div class="apbs">${gb}</div></div>`;}
- h+=`<div class="apsteps">${D.st.map((s,i)=>`<section class="apst"><div class="aph"><span class="apn">${i+1}</span><b>${t(s[1])}</b></div><div class="apfig">${FIG[s[0]]||''}</div><p>${t(s[2])}</p>${on&&bar?s[3].map(g=>{const x=btns(k,M[g]);return x?`<div class="apbs${x.includes('apb sw')?' apsw':''}">${x}</div>`:'';}).join(''):''}</section>`).join('')}</div>`;
- return `<div class="apan" data-k="${k}">${h}</div>`;};
-/* el panel de Arquitectura: sin tarjetas ni «Cómo se usa»/«Teclas»; las pestañas y la guía */
-{const _ch=carHTML;carHTML=function(id){let h=_ch.apply(this,arguments);try{if(id==='arq'&&carEsp('arq')==='mod'){const tp=document.createElement('template');tp.innerHTML=h;const R=tp.content.querySelector('[data-car-root="arq"]')||tp.content.firstElementChild;if(R){for(const s of R.querySelectorAll(':scope > .carlab, :scope > .carcards, :scope > .casapanel, :scope > .intpanel')) s.remove();const w=document.createElement('div');w.className='apwrap';w.innerHTML=guideHTML();R.appendChild(w);h=tp.innerHTML;}}}catch(e){console.warn(e);}return h;};}
-/* refresco: los botones siguen a la barra (encendidos, apagados) sin rehacer el panel entero */
-let sig='';const up=(force)=>{try{const w=document.querySelector('#tray [data-car-root="arq"] .apwrap');if(!w) return;const k=tab(),c=CFG[k],bar=document.getElementById(c.bar);const ae=document.activeElement;if(ae&&w.contains(ae)&&ae.matches('input,select')) return;
-  const s=k+'|'+App.tool+'|'+(S.arqBarHide?1:0)+'|'+(bar?bar.innerHTML.length+':'+bar.innerHTML.replace(/data-tip-text="[^"]*"/g,'').length:'-')+'|'+(bar?[...bar.querySelectorAll('button.on,button[disabled]')].map(b=>(b.dataset[c.at]||'')+(b.disabled?'d':'o')).join(','):'')+'|'+lang;
-  if(!force&&s===sig) return;sig=s;const st=w.closest('.trayBody,#tray')||null;const sc=w.parentElement?w.parentElement.scrollTop:0;w.innerHTML=guideHTML();}catch(e){console.warn(e);}};
-setInterval(()=>up(false),250);
-const bodyCls=()=>{document.body.classList.toggle('apbh',!!S.arqBarHide);};bodyCls();
-const run=(k,a)=>{const c=CFG[k];if(App.tool!==c.tool){setTool(c.tool);}try{(k==='casa'?window.__casaAct:window.__intAct)(a);}catch(e){console.warn(e);}try{if(k==='interior'&&window.__intTick) window.__intTick();}catch(e){}D();setTimeout(()=>up(true),60);setTimeout(()=>up(true),260);};
-document.addEventListener('click',e=>{const tg=e.target.closest&&e.target.closest('#tray .apan [data-apa],#tray .apan [data-aptab],#tray .apan [data-apbar]');if(!tg) return;e.preventDefault();e.stopPropagation();try{snd();}catch(x){}tg.classList.remove('pop');void tg.offsetWidth;tg.classList.add('pop');
- if(tg.dataset.aptab){const k=tg.dataset.aptab;S.arqTab=k;try{saveS();}catch(x){}const c=CFG[k];if(App.tool!==c.tool) setTool(c.tool);D();up(true);setTimeout(()=>up(true),200);return;}
- if(tg.dataset.apbar){S.arqBarHide=!S.arqBarHide;try{saveS();}catch(x){}bodyCls();up(true);return;}
- if(tg.disabled) return;const [k,a]=tg.dataset.apa.split('|');run(k,a);},true);
-/* casillas de número: Intro o salir de la casilla aplican el valor (como en la barra) */
-const field=el=>{const [k,f]=el.dataset.apf.split('|'),c=CFG[k],bar=document.getElementById(c.bar);if(!bar) return;const b=bar.querySelector(`input[data-${c.fld}="${f}"]`);if(!b) return;b.value=el.value;b.dataset.dirty='1';b.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));setTimeout(()=>up(true),80);};
-document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('#tray .apan input[data-apf]');if(!el) return;e.stopPropagation();if(e.key==='Enter'){e.preventDefault();field(el);el.blur();}else if(e.key==='Escape'){e.preventDefault();el.blur();up(true);}},true);
-document.addEventListener('keyup',e=>{if(e.target.closest&&e.target.closest('#tray .apan input[data-apf]')) e.stopPropagation();},true);
-document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('#tray .apan input[data-apf]');if(el&&el.dataset.chg){delete el.dataset.chg;field(el);}},true);
-document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('#tray .apan input[data-apf]');if(el) el.dataset.chg='1';},true);
-document.addEventListener('change',e=>{const el=e.target.closest&&e.target.closest('#tray .apan select[data-aps]');if(!el) return;const [k,n]=el.dataset.aps.split('|'),bar=document.getElementById(CFG[k].bar);const b=bar&&bar.querySelector(`select[data-isel="${n}"]`);if(b){b.value=el.value;b.dispatchEvent(new Event('change',{bubbles:true}));}setTimeout(()=>up(true),80);},true);
-/* estilo: misma familia que el resto de paneles */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const html=()=>{const tile=(k,tool)=>{const on=App.tool===tool;return `<button class="aptile${on?' on':''}" data-aptool="${tool}" data-tip-text="${esc(t(k==='casa'?'ap_casa_tt':'ap_int_tt'))}"><span class="apic">${IC[k]}</span><b>${t(k==='casa'?'ap_casa':'ap_int')}</b><small>${t(k==='casa'?'ap_casa_d':'ap_int_d')}</small>${on?`<em>${t('ap_act')}</em>`:''}</button>`;};
+ return `<div class="carroot" data-car-root="arq"><div class="labhead"><b>${t('p_arq')}</b><small>${t('ap_sub')}</small></div><div class="aptiles">${tile('casa','casa')}${tile('int','interior')}</div></div>`;};
+{const _ch=carHTML;carHTML=function(id){if(id==='arq'){try{return html();}catch(e){console.warn(e);}}return _ch.apply(this,arguments);};}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tray [data-aptool]');if(!b) return;e.preventDefault();e.stopPropagation();try{snd();}catch(x){}b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+ const tool=b.dataset.aptool;if(App.tool!==tool){try{setTool(tool);}catch(x){console.warn(x);}}D();setTimeout(()=>{try{carRender('arq');}catch(x){}},30);},true);
+/* el panel sigue a la herramienta activa (resalta Casa o Interiorismo) */
+let lastT='';setInterval(()=>{if(App.tool===lastT) return;lastT=App.tool;try{if(document.querySelector('#tray [data-car-root="arq"]')) carRender('arq');}catch(e){}},400);
+/* la pestaña Arquitectura también para el alumno (Arte y Diseño siguen solo para el profesor) */
+setTimeout(()=>{try{if(TRAY.some(p=>p.id==='arq')) return;PANEL.arq=()=>carHTML('arq');let k=TRAY.findIndex(x=>x.id==='taller');if(k<0) k=TRAY.findIndex(x=>x.id==='rec');if(k<0) k=TRAY.length;TRAY.splice(k,0,{id:'arq',i:'p_arq',k:'p_arq',tt:'car_tt_arq'});buildTray();}catch(e){console.warn(e);}},20);
+/* ---------- candado de «Casa por semilla» ---------- */
+const SID='casa:seed';if(!LES_LOCK0.includes(SID)) LES_LOCK0.push(SID);
+const sdLk=()=>{try{return lesLk(SID);}catch(e){return true;}};
+const stu=()=>{try{return !PROF.on()||lesStu();}catch(e){return true;}};
+const blocked=()=>stu()&&sdLk();
+const no=()=>{try{toast(t('sd_lk_stu'));}catch(e){}};
+const LKS=on=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.2" ${on?'fill="currentColor" fill-opacity=".25"':''}/><path d="${on?'M8 10.5V7.5a4 4 0 0 1 8 0v3':'M8 10.5V7.5a4 4 0 0 1 7.6-1.7'}"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>`;
+const wrapTool=()=>{const o=Tools&&Tools.list&&Tools.list.casa;if(!o) return false;if(o.__sdw) return true;o.__sdw=1;
+ const _k=o.key;o.key=function(l,...r){if(String(l).toLowerCase()==='g'&&blocked()){this.genOpen=false;no();return true;}return _k.call(this,l,...r);};
+ const _g=o.genMake;o.genMake=function(...a){if(blocked()){this.genOpen=false;no();return;}return _g.apply(this,a);};return true;};
+if(!wrapTool()){const iv=setInterval(()=>{if(wrapTool()) clearInterval(iv);},300);}
+const deco=()=>{const bar=document.getElementById('casaBar');if(!bar) return;const b=bar.querySelector('button[data-ca="gopen"]');if(!b) return;const s=stu(),on=sdLk(),sg=(s?'s':'p')+(on?1:0)+lang;
+ const nx=b.nextElementSibling,hasK=!!(nx&&nx.classList.contains('sdlkb'));
+ if(b.dataset.sdg===sg&&(s?(!on||b.querySelector('.sdlki')):hasK)) return;b.dataset.sdg=sg;
+ if(hasK) nx.remove();const old=b.querySelector('.sdlki');if(old) old.remove();
+ if(s){b.classList.toggle('sdoff',on);if(on){b.insertAdjacentHTML('beforeend',`<span class="sdlki">${LKS(true)}</span>`);b.dataset.tipText='<b>'+t('casa_gen')+'</b><br>'+t('sd_lk_stu');}}
+ else{b.classList.remove('sdoff');b.insertAdjacentHTML('afterend',`<button class="sdlkb${on?' on':''}" data-sdlk="1" data-tip-text="${esc(t(on?'sd_lk_on':'sd_lk_off'))}">${LKS(on)}</button>`);}};
+let mo=null;setInterval(()=>{const bar=document.getElementById('casaBar');if(!bar) return;deco();if(!mo||mo.__b!==bar){if(mo) mo.disconnect();mo=new MutationObserver(()=>deco());mo.__b=bar;mo.observe(bar,{childList:true,subtree:true});}},300);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#casaBar [data-sdlk]');if(!b) return;e.preventDefault();e.stopPropagation();if(stu()) return;try{snd();}catch(x){}
+ S.lesLock=S.lesLock||{};S.lesLock[SID]=!sdLk();try{saveS();}catch(x){}const g=document.querySelector('#casaBar button[data-ca="gopen"]');if(g) delete g.dataset.sdg;deco();try{toolLkSync();}catch(x){}},true);
+/* estilo */
 const cs=document.createElement('style');cs.textContent=`
-body.apbh #casaBar,body.apbh #intBar{display:none!important}
-#tray .apan{display:flex;flex-direction:column;gap:10px;margin-top:4px}
-#tray .aptabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid var(--line,#3e3e3d)}
-#tray .aptab{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--mut,#a3a3a0);font:700 13.5px/1 system-ui,sans-serif;cursor:pointer;transition:transform .1s}
-#tray .aptab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#tray .aptab:hover{color:var(--txt,#e4e4e2)}#tray .aptab.on{background:rgba(255,145,39,.16);border-color:#ff9127;color:#ffb066}
-#tray .apbart{display:flex;align-items:center;gap:9px;height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--line,#3e3e3d);background:transparent;color:var(--mut,#a3a3a0);font:600 12.5px/1 system-ui,sans-serif;cursor:pointer}
-#tray .apbart svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#tray .apbart span{flex:1;text-align:left}#tray .apbart.on{color:var(--txt,#e4e4e2)}
-#tray .apbart .sw{width:30px;height:16px;border-radius:9px;background:#4a4a47;position:relative;transition:background .15s}#tray .apbart .sw:after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#e4e4e2;transition:left .15s}
-#tray .apbart .sw.on{background:#ff9127}#tray .apbart .sw.on:after{left:16px}
-#tray .apopen{display:flex;align-items:center;justify-content:center;gap:9px;height:42px;border-radius:10px;border:0;background:#ff9127;color:#1a1a18;font:800 14px/1 system-ui,sans-serif;cursor:pointer}
-#tray .apopen svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#tray .aphint{margin:0;color:var(--mut,#a3a3a0);font:500 12.5px/1.45 system-ui,sans-serif}
-#tray .aplab{font:800 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffb066;margin-bottom:7px}
-#tray .apnow{padding:10px;border-radius:11px;border:1px solid #ff9127;background:rgba(255,145,39,.07)}
-#tray .apng{margin-top:6px}#tray .apngl{font:700 11.5px/1.2 system-ui,sans-serif;color:var(--mut,#a3a3a0);margin-bottom:5px}
-#tray .apngb{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-#tray .apngb button{min-width:34px;height:34px;border-radius:8px;border:1px solid var(--line,#3e3e3d);background:#2e2e2c;color:var(--txt,#e4e4e2);display:flex;align-items:center;justify-content:center;padding:0 6px;cursor:pointer;font:600 12px/1 system-ui,sans-serif}
-#tray .apngb button.on{border-color:#ff9127;background:rgba(255,145,39,.18);color:#ffb066}#tray .apngb button svg{width:20px;height:20px}
-#tray .apngb .val{font:600 12px/1 system-ui,sans-serif;color:var(--mut,#a3a3a0);padding:0 3px}#tray .apngb .val.nm{color:#ffb066}
-#tray .apngb input{width:62px;height:30px;border-radius:7px;border:1px solid var(--line,#3e3e3d);background:#1a1a18;color:var(--txt,#e4e4e2);font:700 13px/1 system-ui,sans-serif;padding:0 7px}
-#tray .apngb select{height:30px;border-radius:7px;background:#1a1a18;color:var(--txt,#e4e4e2);border:1px solid var(--line,#3e3e3d)}
-#tray .apgen{padding:10px;border-radius:11px;border:1px solid var(--line,#3e3e3d);background:rgba(0,0,0,.12)}
-#tray .apsteps{display:flex;flex-direction:column;gap:9px}
-#tray .apst{padding:10px 10px 11px;border-radius:11px;border:1px solid var(--line,#3e3e3d);background:#262624}
-#tray .aph{display:flex;align-items:center;gap:9px;margin-bottom:7px}#tray .aph b{font:800 13.5px/1.25 system-ui,sans-serif;color:var(--txt,#e4e4e2)}
-#tray .apn{flex:none;width:24px;height:24px;border-radius:50%;background:#ff9127;color:#1a1a18;display:flex;align-items:center;justify-content:center;font:900 12.5px/1 system-ui,sans-serif}
-#tray .apfig{border-radius:8px;background:#1d1d1b;border:1px solid #333331;padding:4px 6px;margin-bottom:7px}#tray .apfig svg{display:block;width:100%;height:auto;max-height:84px}
-#tray .apst p{margin:0 0 8px;color:var(--mut,#a3a3a0);font:500 12.5px/1.45 system-ui,sans-serif}
-#tray .apbs{display:grid;grid-template-columns:1fr;gap:5px}#tray .apbs+.apbs{margin-top:5px}#tray .apbs.apsw{display:flex;flex-wrap:wrap;gap:6px}
-#tray .apb{display:flex;align-items:center;gap:7px;min-height:34px;padding:4px 7px;border-radius:8px;border:1px solid var(--line,#3e3e3d);background:#2e2e2c;color:var(--txt,#e4e4e2);font:600 12px/1.2 system-ui,sans-serif;cursor:pointer;text-align:left;transition:transform .1s}
-#tray .apb:hover{border-color:#6a6a66}#tray .apb:active{transform:scale(.95)}
-#tray .apb i{flex:none;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-style:normal}#tray .apb i svg{width:20px;height:20px}
-#tray .apb span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-#tray .apb kbd{flex:none;font:800 10.5px/1 system-ui,sans-serif;padding:3px 5px;border-radius:5px;background:#1a1a18;color:#ffb066;border:1px solid #3e3e3d}
-#tray .apb.on{border-color:#ff9127;background:rgba(255,145,39,.16);color:#ffb066}#tray .apb[disabled]{opacity:.38;cursor:default}
-#tray .apb.sw{flex-direction:column;gap:4px;width:calc(25% - 5px);min-width:0;padding:6px 3px;text-align:center;font-size:10.5px}#tray .apb.sw>*:not(span:last-child){width:34px!important;height:34px!important;flex:none}#tray .apb.sw>span:last-child{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#tray .apan .pop{animation:apPop .22s ease}@keyframes apPop{0%{transform:scale(1)}40%{transform:scale(.92)}100%{transform:scale(1)}}
+#tray .aptiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#tray .aptile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 12px;border-radius:14px;border:1px solid var(--line,#3e3e3d);background:#262624;color:var(--txt,#e4e4e2);cursor:pointer;text-align:center;transition:transform .1s,border-color .15s,background .15s}
+#tray .aptile:hover{border-color:#6a6a66;background:#2b2b29}#tray .aptile:active{transform:scale(.96)}
+#tray .aptile .apic{width:84px;height:84px;border-radius:16px;background:#1d1d1b;border:1px solid #333331;display:flex;align-items:center;justify-content:center}
+#tray .aptile .apic svg{width:66px;height:66px;display:block}
+#tray .aptile b{font:800 15px/1.1 system-ui,sans-serif;margin-top:2px}
+#tray .aptile small{font:500 11.5px/1.35 system-ui,sans-serif;color:var(--mut,#a3a3a0)}
+#tray .aptile.on{border-color:#ff9127;background:rgba(255,145,39,.10)}#tray .aptile.on b{color:#ffb066}
+#tray .aptile em{position:absolute;top:7px;right:7px;font:800 9.5px/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;font-style:normal;color:#1a1a18;background:#ff9127;border-radius:6px;padding:3px 5px}
+#tray .aptile.pop{animation:apPop .22s ease}@keyframes apPop{0%{transform:scale(1)}40%{transform:scale(.93)}100%{transform:scale(1)}}
+#casaBar button[data-ca="gopen"]{position:relative}
+#casaBar button.sdoff>svg{opacity:.45}
+#casaBar .sdlki{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:5px;background:#1a1a18;color:#ffb066;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#casaBar .sdlki svg{width:12px!important;height:12px!important;opacity:1!important}
+#casaBar .sdlkb{width:24px!important;min-width:24px!important;height:24px!important;align-self:center;margin-left:3px;border-radius:7px;border:1px solid rgba(255,255,255,.12);background:transparent;color:#a3a3a0;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+#casaBar .sdlkb svg{width:15px!important;height:15px!important}
+#casaBar .sdlkb.on{color:#ffb066;border-color:rgba(255,145,39,.55);background:rgba(255,145,39,.12)}
 `;document.head.appendChild(cs);
 })();
 
