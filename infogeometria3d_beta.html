@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.7-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.8-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.7 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.8 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.7', APP='infoGEOMETRIA3D';
+const VERSION='0.186.8', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -30067,15 +30067,20 @@ function casaWays(f){if(!f||!f.R||!f.PL) return null;const R=f.R,N=R.N,W=R.W;if(
   if(!clear(pts,w)) return null;let L=0;for(let i=0;i+1<pts.length;i++) L+=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);return {pts,L};};
  const toWall=(D,w)=>{let best=null;W.forEach((ww,i)=>{if(ww.k!=='par') return;const a=N[ww.a],b=N[ww.b],e=sub(b,a),den=D.n[0]*e[1]-D.n[1]*e[0];if(Math.abs(den)<1e-6) return;const r=sub(a,D.P),t=(r[0]*e[1]-r[1]*e[0])/den,u=(r[0]*D.n[1]-r[1]*D.n[0])/den;if(t<300||u<0||u>1) return;if(!best||t<best.t){const L=Math.hypot(e[0],e[1]);best={t,i,d:[e[0]/L,e[1]/L],th:+ww.t||200};}});
   if(!best) return null;const H=add(D.P,D.n,best.t),E=add(D.P,D.n,best.t-best.th/2);if(!clear([D.P,E],w)) return null;return {pts:[D.P,E],H,d:best.d,th:best.th,wi:best.i};};
+ /* el camino no puede salir del jardín: se corta en el borde del césped (el de la puerta de la casa) */
+ const cut=(pts,D)=>{const Yd=Y.find(h=>casaPip(add(D.P,D.n,300),h));if(!Yd||pts.length<2) return pts;const inn=q=>casaPip(q,Yd),R2=[pts[0]];
+  for(let i=0;i+1<pts.length;i++){const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<1) continue;const at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];let t0=i?0:Math.min(1,300/L),bad=-1;
+   for(let k=1;k<=40;k++){const t=t0+(1-t0)*k/40;if(!inn(at(t))){bad=t;break;}}if(bad<0){R2.push(b);continue;}
+   let lo=Math.max(0,bad-(1-t0)/40),hi=bad;for(let k=0;k<22;k++){const m=(lo+hi)/2;if(inn(at(m))) lo=m;else hi=m;}const E=at(lo);if(Math.hypot(E[0]-a[0],E[1]-a[1])>5) R2.push(E);return R2;}return R2;};
  const out={ways:[],miss:[],hasCar:false,carOk:false,walkOk:false,hasWalk:false};
  /* coches: cada puerta de cochera de la casa busca una puerta de cochera del muro */
  for(const D of DO.filter(x=>x.car)){out.hasCar=true;const w=Math.max(2600,D.wd+300);let b=null;for(const G of GA.filter(x=>x.car)){const r=route(D,G,w);if(r&&(!b||r.L<b.L)) b=r;}
-  if(b){out.ways.push({k:'car',pts:b.pts,w,ok:true});out.carOk=true;}else{const m=toWall(D,w);if(m){out.ways.push({k:'car',pts:m.pts,w,ok:false});out.miss.push({k:'car',H:m.H,d:m.d,th:m.th,w,wi:m.wi});}}}
+  if(b){out.ways.push({k:'car',pts:cut(b.pts,D),w,ok:true});out.carOk=true;}else{const m=toWall(D,w);if(m){out.ways.push({k:'car',pts:cut(m.pts,D),w,ok:false});out.miss.push({k:'car',H:m.H,d:m.d,th:m.th,w,wi:m.wi});}}}
  /* a pie: cada puerta de entrada del muro busca la puerta de la casa más cercana (antes la de entrada) */
  const WD=DO.filter(x=>!x.car),WG=GA.filter(x=>!x.car),ww=1100;if(WD.length) out.hasWalk=true;
- for(const G of WG){let b=null;for(const D of WD){const r=route(D,G,ww);if(!r) continue;const sc=r.L-(D.pen?100000:0);if(!b||sc<b.sc) b={...r,sc};}if(b){out.ways.push({k:'walk',pts:b.pts,w:ww,ok:true});out.walkOk=true;}}
- if(WD.length&&!out.walkOk){const M=WD.filter(x=>x.pen).length?WD.filter(x=>x.pen):WD;let b=null;for(const D of M){const m=toWall(D,ww);if(m&&(!b||m.pts[1]&&Math.hypot(m.pts[1][0]-m.pts[0][0],m.pts[1][1]-m.pts[0][1])<b.L)) b={...m,L:Math.hypot(m.pts[1][0]-m.pts[0][0],m.pts[1][1]-m.pts[0][1])};}
-  if(b){out.ways.push({k:'walk',pts:b.pts,w:ww,ok:false});out.miss.push({k:'walk',H:b.H,d:b.d,th:b.th,w:ww,wi:b.wi});}}
+ for(const G of WG){let b=null;for(const D of WD){const r=route(D,G,ww);if(!r) continue;const sc=r.L-(D.pen?100000:0);if(!b||sc<b.sc) b={...r,sc,D};}if(b){out.ways.push({k:'walk',pts:cut(b.pts,b.D),w:ww,ok:true});out.walkOk=true;}}
+ if(WD.length&&!out.walkOk){const M=WD.filter(x=>x.pen).length?WD.filter(x=>x.pen):WD;let b=null;for(const D of M){const m=toWall(D,ww);if(m&&(!b||m.pts[1]&&Math.hypot(m.pts[1][0]-m.pts[0][0],m.pts[1][1]-m.pts[0][1])<b.L)) b={...m,D,L:Math.hypot(m.pts[1][0]-m.pts[0][0],m.pts[1][1]-m.pts[0][1])};}
+  if(b){out.ways.push({k:'walk',pts:cut(b.pts,b.D),w:ww,ok:false});out.miss.push({k:'walk',H:b.H,d:b.d,th:b.th,w:ww,wi:b.wi});}}
  return out;}
 /* tiras rectas de un camino en planta (en las esquinas, el tramo que llega cubre el cuadrado y el que sale empieza después: sin solapes) */
 function casaWayQuads(pts,w){const Q=[];for(let i=0;i+1<pts.length;i++){const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<1) continue;const u=[(b[0]-a[0])/L,(b[1]-a[1])/L],v=[-u[1]*w/2,u[0]*w/2],s0=i?w/2:0,s1=L+(i+2<pts.length?w/2:0);if(s1-s0<10) continue;
@@ -32803,7 +32808,7 @@ Object.assign(L,{
  cax_fur:['{n} de {m} estancias con muebles (mínimo 2 piezas cada una)','{n} de {m} estances amb mobles (mínim 2 peces cada una)','{n} of {m} rooms furnished (at least 2 pieces each)'],
  cax_rep:['Repetidas en planta baja: {r}','Repetides en planta baixa: {r}','Repeated on the ground floor: {r}'],cax_rep0:['Cada estancia tiene su función','Cada estança té la seua funció','Each room has its own use'],
  cax_fin0:['Sin suelos ni pintura elegidos','Sense terres ni pintura triats','No floors or paint chosen'],cax_fin1:['Con suelo o pintura','Amb terra o pintura','With floor or paint'],cax_fin2:['Con suelo y pintura','Amb terra i pintura','With floor and paint'],
- cax_ext:['{n} objetos en el exterior (mínimo 3): tráelos de Componentes › Galería (Paisajismo, Interiorismo…)','{n} objectes a l\'exterior (mínim 3): porta\'ls de Components › Galeria (Paisatgisme, Interiorisme…)','{n} objects outside (at least 3): bring them from Components › Gallery (Landscaping, Interior design…)'],cax_car0:['No hay coche (tráelo de Galería › Vehículos y déjalo a su tamaño real en la parcela)','No hi ha cotxe (porta\'l de Galeria › Vehicles i deixa\'l a la seua mida real en la parcel·la)','No car (bring one from Gallery › Vehicles at real size into the plot)'],cax_car1:['Hay coche','Hi ha cotxe','There is a car'],
+ cax_ext:['{n} objetos en el exterior (mínimo 3): tráelos de Componentes › Galería (Paisajismo, Interiorismo…)','{n} objectes a l\'exterior (mínim 3): porta\'ls de Components › Galeria (Paisatgisme, Interiorisme…)','{n} objects outside (at least 3): bring them from Components › Gallery (Landscaping, Interior design…)'],cax_car0:['No hay coche (tráelo de Galería › Vehículos y déjalo a su tamaño real en la parcela o en la cochera)','No hi ha cotxe (porta\'l de Galeria › Vehicles i deixa\'l a la seua mida real en la parcel·la)','No car (bring one from Gallery › Vehicles at real size into the plot)'],cax_car1:['Hay coche','Hi ha cotxe','There is a car'],
  ca_note:['La calcula el programa mirando la casa: plantas, distribución, accesos, ventilación, cubierta, parcela, muebles y exterior. Es orientativa: la última palabra es del profesor.','La calcula el programa mirant la casa: plantes, distribució, accessos, ventilació, coberta, parcel·la, mobles i exterior. És orientativa: l\'última paraula és del professor.','The program works it out from the house: floors, layout, access, ventilation, roof, plot, furniture and outside. It is a guide: the teacher has the final say.']
 });
 const fmt=(k,o)=>{let s=t(k);for(const q in o) s=s.replace('{'+q+'}',o[q]);return s;};
@@ -32849,8 +32854,8 @@ function caAnalyze(d,F){F=casaNorm(F);const LV=casaLev(F),it=[];const add=(k,p,m
  add('ca_rep',RM.length&&!rep.length?0.5:0,0.5,rep.length?fmt('cax_rep',{r:rep.map(u=>t('cu_'+u)).join(', ')}):t('cax_rep0'));
  const fin=F.fin||{},hasF=!!fin.fl,hasP=!!(fin.wc||(Array.isArray(fin.rw)&&fin.rw.length));const nfin=(hasF?1:0)+(hasP?1:0);
  add('ca_fin',nfin*0.25,0.5,t(['cax_fin0','cax_fin1','cax_fin2'][nfin]));
- const inH=p=>!!(f0&&f0.outs.some(l=>casaPip(p,l))),ext=FU.filter(q=>EXT_K.test(q.k)&&!inH(q.p));let car=ext.some(q=>/^(ex_car|ex_suv|car)/.test(q.k)),nx=ext.filter(q=>!/^(ex_car|ex_suv|car)/.test(q.k)).length;
- try{for(const b of caObjs(d)){const c=[(b[0]+b[3])/2,(b[1]+b[4])/2];if(inH(c)) continue;const D=[b[3]-b[0],b[4]-b[1]].sort((x,y)=>y-x),H=b[5]-b[2];if(D[0]>=3000&&D[0]<=6500&&D[1]>=1300&&D[1]<=2600&&H>=900&&H<=2600) car=true;else if(Math.max(D[0],H)>=200) nx++;}}catch(e){console.warn(e);}
+ const inH=p=>!!(f0&&f0.outs.some(l=>casaPip(p,l))),ext=FU.filter(q=>EXT_K.test(q.k)&&!inH(q.p));let car=FU.some(q=>EXT_K.test(q.k)&&/^(ex_car|ex_suv|car)/.test(q.k)),nx=ext.filter(q=>!/^(ex_car|ex_suv|car)/.test(q.k)).length;
+ /* v0.186.8: el coche cuenta también dentro de la cochera */try{for(const b of caObjs(d)){const c=[(b[0]+b[3])/2,(b[1]+b[4])/2];const D=[b[3]-b[0],b[4]-b[1]].sort((x,y)=>y-x),H=b[5]-b[2];if(D[0]>=3000&&D[0]<=6500&&D[1]>=1300&&D[1]<=2600&&H>=900&&H<=2600){car=true;continue;}if(inH(c)) continue;if(Math.max(D[0],H)>=200) nx++;}}catch(e){console.warn(e);}
  add('ca_ext',Math.min(0.25,nx/3*0.25),0.25,fmt('cax_ext',{n:nx}));add('ca_car',car?0.5:0,0.5,t(car?'cax_car1':'cax_car0'));
  const nota=Math.round(it.reduce((s,x)=>s+x.p,0)*10)/10;return {nota:Math.min(10,nota),n:(F.W||[]).length,it,casa:1};}
 window.__caFind=caFind;window.__caAnalyze=d=>{const F=caFind(d);return F?caAnalyze(d,F):null;};
