@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.12-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.13-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.12 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.13 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.12', APP='infoGEOMETRIA3D';
+const VERSION='0.186.13', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -30493,9 +30493,9 @@ function casaPitch(reg,rf,ty,p,al,th,z0,F,MT){
   for(let k=0;k<4;k++){const am=(k+0.5)*Math.PI/4,cm=-Math.cos(am);F([SA[k],SB[k],SB[k+1],SA[k+1]],[-uy*cm,ux*cm,Math.sin(am)],null,MT.teja);}
   F(SA,[-ux,-uy,0],null,MT.tejad);F(SB,[ux,uy,0],null,MT.tejad);F([SA[0],SB[0],SB[4],SA[4]],[0,0,-1],null,MT.tejad);if(F.soft) for(let k=1;k<4;k++) F.soft(SA[k],SB[k]);const LnT=Math.hypot(B[0]-A[0],B[1]-A[1]),A0=A;if(F.hideIn) F.hideIn((px,py,pz)=>{const tt=(px-A0[0])*ux+(py-A0[1])*uy;if(tt<-90*ts||tt>LnT+90*ts||Math.abs(-(px-A0[0])*uy+(py-A0[1])*ux)>8) return false;const zz=zf(x.e,[px,py]);return pz>zz-200&&pz<zz+zc+rr*0.95;});}
  /* buhardillas: en los aleros largos de un faldón rectangular, cada una con frente, laterales, ventana y tejadillo; arrancan detrás del muro */
- if((rf.bh|0)>0&&ty!=='flat'&&p>0.15&&LP.length===1&&LP[0].length===4){try{const nB=rf.bh|0,W=1300,hr=W/2*0.6,ov=120,kk=hr/(W/2),zo=70*ts,sMax=(zmax-zt)/p,WM={c:'#f2f2ef'};
+ if((rf.bh|0)>0&&ty!=='flat'&&p>0.15&&LP.length>=1&&LP[0].length>=4){try{const nB=rf.bh|0,W=1300,hr=W/2*0.6,ov=120,kk=hr/(W/2),zo=70*ts,sMax=(zmax-zt)/p,WM={c:'#f2f2ef'};
   ED[0].forEach((e,ei)=>{if(!e.w||e.len<3600) return;const E4=ED[0],hipA=!!E4[(ei+E4.length-1)%E4.length].w,hipB=!!E4[(ei+1)%E4.length].w;const a=e.a,d=e.d,n=e.n,X=(u,s2,z)=>[a[0]+d[0]*u+n[0]*s2,a[1]+d[1]*u+n[1]*s2,z],zm=s2=>zt+p*s2+zo,s0=(e.al||0)+250,hf=Math.min(1050,(sMax-s0-300)*p-hr);if(hf<750) return;const z0b=zm(s0),zf=z0b+hf,sSide=s0+hf/p,sR=s0+(hf+hr)/p;
-   /* con limatesa, la buhardilla no puede pasar de ella: cuanto más adentro, más corto es el faldón */const need=Math.max(sSide+W/2+ov,sR)+150,ua=hipA?need:W/2+ov+600,ub=e.len-(hipB?need:W/2+ov+600);if(ub<ua) return;const nFit=Math.max(1,Math.min(nB,Math.floor((ub-ua)/(W+2*ov+500))));
+   /* con limatesa, la buhardilla no puede pasar de ella: cuanto más adentro, más corto es el faldón */const need=Math.max(sSide+W/2+ov,sR)+150,OE=E4.filter((q,qi)=>qi!==ei&&q.w&&q.len>1),sgD=(P,q)=>{let tq=(P[0]-q.a[0])*q.d[0]+(P[1]-q.a[1])*q.d[1];tq=Math.max(0,Math.min(q.len,tq));return Math.hypot(q.a[0]+q.d[0]*tq-P[0],q.a[1]+q.d[1]*tq-P[1]);},fits=u=>{for(let uu=u-W/2-ov;uu<=u+W/2+ov+1;uu+=(W+2*ov)/4) for(let ss=s0;ss<=need+1;ss+=150){const P=X(uu,ss,0);for(const q of OE) if(sgD(P,q)<ss-20) return false;}return true;};/* el tramo más largo del alero en el que la buhardilla cabe entera en su faldón */let ua=0,ub=-1,cu=null;const m0=W/2+ov+300;for(let u=m0;u<=e.len-m0+1;u+=100){if(fits(u)){if(cu==null) cu=u;if(u-cu>ub-ua){ua=cu;ub=u;}}else cu=null;}if(ub<ua) return;const nFit=Math.max(1,Math.min(nB,Math.floor((ub-ua)/(W+2*ov+500))));
    for(let k=0;k<nFit;k++){const u=ua+(ub-ua)*(k+0.5)/nFit;const L=u-W/2,R2=u+W/2;
     F([X(L,s0,z0b-60),X(R2,s0,z0b-60),X(R2,s0,zf),X(u,s0,zf+hr),X(L,s0,zf)],[-n[0],-n[1],0],null,null);
     F([X(L,s0,z0b-60),X(L,s0,zf),X(L,sSide,zf),X(L,sSide,zf-1)].slice(0,3),[-d[0],-d[1],0],null,null);F([X(R2,s0,z0b-60),X(R2,sSide,zf),X(R2,s0,zf)],[d[0],d[1],0],null,null);
