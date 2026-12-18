@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.180.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.181.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.180.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.181.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.180.0', APP='infoGEOMETRIA3D';
+const VERSION='0.181.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -32251,6 +32251,66 @@ window.__casaAnim=CANIM;
  window.__casaFuCols=()=>{if(mv!==window.__mv){mv=window.__mv;build();}return COL;};
 })();
 
+/* ================= v0.181 · INTERIORISMO › EXTERIOR: coche, jardín y patio =================
+   Piezas que van fuera de la casa, en la planta baja (en la parcela): no se arriman a ninguna pared y salen en rojo si caen
+   dentro de la vivienda o encima de otra pieza. Cuentan para la nota de la casa (patio decorado y coche). */
+Object.assign(CASA.FUC,{carR:'#b5352c',carB:'#3d5f86',carD:'#8e2a23',tyre:'#1f2124',rim:'#c3c8ce',glassC:'#33424f',tail:'#7c1c18',grass:'#5d8f4e',water:'#6cc3dc',pool:'#e8e4da',brick:'#b7684a',umb:'#e9e1cf',umb2:'#c8553f'});
+{const CAR=(A,w,d,h,col,tall)=>{const X=w/2,Y=d/2,zb=tall?330:250,zw=tall?1000:820,zr=h,wr=tall?370:330;
+  /* carrocería, capó y cabina con los cristales oscuros */
+  A.r(-X,X,-Y,Y,zb,zw-40,col,{r:380,s:3,t:100,u:70}).r(-X+40,X-30,-Y+20,Y-20,zw-60,zw+30,col,{r:360,s:3,t:70});
+  A.r(-X*0.62,X*0.34,-Y+90,Y-90,zw+20,zr-50,'glassC',{r:300,s:3,k:110,sx:-X*0.07,t:30});
+  A.r(-X*0.56,X*0.2,-Y+180,Y-180,zr-70,zr,col,{r:260,s:3,t:30,sx:-X*0.03});
+  /* ruedas (cilindros tumbados) con su llanta */
+  for(const x of [-X*0.64,X*0.62]) for(const s of [-1,1]){const y0=s>0?Y-260:-Y-20,y1=s>0?Y+20:-Y+260;A.r(x-wr,x+wr,y0,y1,0,wr*2,'tyre',{ax:'y',r:wr,s:4},1);const yr=s>0?Y+20:-Y-30;A.r(x-wr*0.58,x+wr*0.58,Math.min(yr,yr+10),Math.max(yr,yr+10),wr*0.42,wr*1.58,'rim',{ax:'y',r:wr*0.58,s:4},1);}
+  /* faros, pilotos, calandra, parachoques y retrovisores */
+  for(const s of [-1,1]){A.r(X-50,X+5,s>0?Y-330:-Y+90,s>0?Y-90:-Y+330,zw-210,zw-110,'lamp',{r:30,s:1},1).b(-X-5,-X+30,s>0?Y-330:-Y+90,s>0?Y-90:-Y+330,zw-220,zw-120,'tail',1);
+   A.r(X*0.3-60,X*0.3+60,s>0?Y-10:-Y-150,s>0?Y+150:-Y+10,zw+60,zw+160,col,{r:30,s:1},1);}
+  A.b(X-10,X+8,-Y+380,Y-380,zb+120,zw-230,'black',1).r(X-110,X+40,-Y+30,Y-30,zb-20,zb+150,'black',{r:120,s:2},1).r(-X-40,-X+110,-Y+30,Y-30,zb-20,zb+150,'black',{r:120,s:2},1);};
+ Object.assign(CASA.FU,{
+  ex_car:{g:'ext',ext:1,w:4200,d:1800,h:1450,an:'f',cl:600,mk(A,w,d,h){CAR(A,w,d,h,'carR',0);}},
+  ex_suv:{g:'ext',ext:1,w:4600,d:1900,h:1700,an:'f',cl:600,mk(A,w,d,h){CAR(A,w,d,h,'carB',1);}},
+  ex_mesa:{g:'ext',ext:1,w:2200,d:2200,h:2500,an:'f',cl:300,mk(A){
+   A.c(0,0,380,300,0,40,'metal',16).c(0,0,40,40,40,700,'metal',8).c(0,0,560,560,700,735,'white',24);
+   for(const [x,y,k] of [[0,-880,0],[880,0,1],[0,880,2],[-880,0,3]]) A.sub(B=>{B.r(-230,230,-230,230,420,450,'wood',{r:30,s:1}).r(-230,230,-260,-220,450,860,'wood',{r:20,s:1},1).legs(-220,220,-220,220,420,30,'metal');},x,y,k);
+   A.c(0,0,22,22,735,2350,'metal',6,1).l(0,0,[[60,2450],[1050,2200],[1080,2170]],'umb',16,1);}},
+  ex_barb:{g:'ext',ext:1,w:1500,d:700,h:2300,an:'f',cl:500,mk(A){
+   A.r(-750,750,-350,350,0,850,'brick',{r:15,s:1,t:10}).b(-600,600,-300,300,850,870,'metal').b(-560,560,-280,280,875,885,'dark',1);
+   for(let x=-520;x<=520;x+=80) A.b(x-6,x+6,-270,270,886,896,'metal',1);
+   A.r(-700,-560,-330,330,870,1400,'brick',{r:10,s:1}).r(560,700,-330,330,870,1400,'brick',{r:10,s:1}).b(-560,560,300,330,870,1400,'brick');A.r(-700,700,-330,330,1400,1650,'brick',{r:10,s:1,k:260}).r(-180,180,-180,180,1650,2300,'brick',{r:10,s:1,t:15});}},
+  ex_arbol:{g:'ext',ext:1,w:2600,d:2600,h:4200,an:'f',cl:0,mk(A){
+   A.c(0,0,130,90,0,1900,'wood2',8).l(0,0,[[0,1500],[900,1900],[1250,2600],[1100,3400],[600,3950],[0,4150]],'plant',12).l(450,-250,[[0,1900],[650,2300],[700,2800],[0,3150]],'plant3',10,1);}},
+  ex_pino:{g:'ext',ext:1,w:2000,d:2000,h:5200,an:'f',cl:0,mk(A){
+   A.c(0,0,110,70,0,1400,'wood2',8);for(const [z0,r] of [[900,1000],[2000,800],[3000,600],[3900,380]]) A.l(0,0,[[r,z0],[0,z0+1300]],'plant2',10);}},
+  ex_seto:{g:'ext',ext:1,w:2000,d:600,h:1150,an:'f',cl:0,vw:[800,6000,200],mk(A,w,d){const X=w/2,Y=d/2;
+   A.r(-X,X,-Y,Y,0,450,'pool',{r:25,s:1,t:15}).r(-X+50,X-50,-Y+50,Y-50,440,1150,'plant',{r:120,s:2,t:120,u:20});}},
+  ex_maceta:{g:'ext',ext:1,w:900,d:900,h:1900,an:'f',cl:0,mk(A){
+   A.l(0,0,[[300,0],[450,700],[430,730]],'terra',14).c(0,0,410,410,690,705,'soil',14,1).c(0,0,45,35,700,1150,'wood2',6,1).l(0,0,[[0,1050],[420,1250],[430,1650],[0,1900]],'plant2',10);}},
+  ex_banco:{g:'ext',ext:1,w:1600,d:650,h:850,an:'f',cl:500,mk(A,w,d){const X=w/2,Y=d/2;
+   for(const x of [-X+120,X-180]) A.b(x,x+60,-Y+40,Y-40,0,430,'metal').b(x,x+60,-Y+40,-Y+90,430,830,'metal',1);
+   for(let i=0;i<4;i++){const y=-Y+120+i*120;A.r(-X,X,y,y+100,430,470,'wood',{r:15,s:1});}for(let i=0;i<3;i++){const z=540+i*100;A.r(-X,X,-Y+20,-Y+60,z,z+80,'wood',{r:15,s:1},1);}}},
+  ex_farola:{g:'ext',ext:1,w:500,d:500,h:2600,an:'f',cl:0,mk(A){
+   A.c(0,0,160,130,0,80,'metal',12).c(0,0,40,40,80,2200,'metal',8,1).l(0,0,[[60,2200],[190,2300],[200,2450],[60,2560]],'lamp',12,1).c(0,0,80,40,2560,2600,'metal',10,1);}},
+  ex_tumb:{g:'ext',ext:1,w:700,d:1950,h:900,an:'f',cl:300,mk(A,w,d,h,it){CASA.FU.tumbona.mk(A,w,d,h,it);}},
+  ex_pisc:{g:'ext',ext:1,w:6000,d:3000,h:80,an:'f',cl:400,vw:[2400,10000,200],soft:1,lo:80,mk(A,w,d){const X=w/2,Y=d/2;
+   A.b(-X,X,-Y,-Y+300,0,80,'pool').b(-X,X,Y-300,Y,0,80,'pool').b(-X,-X+300,-Y+300,Y-300,0,80,'pool').b(X-300,X,-Y+300,Y-300,0,80,'pool').b(-X+300,X-300,-Y+300,Y-300,0,50,'water',1);
+   A.c(X-700,-Y+340,22,22,80,1000,'inox',6,1).c(X-450,-Y+340,22,22,80,1000,'inox',6,1);}},
+  ex_cesped:{g:'ext',ext:1,w:3000,d:3000,h:20,an:'f',cl:0,vw:[1000,10000,200],soft:1,lo:20,mk(A,w,d){A.b(-w/2,w/2,-d/2,d/2,0,20,'grass');}}
+ });}
+CASA.FUG.push(['ext',['ex_car','ex_suv','ex_mesa','ex_barb','ex_tumb','ex_banco','ex_pisc','ex_arbol','ex_pino','ex_seto','ex_maceta','ex_farola','ex_cesped']]);
+Object.assign(L,{icg_ext:['Exterior','Exterior','Outdoors'],
+ fu_ex_car:['Coche','Cotxe','Car'],fu_ex_suv:['Todoterreno','Tot terreny','SUV'],fu_ex_mesa:['Mesa de jardín con sombrilla','Taula de jardí amb para-sol','Garden table with parasol'],
+ fu_ex_barb:['Barbacoa de obra','Barbacoa d\'obra','Brick barbecue'],fu_ex_tumb:['Tumbona de jardín','Gandula de jardí','Garden lounger'],fu_ex_banco:['Banco de jardín','Banc de jardí','Garden bench'],
+ fu_ex_pisc:['Piscina','Piscina','Swimming pool'],fu_ex_arbol:['Árbol','Arbre','Tree'],fu_ex_pino:['Pino','Pi','Pine'],fu_ex_seto:['Jardinera con seto','Jardinera amb tanca','Hedge planter'],
+ fu_ex_maceta:['Macetero con olivo','Test amb olivera','Potted olive'],fu_ex_farola:['Farola de jardín','Fanal de jardí','Garden lamp'],fu_ex_cesped:['Césped','Gespa','Lawn'],
+ ext_in:['Esta pieza va fuera de la casa, en la parcela','Aquesta peça va fora de la casa, en la parcel·la','This piece goes outside the house, in the plot']});
+/* fuera de la casa: en la planta baja, sin arrimarse a paredes; mal si cae dentro de la vivienda o encima de otra pieza */
+{const I=Tools.list.interior;
+ const inHouse=(I2,P)=>{try{const c=I2.cur();if(!c) return false;const LV=casaLev(c.F);return P.some(q=>LV.f0.outs.some(l=>casaPip(q,l)));}catch(e){return false;}};
+ const _sn=I.snapIt;I.snapIt=function(it,p,alt){const T=CASA.FU[it&&it.k];if(T&&T.ext){const out={...it,p:[Math.round(p[0]/10)*10,Math.round(p[1]/10)*10],f:0};delete out._sn;delete out._bad;delete out._far;return out;}return _sn.apply(this,arguments);};
+ const _cl=I.clash;I.clash=function(it){const T=CASA.FU[it&&it.k];if(T&&T.ext){const P=casaFuRect(it,-6);if(inHouse(this,[...P,it.p])) return true;if(T.soft) return false;const c=this.cur();for(const o of (c&&c.F.fu)||[]){if(o===it||(o.f|0)!==0||!CASA.FU[o.k]||CASA.FU[o.k].soft||!Array.isArray(o.p)) continue;if(casaFuSat(P,casaFuRect(o,-6))) return true;}return false;}return _cl.apply(this,arguments);};}
+{const _fc=casaFuCheck;casaFuCheck=function(F){const r=_fc.apply(this,arguments);try{if(r&&Array.isArray(r.bad||r)){const B=r.bad||r,L=(F.fu||[]).filter(q=>q&&CASA.FU[q.k]&&Array.isArray(q.p));const keep=B.filter(b=>!(b[2]==='fuera'&&CASA.FU[b[1]]&&CASA.FU[b[1]].ext));if(r.bad) r.bad=keep;else return keep;}}catch(e){}return r;};}
+
+
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 
 /* ===================== v0.178 · PANEL ARQUITECTURA (abierto también al alumno) =====================
@@ -32384,7 +32444,7 @@ function caAnalyze(d,F){F=casaNorm(F);const LV=casaLev(F),it=[];const add=(k,p,m
  add('ca_rep',RM.length&&!rep.length?0.5:0,0.5,rep.length?fmt('cax_rep',{r:rep.map(u=>t('cu_'+u)).join(', ')}):t('cax_rep0'));
  const fin=F.fin||{},hasF=!!fin.fl,hasP=!!(fin.wc||(Array.isArray(fin.rw)&&fin.rw.length));const nfin=(hasF?1:0)+(hasP?1:0);
  add('ca_fin',nfin*0.25,0.5,t(['cax_fin0','cax_fin1','cax_fin2'][nfin]));
- const ext=FU.filter(q=>EXT_K.test(q.k)),car=ext.some(q=>/^(ex_car|car)/.test(q.k)),nx=ext.filter(q=>!/^(ex_car|car)/.test(q.k)).length;
+ const ext=FU.filter(q=>EXT_K.test(q.k)&&!(f0&&f0.outs.some(l=>casaPip(q.p,l)))),car=ext.some(q=>/^(ex_car|car)/.test(q.k)),nx=ext.filter(q=>!/^(ex_car|car)/.test(q.k)).length;
  add('ca_ext',Math.min(0.5,nx/3*0.5),0.5,fmt('cax_ext',{n:nx}));add('ca_car',car?0.5:0,0.5,t(car?'cax_car1':'cax_car0'));
  const nota=Math.round(it.reduce((s,x)=>s+x.p,0)*10)/10;return {nota:Math.min(10,nota),n:(F.W||[]).length,it,casa:1};}
 window.__caAnalyze=d=>{const F=caFind(d);return F?caAnalyze(d,F):null;};
