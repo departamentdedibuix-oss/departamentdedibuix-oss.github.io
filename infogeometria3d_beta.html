@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.9-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.10-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.9 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.10 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.9', APP='infoGEOMETRIA3D';
+const VERSION='0.186.10', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -5238,7 +5238,7 @@ const Player={on:false,rec:null,t:0,dur:0,playing:false,speed:1,applied:0,lastNo
  seek(t,silent){t=clamp(t,0,this.dur);
   if(t<this.t){this.reset();silent=true;}
   let ch=false;while(this.applied<this.ops.length&&this.ops[this.applied][0]<=t){const [,ty,d]=this.ops[this.applied];
-   if(ty==='cmd') this.hist.exec(d.type,d.params);else if(ty==='undo') this.hist.undo();else this.hist.redo();this.applied++;ch=true;}
+   try{if(ty==='cmd') this.hist.exec(d.type,d.params);else if(ty==='undo') this.hist.undo();else this.hist.redo();}catch(e){console.warn(e);}this.applied++;ch=true;}
   if(ch) rebuildModel();
   if(!silent&&t-this.t<600){const i0=bsearch(this.marks,this.t)+1,i1=bsearch(this.marks,t);for(let i=i0;i<=i1;i++) this.mark(this.marks[i]);}
   this.t=t;this.camAt(t);this.cursorAt(t);this.hud(t);this.bar();},
@@ -5272,6 +5272,112 @@ const Player={on:false,rec:null,t:0,dur:0,playing:false,speed:1,applied:0,lastNo
   App.model.fromJSON(this.saved.model);App.hist.u=this.saved.u;App.hist.r=this.saved.r;rebuildModel();Nav.setState(this.saved.cam);
   $('#player').classList.add('hidden');$('#ghost').style.display='none';$('#pkeys').innerHTML='';setHint();updateViewUI();}
 };
+
+/* ============ VÍDEO MP4 ============
+   A · desde la grabación: se reproduce fotograma a fotograma (30 por segundo, a velocidad real) y se codifica en H.264 con el navegador;
+       se ve la vista 3D con el cursor, los clics, las teclas y la herramienta. La interfaz no sale: el navegador no puede fotografiar sus paneles.
+   B · grabar la pantalla: al empezar a grabar, el navegador pide compartir la pestaña y se guarda un MP4 con toda la interfaz. */
+Object.assign(L,{r_mp4:['Exportar vídeo MP4','Exportar vídeo MP4','Export MP4 video'],
+ mp4_t:['Creando el vídeo MP4','Creant el vídeo MP4','Creating the MP4 video'],mp4_prep:['Preparando…','Preparant…','Preparing…'],mp4_left:['Quedan unos {s}','Queden uns {s}','About {s} left'],
+ mp4_cancel:['Cancelar','Cancel·lar','Cancel'],mp4_cancel_tt:['Parar y no guardar el vídeo','Parar i no guardar el vídeo','Stop without saving the video'],mp4_done:['Vídeo MP4 listo','Vídeo MP4 llest','MP4 video ready'],
+ mp4_no:['Este navegador no puede crear vídeo MP4 (usa Chrome o Edge actualizados)','Aquest navegador no pot crear vídeo MP4 (usa Chrome o Edge actualitzats)','This browser cannot create MP4 video (use an up-to-date Chrome or Edge)'],
+ mp4_err:['No se ha podido crear el vídeo','No s\'ha pogut crear el vídeo','The video could not be created'],mp4_cx:['Vídeo cancelado','Vídeo cancel·lat','Video cancelled'],
+ mp4_note:['El vídeo dura lo mismo que la grabación (30 imágenes por segundo). Deja esta ventana abierta mientras se crea.','El vídeo dura el mateix que la gravació (30 imatges per segon). Deixa aquesta finestra oberta mentre es crea.','The video lasts as long as the recording (30 frames per second). Keep this window open while it is created.'],
+ p_recscr:['Grabar también la pantalla (MP4)','Gravar també la pantalla (MP4)','Also record the screen (MP4)'],
+ p_recscr_tt:['Al empezar a grabar, el navegador te pedirá compartir esta pestaña; al parar se descarga un vídeo MP4 con toda la interfaz, tal como la ves','En començar a gravar, el navegador et demanarà compartir aquesta pestanya; en parar es baixa un vídeo MP4 amb tota la interfície, tal com la veus','When recording starts, the browser asks to share this tab; when it stops, an MP4 video with the whole interface is downloaded'],
+ scr_on:['Grabando también la pantalla','Gravant també la pantalla','Also recording the screen'],scr_saved:['Vídeo de pantalla guardado (MP4)','Vídeo de pantalla guardat (MP4)','Screen video saved (MP4)'],
+ scr_savedw:['Vídeo de pantalla guardado (WebM: este navegador no graba MP4)','Vídeo de pantalla guardat (WebM: aquest navegador no grava MP4)','Screen video saved (WebM: this browser cannot record MP4)'],
+ scr_den:['No se graba la pantalla: no se ha dado permiso','No es grava la pantalla: no s\'ha donat permís','Screen not recorded: permission was not given'],
+ scr_no:['Aquí no se puede grabar la pantalla. Abre el programa en su página de GitHub con Chrome o Edge','Ací no es pot gravar la pantalla. Obri el programa en la seua pàgina de GitHub amb Chrome o Edge','The screen cannot be recorded here. Open the program on its GitHub page with Chrome or Edge']});
+ICON.film='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/><path d="M10.5 9.6v4.8l3.8-2.4z" fill="currentColor" stroke="none"/></svg>';
+{const st=document.createElement('style');st.textContent=`#mp4ov{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
+#mp4ov .box{width:min(460px,92vw);background:var(--panel,#262624);color:var(--txt,#e8e8e6);border:1px solid var(--line,#3e3e3d);border-radius:16px;padding:18px 22px 16px;box-shadow:0 18px 50px rgba(0,0,0,.45);font:14px system-ui,sans-serif}
+#mp4ov h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:17px}#mp4ov h3 svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7}
+#mp4ov .nm{font-weight:600;margin:2px 0 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mp4ov .bar{height:10px;border-radius:6px;background:rgba(127,127,127,.22);overflow:hidden}#mp4ov .bar i{display:block;height:100%;width:0;background:#ff9127;border-radius:6px;transition:width .2s}
+#mp4ov .row{display:flex;justify-content:space-between;margin:8px 0 10px;font-variant-numeric:tabular-nums}#mp4ov small{display:block;line-height:1.35}
+#mp4ov .foot{display:flex;justify-content:flex-end;margin-top:14px}`;document.head.appendChild(st);}
+/* piezas de galería que usa una grabación: se traen antes de reproducirla (si no, la orden falla y la reproducción se queda parada) */
+async function recPrefetch(rec){const ids=new Set();for(const e of (rec&&rec.events)||[]) if(e[1]==='cmd'&&e[2]&&e[2].type==='galrob'&&e[2].params&&e[2].params.rid) ids.add(e[2].params.rid);
+ for(const rid of ids){if(ROBG.cache.has(rid)) continue;try{const sl=rid.indexOf('/'),k=sl>0?rid.slice(0,sl):'',id=sl>0?rid.slice(sl+1):rid;
+  if(k&&PKG[k]){const r=(PKG[k].G.idx||[]).find(x=>x.id===id)||await gbIdxEntry(PKG[k].dir,id);if(!r) throw new Error('pieza');const J=await pkPack(k,r.p||'p01');if(J[id]) ROBG.cache.set(rid,J[id]);}
+  else if(k==='veh'){const r=(VEHG.idx||[]).find(x=>x.id===id)||await gbIdxEntry('tema_09_raices',id);const pk=(r&&r.p)||'p01';let P=VEHG.packs.get(pk);if(!P){const res=await fetch(GB_BASE+'tema_09_raices/'+pk+'.json');if(!res.ok) throw 0;P=await res.json();VEHG.packs.set(pk,P);}if(P[id]) ROBG.cache.set(rid,P[id]);}
+  else{try{await gbFromPack('tema_08_potencias',null,rid);}catch(e){await gbFromPack('tema_04_divisiones',null,rid);}}}catch(e){console.warn('galería',rid,e);}}}
+const recFn=r=>String(r.name||r.id).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9_-]+/g,'_').replace(/^_+|_+$/g,'')||r.id;
+/* MP4 mínimo (H.264, una pista): ftyp + mdat + moov */
+function mp4Mux(S,desc,W,H,FPS){const DUR=1000,TS=FPS*DUR,n=S.length,u32=v=>[v>>>24&255,v>>>16&255,v>>>8&255,v&255],u16=v=>[v>>8&255,v&255],str=x=>[...x].map(c=>c.charCodeAt(0));
+ const box=(ty,...parts)=>{const P=parts.map(p=>p instanceof Uint8Array?p:new Uint8Array(p));let len=8;for(const p of P) len+=p.length;const o=new Uint8Array(len);o.set(u32(len),0);o.set(str(ty),4);let k=8;for(const p of P){o.set(p,k);k+=p.length;}return o;};
+ const full=(ty,v,fl,...parts)=>box(ty,[v,fl>>16&255,fl>>8&255,fl&255],...parts),Z=k=>new Array(k).fill(0),M=[0x10000,0,0,0,0x10000,0,0,0,0x40000000].flatMap(u32),ms=Math.round(n*1000/FPS);
+ const ftyp=box('ftyp',str('isom'),u32(512),str('isomiso2avc1mp41'));let tot=0;for(const c of S) tot+=c.b.length;
+ const mdat=new Uint8Array([...u32(tot+8),...str('mdat')]);let off=ftyp.length+8;const co=new Uint8Array(n*4),sz=new Uint8Array(n*4),ks=[];
+ S.forEach((c,i)=>{co.set(u32(off),i*4);sz.set(u32(c.b.length),i*4);off+=c.b.length;if(c.k) ks.push(...u32(i+1));});
+ const mvhd=full('mvhd',0,0,u32(0),u32(0),u32(1000),u32(ms),u32(0x10000),u16(0x100),Z(10),M,Z(24),u32(2));
+ const tkhd=full('tkhd',0,3,u32(0),u32(0),u32(1),u32(0),u32(ms),Z(8),u16(0),u16(0),u16(0),u16(0),M,u32(W*65536),u32(H*65536));
+ const mdhd=full('mdhd',0,0,u32(0),u32(0),u32(TS),u32(n*DUR),u16(0x55c4),u16(0));
+ const hdlr=full('hdlr',0,0,u32(0),str('vide'),Z(12),str('VideoHandler'),[0]);
+ const avc1=box('avc1',Z(6),u16(1),Z(16),u16(W),u16(H),u32(0x480000),u32(0x480000),u32(0),u16(1),Z(32),u16(0x18),u16(0xffff),box('avcC',desc));
+ const stbl=box('stbl',full('stsd',0,0,u32(1),avc1),full('stts',0,0,u32(1),u32(n),u32(DUR)),full('stss',0,0,u32(ks.length/4),ks),full('stsc',0,0,u32(1),u32(1),u32(1),u32(1)),full('stsz',0,0,u32(0),u32(n),sz),full('stco',0,0,u32(n),co));
+ const moov=box('moov',mvhd,box('trak',tkhd,box('mdia',mdhd,hdlr,box('minf',full('vmhd',0,1,Z(8)),box('dinf',full('dref',0,0,u32(1),full('url ',0,1))),stbl))));
+ return new Blob([ftyp,mdat,...S.map(c=>c.b),moov],{type:'video/mp4'});}
+/* lo que se dibuja encima de la vista: herramienta, ondas de clic, teclas y cursor */
+function mp4Over(X,tm,O){const {mv,pds,kds,tools,mx,my,U,OW,OH,rec}=O;X.save();
+ {const ti=bsearch(tools,tm),tool=ti>=0?tools[ti][2]:rec.initial.tool;let tn=tool;try{const q=t('t_'+tool);if(q&&q!=='t_'+tool) tn=q;}catch(e){}
+  X.font=`600 ${Math.round(17*U)}px system-ui,sans-serif`;const w=X.measureText(tn).width+28*U,h=34*U,x=16*U,y=OH-h-16*U;X.fillStyle='rgba(20,20,19,.72)';X.beginPath();X.roundRect(x,y,w,h,9*U);X.fill();X.fillStyle='#ff9127';X.beginPath();X.arc(x+12*U,y+h/2,4*U,0,7);X.fill();X.fillStyle='#f1f1ef';X.textBaseline='middle';X.fillText(tn,x+22*U,y+h/2+U);}
+ for(let i=bsearch(pds,tm);i>=0&&tm-pds[i][0]<750;i--){const d=pds[i][2],k=(tm-pds[i][0])/750;X.globalAlpha=1-k;X.strokeStyle=CLICKCOL[d[2]]||'#fff';X.lineWidth=3*U;X.beginPath();X.arc(mx(d[0]),my(d[1]),(7+30*k)*U,0,7);X.stroke();}X.globalAlpha=1;
+ {const ks=[];for(let i=bsearch(kds,tm);i>=0&&tm-kds[i][0]<1450&&ks.length<5;i--){const d=kds[i][2];const mods=[(d[2]&2)&&'Ctrl',(d[2]&4)&&'Alt',(d[2]&1)&&(lang==='en'?'Shift':'Mayús')].filter(Boolean);
+   const key=d[0]===' '?(lang==='en'?'Space':'Espacio'):d[0].length===1?d[0].toUpperCase():d[0];ks.unshift({s:['Control','Alt','Shift','Meta'].includes(d[0])?key:[...mods,key].join(' + '),a:Math.min(1,(1450-(tm-kds[i][0]))/300)});}
+  if(ks.length){X.font=`700 ${Math.round(20*U)}px system-ui,sans-serif`;const W2=ks.map(k=>X.measureText(k.s).width+30*U),tw=W2.reduce((a,b)=>a+b,0)+(ks.length-1)*10*U;let x=(OW-tw)/2;const h=42*U,y=OH-h-22*U;
+   ks.forEach((k,j)=>{X.globalAlpha=k.a;X.fillStyle='rgba(20,20,19,.82)';X.strokeStyle='rgba(255,145,39,.9)';X.lineWidth=1.5*U;X.beginPath();X.roundRect(x,y,W2[j],h,10*U);X.fill();X.stroke();X.fillStyle='#fff';X.textBaseline='middle';X.fillText(k.s,x+15*U,y+h/2+U);x+=W2[j]+10*U;});X.globalAlpha=1;}}
+ {const i=bsearch(mv,tm);if(i>=0){const e=mv[i],d=e[2],x=mx(d[0]),y=my(d[1]);let b=-1;if(e[1]==='pd') b=d[2];else if(e[1]==='pm'&&d[2]) b=d[2]&1?0:d[2]&4?1:d[2]&2?2:-1;
+   if(b>=0){X.fillStyle=CLICKCOL[b]||'#fff';X.globalAlpha=.35;X.beginPath();X.arc(x,y,13*U,0,7);X.fill();X.globalAlpha=1;}
+   const s=1.25*U,P=[[0,0],[0,17],[4.4,13.1],[7.4,20],[10.2,18.8],[7.3,12.2],[12.8,12.2]];X.beginPath();P.forEach((p,j)=>j?X.lineTo(x+p[0]*s,y+p[1]*s):X.moveTo(x+p[0]*s,y+p[1]*s));X.closePath();X.fillStyle='#fff';X.fill();X.lineJoin='round';X.lineWidth=1.6*U;X.strokeStyle='#111';X.stroke();}}
+ X.restore();}
+const MP4X={busy:false,stop:false};
+async function recMp4(rec){if(MP4X.busy||!rec) return;
+ if(typeof VideoEncoder==='undefined'||typeof VideoFrame==='undefined'){toast(t('mp4_no'));return;}
+ const R=rec.canvas&&rec.canvas[2]>0?rec.canvas:[0,0,rec.window?.[0]||1920,rec.window?.[1]||1080],asp=R[2]/R[3],FPS=30;
+ let OH=1080,OW=Math.round(OH*asp/2)*2;if(OW>1920){OW=1920;OH=Math.round(OW/asp/2)*2;}
+ let cfg=null;for(const c of ['avc1.640028','avc1.4d0028','avc1.420028','avc1.640032']){const q={codec:c,width:OW,height:OH,bitrate:5e6,framerate:FPS,avc:{format:'avc'}};try{const r=await VideoEncoder.isConfigSupported(q);if(r&&r.supported){cfg=q;break;}}catch(e){}}
+ if(!cfg){toast(t('mp4_no'));return;}
+ MP4X.busy=true;MP4X.stop=false;closeModal();
+ const ov=document.createElement('div');ov.id='mp4ov';ov.innerHTML=`<div class="box"><h3>${ICON.film}${t('mp4_t')}</h3><div class="nm"></div><div class="bar"><i></i></div><div class="row"><span class="pc">0 %</span><span class="lf">${t('mp4_prep')}</span></div><small class="muted">${t('mp4_note')}</small><div class="foot"><button class="pbtn" id="mp4cx" data-tip-text="${t('mp4_cancel_tt')}">${t('mp4_cancel')}</button></div></div>`;
+ ov.querySelector('.nm').textContent=rec.name||rec.id;document.body.appendChild(ov);ov.querySelector('#mp4cx').onclick=()=>{snd('lo');MP4X.stop=true;};
+ const bar=ov.querySelector('.bar i'),pc=ov.querySelector('.pc'),lf=ov.querySelector('.lf');
+ const chunks=[];let desc=null,err=null,opened=false;
+ const enc=new VideoEncoder({output:(ch,md)=>{if(!desc&&md&&md.decoderConfig&&md.decoderConfig.description){const d=md.decoderConfig.description;desc=new Uint8Array(ArrayBuffer.isView(d)?d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength):d.slice(0));}const b=new Uint8Array(ch.byteLength);ch.copyTo(b);chunks.push({b,k:ch.type==='key'});},error:e=>{err=e;}});
+ try{await recPrefetch(rec);enc.configure(cfg);
+  Player.open(rec);opened=true;Player.pause(true);$('#player').classList.add('hidden');$('#ghost').style.display='none';
+  const C=document.createElement('canvas');C.width=OW;C.height=OH;const X=C.getContext('2d');
+  const ev=rec.events,O={mv:ev.filter(e=>e[1]==='pm'||e[1]==='pd'||e[1]==='pu'),pds:ev.filter(e=>e[1]==='pd'),kds:ev.filter(e=>e[1]==='kd'&&!e[2][3]),tools:ev.filter(e=>e[1]==='tool'),U:OH/1080,OW,OH,rec};
+  const sc=OH/R[3],cx=R[0]+R[2]/2;O.mx=x=>OW/2+(x-cx)*sc;O.my=y=>(y-R[1])*sc;
+  let bg='#1d1d1b';try{const c=getComputedStyle(view).backgroundColor;if(c&&!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) bg=c;}catch(e){}
+  const N=Math.max(1,Math.ceil(Player.dur/1000*FPS)),tw=performance.now();
+  for(let f=0;f<N;f++){if(MP4X.stop) break;if(err) throw err;const tm=Math.min(Player.dur,f*1000/FPS);
+   Player.seek(tm,true);render();X.fillStyle=bg;X.fillRect(0,0,OW,OH);const k=OH/cv.height,dw=cv.width*k;X.drawImage(cv,(OW-dw)/2,0,dw,OH);mp4Over(X,tm,O);
+   const vf=new VideoFrame(C,{timestamp:Math.round(f*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(vf,{keyFrame:f%(FPS*2)===0});vf.close();
+   while(enc.encodeQueueSize>3&&!err) await new Promise(r=>setTimeout(r,3));
+   if(f%6===0||f===N-1){const p=(f+1)/N,el=(performance.now()-tw)/1000,rest=el/p-el;bar.style.width=(p*100).toFixed(1)+'%';pc.textContent=Math.floor(p*100)+' %';
+    if(f>30) lf.textContent=t('mp4_left').replace('{s}',rest>90?Math.ceil(rest/60)+' min':Math.ceil(rest)+' s');await new Promise(r=>setTimeout(r,0));}}
+  if(MP4X.stop) toast(t('mp4_cx'));
+  else{await enc.flush();if(err) throw err;if(!desc||!chunks.length) throw new Error('sin vídeo');const blob=mp4Mux(chunks,desc,OW,OH,FPS);window.__mp4Last=blob;offerDownload(recFn(rec)+'.mp4',blob);snd();toast(t('mp4_done'));}}
+ catch(e){console.warn(e);toast(t('mp4_err'));}
+ finally{try{enc.close();}catch(e){}if(opened){try{Player.close();}catch(e){}}ov.remove();MP4X.busy=false;}}
+/* B · grabar también la pantalla (con toda la interfaz) mientras dura la grabación */
+const SCR={st:null,mr:null,parts:[],mime:'',name:''};
+async function scrStart(){try{if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia||typeof MediaRecorder==='undefined') throw new Error('no');
+  const st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30,displaySurface:'browser'},audio:false,preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude'});
+  if(!Rec.on){st.getTracks().forEach(x=>x.stop());return;}
+  const mime=['video/mp4;codecs=avc1.640028','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>{try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})||'';
+  const mr=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:6e6}:{videoBitsPerSecond:6e6});SCR.parts=[];SCR.name='';
+  mr.ondataavailable=e=>{if(e.data&&e.data.size) SCR.parts.push(e.data);};
+  mr.onstop=()=>{const ty=SCR.mime||'video/webm',ext=/mp4/.test(ty)?'mp4':'webm',blob=new Blob(SCR.parts,{type:ty.split(';')[0]});try{SCR.st&&SCR.st.getTracks().forEach(x=>x.stop());}catch(e){}SCR.st=null;SCR.mr=null;SCR.parts=[];
+   if(blob.size){window.__scrLast=blob;offerDownload((SCR.name||'grabacion')+'_pantalla.'+ext,blob);toast(t(ext==='mp4'?'scr_saved':'scr_savedw'));}};
+  st.getVideoTracks()[0].addEventListener('ended',()=>{if(SCR.mr&&SCR.mr.state!=='inactive') SCR.mr.stop();});
+  SCR.st=st;SCR.mr=mr;SCR.mime=mr.mimeType||mime;mr.start(1000);toast(t('scr_on'));}
+ catch(e){console.warn(e);toast(t(e&&e.name==='NotAllowedError'?'scr_den':'scr_no'));}}
+{const _s=Rec.start,_e=Rec.stop;Rec.start=function(){const r=_s.apply(this,arguments);if(this.on&&S.recScr&&!SCR.mr) scrStart();return r;};
+ Rec.stop=function(){const was=this.on,r=_e.apply(this,arguments);if(was&&SCR.mr){try{SCR.name=recFn(App.lastRec||{id:'grabacion'});}catch(e){}if(SCR.mr.state!=='inactive') SCR.mr.stop();}return r;};}
+
 function big(k){const b=$('#pbig');b.innerHTML=ICON[k];b.classList.add('show');clearTimeout(big.tm);big.tm=setTimeout(()=>b.classList.remove('show'),420);}
 // cursores propios para arrastrar en la reproducción
 const curSvg=(l,r)=>`url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><g stroke='#0b1a2e' stroke-width='1.2' stroke-linejoin='round'><path d='M2 16l8-7v4h12V9l8 7-8 7v-4H10v4z' fill='#fff'/><path d='M2 16l8-7v4h6v6h-6v4z' fill='${l}'/><path d='M30 16l-8-7v4h-6v6h6v4z' fill='${r}'/></g></svg>`)}") 16 16, ew-resize`;
@@ -15796,7 +15902,8 @@ const PANEL={
  scenes(){return `<div class="trow"><button class="tbtn" disabled>${ICON.newf}${t('p_addscene')}</button></div>${soonBox()}`;},
  rec(){return `<div class="trow"><button class="tbtn rec${Rec.on?' on':''}" data-tact="rec">${ICON.rec}${Rec.on?t('rec_stop'):t('p_recstart')}</button></div>
   <div class="trow"><button class="tbtn" data-tact="recs">${ICON.list}${t('recs')}</button><button class="tbtn" data-tact="recimp">${ICON.import}${t('m_import')}</button></div>
-  <p class="muted tnote">${t('p_recnote')}</p>`;},
+  <div class="trow"><button class="tbtn${S.recScr?' on':''}" data-tact="recscr" data-tip-text="${t('p_recscr_tt')}">${ICON.film}${t('p_recscr')}</button></div>
+   <p class="muted tnote">${t('p_recnote')}</p>`;},
 };
  /* norte solar del modelo (grados, en el sentido de las agujas del reloj desde lo alto de la planta): va con el archivo, como la orientación de una casa en su parcela */
  (function(){const P=Model.prototype,_t=P.toJSON,_f=P.fromJSON;P.toJSON=function(){const o=_t.call(this);if(this.north) o.north=+this.north;if(this.geo) o.geo={...this.geo};return o;};P.fromJSON=function(d){_f.call(this,d);this.north=+d.north||0;this.geo=d.geo&&isFinite(+d.geo.lat)?{lat:+d.geo.lat,lon:+d.geo.lon||0,name:String(d.geo.name||'')}:null;};})();
@@ -17686,7 +17793,7 @@ $('#tray').addEventListener('click',e=>{const T=trayState();
   T.exp=$$('#tray .tp.exp').map(x=>x.dataset.p);saveS();refreshTray();syncTray();R('ui','panel_'+id+(s.classList.contains('exp')?'_open':'_close'));return;}
  const a=e.target.closest('[data-tact]');if(!a||a.tagName==='INPUT') return;const v=a.dataset.tact;snd();R('ui','tray_'+v);if(Tut&&Tut.act(v)) return;
  if(v==='repair'){const m=App.model;App.hist.exec('repair',{f:[...Sel.f]});Sel.clear();if(m._last&&m._last.length){const es=new Set();for(const id of m._last) for(const e of m.f.get(id)?.edges||[]) es.add(e);Sel.apply({f:m._last,e:[...es]},'replace');}toast(t(selVolume()!=null?'toast_rep_ok':'toast_rep_no'));snd();}else if(v==='erase') eraseSel();else if(v==='explode') explodeSel();else if(v==='mkgroup') makeGroup('group');else if(v==='mkcomp') makeGroup('comp');else if(v.startsWith('place:')) startPlace(+v.slice(6));else if(v==='lab:monge') mongeBio();else if(v.startsWith('lab:')) labAct(v.slice(4));else if(v.startsWith('purge:')) purgeAsk(v.slice(6));else if(v.startsWith('cfold:')){const k=v.slice(6),F=S.compFold||(S.compFold={});F[k]=!F[k];saveS();refreshTray(true);}else if(v.startsWith('copen:')){const k=+v.slice(6),O=S.compOpen||(S.compOpen={});O[k]=!O[k];saveS();refreshTray(true);}else if(v==='clearsel') Sel.apply({},'replace');else if(v==='cfg') openCfg();
- else if(v==='rec') ACT.rec();else if(v==='recs') openRecs();else if(v==='recimp') $('#fileRec').click();
+ else if(v==='rec') ACT.rec();else if(v==='recs') openRecs();else if(v==='recimp') $('#fileRec').click();else if(v==='recscr'){S.recScr=!S.recScr;saveS();refreshTray(true);}
  else if(v.startsWith('style:')) setStyle(v.slice(6));
  else if(v==='geomap'){geoMap();}else if(v==='northset'||v==='north0'||v==='tone:reset'||v.startsWith('lq:')||v.startsWith('glow:')||v.startsWith('lsrc:')||v.startsWith('foco:')||v.startsWith('lfold:')||v.startsWith('lmode:')||v.startsWith('mood:')||v.startsWith('sky:')||v.startsWith('gnd:')||v.startsWith('mant:')||v.startsWith('lite:')) lightAct(v);
  else if(v.startsWith('tg:')) toggleOpt(v.slice(3));else if(v==='quad'){qvToggle();}else if(v.startsWith('view:')){conOff();viewBtn(v.slice(5));}else if(v.startsWith('obl:')){conOff();oblAct(v.slice(4));}else if(v.startsWith('proj:')){conOff();setProj(v.slice(5)==='1');}else if(v.startsWith('con:')) conAct(v.slice(4));
@@ -18194,7 +18301,7 @@ $('#fileModel').addEventListener('change',async e=>{const f=e.target.files[0];e.
  let d=null;try{d=JSON.parse(await mfText(f));if(d.format!=='INFOGEO3D'||!d.model) throw 0;}catch(_){toast(t('toast_bad'));return;}
  ofAsk(f.name,()=>{try{App.hist.exec('load',{model:d.model});App.fileName=fnClean(String(f.name).replace(/\.png$/i,''))||App.fileName;App._savedLen=App.hist.u.length;if(d.camera) Nav.setState(d.camera);updateViewUI();setTimeout(()=>{try{navSane();}catch(x){}},400);}catch(_){toast(t('toast_bad'));}});});
 $('#fileRec').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;
- try{const d=JSON.parse(await f.text());if(d.format!=='INFOGEO3D-REC'||!d.events) throw 0;App.sessionRecs.unshift(d);Player.open(d);}catch(_){toast(t('toast_bad'));}});
+ try{const d=JSON.parse(await f.text());if(d.format!=='INFOGEO3D-REC'||!d.events) throw 0;App.sessionRecs.unshift(d);await recPrefetch(d);Player.open(d);}catch(_){toast(t('toast_bad'));}});
 
 
 /* ============ TUTORIALES (panel Tutorial) ============
@@ -20276,7 +20383,7 @@ async function openRecs(){
  box.classList.remove('muted');box.innerHTML='';
  for(const it of items){const row=document.createElement('div');row.className='recitem';const inCloud=ids.has(it.id);
   row.innerHTML=`<div class="info"><input data-k="name" value="${String(it.name).replace(/"/g,'&quot;')}" data-tip-text="${t('r_rename')}" spellcheck="false" style="width:100%;font:inherit;font-weight:600;border:1px solid transparent;border-radius:5px;padding:2px 4px;background:transparent;color:inherit"><small>${fmtT(it.duration)} · ${it.events} ${t('r_events')} · ${inCloud?t('r_cloud'):t('r_local')}</small></div>
-  <button class="btn" data-k="play" data-tip-text="${t('r_play')}">${ICON.play}</button><button class="btn" data-k="dl" data-tip-text="${t('r_dl')}">${ICON.download}</button>${inCloud?`<button class="btn" data-k="del" data-tip-text="${t('r_del')}">${ICON.trash}</button>`:''}`;
+  <button class="btn" data-k="play" data-tip-text="${t('r_play')}">${ICON.play}</button><button class="btn" data-k="mp4" data-tip-text="${t('r_mp4')}">${ICON.film}</button><button class="btn" data-k="dl" data-tip-text="${t('r_dl')}">${ICON.download}</button>${inCloud?`<button class="btn" data-k="del" data-tip-text="${t('r_del')}">${ICON.trash}</button>`:''}`;
   const get=async()=>{const r=it.local||App.sessionRecs.find(r=>r.id===it.id)||await loadCloud(it.id);if(r) r.name=it.name;return r;};
   /* renombrar: clic en el nombre, escribe e Intro (o sal del cuadro) */
   {const inp=row.querySelector('[data-k=name]');inp.onfocus=()=>{inp.style.borderColor='#7f93ad';inp.style.background='#fff';inp.style.color='#10233a';inp.select();};
@@ -20284,7 +20391,8 @@ async function openRecs(){
     const lr=App.sessionRecs.find(r=>r.id===it.id);if(lr) lr.name=nm;if(it.local) it.local.name=nm;(S.recNames||(S.recNames={}))[it.id]=nm;try{saveS();}catch(x){}
     if(inCloud&&DB){try{const {local,...meta}=it;await DB.doc('recordings/'+it.id).set({...meta,name:nm},{merge:true});}catch(e){try{const {local,...meta}=it;await DB.doc('recordings/'+it.id).set({...meta,name:nm});}catch(x){}}toast(t('r_renamed'));}else toast(t('r_renamed'));snd();};
    inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();inp.blur();}else if(e.key==='Escape'){inp.value=it.name;inp.blur();}};inp.onblur=save;}
-  row.querySelector('[data-k=play]').onclick=async()=>{snd();try{Player.open(await get());}catch(_){toast(t('toast_bad'));}};
+  row.querySelector('[data-k=play]').onclick=async()=>{snd();try{const r=await get();await recPrefetch(r);Player.open(r);}catch(_){toast(t('toast_bad'));}};
+  row.querySelector('[data-k=mp4]').onclick=async()=>{snd();try{recMp4(await get());}catch(_){toast(t('toast_bad'));}};
   row.querySelector('[data-k=dl]').onclick=async()=>{snd();try{const r=await get();const fn=String(r.name||r.id).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9_-]+/g,'_').replace(/^_+|_+$/g,'')||r.id;offerDownload(fn+'.json',JSON.stringify(r));}catch(_){toast(t('toast_bad'));}};
   const del=row.querySelector('[data-k=del]');
   if(del) del.onclick=()=>{snd('lo');const c=document.createElement('div');c.className='foot';c.style.marginTop='4px';
