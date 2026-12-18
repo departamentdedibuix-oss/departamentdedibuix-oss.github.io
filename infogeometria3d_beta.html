@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.184.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.185.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.184.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.185.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.184.0', APP='infoGEOMETRIA3D';
+const VERSION='0.185.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -3901,7 +3901,7 @@ function texUV(p,n,mat){const T=TEXMAP.get(mat.t),s=Math.max(1,(mat.s||1)*T.size
 function texSurf(m,P,N){P=P||(v=>m.pos(v));N=N||(f=>f.normal);const D=new Map(),seen=new Set();
  for(const f of m.f.values()){if(!f.mat||!f.mat.t||seen.has(f.id)) continue;const F=[f.id],st=[f.id];seen.add(f.id);
   while(st.length){const g=m.f.get(st.pop());if(!g) continue;for(const eid of g.edges){const e=m.e.get(eid);if(!e||!isSoft(m,e)) continue;for(const h of e.faces){if(seen.has(h)) continue;const hf=m.f.get(h);if(!hf||!hf.mat||hf.mat.t!==f.mat.t) continue;seen.add(h);F.push(h);st.push(h);}}}
-  if(F.length<6) continue;let d=null;try{d=revFit(m,F,P,N);}catch(e){d=null;}if(!d){try{d=sweepFit(m,F,P);}catch(e){d=null;}}d=d||{k:'box'};for(const id of F) D.set(id,d);}
+  if(F.length<6) continue;/* v0.185: una superficie plana (estanque, piscina, césped en abanico) no es de revolución: proyección plana, sin anillos */{const n0=N(m.f.get(F[0]));if(n0&&F.every(id=>{const q=N(m.f.get(id));return q&&q.dot(n0)>0.9995;})) continue;}let d=null;try{d=revFit(m,F,P,N);}catch(e){d=null;}if(!d){try{d=sweepFit(m,F,P);}catch(e){d=null;}}d=d||{k:'box'};for(const id of F) D.set(id,d);}
  return D;}
 function revFit(m,F,P,N){const VS=new Set(),cen=[];const bb=new THREE.Box3();
  for(const id of F){const f=m.f.get(id),L=f.loops[0];const c=new V3();for(const v of L){VS.add(v);const p=P(v);c.add(p);bb.expandByPoint(p);}c.multiplyScalar(1/L.length);cen.push([c,N(f)]);}
@@ -12772,7 +12772,7 @@ function gbBoxJ(F){const b=[1e9,1e9,1e9,-1e9,-1e9,-1e9];try{const J=F.model,D=ne
  walk(J,[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);}catch(e){console.warn(e);}return b[0]>b[3]?robBox(F):b;}
 async function vehInsert(vid){if(App.ctx||VEHG.busy) return;const r=(VEHG.idx||[]).find(x=>x.id===vid);if(!r) return;VEHG.busy=true;const key='veh/'+vid;
  try{if(!ROBG.cache.has(key)){try{toast(t('gb_rob_get').replace('{n}',r.name));}catch(e){}const pk=r.p||'p01';let P=VEHG.packs.get(pk);if(!P){const res=await fetch(GB_BASE+'tema_09_raices/'+pk+'.json');if(!res.ok) throw 0;P=await res.json();VEHG.packs.set(pk,P);}if(!P[vid]) throw 0;ROBG.cache.set(key,P[vid]);}
-  const SC=0.1,at=await gbAsk(gbBoxJ(ROBG.cache.get(key)).map(v=>v*SC),()=>gbSegJ(ROBG.cache.get(key),SC),r.name);if(!at) return;if(App.hist.exec('galrob',{rid:key,at,name:r.name,sc:SC})===false) throw 0;rebuildModel();Sel.e.clear();Sel.f.clear();Sel.i.clear();if(App.model._lastI!=null) Sel.i.add(App.model._lastI);try{rebuildSel();}catch(e){}snd();toast(t('gal_put').replace('{n}',r.name));D();}
+  const SC=(typeof window.__casaHas==='function'&&window.__casaHas())?1:0.1,at=await gbAsk(gbBoxJ(ROBG.cache.get(key)).map(v=>v*SC),()=>gbSegJ(ROBG.cache.get(key),SC),r.name);if(!at) return;if(App.hist.exec('galrob',{rid:key,at,name:r.name,sc:SC})===false) throw 0;rebuildModel();Sel.e.clear();Sel.f.clear();Sel.i.clear();if(App.model._lastI!=null) Sel.i.add(App.model._lastI);try{rebuildSel();}catch(e){}snd();toast(t('gal_put').replace('{n}',r.name));D();}
  catch(e){console.warn(e);try{toast(t('gb_veh_fail'));}catch(x){}}finally{VEHG.busy=false;}}
 async function robInsert(rid){if(App.ctx||ROBG.busy) return;const r=(ROBG.idx||[]).find(x=>x.id===rid);if(!r) return;ROBG.busy=true;
  try{if(!ROBG.cache.has(rid)){try{toast(t('gb_rob_get').replace('{n}',r.name));}catch(e){}await gbFromPack('tema_08_potencias',r,rid);}
@@ -31739,7 +31739,7 @@ addEventListener('keydown',e=>{try{if(App.tool!=='casa'||App.mode!=='edit'||e.ct
   +'.casadni{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0 8px}.casak{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;font-size:11.5px;cursor:pointer;min-width:0;transition:transform .08s,background .12s}.casak:hover{background:rgba(128,128,128,.16)}.casak:active{transform:scale(.95)}.casak.on{border-color:var(--acc,#ff9127);box-shadow:inset 0 0 0 1px var(--acc,#ff9127)}.casak kbd{flex:none;min-width:22px;text-align:center;padding:1px 5px;border-radius:5px;border:1px solid var(--line);background:rgba(128,128,128,.18);font:700 11px system-ui,sans-serif}.casak span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.casasteps{font-size:11.5px;line-height:1.45;color:var(--mut);margin:6px 0 2px}.casago{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:9px 8px;margin:8px 0 2px;border-radius:10px;background:var(--acc,#ff9127);color:#16181c;font-weight:700;font-size:13px;cursor:pointer;transition:transform .08s}.casago:active{transform:scale(.96)}.casago svg{width:20px;height:20px}.casago.on{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 2px var(--acc,#ff9127)}';document.head.appendChild(st);}
  let bar=null,sig='',mv=false;const T=()=>Tools.list.casa;
  const place=()=>{if(!bar) return;let x,y;if(S.casaBarPos){x=S.casaBarPos.x*innerWidth;y=S.casaBarPos.y*innerHeight;}else{const c2=document.getElementById('cv'),r=c2?c2.getBoundingClientRect():{left:0,top:0};x=r.left+124;y=r.top+10;}
-  {const c2=document.getElementById('cv'),cr=c2?c2.getBoundingClientRect():{right:innerWidth},tr=document.getElementById('tray');let Rr=cr.right;if(tr){const q=tr.getBoundingClientRect();if(q.width>0&&q.left>x+100) Rr=Math.min(Rr,q.left);}bar.style.maxWidth=Math.max(180,Rr-Math.max(4,x)-10)+'px';}
+  {const c2=document.getElementById('cv'),cr=c2?c2.getBoundingClientRect():{right:innerWidth},tr=document.getElementById('tray');let Rr=cr.right;if(tr){const tb=tr.querySelector('.tbody'),qb=tb&&tr.classList.contains('open')?tb.getBoundingClientRect():null,q=qb&&qb.width>40?qb:tr.getBoundingClientRect();if(q.width>0&&q.left>x+100) Rr=Math.min(Rr,q.left);}bar.style.maxWidth=Math.max(180,Rr-Math.max(4,x)-10)+'px';}
   try{BARTIDY(bar);requestAnimationFrame(()=>BARTIDY(bar));}catch(e){}const w=bar.offsetWidth||300,h=bar.offsetHeight||42;x=Math.max(4,Math.min(innerWidth-w-4,x));y=Math.max(4,Math.min(innerHeight-h-4,y));bar.style.left=x+'px';bar.style.top=y+'px';};
  const esc=s=>String(s).replace(/"/g,'&quot;');
  const tipK=(tx,k)=>tx+(k?'<br><span style="opacity:.75">'+t('vb_key')+': <b>'+k+'</b></span>':'');
@@ -32179,7 +32179,7 @@ window.__casaAnim=CANIM;
  const inp=(f,v,tip)=>`<input class="apin" data-if="${f}" inputmode="decimal" autocomplete="off" spellcheck="false" value="${esc(v)}" data-tip-text="${esc(tip)}">`;
  const lb=k=>`<div class="val lb">${t(k)}</div>`,SEP='<div class="sep"></div>',G=(lab,inner)=>`<div class="cg"><div class="cgl">${lab}</div><div class="cgb">${inner}</div></div>`;
  const place=()=>{if(!bar) return;let x,y;if(S.intBarPos){x=S.intBarPos.x*innerWidth;y=S.intBarPos.y*innerHeight;}else{const r=cv.getBoundingClientRect();x=r.left+124;y=r.top+10;}
-  {const cr=cv.getBoundingClientRect(),tr=document.getElementById('tray');let Rr=cr.right;if(tr){const q=tr.getBoundingClientRect();if(q.width>0&&q.left>x+100) Rr=Math.min(Rr,q.left);}bar.style.maxWidth=Math.max(180,Rr-Math.max(4,x)-10)+'px';}
+  {const cr=cv.getBoundingClientRect(),tr=document.getElementById('tray');let Rr=cr.right;if(tr){const tb=tr.querySelector('.tbody'),qb=tb&&tr.classList.contains('open')?tb.getBoundingClientRect():null,q=qb&&qb.width>40?qb:tr.getBoundingClientRect();if(q.width>0&&q.left>x+100) Rr=Math.min(Rr,q.left);}bar.style.maxWidth=Math.max(180,Rr-Math.max(4,x)-10)+'px';}
   try{BARTIDY(bar);requestAnimationFrame(()=>BARTIDY(bar));}catch(e){}const w=bar.offsetWidth||300,h=bar.offsetHeight||42;x=Math.max(4,Math.min(innerWidth-w-4,x));y=Math.max(4,Math.min(innerHeight-h-4,y));bar.style.left=x+'px';bar.style.top=y+'px';};
  const selIt=()=>{const c=T.cur();if(T.drag&&T.drag.moved) return T.drag.it||T.drag.it0;return c&&T.mode==='sel'&&T.sel!=null&&c.F.fu&&c.F.fu[T.sel]?c.F.fu[T.sel]:null;};
  const roomSel=()=>{const c=T.cur();if(!c||!T.room) return null;return T.rooms().find(r=>r.f===T.room.f&&casaPip(T.room.p,r.h))||null;};
@@ -32201,7 +32201,7 @@ window.__casaAnim=CANIM;
   if(a==='all'){T.auto('all',true);return;}if(a==='room'){T.auto('room',true);return;}if(a==='alt'){T.key('n');return;}if(a==='empty'){T.empty();return;}if(a.startsWith('st:')){T.setStyle(a.slice(3));return;}
   if(a==='plan'){T.planta();return;}if(a==='cut1'){T.setCut(1);return;}if(a==='cut2'){T.setCut(2);return;}if(a==='names'){T.nmOff=!T.nmOff;return;}if(a==='walk'){setTool('walk');return;}if(a==='rot'){T.rot(1);return;}if(a==='rotb'){T.rot(-1);return;}if(a==='flip'){T.flip();return;}if(a==='model'){T.model();return;}
   if(a==='finrnd'){T.finAuto();return;}if(a==='floor'){T.finTog('fl');return;}if(a==='paint'){T.finTog('pt');return;}if(a==='finx'){T.finOpen=false;return;}if(a.startsWith('ft:')){T.finTab=a.slice(3)==='pt'?'pt':'fl';return;}if(a==='flr'){T.floorRnd();return;}if(a.startsWith('fl:')){T.setFloor(a.slice(3));return;}if(a==='pcs'){T.paintSame();return;}if(a.startsWith('pc:')){T.setPaint(a.slice(3));return;}
-  if(a.startsWith('use:')){T.setUse(a.slice(4));return;}if(a.startsWith('cg:')){T.cat=a.slice(3);return;}if(a.startsWith('ci:')){T.pickCat(a.slice(3));return;}if(a==='catx'){T.catOpen=false;return;}};
+  if(a.startsWith('use:')){T.setUse(a.slice(4));return;}if(a.startsWith('cg:')){T.cat=a.slice(3);return;}if(a.startsWith('ci:')){T.pickCat(a.slice(3));return;}if(a==='catx'){T.catOpen=false;return;}if(a==='galmore'){galMore();return;}};
  window.__intAct=a=>{try{act(a);}catch(x){console.warn(x);}sig='';dsig='';try{tick();}catch(x){}try{D();}catch(x){}};
  const mk=()=>{bar=document.createElement('div');bar.id='intBar';document.body.appendChild(bar);
   bar.addEventListener('click',e=>{const b=e.target.closest('button[data-ia]');if(!b) return;e.preventDefault();e.stopPropagation();try{snd();}catch(x){}window.__intAct(b.dataset.ia);});
@@ -32226,22 +32226,70 @@ window.__casaAnim=CANIM;
   const br=bar.getBoundingClientRect();dock.style.left=Math.round(br.left)+'px';dock.style.top=Math.round(br.bottom+8)+'px';if(ds===dsig) return;dsig=ds;let h='';
   if(ghost) h+=`<div class="cleg"><span><i style="border:2px solid #fff;background:rgba(255,255,255,.16)"></i>${t('ileg_ok')}</span><span><i style="border:2px solid #ff5a5f;background:rgba(255,90,95,.3)"></i>${t('ileg_bad')}</span><span><i style="background:#ff9127;clip-path:polygon(50% 100%,0 0,100% 0)"></i>${t('ileg_front')}</span></div>`;
   else if(T.sel!=null&&T.mode==='sel') h+=`<div class="cleg"><span><i style="background:#ff9127;clip-path:polygon(50% 100%,0 0,100% 0)"></i>${t('ileg_front')}</span></div>`;
-  if(T.catOpen&&c){const grp=CASA.FUG.find(q=>q[0]===T.cat)||CASA.FUG[0];h+=`<div class="ccat"><div class="dh"><span>${t('int_cat')}</span><button class="dx" data-ia="catx" data-tip-text="${esc(t('ca_close'))}">${I.esc}</button></div><div class="ctabs">${CASA.FUG.map(q=>`<button class="ctab${q[0]===grp[0]?' on':''}" data-ia="cg:${q[0]}" data-tip-text="${esc('<b>'+t('icg_'+q[0])+'</b><br>'+q[1].length+' '+t('int_pcs'))}">${t('icg_'+q[0])}</button>`).join('')}</div><div class="cgrid">${grp[1].map(k=>{const D=CASA.FU[k];return `<button class="cit${T.mode==='place'&&g&&g.k===k?' on':''}" data-ia="ci:${k}" data-tip-text="${esc('<b>'+t('fu_'+k)+'</b><br>'+fmtL(D.w)+' × '+fmtL(D.d)+' × '+fmtL(D.h))}">${thumb(k,st)}<span>${t('fu_'+k)}</span></button>`;}).join('')}</div></div>`;}
+  if(0&&T.catOpen&&c){const grp=CASA.FUG.find(q=>q[0]===T.cat)||CASA.FUG[0];h+=`<div class="ccat"><div class="dh"><span>${t('int_cat')}</span><button class="dx" data-ia="catx" data-tip-text="${esc(t('ca_close'))}">${I.esc}</button></div><div class="ctabs">${CASA.FUG.map(q=>`<button class="ctab${q[0]===grp[0]?' on':''}" data-ia="cg:${q[0]}" data-tip-text="${esc('<b>'+t('icg_'+q[0])+'</b><br>'+q[1].length+' '+t('int_pcs'))}">${t('icg_'+q[0])}</button>`).join('')}</div><div class="cgrid">${grp[1].map(k=>{const D=CASA.FU[k];return `<button class="cit${T.mode==='place'&&g&&g.k===k?' on':''}" data-ia="ci:${k}" data-tip-text="${esc('<b>'+t('fu_'+k)+'</b><br>'+fmtL(D.w)+' × '+fmtL(D.d)+' × '+fmtL(D.h))}">${thumb(k,st)}<span>${t('fu_'+k)}</span></button>`;}).join('')}</div></div>`;}
   if(T.finOpen&&c){const tab=T.finTab==='pt'?'pt':'fl';h+=`<div class="ccat cfin"><div class="dh"><span>${t('ig_fin')}</span><button class="dx" data-ia="finx" data-tip-text="${esc(t('ca_finclose'))}">${I.esc}</button></div><div class="ctabs"><button class="ctab${tab==='fl'?' on':''}" data-ia="ft:fl" data-tip-text="${esc(t('int_tt_floor'))}">${t('ifin_floor')}</button><button class="ctab${tab==='pt'?' on':''}" data-ia="ft:pt" data-tip-text="${esc(t('int_tt_paint'))}">${t('ifin_paint')}</button></div>`;
    if(tab==='fl'){const L=T.floors();h+=`<div class="fgrid">${L.map(id=>{let nm=id;try{nm=tl(TEXMAP.get(id).name);}catch(e){}return `<button class="fsw${fin.fl===id?' on':''}" data-ia="fl:${id}" data-tip-text="${esc('<b>'+nm+'</b>')}"><i class="tx-${id}"></i><span>${esc(nm)}</span></button>`;}).join('')}</div><div class="frow"><button class="fbtn${fin.fl?'':' on'}" data-ia="fl:" data-tip-text="${esc(t('ifin_tt_nofl'))}">${t('ifin_nofl')}</button><button class="fbtn" data-ia="flr" data-tip-text="${esc(t('ifin_tt_rand'))}">${I.dice}<span>${t('ifin_rand')}</span></button></div>`;}
    else{const now=T.paintNow(),RM=T.rooms(),own=r=>(fin.rw||[]).some(q=>q&&(q.f|0)===r.f&&q.p&&casaPip(q.p,r.h)),two=RM.some(r=>r.f===1),val=r=>'r:'+r.f+':'+Math.round(r.c[0])+':'+Math.round(r.c[1]);
     h+=`<label class="frow fsc" data-tip-text="${esc(t('ifin_tt_scope'))}"><span>${t('ifin_scope')}</span><select class="fsel" data-isel="scope"><option value="all"${frm?'':' selected'}>${t('ifin_house')}</option>${RM.map(r=>`<option value="${val(r)}"${frm===r?' selected':''}>${esc((two?t('ifin_fl'+r.f)+' · ':'')+(r.u?t('cu_'+r.u):t('int_nouse'))+(own(r)?' · '+t('ifin_own'):''))}</option>`).join('')}</select></label><div class="pgrid">${CASA.PNT.map(q=>`<button class="psw${now.c===q[0]?' on':''}" data-ia="pc:${q[0]}" style="background:${q[0]}" data-tip-text="${esc('<b>'+tl(q[1])+'</b>')}"></button>`).join('')}</div><div class="frow"><button class="fbtn${now.c?'':' on'}" data-ia="pc:" data-tip-text="${esc(t('ifin_tt_nopaint'))}">${t('ifin_nopaint')}</button>${frm&&now.own?`<button class="fbtn" data-ia="pcs" data-tip-text="${esc(t('ifin_tt_same'))}">${t('ifin_same')}</button>`:''}</div>`;}
    h+='</div>';}
   dock.innerHTML=h;dock.style.display=h?'flex':'none';thQ();};
+
+ /* ---------- v0.185 · la Galería (antes Catálogo) se abre en la bandeja derecha, en la pestaña Arquitectura ---------- */
+ let gal=null,gsig='',gWas=false;
+ const IGM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><path d="M17 13.8v6.4M13.8 17h6.4"/></svg>';
+ const galHTML=(st,g)=>{const grp=CASA.FUG.find(q=>q[0]===T.cat)||CASA.FUG[0];
+  return `<div class="igh"><span class="igt">${I.cat}<b>${t('int_gal')}</b></span><button class="dx" data-ia="catx" data-tip-text="${esc(t('int_gal_x'))}">${I.esc}</button></div><p class="igs">${t('int_gal_sub')}</p>`
+   +`<div class="ctabs">${CASA.FUG.map(q=>`<button class="ctab${q[0]===grp[0]?' on':''}" data-ia="cg:${q[0]}" data-tip-text="${esc('<b>'+t('icg_'+q[0])+'</b><br>'+q[1].length+' '+t('int_pcs'))}">${t('icg_'+q[0])}</button>`).join('')}</div>`
+   +`<div class="cgrid">${grp[1].map(k=>{const D=CASA.FU[k];if(!D) return '';return `<button class="cit${T.mode==='place'&&g&&g.k===k?' on':''}" data-ia="ci:${k}" data-tip-text="${esc('<b>'+t('fu_'+k)+'</b><br>'+fmtL(D.w)+' × '+fmtL(D.d)+' × '+fmtL(D.h)+'<br>'+t('int_gal_pick'))}">${thumb(k,st)}<span>${t('fu_'+k)}</span></button>`;}).join('')}</div>`
+   +`<button class="igmore" data-ia="galmore" data-tip-text="${esc(t('int_gal_more_tt'))}">${IGM}<span>${t('int_gal_more')}</span></button>`;};
+ const hasArq=()=>{try{return TRAY.some(p=>p.id==='arq');}catch(e){return false;}};
+ const galUp=()=>{const c=App.tool==='interior'?T.cur():null;let show=!!(c&&T.catOpen&&hasArq());let TS=null;try{TS=trayState();}catch(e){}
+  if(show&&!gWas){try{setTray(true,'arq');}catch(e){}}
+  else if(show&&TS&&(!TS.open||TS.tab!=='arq')){T.catOpen=false;show=false;sig='';}
+  const first=show&&!gWas;gWas=show;
+  if(!show){if(gal&&gal.parentNode) gal.remove();gsig='';document.body.classList.remove('igon');return;}
+  if(!gal){gal=document.createElement('div');gal.id='intGal';gal.className='igal';['pointerdown','wheel','contextmenu'].forEach(ev=>gal.addEventListener(ev,e=>e.stopPropagation()));
+   gal.addEventListener('click',e=>{const b=e.target.closest('button[data-ia]');if(!b) return;e.preventDefault();e.stopPropagation();try{snd();}catch(x){}b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');window.__intAct(b.dataset.ia);});}
+  const tb=document.querySelector('#tray .tbody'),sec=tb&&tb.querySelector('.tp.exp[data-p="arq"]');if(!sec){if(gal.parentNode) gal.remove();gsig='';return;}
+  if(gal.parentNode!==tb||gal.previousElementSibling!==sec){sec.after(gal);gsig='';}document.body.classList.add('igon');
+  const g=T.gh,st=(c.F.fst)||'nor',s2=[T.cat,st,lang,T.mode==='place'&&g?g.k:''].join('~');if(s2!==gsig){gsig=s2;gal.innerHTML=galHTML(st,g);}
+  if(first) requestAnimationFrame(()=>{try{gal.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}});};
+ const galMore=()=>{T.catOpen=false;if(T.mode==='place'){T.mode='sel';T.gh=null;}
+  try{GALS.tab='gal';}catch(e){}try{const o=Object.assign({},S.galOpen||{});for(const k of ['int','pai','veh']) if(typeof gbVis!=='function'||gbVis(k)) o[k]=true;S.galOpen=o;saveS();}catch(e){}
+  try{gWas=false;galUp();}catch(e){}try{setTray(true,'comp');refreshTray(true);}catch(e){}setTimeout(()=>{try{const b=document.querySelector('#tray [data-gal="blk:int"],#tray [data-gal="blk:pai"],#tray [data-gal="blk:veh"]');if(b) b.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}},320);};
+ window.__intGal=()=>gal;
+
+ {const gs=document.createElement('style');gs.textContent=`
+#intGal{margin:4px 10px 16px;padding:10px 10px 12px;border:1px solid var(--line,#3e3e3d);border-radius:14px;background:#1f1f1d;font:500 13px system-ui,sans-serif;color:#e8e8e6}
+#intGal button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:8px;transition:transform .08s,background .12s}
+#intGal button:active{transform:scale(.95)}#intGal button.pop{animation:igPop .22s ease}@keyframes igPop{0%{transform:scale(1)}40%{transform:scale(.92)}100%{transform:scale(1)}}
+#intGal .igh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#intGal .igt{display:flex;align-items:center;gap:8px}#intGal .igt svg{width:20px;height:20px;color:#ffb066}#intGal .igt b{font:800 15px/1.1 system-ui,sans-serif}
+#intGal .dx{padding:4px;display:flex}#intGal .dx:hover{background:rgba(255,255,255,.09)}#intGal .dx svg{width:15px;height:15px}
+#intGal .igs{margin:4px 0 9px;font-size:11.5px;line-height:1.35;color:#a3a3a0}
+#intGal .ctabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px}
+#intGal .ctab{padding:5px 9px;font-weight:700;font-size:12px;color:#c9c9c6;border:1px solid rgba(255,255,255,.12)}
+#intGal .ctab:hover{background:rgba(255,255,255,.08)}#intGal .ctab.on{background:rgba(255,145,39,.18);color:#ffb469;border-color:rgba(255,145,39,.7)}
+#intGal .cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#intGal .cit{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px 6px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);min-width:0}
+#intGal .cit:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}#intGal .cit.on{border-color:#ff9127;box-shadow:inset 0 0 0 1px #ff9127;background:rgba(255,145,39,.1)}
+#intGal .cit svg{width:100%;max-width:78px;height:58px;display:block}
+#intGal .cit span{font-size:10.5px;font-weight:600;line-height:1.15;text-align:center;color:#dfdfdc;max-width:100%;overflow-wrap:anywhere}
+#intGal .igmore{margin-top:11px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 10px;font-weight:700;font-size:12.5px;color:#e8e8e6;border:1px solid rgba(255,145,39,.55);background:rgba(255,145,39,.1)}
+#intGal .igmore:hover{background:rgba(255,145,39,.2)}#intGal .igmore svg{width:17px;height:17px;color:#ffb066;flex:none}
+body.igon #tray .aptiles{gap:6px;margin-top:6px}body.igon #tray .aptile{flex-direction:row;padding:7px 8px;gap:8px;text-align:left}
+body.igon #tray .aptile .apic{width:38px;height:38px;border-radius:9px;flex:none}body.igon #tray .aptile .apic svg{width:30px;height:30px}
+body.igon #tray .aptile small{display:none}body.igon #tray .aptile b{font-size:13px;margin:0}
+`;document.head.appendChild(gs);}
  /* miniaturas de los pavimentos: por tandas cortas, solo las que se ven (las genera la galería de texturas) */
  let thT=0;const thQ=()=>{if(thT||typeof texThumb!=='function') return;const run=()=>{thT=0;const t0=performance.now();let more=false;for(const el of dock.querySelectorAll('.fsw i[class^="tx-"]')){const id=el.className.slice(3);if(texSt().done.has(id)) continue;if(performance.now()-t0>12){more=true;break;}try{texThumb(id);}catch(e){}}if(more) thT=setTimeout(run,16);};thT=setTimeout(run,0);};
  const clip=el=>{const r=cv.getBoundingClientRect();let w=r.width;try{const tr=document.getElementById('tray');if(tr){const b=tr.getBoundingClientRect();if(b.width>0&&b.height>r.height*0.5&&b.left>r.left+40&&b.left<r.right) w=b.left-r.left;}}catch(e){}const s=el.style,a=[r.left+'px',r.top+'px',w+'px',r.height+'px'];if(s.left!==a[0]) s.left=a[0];if(s.top!==a[1]) s.top=a[1];if(s.width!==a[2]) s.width=a[2];if(s.height!==a[3]) s.height=a[3];return {width:w,height:r.height};};
  const roomsUp=()=>{if(!rooms) return;const c=App.tool==='interior'?T.cur():null;if(!c||T.nmOff){if(rooms.style.display!=='none') rooms.style.display='none';return;}const RM=T.rooms().filter(r=>r.f===T.lvl);rooms.style.display='block';while(rooms.children.length<RM.length) rooms.appendChild(document.createElement('div'));while(rooms.children.length>RM.length) rooms.lastChild.remove();
   const r=clip(rooms);let HOL=null;RM.forEach((q,i)=>{const el=rooms.children[i];if(!q._lp){try{if(!HOL) HOL=(casaLev(c.F).sc||[]).map(x=>x.hole).filter(Boolean);q._lp=casaLblPt(q.h,HOL);}catch(e){q._lp=q.c;}}const s=T.sc3(q._lp,1250),tx=q.u?t('cu_'+q.u):t('int_nouse');if(el._k!==tx){el._k=tx;el.textContent=tx;el.className=q.u?'':'no';}if(!s||s.x<0||s.y<0||s.x>r.width||s.y>r.height){el.style.display='none';return;}el.style.display='';el.style.left=s.x+'px';el.style.top=s.y+'px';});};
  (function loop(){try{if(bar&&App.tool==='interior') roomsUp();}catch(x){}requestAnimationFrame(loop);})();
- const tick=()=>{try{if(App.tool!=='interior'){if(bar&&bar.style.display!=='none'){bar.style.display='none';dock.style.display='none';rooms.style.display='none';dsig='';}return;}if(!bar) mk();if(bar.style.display!=='flex'){bar.style.display='flex';sig='';dsig='';}
+ const tick=()=>{try{if(App.tool!=='interior'){try{galUp();}catch(x){}if(bar&&bar.style.display!=='none'){bar.style.display='none';dock.style.display='none';rooms.style.display='none';dsig='';}return;}if(!bar) mk();if(bar.style.display!=='flex'){bar.style.display='flex';sig='';dsig='';}
    {const c=T.cur();if(c&&T.sel!=null&&!(c.F.fu&&c.F.fu[T.sel])) T.sel=null;if(!c){T.sel=null;T.room=null;T.did=null;T.iid=null;if(T.mode==='place'){T.mode='sel';T.gh=null;}}}
-   const s=sigOf();try{T.cutTick();}catch(x){}if(s!==sig){const ae=document.activeElement;if(!(ae&&ae.classList&&ae.classList.contains('apin')&&bar.contains(ae))){sig=s;render();try{panelSync();}catch(x){}}}dockUp();}catch(x){console.warn(x);}};
+   const s=sigOf();try{T.cutTick();}catch(x){}if(s!==sig){const ae=document.activeElement;if(!(ae&&ae.classList&&ae.classList.contains('apin')&&bar.contains(ae))){sig=s;render();try{panelSync();}catch(x){}}}dockUp();galUp();{const tr=document.getElementById('tray'),ts=tr&&tr.classList.contains('open')?1:0;if(ts!==tsLast){tsLast=ts;setTimeout(()=>{try{place();}catch(e){}},300);}}}catch(x){console.warn(x);}};let tsLast=-1;
  setInterval(tick,150);addEventListener('resize',()=>{if(bar&&bar.style.display==='flex'){place();dsig='';}});window.__intBar=()=>bar;window.__intTick=()=>{sig='';dsig='';tick();};
  /* ---------- panel Arquitectura: tarjeta y teclas (pulsables) ---------- */
  try{CAR_LIVE.interior=1;/* iconos de las tarjetas (v0.175): casa con tejado, chimenea, puerta y ventanas; salón con sofá, cuadro y lámpara de pie */CAR_IC.interior='<rect x="4" y="3.2" width="6" height="4" rx=".4"/><path d="M4.6 14.2v-2.4a1.9 1.9 0 0 1 1.9-1.9h7a1.9 1.9 0 0 1 1.9 1.9v2.4"/><path d="M2.8 15.4a1.4 1.4 0 0 1 2.8 0v.9h8.8v-.9a1.4 1.4 0 0 1 2.8 0v3.8H2.8z"/><path d="M4.3 19.2v1.5M15.7 19.2v1.5"/><path d="M18.9 3.8h2.9l.8 3.2h-4.5z"/><path d="M20.35 7v13.4M18.8 20.6h3.1"/>';CAR_IC.casa='<path d="M2.6 11.4 12 3.6l9.4 7.8"/><path d="M16.3 7.2V4.4h2.3v4.7"/><path d="M5 9.6v10.9h14V9.6"/><path d="M10.2 20.5v-5.2a.6.6 0 0 1 .6-.6h2.4a.6.6 0 0 1 .6.6v5.2"/><rect x="6.6" y="11.6" width="2.6" height="2.6" rx=".3"/><rect x="14.8" y="11.6" width="2.6" height="2.6" rx=".3"/><path d="M1.8 20.5h20.4"/>';const e=CAR.arq.esp.find(x=>x[0]==='mod');if(e&&!e[1].includes('interior')) e[1].push('interior');}catch(e){console.warn(e);}
@@ -32342,6 +32390,18 @@ Object.assign(L,{int_use_clear:['Uso cambiado: se han quitado los muebles que te
 {const I=Tools.list.interior,_au=I.auto;I.auto=function(...a){this._au=1;try{return _au.apply(this,a);}finally{this._au=0;}};
  const _cm=I.commit;I.commit=function(F,...r){try{if(!this._au&&F&&Array.isArray(F.fu)){const c=this.cur(),key=q=>{const o={...q};delete o.m;return JSON.stringify(o);},old=new Set(((c&&c.F.fu)||[]).map(key));for(const it of F.fu){if(!it||it.m) continue;if(!old.has(key(it))) it.m=1;}}}catch(e){}return _cm.call(this,F,...r);};}
 
+/* v0.185: el catálogo se llama Galería y se abre en la bandeja derecha; nueva zona Despacho */
+Object.assign(L,{int_cat:['Galería','Galeria','Gallery'],ik_cat:['Galería','Galeria','Gallery'],int_gal:['Galería','Galeria','Gallery'],
+ int_gal_sub:['Elige una zona y una pieza; después haz clic en la casa donde la quieras.','Tria una zona i una peça; després fes clic en la casa on la vulgues.','Pick an area and a piece, then click in the house where you want it.'],
+ int_gal_pick:['Clic: la coges y la colocas con otro clic en la casa','Clic: l\'agafes i la col·loques amb un altre clic en la casa','Click: pick it, then click in the house to place it'],
+ int_gal_x:['<b>Cerrar la galería</b>','<b>Tancar la galeria</b>','<b>Close the gallery</b>'],
+ int_gal_more:['Más objetos: Componentes › Galería','Més objectes: Components › Galeria','More objects: Components › Gallery'],
+ int_gal_more_tt:['<b>Más objetos</b><br>Abre Componentes › Galería (Interiorismo, Paisajismo, Vehículos…) para decorar el jardín y la parcela: árboles, coches, mobiliario de exterior…','<b>Més objectes</b><br>Obri Components › Galeria (Interiorisme, Paisatgisme, Vehicles…) per a decorar el jardí i la parcel·la: arbres, cotxes, mobiliari d\'exterior…','<b>More objects</b><br>Opens Components › Gallery (Interior design, Landscaping, Vehicles…) to decorate the garden and plot: trees, cars, outdoor furniture…'],
+ int_tt_cat:['<b>Galería</b><br>Abre la galería de muebles en la bandeja de la derecha: elige una pieza y haz clic donde la quieras.','<b>Galeria</b><br>Obri la galeria de mobles en la safata de la dreta: tria una peça i fes clic on la vulgues.','<b>Gallery</b><br>Opens the furniture gallery in the right-hand tray: pick a piece and click where you want it.'],
+ icg_des:['Despacho','Despatx','Study']});
+try{for(const k of ['tt_interior','int_steps']) if(L[k]) L[k]=L[k].map(x=>x.replace(/del catálogo/g,'de la galería').replace(/del catàleg/g,'de la galeria').replace(/from the catalogue/g,'from the gallery').replace(/catalogue/g,'gallery'));}catch(e){}
+if(!CASA.FUG.some(q=>q[0]==='des')){const k=CASA.FUG.findIndex(q=>q[0]==='dor');CASA.FUG.splice(k+1,0,['des',['escritorio','escritorio2','escritorio3','libreria','estant','estantE','consola','consola2','lpie','lpie2','planta','planta2'].filter(x=>CASA.FU[x])]);}
+
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 
@@ -32436,7 +32496,8 @@ const cs=document.createElement('style');cs.textContent=`
 Object.assign(L,{
  rbk_ca_plant:['Planta baja cerrada','Planta baixa tancada','Closed ground floor'],rbk_ca_two:['Dos plantas','Dues plantes','Two floors'],
  rbk_ca_tab:['Tabiquería (dependencias)','Envans (dependències)','Partitions (rooms)'],rbk_ca_acc:['Acceso a todas las estancias','Accés a totes les estances','Access to every room'],
- rbk_ca_win:['Ventilación (ventanas)','Ventilació (finestres)','Ventilation (windows)'],rbk_ca_lum:['Ventanales variados y luminosos','Finestrals variats i lluminosos','Varied, bright windows'],rbk_ca_balc:['Balcón o terraza','Balcó o terrassa','Balcony or terrace'],rbk_ca_hand:['Muebles colocados o retocados a mano','Mobles col·locats o retocats a mà','Furniture placed or adjusted by hand'],rbk_ca_stair:['Escalera','Escala','Stairs'],
+ rbk_ca_win:['Ventilación (ventanas)','Ventilació (finestres)','Ventilation (windows)'],rbk_ca_lum:['Ventanales variados y luminosos','Finestrals variats i lluminosos','Varied, bright windows'],rbk_ca_balc:['Balcón o terraza','Balcó o terrassa','Balcony or terrace'],rbk_ca_hand:['Interiorismo a mano (una estancia por planta)','Interiorisme a mà (una estança per planta)','Hand-made interior (one room per floor)'],
+ cax_hand2:['Estancias amuebladas a mano: {p} de {q} plantas tienen una (3 piezas o más, casi todas puestas o retocadas por ti; lo automático puntúa menos) · {n} piezas movidas, giradas, cambiadas o puestas a mano (mínimo 6)','Estances moblades a mà: {p} de {q} plantes en tenen una (3 peces o més, quasi totes posades o retocades per tu; l\'automàtic puntua menys) · {n} peces mogudes, girades, canviades o posades a mà (mínim 6)','Rooms furnished by hand: {p} of {q} floors have one (3 or more pieces, nearly all placed or adjusted by you; automatic furnishing scores less) · {n} pieces moved, turned, changed or placed by hand (at least 6)'],rbk_ca_stair:['Escalera','Escala','Stairs'],
  rbk_ca_roof:['Cubierta','Coberta','Roof'],rbk_ca_par:['Muro de parcela con entrada','Mur de parcel·la amb entrada','Plot wall with gate'],
  rbk_ca_fa:['Fachada','Façana','Façade'],rbk_ca_fur:['Estancias amuebladas','Estances moblades','Furnished rooms'],
  rbk_ca_rep:['Buena distribución (sin estancias repetidas)','Bona distribució (sense estances repetides)','Good layout (no repeated rooms)'],
@@ -32453,7 +32514,7 @@ Object.assign(L,{
  cax_fur:['{n} de {m} estancias con muebles (mínimo 2 piezas cada una)','{n} de {m} estances amb mobles (mínim 2 peces cada una)','{n} of {m} rooms furnished (at least 2 pieces each)'],
  cax_rep:['Repetidas en planta baja: {r}','Repetides en planta baixa: {r}','Repeated on the ground floor: {r}'],cax_rep0:['Cada estancia tiene su función','Cada estança té la seua funció','Each room has its own use'],
  cax_fin0:['Sin suelos ni pintura elegidos','Sense terres ni pintura triats','No floors or paint chosen'],cax_fin1:['Con suelo o pintura','Amb terra o pintura','With floor or paint'],cax_fin2:['Con suelo y pintura','Amb terra i pintura','With floor and paint'],
- cax_ext:['{n} objetos en el exterior (mínimo 3): de Interiorismo › Exterior o de la Galería','{n} objectes a l\'exterior (mínim 3): d\'Interiorisme › Exterior o de la Galeria','{n} objects outside (at least 3): from Interior design › Outdoors or the Gallery'],cax_car0:['No hay coche (tráelo de Galería › Vehículos y déjalo a su tamaño real en la parcela)','No hi ha cotxe (porta\'l de Galeria › Vehicles i deixa\'l a la seua mida real en la parcel·la)','No car (bring one from Gallery › Vehicles at real size into the plot)'],cax_car1:['Hay coche','Hi ha cotxe','There is a car'],
+ cax_ext:['{n} objetos en el exterior (mínimo 3): tráelos de Componentes › Galería (Paisajismo, Interiorismo…)','{n} objectes a l\'exterior (mínim 3): porta\'ls de Components › Galeria (Paisatgisme, Interiorisme…)','{n} objects outside (at least 3): bring them from Components › Gallery (Landscaping, Interior design…)'],cax_car0:['No hay coche (tráelo de Galería › Vehículos y déjalo a su tamaño real en la parcela)','No hi ha cotxe (porta\'l de Galeria › Vehicles i deixa\'l a la seua mida real en la parcel·la)','No car (bring one from Gallery › Vehicles at real size into the plot)'],cax_car1:['Hay coche','Hi ha cotxe','There is a car'],
  ca_note:['La calcula el programa mirando la casa: plantas, distribución, accesos, ventilación, cubierta, parcela, muebles y exterior. Es orientativa: la última palabra es del profesor.','La calcula el programa mirant la casa: plantes, distribució, accessos, ventilació, coberta, parcel·la, mobles i exterior. És orientativa: l\'última paraula és del professor.','The program works it out from the house: floors, layout, access, ventilation, roof, plot, furniture and outside. It is a guide: the teacher has the final say.']
 });
 const fmt=(k,o)=>{let s=t(k);for(const q in o) s=s.replace('{'+q+'}',o[q]);return s;};
@@ -32471,7 +32532,7 @@ function caAnalyze(d,F){F=casaNorm(F);const LV=casaLev(F),it=[];const add=(k,p,m
  const two=!!(F.up&&F.up.on&&LV.f1);add('ca_two',two?1:0,1,t(two?'cax_two':'cax_one'));
  let RM=[];try{RM=casaFuRooms(F);}catch(e){}let G=[];try{G=casaFuGuess(F);}catch(e){}
  const use=r=>r.u||(G.find(g=>g.f===r.f&&casaPip(g.p,r.h))||{}).u||'';
- const n0=RM.filter(r=>r.f===0).length;add('ca_tab',n0>=4?1:Math.max(0,(n0-1)/3),1,fmt('cax_tab',{n:n0}));
+ const n0=RM.filter(r=>r.f===0).length;/* v0.185: la suma de los máximos era 10,5; la tabiquería pasa a 0,5 y todo suma 10 */add('ca_tab',n0>=4?0.5:Math.max(0,(n0-1)/6),0.5,fmt('cax_tab',{n:n0}));
  let C=null;try{C=casaCheck(F);}catch(e){}
  let nr=0,acc=0,win=0,noent=false;if(C){noent=C.iss.some(q=>q.k==='noent');for(const Q of C.FL){for(let i=0;i<Q.rooms.length;i++){nr++;const q=C.iss.find(z=>z.k==='room'&&z.fi===Q.fi&&z.i===i),b=q?q.bad:[];if(!b.includes('nodoor')&&!b.includes('noacc')) acc++;if(!b.includes('nowin')) win++;}}}
  if(noent) acc=0;add('ca_acc',nr?acc/nr:0,1,noent?t('cax_noent'):fmt('cax_acc',{n:acc,m:nr}));
@@ -32485,8 +32546,10 @@ function caAnalyze(d,F){F=casaNorm(F);const LV=casaLev(F),it=[];const add=(k,p,m
  {const nb=((LV.f1&&LV.f1.bal)||[]).length,nt=(LV.terr||[]).length;add('ca_balc',nb||nt?0.5:0,0.5,nb||nt?fmt('cax_balc',{b:nb,t:nt}):t('cax_balc0'));}
  add('ca_fa',F.fa?0.5:0,0.5,t(F.fa?'cax_fa1':'cax_fa0'));
  const FU=(F.fu||[]).filter(q=>q&&Array.isArray(q.p)),inR=r=>FU.filter(q=>(q.f|0)===r.f&&!EXT_K.test(q.k)&&casaPip(q.p,r.h)).length,RR=RM.filter(r=>use(r)!=='dis'&&use(r)!=='gar'),nf=RR.filter(r=>inR(r)>=2).length;
- add('ca_fur',RR.length?nf/RR.length:0,1,fmt('cax_fur',{n:nf,m:RR.length}));
- {const nh=FU.filter(q=>q.m&&!EXT_K.test(q.k)).length;add('ca_hand',Math.min(0.5,nh/6*0.5),0.5,fmt('cax_hand',{n:nh}));}
+ add('ca_fur',RR.length?0.5*nf/RR.length:0,0.5,fmt('cax_fur',{n:nf,m:RR.length}));
+ {const nh=FU.filter(q=>q.m&&!EXT_K.test(q.k)).length;/* v0.185: lo hecho a mano puntúa más que lo automático: en cada planta, al menos una estancia amueblada a mano (3 piezas o más y casi todas puestas o retocadas por el alumno) */
+  const FLs=[...new Set(RR.map(r=>r.f))].sort(),inRL=r=>FU.filter(q=>(q.f|0)===r.f&&!EXT_K.test(q.k)&&casaPip(q.p,r.h)),hr=r=>{const L2=inRL(r);return L2.length>=3&&L2.filter(q=>q.m).length>=Math.ceil(L2.length*0.75);},okF=FLs.filter(f=>RR.some(r=>r.f===f&&hr(r)));
+  add('ca_hand',(FLs.length?0.5*okF.length/FLs.length:0)+Math.min(0.5,nh/6*0.5),1,fmt('cax_hand2',{p:okF.length,q:FLs.length,n:nh}));}
  const cnt={};for(const r of RM) if(r.f===0){const u=use(r);if(['sal','coc','lav'].includes(u)) cnt[u]=(cnt[u]||0)+1;}const rep=Object.keys(cnt).filter(u=>cnt[u]>1);
  add('ca_rep',RM.length&&!rep.length?0.5:0,0.5,rep.length?fmt('cax_rep',{r:rep.map(u=>t('cu_'+u)).join(', ')}):t('cax_rep0'));
  const fin=F.fin||{},hasF=!!fin.fl,hasP=!!(fin.wc||(Array.isArray(fin.rw)&&fin.rw.length));const nfin=(hasF?1:0)+(hasP?1:0);
@@ -32509,6 +32572,26 @@ window.__caFind=caFind;window.__caAnalyze=d=>{const F=caFind(d);return F?caAnaly
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#enov #en_go,#enov #enpn_go');if(!b) return;try{const tk=(document.querySelector('#enov #en_task')||{}).value||'';if(!/arquitect|casa/i.test(tk)) return;
   const d=JSON.parse(modelFile()),F=window.__caFind(d);let msg='';if(!F) msg=t('ca_nohouse');else{const LV=casaLev(casaNorm(F));if(!(LV.f0&&LV.f0.preg&&LV.f0.preg.some(o=>o.h&&o.h.length))) msg=t('ca_nopar');}
   if(msg){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();try{snd('lo');}catch(x){}toast(msg);}}catch(x){console.warn(x);}},true);})();
+
+
+/* ===================== v0.185 · galerías que no se quedan colgadas, coches a tamaño real con la Casa, nota de lo amueblado a mano ===================== */
+(()=>{
+Object.assign(L,{gb_retry:['Reintentar','Reintentar','Try again'],gb_timeout:['La galería tarda demasiado en llegar (¿conexión lenta?). Pulsa «Reintentar».','La galeria tarda massa a arribar (connexió lenta?). Prem «Reintentar».','The gallery is taking too long to arrive (slow connection?). Press «Try again».']});
+try{L.gb_veh_note=L.gb_veh_note.map((x,i)=>x.replace(/\)(:)/,['). Si en el dibujo hay una casa hecha con la herramienta Casa, entran a tamaño real, para aparcarlos en la parcela','). Si en el dibuix hi ha una casa feta amb l\'eina Casa, entren a mida real, per a aparcar-los en la parcel·la','). If the drawing has a house made with the House tool, they come in at real size, to park them in the plot'][i]+'$1'));}catch(e){}
+/* una casa hecha con la herramienta Casa en el dibujo: los vehículos de la galería entran a tamaño real (1:1), no en maqueta 1:10 */
+window.__casaHas=()=>{try{const m=App.model;for(const i of m.ins.values()){const d=m.defs.get(i.def);if(d&&d.casa) return true;}}catch(e){}return false;};
+/* paquetes de la galería: si el índice no llega en 20 s, o falla, se puede reintentar (antes se quedaba en «Cargando…» o en error para siempre) */
+try{pkLoad=function(k){const P=PKG[k],G=P.G;if(G.idx||G.st==='load'||G.st==='err') return Promise.resolve();G.st='load';G.to=0;
+ const ac=typeof AbortController!=='undefined'?new AbortController():null,tm=setTimeout(()=>{G.to=1;try{ac&&ac.abort();}catch(e){}},20000);
+ return fetch(GB_BASE+P.dir+'/index.json',{cache:'no-cache',signal:ac?ac.signal:undefined}).then(r=>{if(!r.ok) throw 0;return r.json();}).then(j=>{const a=j&&(j[P.jk]||j);G.idx=Array.isArray(a)?a.slice():[];G.std=(j&&j.std)||null;G.st='';galRefresh();if(G.pv){G.pv=false;if(G.idx.length) gbBig(k);}})
+  .catch(()=>{G.st='err';G.pv=false;galRefresh();}).finally(()=>clearTimeout(tm));};}catch(e){console.warn(e);}
+try{const _pb=pkBody;pkBody=function(k){const P=PKG[k],G=P&&P.G;if(G){if(G.idx&&!G.idx.length) return `<p class="muted tnote">${t('gb_empty')}</p>`;
+  if(!G.idx&&G.st==='err') return `<p class="muted tnote">${t(G.to?'gb_timeout':'gb_err')}</p><button class="btn gbre" data-gal="pkre:${k}" data-tip-text="<b>${t('gb_retry')}</b>">${t('gb_retry')}</button>`;}
+  return _pb.apply(this,arguments);};}catch(e){console.warn(e);}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gal^="pkre:"],[data-gal^="blk:"]');if(!b) return;const a=b.dataset.gal,k=a.slice(a.indexOf(':')+1);try{const G=PKG[k]&&PKG[k].G;if(!G||G.st!=='err') return;G.st='';G.to=0;
+ if(a.startsWith('pkre:')){e.preventDefault();e.stopImmediatePropagation();try{snd();}catch(x){}pkLoad(k);galRefresh();}}catch(x){}},true);
+{const st=document.createElement('style');st.textContent='#tray .gbre{margin:2px 0 8px;padding:6px 14px;border-radius:8px}';document.head.appendChild(st);}
+})();
 
 </script>
 </body>
