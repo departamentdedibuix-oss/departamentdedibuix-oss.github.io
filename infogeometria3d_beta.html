@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.13-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.14-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.13 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.14 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.13', APP='infoGEOMETRIA3D';
+const VERSION='0.186.14', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -32083,20 +32083,21 @@ addEventListener('keydown',e=>{try{if(App.tool!=='casa'||App.mode!=='edit'||e.ct
    layEl.addEventListener('click',e=>{const b=e.target.closest('button[data-cl]');if(!b) return;e.preventDefault();e.stopPropagation();try{snd();}catch(x){}const a=b.dataset.cl,oo=T();if(a==='all') oo.allVis();else if(a==='prev') oo.isoStep(-1);else if(a==='next') oo.isoStep(1);else if(a.startsWith('lf:')){const q=a.split(':');oo.togF(+q[1],q[2]);}else if(a.startsWith('lay:')) oo.togLayer(a.slice(4));dsig='';sig='';layS='';tick();});}
   if(layEl.parentNode!==tb||!layEl.previousElementSibling||!layEl.previousElementSibling.matches('.tp.exp[data-p="arq"],#intGal')){const g=tb.querySelector('#intGal');(g||sec).after(layEl);layS='';}
   if(html!==layS){layS=html;layEl.innerHTML=html;}};
+ const casaLayH=(c,V)=>{let layH='';if(c){const two=!!(c.F.up&&c.F.up.on),stOn2=!!(c.R.st&&c.R.st.on),eyeB=(on,cl,lab,sub,hd)=>`<button class="clr ${on?'on':'off'}${sub?' sub':''}${hd?' hd':''}" data-cl="${cl}" data-tip-text="${esc(t('cl_tt_row'))}">${on?I.eye:I.eyeoff}<span>${lab}</span></button>`,
+   fl=fi=>{const x=V['x'+fi]||{},e2=k=>!!(V[k]&&!x[k]),r2=(k,sub,lb2)=>eyeB(e2(k),'lf:'+fi+':'+k,t(lb2||'cl_'+k),sub),any=['ext','tab','door','win','pil','pii','vig','forj'].some(e2)||(!fi&&e2('sol'));return eyeB(V['f'+fi]!==0&&any,'lay:f'+fi,t('cl_f'+fi),0,1)+r2('ext',1)+r2('tab',1)+eyeB(e2('door')||e2('win'),'lf:'+fi+':carp',t('cg_carp'),1)+(stOn2?r2('pil',1)+(casaHasPii()?r2('pii',1):'')+r2('vig',1):'')+(fi?'':r2('sol',1))+(stOn2?r2('forj',1,'cl_forjt'):'');};
+   const row=(k,sub)=>`<button class="clr ${V[k]?'on':'off'}${sub?' sub':''}" data-cl="lay:${k}" data-tip-text="${esc(t('cl_tt_row'))}">${V[k]?I.eye:I.eyeoff}<span>${t('cl_'+k)}</span></button>`,cp=V.door||V.win;
+   const cp0=V.door||V.win,LB=two?fl(0)+'<div class="cls"></div>'+fl(1)+'<div class="cls"></div>'+(c.F.sc&&c.F.sc.length?row('esc'):'')+row('terr')+(c.F.fu&&c.F.fu.length?row('mob'):'')+(c.R.rf&&c.R.rf.ty!=='none'?row('cub'):'')+(c.F.W.some(w=>w.k==='par')?row('par'):''):row('ext')+row('tab')+eyeB(cp0,'lay:carp',t('cg_carp'))+row('door',1)+row('win',1)+(stOn2?eyeB(V.pil||V.pii||V.vig||V.forj,'lay:st',t('cg_struct'))+row('pil',1)+(casaHasPii()?row('pii',1):'')+row('vig',1)+row('forj',1):'')+row('sol')+(c.F.pa&&c.F.pa.length?row('terr'):'')+(c.F.fu&&c.F.fu.length?row('mob'):'')+(c.R.rf&&c.R.rf.ty!=='none'?row('cub'):'')+(c.F.W.some(w=>w.k==='par')?row('par'):'');
+   layH=`<div class="clay"><div class="dh"><span>${I.lay||''}${t('casa_lay')}</span></div>${LB}${''}<div class="clf"><button data-cl="prev" data-tip-text="${esc(tipK(t('cl_prev'),'←'))}">${I.prev}</button><button class="all" data-cl="all" data-tip-text="${esc(t('cl_tt_all'))}">${t('cl_all')}</button><button data-cl="next" data-tip-text="${esc(tipK(t('cl_next'),'→'))}">${I.next}</button></div></div>`;}return layH;};
  const dockUp=()=>{const o=T();if(!dock){dock=document.createElement('div');dock.id='casaDock';document.body.appendChild(dock);rooms=document.createElement('div');rooms.id='casaRooms';document.body.appendChild(rooms);
     ['pointerdown','wheel','contextmenu'].forEach(ev=>dock.addEventListener(ev,e=>e.stopPropagation()));
     dock.addEventListener('click',e=>{const b=e.target.closest('button[data-cl]');if(!b) return;e.preventDefault();e.stopPropagation();try{snd();}catch(x){}const a=b.dataset.cl,oo=T();if(a==='infox') oo.infoOn=false;else if(a==='layx') oo.layOpen=false;else if(a==='all') oo.allVis();else if(a==='prev') oo.isoStep(-1);else if(a==='next') oo.isoStep(1);else if(a==='chkx'){oo.chkOpen=false;oo.chkNew=null;}else if(a==='chkfix') oo.chkFix();else if(a.startsWith('lf:')){const q=a.split(':');oo.togF(+q[1],q[2]);}else if(a.startsWith('lay:')) oo.togLayer(a.slice(4));dsig='';sig='';tick();});}
-  const show=App.tool==='casa'&&bar&&bar.style.display==='flex';if(!show){dock.style.display='none';rooms.style.display='none';curA=null;layTray('');return;}
+  const show=App.tool==='casa'&&bar&&bar.style.display==='flex';if(!show){dock.style.display='none';rooms.style.display='none';curA=null;const sc=App.tool!=='casa'&&App.tool!=='interior'?casaSelOne():null;if(sc){if(o.did!==sc.def||o.iid!==sc.id){o.did=sc.def;o.iid=sc.id;o.lvl=0;}let c2=null;try{c2=o.cur();}catch(x){}layTray(c2?casaLayH(c2,o.vis()):'');}else layTray('');return;}
   const c=o.cur(),m=o.mode,V=o.vis(),br=bar.getBoundingClientRect();let h='';
   {const lg=[];if(m==='wall'||m==='tab'||m==='rect'||(o.drag&&o.drag.h&&o.drag.h.k==='n')) lg.push(`<span><i style="background:#e5484d"></i>${t('cleg_x')}</span><span><i style="background:#3fb950"></i>${t('cleg_y')}</span><span style="color:#9aa0a8">${t('cleg_o')}</span>`);
    if(c&&o.lvl) lg.push(`<span><i style="background:#7fb2e6"></i>${t('cleg_ref')}</span>`);if(c&&!o.lvl&&(m==='patio'||(c.F.pa&&c.F.pa.length))) lg.push(`<span><i style="background:#58b8ff"></i>${t('cleg_pat')}</span>`);
    if(c&&m==='sel'&&o.selIt&&o.selIt.k==='o'&&o.handles().some(g=>g.sd==='a')) lg.push(`<span><i style="background:#ff9127;width:10px;height:10px;transform:rotate(45deg);border-radius:1px"></i>${t('cleg_opn')}</span>`);if(c&&o._wayMiss){if(o._wayMiss.includes('car')) lg.push(`<span><i style="background:#ff4d4f"></i>${t('cleg_waycar')}</span>`);if(o._wayMiss.includes('walk')) lg.push(`<span><i style="background:#ff4d4f"></i>${t('cleg_waywalk')}</span>`);}if(o._stHit) lg.push(`<span><i style="background:#ff4d4f"></i>${t('cleg_hit')}</span>`);if(c&&c.R.O.some(O2=>CASA.OP[O2.ty]&&CASA.OP[O2.ty].k==='d'&&!casaStd(c.R,O2).ok)) lg.push(`<span><i style="background:#e5484d"></i>${t('cleg_nostd')}</span>`);
    if(lg.length) h+=`<div class="cleg">${lg.join('')}</div>`;}
-  let layH='';if(c){const two=!!(c.F.up&&c.F.up.on),stOn2=!!(c.R.st&&c.R.st.on),eyeB=(on,cl,lab,sub,hd)=>`<button class="clr ${on?'on':'off'}${sub?' sub':''}${hd?' hd':''}" data-cl="${cl}" data-tip-text="${esc(t('cl_tt_row'))}">${on?I.eye:I.eyeoff}<span>${lab}</span></button>`,
-   fl=fi=>{const x=V['x'+fi]||{},e2=k=>!!(V[k]&&!x[k]),r2=(k,sub,lb2)=>eyeB(e2(k),'lf:'+fi+':'+k,t(lb2||'cl_'+k),sub),any=['ext','tab','door','win','pil','pii','vig','forj'].some(e2)||(!fi&&e2('sol'));return eyeB(V['f'+fi]!==0&&any,'lay:f'+fi,t('cl_f'+fi),0,1)+r2('ext',1)+r2('tab',1)+eyeB(e2('door')||e2('win'),'lf:'+fi+':carp',t('cg_carp'),1)+(stOn2?r2('pil',1)+(casaHasPii()?r2('pii',1):'')+r2('vig',1):'')+(fi?'':r2('sol',1))+(stOn2?r2('forj',1,'cl_forjt'):'');};
-   const row=(k,sub)=>`<button class="clr ${V[k]?'on':'off'}${sub?' sub':''}" data-cl="lay:${k}" data-tip-text="${esc(t('cl_tt_row'))}">${V[k]?I.eye:I.eyeoff}<span>${t('cl_'+k)}</span></button>`,cp=V.door||V.win;
-   const cp0=V.door||V.win,LB=two?fl(0)+'<div class="cls"></div>'+fl(1)+'<div class="cls"></div>'+(c.F.sc&&c.F.sc.length?row('esc'):'')+row('terr')+(c.F.fu&&c.F.fu.length?row('mob'):'')+(c.R.rf&&c.R.rf.ty!=='none'?row('cub'):'')+(c.F.W.some(w=>w.k==='par')?row('par'):''):row('ext')+row('tab')+eyeB(cp0,'lay:carp',t('cg_carp'))+row('door',1)+row('win',1)+(stOn2?eyeB(V.pil||V.pii||V.vig||V.forj,'lay:st',t('cg_struct'))+row('pil',1)+(casaHasPii()?row('pii',1):'')+row('vig',1)+row('forj',1):'')+row('sol')+(c.F.pa&&c.F.pa.length?row('terr'):'')+(c.F.fu&&c.F.fu.length?row('mob'):'')+(c.R.rf&&c.R.rf.ty!=='none'?row('cub'):'')+(c.F.W.some(w=>w.k==='par')?row('par'):'');
-   layH=`<div class="clay"><div class="dh"><span>${I.lay||''}${t('casa_lay')}</span></div>${LB}${''}<div class="clf"><button data-cl="prev" data-tip-text="${esc(tipK(t('cl_prev'),'←'))}">${I.prev}</button><button class="all" data-cl="all" data-tip-text="${esc(t('cl_tt_all'))}">${t('cl_all')}</button><button data-cl="next" data-tip-text="${esc(tipK(t('cl_next'),'→'))}">${I.next}</button></div></div>`;}
+  const layH=casaLayH(c,V);
   layTray(layH);
   if(o.chkOpen&&c){const r=o.chk(),iss=r?r.iss:[],cnt={},two=!!(r&&r.LV.f1),rw=(col,tx,n)=>`<div class="chr"><i style="background:${col}"></i><span>${tx}</span>${n?`<b>${n}</b>`:''}</div>`;let rows='';for(const q of iss){if(q.k==='room') for(const b of q.bad) cnt[b+q.fi]=(cnt[b+q.fi]||0)+1;else cnt[q.k]=1;}
    if(cnt.noent) rows+=rw('#e5484d',t('chk_noent'));if(cnt.nostair) rows+=rw('#e5484d',t('chk_nostair'));for(const fi of [0,1]) for(const b of ['nodoor','noacc','nowin']) if(cnt[b+fi]) rows+=rw('#e5484d',t('chk_'+b)+(two?' · '+t('cl_f'+fi):''),cnt[b+fi]);
@@ -32777,7 +32778,7 @@ Object.assign(L,{fu_cinta:['Cinta de correr','Cinta de córrer','Treadmill'],fu_
 
 
 /* v0.186.3 · al editar una casa, la bandeja derecha se abre en Arquitectura (Capas, Galería…); al terminar vuelve como estaba */
-{let opened=false,prev=null;setInterval(()=>{try{const T=Tools.list[App.tool],on=(App.tool==='casa'||App.tool==='interior')&&!!(T&&T.cur&&T.cur());document.body.classList.toggle('cson',on);
+{let opened=false,prev=null;setInterval(()=>{try{const T=Tools.list[App.tool],ed=(App.tool==='casa'||App.tool==='interior')&&!!(T&&T.cur&&T.cur()),sl=!ed&&!!casaSelOne(),on=ed||sl;document.body.classList.toggle('cson',on);document.body.classList.toggle('csel',sl);
  if(on&&!opened){opened=true;try{prev=trayState();}catch(e){prev=null;}try{if(!prev||!prev.open||prev.tab!=='arq') setTray(true,'arq');}catch(e){}}
  else if(!on&&opened&&App.tool!=='casa'&&App.tool!=='interior'){opened=false;try{if(prev&&!(prev.open&&prev.tab==='arq')){if(prev.open) setTray(true,prev.tab);else setTray(false);}}catch(e){}prev=null;}}catch(e){}},250);}
 
@@ -32814,6 +32815,10 @@ Object.assign(L,{il_tt_room:['Clic: enciende o apaga los muebles de esta estanci
 
 /* ¿hay pilares interiores en la casa que se edita? (para enseñar su fila en Capas) */
 function casaHasPii(){try{const T=Tools.list.casa,c=T.cur();if(!c||!(c.R.st&&c.R.st.on)) return false;const pq=T.plan();return !!(pq&&pq.ST&&pq.ST.pil.some(q=>!q.per));}catch(e){return false;}}
+
+/* la casa seleccionada (una sola pieza, una casa), o null */
+function casaSelOne(){try{if(!Sel.i||Sel.i.size!==1||Sel.f.size||Sel.e.size) return null;const m=App.model,ins=m.ins.get([...Sel.i][0]),d=ins&&m.defs.get(ins.def);return d&&d.casa?ins:null;}catch(e){return null;}}
+{const st=document.createElement('style');st.textContent='body.csel #tray .aptile[data-aptool="casa"]{border-color:#ff9127;background:rgba(255,145,39,.10)}body.csel #tray .aptile[data-aptool="casa"] b{color:#ffb469}';document.head.appendChild(st);}
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 
