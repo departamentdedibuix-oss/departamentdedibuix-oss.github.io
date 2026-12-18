@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.179.0-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.180.0-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.179.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.180.0 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.179.0', APP='infoGEOMETRIA3D';
+const VERSION='0.180.0', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -25924,7 +25924,7 @@ function rbCards(){const o=document.getElementById('enov');if(!o) return;const g
 /* ---------- nota: se calcula una vez por entrega y se guarda ---------- */
 const RBQ={q:[],run:0,mem:new Map()};
 const rbKey=it=>String(it.gid||((it.huella||'')+'|'+(it.cod||'')+'|'+(it.fecha||'')));
-const rbIs=it=>/robot/i.test(String(it.tarea||''));
+const rbIs=it=>/robot|casa|arquitect/i.test(String(it.tarea||''));
 function rbStore(){try{return JSON.parse(localStorage.getItem('infogeo3d_notas')||'{}')||{};}catch(e){return {};}}
 function rbGet(it){const k=rbKey(it);if(RBQ.mem.has(k)) return RBQ.mem.get(k);const s=rbStore()[k];if(s&&s.v===RB_V){RBQ.mem.set(k,s);return s;}return null;}
 function rbPut(it,r){const k=rbKey(it);RBQ.mem.set(k,r);if(r.err) return;try{const s=rbStore();s[k]=r;const ks=Object.keys(s);if(ks.length>600) for(const x of ks.slice(0,ks.length-600)) delete s[x];localStorage.setItem('infogeo3d_notas',JSON.stringify(s));}catch(e){}}
@@ -32326,6 +32326,74 @@ const cs=document.createElement('style');cs.textContent=`
 #casaBar .sdlkb svg{width:15px!important;height:15px!important}
 #casaBar .sdlkb.on{color:#ffb066;border-color:rgba(255,145,39,.55);background:rgba(255,145,39,.12)}
 `;document.head.appendChild(cs);
+})();
+
+
+/* ===================== v0.180 · NOTA DE LA CASA (tarea «Arquitectura · Casa e interiorismo») =====================
+   Misma ventana y mismo cálculo una vez por entrega que el robot: el alumno la ve antes de entregar y el profesor en la bandeja.
+   Mira la receta de la casa (no la geometría): plantas, tabiques, accesos y ventilación (la misma revisión de «Comprobar»),
+   escalera, cubierta, muro de parcela, fachada, muebles por estancia, estancias repetidas, acabados y el exterior. */
+(()=>{
+Object.assign(L,{
+ rbk_ca_plant:['Planta baja cerrada','Planta baixa tancada','Closed ground floor'],rbk_ca_two:['Dos plantas','Dues plantes','Two floors'],
+ rbk_ca_tab:['Tabiquería (dependencias)','Envans (dependències)','Partitions (rooms)'],rbk_ca_acc:['Acceso a todas las estancias','Accés a totes les estances','Access to every room'],
+ rbk_ca_win:['Ventilación (ventanas)','Ventilació (finestres)','Ventilation (windows)'],rbk_ca_stair:['Escalera','Escala','Stairs'],
+ rbk_ca_roof:['Cubierta','Coberta','Roof'],rbk_ca_par:['Muro de parcela con entrada','Mur de parcel·la amb entrada','Plot wall with gate'],
+ rbk_ca_fa:['Fachada','Façana','Façade'],rbk_ca_fur:['Estancias amuebladas','Estances moblades','Furnished rooms'],
+ rbk_ca_rep:['Buena distribución (sin estancias repetidas)','Bona distribució (sense estances repetides)','Good layout (no repeated rooms)'],
+ rbk_ca_fin:['Suelos y pintura','Terres i pintura','Floors and paint'],rbk_ca_ext:['Patio decorado','Pati decorat','Decorated yard'],rbk_ca_car:['Coche aparcado','Cotxe aparcat','Parked car'],
+ cax_area:['{a} m² construidos en planta baja','{a} m² construïts en planta baixa','{a} m² built on the ground floor'],cax_open:['La planta baja no está cerrada','La planta baixa no està tancada','The ground floor is not closed'],
+ cax_two:['Tiene planta alta','Té planta alta','Has an upper floor'],cax_one:['Solo una planta: falta la planta alta','Només una planta: falta la planta alta','Only one floor: the upper floor is missing'],
+ cax_tab:['{n} dependencias en planta baja (mínimo 4)','{n} dependències en planta baixa (mínim 4)','{n} rooms on the ground floor (at least 4)'],
+ cax_acc:['{n} de {m} estancias con acceso','{n} de {m} estances amb accés','{n} of {m} rooms with access'],cax_noent:['Falta la puerta de entrada a la vivienda','Falta la porta d\'entrada a l\'habitatge','The front door is missing'],
+ cax_win:['{n} de {m} estancias con ventana','{n} de {m} estances amb finestra','{n} of {m} rooms with a window'],
+ cax_st1:['Tiene escalera','Té escala','Has stairs'],cax_st0:['Falta la escalera a la planta alta','Falta l\'escala a la planta alta','Stairs to the upper floor are missing'],
+ cax_rf0:['Sin cubierta','Sense coberta','No roof'],cax_rf:['Cubierta: {r}','Coberta: {r}','Roof: {r}'],
+ cax_par0:['Sin muro de parcela','Sense mur de parcel·la','No plot wall'],cax_par1:['Muro de parcela abierto o sin puerta de entrada','Mur de parcel·la obert o sense porta d\'entrada','Plot wall open or without a gate'],cax_par2:['Parcela cerrada con entrada','Parcel·la tancada amb entrada','Closed plot with a gate'],
+ cax_fa0:['Fachada sin acabado (elige uno en Fachada)','Façana sense acabat (tria\'n un en Façana)','Plain façade (choose one in Façade)'],cax_fa1:['Fachada con acabado','Façana amb acabat','Finished façade'],
+ cax_fur:['{n} de {m} estancias con muebles (mínimo 2 piezas cada una)','{n} de {m} estances amb mobles (mínim 2 peces cada una)','{n} of {m} rooms furnished (at least 2 pieces each)'],
+ cax_rep:['Repetidas en planta baja: {r}','Repetides en planta baixa: {r}','Repeated on the ground floor: {r}'],cax_rep0:['Cada estancia tiene su función','Cada estança té la seua funció','Each room has its own use'],
+ cax_fin0:['Sin suelos ni pintura elegidos','Sense terres ni pintura triats','No floors or paint chosen'],cax_fin1:['Con suelo o pintura','Amb terra o pintura','With floor or paint'],cax_fin2:['Con suelo y pintura','Amb terra i pintura','With floor and paint'],
+ cax_ext:['{n} objetos en el exterior (mínimo 3)','{n} objectes a l\'exterior (mínim 3)','{n} objects outside (at least 3)'],cax_car0:['No hay coche','No hi ha cotxe','No car'],cax_car1:['Hay coche','Hi ha cotxe','There is a car'],
+ ca_note:['La calcula el programa mirando la casa: plantas, distribución, accesos, ventilación, cubierta, parcela, muebles y exterior. Es orientativa: la última palabra es del profesor.','La calcula el programa mirant la casa: plantes, distribució, accessos, ventilació, coberta, parcel·la, mobles i exterior. És orientativa: l\'última paraula és del professor.','The program works it out from the house: floors, layout, access, ventilation, roof, plot, furniture and outside. It is a guide: the teacher has the final say.']
+});
+const fmt=(k,o)=>{let s=t(k);for(const q in o) s=s.replace('{'+q+'}',o[q]);return s;};
+/* busca la receta de la casa en el archivo (la más grande si hubiera varias) */
+function caFind(d){let best=null,seen=0;const walk=(o,dep)=>{if(!o||typeof o!=='object'||dep>8||seen>200000) return;seen++;if(o.casa&&Array.isArray(o.casa.W)&&Array.isArray(o.casa.N)){if(!best||o.casa.W.length>best.W.length) best=o.casa;return;}
+  if(Array.isArray(o)){for(const x of o) walk(x,dep+1);}else for(const k in o){if(k==='thumb'||k==='camera') continue;walk(o[k],dep+1);}};walk(d,0);return best;}
+const EXT_K=/^(ex_|car)/;
+function caAnalyze(d,F){F=casaNorm(F);const LV=casaLev(F),it=[];const add=(k,p,mx,ex)=>it.push({k,p:Math.max(0,Math.min(mx,Math.round(p*100)/100)),mx,ca:1,ex});
+ const f0=LV.f0,area=f0?f0.outs.reduce((s,l)=>s+Math.abs(casaAr(l)),0)/1e6:0;
+ add('ca_plant',f0&&f0.regs.some(o=>o.h.length)?0.5:0,0.5,f0&&f0.regs.some(o=>o.h.length)?fmt('cax_area',{a:Math.round(area)}):t('cax_open'));
+ const two=!!(F.up&&F.up.on&&LV.f1);add('ca_two',two?1:0,1,t(two?'cax_two':'cax_one'));
+ let RM=[];try{RM=casaFuRooms(F);}catch(e){}let G=[];try{G=casaFuGuess(F);}catch(e){}
+ const use=r=>r.u||(G.find(g=>g.f===r.f&&casaPip(g.p,r.h))||{}).u||'';
+ const n0=RM.filter(r=>r.f===0).length;add('ca_tab',n0>=4?1:Math.max(0,(n0-1)/3),1,fmt('cax_tab',{n:n0}));
+ let C=null;try{C=casaCheck(F);}catch(e){}
+ let nr=0,acc=0,win=0,noent=false;if(C){noent=C.iss.some(q=>q.k==='noent');for(const Q of C.FL){for(let i=0;i<Q.rooms.length;i++){nr++;const q=C.iss.find(z=>z.k==='room'&&z.fi===Q.fi&&z.i===i),b=q?q.bad:[];if(!b.includes('nodoor')&&!b.includes('noacc')) acc++;if(!b.includes('nowin')) win++;}}}
+ if(noent) acc=0;add('ca_acc',nr?acc/nr:0,1,noent?t('cax_noent'):fmt('cax_acc',{n:acc,m:nr}));
+ add('ca_win',nr?win/nr:0,1,fmt('cax_win',{n:win,m:nr}));
+ const st=(LV.sc||[]).length>0;add('ca_stair',st?0.5:0,0.5,t(st?'cax_st1':'cax_st0'));
+ const rf=F.rf&&F.rf.ty&&F.rf.ty!=='none'?F.rf:null;add('ca_roof',rf?0.5:0,0.5,rf?fmt('cax_rf',{r:t('crf_'+rf.ty)}):t('cax_rf0'));
+ const pw=(F.W||[]).filter(w=>w.k==='par').length,closed=!!(f0&&f0.preg&&f0.preg.some(o=>o.h.length));let gate=false;try{gate=(f0.placed||[]).some(p=>F.W[p.w]&&F.W[p.w].k==='par'&&p.T.k==='d');}catch(e){}
+ add('ca_par',!pw?0:(closed?0.5:0.25)+(gate?0.5:0),1,!pw?t('cax_par0'):closed&&gate?t('cax_par2'):t('cax_par1'));
+ add('ca_fa',F.fa?0.5:0,0.5,t(F.fa?'cax_fa1':'cax_fa0'));
+ const FU=(F.fu||[]).filter(q=>q&&Array.isArray(q.p)),inR=r=>FU.filter(q=>(q.f|0)===r.f&&!EXT_K.test(q.k)&&casaPip(q.p,r.h)).length,RR=RM.filter(r=>use(r)!=='dis'),nf=RR.filter(r=>inR(r)>=2).length;
+ add('ca_fur',RR.length?1.5*nf/RR.length:0,1.5,fmt('cax_fur',{n:nf,m:RR.length}));
+ const cnt={};for(const r of RM) if(r.f===0){const u=use(r);if(['sal','coc','lav'].includes(u)) cnt[u]=(cnt[u]||0)+1;}const rep=Object.keys(cnt).filter(u=>cnt[u]>1);
+ add('ca_rep',RM.length&&!rep.length?0.5:0,0.5,rep.length?fmt('cax_rep',{r:rep.map(u=>t('cu_'+u)).join(', ')}):t('cax_rep0'));
+ const fin=F.fin||{},hasF=!!fin.fl,hasP=!!(fin.wc||(Array.isArray(fin.rw)&&fin.rw.length));const nfin=(hasF?1:0)+(hasP?1:0);
+ add('ca_fin',nfin*0.25,0.5,t(['cax_fin0','cax_fin1','cax_fin2'][nfin]));
+ const ext=FU.filter(q=>EXT_K.test(q.k)),car=ext.some(q=>/^(ex_car|car)/.test(q.k)),nx=ext.filter(q=>!/^(ex_car|car)/.test(q.k)).length;
+ add('ca_ext',Math.min(0.5,nx/3*0.5),0.5,fmt('cax_ext',{n:nx}));add('ca_car',car?0.5:0,0.5,t(car?'cax_car1':'cax_car0'));
+ const nota=Math.round(it.reduce((s,x)=>s+x.p,0)*10)/10;return {nota:Math.min(10,nota),n:(F.W||[]).length,it,casa:1};}
+window.__caAnalyze=d=>{const F=caFind(d);return F?caAnalyze(d,F):null;};
+/* la nota de la casa entra por el mismo sitio que la del robot */
+{const _ra=rbAnalyze;rbAnalyze=function(d){try{const tk=d&&d.entrega&&d.entrega.tarea;if(!(tk&&/robot/i.test(tk))){const F=caFind(d);if(F) return caAnalyze(d,F);}}catch(e){console.warn('nota casa',e);}return _ra.apply(this,arguments);};}
+{const _rx=rbExpl;rbExpl=function(x){if(x&&x.ca) return x.ex||'';return _rx.apply(this,arguments);};}
+{const _rp=rbPop;rbPop=function(r,it,anchor){const out=_rp.apply(this,arguments);try{if(r&&r.casa){const p=document.getElementById('rbpop');if(p){const ps=p.querySelectorAll('p');if(ps.length) ps[ps.length-1].textContent=t('ca_note');}}}catch(e){}return out;};}
+/* al abrir «Entregar tarea», la tarea de la casa sale elegida (es la de ahora) */
+{const _ed=enDeliver;enDeliver=function(){const r=_ed.apply(this,arguments);try{const tk=document.querySelector('#enov #en_task');if(tk&&tk.tagName==='SELECT'){const o=[...tk.options].find(x=>/casa|arquitect/i.test(x.value||x.textContent));if(o&&!/casa|arquitect/i.test(tk.value)){tk.value=o.value;tk.dispatchEvent(new Event('change'));}}}catch(e){console.warn(e);}return r;};}
 })();
 
 </script>
