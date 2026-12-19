@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.15-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.16-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.15 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.16 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.15', APP='infoGEOMETRIA3D';
+const VERSION='0.186.16', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -32832,28 +32832,25 @@ function intLCollect(){const out=[],m=App.model;
  for(const ins of m.ins.values()){const d=m.defs.get(ins.def);if(!d||!d.casa) continue;const F=d.casa;let RM,LV;try{RM=casaFuRooms(F);LV=casaLev(F);}catch(e){continue;}
   const M=ins.m,sc=Math.hypot(M[0],M[1])||1,cs=M[0]/sc,sn=M[1]/sc,W=(x,y,z)=>[M[0]*x+M[4]*y+M[12],M[1]*x+M[5]*y+M[13],M[14]+z*sc];
   let V=null;try{const T=Tools.list.casa;if(T&&T.did===d.id) V=T.vis();}catch(e){}
+  const roof=!!(F.rf&&F.rf.ty&&F.rf.ty!=='none')&&!(V&&V.cub===0),cov=fi=>fi===0?(roof||(!!LV.f1&&!(V&&V.f1===0))):roof;/* sin techo encima no hay luz artificial */
   const bxOf=bb=>[(bb[0]-40)*sc,(bb[1]-40)*sc,(bb[2]+40)*sc,(bb[3]+40)*sc];
-  for(const r of RM){const lv=r.f?LV.f1:LV.f0;if(!lv) continue;if(V&&r.f===1&&V.f1===0) continue;if(V&&r.f===0&&V.f0===0) continue;const z0=lv.z||0,H=lv.H||F.h||2700,bb=r.bb;
+  for(const r of RM){const lv=r.f?LV.f1:LV.f0;if(!lv||!cov(r.f)) continue;if(V&&r.f===1&&V.f1===0) continue;if(V&&r.f===0&&V.f0===0) continue;const z0=lv.z||0,H=lv.H||F.h||2700,bb=r.bb;
    out.push({p:W(r.c[0],r.c[1],z0+H-140),c:[1,0.8,0.58],I:0.85,box:bxOf(bb),z:[M[14]+(z0-5)*sc,M[14]+(z0+H+5)*sc],rad:Math.max(3200,Math.hypot(bb[2]-bb[0],bb[3]-bb[1])*0.95)*sc,r:[cs,sn,M[12],M[13]],fx:W(r.c[0],r.c[1],z0+H-18),sc});}
-  for(const q of F.fu||[]){if(!q||!Array.isArray(q.p)||!intLIsLamp(q.k)) continue;const fi=q.f|0,lv=fi?LV.f1:LV.f0;if(!lv) continue;if(V&&fi===1&&V.f1===0) continue;const r=RM.find(x=>x.f===fi&&casaPip(q.p,x.h));if(!r) continue;
+  for(const q of F.fu||[]){if(!q||!Array.isArray(q.p)||!intLIsLamp(q.k)) continue;const fi=q.f|0,lv=fi?LV.f1:LV.f0;if(!lv||!cov(fi)) continue;if(V&&fi===1&&V.f1===0) continue;const r=RM.find(x=>x.f===fi&&casaPip(q.p,x.h));if(!r) continue;
    const z0=lv.z||0,P=CASA.FU[q.k];out.push({p:W(q.p[0],q.p[1],z0+(P.h||1500)-200),c:[1,0.72,0.45],I:0.7,box:bxOf(r.bb),z:[M[14]+(z0-5)*sc,M[14]+(z0+(lv.H||2700)+5)*sc],rad:3800*sc,r:[cs,sn,M[12],M[13]],sc});}}
  return out;}
-function intLFix(){try{if(INTL.g){scene.remove(INTL.g);INTL.g.traverse(o=>{if(o.geometry) o.geometry.dispose();});INTL.g=null;}if(!S.intL) return;
- const g=new THREE.Group();g.userData.noHit=true;const mt=new THREE.MeshBasicMaterial({color:0xfff2d6}),rim=new THREE.MeshBasicMaterial({color:0xcfc6b6});
+function intLFix(){try{if(INTL.g){scene.remove(INTL.g);INTL.g.traverse(o=>{if(o.geometry) o.geometry.dispose();});INTL.g=null;}if(!INTL.L.length) return;
+ const g=new THREE.Group();g.userData.noHit=true;const mt=new THREE.MeshBasicMaterial({color:0xfff2d6}),rim=new THREE.MeshBasicMaterial({color:0x2b2926});
  for(const l of INTL.L){if(!l.fx) continue;const s=l.sc||1,d=new THREE.Mesh(new THREE.CylinderGeometry(175*s,175*s,22*s,28),mt),b=new THREE.Mesh(new THREE.CylinderGeometry(190*s,190*s,10*s,28),rim);
   for(const o of [d,b]){o.rotation.x=Math.PI/2;o.userData.noHit=true;g.add(o);}d.position.set(l.fx[0],l.fx[1],l.fx[2]-12*s);b.position.set(l.fx[0],l.fx[1],l.fx[2]-2*s);}
  scene.add(g);INTL.g=g;}catch(e){console.warn('luces',e);}}
-function intLTick(){try{const on=!!S.intL&&(S.faceStyle||'shaded')!=='wire',key=(window.__mv||0)+'|'+on+'|'+(Tools.list.casa&&Tools.list.casa.did);
+function intLTick(){try{const on=App.tool==='walk'&&S.intL!==false&&(S.faceStyle||'shaded')!=='wire',key=(window.__mv||0)+'|'+on+'|'+(Tools.list.casa&&Tools.list.casa.did);
  if(key!==INTL.k){INTL.k=key;INTL.L=on?intLCollect():[];intLFix();}
  let L=[];if(on&&INTL.L.length){const cp=Nav.camera.position;L=INTL.L.map(l=>({l,d:Math.hypot(l.p[0]-cp.x,l.p[1]-cp.y,l.p[2]-cp.z)})).sort((a,b)=>a.d-b.d).slice(0,8).map(x=>x.l);}
  const sig=L.map(l=>l.p.join(',')).join(';');if(sig===INTL.sel) return;INTL.sel=sig;
  INTU.n.value=L.length;L.forEach((l,i)=>{INTU.p.value[i].set(...l.p);INTU.c.value[i].set(l.c[0]*l.I,l.c[1]*l.I,l.c[2]*l.I);INTU.b.value[i].set(...l.box);INTU.z.value[i].set(l.z[0],l.z[1],l.rad,0);INTU.r.value[i].set(...l.r);});D();}catch(e){console.warn('luces',e);}}
 setInterval(intLTick,200);
-/* el interruptor, arriba de las Capas de Casa y de Interiorismo */
-{const st=document.createElement('style');st.textContent=`.ilb{display:flex;align-items:center;gap:9px;width:100%;margin:0 0 8px;padding:7px 10px;border-radius:10px;border:1px solid var(--line,#3e3e3d);background:transparent;color:inherit;font:600 13px system-ui,sans-serif;cursor:pointer;transition:transform .12s}.ilb:active{transform:scale(.96)}.ilb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;flex:none}.ilb.on{border-color:#ff9127;background:rgba(255,145,39,.16);color:#ffb469}.ilb.on svg{fill:rgba(255,190,100,.35)}body.light .ilb.on{color:#b85600}`;document.head.appendChild(st);}
-setInterval(()=>{for(const id of ['casaLayT','intLayT']){const P=document.getElementById(id);if(!P) continue;let b=P.querySelector('.ilb');
- if(!b){b=document.createElement('button');b.className='ilb';b.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span></span>';b.dataset.tipText=t('il_tt');b.onclick=e=>{e.stopPropagation();S.intL=!S.intL;try{saveS();}catch(x){}try{snd();}catch(x){}INTL.k='';intLTick();};P.insertBefore(b,P.firstChild);}
- b.querySelector('span').textContent=t('il_on');b.classList.toggle('on',!!S.intL);}},300);
+/* en el paseo se encienden solas; fuera del paseo no gastan nada */
 
 window.INFOGEO3D={App,Nav,Rec,Player,Model,Sel,Tools,enterEdit:i=>enterEdit(i),exitEdit:()=>exitEdit(),setTool:n=>setTool(n),makeGroup:k=>makeGroup(k),explodeSel:()=>explodeSel(),MX,version:VERSION};
 
