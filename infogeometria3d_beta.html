@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.42-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.43-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.42 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.43 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.42', APP='infoGEOMETRIA3D';
+const VERSION='0.186.43', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -30765,7 +30765,7 @@ function casaModel(R,V,solid){V=V||CASA.ALL;const mm=new Model(),LV=casaLev(R),M
   F(c.map(p=>[p[0],p[1],zb]),[0,0,1],null,mat);F(c.map(p=>[p[0],p[1],za]),[0,0,-1],null,mat);for(let i=0;i<4;i++){const p=c[i],p2=c[(i+1)%4],ex=p2[0]-p[0],ey=p2[1]-p[1],el=Math.hypot(ex,ey)||1;F([[p[0],p[1],za],[p2[0],p2[1],za],[p2[0],p2[1],zb],[p[0],p[1],zb]],[ey/el,-ex/el,0],null,mat);}};
  /* estructura de cada planta; el forjado intermedio es macizo a la vista (con el canto del color de la fachada) cuando hay planta alta encima */
  const strc=(f,mid)=>{const S=f.ST;if(!S) return;const V=eff(f===LV.f1?1:0),q=S.st;H=f.H;ZO=f.z;
-  if(V.pil||V.pii){let pf=null;try{pf=PF(f===LV.f1?1:0);}catch(e){}for(const p of S.pil){if(p.per?!V.pil:!V.pii) continue;const h=q.ps/2;let pm;try{pm=pf?pf(p.p[0],p.p[1]):undefined;}catch(e){}ob([p.p[0]-p.d[0]*h,p.p[1]-p.d[1]*h],[p.p[0]+p.d[0]*h,p.p[1]+p.d[1]*h],q.ps,0,H-2,pm||undefined);}}
+  if(V.pil||V.pii){let pf=null;try{pf=PF(f===LV.f1?1:0);}catch(e){}for(const p of S.pil){if(p.per?!V.pil:!V.pii) continue;const h=q.ps/2;if(CASA.FT&&f.R&&f.R.W){let emb=false;for(const w of f.R.W){const a=f.R.N[w.a],b=f.R.N[w.b];if(!a||!b) continue;const ex=b[0]-a[0],ey=b[1]-a[1],l2=ex*ex+ey*ey||1,t=Math.max(0,Math.min(1,((p.p[0]-a[0])*ex+(p.p[1]-a[1])*ey)/l2));if(Math.hypot(a[0]+ex*t-p.p[0],a[1]+ey*t-p.p[1])<(+w.t||100)/2+h+5){emb=true;break;}}if(emb) continue;}let pm;try{pm=pf?pf(p.p[0],p.p[1]):undefined;}catch(e){}ob([p.p[0]-p.d[0]*h,p.p[1]-p.d[1]*h],[p.p[0]+p.d[0]*h,p.p[1]+p.d[1]*h],q.ps,0,H-2,pm||undefined);}}
   if(V.vig){let pf=null;try{pf=PF(f===LV.f1?1:0);}catch(e){}for(const b of S.vig){let pm;try{pm=pf?pf((b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2):undefined;}catch(e){}ob(b[0],b[1],q.ps-40,H-q.vh,H-2,pm||undefined);}}
   if(CASA.FT&&V.vig&&S.vig.length){const zc=H-q.vh-45,FTM={c:'#efece6'},fi=f===LV.f1?1:0,band=l=>{for(let i=0;i<l.length;i++){const p=l[i],p2=l[(i+1)%l.length],ex=p2[0]-p[0],ey=p2[1]-p[1],el=Math.hypot(ex,ey);if(el<1) continue;F([[p[0],p[1],zc],[p2[0],p2[1],zc],[p2[0],p2[1],H],[p[0],p[1],H]],[ey/el,-ex/el,0],null,FTM);}};let RMs=[];try{RMs=casaFuRooms(R).filter(x=>(x.f|0)===fi&&x.h&&x.h.length>=3);}catch(e){}if(RMs.length){const HS=fi===0?(LV.sc||[]).map(q2=>q2.hole).filter(Boolean):[];for(const r of RMs){const hs=HS.filter(h=>h.every(p=>casaPip(p,r.h)));F(r.h.map(p=>[p[0],p[1],zc]),[0,0,-1],hs.map(h=>h.map(p=>[p[0],p[1],zc])),FTM);for(const h of hs) band(h);}}else{for(const o of f.slab||S.slab.map(l=>({l,h:[]}))){F(o.l.map(p=>[p[0],p[1],zc]),[0,0,-1],o.h.map(h=>h.map(p=>[p[0],p[1],zc])),FTM);for(const l of o.h) band(l);}try{F.hideIn((x,y,z)=>Math.abs(z-zc)<0.6);}catch(e){}}}
   if(V.forj){const b0=solid||(mid&&v1)||(!mid&&!!(R.rf&&R.rf.ty&&R.rf.ty!=='none'&&V.cub)),opq=b0||!!R.fo,mat=b0?undefined:(MT.slabT||MT.slab);if(opq) for(const o of f.slab||S.slab.map(l=>({l,h:[]}))) prism(o,H+1,H+q.fh,mat,b0?(FWM||null):mat);}};
@@ -30920,6 +30920,7 @@ function casaFuAcc(){const P=[];const A={P,
   r(x0,x1,y0,y1,z0,z1,m,o,fl){if(x1-x0<0.5||y1-y0<0.5||z1-z0<0.5) return A;P.push(['b',x0,x1,y0,y1,z0,z1,m,fl|0,o||{}]);return A;},
   c(cx,cy,r0,r1,z0,z1,m,n,fl,o){if(z1-z0<0.5) return A;P.push(['c',cx,cy,r0,r1,z0,z1,m,n||10,fl|0,o||null]);return A;},
   l(cx,cy,pr,m,n,fl,o){const zs=pr.map(p=>p[1]),z0=Math.min(...zs),z1=Math.max(...zs);if(z1-z0<0.5) return A;P.push(['c',cx,cy,pr[0][0],pr[pr.length-1][0],z0,z1,m,n||12,fl|0,{...(o||{}),pr}]);return A;},
+  hx(path,r,m,n,fl){const zs=path.map(p=>p[2]);P.push(['c',path[0][0],path[0][1],r,r,Math.min(...zs),Math.max(...zs),m,n||8,fl==null?1:fl|0,{path,sm:1}]);return A;},
   t(x0,y0,z0,x1,y1,z1,r,m,n,fl,r1){if(z1-z0<0.5) return A;P.push(['c',x0,y0,r,r1==null?r:r1,z0,z1,m,n||6,fl==null?1:fl|0,{tx:x1-x0,ty:y1-y0}]);return A;},
   /* un conjunto (una silla, un taburete) colocado y girado de 90 en 90 grados */
   sub(fn,dx,dy,k){const B=casaFuAcc();fn(B);k=((k|0)%4+4)%4;const R=(x,y)=>k===1?[-y,x]:k===2?[-x,-y]:k===3?[y,-x]:[x,y];
@@ -30950,6 +30951,13 @@ function casaFuFaces(q){const F=[],cross=p=>{let x=0,y=0,z=0;for(let i=0;i<p.len
   /* o.hole = {e:[rx,ry], n, x, y}: hueco en la tapa de arriba (para meter un seno hecho con l y la misma e y n) */
   let HL=null;if(o.hole){HL=[];for(const h of (Array.isArray(o.hole)?o.hole:[o.hole])){const hn=h.n||12,hp=[];for(let i=0;i<hn;i++){const a=(i+0.5)/hn*Math.PI*2;hp.push([cx+(h.x||0)+h.e[0]*Math.cos(a),cy+(h.y||0)+h.e[1]*Math.sin(a),z1]);}HL.push(hp);}}
   if(!o.nt) add(RG[RG.length-1],[0,0,1],0,HL);if(ax!=='z'||q[5]>=1000) add(RG[0],[0,0,-1]);}
+ else if(o&&o.path){const n=Math.max(3,q[8]|0),r=q[3],PT=o.path,RG=[];let Np=null,T0=null,T1=null;
+   for(let k=0;k<PT.length;k++){const a=PT[Math.max(0,k-1)],b=PT[Math.min(PT.length-1,k+1)];let T=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];const tl=Math.hypot(T[0],T[1],T[2])||1;T=T.map(v=>v/tl);if(!k) T0=T;T1=T;
+    let N=Np||(Math.abs(T[2])<0.9?[0,0,1]:[1,0,0]);const dd=N[0]*T[0]+N[1]*T[1]+N[2]*T[2];N=[N[0]-dd*T[0],N[1]-dd*T[1],N[2]-dd*T[2]];const nl=Math.hypot(N[0],N[1],N[2])||1;N=N.map(v=>v/nl);Np=N;const B=[T[1]*N[2]-T[2]*N[1],T[2]*N[0]-T[0]*N[2],T[0]*N[1]-T[1]*N[0]];
+    const ring=[],nr=[];for(let i=0;i<n;i++){const an=(i+0.5)/n*Math.PI*2,c=Math.cos(an),sn=Math.sin(an),v=[c*N[0]+sn*B[0],c*N[1]+sn*B[1],c*N[2]+sn*B[2]];ring.push([PT[k][0]+r*v[0],PT[k][1]+r*v[1],PT[k][2]+r*v[2]]);nr.push(v);}RG.push({ring,nr});}
+   for(let k=0;k<RG.length-1;k++){const A0=RG[k].ring,A1=RG[k+1].ring,v=RG[k].nr;for(let j=0;j<n;j++){const jj=(j+1)%n;add([A0[j],A0[jj],A1[jj],A1[j]],[(v[j][0]+v[jj][0])/2,(v[j][1]+v[jj][1])/2,(v[j][2]+v[jj][2])/2],1);}}
+   add(RG[0].ring,[-T0[0],-T0[1],-T0[2]]);add(RG[RG.length-1].ring,T1);}
+
  else{const cx=q[1],cy=q[2],n=Math.max(3,q[8]|0),pr=(o&&o.pr)||[[q[3],q[5]],[q[4],q[6]]],tx=(o&&o.tx)||0,ty=(o&&o.ty)||0,H=(q[6]-q[5])||1,cl=!!(o&&o.cl),ex=(o&&o.e)?o.e[0]:1,ey=(o&&o.e)?o.e[1]:1;
   const RG=pr.map(([r,z])=>{const f=(z-q[5])/H,ox=cx+tx*f,oy=cy+ty*f,pts=[];for(let i=0;i<n;i++){const a=(i+0.5)/n*Math.PI*2;pts.push([ox+r*ex*Math.cos(a),oy+r*ey*Math.sin(a),z]);}return pts;});
   const nb=cl?pr.length:pr.length-1;
@@ -31329,7 +31337,7 @@ CASA.FU={
  secadora:{g:'var',w:600,d:620,h:850,an:'w',cl:700,alt:'lavsec',mk(A,w,d){casaFuWM(A,w/2,d/2,0,1);}},
  /* lavadora y secadora en columna */
  lavsec:{g:'var',w:600,d:650,h:1760,an:'w',cl:700,alt:'lavadora',mk(A,w,d){const X=w/2,Y=d/2;casaFuWM(A,X,Y,0,0);A.b(-X,X,-Y,Y-14,850,880,'white');casaFuWM(A,X,Y,880,1);}},
- pila:{g:'var',w:600,d:620,h:1120,an:'w',cl:700,mk(A,w,d){const X=w/2,Y=d/2,hx=X-80,hy=Y-150,S=Math.SQRT2;A.b(-X+30,X-30,-Y+50,Y-70,0,100,'dark',1).b(-X,X,-Y,Y-22,100,860,'white').b(-X+4,X-4,Y-22,Y-8,112,850,'white',1).b(-60,60,Y-8,Y-4,800,812,'metal',1)
+ pila:{g:'var',w:600,d:620,h:1120,an:'w',cl:700,mk(A,w,d){const X=w/2,Y=d/2,hx=X-80,hy=Y-150,S=Math.SQRT2;A.b(-X+30,X-30,-Y+50,Y-70,0,100,'dark',1).r(-X,X,-Y,Y-22,100,860,'white',{hole:{e:[hx*S*0.99,hy*S*0.99],n:4,y:36}}).b(-X+4,X-4,Y-22,Y-8,112,850,'white',1).b(-60,60,Y-8,Y-4,800,812,'metal',1)
    .r(-X,X,-Y,Y,860,900,'cer',{t:4,hole:{e:[hx*S,hy*S],n:4,y:25}}).l(0,25,[[1,900],[0.96,690],[0.94,670]],'cer',4,1,{e:[hx*S,hy*S],nb:1}).c(0,-Y+60,14,14,900,1120,'metal',8,1).r(-11,11,-Y+60,-Y+230,1095,1117,'metal',{ax:'y',r:11,s:2},1);}},
  /* armario alto de lavadero */
  armlav:{g:'var',w:1200,d:600,h:2150,an:'w',cl:700,vw:[600,2400,300],tall:1,mk(A,w,d){const X=w/2,Y=d/2,n=Math.max(1,Math.round(w/600)),dw=w/n;A.b(-X+20,X-20,-Y+40,Y-60,0,110,'dark',1).b(-X,X,-Y,Y-22,110,2150,'white');
@@ -31427,7 +31435,7 @@ CASA.FU.larc={g:'sal',lo:300,w:440,d:440,h:2050,an:'c',cl:150,alt:'lled',lxy:[0,
   const E=t=>[650-650*Math.cos(t),40+1950*Math.sin(t)];const N=14,T1=2.1;for(let i=0;i<N;i++){const p=E(T1*i/N),q=E(T1*(i+1)/N);if(q[1]>=p[1]) A.t(0,p[0],p[1],0,q[0],q[1],14,'black',8,1);else A.t(0,q[0],q[1],0,p[0],p[1],14,'black',8,1);}
   const e=E(T1);A.l(0,e[0],[[215,e[1]-210],[205,e[1]-180],[120,e[1]-70],[24,e[1]-30],[18,e[1]]],'black',20,0).c(0,e[0],0,180,e[1]-208,e[1]-204,'lamp',20,1);}},
 CASA.FU.lled={g:'sal',lo:300,w:280,d:280,h:1650,an:'c',cl:150,alt:'lesp',mk(A){A.r(-130,130,-130,130,0,22,'black',{r:20,s:2}).b(-16,16,-16,16,22,1650,'black').b(-9,9,16,22,80,1620,'lamp',1);}};
-CASA.FU.lesp={g:'sal',lo:300,w:360,d:360,h:1450,an:'c',cl:150,alt:'larc',mk(A){A.c(0,0,165,165,0,26,'inox',24);const N=40,rr=125,turns=2.4;let p=[rr,0,40];for(let i=1;i<=N;i++){const a=i/N*turns*Math.PI*2,q=[rr*Math.cos(a),rr*Math.sin(a),40+1380*i/N];A.t(p[0],p[1],p[2],q[0],q[1],q[2],15,'lamp',8,1);p=q;}A.c(rr,0,8,8,26,42,'inox',8,1);}};
+CASA.FU.lesp={g:'sal',lo:300,w:360,d:360,h:1450,an:'c',cl:150,alt:'larc',mk(A){A.c(0,0,165,165,0,26,'inox',24);const N=150,rr=125,turns=2.4,path=[];for(let i=0;i<=N;i++){const a=i/N*turns*Math.PI*2;path.push([rr*Math.cos(a),rr*Math.sin(a),40+1380*i/N]);}A.hx(path,15,'lamp',10,1);A.c(rr,0,8,8,26,42,'inox',8,1);}};
 /* cuadros y lámparas en cada estancia: la pared más libre, mejor encima de un sofá, una cama o un aparador */
 function casaFuPics(rm,u,m2,E,out,anyOp,rnd){if(u==='gar') return;const FU=CASA.FU,big=(u==='sal'||u==='lof'),nP=big?(m2>=25?4:3):(u==='dor'||u==='dp'||u==='des'||u==='com')?2:1;
  const tall=out.filter(q=>{const T=FU[q.k];return T&&!T.soft&&(T.h||0)>1250;}).map(q=>casaFuRect(q,40)).filter(Boolean),solid=out.filter(q=>{const T=FU[q.k];return T&&!T.soft;});
@@ -31489,9 +31497,9 @@ function cuaPaint(L){let s0=L.seed>>>0;const R=()=>{s0^=s0<<13;s0>>>=0;s0^=s0>>>
   for(let k=0;k<16;k++){const p=[rn(0,W),rn(0,H)],an=rn(0,Math.PI),n=[Math.cos(an),Math.sin(an)],nx=[];for(const pg of polys) for(const q of cut(pg,p,n)) nx.push(q);polys=nx;}
   for(const pg of polys){let cx=0,cy=0;for(const q of pg){cx+=q[0];cy+=q[1];}cx/=pg.length;cy/=pg.length;const c=pk(P),gr=g.createLinearGradient(cx-M*0.1,cy-M*0.1,cx+M*0.1,cy+M*0.1);gr.addColorStop(0,c);gr.addColorStop(1,pk(['#1f2a30','#8c5e3c','#e8dcc4']));g.globalAlpha=0.92;g.fillStyle=gr;g.beginPath();pg.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill();}
   g.globalAlpha=1;for(let i=0;i<3;i++){g.fillStyle=pk(['#1f2a30','#b85c38','#e8dcc4']);blob(rn(0,W),rn(0,H),rn(M*0.03,M*0.07),0.25,6);}}
- else if(L.sty==='org'){/* recortes orgánicos (Matisse, Arp) */g.fillStyle=pk(C.concat([bg]));g.fillRect(0,0,W,H);
+ else if(L.sty==='org'){/* recortes orgánicos (Matisse, Arp) */g.fillStyle=bg;g.fillRect(0,0,W,H);
   for(let i=0;i<7;i++){const c=pk(C.concat([bg]));g.fillStyle=c;const x=rn(0,W),y=rn(0,H),r=rn(M*0.08,M*0.22);g.save();g.translate(x,y);g.scale(1,rn(1.3,2.4));g.rotate(rn(-1,1));blob(0,0,r,0.5,8);g.restore();}
-  for(let i=0;i<10;i++){g.fillStyle=pk(C);circ(rn(0,W),rn(0,H),rn(M*0.01,M*0.03));}}
+  for(let i=0;i<5;i++){g.fillStyle=pk(C);g.save();g.translate(rn(0,W),rn(0,H));g.rotate(rn(0,6.28));const L2=rn(M*0.18,M*0.34),w2=L2*rn(0.12,0.22);g.beginPath();g.moveTo(-L2/2,0);g.quadraticCurveTo(0,-w2,L2/2,0);g.quadraticCurveTo(0,w2,-L2/2,0);g.fill();g.restore();}}
  else if(L.sty==='flo'){/* ondas de color */const N=6+Math.floor(R()*5),cs=C.concat([bg]);const ph=rn(0,6),fq=rn(1.5,3.5),amp=H*rn(0.04,0.1);
   for(let i=N;i>=0;i--){g.fillStyle=cs[i%cs.length];g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=W/80){const y=H*i/N+Math.sin(x/W*fq*6.28+ph+i*0.7)*amp+Math.sin(x/W*fq*13+i)*amp*0.3;g.lineTo(x,y);}g.lineTo(W,H);g.closePath();g.fill();}
   for(let i=0;i<3;i++){g.fillStyle=pk(C);circ(rn(0,W),rn(0,H*0.5),rn(M*0.05,M*0.12));}}
@@ -31546,7 +31554,7 @@ function casaFuVan(A,w,d,n,sty){const X=w/2,Y=d/2,st=w/n;
  if(sty===3){A.r(-X,X,-Y,Y,790,830,'wood',{r:8,s:1,t:3}).b(-X,-X+25,-Y,Y-20,330,790,'wood',1).b(X-25,X,-Y,Y-20,330,790,'wood',1).b(-X+25,X-25,-Y,Y-40,330,352,'wood',1).r(-X+60,-X+300,-Y+40,Y-70,352,430,'white',{r:20,s:1,t:15},1);if(w>900) A.r(-X+310,-X+550,-Y+40,Y-70,352,430,'acc',{r:20,s:1,t:15},1);
   for(let i=0;i<n;i++){const cx=-X+st*(i+0.5),rr=Math.min(300,st/2-60);A.l(cx,-Y+250,[[100,830],[170,880],[185,940],[176,948],[160,890],[70,862]],'cer',16,1).c(cx,-Y+45,14,14,830,1080,'metal',8,1).r(cx-10,cx+10,-Y+45,-Y+190,1060,1082,'metal',{ax:'y',r:10,s:2},1)
    .r(cx-rr,cx+rr,-Y,-Y+12,1150,1150+2*rr,'brass',{ax:'y',r:rr,s:3}).r(cx-rr+12,cx+rr-12,-Y+12,-Y+20,1162,1138+2*rr,'mirror',{ax:'y',r:rr-12,s:3});}return;}
- A.r(-X,X,-Y,Y-20,300,800,'wood',CASA.FO.ed);for(let i=0;i<n;i++){const x=-X+st*i;A.b(x+4,x+st-4,Y-20,Y-6,310,545,'woodl',1).b(x+4,x+st-4,Y-20,Y-6,553,792,'woodl',1).b(x+st/2-70,x+st/2+70,Y-6,Y,515,523,'metal',1).b(x+st/2-70,x+st/2+70,Y-6,Y,760,768,'metal',1);}
+ {const hh=[];for(let i=0;i<n;i++){const cx=-X+st*(i+0.5),bw=Math.min(230,st/2-70),bd=Math.min(160,(d-200)/2);hh.push({e:[bw*0.955,bd*0.955],n:16,x:cx,y:35});}A.r(-X,X,-Y,Y-20,300,800,'wood',{...CASA.FO.ed,hole:hh});}for(let i=0;i<n;i++){const x=-X+st*i;A.b(x+4,x+st-4,Y-20,Y-6,310,545,'woodl',1).b(x+4,x+st-4,Y-20,Y-6,553,792,'woodl',1).b(x+st/2-70,x+st/2+70,Y-6,Y,515,523,'metal',1).b(x+st/2-70,x+st/2+70,Y-6,Y,760,768,'metal',1);}
  const hs=[],cs=[];for(let i=0;i<n;i++){const cx=-X+st*(i+0.5),bw=Math.min(230,st/2-70),bd=Math.min(160,(d-200)/2);cs.push([cx,bw,bd]);hs.push({e:[bw,bd],n:16,x:cx,y:25});}
  A.r(-X,X,-Y,Y,800,840,'cer',{r:10,s:1,t:3,hole:hs});
  for(const [cx,bw,bd] of cs) A.l(cx,25,[[1,840],[0.92,760],[0.7,700]],'cer',16,1,{e:[bw,bd],nb:1}).c(cx,25,20,20,700,702,'inox',8,1).c(cx,-Y+55,14,14,840,1010,'metal',8,1).r(cx-10,cx+10,-Y+55,-Y+175,990,1010,'metal',{ax:'y',r:10,s:2},1);
@@ -31561,10 +31569,10 @@ function casaFuKit(A,w,d,it,full,sty){sty=sty|0;const X=w/2,Y=d/2,n=Math.max(1,M
  else if(!full&&n>=2&&it&&it.sk){M[Math.floor(n/2)].k='s';}
  const run=M.filter(q=>q.k!=='f');
  if(run.length){const a=Math.min(...run.map(q=>q.x)),b=Math.max(...run.map(q=>q.x))+mw,sk=run.find(q=>q.k==='s'),hx=Math.min(220,mw/2-80),hy=170;
-  A.b(a+20,b-20,-Y+60,Y-80,0,110,'dark',1).b(a,b,-Y,Y-36,110,865,'kit').r(a,b,-Y,Y,865,900,'stone',sk?{hole:{e:[hx*S,hy*S],n:4,x:sk.x+mw/2-(a+b)/2,y:20}}:{});
+  A.b(a+20,b-20,-Y+60,Y-80,0,110,'dark',1).r(a,b,-Y,Y-36,110,865,'kit',sk?{hole:{e:[hx*S*0.99,hy*S*0.99],n:4,x:sk.x+mw/2-(a+b)/2,y:38}}:{}).r(a,b,-Y,Y,865,897,'stone',sk?{hole:{e:[hx*S,hy*S],n:4,x:sk.x+mw/2-(a+b)/2,y:20}}:{});
   if(sk){const c=sk.x+mw/2;A.l(c,20,[[1,900],[0.97,720],[0.95,705]],sty===2?'cer':'inox',4,1,{e:[hx*S,hy*S],nb:1}).c(c,20,22,22,705,707,'dark',8,1).c(c,-Y+70,16,14,900,1170,'metal',8,1).r(c-11,c+11,-Y+70,-Y+250,1148,1170,'metal',{ax:'y',r:11,s:2},1).b(c-11,c+11,-Y+232,-Y+250,1110,1148,'metal',1);}
   /* el frente de la pared, entre la encimera y los muebles altos (donde no hay ventana) */
-  for(const q of run) if(free(q.x,q.x+mw)) A.b(q.x,q.x+mw,-Y,-Y+8,900,1450,sty===1?'stone':'cer2',1);}
+  for(const q of run) if(free(q.x,q.x+mw)) A.b(q.x,q.x+mw,-Y,-Y+8,897,1450,sty===1?'stone':'cer2',1);}
  for(const q of M){const x=q.x,cx=x+mw/2;
   if(q.k==='f'){if(sty===0){A.r(x,x+mw,-Y,Y-36,0,2000,'inox',{r:10,s:1}).b(x+5,x+mw-5,Y-36,Y-22,20,1180,'inox2',1).b(x+5,x+mw-5,Y-36,Y-22,1190,1990,'inox2',1);const hx=fr?x+40:x+mw-60;
      A.r(hx,hx+20,Y-22,Y,700,1100,'metal',{r:8,s:1},1).r(hx,hx+20,Y-22,Y,1260,1700,'metal',{r:8,s:1},1).b(x,x+mw,-Y,Y-36,2010,2150,'kit').b(x+4,x+mw-4,Y-36,Y-22,2016,2146,'kit',1);}
@@ -33092,7 +33100,9 @@ function intLCollect(){const out=[],m=App.model;
   const roof=!!(F.rf&&F.rf.ty&&F.rf.ty!=='none')&&!(V&&V.cub===0),cov=fi=>fi===0?(roof||(!!LV.f1&&!(V&&V.f1===0))):roof;/* sin techo encima no hay luz artificial */
   const bxOf=bb=>[(bb[0]-40)*sc,(bb[1]-40)*sc,(bb[2]+40)*sc,(bb[3]+40)*sc];
   for(const r of RM){const lv=r.f?LV.f1:LV.f0;if(!lv||!cov(r.f)) continue;if(V&&r.f===1&&V.f1===0) continue;if(V&&r.f===0&&V.f0===0) continue;const z0=lv.z||0,H0=lv.H||F.h||2700,bb=r.bb,ftd=(CASA.FT&&F.st&&F.st.on&&!(V&&V.vig===0))?(+F.st.vh||300)+45:0,H=H0-ftd;
-   const lw=bb[2]-bb[0],lh=bb[3]-bb[1],two=Math.max(lw,lh)>=3200,pts=[];if(two){const ax=lw>=lh,k=0.25;for(const f of [k,1-k]){const pq=ax?[bb[0]+lw*f,r.c[1]]:[r.c[0],bb[1]+lh*f];pts.push(casaPip(pq,r.h)?pq:r.c);}}else pts.push(r.c);   const HOL=r.f?[]:(LV.sc||[]).map(q=>q.hole).filter(Boolean),inH=p=>HOL.some(h=>casaPip(p,h)||h.some(v=>Math.hypot(v[0]-p[0],v[1]-p[1])<350));for(let i=0;i<pts.length;i++){if(!inH(pts[i])) continue;let best=null,bd=1e18;for(let a=1;a<12;a++) for(let b=1;b<12;b++){const q=[bb[0]+lw*a/12,bb[1]+lh*b/12];if(!casaPip(q,r.h)||inH(q)) continue;const dd=Math.hypot(q[0]-pts[i][0],q[1]-pts[i][1]);if(dd<bd){bd=dd;best=q;}}if(best) pts[i]=best;}
+   const lw=bb[2]-bb[0],lh=bb[3]-bb[1],two=Math.max(lw,lh)>=3200,pts=[];if(two){const ax=lw>=lh,k=0.25;for(const f of [k,1-k]){const pq=ax?[bb[0]+lw*f,r.c[1]]:[r.c[0],bb[1]+lh*f];pts.push(casaPip(pq,r.h)?pq:r.c);}}else pts.push(r.c);   const HOL=r.f?[]:(LV.sc||[]).map(q=>q.hole).filter(Boolean),sgd=(p,a,b)=>{const ex=b[0]-a[0],ey=b[1]-a[1],l2=ex*ex+ey*ey||1,t=Math.max(0,Math.min(1,((p[0]-a[0])*ex+(p[1]-a[1])*ey)/l2));return Math.hypot(a[0]+ex*t-p[0],a[1]+ey*t-p[1]);},dPg=(p,h)=>{let m=1e18;for(let i=0;i<h.length;i++) m=Math.min(m,sgd(p,h[i],h[(i+1)%h.length]));return m;},
+    lsc=p=>{if(!casaPip(p,r.h)) return -1e9;let v=dPg(p,r.h)-480;for(const h of HOL){if(casaPip(p,h)) return -1e9;v=Math.min(v,dPg(p,h)-600);}return v;};
+   for(let i=0;i<pts.length;i++){if(lsc(pts[i])>=0) continue;let best=null,bd=1e18,alt=null,ab=-1e18;for(let a=1;a<24;a++) for(let b=1;b<24;b++){const q=[bb[0]+lw*a/24,bb[1]+lh*b/24],v=lsc(q);if(v<-1e8) continue;if(pts.some((o2,j)=>j!==i&&Math.hypot(o2[0]-q[0],o2[1]-q[1])<900)) continue;if(v>ab){ab=v;alt=q;}if(v<0) continue;const dd=Math.hypot(q[0]-pts[i][0],q[1]-pts[i][1]);if(dd<bd){bd=dd;best=q;}}if(best||alt) pts[i]=best||alt;}
    for(const c of pts) out.push({p:W(c[0],c[1],z0+H-140),c:[1,0.8,0.58],I:two?0.62:0.85,box:bxOf(bb),z:[M[14]+(z0-5)*sc,M[14]+(z0+H0+5)*sc],rad:Math.max(3200,Math.hypot(bb[2]-bb[0],bb[3]-bb[1])*(two?0.7:0.95))*sc,r:[cs,sn,M[12],M[13]],fx:W(c[0],c[1],z0+H-18),sc});}
   for(const q of F.fu||[]){if(!q||!Array.isArray(q.p)||!intLIsLamp(q.k)) continue;const fi=q.f|0,lv=fi?LV.f1:LV.f0;if(!lv||!cov(fi)) continue;if(V&&fi===1&&V.f1===0) continue;const r=RM.find(x=>x.f===fi&&casaPip(q.p,x.h));if(!r) continue;
    const z0=lv.z||0,P=CASA.FU[q.k];let lp=q.p;if(P.lxy){try{lp=casaFuXf(q)(P.lxy[0],P.lxy[1]);}catch(e){}}out.push({p:W(lp[0],lp[1],z0+(P.lz||(P.h||1500)-200)),c:[1,0.72,0.45],I:0.7,box:bxOf(r.bb),z:[M[14]+(z0-5)*sc,M[14]+(z0+(lv.H||2700)+5)*sc],rad:3800*sc,r:[cs,sn,M[12],M[13]],sc});}}
