@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.25-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.26-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.25 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.26 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.25', APP='infoGEOMETRIA3D';
+const VERSION='0.186.26', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -31919,7 +31919,7 @@ Tools.list.casa={vcbKey:'vcb_len',mode:'wall',did:null,iid:null,A:null,drag:null
  togLayer(k){const V={...this.vis()};this.stSolo=false;if(k==='f1'||k==='cub') this._auto=null;if(k==='carp'){const on=!(V.door&&V.win);V.door=on?1:0;V.win=on?1:0;}else if(k==='st'){const on=!(V.pil&&V.pii&&V.vig&&V.forj);V.pil=V.pii=V.vig=V.forj=on?1:0;}else if(k==='f0'||k==='f1'){const fi=k==='f0'?0:1,FK=['ext','tab','door','win','pil','pii','vig','forj'].concat(fi?[]:['sol']),x=V['x'+fi]||{},any=FK.some(q=>V[q]&&!x[q]);if(V[k]!==0&&any) V[k]=0;else{V[k]=1;if(!any){const oi=fi?0:1,xo={...(V['x'+oi]||{})};for(const q of FK) if(!V[q]){V[q]=1;if(q!=='sol') xo[q]=1;}delete V['x'+fi];if(Object.keys(xo).length) V['x'+oi]=xo;else delete V['x'+oi];}}}else V[k]=V[k]?0:1;this.iso=-1;if(!this.setVis(V)) toast(t('casa_layempty'));},
  isoStep(d){const L=CASA.LAY;let i=this.iso==null?-1:this.iso;for(let n=0;n<L.length;n++){i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;const V={},cu=this.vis();for(const k of L) V[k]=0;V[L[i]]=1;V.f0=cu.f0;V.f1=cu.f1;if(cu.x0) V.x0=cu.x0;if(cu.x1) V.x1=cu.x1;if(['pil','pii','vig','forj'].includes(L[i])&&!(this.cur()&&this.cur().R.st&&this.cur().R.st.on)) continue;if(L[i]==='pii'&&!casaHasPii()) continue;if(this.setVis(V)){this.iso=i;return;}}toast(t('casa_layempty'));},
  allVis(){this.iso=-1;this.stSolo=false;this._auto=null;this.setVis({...CASA.ALL});},
- planta(){try{if(this.pv){Nav.setState(this.pv);this.pv=null;try{updateViewUI();}catch(e){}}else{this.pv=Nav.getState();setView('top');}}catch(e){console.warn(e);}D();},
+ planta(){try{if(this.pv){const p=this.pv;this.pv=null;try{if(!p.o&&Nav.ortho) setProj(false,false);if(p.fov&&!p.o){Nav.persp.fov=p.fov;Nav.update();}Tween.start({t:new V3(p.t[0],p.t[1],p.t[2]),q:new THREE.Quaternion(p.q[0],p.q[1],p.q[2],p.q[3]),d:p.d,vh:p.vh});App.view=p.o?App.view:'conic';}catch(e){Nav.setState(p);}try{updateViewUI();}catch(e){}}else{this.pv=Nav.getState();setView('top');}}catch(e){console.warn(e);}D();},
  areas(){const pp=this.plan();if(!pp) return null;const ar=l=>{let a=0,cx=0,cy=0;for(let i=0;i<l.length;i++){const p=l[i],q=l[(i+1)%l.length],f=p[0]*q[1]-q[0]*p[1];a+=f;cx+=(p[0]+q[0])*f;cy+=(p[1]+q[1])*f;}a/=2;return {a:Math.abs(a),c:Math.abs(a)>1?[cx/(6*a),cy/(6*a)]:l[0]};};
   const LV=pp.LV,isPat=h=>!this.lvl&&LV.pat.some(q=>q.src===h);let built=0,util=0,pat=0,terr=0,ob=0;const rooms=[];
   const US=((this.cur()||{}).F||{}).use||[],lv=this.lvl?1:0,OB=(LV.sc||[]).map(x=>x.hole).filter(Boolean);for(const o of pp.f.regs){built+=ar(o.l).a;for(const h of o.h){const q=ar(h);if(isPat(h)){q.pat=1;pat+=q.a;built-=q.a;}else{util+=q.a;const m=US.find(x=>(x.f|0)===lv&&x.p&&casaPip(x.p,h));if(m&&L['cu_'+m.u]) q.u=m.u;try{q.c=casaLblPt(h,OB);}catch(e){}}rooms.push(q);}}
