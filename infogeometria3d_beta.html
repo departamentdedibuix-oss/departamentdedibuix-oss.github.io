@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.32-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.33-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.32 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.33 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.32', APP='infoGEOMETRIA3D';
+const VERSION='0.186.33', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -30760,7 +30760,7 @@ function casaModel(R,V,solid){V=V||CASA.ALL;const mm=new Model(),LV=casaLev(R),M
  const strc=(f,mid)=>{const S=f.ST;if(!S) return;const V=eff(f===LV.f1?1:0),q=S.st;H=f.H;ZO=f.z;
   if(V.pil||V.pii) for(const p of S.pil){if(p.per?!V.pil:!V.pii) continue;const h=q.ps/2;ob([p.p[0]-p.d[0]*h,p.p[1]-p.d[1]*h],[p.p[0]+p.d[0]*h,p.p[1]+p.d[1]*h],q.ps,0,H-2,MT.conc);}
   if(V.vig) for(const b of S.vig) ob(b[0],b[1],q.ps-40,H-q.vh,H-2,MT.conc);
-  if(V.forj){const b0=solid||(mid&&v1)||(!mid&&!!(R.rf&&R.rf.ty&&R.rf.ty!=='none'&&V.cub)),opq=b0||!!R.fo,mat=b0?MT.conc:(MT.slabT||MT.slab);if(opq) for(const o of f.slab||S.slab.map(l=>({l,h:[]}))) prism(o,H+1,H+q.fh,mat,b0?(FWM?FWM:(mid?null:mat)):mat);}};
+  if(V.forj){const b0=solid||(mid&&v1)||(!mid&&!!(R.rf&&R.rf.ty&&R.rf.ty!=='none'&&V.cub)),opq=b0||!!R.fo,mat=b0?MT.conc:(MT.slabT||MT.slab);if(opq) for(const o of f.slab||S.slab.map(l=>({l,h:[]}))) prism(o,H+1,H+q.fh,mat,b0?(FWM||null):mat);}};
  /* muro de parcela: cerramiento del terreno, con su zócalo, su teja encima, la entrada con pilares y tejadillo, y césped dentro */
  const PAR=f=>{const Rf=f.R,Ws=[],wm=[],Np=Rf.N;Rf.W.forEach((w,i)=>{wm[i]=w.k==='par'?Ws.length:-1;if(w.k==='par') Ws.push(w);});if(!Ws.length) return;ZO=0;
   const PLp=casaPlan({h:PH,N:Np,W:Ws,O:[]}),pl=f.placed.filter(p=>wm[p.w]>=0&&p.T.k==='d').map(p=>({...p,w:wm[p.w]})),plc=pl.map(p=>{const L=PLp.WI[p.w]?PLp.WI[p.w].l:0,g=Math.max(0,Math.min(360,p.s-p.wd/2-150,L-p.s-p.wd/2-150));return {...p,wd:p.wd+2*g};}),EB=[],TJ={t:'roof'},BR={t:'brick'},PM=FWM?{...FWM,fa:0}:{c:'#f1ead9'};
@@ -32343,19 +32343,19 @@ window.__casaAnim=CANIM;
   cat:SV('<path d="M5 11V8.5A2.5 2.5 0 0 1 7.5 6h9A2.5 2.5 0 0 1 19 8.5V11"/><path d="M2.5 12.6a1.8 1.8 0 0 1 3.6 0V15h11.8v-2.4a1.8 1.8 0 0 1 3.6 0V18h-19z"/><path d="M5.5 18v2M18.5 18v2"/>'),
   rot:SV('<path d="M19.5 12a7.5 7.5 0 1 1-2.7-5.8"/><path d="M19.8 3.6v4.6h-4.6"/>'),
   dup:SV('<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>'),
-  all:SV('<path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10v9.5h13V10"/>'+STAR),
-  room:SV('<path d="M9.5 20H4V4.5h16V20h-5"/><path d="M9.5 20v-1.2M15 20v-1.2" stroke-width="1.3"/>'+STAR.replace('M12 10.2','M12 7.7').replace('L12 17.4','L12 14.9').replace('L8.4 13.8','L8.4 11.3')),
-  empty:SV('<path d="M4 4.5h16V20H4z" stroke-dasharray="2.6 2.4" stroke-width="1.5"/><path d="M9 9.2l6 6.1M15 9.2l-6 6.1"/>'),
+  all:SV('<path d="M2.800 11.200L12 3.500l9.200 7.700"/><path d="M5 9.500V20.500h14V9.500"/><path d="M8.300 15.300v-2a1 1 0 0 1 1-1h5.400a1 1 0 0 1 1 1v2" stroke-width="1.400"/><path d="M7 15h10v2.600H7z" fill="currentColor" fill-opacity=".35" stroke-width="1.400"/><path d="M8 17.600v1.200M16 17.600v1.200" stroke-width="1.300"/>'),
+  room:SV('<path d="M9.500 20.500H3.500v-17h17v17h-5"/><path d="M9.500 20.500v-1.400M15.500 20.500v-1.400" stroke-width="1.300"/><path d="M9.300 11.500V8.800a1 1 0 0 1 1-1h3.400a1 1 0 0 1 1 1v2.700" stroke-width="1.400"/><path d="M8.200 11h7.600v2.800H8.200z" fill="currentColor" fill-opacity=".35" stroke-width="1.400"/><path d="M9 13.800v1.400M15 13.800v1.400" stroke-width="1.300"/>'),
+  empty:SV('<path d="M9.500 20.500H3.500v-17h17v17h-5"/><path d="M9.300 11.500V8.800a1 1 0 0 1 1-1h3.400a1 1 0 0 1 1 1v2.700M8.200 11h7.600v2.800H8.200zM9 13.800v1.400M15 13.800v1.400" stroke-width="1.100" stroke-dasharray="1.400 1.300" opacity=".6"/><path d="M7 6.500l10 10M17 6.500l-10 10" stroke-width="1.900"/>'),
   model:SV('<path d="M4 8.5h13M13.5 5L17 8.5 13.5 12M20 15.5H7M10.5 12L7 15.5 10.5 19"/>'),
   walk:SV('<circle cx="12.5" cy="4.6" r="1.9" fill="currentColor" stroke="none"/><path d="M12.3 8.2l-1.1 5.3 3 2.6.9 4.4M11.2 13.5l-1.3 3.2-2.6 3.3M8 11.6l4.3-3.4 2.4 2.9 2.8.8"/>'),
   floor:SV('<path d="M3.5 18.5l4-11h9l4 11z"/><path d="M12 7.5v11M6.300 11h11.400M5 14.600h14" stroke-width="1.300"/>'),
   finrnd:SV('<path d="M3.5 18.5l4-11h9l4 11z"/><path d="M6.3 11h11.4M5 14.6h14" stroke-width="1.3"/><path d="M18 2.8l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="currentColor" stroke-width="1"/>'),
   paint:SV('<rect x="3.500" y="4" width="13" height="5" rx="1.400"/><path d="M16.500 6.500H19.500V11.500H12V14"/><rect x="10.500" y="14" width="3" height="6.500" rx="1.200"/>'),
-  cut0:SV('<path d="M4 5h3.500v14.500H4zM10.250 5h3.500v14.500h-3.500zM16.500 5H20v14.500h-3.500z" fill="currentColor" fill-opacity=".3" stroke-width="1.400"/><path d="M2.500 19.500h19" stroke-width="1.100"/>'),
+  cut0:SV('<path d="M4 5h4v14.500H4zM16 5h4v14.500h-4z" fill="currentColor" fill-opacity=".3" stroke-width="1.400"/><path d="M2.500 19.500h19" stroke-width="1.100"/>'),
   cut1:SV('<path d="M4 13h4v6.5H4zM16 13h4v6.5h-4z" fill="currentColor" fill-opacity=".3"/><path d="M4 13V5h4v8M16 13V5h4v8" stroke-dasharray="1.8 1.8" stroke-width="1.1"/><path d="M2 13h20" stroke-width="1.5"/><path d="M2.5 19.5h19" stroke-width="1.1"/>'),
-  cut2:SV('<path d="M4 13h3.500v6.500H4zM10.500 13H14v6.500h-3.500z" fill="currentColor" fill-opacity=".3"/><path d="M4 13V5h3.500v8M10.500 13V5H14v8" stroke-dasharray="1.800 1.800" stroke-width="1.100"/><path d="M17 5h3.500v14.500H17z" fill="currentColor" fill-opacity=".3" stroke-width="1.400"/><path d="M2 13h13.500" stroke-width="1.500"/><path d="M2.500 19.500h19" stroke-width="1.100"/>'),
-  names:SV('<path d="M4 6.5h16M4 6.5v2M20 6.5v2M12 6.5v12M9 18.5h6" stroke-width="2"/>')};
- const sw=k=>{const s=CASA.FST[k];return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="'+s.wood+'" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="'+s.fab+'"/><circle cx="12" cy="12" r="3.1" fill="'+s.acc+'" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></svg>';};
+  cut2:SV('<path d="M4 13h4v6.500H4z" fill="currentColor" fill-opacity=".3"/><path d="M4 13V5h4v8" stroke-dasharray="1.800 1.800" stroke-width="1.100"/><path d="M16 5h4v14.500h-4z" fill="currentColor" fill-opacity=".3" stroke-width="1.400"/><path d="M2 13h8" stroke-width="1.500"/><path d="M2.500 19.500h19" stroke-width="1.100"/>'),
+  names:SV('<text x="12" y="18.600" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="17" font-weight="800" fill="currentColor" stroke="none">T</text>')};
+ const sw=k=>{const s=CASA.FST[k],q=(x,y,c)=>'<rect x="'+x+'" y="'+y+'" width="8.400" height="8.400" rx="1.600" fill="'+c+'" stroke="rgba(0,0,0,.35)" stroke-width=".7"/>';return '<svg viewBox="0 0 24 24">'+q(3,3,s.wood)+q(12.600,3,s.fab)+q(3,12.600,s.acc)+q(12.600,12.600,s.stone)+'</svg>';};
  Object.assign(L,{t_interior:['Interiorismo','Interiorisme','Interior design'],cc_interior:['Interiorismo','Interiorisme','Interiors'],
   tt_interior:['<b>Interiorismo</b><br>Amuebla la casa: cada dependencia se amuebla sola según su uso (salón, cocina, dormitorio, baño…) y después puedes mover, girar, cambiar o quitar cada pieza, o añadir otras del catálogo.','<b>Interiorisme</b><br>Mobla la casa: cada dependència es mobla sola segons el seu ús (saló, cuina, dormitori, bany…) i després pots moure, girar, canviar o llevar cada peça, o afegir-ne d\'altres del catàleg.','<b>Interior design</b><br>Furnishes the house: each room is furnished by itself according to its use (living room, kitchen, bedroom, bathroom…) and then you can move, turn, change or remove each piece, or add others from the catalogue.'],
   h_int_sel:['Interiorismo: clic en una pieza y arrástrala (se arrima sola a la pared) · clic en el suelo: elegir la dependencia · R: girar · Supr: borrar · Alt: sin imán · Ctrl: copiar','Interiorisme: clic en una peça i arrossega-la (s\'arrima sola a la paret) · clic a terra: triar la dependència · R: girar · Supr: esborrar · Alt: sense imant · Ctrl: copiar','Interiors: click a piece and drag it (it snaps to the wall) · click the floor: pick the room · R: turn · Del: delete · Alt: no snapping · Ctrl: copy'],
@@ -32437,7 +32437,7 @@ window.__casaAnim=CANIM;
      if(iA&&iB){out.push(i);return;}if(!iA&&!iB) return;const sg=iA?-1:1,P0=MX.ap(M,new V3(m[0],m[1],z)),P1=MX.ap(M,new V3(m[0]+n[0]*sg*1000,m[1]+n[1]*sg*1000,z)),no=P1.sub(P0).normalize(),tc=ortho?vd.clone().multiplyScalar(-1):cam.position.clone().sub(P0).normalize();if(no.dot(tc)>0.08) out.push(i);});}catch(e){console.warn(e);}return out;},
   setCut(m){this.cut=m;S.intCut=this.cut;try{saveS();}catch(e){}this._ck='';this.viewSet();},
   /* con el corte según la vista: cuando la cámara se para, se mira si han cambiado los muros que tapan */
-  cutTick(){if(this.cut!==2||this.drag||this.orig||!this.cur()) return;try{const cam=Nav.camera,p=cam.position,v=new V3();cam.getWorldDirection(v);const k=[Math.round(p.x/20),Math.round(p.y/20),Math.round(p.z/20),Math.round(v.x*200),Math.round(v.y*200),Math.round(v.z*200),this.lvl].join(',');if(k!==this._ck){this._ck=k;this._ct=0;return;}if(this._ct<0) return;if(++this._ct<2) return;this._ct=-1;const cs=this.cutSet().join(',');if(cs!==this._cs) this.viewSet();}catch(e){console.warn(e);}},
+  cutTick(){if(this.cut!==2||this.drag||this.orig||!this.cur()) return;try{const cam=Nav.camera,p=cam.position,v=new V3();cam.getWorldDirection(v);const k=[Math.round(p.x/20),Math.round(p.y/20),Math.round(p.z/20),Math.round(v.x*200),Math.round(v.y*200),Math.round(v.z*200),this.lvl].join(',');if(k===this._ck) return;const now=performance.now();if(this._ctT&&now-this._ctT<90) return;this._ctT=now;this._ck=k;const cs=this.cutSet().join(',');if(cs!==this._cs) this.viewSet();}catch(e){console.warn(e);}},
   viewOut(){const v=this._v0;this._v0=null;if(!v) return;const m=App.model,d=m.defs.get(v.did),ins=m.ins.get(v.iid);if(!d||!d.casa||!ins) return;this.did=v.did;this.iid=v.iid;this.lvl=0;this._vk=null;this.setVis(v.V?{...CASA.ALL,...v.V}:{...CASA.ALL});},
   setLvl(n){const c=this.cur();if(!c){toast(t('int_none'));return;}const has=!!(c.F.up&&c.F.up.on);if(n&&!has){toast(t('int_noup'));return;}if(this.orig) this.unlive();this.lvl=n?1:0;this.sel=null;this.room=null;this.drag=null;this.hot=-1;if(this.gh) this.gh.f=this.lvl;this.viewSet();try{setHint();}catch(e){}D();},
   rooms(){const c=this.cur();if(!c) return [];if(this._rk!==c.F){this._rk=c.F;try{this._rm=casaFuRooms(c.F);}catch(e){console.warn(e);this._rm=[];}}return this._rm||[];},
@@ -32579,7 +32579,7 @@ window.__casaAnim=CANIM;
    +G(t('ig_floor'),Bt('lv0',I.lv0,tipK(t('int_tt_lv0'),t('k_pgdn')),!!c&&!T.lvl,!c)+Bt('lv1',I.lv1,tipK(t('int_tt_lv1'),t('k_pgup')),!!T.lvl,!hasUp))+SEP
    +G(t('ig_auto'),Bt('all',I.all,tipK(t('int_tt_all'),'A'),false,!c)+Bt('room',I.room,tipK(t('int_tt_room'),'E'),false,!c||!T.scope())+Bt('empty',I.empty,tipK(t('int_tt_empty'),'V'),false,!any))+SEP
    +G(t('ig_style'),CASA.FSL.map(k=>Bt('st:'+k,sw(k),'<b>'+t('ist_'+k)+'</b>',k===st,!c,'sw')).join(''))+SEP
-   +G(t('ig_fin'),Bt('floor',I.floor,tipK(t('int_tt_floor'),'P'),T.finOpen&&T.finTab==='fl',!c)+Bt('paint',I.paint,tipK(t('int_tt_paint'),'B'),T.finOpen&&T.finTab==='pt',!c)+Bt('finrnd',I.finrnd,tipK(t('int_tt_finrnd'),'G'),false,!c))+SEP
+   +G(t('ig_fin'),Bt('floor',I.floor,tipK(t('int_tt_floor'),'P'),T.finOpen&&T.finTab==='fl',!c)+Bt('paint',I.paint,tipK(t('int_tt_paint'),'B'),T.finOpen&&T.finTab==='pt',!c))+SEP
    +G(t('ig_end'),Bt('ok',I.ok,tipK(t('int_tt_ok'),t('vb_enter')))+Bt('esc',I.esc,tipK(t('vb_esc'),'Esc')));
   let r2='';
   if(it){const D=casaFuDim(it),T2=D.T;r2=G(t('ig_piece'),`<div class="val lb nm">${t('fu_'+it.k)}</div>`+(T2.alt?Bt('model',I.model,tipK(t('int_tt_model'),'M')):''))+SEP+G(t('ig_turn'),Bt('rot',I.rot,tipK(t('int_tt_rot'),'R'))+Bt('flip',I.flip,tipK(t('int_tt_flip'),'F'))+lb('int_ang')+inp('a',String(it.a||0),t('int_tt_a')))+(T2.vw?SEP+G(t('ig_size'),lb('int_w')+inp('w',String(D.w),t('int_tt_w')+' ('+T2.vw[0]+'–'+T2.vw[1]+')')):'');}
@@ -33164,6 +33164,13 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 /* un clic con Seleccionar sobre una casa inteligente abre su edición (antes hacía falta doble clic) */
 {const _cs=clickSelect;clickSelect=function(e,count){const r=_cs.apply(this,arguments);try{if(App.tool==='select'&&App.mode==='edit'&&!App.ctx&&PROF.on()&&selMode(e)==='replace'&&(count|0)<=1&&Sel.i&&Sel.i.size===1&&(!Sel.e||!Sel.e.size)&&(!Sel.f||!Sel.f.size)){const iid=[...Sel.i][0],m=App.model,ins=m.ins.get(iid),d=ins&&m.defs.get(ins.def);if(d&&d.casa){setTool('casa');try{toast(t('casa_edit'));}catch(x){}}}}catch(x){console.warn(x);}return r;};}
+
+setInterval(()=>{try{if(App.tool==='interior'){const T=Tools.list.interior;if(T&&T.cut===2) T.cutTick();}}catch(e){}},90);
+
+
+/* Pavimento y Pintura: a la derecha, encima del panel lateral, como la galería */
+{const st=document.createElement('style');st.textContent='body.ifinR #intDock{left:var(--ifx)!important;top:var(--ify)!important;width:var(--ifw);align-items:stretch}body.ifinR #intDock .cfin{max-height:var(--ifh);overflow:auto;box-sizing:border-box}body.ifinR #intDock .fgrid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));max-height:none;overflow:visible}';document.head.appendChild(st);
+ setInterval(()=>{try{const d=document.getElementById('intDock'),f=d&&d.querySelector('.cfin'),tb=document.querySelector('#tray .tbody'),tr=document.getElementById('tray');const on=!!(f&&App.tool==='interior'&&tr&&tr.classList.contains('open')&&tb&&tb.offsetWidth>150);document.body.classList.toggle('ifinR',on);if(!on) return;const r=tb.getBoundingClientRect(),B=document.body.style;B.setProperty('--ifx',Math.round(r.left+6)+'px');B.setProperty('--ify',Math.round(r.top+6)+'px');B.setProperty('--ifw',Math.round(r.width-12)+'px');B.setProperty('--ifh',Math.round(Math.min(window.innerHeight-r.top-20,r.height-12))+'px');}catch(e){}},120);}
 
 })();
 
