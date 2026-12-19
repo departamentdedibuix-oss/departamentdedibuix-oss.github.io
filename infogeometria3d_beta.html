@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.31-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.32-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.31 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.32 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.31', APP='infoGEOMETRIA3D';
+const VERSION='0.186.32', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -30067,7 +30067,7 @@ function casaStd(R,O){const D=casaOpDim(R,O);if(D.T.k!=='d'||D.T.ga) return {ok:
 /* colores de la carpintería: el de la casa (R.dcol puertas, R.wcol ventanas) o el de cada hueco (O.col) */
 CASA.DC={bl:{c:'#f3f2ee'},cl:{t:'dlig'},ro:{t:'doak'},no:{t:'dwal'},gr:{c:'#3d4248'},ve:{c:'#2f5246'},az:{c:'#2c4a6e'}};CASA.DCL=['bl','cl','ro','no','gr','ve','az'];
 CASA.WC={bl:{c:'#f2f2ef'},pl:{c:'#b9bdc1'},gr:{c:'#3d4248'},ne:{c:'#222428'},no:{t:'dwal'},ro:{t:'doak'}};CASA.WCL=['bl','pl','gr','ne','no','ro'];
-function casaCarpM(R,p){const isD=p.T.k==='d',P=isD?CASA.DC:CASA.WC,k=p.col&&P[p.col]?p.col:(isD?R&&R.dcol:R&&R.wcol);return P[k]||P.bl;}
+function casaCarpM(R,p){const isD=p.T.k==='d',P=isD?CASA.DC:CASA.WC,k=p.col&&P[p.col]?p.col:(isD?R&&R.dcol:R&&R.wcol);return P[k]||(isD?P.cl:P.pl)||P.bl;}
 /* la puerta de hoja: dónde va cada hoja, su manilla (la palanca mira hacia las bisagras) y, en la de entrada, el tirador de barra por fuera */
 function casaDoorLay(p,wt){const u0=p.s-p.wd/2,u1=p.s+p.wd/2,top=p.z1,fw=50,fd=Math.min(70,wt-10)/2,hs=(p.fl&1)?1:-1,sd=(p.fl&2)?-1:1,ng=p.T.ga||p.T.sl?0:1,sgL=ng&&(p.sg==='l'||p.sg==='b'),sgR=ng&&(p.sg==='r'||p.sg==='b'),du0=u0+(sgL?CASA_SGW:0),du1=u1-(sgR?CASA_SGW:0);
  const v1=sd>0?fd:-fd+40,v0=v1-40,la=du0+fw+3,lb=du1-fw-3,zt=top-fw-3,vp=sd>0?v1:v0,en=!!p.T.en;
@@ -32041,7 +32041,7 @@ addEventListener('keydown',e=>{try{if(App.tool!=='casa'||App.mode!=='edit'||e.ct
   lv0:SV('<text x="12" y="15.6" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="800" letter-spacing=".3" fill="currentColor" stroke="none">PB</text><path d="M3 20.3h18" stroke-width="2"/>'),lv1:SV('<text x="12" y="12.6" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="800" letter-spacing=".3" fill="currentColor" stroke="none">P1</text><path d="M4.5 16.4h15" stroke-width="2"/><path d="M3 21h18" stroke-width="1.2" opacity=".55"/>'),
   lvx:SV('<path d="M3.500 13h17v6.500h-17z" stroke-width="1.300"/><path d="M8.500 3.500l7 7M15.500 3.500l-7 7" stroke-width="2.200"/>'),
   balc:SV('<path d="M5 2.500v19" stroke-width="2.600"/><path d="M5 16.500h14" stroke-width="2.800"/><path d="M19 16.500V9.500H5" stroke-width="1.500"/><path d="M9.700 9.500v7M14.300 9.500v7" stroke-width="1.200"/>'),
-  patio:SV('<path d="M2.500 20.500h19" stroke-width="1.300"/><path d="M3.500 20.500V8.500h4.500v12M16 20.500v-12h4.500v12" stroke-width="1.700"/><path d="M12 2.500v10.500M9.300 10.200L12 13l2.700-2.800" stroke-width="1.800"/>'),
+  patio:SV('<path d="M2 20.500h20" stroke-width="1.300"/><path d="M2.500 20.500V9h3.500v11.500M18 20.500V9h3.500v11.500" fill="currentColor" fill-opacity=".25" stroke-width="1.500"/><path d="M12 3v11M9.600 11.600L12 14l2.400-2.400" stroke-width="1.800"/><path d="M8.500 20.500h7" stroke-width="1.100" stroke-dasharray="1.500 1.500"/>'),
   rail:SV('<path d="M2.500 7h19" stroke-width="2.600"/><path d="M2.500 19h19" stroke-width="1.400"/><path d="M5 7v12M9.700 7v12M14.300 7v12M19 7v12" stroke-width="1.400"/>'),
   bt_barr:SV('<path d="M2.500 7h19" stroke-width="2.600"/><path d="M2.500 19h19" stroke-width="1.400"/><path d="M5 7v12M9.700 7v12M14.300 7v12M19 7v12" stroke-width="1.400"/>'),
   bt_vid:SV('<path d="M2.500 6.500h19" stroke-width="2.400"/><path d="M4 6.500V20M20 6.500V20" stroke-width="2"/><path d="M6.500 9.500h11V19h-11z" stroke-width="1.100"/><path d="M9 16.500l3-4.500M12.500 16.500l3-4.500" stroke-width="1"/>'),
@@ -32102,11 +32102,11 @@ addEventListener('keydown',e=>{try{if(App.tool!=='casa'||App.mode!=='edit'||e.ct
  const render=()=>{const {o,c,h,O,Wl,St}=state(),m=o.mode,hasUp=!!(c&&c.F.up&&c.F.up.on),stOn=!!(c&&c.R.st&&c.R.st.on),rf=c&&c.R.rf&&c.R.rf.ty!=='none'?c.R.rf:null,grip=`<div class="grip" data-tip-text="${t('casa_tt_grip')}">${I.grip}</div>`;
   const r1=G(t('cg_main'),Bt('sel','sel',tipK(t('casa_tt_sel'),'S'),m==='sel',!c)+Bt('plan','plan',tipK(t('casa_tt_plan'),'L'),!!o.pv)+Bt('lay','lay',tipK(t('casa_tt_lay'),'C'),!!o.layOpen,!c)+Bt('ed','eye',tipK(t('casa_tt_ed'),'Y'),!o.edHide,!c)+Bt('del','del',tipK(t('casa_tt_del'),'Supr'),false,!h)+Bt('info','info',tipK(t('casa_tt_info'),'H'),!!o.infoOn,!c))+SEP+G(t('cg_floor'),Bt('lv0','lv0',tipK(t('casa_tt_lv0'),t('k_pgdn')),!!c&&!o.lvl,!c)+Bt('lv1','lv1',tipK(t('casa_tt_lv1'),t('k_pgup')),!!o.lvl,!c)+Bt('lvx','lvx',t('casa_tt_lvx'),false,!hasUp))+SEP+G(t('cg_walls'),Bt('wall','wall',tipK(t('casa_tt_wall'),'M'),m==='wall'&&!o.parOn)+Bt('par','par',tipK(t('casa_tt_par'),'W'),(m==='wall'||m==='rect')&&!!o.parOn,!!o.lvl))+SEP+G(t('cg_tabs'),Bt('tab','tab',tipK(t('casa_tt_tab'),'T'),m==='tab'))+SEP+G(t('cg_stair'),Bt('stair','stair',tipK(t('casa_tt_stair'),'Z'),m==='stair',!c))+SEP
    +G(t('cg_doors'),Bt('door','door',tipK(t('casa_tt_door'),'P'),m==='door',!c))+SEP+G(t('cg_wins'),Bt('win','win',tipK(t('casa_tt_win'),'V'),m==='win',!c))+SEP
-   +G(t('cg_struct'),Bt('st','st',tipK(t('casa_tt_st'),'E'),stOn,!c)+Bt('stx','stx',tipK(t('casa_tt_stx'),'X'),!!o.stSolo,!stOn)+Bt('fo','fo',tipK(t('casa_tt_fo'),'O'),!!(c&&c.R.fo),!stOn)+Bt('vpil','vpil',t('casa_tt_vpil'),(()=>{try{const V=o.vis();return !!(V.pil||V.pii);}catch(e){return true;}})(),!stOn)+Bt('vvig','vvig',t('casa_tt_vvig'),(()=>{try{return !!o.vis().vig;}catch(e){return true;}})(),!stOn))+SEP+G(t('cg_fa'),Bt('fa','fa',tipK(t('casa_tt_fa'),'D'),!!o.faOpen||!!(c&&c.R.fa),!c))+SEP+G(t('cg_roof'),Bt('rf','rf',tipK(t('casa_tt_rf'),'U'),!!o.rfOpen||!!rf,!c))+SEP+G(t('cg_out'),Bt('balc','balc',tipK(t('casa_tt_balc'),'B'),m==='balc',!c)+Bt('patio','patio',tipK(t('casa_tt_patio'),'I'),m==='patio',!c)+Bt('tz','rail',tipK(t('casa_tt_tz'),'N'),!!o.tzOpen,!c))+SEP+G(t('cg_chk'),Bt('chk','chk',tipK(t('casa_tt_chk'),'K'),!!o.chkOpen,!c))+SEP+G(t('cg_gen'),Bt('gopen','dice',tipK(t('casa_tt_gen'),'G'),!!o.genOpen))+SEP+G(t('cg_plan'),Bt('pdf','pdf',tipK(t('casa_tt_pdf'),'J'),false,!c))+SEP+G(t('cg_end'),Bt('ok','ok',tipK(t('casa_tt_ok'),t('vb_enter')))+Bt('esc','esc',tipK(t('vb_esc'),'Esc'))+Bt('conv','conv',t('casa_tt_conv'),false,!c));
+   +G(t('cg_struct'),Bt('st','st',tipK(t('casa_tt_st'),'E'),stOn,!c)+Bt('stx','stx',tipK(t('casa_tt_stx'),'X'),!!o.stSolo,!stOn)+Bt('vpil','vpil',t('casa_tt_vpil'),(()=>{try{const V=o.vis();return !!(V.pil||V.pii);}catch(e){return true;}})(),!stOn)+Bt('vvig','vvig',t('casa_tt_vvig'),(()=>{try{return !!o.vis().vig;}catch(e){return true;}})(),!stOn)+Bt('fo','fo',tipK(t('casa_tt_fo'),'O'),!!(c&&c.R.fo),!stOn))+SEP+G(t('cg_fa'),Bt('fa','fa',tipK(t('casa_tt_fa'),'D'),!!o.faOpen||!!(c&&c.R.fa),!c))+SEP+G(t('cg_roof'),Bt('rf','rf',tipK(t('casa_tt_rf'),'U'),!!o.rfOpen||!!rf,!c))+SEP+G(t('cg_out'),Bt('balc','balc',tipK(t('casa_tt_balc'),'B'),m==='balc',!c)+Bt('patio','patio',tipK(t('casa_tt_patio'),'I'),m==='patio',!c)+Bt('tz','rail',tipK(t('casa_tt_tz'),'N'),!!o.tzOpen,!c))+SEP+G(t('cg_chk'),Bt('chk','chk',tipK(t('casa_tt_chk'),'K'),!!o.chkOpen,!c))+SEP+G(t('cg_gen'),Bt('gopen','dice',tipK(t('casa_tt_gen'),'G'),!!o.genOpen))+SEP+G(t('cg_plan'),Bt('pdf','pdf',tipK(t('casa_tt_pdf'),'J'),false,!c))+SEP+G(t('cg_end'),Bt('ok','ok',tipK(t('casa_tt_ok'),t('vb_enter')))+Bt('esc','esc',tipK(t('vb_esc'),'Esc'))+Bt('conv','conv',t('casa_tt_conv'),false,!c));
   let r2='';const types=(lst,cu)=>lst.map(k=>Bt('ty:'+k,k,'<b>'+t('casa_'+k)+'</b><br>'+fmtL(CASA.OP[k].w)+' × '+fmtL(CASA.OP[k].h),k===cu)).join('');
   const hG=G(t('cg_house'),lb('casa_height')+inp('h',String(c?c.R.h:o.H),t('casa_tt_height'))),flipB=Bt('flip','flip',tipK(t('casa_tt_flip'),'F'));
   const colB=(pre,ip,L2,cu,tt)=>L2.map(k=>Bt(pre+k,ip+k,'<b>'+t(ip+k)+'</b><br>'+t(tt),k===cu)).join('')+`<div class="val lb nm">${t(ip+cu)}</div>`;
-  const dcolG=()=>G(t('cg_dcol'),colB('dcol:','dc_',CASA.DCL,(c&&c.R.dcol)||'bl','dc_tt')),wcolG=()=>G(t('cg_wcol'),colB('wcol:','wc_',CASA.WCL,(c&&c.R.wcol)||'bl','wc_tt'));
+  const dcolG=()=>G(t('cg_dcol'),colB('dcol:','dc_',CASA.DCL,(c&&c.R.dcol)||'cl','dc_tt')),wcolG=()=>G(t('cg_wcol'),colB('wcol:','wc_',CASA.WCL,(c&&c.R.wcol)||'pl','wc_tt'));
   const ocolG=(O,isD)=>{const L2=isD?CASA.DCL:CASA.WCL,ip=isD?'dc_':'wc_',cu=O.col&&L2.includes(O.col)?O.col:null;return G(t(isD?'cg_ocold':'cg_ocolw'),Bt('ocol:-','c_def','<b>'+t('c_def')+'</b><br>'+t(isD?'c_def_d':'c_def_w'),!cu)+L2.map(k=>Bt('ocol:'+k,ip+k,'<b>'+t(ip+k)+'</b><br>'+t('oc_tt'),k===cu)).join('')+`<div class="val lb nm">${cu?t(ip+cu):t('c_def')}</div>`);};
   const sgG=O=>{const T2=CASA.OP[O.ty];if(!T2||T2.k!=='d'||T2.sl||T2.ga) return '';const v=casaSgN(O,T2)?O.sg:'0';return SEP+G(t('cg_sg'),['0','l','r','b'].map(k=>Bt('sg:'+k,'sg'+k,'<b>'+t('sg_'+k)+'</b><br>'+t('sg_tt'),k===v)).join('')+(v!=='0'?Bt('sgt:c','sgc','<b>'+t('sg_c')+'</b>',(O.sgt||'c')==='c')+Bt('sgt:v','sgv','<b>'+t('sg_v')+'</b>',O.sgt==='v'):''));};
   const tzG=()=>{const tz=c.R.tz||{},bt=CASA.BT.includes(tz.bt)?tz.bt:'vid';return G(t('cg_rail'),CASA.BT.map(k=>Bt('bt:'+k,'bt_'+k,'<b>'+t('cbt_'+k)+'</b>',k===bt)).join('')+`<div class="val lb nm">${t('cbt_'+bt)}</div>`)+SEP+G(t('cg_size'),lb('casa_high')+inp('bh',String(tz.bh||1000),t('cbt_tt_bh')))
