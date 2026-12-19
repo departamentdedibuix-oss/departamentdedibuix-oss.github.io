@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.30-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.31-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.30 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.31 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.30', APP='infoGEOMETRIA3D';
+const VERSION='0.186.31', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -30653,9 +30653,9 @@ function casaModel(R,V,solid){V=V||CASA.ALL;const mm=new Model(),LV=casaLev(R),M
     for(let i=0;i<CASA_GNL;i++){const Z=casaGaSlat(top,p.op||0,i);box(u0+60,u1-60,vS-12,vS+12,Z[0],Z[1],DM);}
     box((u0+u1)/2-160,(u0+u1)/2+160,vS-30,vS+30,zb+60,zb+90,MT.metal);
     box(u0-60,u1+60,sd>0?h:-h-260,sd>0?h+260:-h,top,top+320,DM);}
-   else if(T.sl){/* corredera: forro fino en el hueco y la hoja colgada por fuera, a medio abrir */const lf=20;box(u0,u0+lf,-h,h,0,top,DM);box(u1-lf,u1,-h,h,0,top,DM);box(u0+lf,u1-lf,-h+2,h-2,top-lf,top,DM);
-    const v0=sd>0?h+8:-h-48,off=hs*p.wd*0.98*(p.op!=null?p.op:0.55);if(T.sd2){/* dos hojas que se abren cada una hacia su lado */const mid=(u0+u1)/2,o2=p.wd/2*0.98*(p.op!=null?p.op:0.55);box(u0-20-o2,mid+10-o2,v0,v0+40,10,top+40,DM);box(mid-10+o2,u1+20+o2,v0,v0+40,10,top+40,DM);box(mid-75-o2,mid-45-o2,v0-12,v0+52,950,1150,MT.metal);box(mid+45+o2,mid+75+o2,v0-12,v0+52,950,1150,MT.metal);}else{box(u0-20+off,u1+20+off,v0,v0+40,10,top+40,DM);
-    const hx=hs>0?u0+off+30:u1+off-60;box(hx,hx+30,v0-12,v0+52,950,1150,MT.metal);}}
+   else if(T.sl){/* corredera: forro fino en el hueco y la hoja colgada por fuera, a medio abrir */const lf=20;/* el forro solo en el lado donde no entra la hoja */if(!T.sd2&&hs<0) {}else if(!T.sd2) box(u0,u0+lf,-h,h,0,top,DM);if(!T.sd2&&hs>0) {}else if(!T.sd2) box(u1-lf,u1,-h,h,0,top,DM);box(u0+lf,u1-lf,-h+2,h-2,top-lf,top,DM);
+    const v0=-20,off=hs*p.wd*0.85*(p.op!=null?p.op:0.55);if(T.sd2){/* dos hojas que se abren cada una hacia su lado */const mid=(u0+u1)/2,o2=p.wd/2*0.85*(p.op!=null?p.op:0.55);box(u0-20-o2,mid+10-o2,v0,v0+40,10,top+40,DM);box(mid-10+o2,u1+20+o2,v0,v0+40,10,top+40,DM);box(mid-75-o2,mid-45-o2,-28,28,950,1150,MT.metal);box(mid+45+o2,mid+75+o2,-28,28,950,1150,MT.metal);}else{box(u0-20+off,u1+20+off,v0,v0+40,10,top+40,DM);
+    const hx=hs>0?u0+off+30:u1+off-60;box(hx,hx+30,-28,28,950,1150,MT.metal);}}
    else{const Ly=casaDoorLay(p,w.t),{v0,v1,zt,vp}=Ly;
     box(u0,u0+fw,-fd,fd,0,top,DM);box(u1-fw,u1,-fd,fd,0,top,DM);box(u0+fw,u1-fw,-fd+2,fd-2,top-fw,top,DM);
     /* vidrieras laterales: montante, zócalo y vidrio (en cuadritos o con un marco vertical) */
@@ -32260,7 +32260,7 @@ const CANIM={list:[],raf:0,freeze:null,n:0,pend:new Map()};
 function casaLeafSpec(iid,l,i){const m=App.model,ins=m.ins.get(iid),d=ins&&m.defs.get(ins.def);if(!d||!d.casa) return null;const LV=casaLev(d.casa),f=l&&LV.f1?LV.f1:LV.f0,p=f.placed.find(x=>x.idx===i);if(!p||(p.T.k!=='d'&&p.T.k!=='w')||p.T.fx) return null;
  const w=f.R.W[p.w],q=f.PL.WI[p.w],a=f.R.N[w.a],dd=q.d,h=w.t/2,u0=p.s-p.wd/2,u1=p.s+p.wd/2,top=p.z1,fw=50,fd=Math.min(70,w.t-10)/2,hs=(p.fl&1)?1:-1,sd=(p.fl&2)?-1:1,lv=[];
  if(p.T.k==='w'){const n=p.n||1,a0=u0+fw,a1=u1-fw,pf=(a1-a0-Math.floor((n-1)/2)*fw)/n,pw=pf-6,zb=p.z0+fw,zt2=p.z1-fw;for(let j=0;j<n;j++){const xa=a0+j*pf+Math.floor(j/2)*fw+3,hl=n===1?hs>0:j%2===0;lv.push({pu:hl?xa:xa+pw,vp:0,k:sd*(hl?1:-1)*Math.PI/2,bx:[[xa,xa+pw,-12,12,zb,zt2]]});}}
- else if(p.T.sl){const v0=sd>0?h+8:-h-48,hx=hs>0?u0+30:u1-60;if(p.T.sd2){const mid=(u0+u1)/2,hw=p.wd/2*0.98;lv.push({sl:1,k:-hw,bx:[[u0-20,mid+10,v0,v0+40,10,top+40],[mid-75,mid-45,v0-12,v0+52,950,1150]]});lv.push({sl:1,k:hw,bx:[[mid-10,u1+20,v0,v0+40,10,top+40],[mid+45,mid+75,v0-12,v0+52,950,1150]]});}else lv.push({sl:1,k:hs*p.wd*0.98,bx:[[u0-20,u1+20,v0,v0+40,10,top+40],[hx,hx+30,v0-12,v0+52,950,1150]]});}
+ else if(p.T.sl){const v0=-20,hx=hs>0?u0+30:u1-60;if(p.T.sd2){const mid=(u0+u1)/2,hw=p.wd/2*0.85;lv.push({sl:1,k:-hw,bx:[[u0-20,mid+10,v0,v0+40,10,top+40],[mid-75,mid-45,-28,28,950,1150]]});lv.push({sl:1,k:hw,bx:[[mid-10,u1+20,v0,v0+40,10,top+40],[mid+45,mid+75,-28,28,950,1150]]});}else lv.push({sl:1,k:hs*p.wd*0.85,bx:[[u0-20,u1+20,v0,v0+40,10,top+40],[hx,hx+30,-28,28,950,1150]]});}
  else if(p.T.ga){const vS=sd>0?-h+70:h-70,pt=top/CASA_GNL;for(let j=0;j<CASA_GNL;j++){const z0=j*pt,z1=z0+pt*0.86,bx=[[u0+60,u1-60,vS-32,vS+32,z0-2,z1+2]];if(!j) bx.push([(u0+u1)/2-162,(u0+u1)/2+162,vS-32,vS+32,56,94]);lv.push({gs:j,z0,top,ga:1,bx});}}
  else{const Ly=casaDoorLay(p,w.t);for(const l of Ly.lv) lv.push({pu:l.pu,vp:Ly.vp,k:l.k,bx:l.bx});}
  /* de las coordenadas del muro (a lo largo, a través, altura) al mundo */
@@ -32283,7 +32283,7 @@ function casaLeafAnim(iid,l,i,op0,op1,snap,onEnd,pre,now){try{const sp=casaLeafS
   /* el contorno grueso no sale de las mallas: se recalcula con la vista a partir de la lista de aristas vivas, así que esas aristas también se mueven */
   const HD=MV.hard||[];for(let hi=0;hi<HD.length;hi++){const q=HD[hi];if(!q||!q.a||!q.b) continue;const ja=low(mask(q.a.x,q.a.y,q.a.z)&mask(q.b.x,q.b.y,q.b.z));if(ja<0) continue;(tests[ja].hard||(tests[ja].hard=[])).push({i:hi,q});}
   if(!n) return false;
-  const an={tests,mk,op0,op1,pre:!!pre,H:HD,t0:performance.now(),dur:sp.ga?2400:sp.sl?620:560,onEnd,mv:window.__mv,n};if(now){casaAnimStep(an,1);D();return true;}CANIM.list.push(an);CANIM.n++;casaAnimStep(an,0);D();if(!CANIM.raf) CANIM.raf=requestAnimationFrame(casaAnimLoop);return true;}catch(e){console.warn(e);return false;}}
+  const an={tests,mk,op0,op1,pre:!!pre,H:HD,t0:performance.now(),dur:sp.ga?2400:sp.sl?1240:1120,onEnd,mv:window.__mv,n};if(now){casaAnimStep(an,1);D();return true;}CANIM.list.push(an);CANIM.n++;casaAnimStep(an,0);D();if(!CANIM.raf) CANIM.raf=requestAnimationFrame(casaAnimLoop);return true;}catch(e){console.warn(e);return false;}}
 function casaAnimStep(an,s){const end=s>=1&&!an.pre,op=an.op0+(an.op1-an.op0)*Math.min(1,s);
  for(const T of an.tests){let e=null;if(!end) e=an.mk(T.lf,op).multiply(T.inv).elements;
   for(const r of T.recs){const a=r.arr,ix=r.ix,f=r.fin,m=ix.length;
@@ -32351,8 +32351,9 @@ window.__casaAnim=CANIM;
   floor:SV('<path d="M3.5 18.5l4-11h9l4 11z"/><path d="M12 7.5v11M6.300 11h11.400M5 14.600h14" stroke-width="1.300"/>'),
   finrnd:SV('<path d="M3.5 18.5l4-11h9l4 11z"/><path d="M6.3 11h11.4M5 14.6h14" stroke-width="1.3"/><path d="M18 2.8l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="currentColor" stroke-width="1"/>'),
   paint:SV('<rect x="3.500" y="4" width="13" height="5" rx="1.400"/><path d="M16.500 6.500H19.500V11.500H12V14"/><rect x="10.500" y="14" width="3" height="6.500" rx="1.200"/>'),
+  cut0:SV('<path d="M4 5h3.500v14.500H4zM10.250 5h3.500v14.500h-3.500zM16.500 5H20v14.500h-3.500z" fill="currentColor" fill-opacity=".3" stroke-width="1.400"/><path d="M2.500 19.500h19" stroke-width="1.100"/>'),
   cut1:SV('<path d="M4 13h4v6.5H4zM16 13h4v6.5h-4z" fill="currentColor" fill-opacity=".3"/><path d="M4 13V5h4v8M16 13V5h4v8" stroke-dasharray="1.8 1.8" stroke-width="1.1"/><path d="M2 13h20" stroke-width="1.5"/><path d="M2.5 19.5h19" stroke-width="1.1"/>'),
-  cut2:SV('<path d="M10 14h3.5v5.5H10z" fill="currentColor" fill-opacity=".3"/><path d="M10 14V7.5h3.5V14" stroke-dasharray="1.6 1.6" stroke-width="1"/><path d="M17.5 5H21v14.5h-3.5z" fill="currentColor" fill-opacity=".3"/><path d="M2 11.2s1.4-2.4 3.4-2.4 3.4 2.4 3.4 2.4-1.4 2.4-3.4 2.4S2 11.2 2 11.2z" stroke-width="1.3"/><circle cx="5.4" cy="11.2" r="1" fill="currentColor" stroke="none"/><path d="M9 10.6l8.3-2.4" stroke-width="1.1" stroke-dasharray="1.4 1.4"/><path d="M2.5 19.5h19" stroke-width="1.1"/>'),
+  cut2:SV('<path d="M4 13h3.500v6.500H4zM10.500 13H14v6.500h-3.500z" fill="currentColor" fill-opacity=".3"/><path d="M4 13V5h3.500v8M10.500 13V5H14v8" stroke-dasharray="1.800 1.800" stroke-width="1.100"/><path d="M17 5h3.500v14.500H17z" fill="currentColor" fill-opacity=".3" stroke-width="1.400"/><path d="M2 13h13.500" stroke-width="1.500"/><path d="M2.500 19.500h19" stroke-width="1.100"/>'),
   names:SV('<path d="M4 6.5h16M4 6.5v2M20 6.5v2M12 6.5v12M9 18.5h6" stroke-width="2"/>')};
  const sw=k=>{const s=CASA.FST[k];return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="'+s.wood+'" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="'+s.fab+'"/><circle cx="12" cy="12" r="3.1" fill="'+s.acc+'" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></svg>';};
  Object.assign(L,{t_interior:['Interiorismo','Interiorisme','Interior design'],cc_interior:['Interiorismo','Interiorisme','Interiors'],
@@ -32381,7 +32382,7 @@ window.__casaAnim=CANIM;
   ifin_tt_nopaint:['<b>Sin pintura</b><br>Deja las paredes sin color.','<b>Sense pintura</b><br>Deixa les parets sense color.','<b>No paint</b><br>Leaves the walls uncoloured.'],
   ifin_tt_same:['<b>Como la casa</b><br>Quita el color propio de esta estancia: vuelve a ir como el resto.','<b>Com la casa</b><br>Lleva el color propi d\'esta estança: torna a anar com la resta.','<b>Same as house</b><br>Removes this room\'s own colour: it goes back to matching the rest.'],
   ifin_t_fl:['Pavimento: {n}','Paviment: {n}','Flooring: {n}'],ifin_t_pt:['{r}: {n}','{r}: {n}','{r}: {n}'],
-  int_tt_cut1:['<b>Cortar los muros</b><br>Deja todos los muros de la planta a media altura para ver el interior desde cualquier lado. Todos, sin excepción. Otra vez: muros enteros.','<b>Tallar els murs</b><br>Deixa tots els murs de la planta a mitja altura per a veure l\'interior des de qualsevol costat. Tots, sense excepció. Una altra vegada: murs sencers.','<b>Cut the walls</b><br>Leaves every wall of the floor at half height to see inside from any side. All of them, no exceptions. Again: full walls.'],
+  int_tt_cut0:['<b>Muros completos</b><br>Los muros enteros, a toda su altura, como quedará la casa.','<b>Murs complets</b><br>Els murs sencers, a tota la seua altura, com quedarà la casa.','<b>Full walls</b><br>Walls at full height, as the house will be.'],int_tt_cut1:['<b>Cortar los muros</b><br>Deja todos los muros de la planta a media altura para ver el interior desde cualquier lado. Todos, sin excepción.','<b>Tallar els murs</b><br>Deixa tots els murs de la planta a mitja altura per a veure l\'interior des de qualsevol costat. Tots, sense excepció.','<b>Cut the walls</b><br>Leaves every wall of the floor at half height to see inside from any side. All of them, no exceptions.'],
   int_tt_cut2:['<b>Cortar según la vista</b><br>Solo se cortan los muros que tapan el interior desde donde miras; los del fondo se quedan enteros. Al girar la vista, cambian solos. Aquí el tramo con muebles altos o espejos colgados se queda alto.','<b>Tallar segons la vista</b><br>Només es tallen els murs que tapen l\'interior des d\'on mires; els del fons es queden sencers. En girar la vista, canvien sols. Ací el tram amb mobles alts o espills penjats es queda alt.','<b>Cut by view</b><br>Only the walls hiding the inside from where you look are cut; the ones at the back stay full. They change by themselves as you turn the view. Here the stretch with wall cabinets or hung mirrors stays tall.'],
   int_tt_names:['<b>Nombres</b><br>Enseña u oculta el nombre de cada dependencia.','<b>Noms</b><br>Mostra o amaga el nom de cada dependència.','<b>Names</b><br>Shows or hides the name of each room.'],
   int_tt_walk:['<b>Pasear</b><br>Entra a caminar por la casa amueblada.','<b>Passejar</b><br>Entra a caminar per la casa moblada.','<b>Walk</b><br>Walk through the furnished house.'],
@@ -32434,7 +32435,7 @@ window.__casaAnim=CANIM;
      /* a qué da cada cara: se mira en varios puntos del muro, porque justo en el medio puede morir un tabique */
      let iA=false,iB=false;for(const k of [0.5,0.3,0.7,0.15,0.85,0.4,0.6]){if(!iA&&inn(k,1)) iA=true;if(!iB&&inn(k,-1)) iB=true;if(iA&&iB) break;}
      if(iA&&iB){out.push(i);return;}if(!iA&&!iB) return;const sg=iA?-1:1,P0=MX.ap(M,new V3(m[0],m[1],z)),P1=MX.ap(M,new V3(m[0]+n[0]*sg*1000,m[1]+n[1]*sg*1000,z)),no=P1.sub(P0).normalize(),tc=ortho?vd.clone().multiplyScalar(-1):cam.position.clone().sub(P0).normalize();if(no.dot(tc)>0.08) out.push(i);});}catch(e){console.warn(e);}return out;},
-  setCut(m){this.cut=this.cut===m?0:m;S.intCut=this.cut;try{saveS();}catch(e){}this._ck='';this.viewSet();},
+  setCut(m){this.cut=m;S.intCut=this.cut;try{saveS();}catch(e){}this._ck='';this.viewSet();},
   /* con el corte según la vista: cuando la cámara se para, se mira si han cambiado los muros que tapan */
   cutTick(){if(this.cut!==2||this.drag||this.orig||!this.cur()) return;try{const cam=Nav.camera,p=cam.position,v=new V3();cam.getWorldDirection(v);const k=[Math.round(p.x/20),Math.round(p.y/20),Math.round(p.z/20),Math.round(v.x*200),Math.round(v.y*200),Math.round(v.z*200),this.lvl].join(',');if(k!==this._ck){this._ck=k;this._ct=0;return;}if(this._ct<0) return;if(++this._ct<2) return;this._ct=-1;const cs=this.cutSet().join(',');if(cs!==this._cs) this.viewSet();}catch(e){console.warn(e);}},
   viewOut(){const v=this._v0;this._v0=null;if(!v) return;const m=App.model,d=m.defs.get(v.did),ins=m.ins.get(v.iid);if(!d||!d.casa||!ins) return;this.did=v.did;this.iid=v.iid;this.lvl=0;this._vk=null;this.setVis(v.V?{...CASA.ALL,...v.V}:{...CASA.ALL});},
@@ -32574,7 +32575,7 @@ window.__casaAnim=CANIM;
  const roomSel=()=>{const c=T.cur();if(!c||!T.room) return null;return T.rooms().find(r=>r.f===T.room.f&&casaPip(T.room.p,r.h))||null;};
  const render=()=>{const c=T.cur(),it=selIt(),rm=roomSel(),hasUp=!!(c&&c.F.up&&c.F.up.on),st=(c&&c.F.fst)||'nor',any=!!(c&&c.F.fu&&c.F.fu.length),grip=`<div class="grip" data-tip-text="${esc(t('casa_tt_grip'))}">${I.grip}</div>`;
   const r1=G(t('ig_main'),Bt('sel',I.sel,tipK(t('int_tt_sel'),'S'),T.mode==='sel',!c)+Bt('cat',I.cat,tipK(t('int_tt_cat'),'C'),T.catOpen||T.mode==='place',!c)+Bt('dup',I.dup,tipK(t('int_tt_dup'),'D'),false,!it)+Bt('del',I.del,tipK(t('int_tt_del'),'Supr'),false,!it))+SEP
-   +G(t('ig_view'),Bt('plan',I.plan,tipK(t('int_tt_plan'),'L'),!!T.pv,!c)+Bt('cut1',I.cut1,tipK(t('int_tt_cut1'),'K'),T.cut===1,!c)+Bt('cut2',I.cut2,tipK(t('int_tt_cut2'),'J'),T.cut===2,!c)+Bt('names',I.names,tipK(t('int_tt_names'),'H'),!T.nmOff,!c))+SEP
+   +G(t('ig_view'),Bt('plan',I.plan,tipK(t('int_tt_plan'),'L'),!!T.pv,!c)+Bt('cut0',I.cut0,t('int_tt_cut0'),!T.cut,!c)+Bt('cut1',I.cut1,tipK(t('int_tt_cut1'),'K'),T.cut===1,!c)+Bt('cut2',I.cut2,tipK(t('int_tt_cut2'),'J'),T.cut===2,!c)+Bt('names',I.names,tipK(t('int_tt_names'),'H'),!T.nmOff,!c))+SEP
    +G(t('ig_floor'),Bt('lv0',I.lv0,tipK(t('int_tt_lv0'),t('k_pgdn')),!!c&&!T.lvl,!c)+Bt('lv1',I.lv1,tipK(t('int_tt_lv1'),t('k_pgup')),!!T.lvl,!hasUp))+SEP
    +G(t('ig_auto'),Bt('all',I.all,tipK(t('int_tt_all'),'A'),false,!c)+Bt('room',I.room,tipK(t('int_tt_room'),'E'),false,!c||!T.scope())+Bt('empty',I.empty,tipK(t('int_tt_empty'),'V'),false,!any))+SEP
    +G(t('ig_style'),CASA.FSL.map(k=>Bt('st:'+k,sw(k),'<b>'+t('ist_'+k)+'</b>',k===st,!c,'sw')).join(''))+SEP
@@ -32588,7 +32589,7 @@ window.__casaAnim=CANIM;
  const act=a=>{if(a==='ok'){T.enter();return;}if(a==='esc'){if(T.busy()){T.start();try{setHint();}catch(x){}}else setTool('select');return;}
   if(a==='sel'){T.key('s');return;}if(a==='cat'){T.catOpen=!T.catOpen;if(T.catOpen) T.finOpen=false;if(!T.catOpen&&T.mode==='place') T.key('s');return;}if(a==='dup'){T.dup();return;}if(a==='del'){T.del();return;}if(a==='lv0'){T.setLvl(0);return;}if(a==='lv1'){T.setLvl(1);return;}
   if(a==='all'){T.auto('all',true);return;}if(a==='room'){T.auto('room',true);return;}if(a==='alt'){T.key('n');return;}if(a==='empty'){T.empty();return;}if(a.startsWith('st:')){T.setStyle(a.slice(3));return;}
-  if(a==='plan'){T.planta();return;}if(a==='cut1'){T.setCut(1);return;}if(a==='cut2'){T.setCut(2);return;}if(a==='names'){T.nmOff=!T.nmOff;return;}if(a==='walk'){setTool('walk');return;}if(a==='rot'){T.rot(1);return;}if(a==='rotb'){T.rot(-1);return;}if(a==='flip'){T.flip();return;}if(a==='model'){T.model();return;}
+  if(a==='plan'){T.planta();return;}if(a==='cut0'){T.setCut(0);return;}if(a==='cut1'){T.setCut(1);return;}if(a==='cut2'){T.setCut(2);return;}if(a==='names'){T.nmOff=!T.nmOff;return;}if(a==='walk'){setTool('walk');return;}if(a==='rot'){T.rot(1);return;}if(a==='rotb'){T.rot(-1);return;}if(a==='flip'){T.flip();return;}if(a==='model'){T.model();return;}
   if(a==='finrnd'){T.finAuto();return;}if(a==='floor'){T.finTog('fl');return;}if(a==='paint'){T.finTog('pt');return;}if(a==='finx'){T.finOpen=false;return;}if(a.startsWith('ft:')){T.finTab=a.slice(3)==='pt'?'pt':'fl';return;}if(a==='flr'){T.floorRnd();return;}if(a.startsWith('fl:')){T.setFloor(a.slice(3));return;}if(a==='pcs'){T.paintSame();return;}if(a.startsWith('pc:')){T.setPaint(a.slice(3));return;}
   if(a.startsWith('use:')){T.setUse(a.slice(4));return;}if(a.startsWith('cg:')){T.cat=a.slice(3);return;}if(a.startsWith('ci:')){T.pickCat(a.slice(3));return;}if(a==='catx'){T.catOpen=false;return;}if(a==='galmore'){galMore();return;}};
  window.__intAct=a=>{try{act(a);}catch(x){console.warn(x);}sig='';dsig='';try{tick();}catch(x){}try{D();}catch(x){}};
