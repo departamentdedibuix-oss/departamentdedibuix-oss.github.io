@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.27-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.28-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.27 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.28 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.27', APP='infoGEOMETRIA3D';
+const VERSION='0.186.28', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -30095,7 +30095,7 @@ function casaStruct(R,PL,placed,extra,RG,HOL){const st=R.st||{},SX=R.sx||[],ps=s
  const dirOf=(a,b)=>{const dx=N[b][0]-N[a][0],dy=N[b][1]-N[a][1],l=Math.hypot(dx,dy)||1;return [dx/l,dy/l];};
  const isP=n=>{const A=adj[n];if(!A.length) return false;if(A.length!==2) return true;const d1=dirOf(n,A[0].o),d2=dirOf(n,A[1].o);return Math.abs(d1[0]*d2[1]-d1[1]*d2[0])>0.05||d1[0]*d2[0]+d1[1]*d2[1]>0;};
  const pn=new Set();N.forEach((p,n)=>{if(isP(n)) pn.add(n);});
- const GRD=ax=>{const v=[];W.forEach((w,i)=>{if(w.k==='par'||!PL.WI[i]||!PL.WI[i].ok||(w.k==='tab'&&st.ni)) return;for(const n of [w.a,w.b]) v.push(N[n][ax]);});v.sort((a,b)=>a-b);const u=[];for(const x of v) if(!u.length||x-u[u.length-1]>ps*3) u.push(x);const o=[];for(let j=0;j<u.length;j++){o.push(u[j]);if(j<u.length-1){const g=u[j+1]-u[j],k=Math.ceil((g-1)/span);for(let i=1;i<k;i++) o.push(u[j]+g*i/k);}}return o;},GX=GRD(0),GY=GRD(1);
+ const GRD=ax=>{const v=[];W.forEach((w,i)=>{if(w.k==='par'||!PL.WI[i]||!PL.WI[i].ok||(w.k==='tab'&&st.ni)) return;for(const n of [w.a,w.b]) v.push(N[n][ax]);});v.sort((a,b)=>a-b);const u=[];for(const x of v) if(!u.length||x-u[u.length-1]>1200) u.push(x);const o=[];for(let j=0;j<u.length;j++){o.push(u[j]);if(j<u.length-1){const g=u[j+1]-u[j],k=Math.ceil((g-1)/span);for(let i=1;i<k;i++) o.push(u[j]+g*i/k);}}return o;},GX=GRD(0),GY=GRD(1);
  for(const n of pn) pil.push({p:[N[n][0],N[n][1]],d:dirOf(n,adj[n][0].o),per:1,c:1});
  const seen=new Set();
  for(const n of pn) for(const s0 of adj[n]){if(seen.has(s0.i)) continue;const ch=[];let cur=n,e=s0,g=0;while(g++<500){seen.add(e.i);ch.push({w:e.i,from:cur,to:e.o});cur=e.o;if(pn.has(cur)) break;const nx=adj[cur].find(x=>x.i!==e.i);if(!nx) break;e=nx;}
@@ -30105,7 +30105,7 @@ function casaStruct(R,PL,placed,extra,RG,HOL){const st=R.st||{},SX=R.sx||[],ps=s
    for(let u of US){const sg=segs.find(q=>u>=q.u0&&u<=q.u0+q.l)||segs[0],fw=sg.from===W[sg.w].a;let wu=fw?u-sg.u0:sg.l-(u-sg.u0);
     /* un pilar no puede caer en mitad de una puerta o una ventana: se corre a su borde */
     for(const o of placed){if(o.w!==sg.w) continue;const m=o.wd/2+ps/2+60;if(Math.abs(wu-o.s)<m){const c1=o.s-m,c2=o.s+m;wu=Math.abs(wu-c1)<=Math.abs(wu-c2)?c1:c2;}}
-    u=sg.u0+(fw?wu:sg.l-wu);if(u<ps*1.5||u>L-ps*1.5) continue;pts.push(u);}
+    u=sg.u0+(fw?wu:sg.l-wu);if(u<1000||u>L-1000) continue;{const P1=at(u);if(pil.some(z=>Math.hypot(z.p[0]-P1[0],z.p[1]-P1[1])<1000)) continue;}if(pts.some(x=>Math.abs(x-u)<1000)) continue;pts.push(u);}
    pts.sort((a,b)=>a-b);for(let j=1;j<pts.length-1;j++) pil.push({p:at(pts[j]),d,per:1});
    for(let j=0;j<pts.length-1;j++) if(pts[j+1]-pts[j]>ps+50) vig.push([at(pts[j]+ps/2),at(pts[j+1]-ps/2)]);}
  const regs=(RG||casaRegions(PL.loops)).filter(o=>o.h.length),slab=regs.map(o=>o.l);
@@ -30120,7 +30120,7 @@ function casaStruct(R,PL,placed,extra,RG,HOL){const st=R.st||{},SX=R.sx||[],ps=s
   /* tabiques: mandan ellos */const TB=st.ni?[]:W.map((w,i)=>({w,i})).filter(o=>o.w.k==='tab'&&PL.WI[o.i]&&PL.WI[o.i].ok);
   if(TB.length){const tadj=new Map(),ad=(a,b,i)=>{if(!tadj.has(a)) tadj.set(a,[]);tadj.get(a).push({o:b,i});};for(const o of TB){ad(o.w.a,o.w.b,o.i);ad(o.w.b,o.w.a,o.i);}
    const tp=n=>{const A=tadj.get(n)||[];if(A.length!==2) return true;const d1=dirOf(n,A[0].o),d2=dirOf(n,A[1].o);return Math.abs(d1[0]*d2[1]-d1[1]*d2[0])>0.05||d1[0]*d2[0]+d1[1]*d2[1]>0;},TN=new Set();for(const n of tadj.keys()) if(tp(n)) TN.add(n);
-   const nodeP=new Map();for(const n of TN){const p=N[n],q=pil.find(z=>Math.hypot(z.p[0]-p[0],z.p[1]-p[1])<ps*2.4);if(q){nodeP.set(n,q.p);continue;}if(inOp0(p)) continue;const onExt=!inside(p,ps);const d=dirOf(n,tadj.get(n)[0].o);const P2=[p[0],p[1]];pil.push({p:P2,d,per:onExt?1:0,tb:1});nodeP.set(n,P2);}
+   const nodeP=new Map();for(const n of TN){const p=N[n],q=pil.find(z=>Math.hypot(z.p[0]-p[0],z.p[1]-p[1])<ps*2.4);if(q){nodeP.set(n,q.p);continue;}if(pil.some(z=>Math.hypot(z.p[0]-p[0],z.p[1]-p[1])<1000)){nodeP.set(n,[p[0],p[1]]);continue;}if(inOp0(p)) continue;const onExt=!inside(p,ps);const d=dirOf(n,tadj.get(n)[0].o);const P2=[p[0],p[1]];pil.push({p:P2,d,per:onExt?1:0,tb:1});nodeP.set(n,P2);}
    /* vigas sobre los tabiques, de pilar a pilar */const tseen=new Set();for(const n of TN) for(const s0 of tadj.get(n)){if(tseen.has(s0.i)) continue;let cur=n,e=s0,g=0;while(g++<500){tseen.add(e.i);cur=e.o;if(TN.has(cur)) break;const nx=(tadj.get(cur)||[]).find(x=>x.i!==e.i);if(!nx) break;e=nx;}
     const a=nodeP.get(n),b=nodeP.get(cur);if(!a||!b) continue;const l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<ps+100) continue;const d=[(b[0]-a[0])/l,(b[1]-a[1])/l];vig.push([[a[0]+d[0]*ps/2,a[1]+d[1]*ps/2],[b[0]-d[0]*ps/2,b[1]-d[1]*ps/2],1]);}}
   const clus=v=>{v.sort((a,b)=>a-b);const out=[];for(const x of v) if(!out.length||x-out[out.length-1]>250) out.push(x);return out;};
@@ -30148,6 +30148,17 @@ function casaStruct(R,PL,placed,extra,RG,HOL){const st=R.st||{},SX=R.sx||[],ps=s
   /* todo atado: cada pilar interior lleva viga en las dos direcciones hasta el muro de enfrente (pórticos que llegan al perímetro) */
   if(!st.ni){const goes=(q,d)=>vig.some(z=>{for(const [e0,e1] of [[z[0],z[1]],[z[1],z[0]]]){if(Math.hypot(e0[0]-q.p[0],e0[1]-q.p[1])<ps*1.2){const l=Math.hypot(e1[0]-e0[0],e1[1]-e0[1])||1;if(((e1[0]-e0[0])*d[0]+(e1[1]-e0[1])*d[1])/l>0.95) return true;}}return false;});
    for(const q of pil.slice()){if(q.per||q.c) continue;for(const d of DIRS){if(goes(q,d)) continue;const st0=[q.p[0]+d[0]*ps,q.p[1]+d[1]*ps];if(!inside(st0,10)) continue;const tl=castE(q.p,d);if(tl>1e8||tl<ps+100) continue;if(holeHit(q.p,d,tl)) continue;pushLine(q.p,d,tl);}}}}
+ /* repaso final: una viga que no va sobre un muro y que va pegada (a menos de 1,30 m) y en paralelo a otra se quita; si va en la misma línea que otra, se queda solo el trozo que falta */
+ {const WS=[];W.forEach((w,i)=>{if(w.k!=='par'&&PL.WI[i]&&PL.WI[i].ok&&!(w.k==='tab'&&st.ni)) WS.push([N[w.a],N[w.b]]);});const ds=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1,tt=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l2));return Math.hypot(p[0]-a[0]-dx*tt,p[1]-a[1]-dy*tt);};
+  const onW=v=>WS.some(q=>ds(v[0],q[0],q[1])<220&&ds(v[1],q[0],q[1])<220),L2=v=>Math.hypot(v[1][0]-v[0][0],v[1][1]-v[0][1]);
+  const keep=vig.filter(onW),free=vig.filter(v=>!onW(v)).sort((a,b)=>L2(b)-L2(a));
+  for(const v of free){const l=L2(v);if(l<ps) continue;const ux=(v[1][0]-v[0][0])/l,uy=(v[1][1]-v[0][1])/l;let iv=[[0,l]],drop=false;
+   for(const z of keep){const zl=L2(z);if(zl<1) continue;const zx=(z[1][0]-z[0][0])/zl,zy=(z[1][1]-z[0][1])/zl;if(Math.abs(ux*zy-uy*zx)>0.05) continue;const off=Math.abs(-(z[0][0]-v[0][0])*uy+(z[0][1]-v[0][1])*ux);if(off>1300) continue;
+    let t0=(z[0][0]-v[0][0])*ux+(z[0][1]-v[0][1])*uy,t1=(z[1][0]-v[0][0])*ux+(z[1][1]-v[0][1])*uy;if(t0>t1){const x=t0;t0=t1;t1=x;}
+    if(off>150){if(Math.min(t1,l)-Math.max(t0,0)>Math.min(600,l*0.5)){drop=true;break;}continue;}
+    const n2=[];for(const [a,b] of iv){if(t1<=a||t0>=b){n2.push([a,b]);continue;}if(t0>a) n2.push([a,t0]);if(t1<b) n2.push([t1,b]);}iv=n2;}
+   if(drop) continue;for(const [a,b] of iv){if(b-a<ps*2) continue;keep.push([[v[0][0]+ux*a,v[0][1]+uy*a],[v[0][0]+ux*b,v[0][1]+uy*b],v[2]]);}}
+  vig.length=0;vig.push(...keep);}
  return {st:{ps,vh:st.vh||300,fh:st.fh||250,sp:span},pil,vig,slab};}
 /* cambios a mano sobre la estructura automática: pilares borrados (con sus vigas) y movidos en paralelo a los muros */
 function casaPilOv(S,R,lv){const o=R&&R.pov;if(!S||!o) return S;const ps=S.st.ps,nr=(a,b,t)=>Math.hypot(a[0]-b[0],a[1]-b[1])<t;
@@ -33123,7 +33134,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     if(!NP){let vx=p[0]-P0[0],vy=p[1]-P0[1];const L=Math.hypot(vx,vy);
      /* las mismas direcciones que con un nudo: rojo (X), verde (Y) y la de los muros que salen de él */
      const dirs=[[1,0,'x'],[0,1,'y']];for(const w of dg.R0.W){if(w.a!==dg.h.i&&w.b!==dg.h.i) continue;const o=dg.R0.N[w.a===dg.h.i?w.b:w.a],ox=o[0]-P0[0],oy=o[1]-P0[1],ol=Math.hypot(ox,oy)||1;if(Math.abs(ox/ol)>0.999||Math.abs(oy/ol)>0.999) continue;dirs.push([ox/ol,oy/ol,'w']);}
-     let best=null,bdist=9/k;if(!e.altKey) for(const d of dirs){const tt=vx*d[0]+vy*d[1],off=Math.abs(-vx*d[1]+vy*d[0]);if(off<bdist&&L*k>10){bdist=off;best=[d,tt];}}
+     /* imán más fuerte: se engancha si el cursor está a menos de 12° de la dirección o a menos de 28 píxeles de su línea */let best=null,bsc=1e9;if(!e.altKey) for(const d of dirs){const tt=vx*d[0]+vy*d[1],off=Math.abs(-vx*d[1]+vy*d[0]),lim=Math.max(28/k,Math.abs(tt)*0.2126);if(off<lim&&L*k>8){const sc=off/lim;if(sc<bsc){bsc=sc;best=[d,tt];}}}
      if(best){const [d,tt]=best,t2=Math.round(tt/g)*g;NP=[P0[0]+d[0]*t2,P0[1]+d[1]*t2];if(d[2]==='x') sn.gy=P0.slice();else if(d[2]==='y') sn.gx=P0.slice();else sn.gw=[P0.slice(),d];}
      else NP=[P0[0]+Math.round(vx/g)*g,P0[1]+Math.round(vy/g)*g];}
     sn.p=NP;const dx=NP[0]-P0[0],dy=NP[1]-P0[1],R=casaClone(dg.R0);for(const i of dg.ids){const q=dg.R0.N[i];R.N[i]=[q[0]+dx,q[1]+dy];}this.sn=sn;const mk=(sn.gx?1:0)+(sn.gy?2:0)+(sn.gw?4:0)+(sn.node!=null?8:0);if(mk&&mk!==dg.mk){try{sndMag([329.63,392]);}catch(x){}}dg.mk=mk;dg.R=R;this.live(R);return;}
