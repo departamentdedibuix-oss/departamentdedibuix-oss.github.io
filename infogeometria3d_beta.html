@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.22-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.23-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.22 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.23 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.22', APP='infoGEOMETRIA3D';
+const VERSION='0.186.23', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -30111,17 +30111,31 @@ function casaStruct(R,PL,placed,extra,RG,HOL){const st=R.st||{},SX=R.sx||[],ps=s
   const ext=[];W.forEach((w,i)=>{if(w.k!=='tab'&&w.k!=='par'&&PL.WI[i]&&PL.WI[i].ok) ext.push([N[w.a],N[w.b]]);});
   const dseg=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1,tt=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l2));return Math.hypot(p[0]-a[0]-dx*tt,p[1]-a[1]-dy*tt);};
   const inside=(p,mg)=>regs.some(o=>pipl(p,o.l))&&ext.every(q=>dseg(p,q[0],q[1])>mg);
+  const inOp0=e=>placed.some(o=>{const w=W[o.w],a=N[w.a],d=PL.WI[o.w].d,u=(e[0]-a[0])*d[0]+(e[1]-a[1])*d[1],v=Math.abs(-(e[0]-a[0])*d[1]+(e[1]-a[1])*d[0]);return v<w.t/2+ps/2&&Math.abs(u-o.s)<o.wd/2+ps/2+60;});
   /* pilares de la planta alta que no caen cerca de uno de la baja: bajan hasta el suelo (salvo en mitad de un hueco) */
   for(const e of (st.ni?[]:extra)||[]){if(!regs.some(o=>pipl(e,o.l))) continue;if(pil.some(q=>Math.hypot(q.p[0]-e[0],q.p[1]-e[1])<1800)) continue;
    if(placed.some(o=>{const w=W[o.w],a=N[w.a],d=PL.WI[o.w].d,u=(e[0]-a[0])*d[0]+(e[1]-a[1])*d[1],v=Math.abs(-(e[0]-a[0])*d[1]+(e[1]-a[1])*d[0]);return v<w.t/2+ps/2&&Math.abs(u-o.s)<o.wd/2+ps/2+60;})) continue;pil.push({p:[e[0],e[1]],d:[1,0],per:0,ap:1});}
+  /* tabiques: mandan ellos */const TB=st.ni?[]:W.map((w,i)=>({w,i})).filter(o=>o.w.k==='tab'&&PL.WI[o.i]&&PL.WI[o.i].ok);
+  if(TB.length){const tadj=new Map(),ad=(a,b,i)=>{if(!tadj.has(a)) tadj.set(a,[]);tadj.get(a).push({o:b,i});};for(const o of TB){ad(o.w.a,o.w.b,o.i);ad(o.w.b,o.w.a,o.i);}
+   const tp=n=>{const A=tadj.get(n)||[];if(A.length!==2) return true;const d1=dirOf(n,A[0].o),d2=dirOf(n,A[1].o);return Math.abs(d1[0]*d2[1]-d1[1]*d2[0])>0.05||d1[0]*d2[0]+d1[1]*d2[1]>0;},TN=new Set();for(const n of tadj.keys()) if(tp(n)) TN.add(n);
+   const nodeP=new Map();for(const n of TN){const p=N[n],q=pil.find(z=>Math.hypot(z.p[0]-p[0],z.p[1]-p[1])<ps*2.4);if(q){nodeP.set(n,q.p);continue;}if(inOp0(p)) continue;const onExt=!inside(p,ps);const d=dirOf(n,tadj.get(n)[0].o);const P2=[p[0],p[1]];pil.push({p:P2,d,per:onExt?1:0,tb:1});nodeP.set(n,P2);}
+   /* vigas sobre los tabiques, de pilar a pilar */const tseen=new Set();for(const n of TN) for(const s0 of tadj.get(n)){if(tseen.has(s0.i)) continue;let cur=n,e=s0,g=0;while(g++<500){tseen.add(e.i);cur=e.o;if(TN.has(cur)) break;const nx=(tadj.get(cur)||[]).find(x=>x.i!==e.i);if(!nx) break;e=nx;}
+    const a=nodeP.get(n),b=nodeP.get(cur);if(!a||!b) continue;const l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<ps+100) continue;const d=[(b[0]-a[0])/l,(b[1]-a[1])/l];vig.push([[a[0]+d[0]*ps/2,a[1]+d[1]*ps/2],[b[0]-d[0]*ps/2,b[1]-d[1]*ps/2],1]);}}
   const clus=v=>{v.sort((a,b)=>a-b);const out=[];for(const x of v) if(!out.length||x-out[out.length-1]>250) out.push(x);return out;};
   const lines=ax=>{const out=[];for(const q of [...pil.filter(q=>q.c),...pil.filter(q=>!q.c)]){const v=q.p[ax];if(!out.some(x=>Math.abs(x-v)<30)) out.push(v);}return out;},xs=lines(0),ys=lines(1);
   /* pilares interiores: donde se cruzan las líneas de los pilares del perímetro */
   const inOp=e=>placed.some(o=>{const w=W[o.w],a=N[w.a],d=PL.WI[o.w].d,u=(e[0]-a[0])*d[0]+(e[1]-a[1])*d[1],v=Math.abs(-(e[0]-a[0])*d[1]+(e[1]-a[1])*d[0]);return v<w.t/2+ps/2&&Math.abs(u-o.s)<o.wd/2+ps/2+60;});
-  if(!st.ni) for(const x of xs) for(const y of ys){if(!inside([x,y],1200)) continue;if(pil.some(q=>Math.hypot(q.p[0]-x,q.p[1]-y)<2200)) continue;if(inOp([x,y])) continue;/* en una casa con ejes de estructura, los pilares de dentro solo van donde hay un muro que los esconda */if(SX.length&&!W.some(w=>w.k!=='par'&&dseg([x,y],N[w.a],N[w.b])<=60)) continue;pil.push({p:[x,y],d:[1,0],per:0});}
+  if(!st.ni&&!TB.length) for(const x of xs) for(const y of ys){if(!inside([x,y],1200)) continue;if(pil.some(q=>Math.hypot(q.p[0]-x,q.p[1]-y)<2200)) continue;if(inOp([x,y])) continue;/* en una casa con ejes de estructura, los pilares de dentro solo van donde hay un muro que los esconda */if(SX.length&&!W.some(w=>w.k!=='par'&&dseg([x,y],N[w.a],N[w.b])<=60)) continue;pil.push({p:[x,y],d:[1,0],per:0});}
   /* vigas interiores: entre pilares vecinos de una misma línea */
   const run=(ax,vals)=>{const o=1-ax;for(const v of vals){const L=pil.filter(q=>Math.abs(q.p[ax]-v)<30).sort((a,b)=>a.p[o]-b.p[o]);for(let j=0;j<L.length-1;j++){const a0=L[j].p,b0=L[j+1].p,a=ax?[a0[0],v]:[v,a0[1]],b=ax?[b0[0],v]:[v,b0[1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<ps+100||l>span*1.7) continue;if(!inside([(a[0]+b[0])/2,(a[1]+b[1])/2],400)) continue;if(HOL&&HOL.length){let hit=false;for(let u=0;u<=l&&!hit;u+=150){const p=[a[0]+(b[0]-a[0])*u/l,a[1]+(b[1]-a[1])*u/l];for(const h of HOL) if(pipl(p,h)){hit=true;break;}}if(hit) continue;}const d=[(b[0]-a[0])/l,(b[1]-a[1])/l];vig.push([[a[0]+d[0]*ps/2,a[1]+d[1]*ps/2],[b[0]-d[0]*ps/2,b[1]-d[1]*ps/2],1]);}}};
-  if(!st.ni){run(0,xs);run(1,ys);}}
+  if(!st.ni&&!TB.length){run(0,xs);run(1,ys);}
+  /* con tabiques: una estancia más grande que la luz máxima en las dos direcciones se resuelve con vigas de pilar a muro, en su dirección corta */
+  if(TB.length){const SG=[];W.forEach((w,i)=>{if(w.k!=='par'&&PL.WI[i]&&PL.WI[i].ok) SG.push([N[w.a],N[w.b]]);});
+   const cast=(p,d)=>{let best=1e9;for(const q of SG){const a=q[0],b=q[1],ex=b[0]-a[0],ey=b[1]-a[1],den=d[0]*ey-d[1]*ex;if(Math.abs(den)<1e-9) continue;const ax=a[0]-p[0],ay=a[1]-p[1],tt=(ax*ey-ay*ex)/den,uu=(ax*d[1]-ay*d[0])/den;if(tt>ps*0.6&&uu>=-0.001&&uu<=1.001&&tt<best) best=tt;}return best;};
+   const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];for(const q of pil.slice()){for(const d of DIRS){const st0=[q.p[0]+d[0]*ps,q.p[1]+d[1]*ps];if(!inside(st0,10)) continue;const tl=cast(q.p,d);if(tl>1e8||tl<ps+100) continue;
+    const m=[q.p[0]+d[0]*tl/2,q.p[1]+d[1]*tl/2],n=[-d[1],d[0]],w=cast(m,n)+cast(m,[-n[0],-n[1]]);if(!(tl>span&&w>span&&tl<=w+1)) continue;
+    const a=[q.p[0]+d[0]*ps/2,q.p[1]+d[1]*ps/2],b=[q.p[0]+d[0]*tl,q.p[1]+d[1]*tl];if(vig.some(z=>Math.hypot((z[0][0]+z[1][0])/2-(a[0]+b[0])/2,(z[0][1]+z[1][1])/2-(a[1]+b[1])/2)<400)) continue;
+    if(HOL&&HOL.length){let hit=false;for(let u=0;u<=tl&&!hit;u+=150){const pp=[q.p[0]+d[0]*u,q.p[1]+d[1]*u];for(const h of HOL) if(pipl(pp,h)){hit=true;break;}}if(hit) continue;}vig.push([a,b,1]);}}}}
  return {st:{ps,vh:st.vh||300,fh:st.fh||250,sp:span},pil,vig,slab};}
 /* cambios a mano sobre la estructura automática: pilares borrados (con sus vigas) y movidos en paralelo a los muros */
 function casaPilOv(S,R,lv){const o=R&&R.pov;if(!S||!o) return S;const ps=S.st.ps,nr=(a,b,t)=>Math.hypot(a[0]-b[0],a[1]-b[1])<t;
@@ -31938,7 +31952,7 @@ Tools.list.casa={vcbKey:'vcb_len',mode:'wall',did:null,iid:null,A:null,drag:null
     else if(o.T.k==='d'){const hs=(o.fl&1)?1:-1,sd=(o.fl&2)?-1:1;P.push({pts:[Q(u0+hs*o.wd*0.55,sd*(h+40)),Q(u1+hs*o.wd*0.55,sd*(h+40))],col,w:2.2});}
     else P.push({pts:[Q(u0,0),Q(u1,0)],col,w:1.2});}
    if(pp.ST&&this.ve().pil){const h=pp.ST.st.ps/2;for(const q of pp.ST.pil){const d=q.d,C=(a,b)=>Wp([q.p[0]+d[0]*a*h-d[1]*b*h,q.p[1]+d[1]*a*h+d[0]*b*h]),pS=!q.c&&sel&&sel.k==='p'&&Math.hypot(sel.p[0]-q.p[0],sel.p[1]-q.p[1])<5,pH=!q.c&&hot&&hot.k==='p'&&Math.hypot(hot.p[0]-q.p[0],hot.p[1]-q.p[1])<5;P.push({pts:[C(-1,-1),C(1,-1),C(1,1),C(-1,1)],closed:true,col:pS?WH:'#16181c',w:pS||pH?2.2:1.3,fill:pS?ACC:pH?HI:'rgba(255,255,255,.62)'});P.push({pts:[C(-1,-1),C(1,1)],col:'#16181c',w:1});P.push({pts:[C(1,-1),C(-1,1)],col:'#16181c',w:1});}}
-   const k=this.ppm(R.N[0]||[0,0]),r=5/k;R.N.forEach((p,i)=>{const on=is(sel,'n',i),hv=is(hot,'n',i),rr=r*(on||hv?1.35:1);P.push({pts:[Wp([p[0]-rr,p[1]-rr]),Wp([p[0]+rr,p[1]-rr]),Wp([p[0]+rr,p[1]+rr]),Wp([p[0]-rr,p[1]+rr])],closed:true,col:'#16181c',w:1.4,fill:on?WH:hv?HI:ACC});});
+   const k=this.ppm(R.N[0]||[0,0]),r=5/k;R.N.forEach((p,i)=>{const on=is(sel,'n',i),hv=is(hot,'n',i),rr=r*(on||hv?1.35:1);P.push({pts:[Wp([p[0]-rr,p[1]-rr]),Wp([p[0]+rr,p[1]-rr]),Wp([p[0]+rr,p[1]+rr]),Wp([p[0]-rr,p[1]+rr])],closed:true,col:'#16181c',w:on?2:1.4,fill:on?'#ffd21f':hv?HI:ACC});});
    if(this.drag&&this.drag.moved&&(this.drag.h.k==='w'||this.drag.h.k==='p')&&this.drag.dd!=null) measure=fmtL(Math.abs(this.drag.dd));
    if(this.drag&&this.drag.moved&&this.drag.h.k==='o'){const o=pp.placed.find(x=>x.idx===this.drag.h.i);if(o){measure=fmtL(o.s-o.wd/2);}}}
   if(this.drag&&this.drag.moved&&this.drag.h.sd==='a'&&this.drag.opv!=null) measure=Math.round(this.drag.opv*100)+' %';
@@ -33100,7 +33114,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    try{D();}catch(x){}return;}
   const dg=this.drag;if(dg&&dg.h.k==='nm'){this.drag=null;this.sn=null;if(dg.moved&&dg.R){const pts=dg.ids.map(i=>dg.R.N[i].slice());this.commit(dg.R);const c=this.cur();this.mset.clear();if(c) for(const p of pts){const i=this.nodeAt(c.R,p);if(i>=0) this.mset.add(i);}this._msk=key();}else{try{this.unlive();}catch(x){}}return;}
   return _up.call(this,e);};
- const _pv=C.preview;C.preview=function(){const pv=_pv.apply(this,arguments);try{if(this.mode!=='sel') this.mset.clear();sync();const c=this.cur();if(c&&this.mset.size&&pv&&pv.polys){for(const i of this.mset){const p=this.drag&&this.drag.h&&this.drag.h.k==='nm'&&this.drag.R?this.drag.R.N[i]:c.R.N[i];if(!p) continue;const r=8/this.ppm(p),Q=[[p[0]-r,p[1]-r],[p[0]+r,p[1]-r],[p[0]+r,p[1]+r],[p[0]-r,p[1]+r]].map(k=>this.W3(k,40));pv.polys.push({pts:Q,closed:true,col:'#ffffff',w:2.6,fill:'rgba(255,145,39,.95)'});}const dg=this.drag;if(dg&&dg.h&&dg.h.k==='nm'&&dg.moved&&dg.R){const a=dg.R0.N[dg.h.i],b=dg.R.N[dg.h.i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l>1){pv.measure=fmtL(l);if(pv.tags) pv.tags.push({p:this.W3([(a[0]+b[0])/2,(a[1]+b[1])/2]),txt:fmtL(l)});}}}}catch(e){console.warn(e);}return pv;};
+ const _pv=C.preview;C.preview=function(){const pv=_pv.apply(this,arguments);try{if(this.mode!=='sel') this.mset.clear();sync();const c=this.cur();if(c&&this.mset.size&&pv&&pv.polys){for(const i of this.mset){const p=this.drag&&this.drag.h&&this.drag.h.k==='nm'&&this.drag.R?this.drag.R.N[i]:c.R.N[i];if(!p) continue;const r=6.75/this.ppm(p),Q=[[p[0]-r,p[1]-r],[p[0]+r,p[1]-r],[p[0]+r,p[1]+r],[p[0]-r,p[1]+r]].map(k=>this.W3(k,40));pv.polys.push({pts:Q,closed:true,col:'#16181c',w:2,fill:'#ffd21f'});}const dg=this.drag;if(dg&&dg.h&&dg.h.k==='nm'&&dg.moved&&dg.R){const a=dg.R0.N[dg.h.i],b=dg.R.N[dg.h.i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l>1){pv.measure=fmtL(l);if(pv.tags) pv.tags.push({p:this.W3([(a[0]+b[0])/2,(a[1]+b[1])/2]),txt:fmtL(l)});}}}}catch(e){console.warn(e);}try{const dg=this.drag;if(pv&&this.mode==='sel'&&((this.hot&&this.hot.k==='n')||(dg&&dg.h&&(dg.h.k==='n'||dg.h.k==='nm')))) {pv.noInf=1;try{if(Inf.cur) Inf.cur.quiet=true;}catch(x){}}}catch(e){}return pv;};
  /* Esc con varios nudos elegidos: solo los suelta (no sale de la Casa) */
  const _busy=C.busy;C.busy=function(){const b=_busy.apply(this,arguments);if(!b&&this.mset.size&&App.tool==='casa'){this._msT=performance.now();return true;}return b;};
  const _start=C.start;C.start=function(){if(this._msT&&performance.now()-this._msT<60&&App.tool==='casa'){this._msT=0;this.mset.clear();try{snd();}catch(x){}return;}this._msT=0;this.mset.clear();return _start.apply(this,arguments);};
