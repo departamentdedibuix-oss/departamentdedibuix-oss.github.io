@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.37-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.38-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.37 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.38 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.37', APP='infoGEOMETRIA3D';
+const VERSION='0.186.38', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -14841,6 +14841,7 @@ function wlkExit(){WLK.on=false;WLK.keys.clear();WLK.drag=null;WLK.ml=false;WLK.
 function wlkLoop(now){if(!WLK.on) return;requestAnimationFrame(wlkLoop);let dt=Math.min(0.3,Math.max(0.001,(now-WLK.t)/1000));WLK.t=now;if(App.mode!=='edit'||App.tool!=='walk') return;/* con el dibujo lento no se va a cámara lenta: el tiempo real se reparte en pasos cortos */const n=Math.ceil(dt/0.05);for(let i=0;i<n;i++) wlkTick(dt/n,now);wlkEdge(dt);if(now-WLK.aimT>130){WLK.aimT=now;wlkAim();}if(WLK.dirty){WLK.dirty=false;PF.navT=performance.now();wlkApply();}}
 function wlkTick(dt,now){
  const K=WLK.keys,A=WLK.auto&&now<WLK.auto.t?WLK.auto.k:null,has=k=>K.has(k)||A===k;let ch=false;
+ if(WLK.pdx||WLK.pdy){const f=1-Math.exp(-dt*22),ax=(WLK.pdx||0)*f,ay=(WLK.pdy||0)*f;WLK.pdx-=ax;WLK.pdy-=ay;if(Math.abs(WLK.pdx)<1e-5) WLK.pdx=0;if(Math.abs(WLK.pdy)<1e-5) WLK.pdy=0;WLK.yaw-=ax;WLK.pitch=Math.max(-1.35,Math.min(1.35,WLK.pitch-ay));ch=true;}
  const turn=(has('ArrowLeft')?1:0)-(has('ArrowRight')?1:0);if(turn){WLK.yaw+=turn*1.9*dt;ch=true;}
  const fwd=(has('ArrowUp')||has('w')?1:0)-(has('ArrowDown')||has('s')?1:0),sid=(has('d')?1:0)-(has('a')?1:0),run=K.has('Shift'),sp=run?4200:1500;
  let mx=0,my=0;if(fwd||sid){const c=Math.cos(WLK.yaw),s=Math.sin(WLK.yaw);mx=c*fwd+s*sid;my=s*fwd-c*sid;const l=Math.hypot(mx,my);mx/=l;my/=l;}
@@ -14888,7 +14889,7 @@ addEventListener('pointermove',e=>{if(!WLK.on||App.tool!=='walk') return;
  if(!WLK.ml||(e.pointerType&&e.pointerType!=='mouse')) return;let dx=0,dy=0;
  if(WLK.lock){e.stopImmediatePropagation();dx=e.movementX||0;dy=e.movementY||0;}
  else{if(e.target!==cv){WLK.hov=null;return;}e.stopImmediatePropagation();const h=WLK.hov;WLK.hov={x:e.clientX,y:e.clientY};if(!h) return;dx=e.clientX-h.x;dy=e.clientY-h.y;}
- if(dx||dy){const k=WLK.lock?0.0025:0.0042,c=v=>Math.max(-260,Math.min(260,v));WLK.yaw-=c(dx)*k;WLK.pitch=Math.max(-1.35,Math.min(1.35,WLK.pitch-c(dy)*k));WLK.dirty=true;}},true);
+ if(dx||dy){const k=WLK.lock?0.0025:0.0042,c=v=>Math.max(-260,Math.min(260,v));WLK.pdx=(WLK.pdx||0)+c(dx)*k;WLK.pdy=(WLK.pdy||0)+c(dy)*k;}},true);
 cv.addEventListener('pointerleave',()=>{WLK.hov=null;});
 addEventListener('pointerup',e=>{if(!WLK.on) return;
  if(WLK.drag){e.stopImmediatePropagation();const dg=WLK.drag;WLK.drag=null;cv.style.cursor=wlkCur();if(dg.mv<5) wlkUse(e);return;}
@@ -30264,8 +30265,8 @@ function casaStairMag(LV,q,Hs){const st=casaStair(q,Hs),H=st.hole,WS=casaWallSeg
  if(!best.size) return null;let dx=0,dy=0;for(const o of best.values()){dx+=o.v[0];dy+=o.v[1];}return {p:[q.p[0]+dx,q.p[1]+dy],k:[...best.keys()].sort().join('')};}
 function casaStair(q,Hs){const ty=q.ty||'r',w=Math.max(700,Math.min(1500,+q.w||900)),n=Math.max(3,Math.round(Hs/175)),h=Hs/n,g=280,an=((q.a|0)&3)*Math.PI/2,ca=Math.cos(an),sa=Math.sin(an),X=(u,v)=>[q.p[0]+ca*u-sa*v,q.p[1]+sa*u+ca*v],X3=(u,v,z)=>{const k=X(u,v);return [k[0],k[1],z];},boxes=[],beams=[],sides=(q.fl|0)&3,rc=(u0,u1,v0,v1)=>[X(u0,v0),X(u1,v0),X(u1,v1),X(u0,v1)];
  const sol=[],rot=v=>[ca*v[0]-sa*v[1],sa*v[0]+ca*v[1]],slab=(o,d,l,pr,m)=>{let ar=0;for(let i=0;i<pr.length;i++){const p=pr[i],q2=pr[(i+1)%pr.length];ar+=p[0]*q2[1]-q2[0]*p[1];}if(ar<0) pr=pr.slice().reverse();const M=(a,z,s)=>X3(o[0]+d[0]*a+l[0]*s,o[1]+d[1]*a+l[1]*s,z),s0=pr.map(p=>M(p[0],p[1],0)),s1=pr.map(p=>M(p[0],p[1],w)),en=pr.map((p,i)=>{const q2=pr[(i+1)%pr.length],na=q2[1]-p[1],nz=-(q2[0]-p[0]),r=rot([d[0]*na,d[1]*na]);return [r[0],r[1],nz];}),nl=rot(l);sol.push({s0,s1,en,n0:[-nl[0],-nl[1],0],n1:[nl[0],nl[1],0],m});},flight=(o,d,l,nT,k)=>{const T=150*Math.hypot(g,h)/g,zb=a=>k*h-30+a*h/g-T,zl=k?k*h-h-30:0,pr=[],z0=zb(0);pr.push([0,Math.max(zl,z0)]);for(let i=0;i<nT;i++){const zt=(k+i+1)*h;pr.push([i*g,zt-30],[(i+1)*g,zt-30]);const A=[o[0]+d[0]*(i*g-25),o[1]+d[1]*(i*g-25)],B=[o[0]+d[0]*(i+1)*g,o[1]+d[1]*(i+1)*g],c=[X(A[0],A[1]),X(B[0],B[1]),X(B[0]+l[0]*w,B[1]+l[1]*w),X(A[0]+l[0]*w,A[1]+l[1]*w)];boxes.push({c,z0:zt-30,z1:zt,m:'wood'});}pr.push([nT*g,zb(nT*g)]);if(z0<zl) pr.push([(zl-zb(0))*g/h,zl]);if(nT>0) slab(o,d,l,pr,'conc');
-  [45,w-45].forEach((sv,si)=>{if(sides===3||(sides===1&&si)||(sides===2&&!si)) return;const P=al=>[o[0]+d[0]*al+l[0]*sv,o[1]+d[1]*al+l[1]*sv],zr=al=>(k+al/g+0.5)*h+900;for(let i=0;i<nT;i++){const al=(i+0.5)*g,p=P(al);beams.push([X3(p[0],p[1],(k+i+1)*h),X3(p[0],p[1],zr(al)),9,'rail']);}const a=P(0),b=P(nT*g);beams.push([X3(a[0],a[1],zr(0)),X3(b[0],b[1],zr(nT*g)),22,'wood']);});};
- const lrail=(pts,z)=>{if(sides===3||sides===2) return;const zr=z+900;for(let i=0;i<pts.length;i++){const a=X(pts[i][0],pts[i][1]);beams.push([X3(a[0],a[1],z),X3(a[0],a[1],zr),9,'rail']);if(i){const p0=pts[i-1],p1=pts[i],L=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]),m=Math.max(1,Math.round(L/250));for(let j=1;j<m;j++){const f=j/m,b=X(p0[0]+(p1[0]-p0[0])*f,p0[1]+(p1[1]-p0[1])*f);beams.push([X3(b[0],b[1],z),X3(b[0],b[1],zr),9,'rail']);}const b0=X(p0[0],p0[1]);beams.push([X3(b0[0],b0[1],zr),X3(a[0],a[1],zr),22,'wood']);}}};
+  [45,w-45].forEach((sv,si)=>{if(sides===3||(sides===1&&si)||(sides===2&&!si)) return;const P=al=>[o[0]+d[0]*al+l[0]*sv,o[1]+d[1]*al+l[1]*sv],zr=al=>(k+al/g+0.5)*h+900;for(let i=0;i<nT;i++){const al=(i+0.5)*g,p=P(al);beams.push([X3(p[0],p[1],(k+i+1)*h),X3(p[0],p[1],zr(al)),9,'rail','land']);}const a=P(0),b=P(nT*g);beams.push([X3(a[0],a[1],zr(0)),X3(b[0],b[1],zr(nT*g)),22,'wood','land']);});};
+ const lrail=(pts,z)=>{if(sides===3||sides===2) return;const zr=z+900;for(let i=0;i<pts.length;i++){const a=X(pts[i][0],pts[i][1]);beams.push([X3(a[0],a[1],z),X3(a[0],a[1],zr),9,'rail','land']);if(i){const p0=pts[i-1],p1=pts[i],L=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]),m=Math.max(1,Math.round(L/250));for(let j=1;j<m;j++){const f=j/m,b=X(p0[0]+(p1[0]-p0[0])*f,p0[1]+(p1[1]-p0[1])*f);beams.push([X3(b[0],b[1],z),X3(b[0],b[1],zr),9,'rail','land']);}const b0=X(p0[0],p0[1]);beams.push([X3(b0[0],b0[1],zr),X3(a[0],a[1],zr),22,'wood','land']);}}};
  const land=(u0,u1,v0,v1,z)=>{const c=rc(u0,u1,v0,v1);boxes.push({c,z0:z-h-30,z1:z-30,m:'conc'});boxes.push({c,z0:z-30,z1:z,m:'wood'});};
  let hole,arr;
  if(ty==='c'){const r=Math.max(750,Math.min(1200,w)),nT=n-1,da=Math.PI*1.9/nT,A0=-Math.PI/2,pt=(rad,a)=>X(r+rad*Math.cos(a),r+rad*Math.sin(a));
@@ -30289,7 +30290,7 @@ function casaLev(R){if(CASA._lk===R&&CASA._lv) return CASA._lv;
   for(const b of f1.placed.bal){const sd=casaSide(f1,b.w,b.s);if(!sd) continue;const w=up.W[b.w],a=up.N[w.a],d=f1.PL.WI[b.w].d,n=[-d[1]*sd,d[0]*sd],Q=(u,v)=>[a[0]+d[0]*u+n[0]*v,a[1]+d[1]*u+n[1]*v],u0=b.s-b.wd/2,u1=b.s+b.wd/2,v1=w.t/2+b.dp;
    f1.bal.push({...b,sd,d,n,a,t:w.t,q:sd>0?[Q(u0,0),Q(u1,0),Q(u1,v1),Q(u0,v1)]:[Q(u1,0),Q(u0,0),Q(u0,v1),Q(u1,v1)]});}
   const bq=f1.bal.map(b=>b.q),inB=p=>inS(p,bq),all=[...f0.outs,...f1.outs,...bq,...LV.pat];
-  try{LV.sc=(R.sc||[]).map(q=>casaStair(q,f1.z));}catch(e){console.warn(e);LV.sc=[];}const hq=LV.sc.map(q=>q.hole),inH=p=>inS(p,hq);
+  try{LV.sc=(R.sc||[]).map(q=>casaStair(q,f1.z));}catch(e){console.warn(e);LV.sc=[];}try{const WS=[];if(f0&&f0.R&&f0.R.W) for(const w of f0.R.W){if(w.k==='par') continue;const a=f0.R.N[w.a],b=f0.R.N[w.b];if(a&&b) WS.push({a,b,t:+w.t||100});}const near=(x,y)=>WS.some(w=>{const dx=w.b[0]-w.a[0],dy=w.b[1]-w.a[1],L2=dx*dx+dy*dy||1,u=Math.max(0,Math.min(1,((x-w.a[0])*dx+(y-w.a[1])*dy)/L2)),px=w.a[0]+dx*u-x,py=w.a[1]+dy*u-y;return Math.hypot(px,py)<w.t/2+160;});for(const q of LV.sc) q.beams=q.beams.filter(b=>b[4]!=='land'||!near((b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2));}catch(e){console.warn(e);}const hq=LV.sc.map(q=>q.hole),inH=p=>inS(p,hq);
   f0.slab=casaBool([...all,...hq],p=>(inL(p)||inU(p)||inB(p))&&!inP(p)&&!inH(p));
   f1.slab=casaBool([...f1.outs,...LV.pat],p=>inU(p)&&!inP(p));
   LV.terr=casaBool(all,p=>(inL(p)||inB(p))&&!inU(p)&&!inP(p)).filter(o=>{let per=0;for(let i=0;i<o.l.length;i++){const a=o.l[i],b=o.l[(i+1)%o.l.length];per+=Math.hypot(b[0]-a[0],b[1]-a[1]);}return 2*casaRegAr(o)/per>150;});
@@ -30754,7 +30755,7 @@ function casaModel(R,V,solid){V=V||CASA.ALL;const mm=new Model(),LV=casaLev(R),M
  if(v0) lvl(LV.f0);if(v1) lvl(LV.f1);PNT=null;
  /* una pieza recta: contorno (con agujeros) entre dos cotas */
  const prism=(o,za,zb,mat,smat)=>{if(smat===undefined) smat=mat;o={l:casaSimp(o.l),h:o.h.map(casaSimp)};F(o.l.map(p=>[p[0],p[1],zb]),[0,0,1],o.h.map(h=>h.map(p=>[p[0],p[1],zb])),mat);F(o.l.map(p=>[p[0],p[1],za]),[0,0,-1],o.h.map(h=>h.map(p=>[p[0],p[1],za])),mat);
-  for(const l of [o.l,...o.h]) for(let i=0;i<l.length;i++){const p=l[i],p2=l[(i+1)%l.length],ex=p2[0]-p[0],ey=p2[1]-p[1],el=Math.hypot(ex,ey);if(el<0.02) continue;F([[p[0],p[1],za],[p2[0],p2[1],za],[p2[0],p2[1],zb],[p[0],p[1],zb]],[ey/el,-ex/el,0],null,smat);}};
+  const pip=(pt,pg)=>{let c=false;for(let i=0,j=pg.length-1;i<pg.length;j=i++){const A=pg[i],B=pg[j];if((A[1]>pt[1])!==(B[1]>pt[1])&&pt[0]<(B[0]-A[0])*(pt[1]-A[1])/(B[1]-A[1])+A[0]) c=!c;}return c;},esc=l=>{let x=0,y=0;for(const p of l){x+=p[0];y+=p[1];}const c=[x/l.length,y/l.length];try{return (LV.sc||[]).some(q=>q.hole&&pip(c,q.hole));}catch(e){return false;}};for(const l of [o.l,...o.h]){const sm=(l!==o.l&&smat!==mat&&esc(l))?mat:smat;for(let i=0;i<l.length;i++){const p=l[i],p2=l[(i+1)%l.length],ex=p2[0]-p[0],ey=p2[1]-p[1],el=Math.hypot(ex,ey);if(el<0.02) continue;F([[p[0],p[1],za],[p2[0],p2[1],za],[p2[0],p2[1],zb],[p[0],p[1],zb]],[ey/el,-ex/el,0],null,sm);}}};
  const ob=(a,b,wd,za,zb,mat)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);if(l<1||zb-za<1) return;const n=[-dy/l*wd/2,dx/l*wd/2],c=[[a[0]-n[0],a[1]-n[1]],[b[0]-n[0],b[1]-n[1]],[b[0]+n[0],b[1]+n[1]],[a[0]+n[0],a[1]+n[1]]];
   F(c.map(p=>[p[0],p[1],zb]),[0,0,1],null,mat);F(c.map(p=>[p[0],p[1],za]),[0,0,-1],null,mat);for(let i=0;i<4;i++){const p=c[i],p2=c[(i+1)%4],ex=p2[0]-p[0],ey=p2[1]-p[1],el=Math.hypot(ex,ey)||1;F([[p[0],p[1],za],[p2[0],p2[1],za],[p2[0],p2[1],zb],[p[0],p[1],zb]],[ey/el,-ex/el,0],null,mat);}};
  /* estructura de cada planta; el forjado intermedio es macizo a la vista (con el canto del color de la fachada) cuando hay planta alta encima */
