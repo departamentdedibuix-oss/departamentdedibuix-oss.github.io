@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.16-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.17-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.16 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.17 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.16', APP='infoGEOMETRIA3D';
+const VERSION='0.186.17', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -14234,6 +14234,13 @@ function triNeat(m,f){if(!f||!f.normal) return null;const NL=f.loops.length;if(N
  const convex=!(pos&&neg);
  if(k===4&&convex&&(pos>=3||neg>=3)){const tt=new V3().crossVectors(Math.abs(n.z)<0.9995?TRI_Z:TRI_X,n).normalize(),vq=new V3().crossVectors(n,tt),sc=(i,j)=>{const D=new V3().subVectors(P[j],P[i]);return D.dot(tt)*D.dot(vq);};
   {const qd=quadDiag(m,f);return ((qd==null?sc(0,2)>=sc(1,3):qd===0)?[[0,1,2],[0,2,3]]:[[0,1,3],[1,2,3]]).map(([a,b,c])=>ori([P[a],P[b],P[c]]));}}
+ /* trozos de círculo (medio círculo, segmento, sector): si los puntos de la cara están en una circunferencia (o en su centro) y desde el centro del círculo se ve todo el contorno, gajos desde ese centro */
+ if(k>=5){const Q=P.map(to2);const cc=(p,q,r)=>{const d=2*(p[0]*(q[1]-r[1])+q[0]*(r[1]-p[1])+r[0]*(p[1]-q[1]));if(Math.abs(d)<1e-9) return null;const a2=p[0]*p[0]+p[1]*p[1],b2=q[0]*q[0]+q[1]*q[1],c2=r[0]*r[0]+r[1]*r[1];return [(a2*(q[1]-r[1])+b2*(r[1]-p[1])+c2*(p[1]-q[1]))/d,(a2*(r[0]-q[0])+b2*(p[0]-r[0])+c2*(q[0]-p[0]))/d];};
+  let sa=0;for(let i=0;i<k;i++){const p=Q[i],q=Q[(i+1)%k];sa+=p[0]*q[1]-q[0]*p[1];}const sg=sa>0?1:-1;
+  for(let s0=0;s0<3;s0++){const C=cc(Q[s0%k],Q[(s0+Math.floor(k/3))%k],Q[(s0+Math.floor(2*k/3))%k]);if(!C) continue;const r=Math.hypot(Q[s0%k][0]-C[0],Q[s0%k][1]-C[1]);if(!(r>1e-6)) continue;
+   let on=0,ok=true;for(const p of Q){const d=Math.hypot(p[0]-C[0],p[1]-C[1]);if(Math.abs(d-r)<=0.015*r) on++;else if(d>0.01*r){ok=false;break;}}if(!ok||on<k-1||on<4) continue;
+   /* que desde el centro se vea todo el contorno (un lado puede pasar por el centro: el diámetro) */for(let i=0;i<k&&ok;i++){const p=Q[i],q=Q[(i+1)%k],ax=p[0]-C[0],ay=p[1]-C[1],bx=q[0]-C[0],by=q[1]-C[1];if((ax*by-ay*bx)*sg<-1e-6*r*r) ok=false;}if(!ok) continue;
+   const Cc=o0.clone().addScaledVector(uu,C[0]).addScaledVector(vv,C[1]),out=[];for(let i=0;i<k;i++){const p=Q[i],q=Q[(i+1)%k],ax=p[0]-C[0],ay=p[1]-C[1],bx=q[0]-C[0],by=q[1]-C[1];if(Math.abs(ax*by-ay*bx)<=1e-6*r*r) continue;out.push(ori([Cc.clone(),P[i],P[(i+1)%k]]));}if(out.length) return out;}}
  /* hacia el centro: si desde el centro de áreas de la cara se ve todo su contorno (convexa o en estrella), los triángulos salen de ese centro, como los radios de una rueda */
  if(k>=5){const Q=P.map(to2);let A2=0,cx=0,cy=0;for(let i=0;i<k;i++){const p=Q[i],q=Q[(i+1)%k],w=p[0]*q[1]-q[0]*p[1];A2+=w;cx+=(p[0]+q[0])*w;cy+=(p[1]+q[1])*w;}
   if(Math.abs(A2)>1e-9){cx/=3*A2;cy/=3*A2;const sg=A2>0?1:-1;let ok=true;for(let i=0;i<k&&ok;i++){const p=Q[i],q=Q[(i+1)%k],ax=p[0]-cx,ay=p[1]-cy,bx=q[0]-cx,by=q[1]-cy,cr=(ax*by-ay*bx)*sg;if(!(cr>0.02*Math.hypot(ax,ay)*Math.hypot(bx,by))) ok=false;}
@@ -14774,7 +14781,7 @@ Object.assign(L,{t_walk:['Caminar','Caminar','Walk'],tb_walk:['Recorrer y seccio
  wlk_tt_exit:['<b>Salir</b> <kbd>Esc</kbd><br>Sale de Caminar y vuelve a la vista que tenías antes.','<b>Eixir</b> <kbd>Esc</kbd><br>Ix de Caminar i torna a la vista que tenies abans.','<b>Leave</b> <kbd>Esc</kbd><br>Leaves Walk and returns to the view you had before.'],
  wlk_dopen:['Puerta abierta','Porta oberta','Door open'],wlk_dclose:['Puerta cerrada','Porta tancada','Door closed'],wlk_wopen:['Ventana abierta','Finestra oberta','Window open'],wlk_wclose:['Ventana cerrada','Finestra tancada','Window closed'],wlk_door:['abrir o cerrar puertas y ventanas','obrir o tancar portes i finestres','open or close doors and windows'],
  toast_walk:['Caminar: flechas para andar, Mayús para correr, Espacio para saltar','Caminar: fletxes per a caminar, Maj per a córrer, Espai per a saltar','Walk: arrows to walk, Shift to run, Space to jump'],
- toast_wlk_ml:['Caminar: mueve el ratón para mirar · clic: abrir puertas y ventanas · Esc: soltar el ratón','Caminar: mou el ratolí per a mirar · clic: obrir portes i finestres · Esc: soltar el ratolí','Walk: move the mouse to look · click: open doors and windows · Esc: release the mouse'],
+ toast_wlk_ml:['Caminar: mueve el ratón para mirar · clic: abrir puertas y ventanas · Esc: salir del paseo','Caminar: mou el ratolí per a mirar · clic: obrir portes i finestres · Esc: eixir del passeig','Walk: move the mouse to look · click: open doors and windows · Esc: leave the walk'],wlk_esc:['salir del paseo','eixir del passeig','leave the walk'],
  toast_wlk_rel:['Ratón suelto · clic en la escena para volver a mirar · Esc para salir de Caminar','Ratolí solt · clic en l\'escena per a tornar a mirar · Esc per a eixir de Caminar','Mouse released · click the scene to look again · Esc to leave Walk'],
  h_walk_ml:['Caminar: mueve el ratón para mirar · clic: abrir o cerrar puertas y ventanas · flechas o W A S D: andar · Mayús: correr · Espacio: saltar · Esc: soltar el ratón','Caminar: mou el ratolí per a mirar · clic: obrir o tancar portes i finestres · fletxes o W A S D: caminar · Maj: córrer · Espai: saltar · Esc: soltar el ratolí','Walk: move the mouse to look · click: open or close doors and windows · arrows or W A S D: walk · Shift: run · Space: jump · Esc: release the mouse'],
  h_walk_rel:['Caminar: ratón suelto · clic en la escena para volver a mirar con el ratón · flechas: andar y girar · Mayús: correr · Espacio: saltar · Esc: salir','Caminar: ratolí solt · clic en l\'escena per a tornar a mirar amb el ratolí · fletxes: caminar i girar · Maj: córrer · Espai: saltar · Esc: eixir','Walk: mouse released · click the scene to look with the mouse again · arrows: walk and turn · Shift: run · Space: jump · Esc: leave'],
@@ -14863,7 +14870,7 @@ function wlkML(on,first){if(on){WLK.ml=true;WLK.lock=false;WLK.hov=null;WLK.clk=
  wlkUI();}
 document.addEventListener('pointerlockerror',()=>{WLK.fail++;});
 document.addEventListener('pointerlockchange',()=>{const lk=document.pointerLockElement===cv;if(!WLK.on||App.tool!=='walk'){if(lk){try{document.exitPointerLock();}catch(e){}}return;}
- if(lk){WLK.lock=true;WLK.ml=true;WLK.hov=null;WLK.fail=0;}else if(WLK.lock){/* lo ha soltado el navegador (Esc) o se ha cambiado de ventana */WLK.lock=false;WLK.ml=false;WLK.clk=null;WLK.aim=null;WLK.rel=performance.now();try{toast(t('toast_wlk_rel'));}catch(e){}}wlkUI();});
+ if(lk){WLK.lock=true;WLK.ml=true;WLK.hov=null;WLK.fail=0;}else if(WLK.lock){/* lo ha soltado el navegador (Esc) o se ha cambiado de ventana */WLK.lock=false;WLK.ml=false;WLK.clk=null;WLK.aim=null;WLK.rel=performance.now();/* con Esc (la ventana sigue activa) se sale del paseo; si se ha cambiado de ventana, solo se suelta el ratón */if(document.hasFocus()){setTimeout(()=>{try{if(App.tool==='walk') setTool('select');}catch(e){}},0);}else{try{toast(t('toast_wlk_rel'));}catch(e){}}}wlkUI();});
 /* qué hay en el punto de mira (o bajo el cursor, o bajo el dedo): se abre o se cierra la puerta que esté ahí */
 function wlkRay(e){if(e) ray.setFromCamera(ndcOf(e.clientX,e.clientY),Nav.camera);else ray.setFromCamera(new THREE.Vector2(0,0),Nav.camera);try{const h=pickHits(ray);return h.length&&h[0].distance<4500?h[0]:null;}catch(x){return null;}}
 function wlkUse(e){if(!window.__casaDoorAt) return false;try{const h=wlkRay(e);if(!h) return false;const r=window.__casaDoorAt(h.point);if(r){WLK.door=performance.now();WLK.aimT=0;WLK.dirty=true;try{const wn=!!(window.__casaDoorAt&&window.__casaDoorAt.win);toast(t(r===1?(wn?'wlk_wopen':'wlk_dopen'):(wn?'wlk_wclose':'wlk_dclose')));}catch(x){}return true;}}catch(x){console.warn(x);}return false;}
@@ -14898,7 +14905,7 @@ function wlkKey(k,dn){if(k.length===1) k=k.toLowerCase();if(k==='shift'||k==='Sh
  if(k==='PageUp'||k==='PageDown'){WLK.eye=Math.max(600,Math.min(2400,WLK.eye+(k==='PageUp'?100:-100)));WLK.dirty=true;snd();try{el_k_reset();updOpts();}catch(e){}return true;}
  if(k==='Enter'){WLK.keep=true;snd();setTool('select');return true;}
  if(k==='m'){S.wlkMouse=!wlkMLon();try{saveS();}catch(e){}snd();if(wlkMLon()) wlkML(true);else{wlkML(false);}return true;}
- if(k==='Escape'){if(WLK.ml){WLK.rel=performance.now();snd();wlkML(false);return true;}if(WLK.rel&&performance.now()-WLK.rel<350) return true;snd();setTool('select');return true;}
+ if(k==='Escape'){if(WLK.ml){WLK.rel=performance.now();wlkML(false);}snd();setTool('select');return true;}
  return false;}
 addEventListener('keydown',e=>{if(!WLK.on||App.tool!=='walk'||App.mode!=='edit') return;if(e.target&&e.target.matches&&e.target.matches('input,textarea,select,[contenteditable]')) return;if(e.ctrlKey||e.metaKey||e.altKey) return;if(!$('#modal').classList.contains('hidden')) return;
  if(wlkKey(e.key,true)){e.preventDefault();e.stopImmediatePropagation();}else if(e.key.length===1){/* las letras de otras herramientas no cambian de herramienta mientras se camina */e.stopImmediatePropagation();}},true);
@@ -30499,11 +30506,15 @@ function casaPitch(reg,rf,ty,p,al,th,z0,F,MT){
   ED[0].forEach((e,ei)=>{if(!e.w||e.len<3600) return;const E4=ED[0],hipA=!!E4[(ei+E4.length-1)%E4.length].w,hipB=!!E4[(ei+1)%E4.length].w;const a=e.a,d=e.d,n=e.n,X=(u,s2,z)=>[a[0]+d[0]*u+n[0]*s2,a[1]+d[1]*u+n[1]*s2,z],zm=s2=>zt+p*s2+zo,s0=(e.al||0)+250,hf=Math.min(1050,(sMax-s0-300)*p-hr);if(hf<750) return;const z0b=zm(s0),zf=z0b+hf,sSide=s0+hf/p,sR=s0+(hf+hr)/p;
    /* con limatesa, la buhardilla no puede pasar de ella: cuanto más adentro, más corto es el faldón */const need=Math.max(sSide+W/2+ov,sR)+150,OE=E4.filter((q,qi)=>qi!==ei&&q.w&&q.len>1),sgD=(P,q)=>{let tq=(P[0]-q.a[0])*q.d[0]+(P[1]-q.a[1])*q.d[1];tq=Math.max(0,Math.min(q.len,tq));return Math.hypot(q.a[0]+q.d[0]*tq-P[0],q.a[1]+q.d[1]*tq-P[1]);},fits=u=>{for(let uu=u-W/2-ov;uu<=u+W/2+ov+1;uu+=(W+2*ov)/4) for(let ss=s0;ss<=need+1;ss+=150){const P=X(uu,ss,0);for(const q of OE) if(sgD(P,q)<ss-20) return false;}return true;};/* el tramo más largo del alero en el que la buhardilla cabe entera en su faldón */let ua=0,ub=-1,cu=null;const m0=W/2+ov+300;for(let u=m0;u<=e.len-m0+1;u+=100){if(fits(u)){if(cu==null) cu=u;if(u-cu>ub-ua){ua=cu;ub=u;}}else cu=null;}if(ub<ua) return;const nFit=Math.max(1,Math.min(nB,Math.floor((ub-ua)/(W+2*ov+500))));
    for(let k=0;k<nFit;k++){const u=ua+(ub-ua)*(k+0.5)/nFit;const L=u-W/2,R2=u+W/2;
-    F([X(L,s0,z0b-60),X(R2,s0,z0b-60),X(R2,s0,zf),X(u,s0,zf+hr),X(L,s0,zf)],[-n[0],-n[1],0],null,null);
+    const w0=L+230,w1=R2-230,wz0=z0b+150,wz1=zf-110,fr=45,ox0=w0-fr,ox1=w1+fr,oz0=wz0-fr,oz1=wz1+fr,sF=s0-55,sB=s0+70,NF=[-n[0],-n[1],0],ND=[d[0],d[1],0],NDm=[-d[0],-d[1],0],Q=(ua2,ub2,za,zb,ss)=>[X(ua2,ss,za),X(ub2,ss,za),X(ub2,ss,zb),X(ua2,ss,zb)],GD={c:'#a7b9ca'};
+    /* el frente, con el hueco de la ventana */F(Q(L,R2,z0b-60,oz0,s0),NF,null,null);F(Q(L,ox0,oz0,oz1,s0),NF,null,null);F(Q(ox1,R2,oz0,oz1,s0),NF,null,null);F([X(L,s0,oz1),X(R2,s0,oz1),X(R2,s0,zf),X(u,s0,zf+hr),X(L,s0,zf)],NF,null,null);
+    /* el marco: sobresale del frente y entra hasta el vidrio */F(Q(ox0,ox1,oz0,wz0,sF),NF,null,WM);F(Q(ox0,ox1,wz1,oz1,sF),NF,null,WM);F(Q(ox0,w0,wz0,wz1,sF),NF,null,WM);F(Q(w1,ox1,wz0,wz1,sF),NF,null,WM);
+    F([X(ox0,sF,oz0),X(ox1,sF,oz0),X(ox1,s0,oz0),X(ox0,s0,oz0)],[0,0,-1],null,WM);F([X(ox0,sF,oz1),X(ox0,s0,oz1),X(ox1,s0,oz1),X(ox1,sF,oz1)],[0,0,1],null,WM);F([X(ox0,sF,oz0),X(ox0,s0,oz0),X(ox0,s0,oz1),X(ox0,sF,oz1)],NDm,null,WM);F([X(ox1,sF,oz0),X(ox1,sF,oz1),X(ox1,s0,oz1),X(ox1,s0,oz0)],ND,null,WM);
+    F([X(w0,sF,wz0),X(w0,sB,wz0),X(w1,sB,wz0),X(w1,sF,wz0)],[0,0,1],null,WM);F([X(w0,sF,wz1),X(w1,sF,wz1),X(w1,sB,wz1),X(w0,sB,wz1)],[0,0,-1],null,WM);F([X(w0,sF,wz0),X(w0,sF,wz1),X(w0,sB,wz1),X(w0,sB,wz0)],ND,null,WM);F([X(w1,sF,wz0),X(w1,sB,wz0),X(w1,sB,wz1),X(w1,sF,wz1)],NDm,null,WM);
+    /* el vidrio, al fondo y opaco (detrás está el tejado): gris azulado como el de las ventanas, sin dibujos encima */F(Q(w0,w1,wz0,wz1,sB),NF,null,GD);
+    if(window.__bhDbg) window.__bhDbg.push({c:X(u,s0,(wz0+wz1)/2),n:[n[0],n[1]]});/* el parteluz, un poco metido */F(Q(u-22,u+22,wz0,wz1,sF+25),NF,null,WM);F([X(u-22,sF+25,wz0),X(u-22,sF+25,wz1),X(u-22,sB-3,wz1),X(u-22,sB-3,wz0)],NDm,null,WM);F([X(u+22,sF+25,wz0),X(u+22,sB-3,wz0),X(u+22,sB-3,wz1),X(u+22,sF+25,wz1)],ND,null,WM);
     F([X(L,s0,z0b-60),X(L,s0,zf),X(L,sSide,zf),X(L,sSide,zf-1)].slice(0,3),[-d[0],-d[1],0],null,null);F([X(R2,s0,z0b-60),X(R2,sSide,zf),X(R2,s0,zf)],[d[0],d[1],0],null,null);
     /* la ventana: marco blanco y vidrio, un poco por delante del frente */
-    const w0=L+230,w1=R2-230,wz0=z0b+150,wz1=zf-110;F([X(w0-45,s0-8,wz0-45),X(w1+45,s0-8,wz0-45),X(w1+45,s0-8,wz1+45),X(w0-45,s0-8,wz1+45)],[-n[0],-n[1],0],null,WM);F([X(w0,s0-14,wz0),X(w1,s0-14,wz0),X(w1,s0-14,wz1),X(w0,s0-14,wz1)],[-n[0],-n[1],0],null,MT.glass);
-    F([X(u-22,s0-16,wz0),X(u+22,s0-16,wz0),X(u+22,s0-16,wz1),X(u-22,s0-16,wz1)],[-n[0],-n[1],0],null,WM);
     /* el tejadillo a dos aguas, con su vuelo, que muere en el faldón */
     const ze=zf-ov*kk,sE=s0+(ze-z0b)/p,sA=s0-ov;
     F([X(L-ov,sA,ze),X(u,sA,zf+hr),X(u,sR,zf+hr),X(L-ov,sE,ze)],[-kk*d[0],-kk*d[1],1],null,MT.teja);F([X(u,sA,zf+hr),X(R2+ov,sA,ze),X(R2+ov,sE,ze),X(u,sR,zf+hr)],[kk*d[0],kk*d[1],1],null,MT.teja);
@@ -30600,7 +30611,7 @@ function casaModel(R,V,solid){V=V||CASA.ALL;const mm=new Model(),LV=casaLev(R),M
     box((u0+u1)/2-160,(u0+u1)/2+160,vS-30,vS+30,zb+60,zb+90,MT.metal);
     box(u0-60,u1+60,sd>0?h:-h-260,sd>0?h+260:-h,top,top+320,DM);}
    else if(T.sl){/* corredera: forro fino en el hueco y la hoja colgada por fuera, a medio abrir */const lf=20;box(u0,u0+lf,-h,h,0,top,DM);box(u1-lf,u1,-h,h,0,top,DM);box(u0+lf,u1-lf,-h+2,h-2,top-lf,top,DM);
-    const v0=sd>0?h+8:-h-48,off=hs*p.wd*(p.op!=null?p.op*0.98:0.55);box(u0-20+off,u1+20+off,v0,v0+40,10,top+40,DM);box(Math.min(u0,u0+hs*p.wd)-30,Math.max(u1,u1+hs*p.wd)+30,sd>0?h:-h-56,sd>0?h+56:-h,top+40,top+90,MT.metal);
+    const v0=sd>0?h+8:-h-48,off=hs*p.wd*0.98*(p.op!=null?p.op:0.55);box(u0-20+off,u1+20+off,v0,v0+40,10,top+40,DM);box(Math.min(u0,u0+hs*p.wd)-30,Math.max(u1,u1+hs*p.wd)+30,sd>0?h:-h-56,sd>0?h+56:-h,top+40,top+90,MT.metal);
     const hx=hs>0?u0+off+30:u1+off-60;box(hx,hx+30,v0-12,v0+52,950,1150,MT.metal);}
    else{const Ly=casaDoorLay(p,w.t),{v0,v1,zt,vp}=Ly;
     box(u0,u0+fw,-fd,fd,0,top,DM);box(u1-fw,u1,-fd,fd,0,top,DM);box(u0+fw,u1-fw,-fd+2,fd-2,top-fw,top,DM);
@@ -33050,6 +33061,14 @@ try{const _pb=pkBody;pkBody=function(k){const P=PKG[k],G=P&&P.G;if(G){if(G.idx&&
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gal^="pkre:"],[data-gal^="blk:"]');if(!b) return;const a=b.dataset.gal,k=a.slice(a.indexOf(':')+1);try{const G=PKG[k]&&PKG[k].G;if(!G||G.st!=='err') return;G.st='';G.to=0;
  if(a.startsWith('pkre:')){e.preventDefault();e.stopImmediatePropagation();try{snd();}catch(x){}pkLoad(k);galRefresh();}}catch(x){}},true);
 {const st=document.createElement('style');st.textContent='#tray .gbre{margin:2px 0 8px;padding:6px 14px;border-radius:8px}';document.head.appendChild(st);}
+
+/* v0.186.17 · leyenda fija mientras se camina: «Esc · salir del paseo», arriba en el centro de la vista */
+(()=>{const st=document.createElement('style');st.textContent='#wlkEsc{position:fixed;z-index:60;transform:translateX(-50%);display:none;align-items:center;gap:9px;padding:6px 14px 6px 7px;border-radius:999px;background:rgba(22,22,21,.82);border:1px solid rgba(255,145,39,.75);color:#f1f1ef;font:600 14px system-ui,sans-serif;pointer-events:auto;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}#wlkEsc kbd{font:700 13px system-ui,sans-serif;padding:3px 8px;border-radius:7px;background:#ff9127;color:#1a1a19}#wlkEsc:active{transform:translateX(-50%) scale(.96)}';document.head.appendChild(st);
+ const b=document.createElement('div');b.id='wlkEsc';b.innerHTML='<kbd>Esc</kbd><span></span>';document.body.appendChild(b);
+ b.addEventListener('click',e=>{e.stopPropagation();try{snd();}catch(x){}try{setTool('select');}catch(x){}});
+ setInterval(()=>{let on=false;try{on=App.tool==='walk'&&!!WLK.on;}catch(e){}if(!on){if(b.style.display!=='none') b.style.display='none';return;}
+  const c=document.querySelector('canvas'),r=c.getBoundingClientRect();b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top+14)+'px';b.querySelector('span').textContent=t('wlk_esc');b.dataset.tipText=t('wlk_esc');if(b.style.display!=='flex') b.style.display='flex';},250);})();
+
 })();
 
 </script>
