@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.56-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.57-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.56 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.57 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.56', APP='infoGEOMETRIA3D';
+const VERSION='0.186.57', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -7339,7 +7339,7 @@ addEventListener('keydown',e=>{
  else if(k==='t'){styCycle(e.shiftKey?-1:1);}else if(k==='o'){toggleOpt('hidGeo');toast(t('s_hgeo')+(S.hidGeo?' ✓':' ✕'));}else if(k==='k'){toggleOpt('noEdge');}else if(k==='v') setTool('revolve');else if(k==='h') setTool('pan');
  else if(k==='l') setTool('line');else if(k==='r') setTool('rect');else if(k==='c') setTool('circle');else if(k==='a') setTool('arc');else if(k==='n') setTool('polygon');else if(k==='e') setTool('eraser');
  else if({m:'move',q:'rotate',s:'scale',p:'extrude',f:'offset',w:'gizmo3'}[k]) setTool({m:'move',q:'rotate',s:'scale',p:'extrude',f:'offset',w:'gizmo3'}[k]);
- else if(k==='g') gToggle();else if(k==='u') uchOpen();
+ else if(k==='g') gToggle();else if(k==='u') uchOpen();else if(k==='i') setTool('walk');
  else if(k==='y') setTool('mirror');else if(k==='b') setTool('paint');else if(k==='d') setTool('dim');
  else if(k==='z'&&e.shiftKey) fitAll('key');else if(k==='z') setTool('zoom');
 
@@ -7717,7 +7717,7 @@ const TB_DEF=[
  {id:'navl',key:'tb_grid',side:'l',items:[{tog:'grid',i:'grid',k:'c_grid'},{tog:'axes',i:'axes',k:'c_axes'}]},
  /* la imagen de referencia, sola, bajo la rejilla; y debajo, la navegación con sus cuatro botones */
  {id:'navb',key:'tb_nav',side:'l',items:[{tool:'orbit',i:'orbit',k:'t_orbit'},{tool:'pan',i:'pan',k:'t_pan'},{tool:'zoom',i:'zoom',k:'t_zoom'},{id:'fit',i:'fit',k:'t_fit',f:()=>fitAll('button')}]},
- {id:'navw',key:'tb_walk',side:'l',items:[{tool:'walk',i:'walk',k:'t_walk',tt:'tt_walk'},{tool:'secplane',i:'secplane',k:'t_secplane',tt:'tt_secplane'}]},
+ {id:'navw',key:'tb_walk',side:'l',items:[{tool:'walk',i:'walk',k:'t_walk',tt:'tt_walk',kbd:'I'},{tool:'secplane',i:'secplane',k:'t_secplane',tt:'tt_secplane'}]},
  /* — izquierda, desplegables con el botón PRO — */
  /* — PRO: por lo que hace cada herramienta. Todas con su botón; solo los sólidos rápidos van juntos en uno — */
  {id:'psurf',key:'sec_surf',side:'p',items:[{tool:'selt',i:'t_selt',k:'t_selt',tt:'tt_selt'},{tool:'loft',i:'t_loft',k:'t_loft',tt:'tt_loft'},{tool:'struct',i:'t_struct',k:'t_struct',tt:'tt_struct'},{tool:'skin',i:'t_skin',k:'t_skin',tt:'tt_skin'},{tool:'terrain',i:'terrain',k:'t_terrain',tt:'tt_terrain'},{tool:'voronoi',i:'t_voronoi',k:'t_voronoi',tt:'tt_voronoi'}]},
@@ -14771,7 +14771,7 @@ function secPanel(){const show=App.mode==='edit'&&(secList().length>0||App.tool=
    Otra forma de navegar: se recorre el modelo a pie, a la altura de los ojos. Flechas para andar y girar, Mayús para correr,
    Espacio para saltar; se pisa el suelo y los forjados, se suben escaleras y no se atraviesan las paredes (salvo que se pida). */
 Object.assign(L,{t_walk:['Caminar','Caminar','Walk'],tb_walk:['Recorrer y seccionar','Recórrer i seccionar','Walk and section'],
- tt_walk:['<b>Caminar</b><br>Recorre el modelo a pie, a la altura de los ojos.<br><kbd>↑</kbd> <kbd>↓</kbd>: avanzar y retroceder · <kbd>←</kbd> <kbd>→</kbd>: girar · <kbd>A</kbd> <kbd>D</kbd>: paso lateral<br><kbd>Mayús</kbd>: correr · <kbd>Espacio</kbd>: saltar<br><b>mover el ratón</b>: mirar alrededor, como en un videojuego · <b>clic</b>: abrir o cerrar la puerta o la ventana de delante · <b>doble clic</b>: ir a ese punto<br><kbd>M</kbd>: ratón guiando la mirada o mirar arrastrando · <kbd>C</kbd>: atravesar paredes · <kbd>Re Pág</kbd> <kbd>Av Pág</kbd>: altura de los ojos<br><kbd>Intro</kbd>: quedarse con esta vista · <kbd>Esc</kbd>: soltar el ratón; otra vez, salir y volver a la vista de antes','<b>Caminar</b><br>Recorre el model a peu, a l\'altura dels ulls.<br><kbd>↑</kbd> <kbd>↓</kbd>: avançar i retrocedir · <kbd>←</kbd> <kbd>→</kbd>: girar · <kbd>A</kbd> <kbd>D</kbd>: pas lateral<br><kbd>Maj</kbd>: córrer · <kbd>Espai</kbd>: saltar<br><b>moure el ratolí</b>: mirar al voltant, com en un videojoc · <b>clic</b>: obrir o tancar la porta o la finestra de davant · <b>doble clic</b>: anar a eixe punt<br><kbd>M</kbd>: ratolí guiant la mirada o mirar arrossegant · <kbd>C</kbd>: travessar parets · <kbd>Re Pàg</kbd> <kbd>Av Pàg</kbd>: altura dels ulls<br><kbd>Intro</kbd>: quedar-se amb esta vista · <kbd>Esc</kbd>: soltar el ratolí; una altra vegada, eixir i tornar a la vista d\'abans','<b>Walk</b><br>Go through the model on foot, at eye height.<br><kbd>↑</kbd> <kbd>↓</kbd>: forward and back · <kbd>←</kbd> <kbd>→</kbd>: turn · <kbd>A</kbd> <kbd>D</kbd>: sidestep<br><kbd>Shift</kbd>: run · <kbd>Space</kbd>: jump<br><b>move the mouse</b>: look around, like in a video game · <b>click</b>: open or close the door or window in front · <b>double click</b>: go to that point<br><kbd>M</kbd>: mouse look or drag to look · <kbd>C</kbd>: walk through walls · <kbd>PgUp</kbd> <kbd>PgDn</kbd>: eye height<br><kbd>Enter</kbd>: keep this view · <kbd>Esc</kbd>: release the mouse; again, leave and return to the previous view'],
+ tt_walk:['<b>Caminar</b> <kbd>I</kbd><br>Recorre el modelo a pie, a la altura de los ojos. Empieza parado, con el ratón libre.<br><kbd>W</kbd> <kbd>S</kbd> o <kbd>↑</kbd> <kbd>↓</kbd>: avanzar y retroceder · <kbd>←</kbd> <kbd>→</kbd>: girar · <kbd>A</kbd> <kbd>D</kbd>: paso lateral (si está parado, también echan a andar)<br><kbd>Mayús</kbd>: correr · <kbd>Espacio</kbd>: saltar<br><kbd>Intro</kbd> o <b>clic derecho</b>: parar o echar a andar · <b>clic</b>: abrir puertas y ventanas, cambiar un cuadro o tocar el piano · <b>doble clic</b>: ir a ese punto<br><kbd>M</kbd>: ratón guiando la mirada o mirar arrastrando · <kbd>C</kbd>: atravesar paredes · <kbd>Re Pág</kbd> <kbd>Av Pág</kbd>: altura de los ojos<br><kbd>Esc</kbd>: salir del paseo; la vista se queda donde estaba','<b>Caminar</b> <kbd>I</kbd><br>Recorre el model a peu, a l\'altura dels ulls. Comença parat, amb el ratolí lliure.<br><kbd>W</kbd> <kbd>S</kbd> o <kbd>↑</kbd> <kbd>↓</kbd>: avançar i retrocedir · <kbd>←</kbd> <kbd>→</kbd>: girar · <kbd>A</kbd> <kbd>D</kbd>: pas lateral (si està parat, també fan caminar)<br><kbd>Maj</kbd>: córrer · <kbd>Espai</kbd>: saltar<br><kbd>Intro</kbd> o <b>clic dret</b>: parar o caminar · <b>clic</b>: obrir portes i finestres, canviar un quadre o tocar el piano · <b>doble clic</b>: anar a eixe punt<br><kbd>M</kbd>: ratolí guiant la mirada o mirar arrossegant · <kbd>C</kbd>: travessar parets · <kbd>Re Pàg</kbd> <kbd>Av Pàg</kbd>: altura dels ulls<br><kbd>Esc</kbd>: eixir del passeig; la vista es queda on estava','<b>Walk</b> <kbd>I</kbd><br>Go through the model on foot, at eye height. It starts stopped, with the mouse free.<br><kbd>W</kbd> <kbd>S</kbd> or <kbd>↑</kbd> <kbd>↓</kbd>: forward and back · <kbd>←</kbd> <kbd>→</kbd>: turn · <kbd>A</kbd> <kbd>D</kbd>: side step (when stopped, they also start walking)<br><kbd>Shift</kbd>: run · <kbd>Space</kbd>: jump<br><kbd>Enter</kbd> or <b>right click</b>: stop or walk · <b>click</b>: open doors and windows, change a painting or play the piano · <b>double click</b>: go to that point<br><kbd>M</kbd>: mouse steers the look or drag to look · <kbd>C</kbd>: go through walls · <kbd>Page Up</kbd> <kbd>Page Down</kbd>: eye height<br><kbd>Esc</kbd>: leave the walk; the view stays where it was'],
  h_walk:['Caminar: arrastra para mirar alrededor · flechas: andar y girar · Mayús: correr · Espacio: saltar · doble clic: ir a ese punto · Esc: salir · P: captura','Caminar: arrossega per a mirar al voltant · fletxes: caminar i girar · Maj: córrer · Espai: saltar · doble clic: anar a eixe punt · Esc: eixir','Walk: drag to look around · arrows: walk and turn · Shift: run · Space: jump · double click: go to that point · Esc: leave'],
  wlk_fwd:['Avanzar','Avançar','Forward'],wlk_back:['Retroceder','Retrocedir','Back'],wlk_tl:['Girar a la izquierda','Girar a l\'esquerra','Turn left'],wlk_tr:['Girar a la derecha','Girar a la dreta','Turn right'],wlk_side:['Paso lateral','Pas lateral','Sidestep'],
  wlk_run:['Correr','Córrer','Run'],wlk_jump:['Saltar','Saltar','Jump'],wlk_ghost:['Atravesar paredes','Travessar parets','Through walls'],wlk_eye:['Ojos','Ulls','Eyes'],wlk_up:['Subir los ojos','Pujar els ulls','Raise eyes'],wlk_dn:['Bajar los ojos','Baixar els ulls','Lower eyes'],
