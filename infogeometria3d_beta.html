@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.57-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.58-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.57 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.58 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.57', APP='infoGEOMETRIA3D';
+const VERSION='0.186.58', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -14984,7 +14984,16 @@ function pnoKeysOff(){const P=PNO.kg;PNO.kg=null;if(!P) return;try{cancelAnimati
 function wlkPiano(P,dry){try{const m=App.model;for(const ins of m.ins.values()){const d=m.defs.get(ins.def);if(!d||!d.casa||!Array.isArray(d.casa.fu)) continue;const iM=MX.inv(ins.m),q=MX.ap(iM,P.clone()),LV=casaLev(d.casa),fi=LV.f1&&q.z>=LV.f1.z-100?1:0,z0=fi?LV.f1.z:0;
   const it=d.casa.fu.find(o=>o&&/^piano/.test(o.k)&&Array.isArray(o.p)&&(o.f|0)===fi&&casaPip([q.x,q.y],casaFuRect(o,60))&&q.z-z0<1500);if(!it) continue;if(dry) return true;if(PNO.on){pnoNext();}else{pnoStart(it,ins);}return true;}}catch(x){console.warn(x);}return false;}
 Object.assign(L,{pno_on:['♪ J. S. Bach · Preludio en do mayor (clic otra vez para parar)','♪ J. S. Bach · Preludi en do major (clic una altra vegada per a parar)','♪ J. S. Bach · Prelude in C major (click again to stop)'],pno_off:['Piano en silencio','Piano en silenci','Piano stopped'],pno_stop:['clic en el piano para parar','clic en el piano per a parar','click the piano to stop'],pno_syn:['tocado por el programa','tocat pel programa','played by the app'],pno_now:['Sonando','Sonant','Playing'],wb_pnext:['<b>Otra pieza</b><br>También con un clic en el piano','<b>Una altra peça</b><br>També amb un clic al piano','<b>Another piece</b><br>Also by clicking the piano'],wb_pstop:['<b>Parar la música</b>','<b>Parar la música</b>','<b>Stop the music</b>']});
-function wlkUse(e){if(!window.__casaDoorAt) return false;try{const h=wlkRay(e);if(!h) return false;if(wlkPic(h.point)) return true;if(wlkPiano(h.point)) return true;const r=window.__casaDoorAt(h.point);if(r){WLK.door=performance.now();WLK.aimT=0;WLK.dirty=true;try{const wn=!!(window.__casaDoorAt&&window.__casaDoorAt.win);toast(t(r===1?(wn?'wlk_wopen':'wlk_dopen'):(wn?'wlk_wclose':'wlk_dclose')));}catch(x){}return true;}}catch(x){console.warn(x);}return false;}
+/* lo que hace el alumno en el paseo, para la nota: minutos caminando, estancias por las que pasa y lo que toca */
+const WKS={rm:null,k:'',last:null};
+function wkCasa(P){try{const m=App.model;let best=null;for(const ins of m.ins.values()){const d=m.defs.get(ins.def);if(!d||!d.casa||!Array.isArray(d.casa.W)) continue;const M=ins.m,sc=Math.hypot(M[0],M[1])||1,dx=P.x-M[12],dy=P.y-M[13],x=(M[0]*dx+M[1]*dy)/(sc*sc),y=(M[4]*dx+M[5]*dy)/(sc*sc),z=(P.z-M[14])/sc;
+  let LV=null;try{LV=casaLev(d.casa);}catch(e){}const f=LV&&LV.f1&&z>LV.f1.z-400?1:0,inside=!!(LV&&LV.f0&&LV.f0.outs&&LV.f0.outs.some(l=>casaPip([x,y],l)));const c={d,x,y,f,inside};if(inside) return c;if(!best) best=c;}return best;}catch(e){return null;}}
+function wkGet(d){const F=d.casa;if(!F.wk||typeof F.wk!=='object') F.wk={t:0,rm:[],dr:0,pc:0,pn:0};const W=F.wk;W.t=+W.t||0;if(!Array.isArray(W.rm)) W.rm=[];W.dr=W.dr|0;W.pc=W.pc|0;W.pn=W.pn|0;return W;}
+function wkHit(kind){try{const c=wkCasa(WLK.P);if(!c) return;const W=wkGet(c.d);W[kind]=(W[kind]|0)+1;}catch(e){}}
+setInterval(()=>{try{if(!WLK.on||App.tool!=='walk'||WLK.stop){WKS.last=null;return;}const P=WLK.P,L=WKS.last;WKS.last={x:P.x,y:P.y,z:P.z};if(!L) return;const mv=Math.hypot(P.x-L.x,P.y-L.y,P.z-L.z);if(mv<60) return;
+ const c=wkCasa(P);if(!c||!c.inside) return;const W=wkGet(c.d);W.t=Math.round((W.t+0.5)*10)/10;
+ const key=c.d.id+'|'+(window.__mv||0);if(WKS.k!==key){WKS.k=key;try{WKS.rm=casaFuRooms(c.d.casa);}catch(e){WKS.rm=[];}}const i=(WKS.rm||[]).findIndex(r=>(r.f|0)===c.f&&r.h&&casaPip([c.x,c.y],r.h));if(i>=0){const r=WKS.rm[i],rk=c.f+':'+Math.round(r.c?r.c[0]:r.h[0][0])+':'+Math.round(r.c?r.c[1]:r.h[0][1]);if(!W.rm.includes(rk)) W.rm.push(rk);}}catch(e){}},500);
+function wlkUse(e){if(!window.__casaDoorAt) return false;try{const h=wlkRay(e);if(!h) return false;if(wlkPic(h.point)){wkHit('pc');return true;}if(wlkPiano(h.point)){wkHit('pn');return true;}const r=window.__casaDoorAt(h.point);if(r){wkHit('dr');WLK.door=performance.now();WLK.aimT=0;WLK.dirty=true;try{const wn=!!(window.__casaDoorAt&&window.__casaDoorAt.win);toast(t(r===1?(wn?'wlk_wopen':'wlk_dopen'):(wn?'wlk_wclose':'wlk_dclose')));}catch(x){}return true;}}catch(x){console.warn(x);}return false;}
 function wlkAim(){const fr=WLK.on&&WLK.stop&&!WLK.ml;if(!WLK.on||(!WLK.ml&&!fr)||!window.__casaDoorFind){if(WLK.aim){WLK.aim=null;wlkUI();}return;}let a=null;try{const hv=fr?WLK.shov:WLK.hov;if(WLK.lock||hv){const h=wlkRay(WLK.lock?null:{clientX:hv.x,clientY:hv.y});if(h){if(wlkPic(h.point,1)) a='p';else if(wlkPiano(h.point,1)) a=PNO.on?'s':'m';else{const f=window.__casaDoorFind(h.point);if(f) a=f.open?'c':'o';}}}}catch(e){}
  if(a!==WLK.aim){WLK.aim=a;const d=wlkDot();d.classList.toggle('door',!!a);if(a) d.lastChild.textContent=t({o:'wlk_aopen',c:'wlk_aclose',p:'wlk_apic',m:'wlk_apno',s:'wlk_apnos'}[a]);if(!WLK.lock) cv.style.cursor=wlkCur();wlkDotPos();}}
 /* sin captura: junto a los bordes de la escena se sigue girando */
@@ -33439,7 +33448,7 @@ Object.assign(L,{
  cax_wy:['sí','sí','yes'],cax_wn:['no','no','no'],cax_wng:['sin cochera','sense cotxera','no garage'],
  rbk_ca_fa:['Fachada','Façana','Façade'],rbk_ca_fur:['Estancias amuebladas','Estances moblades','Furnished rooms'],
  rbk_ca_rep:['Buena distribución (sin estancias repetidas)','Bona distribució (sense estances repetides)','Good layout (no repeated rooms)'],
- rbk_ca_fin:['Suelos y pintura','Terres i pintura','Floors and paint'],rbk_ca_ext:['Patio decorado','Pati decorat','Decorated yard'],rbk_ca_car:['Coche aparcado','Cotxe aparcat','Parked car'],
+ rbk_ca_fin:['Suelos y pintura','Terres i pintura','Floors and paint'],rbk_ca_ext:['Patio decorado','Pati decorat','Decorated yard'],rbk_ca_car:['Coche aparcado','Cotxe aparcat','Parked car'],rbk_ca_walk:['Paseo por la vivienda','Passeig per l\'habitatge','Walk through the house'],cax_walk:['{m} min caminando (mínimo 3) · {n} estancias recorridas (mínimo {q}){p} · puertas {d} · cuadros {c} · piano {o}','{m} min caminant (mínim 3) · {n} estances recorregudes (mínim {q}){p} · portes {d} · quadres {c} · piano {o}','{m} min walking (at least 3) · {n} rooms visited (at least {q}){p} · doors {d} · paintings {c} · piano {o}'],cax_walk2:['las dos plantas','les dues plantes','both floors'],cax_walk1:['falta subir o bajar a la otra planta','falta pujar o baixar a l\'altra planta','go to the other floor too'],
  cax_area:['{a} m² construidos en planta baja','{a} m² construïts en planta baixa','{a} m² built on the ground floor'],cax_open:['La planta baja no está cerrada','La planta baixa no està tancada','The ground floor is not closed'],
  cax_two:['Tiene planta alta','Té planta alta','Has an upper floor'],cax_one:['Solo una planta: falta la planta alta','Només una planta: falta la planta alta','Only one floor: the upper floor is missing'],
  cax_tab:['{n} dependencias en planta baja (mínimo 4)','{n} dependències en planta baixa (mínim 4)','{n} rooms on the ground floor (at least 4)'],
@@ -33470,7 +33479,7 @@ function caObjs(d){const M0=d&&d.model;if(!M0||!Array.isArray(M0.ins)) return []
  const out=[];for(const I of M0.ins){const dd=D.get(I[1]);if(!dd||!dd[3]||dd[3].casa||/^casa$/i.test(dd[1]||'')) continue;const b=[1e18,1e18,1e18,-1e18,-1e18,-1e18];box(dd[3],I[2],b,0);if(b[0]<b[3]) out.push(b);}return out;}
 function caAnalyze(d,F){F=casaNorm(F);const LV=casaLev(F),it=[];const add=(k,p,mx,ex)=>it.push({k,p:Math.max(0,Math.min(mx,Math.round(p*100)/100)),mx,ca:1,ex});
  const f0=LV.f0,area=f0?f0.outs.reduce((s,l)=>s+Math.abs(casaAr(l)),0)/1e6:0;
- const two=!!(F.up&&F.up.on&&LV.f1);add('ca_two',two?1:0,1,t(two?'cax_two':'cax_one'));
+ const two=!!(F.up&&F.up.on&&LV.f1);add('ca_two',two?0.75:0,0.75,t(two?'cax_two':'cax_one'));
  let RM=[];try{RM=casaFuRooms(F);}catch(e){}let G=[];try{G=casaFuGuess(F);}catch(e){}
  const use=r=>r.u||(G.find(g=>g.f===r.f&&casaPip(g.p,r.h))||{}).u||'';
  const n0=RM.filter(r=>r.f===0).length;/* v0.185: la suma de los máximos era 10,5; la tabiquería pasa a 0,5 y todo suma 10 */add('ca_tab',n0>=4?0.5:Math.max(0,(n0-1)/6),0.5,fmt('cax_tab',{n:n0}));
@@ -33479,7 +33488,7 @@ function caAnalyze(d,F){F=casaNorm(F);const LV=casaLev(F),it=[];const add=(k,p,m
  if(noent) acc=0;add('ca_acc',nr?acc/nr:0,1,noent?t('cax_noent'):fmt('cax_acc',{n:acc,m:nr}));
  add('ca_win',nr?0.5*win/nr:0,0.5,fmt('cax_win',{n:win,m:nr}));
  const WS=[...((f0&&f0.placed)||[]),...((LV.f1&&LV.f1.placed)||[])].filter(o=>o.T&&o.T.k==='w'),vk=new Set(WS.map(o=>o.ty+':'+Math.round(o.wd/100)+':'+Math.round((o.z1-o.z0)/100))),big=WS.filter(o=>o.wd>=1800||(o.z1-o.z0)>=1800).length;
- add('ca_lum',(vk.size>=3?0.5:vk.size===2?0.25:0)+(big>=2?0.5:big===1?0.25:0),1,fmt('cax_lum',{v:vk.size,g:big}));
+ add('ca_lum',0.75*((vk.size>=3?0.5:vk.size===2?0.25:0)+(big>=2?0.5:big===1?0.25:0)),0.75,fmt('cax_lum',{v:vk.size,g:big}));
  const st=(LV.sc||[]).length>0;add('ca_stair',st?0.5:0,0.5,t(st?'cax_st1':'cax_st0'));
  const rf=F.rf&&F.rf.ty&&F.rf.ty!=='none'?F.rf:null;add('ca_roof',rf?0.5:0,0.5,rf?fmt('cax_rf',{r:t('crf_'+rf.ty)}):t('cax_rf0'));
  const pw=(F.W||[]).filter(w=>w.k==='par').length,closed=!!(f0&&f0.preg&&f0.preg.some(o=>o.h.length));let gate=false;try{gate=(f0.placed||[]).some(p=>F.W[p.w]&&F.W[p.w].k==='par'&&p.T.k==='d');}catch(e){}
@@ -33501,6 +33510,9 @@ function caAnalyze(d,F){F=casaNorm(F);const LV=casaLev(F),it=[];const add=(k,p,m
  const inH=p=>!!(f0&&f0.outs.some(l=>casaPip(p,l))),ext=FU.filter(q=>EXT_K.test(q.k)&&!inH(q.p));let car=FU.some(q=>EXT_K.test(q.k)&&/^(ex_car|ex_suv|car)/.test(q.k)),nx=ext.filter(q=>!/^(ex_car|ex_suv|car)/.test(q.k)).length;
  /* v0.186.8: el coche cuenta también dentro de la cochera */try{for(const b of caObjs(d)){const c=[(b[0]+b[3])/2,(b[1]+b[4])/2];const D=[b[3]-b[0],b[4]-b[1]].sort((x,y)=>y-x),H=b[5]-b[2];if(D[0]>=3000&&D[0]<=6500&&D[1]>=1300&&D[1]<=2600&&H>=900&&H<=2600){car=true;continue;}if(inH(c)) continue;if(Math.max(D[0],H)>=200) nx++;}}catch(e){console.warn(e);}
  add('ca_ext',Math.min(0.25,nx/3*0.25),0.25,fmt('cax_ext',{n:nx}));add('ca_car',car?0.5:0,0.5,t(car?'cax_car1':'cax_car0'));
+ {/* v0.186.58: paseo por la vivienda: 3 min caminando (0,2), estancias recorridas (0,15) y tocar puertas, cuadros y piano (0,15) */const W=F.wk&&typeof F.wk==='object'?F.wk:{},mins=(+W.t||0)/60,nrm=Array.isArray(W.rm)?W.rm.length:0,need=Math.max(1,Math.min(5,RM.length||5)),fl2=Array.isArray(W.rm)&&W.rm.some(k=>/^1:/.test(k))&&W.rm.some(k=>/^0:/.test(k)),stOk=!two||fl2;
+  const pT=0.2*Math.min(1,mins/3),pR=0.15*Math.min(1,nrm/need)*(stOk?1:0.67),ok=x=>(x|0)>0,pI=0.05*((ok(W.dr)?1:0)+(ok(W.pc)?1:0)+(ok(W.pn)?1:0));const yn=x=>ok(x)?'✓':'✗';
+  add('ca_walk',pT+pR+pI,0.5,fmt('cax_walk',{m:(Math.floor(mins*10)/10).toString().replace('.',','),n:nrm,q:need,p:two?(fl2?' · '+t('cax_walk2'):' · '+t('cax_walk1')):'',d:yn(W.dr),c:yn(W.pc),o:yn(W.pn)}));}
  const nota=Math.round(it.reduce((s,x)=>s+x.p,0)*10)/10;return {nota:Math.min(10,nota),n:(F.W||[]).length,it,casa:1};}
 window.__caFind=caFind;window.__caAnalyze=d=>{const F=caFind(d);return F?caAnalyze(d,F):null;};
 /* la nota de la casa entra por el mismo sitio que la del robot */
