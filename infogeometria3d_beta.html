@@ -11,7 +11,7 @@
 <meta name="copyright" content="© 2026 Pau J. Carrascosa · CC BY-NC-ND 4.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>infoGEOMETRIA³ᴰ v0.186.59-BETA</title>
+<title>infoGEOMETRIA³ᴰ v0.186.60-BETA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
@@ -414,7 +414,7 @@ body.light #infogeo .ver3{fill:#2563a8}
     <g id="ig-pix" class="titulo" shape-rendering="crispEdges" aria-hidden="true"></g>
   </g>
   <text id="ig-tres" class="tres" x="1364" y="112" textLength="196" lengthAdjust="spacingAndGlyphs" style="font-size:92px;filter:drop-shadow(0 0 6px rgba(51,204,255,.55))">3D</text>
-  <text class="ver3" x="1556" y="165">v0.186.59 <tspan style="fill:#ff8a1f">BETA</tspan></text>
+  <text class="ver3" x="1556" y="165">v0.186.60 <tspan style="fill:#ff8a1f">BETA</tspan></text>
   <g aria-hidden="true" fill="none" stroke="url(#ig-reglag)" stroke-width="1.2">
     <path class="dib" pathLength="1" style="--d:.7s;--r:1.9s" d="M645 224H1315"/>
     <path class="ticks" pathLength="1" d="M645 224v9M655 224v5M665 224v5M675 224v5M685 224v5M695 224v9M705 224v5M715 224v5M725 224v5M735 224v5M745 224v9M755 224v5M765 224v5M775 224v5M785 224v5M795 224v9M805 224v5M815 224v5M825 224v5M835 224v5M845 224v9M855 224v5M865 224v5M875 224v5M885 224v5M895 224v9M905 224v5M915 224v5M925 224v5M935 224v5M945 224v9M955 224v5M965 224v5M975 224v5M985 224v5M995 224v9M1005 224v5M1015 224v5M1025 224v5M1035 224v5M1045 224v9M1055 224v5M1065 224v5M1075 224v5M1085 224v5M1095 224v9M1105 224v5M1115 224v5M1125 224v5M1135 224v5M1145 224v9M1155 224v5M1165 224v5M1175 224v5M1185 224v5M1195 224v9M1205 224v5M1215 224v5M1225 224v5M1235 224v5M1245 224v9M1255 224v5M1265 224v5M1275 224v5M1285 224v5M1295 224v9M1305 224v5M1315 224v5"/>
@@ -1169,7 +1169,7 @@ import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
 import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 
-const VERSION='0.186.59', APP='infoGEOMETRIA3D';
+const VERSION='0.186.60', APP='infoGEOMETRIA3D';
 /* versión pública (BETA): sin grabación, sin 3.º ESO y sin las herramientas de diagnóstico; la compilación la cambia a true.
    Modo profesor: con la contraseña (Configuración) la BETA se desbloquea en ese navegador y funciona como la completa. */
 const BETA_BUILD=true;
@@ -26686,7 +26686,7 @@ function apRound(m,p){const d=Math.abs(+p.d||0);if(d<0.05||!p.verts||!p.verts.le
    Al entrar encajan: mismo zoom y alineadas (alto del alzado = alto del perfil, ancho del alzado = ancho de la planta).
    Cada una se navega por su cuenta; «Restaurar» las vuelve a encajar; el botón de cada una la amplía (y la X vuelve a las cuatro).
    En el móvil: una sola vista grande con pestañas. */
-Object.assign(L,{v_quad:['Cuatro vistas','Quatre vistes','Four views'],tt_vquad:['<b>Cuatro vistas</b> <kbd>8</kbd><br>Alzado, planta, perfil y la vista 3D a la vez, encajadas entre sí.','<b>Quatre vistes</b> <kbd>8</kbd><br>Alçat, planta, perfil i la vista 3D alhora, encaixades entre si.','<b>Four views</b> <kbd>8</kbd><br>Front, top, side and the 3D view at once, lined up.'],
+Object.assign(L,{v_quad:['Cuatro vistas','Quatre vistes','Four views'],tt_vquad:['<b>Cuatro vistas</b> <kbd>8</kbd><br>Alzado, planta, perfil y la vista 3D a la vez, encajadas entre sí.<br>El primer clic en otra vista solo la activa (marco naranja); el siguiente ya trabaja en ella.','<b>Quatre vistes</b> <kbd>8</kbd><br>Alçat, planta, perfil i la vista 3D alhora, encaixades entre si.<br>El primer clic en una altra vista només l’activa (marc taronja); el següent ja hi treballa.','<b>Four views</b> <kbd>8</kbd><br>Front, top, side and the 3D view at once, lined up.<br>The first click in another view only activates it (orange frame); the next one works in it.'],
  md_v_quad:['Alzado, planta, perfil y 3D a la vez.','Alçat, planta, perfil i 3D alhora.','Front, top, side and 3D at once.'],
  qv_max:['Ampliar esta vista (X vuelve a las cuatro)','Ampliar aquesta vista (X torna a les quatre)','Enlarge this view (X goes back to the four)'],
  qv_rest:['Restaurar','Restaurar','Restore'],qv_rest_tt:['<b>Restaurar</b><br>Vuelve a encajar alzado, planta y perfil: mismo zoom y alineados.','<b>Restaurar</b><br>Torna a encaixar alçat, planta i perfil: mateix zoom i alineats.','<b>Restore</b><br>Lines front, top and side up again: same zoom, aligned.'],
@@ -27891,10 +27891,11 @@ qvEvents=function(el){
   const a=e.target.closest('[data-qa]');if(a){e.stopPropagation();try{snd();}catch(x){}a.classList.remove('pop');void a.offsetWidth;a.classList.add('pop');if(a.dataset.qa==='rest') qvAlign();else if(a.dataset.qa==='exit') qvToggle(false);else if(a.dataset.qa==='pt'){try{ptOpen();}catch(x){console.warn(x);}}return;}
   const tb=e.target.closest('[data-qt]');if(tb){e.stopPropagation();try{snd();}catch(x){}QV.single=+tb.dataset.qt;qvLayout();D();}});
  el.addEventListener('contextmenu',e=>e.preventDefault());
- el.addEventListener('dblclick',e=>{if(e.target.closest('button,[data-qs]')) return;const r0=cv.getBoundingClientRect(),i=qvPane(e.clientX-r0.left,e.clientY-r0.top);if(App.mode==='edit') qvFwd(e,'dblclick',i);});
+ el.addEventListener('dblclick',e=>{if(e.target.closest('button,[data-qs]')) return;const r0=cv.getBoundingClientRect(),i=qvPane(e.clientX-r0.left,e.clientY-r0.top);if(performance.now()-(QV.actT||0)<700) return;if(App.mode==='edit') qvFwd(e,'dblclick',i);});
  el.addEventListener('pointerleave',e=>{if(!QV.fwd&&!QV.ptr.size){try{qvWith(QV.act,()=>{QV.fwdNow=true;try{cv.dispatchEvent(new PointerEvent('pointerleave',{pointerId:e.pointerId,pointerType:e.pointerType}));}finally{QV.fwdNow=false;}});}catch(x){}D();}});
  el.addEventListener('pointerdown',e=>{if(e.target.closest('button')) return;if(qvSplitDown(e,el)) return;const r0=cv.getBoundingClientRect(),x=e.clientX-r0.left,y=e.clientY-r0.top,i0=qvPane(x,y),i=(typeof qvBusy==='function'&&qvBusy()&&QV.act!=null&&e.button===0)?QV.act:i0,P=QV.P[i],r=qvRects()[i];
-  /* la vista se activa al pulsar en ella (con cualquier botón), como en 3ds Max; con una orden a medias se queda en la suya */if(!(typeof qvBusy==='function'&&qvBusy()&&QV.act!=null)&&QV.act!==i0){QV.act=i0;QV.hoverOut=false;try{qvActMark();}catch(x){}D();}
+  /* la vista se activa al pulsar en ella (con cualquier botón), como en 3ds Max; con una orden a medias se queda en la suya */if(!(typeof qvBusy==='function'&&qvBusy()&&QV.act!=null)&&QV.act!==i0){QV.act=i0;QV.hoverOut=false;try{qvActMark();}catch(x){}D();
+   /* el primer clic en otra vista solo la activa: no selecciona ni dibuja (como al cambiar de ventana en un CAD) */if(e.button===0&&!QV.mob&&!['orbit','pan','zoom','walk'].includes(App.tool)&&typeof qvFwdWants==='function'&&qvFwdWants(e,i0)){e.preventDefault();QV.actT=performance.now();try{QV.lastHov=i0;qvFwd({clientX:e.clientX,clientY:e.clientY,screenX:e.screenX,screenY:e.screenY,button:-1,buttons:0,shiftKey:e.shiftKey,ctrlKey:e.ctrlKey,altKey:e.altKey,metaKey:e.metaKey,detail:0,pointerId:e.pointerId,pointerType:e.pointerType,isPrimary:true},'pointermove',i0);}catch(x){}return;}}
   /* trabajar en la vista: el evento pasa al visor (antes, el ratón «pasa» por ese punto, para que la herramienta sepa qué hay debajo) */if(typeof qvFwdWants==='function'&&qvFwdWants(e,i)){e.preventDefault();if(QV.lastHov!==i){try{qvFwd({clientX:e.clientX,clientY:e.clientY,screenX:e.screenX,screenY:e.screenY,button:-1,buttons:0,shiftKey:e.shiftKey,ctrlKey:e.ctrlKey,altKey:e.altKey,metaKey:e.metaKey,detail:0,pointerId:e.pointerId,pointerType:e.pointerType,isPrimary:true},'pointermove',i);}catch(x){}}QV.fwd={id:e.pointerId,i};qvFwd(e,'pointerdown',i);return;}
   QV.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId);}catch(x2){}e.preventDefault();Tween.a=null;
   if(e.button===1){const n=performance.now();if(n-QV.mid<380&&QV.midI===i){QV.mid=0;if(P.k==='3d') qv3Fit();else qvFit(P.k);return;}QV.mid=n;QV.midI=i;}
@@ -28386,7 +28387,7 @@ function qvKeepScale(fn,args){let r0=null;try{r0=qvRects();}catch(e){}const out=
 /* v0.166.97 · DISTRIBUCIÓN «DIÉDRICO + PERSPECTIVA» (botón junto al de cuatro vistas, Mayús+X)
    Mitad izquierda: alzado y perfil arriba (lado a lado), la planta debajo con el ancho de los dos y alineada con el alzado.
    Mitad derecha: el visor en perspectiva entero. Misma escala en las tres vistas diédricas. */
-Object.assign(L,{qv_go2:['<b>Diédrico y perspectiva</b> <kbd>9</kbd><br>Alzado y perfil arriba a la izquierda, la planta debajo alineada con el alzado, y el visor en perspectiva en la mitad derecha.','<b>Dièdric i perspectiva</b> <kbd>9</kbd><br>Alçat i perfil dalt a l’esquerra, la planta davall alineada amb l’alçat, i el visor en perspectiva a la meitat dreta.','<b>Orthographic and perspective</b> <kbd>9</kbd><br>Front and side views top left, the top view below lined up with the front view, and the perspective viewer on the right half.'],
+Object.assign(L,{qv_go2:['<b>Diédrico y perspectiva</b> <kbd>9</kbd><br>Alzado y perfil arriba a la izquierda, la planta debajo alineada con el alzado, y el visor en perspectiva en la mitad derecha.<br>El primer clic en otra vista solo la activa (marco naranja); el siguiente ya trabaja en ella.','<b>Dièdric i perspectiva</b> <kbd>9</kbd><br>Alçat i perfil dalt a l’esquerra, la planta davall alineada amb l’alçat, i el visor en perspectiva a la meitat dreta.<br>El primer clic en una altra vista només l’activa (marc taronja); el següent ja hi treballa.','<b>Orthographic and perspective</b> <kbd>9</kbd><br>Front and side views top left, the top view below lined up with the front view, and the perspective viewer on the right half.<br>The first click in another view only activates it (orange frame); the next one works in it.'],
  qv_k_shx:['diédrico a la izquierda y perspectiva a la derecha','dièdric a l’esquerra i perspectiva a la dreta','orthographic views left, perspective right'],
  qv_sc_tt_d:['<b>Cruce de las vistas</b><br>Arrástralo: a izquierda o derecha, más sitio para el diédrico o la perspectiva; arriba o abajo, para alzado y perfil o la planta. La escala no cambia.<br><kbd>doble clic</kbd> vuelve a la mitad','<b>Encreuament de les vistes</b><br>Arrossega’l: a esquerra o dreta, més lloc per al dièdric o la perspectiva; amunt o avall, per a alçat i perfil o la planta. L’escala no canvia.<br><kbd>doble clic</kbd> torna a la meitat','<b>Views crossing</b><br>Drag it: left or right gives more room to the orthographic views or the perspective; up or down, to front and side or the top view. The scale stays the same.<br><kbd>double click</kbd> back to half']});
 QV.lay='q';QV.layA='q';QV.dx=0.5;QV.dy=0.5;try{if(Array.isArray(S.qvSplitD)&&S.qvSplitD.length===2){QV.dx=+S.qvSplitD[0]||0.5;QV.dy=+S.qvSplitD[1]||0.5;}}catch(e){}
