@@ -44,7 +44,8 @@ async function abre(clave,paquete){
   const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(paquete.i)},key,b64(paquete.d));
   return new TextDecoder().decode(pt);
 }
-function lanza(html){ document.open(); document.write(html); document.close(); }
+// La marca CGP_INSTALADA hace que la app lea los resultados de coordenadas.json. Se pone aquí para que no dependa de cómo se genere el .dat.
+function lanza(html){ const m="<script>window.CGP_INSTALADA=true;<\/script>", h=html.replace(/<head[^>]*>/i,x=>x+m); document.open(); document.write(h===html?m+html:h); document.close(); window.CGP_INSTALADA=true; }
 (async()=>{
   let paquete;
   try{ const r=await fetch(DATOS+"?v="+Date.now(),{cache:"no-store"}); paquete=await r.json(); }
