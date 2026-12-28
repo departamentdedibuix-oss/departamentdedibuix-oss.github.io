@@ -15,12 +15,16 @@ self.addEventListener("fetch",e=>{
 self.addEventListener("push",e=>{
   let d={t:"Coordenadas",b:"Hay novedades"};
   try{ d=Object.assign(d,e.data.json()); }catch(_){ try{ d.b=e.data.text(); }catch(__){} }
-  e.waitUntil(self.registration.showNotification(d.t,{body:d.b,icon:"icono_192.png",badge:"icono_192.png",tag:d.tag||"coordenadas",renotify:true,data:{url:"./"}}));
+  e.waitUntil(self.registration.showNotification(d.t,{body:d.b,icon:"icono_192.png",badge:"icono_192.png",tag:d.tag||"coordenadas",renotify:true,data:{url:d.url||"./#cobrar"}}));
 });
+// Al tocar el aviso se abre la app recién cargada, en la lista de lo que hay pendiente.
 self.addEventListener("notificationclick",e=>{
   e.notification.close();
-  e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(l=>{
-    for(const c of l){ if(c.url.includes("/coordenadas/")&&"focus" in c) return c.focus(); }
-    return clients.openWindow("./");
-  }));
+  const [p,h]=((e.notification.data&&e.notification.data.url)||"./#cobrar").split("#"), base=self.registration.scope, u=new URL(p+"?v="+Date.now()+(h?"#"+h:""),base).href;
+  e.waitUntil((async()=>{
+    const l=await clients.matchAll({type:"window",includeUncontrolled:true}), c=l.find(x=>x.url.startsWith(base)&&"focus" in x);
+    if(!c) return clients.openWindow(u);
+    let v=c; try{ v=(await c.focus())||c; }catch(_){}
+    try{ await v.navigate(u); }catch(_){ return clients.openWindow(u); }
+  })());
 });

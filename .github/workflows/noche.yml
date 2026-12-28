@@ -1,0 +1,34 @@
+name: noche
+# Varias pasadas cada noche (hora UTC): en cuanto está todo, las demás no hacen nada. La última es de madrugada y hay otra por la mañana.
+on:
+  schedule:
+    - cron: '23,53 20-22 * * *'
+    - cron: '33 23 * * *'
+    - cron: '37 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: noche
+  cancel-in-progress: false
+jobs:
+  noche:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Europe/Madrid
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-package-lock --no-audit --no-fund web-push@3 puppeteer-core@24
+      - name: repaso
+        env:
+          VPRIV: ${{ secrets.COORD_KEY }}
+          VPUB: BLzsN-Sg_VnUl3d39738YJRsl6FeQvk1_uGKZ8R8TrJWnkghJ6WjMmLMQws2UH_PaWZ0qQxFp1_zBYc3PdqN6SU
+          GH: ${{ github.token }}
+        run: node .github/noche.js
