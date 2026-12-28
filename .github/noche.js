@@ -47,7 +47,8 @@ function sube(datos){
 async function publicada(t){
   const [quien,repo]=process.env.GITHUB_REPOSITORY.split("/"), u=`https://${repo}/${DATOS}`;
   for(let i=0;i<24;i++){ try{ const j=await (await fetch(u+"?v="+Date.now(),{cache:"no-store"})).json(); if(j.t===t&&JSON.stringify(j.av)===JSON.stringify(AV)) return true; }catch(e){}
-    if(i===3) try{ const r=await fetch(`https://api.github.com/repos/${quien}/${repo}/pages/builds`,{method:"POST",headers:{authorization:"Bearer "+process.env.GH,accept:"application/vnd.github+json"}}); console.log("pedida la publicación",r.status); }catch(e){}
+    if(i===12) try{ // normalmente se publica sola; solo se pide si en 2 minutos no ha salido
+      const r=await fetch(`https://api.github.com/repos/${quien}/${repo}/pages/builds`,{method:"POST",headers:{authorization:"Bearer "+process.env.GH,accept:"application/vnd.github+json"}}); console.log("pedida la publicación",r.status); }catch(e){}
     await espera(10000); }
   return false;
 }
