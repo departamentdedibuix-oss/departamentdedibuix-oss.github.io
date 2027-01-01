@@ -1,0 +1,27 @@
+name: arte
+on:
+  push:
+    branches: [arte-taller]
+    paths: ['arte/_taller/**']
+permissions:
+  contents: write
+jobs:
+  traer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pillow requests
+      - run: python arte/_taller/traer.py
+      - name: guardar
+        if: always()
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add arte
+          git commit -q -m "Arte: fotos de dominio publico (taller)" || exit 0
+          git pull -q --rebase origin arte-taller || true
+          git push -q origin HEAD:arte-taller
