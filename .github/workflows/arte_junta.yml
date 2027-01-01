@@ -1,0 +1,27 @@
+name: arte-junta
+on:
+  push:
+    branches: [arte-taller]
+    paths: ['.github/workflows/arte_junta.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  junta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg-*
+          merge-multiple: true
+          path: nuevos
+          run-id: 53148912497
+          github-token: ${{ github.token }}
+      - run: |
+          for f in altamira.json blanchard_abanico.json boucher_pompadour.json degas_estrella.json goya_familia.json goya_garrotazos.json hiroshige_lluvia.json joanes_cena.json kandinsky_circulos.json kauffmann_autorretrato.json klimt_arbol.json klint_juventud.json klint_mayores.json lautrec_bruant.json lautrec_jane.json leonardo_ginevra.json marc_vaca.json popova.json ruysch_flores.json sargent_madamex.json sorolla_siesta.json sorolla_vuelta.json taeuber_composicion.json vangogh_zapatos.json velazquez_baco.json ; do rm -f nuevos/$f; done
+          ls nuevos | wc -l
+          cp nuevos/*.json arte/s/ && rm -rf nuevos && ls arte/s | wc -l
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add arte/s && git commit -q -m "Arte: recortes, segunda tanda (taller)" && git push -q origin HEAD:arte-taller
