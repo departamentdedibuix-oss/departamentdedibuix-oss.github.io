@@ -40,12 +40,12 @@ def medida(e, p):
         u = v.get('unit', '').split('/')[-1]; k = {'Q174728': 1, 'Q11573': 100, 'Q174789': .1, 'Q218593': 2.54}.get(u)
         if k: return round(float(v['amount']) * k, 1)
 def fichero(name):
-    j = api(CM, action='query', titles='File:' + name, prop='imageinfo', iiprop='size|mime|url|extmetadata', iiextmetadatafilter='LicenseShortName|LicenseUrl|Artist|Credit|UsageTerms', redirects=1)
+    j = api(CM, action='query', titles='File:' + name, prop='imageinfo', iiprop='size|mime|url|extmetadata', iiextmetadatafilter='LicenseShortName|LicenseUrl|Artist|Credit|UsageTerms|ImageDescription|ObjectName', redirects=1)
     for p in (j.get('query') or {}).get('pages', []):
         if p.get('imageinfo'):
             i = p['imageinfo'][0]; x = i.get('extmetadata') or {}
             t = lambda k: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', (x.get(k) or {}).get('value') or '')).strip()[:160]
-            return dict(file=p['title'][5:], w=i['width'], h=i['height'], mime=i['mime'], url=i['url'], lic=t('LicenseShortName'), licurl=t('LicenseUrl'), autor_foto=t('Artist'))
+            return dict(file=p['title'][5:], w=i['width'], h=i['height'], mime=i['mime'], url=i['url'], lic=t('LicenseShortName'), licurl=t('LicenseUrl'), autor_foto=t('Artist'),des=t('ImageDescription'),cred=t('Credit'))
 def busca(o):
     c = []
     for l in ('en', 'es'):
