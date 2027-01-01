@@ -1,0 +1,51 @@
+name: arte-recortes
+on:
+  push:
+    branches: [arte-taller]
+    paths: ['arte/_seg/**']
+permissions:
+  contents: write
+jobs:
+  seg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "numpy<2.2" pillow opencv-python-headless transformers==4.48.3 git+https://github.com/facebookresearch/segment-anything.git
+          for i in 1 2 3 4 5; do curl -fsSL -o sam_vit_h.pth https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth && break; sleep 10; done
+          ls -la sam_vit_h.pth
+      - run: python arte/_seg/seg.py 18 ${{ matrix.k }} salida
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seg-${{ matrix.k }}
+          path: salida
+          retention-days: 2
+  junta:
+    needs: seg
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg-*
+          merge-multiple: true
+          path: nuevos
+      - run: |
+          mkdir -p arte/s && cp nuevos/*.json arte/s/ && rm -rf nuevos && ls arte/s | wc -l
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add arte/s && git commit -q -m "Arte: recortes (taller)" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin arte-taller && git push -q origin HEAD:arte-taller && break; sleep 5; done
