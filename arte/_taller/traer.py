@@ -98,12 +98,13 @@ def main():
                 for a in ids(e, 'P170')[:2]:
                     x = ENT.get(a) or {}; A.append(dict(q=a, n={l: lab(a, l) for l in ('es', 'ca', 'en')}, s=(ids(x, 'P21') or [None])[0], nac=fecha(x, 'P569'), mue=fecha(x, 'P570')))
                 r['aut'] = A
-            cand = [o['ff']] if o['ff'] else []
+            cand = [x.strip() for x in o['ff'].split(';') if x.strip()]; forz = [nn(x) for x in cand]
             cand += [v for v in cl(e, 'P18') if isinstance(v, str)]
-            inf = [x for x in (fichero(c) for c in cand[:4]) if x]
+            inf = [x for x in (fichero(c) for c in cand[:8]) if x]
             r['otros'] = [[x['file'], x['w'], x['h']] for x in inf]
             if not inf: print('SIN FOTO', o['id'], q); continue
-            x = inf[0] if o['ff'] else max(inf, key=lambda z: min(z['w'] * z['h'], 3e7)); r['foto'] = x
+            fo = [x for x in inf if nn(x['file']) in forz]
+            x = fo[0] if fo else max(inf, key=lambda z: min(z['w'] * z['h'], 3e7)); r['foto'] = x
             u = x['url'] if x['w'] <= 3900 and x['mime'] in ('image/jpeg', 'image/png') else 'https://commons.wikimedia.org/wiki/Special:FilePath/' + requests.utils.quote(x['file'].replace(' ', '_')) + '?width=3840'
             for i in range(5):
                 y = S.get(u, timeout=180)
