@@ -1,0 +1,12 @@
+/* Cámaras de las fotos antiguas, resueltas por ajuste sobre el puente */
+import * as T from 'three';
+export const CAM={"p5": {"c": [605.60261, -27.05763, -7.16208, 5.2037, 1.19269, -18.90832, -0.00294], "pp": [290.89, 125.76], "W": 600, "H": 360}, "p7": {"c": [687.06088, -25.70719, 2.9575, 1.6827, 1.73041, 0.05524, -0.02391], "pp": [199.8, 134.35], "W": 380, "H": 271}, "p6": {"c": [357.10006, 21.58352, -2.65124, 0.84242, -1.40585, 0.0589, 0.01233], "pp": [250.17, 161.66], "W": 483, "H": 318}, "p8": {"c": [315603.49483, 5838.91377, -36623.15804, -2948.81932, -0.15827, 0.07953, -0.0165], "pp": [435.0, 275.0], "W": 870, "H": 550}, "p0": {"c": [50420.98513, 401.64681, -3087.07636, -227.43301, -0.13058, 0.07038, -0.0127], "pp": [376.5, 300.0], "W": 753, "H": 600}, "p1": {"c": [1165.93364, 21.4318, -83.19816, -4.69863, -0.25702, 0.02167, -0.00233], "pp": [501, 336], "W": 1003, "H": 673}, "p2": {"c": [1442.81385, -2.34324, -123.04494, -0.85246, 0.02049, -0.07299, -0.00994], "pp": [534.17, 334.42], "W": 1072, "H": 674}, "p4": {"c": [1271.29322, 17.99296, -100.78597, -1.48368, -0.26456, -0.05553, -0.00739], "pp": [517, 325], "W": 1039, "H": 720}, "p3": {"c": [924.55298, 14.27778, -64.25852, -1.58555, -0.3182, 0.01983, -0.01211], "pp": [435, 280], "W": 871, "H": 560}};
+const Rm=(yaw,pit,rol)=>{ // filas: derecha, abajo, adelante en coordenadas del mundo
+  const f=[Math.sin(yaw)*Math.cos(pit),Math.cos(yaw)*Math.cos(pit),Math.sin(pit)],r0=[Math.cos(yaw),-Math.sin(yaw),0],u0=[r0[1]*f[2]-r0[2]*f[1],r0[2]*f[0]-r0[0]*f[2],r0[0]*f[1]-r0[1]*f[0]],c=Math.cos(rol),s=Math.sin(rol);
+  return{f,r:r0.map((v,i)=>v*c+u0[i]*s),u:u0.map((v,i)=>v*c-r0[i]*s)}};
+export const ejes=k=>{const c=CAM[k].c;return{...Rm(c[4],c[5],c[6]),p:c.slice(1,4),foco:c[0]}};
+/* cámara cuyo encuadre coincide con la foto colocada en x0,y0 con tamaño pw×ph dentro de un lienzo W×H */
+export function camaraFoto(k,W,H,x0,y0,pw,ph,cam){const q=CAM[k],s=pw/q.W,e=ejes(k),n=.5,g=3000,f=e.foco;cam=cam||new T.Camera();
+  const l=n*((0-x0)/s-q.pp[0])/f,r=n*((W-x0)/s-q.pp[0])/f,t=n*(q.pp[1]-(0-y0)/s)/f,b=n*(q.pp[1]-(H-y0)/s)/f;
+  const w=v=>new T.Vector3(v[0],v[2],-v[1]),m=new T.Matrix4().makeBasis(w(e.r),w(e.u),w(e.f).negate());m.setPosition(w(e.p));
+  cam.matrixAutoUpdate=false;cam.matrix.copy(m);cam.matrixWorld.copy(m);cam.matrixWorldInverse.copy(m).invert();cam.position.copy(w(e.p));cam.quaternion.setFromRotationMatrix(m);cam.projectionMatrix.makePerspective(l,r,t,b,n,g);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();cam.updateMatrixWorld(true);return cam}
