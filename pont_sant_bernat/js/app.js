@@ -155,7 +155,9 @@ function saca(i){const e=$(i),v=e.hidden;cierra();e.hidden=!v;if(v)abre();pintaF
 function cierra(){for(const k of SALE)$(k).hidden=true;pintaFijos()}
 function pintaFijos(){const[a,p]=$('fijos').children;if(!p)return;const g=!!llena()||S.limpia,k=g?'reduce':'pantalla';a.innerHTML=ico(S.son?'sonido':'mudo')+`<span>${L('sonido')}</span>`;a.setAttribute('aria-expanded',!$('son').hidden);p.innerHTML=ico(k)+`<span>${L(g?'red':'amp')}</span>`;p.dataset.t=L(k);p.setAttribute('aria-label',L(k));p.classList.toggle('ya',g)}
 function pintaSon(){const s=$('son'),b=s.querySelector('.gr');s.classList.toggle('mu',!S.son);b.setAttribute('aria-pressed',!S.son);b.innerHTML=ico(S.son?'sonido':'mudo')+`<span>${L(S.son?'silencio':'consonido')}</span>`}
-function montaUI(){document.documentElement.lang=['es','ca','en'][S.idi];$('h1').textContent=L('titulo');$('h1s').textContent=L('sub');$('ver').textContent=VERSION;$('h1a').textContent='Pau J. Carrascosa';
+/* el nombre del autor lleva a su blog */
+const AUTOR=()=>`<a class="autor" href="https://paucarrascosa.blogspot.com/" target="_blank" rel="noopener" data-t="${L('blog')}">Pau J. Carrascosa</a>`;
+function montaUI(){document.documentElement.lang=['es','ca','en'][S.idi];$('h1').textContent=L('titulo');$('h1s').textContent=L('sub');$('ver').textContent=VERSION;$('h1a').innerHTML=AUTOR();
   $('modos').textContent='';for(const[m,t]of MOD)$('modos').append(el('button',{'data-m':m,'aria-pressed':S.modo==m,on:{click:()=>{clic();cierra();if(m=='guiado'){S.guia||guia(true,0);return}S.guia&&m=='paseo'&&guia(false);pon(m);m=='paseo'&&ataYa()}}},ico(m=='guiado'?'play':m)+(m=='guiado'?`<span class="tx la">${L(m)}</span><span class="tx co">${L('guiadoC')}</span>`:`<span class="tx">${L(m)}</span>`)));
   const bot=(k,tx)=>{const b=el('button',{class:tx?'':'ic','data-k':k,'data-t':tx?undefined:L(k),'aria-label':L(k),on:{click:e=>{clic();if(tx)$('menu').hidden=true;HAZ[k](e)}}},ico(k)+(tx?`<span>${L(k)}</span>`:''));return b};
   $('uts').textContent='';UTI.forEach(k=>$('uts').append(bot(k)));const mn=$('menu');mn.textContent='';UTI.forEach(k=>mn.append(bot(k,1)));
@@ -307,7 +309,7 @@ function calidad(){pr=maxpr();r.setPixelRatio(pr);const n=S.cal?4096:2048,s=R.so
 addEventListener('resize',mide);
 /* ------------------------------------------------ portada: la postal y, debajo, el modelo desde el mismo sitio */
 function camPortada(){const q=CAM.p2,s=Math.max(W/q.W,H/q.H),w=q.W*s,h=q.H*s;camaraFoto('p2',W,H,(W-w)*.5,(H-h)*.4,w,h,camF);camF.layers.enable(1);C.portada=camF}
-(async()=>{$('pt').textContent=L('titulo');$('pp').textContent=L('portada');$('pc').textContent=L('cargando');$('pa').innerHTML=`${L('autor')}: <b>Pau J. Carrascosa</b>`;mide();const QUE={piedra:0,losas:1,adoquines:2,fachadas:3,tejas:4,madera:5,orillas:6,arboles:7,cielo:8,casalicis:9,luz:10,puente:11,pueblo:12,agua:13,fin:14};
+(async()=>{$('pt').textContent=L('titulo');$('pp').textContent=L('portada');$('pc').textContent=L('cargando');$('pa').innerHTML=`${L('autor')}: <b>${AUTOR()}</b>`;mide();const QUE={piedra:0,losas:1,adoquines:2,fachadas:3,tejas:4,madera:5,orillas:6,arboles:7,cielo:8,casalicis:9,luz:10,puente:11,pueblo:12,agua:13,fin:14};
   try{let pesos={};try{pesos=await(await fetch('data/pesos.json')).json()}catch(e){}
     await traeVoz();vozIdi();R=await mundo(r,{calidad:S.cal,pesos,avance:(f,q)=>{$('pr').value=f;$('pc').textContent=Math.round(f*100)+' % · '+(QUE[q]!==undefined?I.trae[S.idi][QUE[q]]:L('cargando'))}});
   }catch(e){console.error(e);$('pb').innerHTML='';$('pb').append(el('span',{},L('fallo')+' '+(e&&e.message||'')));return}
