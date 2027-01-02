@@ -85,7 +85,6 @@ export function vegetacion(){const g=new T.Group(),rib=new T.Group(),jun=new T.G
   sauce(17.6,-14.6,{h:12.6,r:4.3,n:104,z:-4.9});arbol(23.1,-30.8,{t:'chopo',h:12.8,r:2.5,c:1,s:1.0,den:1.3});arbol(20.4,-24.4,{t:'redondo',h:3.2,r:1.4,c:1,s:.62,hj:3});
   arbol(-21.4,-38.6,{t:'redondo',h:10.4,r:3.1,c:1,s:1.1,den:1.35});arbol(-20.2,-46.4,{t:'olmo',h:11.6,r:3.5,c:1,s:.95,den:.75});const nR=cerrar(rib,'ribera');
   arbol(-27.5,-67,{t:'olmo',h:8.6,r:3.3,c:2});arbol(-27,-92,{t:'platano',h:9.5,r:3.6,c:2});arbol(-34,-99,{t:'olmo',h:10,r:4,c:2});arbol(-32.6,56,{t:'redondo',h:7,r:2.9,c:2});arbol(-26.8,34,{t:'redondo',h:5,r:2,c:2,hj:3});arbol(13,52,{t:'olmo',h:9.4,r:3.5,c:2});arbol(11,64,{t:'chopo',h:13.4,r:2.4,c:2});arbol(14,72,{t:'platano',h:9,r:3.6,c:2});arbol(8,84,{t:'chopo',h:14,r:2.5,c:2});
-  arbol(20.6,15.9,{z:-.9,t:'redondo',h:5.4,r:2.1,c:2,hj:3});
   /* arboleda de la plaza del Arrabal (foto 7) */
   for(const[x,y]of[[63.5,.6],[67,-5.2],[69.5,1.6],[73,-3.4],[76,3.2],[72,-11],[66,8.5],[79.5,-8]])arbol(x,y,{z:rasante(x),t:'platano',h:8+r()*1.6,r:3.2,c:1,w:.19});
   /* huertos y ribera lejana */

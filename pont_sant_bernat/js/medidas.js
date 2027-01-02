@@ -1,6 +1,6 @@
 /* Medidas del puente, en metros, sacadas de las fotos de época.
    Ejes del mundo: x = eje del puente (hacia el Arrabal), y = norte (aguas abajo de la foto), z = arriba. */
-export const VERSION='1.3.3';
+export const VERSION='1.4.1';
 /* el lomo, medido de nuevo cada dos metros en tres fotos: dos rampas del 5 % y la cresta redondeada */
 export const KX=[-31,-28,-25,-22,-19,-16,-13,-10,-7,-4,-1.7,1.7,8,17,21];
 const PAR=[.60,.73,.87,1.01,1.13,1.18,1.125,.985,.83,.69,.60,.42,.27,.01,-.1],IMP=[-.58,-.45,-.31,-.17,-.05,0,-.055,-.195,-.35,-.49,-.60,-.76,-.83,-1.16,-1.3];

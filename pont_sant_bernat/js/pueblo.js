@@ -151,11 +151,10 @@ export function pueblo(){const g=new T.Group(),zr=x=>rasante(x)+ACERA,f=fila;con
    quad('plaster',1,at(3,.72,.02),at(L-.3,.72,.02),at(L-.3,1.78,.02),at(3,1.78,.02),[[0,.3],[1.6,.3],[1.6,.39],[0,.39]],[.72,.62,.52]);quad('sign2',1,at(L-11.5,.78,.035),at(L-3,.78,.035),at(L-3,1.72,.035),at(L-11.5,1.72,.035),[[0,0],[1,0],[1,1],[0,1]],[1.2,1.2,1.2])}
   casa({r:[12.7,17.4,18.6,25],m:'rubble',t:[1.06,1.0,.92],z0:-8.4,pie:-7,plano:1,e:4.4,az:4.2,c:1,mc:{3:['rubble',[1.1,1.04,.95]]},op:{3:[{u:5.4,z:-.6,w:1.05,h:2,t:'cerrada'},{u:3.2,z:2.9,w:1.4,h:.8,t:'hueco'},{u:1.3,z:.6,w:.8,h:1,t:'v4m'}],0:[{u:2.5,z:2.5,w:.7,h:1,t:'v4'}]}});
   casa({r:[17.4,13.2,22.6,19.4],t:'cal',z0:-2,dir:0,e:4.3,r2:5.5,c:1,op:{3:[{u:1.5,z:1.9,w:.7,h:1,t:'v4m'},{u:3.6,z:1.9,w:.7,h:1,t:'v2'}],0:[{u:2.5,z:.1,w:1,h:2,t:'tablas'}]}});
-  // huerto cercado con emparrado, junto al casalici de Sant Bernat
+  // huerto cercado, junto al casalici de Sant Bernat
   {const A=[13.0,17.4],B=[17.5,3.5],L=Math.hypot(B[0]-A[0],B[1]-A[1]);muro('rubble',1,A,B,-8.4,[[0,1.0],[L,.55]],[],[.96,.9,.82],{pie:-7});muro('rubble',1,[17.9,3.5],[13.4,17.4],-.9,[[0,.55],[L,1.0]],[],[.9,.84,.76]);quad('slabs',1,[A[0],A[1],1.02],[B[0],B[1],.57],[B[0]+.4,B[1],.57],[A[0]+.4,A[1],1.02],[[0,.19],[1.8,.19],[1.8,.41],[0,.41]],[1,.97,.9]);
    quad('liso',2,[13,17.4,-.8],[17.5,3.5,-.95],[22.4,4.5,-.95],[22.6,17.4,-.8],[[0,0],[1,0],[1,1],[0,1]],[.50,.41,.29]);
-   for(const[x,y]of[[15.4,14.8],[16.7,10.4],[20,14.2],[20.2,9.4]])palo(2,x,y,-.9,2.5,.09);
-   const r=azar(31);for(let i=0;i<46;i++){const u=r(),v=r(),x=15.2+1.4*(1-v)+u*4.6,y=9.2+v*5.8,z=2.45+r()*.45,s=.8+r()*.5,a=r()*6,c=Math.cos(a)*s,d=Math.sin(a)*s,t=(r()-.5)*.9,k=.6+r()*.5;quad('veg',2,[x-c,y-d,z-t*.4],[x+d*.9,y-c*.9,z-.1],[x+c,y+d,z+t*.4],[x-d*.9,y+c*.9,z+.1],vuv('parra'),[k,k,k],[0,0,1],[.2,.2,.2,.2])}
+   const r=azar(31);
    for(let i=0;i<22;i++){const t=r(),x=A[0]+(B[0]-A[0])*t,y=A[1]+(B[1]-A[1])*t,s=.45+r()*.5,z=.8+r()*.3,k=.55+r()*.4;const dx=(B[0]-A[0])/L*s,dy=(B[1]-A[1])/L*s;{const u=vuv(i%3?'mata2':'mata');quad('veg',1,[x-dx-.12,y-dy-.1,z-s*1.3],[x+dx-.12,y+dy-.1,z-s*1.3],[x+dx,y+dy,z+s*.35],[x-dx,y-dy,z+s*.35],[u[2],u[3],u[0],u[1]],[k,k,k],[-.6,-.2,.7],[.3,.3,0,0])}}}
   // barandilla de hierro entre el pretil y la tienda
   {const a=[17.2,3.28],b=[20.4,4.5],L=Math.hypot(b[0]-a[0],b[1]-a[1]),z=rasante(18.5)+ACERA;muro('rubble',1,b,a,-8,[[0,z-.02],[L,z+.05]],[],[.9,.84,.78]);quad('atlas',1,[...a,rasante(17.2)+ACERA],[...b,rasante(20.4)+ACERA],[...b,rasante(20.4)+ACERA+.95],[...a,rasante(17.2)+ACERA+.95],auv('hierro',0,1),[1.3,1.3,1.3])}
